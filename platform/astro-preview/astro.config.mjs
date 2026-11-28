@@ -7,7 +7,9 @@ export default defineConfig({
   trailingSlash: "always",
   redirects: {
     "/areas-de-negocio": "/#servicos",
-    "/en/business-areas": "/en/#services"
+    "/en/business-areas": "/en/#services",
+    "/karta/": "/source-ao/",
+    "/en/karta/": "/en/source-ao/"
   },
   build: {
     format: "directory",
