@@ -1,7 +1,6 @@
 const ptToEn: Record<string, string> = {
   "/": "/en/",
   "/empresa/": "/en/about/",
-  "/karta/": "/en/karta/",
   "/estaleiro/": "/en/integrated-yard/",
   "/credibilidade/": "/en/credibility/",
   "/brochura-institucional/": "/en/company-brochure/",
