@@ -97,6 +97,16 @@ test("primary navigation section links follow the active language", async ({ pag
     .toHaveAttribute("href", "/en/#projects");
 });
 
+test("retired KARTA URLs redirect to the SOURCE AO institutional pages", async ({ page }) => {
+  await page.goto("/karta/");
+  await expect(page).toHaveURL(/\/source-ao\/$/);
+  await expect(page.locator("h1")).toContainText(/Da necessidade de compra/);
+
+  await page.goto("/en/karta/");
+  await expect(page).toHaveURL(/\/en\/source-ao\/$/);
+  await expect(page.locator("h1")).toContainText(/From a buying need/);
+});
+
 test("retired business-area overview URLs redirect to the homepage service sections", async ({ page }) => {
   await page.goto("/areas-de-negocio/");
   await expect(page).toHaveURL(/#servicos$/);
@@ -134,12 +144,12 @@ test("all English routes expose matching language, brand descriptions and recipr
     ["/en/works-catalogue/", "/catalogo-obras/"],
     ["/en/blog/", "/blog/"],
     ["/en/blog/how-to-prepare-a-comparable-supply-quotation/", "/blog/como-preparar-um-pedido-de-cotacao/"],
+    ["/en/source-ao/", "/source-ao/"],
     ["/en/source-ao/smart-rfq/", "/source-ao/smart-rfq/"],
     ["/en/accessibility/", "/acessibilidade/"],
     ["/en/privacy/", "/privacidade/"],
     ["/en/cookies/", "/cookies/"],
     ["/en/terms/", "/termos/"],
-    ["/en/karta/", "/karta/"],
     ["/en/integrated-yard/", "/estaleiro/"],
   ] as const;
 
