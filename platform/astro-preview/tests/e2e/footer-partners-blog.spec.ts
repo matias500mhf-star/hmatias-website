@@ -161,10 +161,8 @@ for (const homepage of homepageRoutes) {
     await expect(page.locator(".footer-source-link")).toHaveAttribute("href", homepage.sourceHref);
     await expect(page.locator("main a[href='/karta/'], main a[href='/en/karta/']")).toHaveCount(0);
     await expect(page.locator("main img[src*='images.unsplash.com']")).toHaveCount(0);
-    const kartaExploreLink = page.locator(".footer-explore a", { hasText: "KARTA Wallet" });
-    await expect(kartaExploreLink).toHaveCount(1);
-    await expect(kartaExploreLink).toHaveAttribute("href", homepage.language === "en" ? "/en/karta/" : "/karta/");
-    await expect(kartaExploreLink).toContainText(homepage.language === "en" ? "Alpha project" : "Projeto Alpha");
+    await expect(page.locator(".footer-explore a")).toHaveCount(3);
+    await expect(page.locator(".footer-explore")).not.toContainText(/KARTA|Wallet/i);
 
     await page.locator(".partner-logos").scrollIntoViewIfNeeded();
 
@@ -243,11 +241,11 @@ for (const homepage of homepageRoutes) {
     );
     expect(submenuTargets.every((height) => height >= 24)).toBe(true);
     const explore = page.locator(".footer-explore");
-    await expect(explore.locator("a")).toHaveCount(4);
+    await expect(explore.locator("a")).toHaveCount(3);
     await expect(explore.getByRole("link", { name: /About HMATIAS|Sobre a HMATIAS/ })).toBeVisible();
     await expect(explore.getByRole("link", { name: "SOURCE AO" })).toBeVisible();
     await expect(explore.getByRole("link", { name: /Blog/ })).toBeVisible();
-    await expect(explore.getByRole("link", { name: /KARTA Wallet/ })).toBeVisible();
+    await expect(explore).not.toContainText(/KARTA|Wallet/i);
     await expect(explore.getByRole("link", { name: "Smart RFQ" })).toHaveCount(0);
 
     await expect(whatsapp).toHaveAttribute("aria-label", /WhatsApp/);
