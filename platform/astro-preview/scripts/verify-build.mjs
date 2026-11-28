@@ -74,6 +74,8 @@ assert.match(html, /SOURCE AO/, "Source AO footer link is missing");
 for (const [relativePath, destination] of [
   ["areas-de-negocio/index.html", "/#servicos"],
   ["en/business-areas/index.html", "/en/#services"],
+  ["karta/index.html", "/source-ao/"],
+  ["en/karta/index.html", "/en/source-ao/"],
 ]) {
   const redirectPath = join(outDir, relativePath);
   assert.ok(existsSync(redirectPath), `Retired business-area URL must remain available as a redirect: /${relativePath}`);
@@ -131,10 +133,10 @@ assert.equal((operationsHtml.match(/class="footer-subnav"/g) || []).length, 1, "
 assert.match(operationsHtml, /href="\/catalogo-obras\//, "Works catalogue must be nested under Construction");
 assert.match(operationsHtml, /href="\/estaleiro\//, "Development project must be nested under Construction");
 assert.doesNotMatch(operationsHtml, /KARTA Wallet/, "KARTA must remain outside operational areas");
-assert.ok(footerHtml.includes('href="/karta/">KARTA Wallet · Projeto Alpha'), "Portuguese footer Explore must link to KARTA Alpha");
 const exploreHtml = footerHtml.match(/<nav class="footer-column footer-explore"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
 assert.ok(exploreHtml, "Explore footer column is missing");
-assert.equal((exploreHtml.match(/<a\b/g) || []).length, 4, "Explore must contain exactly four links");
+assert.equal((exploreHtml.match(/<a\b/g) || []).length, 3, "Explore must contain exactly three links");
+assert.doesNotMatch(exploreHtml, /KARTA|karta/i, "Retired KARTA product must not appear in Explore");
 assert.match(exploreHtml, /footer-source-link/, "SOURCE AO must receive a restrained Explore accent");
 assert.doesNotMatch(exploreHtml, /Smart RFQ|Projetos|Catálogo de Obras/, "Construction resources must not be duplicated in Explore");
 assert.doesNotMatch(html, /<section class="karta-feature"/, "KARTA must not be a homepage section");
@@ -156,7 +158,6 @@ const englishFooterOrder = ["footer-identity", "footer-explore", "footer-operati
   .map((className) => englishFooterHtml.indexOf('class="footer-column ' + className + '"'));
 assert.ok(englishFooterOrder.every((position) => position >= 0), "Every English footer column must be present");
 assert.ok(englishFooterOrder.every((position, index) => index === 0 || position > englishFooterOrder[index - 1]), "English footer order must be Identity, Explore, Operational Areas, Contact");
-assert.ok(englishFooterHtml.includes('href="/en/karta/">KARTA Wallet · Alpha project'), "English footer Explore must link to KARTA Alpha");
 const englishOperationsHtml = englishFooterHtml.match(/<nav class="footer-column footer-operations"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
 assert.ok(englishOperationsHtml, "English operational areas footer column is missing");
 assert.equal((englishOperationsHtml.match(/class="footer-area-link"/g) || []).length, 4, "English footer must list the four operational areas");
@@ -164,7 +165,8 @@ assert.match(englishOperationsHtml, /href="\/en\/works-catalogue\//, "English wo
 assert.match(englishOperationsHtml, /href="\/en\/integrated-yard\//, "English projects must be nested under Construction");
 const englishExploreHtml = englishFooterHtml.match(/<nav class="footer-column footer-explore"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
 assert.ok(englishExploreHtml, "English Explore footer column is missing");
-assert.equal((englishExploreHtml.match(/<a\b/g) || []).length, 4, "English Explore must contain exactly four links");
+assert.equal((englishExploreHtml.match(/<a\b/g) || []).length, 3, "English Explore must contain exactly three links");
+assert.doesNotMatch(englishExploreHtml, /KARTA|karta/i, "Retired KARTA product must not appear in English Explore");
 assert.doesNotMatch(englishHomeHtml.match(/<main[\s\S]*?<\/main>/)?.[0] ?? "", /SOURCE AO|source-ao-highlight/i, "English homepage main content must not promote SOURCE AO");
 assert.doesNotMatch(englishHomeHtml, /<section class="karta-feature"/, "KARTA must not be an English homepage section");
 assert.ok(html.includes('href="/empresa/">Sobre a HMATIAS'), "Footer About link must point to the About page");
@@ -217,16 +219,6 @@ assert.ok(existsSync(accessibilityPath), "Accessibility page must be generated")
 const accessibilityHtml = readFileSync(accessibilityPath, "utf8");
 assert.match(accessibilityHtml, /acessibilidade/i, "Accessibility page content is missing");
 
-const kartaPath = join(outDir, "karta", "index.html");
-assert.ok(existsSync(kartaPath), "KARTA Alpha page must be generated");
-const kartaHtml = readFileSync(kartaPath, "utf8");
-assert.match(kartaHtml, /KARTA Wallet Mobile/, "KARTA product name is missing");
-assert.match(kartaHtml, /A sua identidade\. Os seus documentos\. O seu controlo\./, "KARTA positioning is missing");
-assert.match(kartaHtml, /ESTADO DO PRODUTO/, "KARTA status section is missing");
-assert.match(kartaHtml, />ALPHA</, "KARTA must retain its Alpha status");
-assert.match(kartaHtml, /não disponível para download público/i, "KARTA must not claim public availability");
-assert.match(kartaHtml, /objetivos futuros/i, "KARTA roadmap must be distinguished from current capabilities");
-assert.match(kartaHtml, /mailto:geral@comercialhmatiasps\.com\?subject=KARTA%20Wallet/, "KARTA interest handoff must use the published email channel");
 
 const yardPath = join(outDir, "estaleiro", "index.html");
 assert.ok(existsSync(yardPath), "Integrated Yard page must be generated");
@@ -512,7 +504,6 @@ const englishRoutes = [
   ["en/privacy", /Privacy Policy/, /Cookiebot/],
   ["en/cookies", /Cookie Policy/, /Cookiebot/],
   ["en/terms", /Terms and Conditions/, /Intellectual property/],
-  ["en/karta", /KARTA Wallet Mobile/, /not yet available for public download/i],
   ["en/integrated-yard", /HMATIAS Integrated Yard/, /preliminary site-layout study/i],
 ];
 for (const [route, heading, marker] of englishRoutes) {
@@ -637,7 +628,6 @@ const languagePairs = [
   ["acessibilidade", "en/accessibility", "/acessibilidade/", "/en/accessibility/"],
   ["privacidade", "en/privacy", "/privacidade/", "/en/privacy/"],
   ["termos", "en/terms", "/termos/", "/en/terms/"],
-  ["karta", "en/karta", "/karta/", "/en/karta/"],
   ["estaleiro", "en/integrated-yard", "/estaleiro/", "/en/integrated-yard/"],
 ];
 
@@ -647,7 +637,7 @@ function languageSwitchTarget(pageHtml, route) {
   return match[1];
 }
 
-assert.equal(languagePairs.length, 29, "All 29 Portuguese/English page pairs must be verified");
+assert.equal(languagePairs.length, 28, "All 28 Portuguese/English page pairs must be verified");
 
 for (const [ptRoute, enRoute, ptHref, enHref] of languagePairs) {
   const ptPath = join(outDir, ptRoute, "index.html");
