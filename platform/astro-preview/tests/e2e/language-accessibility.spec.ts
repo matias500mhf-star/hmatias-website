@@ -163,6 +163,9 @@ test("all English routes expose matching language, brand descriptions and recipr
       await expect(page.locator("#rfqLanguage"), englishRoute).toBeVisible();
       await expect(page.locator("#sourceAoPreviewHomeLink"), englishRoute).toHaveAttribute("href", "/en/source-ao/");
       await expect(page.locator("#sourceAoSupplyLink"), englishRoute).toHaveAttribute("href", "/en/supply/");
+    } else if (englishRoute === "/en/source-ao/") {
+      await expect(page.locator(".source-header img"), englishRoute).toHaveAttribute("alt", "SOURCE AO");
+      await expect(page.locator(".source-lang"), englishRoute).toHaveAttribute("href", "/source-ao/");
     } else {
       await expect(page.locator(".brand img"), englishRoute).toHaveAttribute(
         "alt",
