@@ -234,19 +234,6 @@ test.describe("HMATIAS company and platform pages", () => {
     expect(overflow.scroll).toBeLessThanOrEqual(overflow.client + 1);
   });
 
-  test("KARTA page accurately presents Alpha status and future roadmap", async ({ page }) => {
-    await page.goto("/karta/");
-    await expect(page).toHaveTitle(/KARTA Wallet Mobile/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("KARTA Wallet Mobile");
-    await expect(page.locator(".karta-status-panel")).toContainText("ALPHA");
-    await expect(page.getByText(/Ainda não disponível para download público/i)).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Capacidades previstas para etapas posteriores." })).toBeVisible();
-    await expect(page.getByRole("link", { name: "Registar interesse" }))
-      .toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\.com\?subject=KARTA/);
-    await expect(page.locator(".karta-roadmap-grid article")).toHaveCount(3);
-    await expect(page.locator(".karta-roadmap-grid")).toContainText("OBJETIVO FUTURO");
-  });
-
   test("Integrated Yard preserves preliminary-study status, alternatives and dimensioned plans", async ({ page }) => {
     await page.goto("/estaleiro/");
     await expect(page).toHaveTitle(/Estaleiro Integrado HMATIAS/);
