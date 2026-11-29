@@ -11,7 +11,12 @@ function collectHtmlFiles(directory: string): string[] {
     if (!entry.isFile() || !entry.name.endsWith(".html")) return [];
     const rel = relative(distRoot, fullPath).replaceAll("\\", "/");
     if (rel === "404.html" || rel.endsWith("/404.html")) return [];
-    if (rel === "areas-de-negocio/index.html" || rel === "en/business-areas/index.html") return [];
+    if ([
+      "areas-de-negocio/index.html",
+      "en/business-areas/index.html",
+      "karta/index.html",
+      "en/karta/index.html",
+    ].includes(rel)) return [];
     return [fullPath];
   });
 }
