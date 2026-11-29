@@ -702,7 +702,36 @@ assert.ok(generatedPages.length >= 61, "The complete 61-page PT/EN route set mus
 for (const pagePath of generatedPages) {
   const pageHtml = readFileSync(pagePath, "utf8");
   const relativePagePath = pagePath.slice(outDir.length).replaceAll("\\", "/");
-  if (["areas-de-negocio/index.html", "en/business-areas/index.html"].includes(relativePagePath)) continue;
+  const legacyRedirectDestinations = new Map([
+    ["areas-de-negocio/index.html", "/#servicos"],
+    ["en/business-areas/index.html", "/en/#services"],
+    ["karta/index.html", "/source-ao/"],
+    ["en/karta/index.html", "/en/source-ao/"],
+  ]);
+  if (legacyRedirectDestinations.has(relativePagePath)) {
+    const destination = legacyRedirectDestinations.get(relativePagePath);
+    assert.match(
+      pageHtml,
+      /<meta name="robots" content="noindex"/i,
+      "Legacy redirect pages must remain excluded from indexing: " + relativePagePath,
+    );
+    assert.match(
+      pageHtml,
+      /<meta http-equiv=["']refresh["']/i,
+      "Legacy route must retain its automatic redirect: " + relativePagePath,
+    );
+    assert.ok(
+      pageHtml.includes(`href="${destination}"`),
+      "Legacy route must link to its approved destination " + destination + ": " + relativePagePath,
+    );
+    const redirectCanonical = pageHtml.match(/<link rel="canonical" href="([^"]+)"/i)?.[1];
+    assert.equal(
+      redirectCanonical,
+      new URL(destination, configuredSite).toString(),
+      "Legacy redirect canonical must identify its destination: " + relativePagePath,
+    );
+    continue;
+  }
   const isEnglishPage = relativePagePath.startsWith("en/");
   const imageTags = [...pageHtml.matchAll(/<img\b[^>]*>/g)].map((match) => match[0]);
   for (const imageTag of imageTags) {
