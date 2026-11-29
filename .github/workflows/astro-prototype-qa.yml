@@ -137,7 +137,7 @@ jobs:
         run: |
           if [ -z "${CLOUDFLARE_API_TOKEN:-}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
             echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "::warning::Cloudflare Pages deploy skipped. Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID to repository Actions secrets (or account ID as a variable)."
+            echo "::warning::Cloudflare Pages deploy skipped. Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID to the source-ao-staging environment secrets (or set CLOUDFLARE_ACCOUNT_ID as an environment variable)."
           else
             echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
@@ -177,5 +177,5 @@ jobs:
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID || '080c9eefe0c4dd70619fa213756e69ca' }}
           command: pages deploy ./cloudflare-pages-dist --project-name=hmatias-pr316-preview --branch=pr-316
