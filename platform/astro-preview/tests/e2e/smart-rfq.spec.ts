@@ -2,6 +2,7 @@ import { expect, test } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 
 test.describe("SOURCE AO Smart RFQ", () => {
+  const futureDeliveryDate = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
   test("Portuguese form collects a multi-item request for review", async ({ page }) => {
     await page.goto("/source-ao/smart-rfq/");
 
@@ -122,7 +123,7 @@ test.describe("SOURCE AO Smart RFQ", () => {
 
     await page.locator("#rfqNext").click();
     await page.locator("#rfqLocation").fill("Luanda");
-    await page.locator("#rfqDate").fill("2026-11-26");
+    await page.locator("#rfqDate").fill(futureDeliveryDate);
 
     await page.locator("#rfqNext").click();
     await page.locator("#rfqName").fill("Contacto de teste");
