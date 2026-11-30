@@ -142,8 +142,31 @@ jobs:
             echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
 
-      - name: Ensure isolated Pages project exists
+      - name: Verify Cloudflare API token
+        id: token
         if: steps.credentials.outputs.ready == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          status="$(curl --silent --show-error --output "$RUNNER_TEMP/cloudflare-token-verify.json" --write-out '%{http_code}' \
+            --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/user/tokens/verify")"
+          if [ "$status" != "200" ]; then
+            jq -r '.errors[]? | "Cloudflare API error \(.code): \(.message)"' "$RUNNER_TEMP/cloudflare-token-verify.json" || true
+            echo "::error::Cloudflare token verification failed (HTTP $status). Replace CLOUDFLARE_API_TOKEN with a valid active token."
+            exit 1
+          fi
+          token_status="$(jq -r '.result.status // "unknown"' "$RUNNER_TEMP/cloudflare-token-verify.json")"
+          token_success="$(jq -r '.success // false' "$RUNNER_TEMP/cloudflare-token-verify.json")"
+          if [ "$token_success" != "true" ] || [ "$token_status" != "active" ]; then
+            echo "::error::Cloudflare API token is not active (status: $token_status). Replace CLOUDFLARE_API_TOKEN."
+            exit 1
+          fi
+          echo "active=true" >> "$GITHUB_OUTPUT"
+          echo "Cloudflare API token is active. Checking Pages account access next."
+
+      - name: Ensure isolated Pages project exists
+        if: steps.credentials.outputs.ready == 'true' && steps.token.outputs.active == 'true'
         shell: bash
         run: |
           set -euo pipefail
@@ -160,20 +183,25 @@ jobs:
               --data "{\"name\":\"$CF_PAGES_PROJECT\",\"production_branch\":\"main\"}")"
             [ "$status" = "200" ] || { cat "$RUNNER_TEMP/pages-create.json"; echo "::error::Could not create isolated Cloudflare Pages project (HTTP $status)."; exit 1; }
           else
-            cat "$RUNNER_TEMP/pages-project.json"
-            echo "::error::Could not inspect Cloudflare Pages project (HTTP $status)."
+            if [ "$status" = "403" ]; then
+              jq -r '.errors[]? | "Cloudflare API error \(.code): \(.message)"' "$RUNNER_TEMP/pages-project.json" || true
+              echo "::error::The token is active, but the selected account/project is not accessible. Check CLOUDFLARE_ACCOUNT_ID and grant Account > Cloudflare Pages > Edit to this token."
+            else
+              jq -r '.errors[]? | "Cloudflare API error \(.code): \(.message)"' "$RUNNER_TEMP/pages-project.json" || true
+              echo "::error::Could not inspect the isolated Cloudflare Pages project (HTTP $status)."
+            fi
             exit 1
           fi
 
       - name: Download verified static site artifact
-        if: steps.credentials.outputs.ready == 'true'
+        if: steps.credentials.outputs.ready == 'true' && steps.token.outputs.active == 'true'
         uses: actions/download-artifact@v4
         with:
           name: hmatias-astro-preview
           path: ./cloudflare-pages-dist
 
       - name: Publish Pull Request preview
-        if: steps.credentials.outputs.ready == 'true'
+        if: steps.credentials.outputs.ready == 'true' && steps.token.outputs.active == 'true'
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
