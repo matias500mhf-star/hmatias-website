@@ -463,6 +463,8 @@ test.describe("HMATIAS company and platform pages", () => {
       const productQuote = diamondProduct.getByRole("link", { name: /Pedir cotação|Request a quote/ });
       await expect(productQuote).toHaveAttribute("href", /smart-rfq\/\?from=supply&item=item-diamond-tools/);
       await expect(page.locator(".supply-category-tile")).toHaveCount(3);
+      await expect(page.locator(".supply-source-bridge, .supply-process-section")).toHaveCount(0);
+      await expect(page.locator(".supply-product-visual")).toHaveCount(0);
       await expect(page.locator(".supply-document-card")).toHaveCount(2);
       const industrialFilter = page.locator('[data-category-filter="industrial-supply"]');
       await expect(industrialFilter).toBeVisible();
@@ -482,6 +484,7 @@ test.describe("HMATIAS company and platform pages", () => {
       await expect(page.locator(".supply-document-route")).toHaveAttribute("href", item.specialistRoute);
       await expect(page.locator(".supply-partner")).toHaveCount(0);
       const visibleText = await page.locator("main").innerText();
+      expect(visibleText).not.toMatch(/General product family|Exact brand, measure and stock require confirmation/i);
       const supplierNeutralText = visibleText.replace(/FOTOGRAFIA OFICIAL DE REFERÊNCIA · SYNVOR INDUSTRIAL|OFFICIAL REFERENCE PHOTO · SYNVOR INDUSTRIAL/gi, "");
       expect(supplierNeutralText).not.toMatch(/SYNVOR|ADY-FERRAZ|Evolution Safety|Kent Offshore|Miliart|Fransga/i);
       expect(visibleText).not.toMatch(/\b(?:MAT|ELE|EQP|IND)\b/i);
