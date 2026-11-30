@@ -14,10 +14,9 @@ if (root) {
   const english = root.dataset.language === "en";
   const copy = english
     ? {
-        imageAlt: "Representative image of diamond tools",
         family: "FAMILY",
         reference: "REFERENCE",
-        request: "Add to request ↗",
+        request: "Request a quote ↗",
         specFallback: "Specifications and configuration to be confirmed in the request.",
         results: "result(s) found",
         featured: "featured first",
@@ -26,10 +25,9 @@ if (root) {
         noMore: "No more references"
       }
     : {
-        imageAlt: "Imagem representativa de ferramentas diamantadas",
         family: "FAMÍLIA",
         reference: "REFERÊNCIA",
-        request: "Adicionar ao pedido ↗",
+        request: "Pedir cotação ↗",
         specFallback: "Especificação e configuração a confirmar no pedido.",
         results: "resultado(s) encontrado(s)",
         featured: "em destaque",
@@ -54,27 +52,31 @@ if (root) {
   const shortcutLinks = Array.from(
     document.querySelectorAll<HTMLAnchorElement>("[data-category-shortcut]")
   );
+  const queryShortcuts = Array.from(
+    document.querySelectorAll<HTMLAnchorElement>("[data-supply-search]")
+  );
   const categoryNames = Object.fromEntries(
     categoryButtons.map((button) => [
       button.dataset.categoryFilter || "",
       button.firstChild?.textContent?.trim() || button.textContent?.trim() || ""
     ])
   );
-  const imageUrl = root.dataset.diamondImage || "";
+  const imageByItemId: Record<string, { src: string; alt: string }> = {
+    "item-diamond-tools": {
+      src: root.dataset.diamondImage || "",
+      alt: english ? "Diamond tools — reference photograph for the product family" : "Ferramentas diamantadas — fotografia de referência da família"
+    },
+    "item-pipes-profiles": {
+      src: root.dataset.profilesImage || "",
+      alt: english ? "Metal profiles arranged beside a construction area" : "Perfis metálicos organizados junto a uma frente de construção"
+    }
+  };
   const rfqPath = root.dataset.rfqPath || (english ? "/en/source-ao/smart-rfq/" : "/source-ao/smart-rfq/");
   let activeCategory = "all";
-  let visibleLimit = 8;
+  let visibleLimit = 2;
 
-  const featuredIds = [
-    "item-carbodiam-pantera-115",
-    "item-carbodiam-pantera-neutre-115",
-    "item-carbodiam-crack-chaser-115",
-    "item-crown-family-carbodiam-profor",
-    "item-pipes-profiles",
-    "item-electrical-materials",
-    "item-hvac",
-    "item-industrial-supply"
-  ];
+  const featuredIds = ["item-diamond-tools", "item-pipes-profiles"];
+  const familyIds = new Set(featuredIds);
 
   function quoteHref(item: SupplySearchItem): string {
     const params = new URLSearchParams({
@@ -104,34 +106,27 @@ if (root) {
   }
 
   function makeCard(item: SupplySearchItem): HTMLElement {
+    const photo = imageByItemId[item.id];
     const card = makeElement("article", "supply-product-card", "");
-    const visual = makeElement("div", "supply-product-visual", "");
-
-    if (item.category === "diamond-tools" && imageUrl) {
-      visual.classList.add("has-photo");
-      const img = document.createElement("img");
-      img.src = imageUrl;
-      img.alt = copy.imageAlt;
-      img.loading = "lazy";
-      img.decoding = "async";
-      visual.append(img);
-    } else {
-      visual.append(
-        makeElement(
-          "span",
-          "supply-product-glyph",
-          (item.category || "MAT").slice(0, 3).toUpperCase()
-        )
-      );
-    }
+    card.classList.add(photo?.src ? "has-product-photo" : "supply-product-card--text");
 
     const label = displayName(item);
-    const reference = label.match(/Ref\.?\s*([A-Za-z0-9./-]+)/i)?.[1] || "";
-    const isFamily = item.subcategory === "general" || /família|family/i.test(
+    const reference = label.match(/Ref\\.?\\s*([A-Za-z0-9./-]+)/i)?.[1] || "";
+    const isFamily = familyIds.has(item.id) || item.subcategory === "general" || /família|family/i.test(
       (item.name_pt || "") + " " + item.name
     );
 
-    visual.append(makeElement("span", "supply-product-type", isFamily ? copy.family : copy.reference));
+    if (photo?.src) {
+      const visual = makeElement("div", "supply-product-visual", "");
+      const img = document.createElement("img");
+      img.src = photo.src;
+      img.alt = photo.alt;
+      img.loading = "lazy";
+      img.decoding = "async";
+      visual.append(img);
+      visual.append(makeElement("span", "supply-product-type", isFamily ? copy.family : copy.reference));
+      card.append(visual);
+    }
 
     const info = makeElement("div", "supply-product-info", "");
     info.append(makeElement("p", "supply-product-category", categoryNames[item.category] || item.category));
@@ -141,18 +136,15 @@ if (root) {
       info.append(makeElement("span", "supply-product-reference", "REF. " + reference));
     }
 
-    info.append(
-      makeElement("p", "supply-product-spec", item.specification || copy.specFallback)
-    );
+    info.append(makeElement("p", "supply-product-spec", item.specification || copy.specFallback));
 
     const link = makeElement("a", "supply-product-cta", copy.request);
     link.href = quoteHref(item);
     info.append(link);
-    card.append(visual, info);
+    card.append(info);
     return card;
   }
 
-  function renderProducts(): void {
     if (!searchInput || !productGrid || !resultsCount || !emptyResults || !loadMoreButton) return;
 
     const locale = english ? "en" : "pt-AO";
@@ -229,6 +221,20 @@ if (root) {
       const id = link.dataset.categoryShortcut;
       const target = categoryButtons.find((button) => button.dataset.categoryFilter === id);
       target?.click();
+    });
+  });
+
+  queryShortcuts.forEach((link) => {
+    link.addEventListener("click", () => {
+      activeCategory = "all";
+      categoryButtons.forEach((button) => {
+        const isAll = button.dataset.categoryFilter === "all";
+        button.classList.toggle("is-active", isAll);
+        button.setAttribute("aria-pressed", isAll ? "true" : "false");
+      });
+      if (searchInput) searchInput.value = link.dataset.supplySearch || "";
+      visibleLimit = 24;
+      renderProducts();
     });
   });
 
