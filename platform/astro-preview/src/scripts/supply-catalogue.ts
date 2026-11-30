@@ -111,7 +111,7 @@ if (root) {
     card.classList.add(photo?.src ? "has-product-photo" : "supply-product-card--text");
 
     const label = displayName(item);
-    const reference = label.match(/Ref\\.?\\s*([A-Za-z0-9./-]+)/i)?.[1] || "";
+const reference = label.match(/Ref\.?\s*([A-Za-z0-9./-]+)/i)?.[1] || "";
     const isFamily = familyIds.has(item.id) || item.subcategory === "general" || /família|family/i.test(
       (item.name_pt || "") + " " + item.name
     );
@@ -145,6 +145,7 @@ if (root) {
     return card;
   }
 
+  function renderProducts(): void {
     if (!searchInput || !productGrid || !resultsCount || !emptyResults || !loadMoreButton) return;
 
     const locale = english ? "en" : "pt-AO";
