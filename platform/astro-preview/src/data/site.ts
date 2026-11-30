@@ -25,14 +25,14 @@ export const services: Service[] = [
   },
   {
     number: "03",
-    title: "Supply e procurement",
-    description: "Sourcing · Materiais · Consumíveis · Equipamentos",
+    title: "Fornecimento e procurement",
+    description: "Consulta ao mercado · Materiais · Consumíveis · Equipamentos",
     href: "/supply/",
     icon: "supply"
   },
   {
     number: "04",
-    title: "Business Services",
+    title: "Serviços empresariais",
     description: "Apoio administrativo · Documentação · Serviços empresariais",
     href: "/business-services/",
     icon: "business"
