@@ -209,7 +209,7 @@ assert.match(englishBlogHtml, /images\.unsplash\.com/, "English Blog must use it
 for (const [archiveHtml, languageLabel] of [[blogHtml, "Portuguese"], [englishBlogHtml, "English"]]) {
   assert.match(archiveHtml, /width="1200" height="675"/, languageLabel + " Blog archive must reserve a 16:9 image frame");
   assert.match(archiveHtml, /1920w/, languageLabel + " Blog archive must offer a large-screen responsive image source");
-  assert.match(archiveHtml, /height=675/, languageLabel + " Blog archive image URLs must use the 16:9 crop");
+  assert.match(archiveHtml, /h=675/, languageLabel + " Blog archive image URLs must use the 16:9 crop");
 }
 const editorialStyles = readFileSync(join(repoRoot, "platform/astro-preview/src/styles/global.css"), "utf8");
 assert.match(editorialStyles, /\.editorial-feature-visual img,[\\s\\S]*?aspect-ratio:16 \/ 9/, "Blog archive imagery must keep a consistent 16:9 crop");
