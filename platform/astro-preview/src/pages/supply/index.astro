@@ -52,7 +52,6 @@ const quoteUrl = (item: SupplyProduct) => {
   });
   return "/source-ao/smart-rfq/?" + params.toString();
 };
-const hasSpecificSpecification = (value?: string) => Boolean(value?.trim() && !/^General\b/i.test(value.trim()));
 const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Olá, HMATIAS. Pretendo solicitar uma cotação de fornecimento. Seguem a referência, quantidade, destino e prazo pretendido:");
 const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponent("Olá, HMATIAS. Pretendo cotar chapas metálicas perfiladas para cobertura. Quantidade, perfil, espessura, comprimento, acabamento, local de entrega e prazo:");
 ---
@@ -129,7 +128,6 @@ const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponen
                     <p class="supply-product-category">{categoryNames[item.category] || item.category}</p>
                     <h3>{item.name_pt || item.name}</h3>
                     {referenceOf(item) && <span class="supply-product-reference">REF. {referenceOf(item)}</span>}
-                    {hasSpecificSpecification(item.specification) && <p class="supply-product-spec">{item.specification}</p>}
                     <a class="supply-product-cta" href={quoteUrl(item)}>Pedir cotação <span>↗</span></a>
                   </div>
                 </article>
