@@ -262,6 +262,8 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .accessibility-report { margin-top: 44px; padding-top: 32px; border-top: 1px solid var(--hm-line); }
 .accessibility-report .button { margin-top: 10px; }
 .preview-disclaimer { padding: 11px var(--hm-gutter); color: var(--hm-text-subtle-on-dark); background: var(--hm-navy-deep); font-size: 8px; letter-spacing: .04em; text-align: center; }
+body.site-production .preview-bar,
+body.site-production .preview-disclaimer { display: none !important; }
 
 @media (max-width: 1100px) {
   .footer-main { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 38px 42px; }
