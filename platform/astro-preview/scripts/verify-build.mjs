@@ -281,10 +281,12 @@ assert.match(supplyHtml, /supply-filter-rail/, "Supply page must provide categor
 assert.match(supplyHtml, /Adicionar ao pedido/, "Supply page must allow adding a product to Smart RFQ");
 assert.match(supplyHtml, /ferramentas-diamantadas-referencias/, "Supply page must use a representative diamond-tools product image");
 assert.match(supplyHtml, /supply-source-bridge/, "Supply page must connect to SOURCE AO");
-assert.match(supplyHtml, /\\/source-ao\\/smart-rfq\\//, "Supply page must link to SOURCE AO Smart RFQ");
+assert.ok(supplyHtml.includes("/source-ao/smart-rfq/"), "Supply page must link to SOURCE AO Smart RFQ");
 assert.match(supplyHtml, /Não constitui confirmação de stock/i, "Supply page must not imply live stock availability");
 const supplyImgCount = (supplyHtml.match(/<img\\b/g) || []).length;
 const supplyImgWithAltCount = (supplyHtml.match(/<img\\b[^>]*\\balt=/g) || []).length;
+const supplyImgCount = supplyHtml.split("<img").length - 1;
+const supplyImgWithAltCount = (supplyHtml.match(/<img[^>]*alt=/g) || []).length;
 assert.equal(supplyImgWithAltCount, supplyImgCount, "Every Supply page image must have an alt attribute");
 const englishSupplyPath = join(outDir, "en", "supply", "index.html");
 assert.ok(existsSync(englishSupplyPath), "English Supply page must be generated");
@@ -298,6 +300,8 @@ assert.match(englishSupplyHtml, /Add to request/, "English Supply page must allo
 assert.match(englishSupplyHtml, /supply-source-bridge/, "English Supply page must connect to SOURCE AO");
 const englishSupplyImgCount = (englishSupplyHtml.match(/<img\\b/g) || []).length;
 const englishSupplyImgWithAltCount = (englishSupplyHtml.match(/<img\\b[^>]*\\balt=/g) || []).length;
+const englishSupplyImgCount = englishSupplyHtml.split("<img").length - 1;
+const englishSupplyImgWithAltCount = (englishSupplyHtml.match(/<img[^>]*alt=/g) || []).length;
 assert.equal(englishSupplyImgWithAltCount, englishSupplyImgCount, "Every English Supply page image must have an alt attribute");
 
 const smartRfqPath = join(outDir, "source-ao", "smart-rfq", "index.html");

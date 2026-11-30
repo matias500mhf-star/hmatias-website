@@ -8,10 +8,24 @@ import publicCatalog from "../../../../../../source-ao/data/public-catalog.json"
 import diamondPhoto from "../../../../../../images/catalogue/ferramentas-diamantadas-referencias.webp";
 import profilesPhoto from "../../../../../../images/catalogue/perfis-metalicos-estrutura.webp";
 import sheetsPhoto from "../../../../../../images/catalogue/chapas-cobertura-fornecimento.webp";
+type SupplyProduct = {
+  id: string;
+  name: string;
+  name_pt?: string;
+  category: string;
+  subcategory: string;
+  specification: string;
+  aliases?: string[];
+  keywords?: string[];
+};
+type SupplyCategory = { id: string; name_pt: string; name_en: string };
+type PublicSupplyCatalog = { items: SupplyProduct[]; taxonomy: SupplyCategory[] };
+const catalogue = publicCatalog as PublicSupplyCatalog;
 
-const categories = publicCatalog.taxonomy.map((category) => ({
+
+const categories = catalogue.taxonomy.map((category) => ({
   ...category,
-  count: publicCatalog.items.filter((item) => item.category === category.id).length
+  count: catalogue.items.filter((item) => item.category === category.id).length
 })).filter((category) => category.count > 0);
 const featuredIds = [
   "item-carbodiam-pantera-115",
@@ -23,14 +37,14 @@ const featuredIds = [
   "item-hvac",
   "item-industrial-supply"
 ];
-const featuredProducts = featuredIds.map((id) => publicCatalog.items.find((item) => item.id === id)).filter((item) => item !== undefined);
-const searchIndex = publicCatalog.items.map((item) => ({
+const featuredProducts = featuredIds.map((id) => catalogue.items.find((item) => item.id === id)).filter((item): item is SupplyProduct => item !== undefined);
+const searchIndex = catalogue.items.map((item) => ({
   id: item.id, name: item.name, name_pt: item.name_pt || item.name, category: item.category,
   subcategory: item.subcategory, specification: item.specification, aliases: item.aliases || [], keywords: item.keywords || []
 }));
 const categoryNames = Object.fromEntries(categories.map((category) => [category.id, category.name_en]));
-const referenceOf = (item) => item.name?.match(/Ref\.?\s*([A-Za-z0-9./-]+)/i)?.[1] || "";
-const quoteUrl = (item) => {
+const referenceOf = (item: SupplyProduct) => item.name?.match(/Ref\.?\s*([A-Za-z0-9./-]+)/i)?.[1] || "";
+const quoteUrl = (item: SupplyProduct) => {
   const params = new URLSearchParams({from:"supply",item:item.id,category:item.category,request:item.name,quantity:"1",unit:"un"});
   return "/en/source-ao/smart-rfq/?" + params.toString();
 };
@@ -80,11 +94,11 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Hell
     </section>
 
     <section class="supply-catalogue-section" id="catalogue" aria-labelledby="supply-catalogue-heading">
-      <div class="supply-section-heading supply-catalogue-heading"><div><p class="supply-kicker">PUBLIC CATALOGUE · HMATIAS + SOURCE AO</p><h2 id="supply-catalogue-heading">Find the right reference.</h2></div><div class="supply-catalogue-count"><strong>{publicCatalog.items.length}</strong><span>families and references<br/>in the public index</span></div></div>
+      <div class="supply-section-heading supply-catalogue-heading"><div><p class="supply-kicker">PUBLIC CATALOGUE · HMATIAS + SOURCE AO</p><h2 id="supply-catalogue-heading">Find the right reference.</h2></div><div class="supply-catalogue-count"><strong>{catalogue.items.length}</strong><span>families and references<br/>in the public index</span></div></div>
       <div class="supply-catalogue-layout">
         <aside class="supply-filter-rail" aria-label="Filter by category">
           <p>FILTER BY FAMILY</p>
-          <button type="button" class="is-active" data-category-filter="all" aria-pressed="true">All families <span>{publicCatalog.items.length}</span></button>
+          <button type="button" class="is-active" data-category-filter="all" aria-pressed="true">All families <span>{catalogue.items.length}</span></button>
           {categories.map((category) => <button type="button" data-category-filter={category.id} aria-pressed="false">{category.name_en}<span>{category.count}</span></button>)}
           <div class="supply-filter-note"><b>Can't find it?</b><span>Describe the item or send your list through Smart RFQ.</span><a href="/en/source-ao/smart-rfq/">Prepare a request ↗</a></div>
         </aside>
@@ -125,80 +139,130 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Hell
   <SiteFooter />
   <div class="preview-disclaimer">Independent technology preview. It does not replace or modify the official HMATIAS website.</div>
 </BaseLayout>
+
 <script>
-  const root = document.querySelector(".supply-premium");
-  const searchInput = document.querySelector("#supplySearchInput");
-  const searchForm = document.querySelector("#supplySearchForm");
-  const productGrid = document.querySelector("#supplyProductGrid");
-  const resultsCount = document.querySelector("#supplyResultsCount");
-  const emptyResults = document.querySelector("#supplyEmptyResults");
-  const dataNode = document.querySelector("#supplyCatalogData");
-  const publicItems = dataNode ? JSON.parse(dataNode.textContent || "[]") : [];
-  const categoryNames = Object.fromEntries([...document.querySelectorAll("[data-category-filter]")].map((button) => [button.dataset.categoryFilter, button.firstChild.textContent.trim()]));
+  type SupplySearchItem = {
+    id: string;
+    name: string;
+    name_pt?: string;
+    category: string;
+    subcategory: string;
+    specification?: string;
+    aliases?: string[];
+    keywords?: string[];
+  };
+  const root = document.querySelector<HTMLElement>(".supply-premium");
+  const searchInput = document.querySelector<HTMLInputElement>("#supplySearchInput");
+  const searchForm = document.querySelector<HTMLFormElement>("#supplySearchForm");
+  const productGrid = document.querySelector<HTMLDivElement>("#supplyProductGrid");
+  const resultsCount = document.querySelector<HTMLParagraphElement>("#supplyResultsCount");
+  const emptyResults = document.querySelector<HTMLDivElement>("#supplyEmptyResults");
+  const dataNode = document.querySelector<HTMLScriptElement>("#supplyCatalogData");
+  const publicItems: SupplySearchItem[] = dataNode ? JSON.parse(dataNode.textContent || "[]") as SupplySearchItem[] : [];
+  const categoryButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-category-filter]")];
+  const shortcutLinks = [...document.querySelectorAll<HTMLAnchorElement>("[data-category-shortcut]")];
+  const categoryNames = Object.fromEntries(categoryButtons.map((button) => [
+    button.dataset.categoryFilter || "",
+    button.firstElementChild?.textContent?.trim() || button.textContent?.trim() || ""
+  ]));
   const imageUrl = root?.dataset.diamondImage || "";
   const rfqPath = root?.dataset.rfqPath || "/en/source-ao/smart-rfq/";
   let activeCategory = "all";
 
-  function quoteHref(item) {
-    const params = new URLSearchParams({from:"supply",item:item.id,category:item.category,request:item.name,quantity:"1",unit:"un"});
+  function quoteHref(item: SupplySearchItem): string {
+    const params = new URLSearchParams({
+      from: "supply",
+      item: item.id,
+      category: item.category,
+      request: item.name,
+      quantity: "1",
+      unit: "un"
+    });
     return rfqPath + "?" + params.toString();
   }
-  function makeElement(tag, className, text) {
+
+  function makeElement<K extends keyof HTMLElementTagNameMap>(tag: K, className: string, text: string): HTMLElementTagNameMap[K] {
     const node = document.createElement(tag);
     if (className) node.className = className;
     if (text) node.textContent = text;
     return node;
   }
-  function makeCard(item) {
-    const card = makeElement("article","supply-product-card");
-    const visual = makeElement("div","supply-product-visual");
+
+  function makeCard(item: SupplySearchItem): HTMLElement {
+    const card = makeElement("article", "supply-product-card", "");
+    const visual = makeElement("div", "supply-product-visual", "");
     if (item.category === "diamond-tools" && imageUrl) {
       visual.classList.add("has-photo");
       const img = document.createElement("img");
-      img.src = imageUrl; img.alt = "Representative image of diamond tools"; img.loading = "lazy"; img.decoding = "async";
+      img.src = imageUrl;
+      img.alt = "Representative image of diamond tools";
+      img.loading = "lazy";
+      img.decoding = "async";
       visual.append(img);
-    } else visual.append(makeElement("span","supply-product-glyph",(item.category || "MAT").slice(0,3).toUpperCase()));
-    const reference = (item.name || "").match(/Ref\.?\s*([A-Za-z0-9./-]+)/i)?.[1] || "";
-    visual.append(makeElement("span","supply-product-type",item.subcategory === "general" ? "FAMILY" : "REFERENCE"));
-    const info = makeElement("div","supply-product-info");
-    info.append(makeElement("p","supply-product-category",categoryNames[item.category] || item.category));
-    info.append(makeElement("h3","",item.name));
-    if (reference) info.append(makeElement("span","supply-product-reference","REF. " + reference));
-    info.append(makeElement("p","supply-product-spec",item.specification || "Specifications and configuration to be confirmed in the request."));
-    const link = makeElement("a","supply-product-cta","Add to request ↗");
-    link.href = quoteHref(item); info.append(link);
-    card.append(visual,info);
+    } else {
+      visual.append(makeElement("span", "supply-product-glyph", (item.category || "MAT").slice(0, 3).toUpperCase()));
+    }
+    const reference = (item.name).match(/Ref\.?\s*([A-Za-z0-9./-]+)/i)?.[1] || "";
+    visual.append(makeElement("span", "supply-product-type", item.subcategory === "general" ? "FAMILY" : "REFERENCE"));
+    const info = makeElement("div", "supply-product-info", "");
+    info.append(makeElement("p", "supply-product-category", categoryNames[item.category] || item.category));
+    info.append(makeElement("h3", "", item.name));
+    if (reference) info.append(makeElement("span", "supply-product-reference", "REF. " + reference));
+    info.append(makeElement("p", "supply-product-spec", item.specification || "Specifications and configuration to be confirmed in the request."));
+    const link = makeElement("a", "supply-product-cta", "Add to request ↗");
+    link.href = quoteHref(item);
+    info.append(link);
+    card.append(visual, info);
     return card;
   }
-  function renderProducts() {
+
+  function renderProducts(): void {
+    if (!searchInput || !productGrid || !resultsCount || !emptyResults) return;
     const query = searchInput.value.trim().toLocaleLowerCase("en");
     const filtered = publicItems.filter((item) => {
       const inCategory = activeCategory === "all" || item.category === activeCategory;
-      const haystack = [item.name,item.name_pt,item.category,item.subcategory,item.specification,...(item.aliases || []),...(item.keywords || [])].join(" ").toLocaleLowerCase("en");
+      const haystack = [
+        item.name, item.name_pt, item.category, item.subcategory, item.specification,
+        ...(item.aliases || []), ...(item.keywords || [])
+      ].join(" ").toLocaleLowerCase("en");
       return inCategory && (!query || haystack.includes(query));
     });
     const defaultSet = !query && activeCategory === "all"
-      ? publicItems.filter((item) => ["item-carbodiam-pantera-115","item-carbodiam-pantera-neutre-115","item-carbodiam-crack-chaser-115","item-crown-family-carbodiam-profor","item-pipes-profiles","item-electrical-materials","item-hvac","item-industrial-supply"].includes(item.id))
-      : filtered.slice(0,24);
+      ? publicItems.filter((item) => [
+          "item-carbodiam-pantera-115", "item-carbodiam-pantera-neutre-115",
+          "item-carbodiam-crack-chaser-115", "item-crown-family-carbodiam-profor",
+          "item-pipes-profiles", "item-electrical-materials", "item-hvac", "item-industrial-supply"
+        ].includes(item.id))
+      : filtered.slice(0, 24);
     productGrid.replaceChildren(...defaultSet.map(makeCard));
-    resultsCount.textContent = query || activeCategory !== "all" ? filtered.length + " result(s) found" : "Featured references";
+    resultsCount.textContent = query || activeCategory !== "all"
+      ? filtered.length + " result(s) found"
+      : "Featured references";
     emptyResults.hidden = defaultSet.length > 0;
     productGrid.hidden = defaultSet.length === 0;
   }
-  searchInput?.addEventListener("input",renderProducts);
-  searchForm?.addEventListener("submit",(event)=>{event.preventDefault();renderProducts();document.querySelector("#catalogue")?.scrollIntoView({behavior:"smooth",block:"start"});});
-  document.querySelectorAll("[data-category-filter]").forEach((button)=>{
-    button.addEventListener("click",()=>{
-      activeCategory=button.dataset.categoryFilter || "all";
-      document.querySelectorAll("[data-category-filter]").forEach((candidate)=>{candidate.classList.toggle("is-active",candidate===button);candidate.setAttribute("aria-pressed",candidate===button?"true":"false");});
+
+  searchInput?.addEventListener("input", renderProducts);
+  searchForm?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    renderProducts();
+    document.querySelector("#catalogue")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  });
+  categoryButtons.forEach((button) => {
+    button.addEventListener("click", () => {
+      activeCategory = button.dataset.categoryFilter || "all";
+      categoryButtons.forEach((candidate) => {
+        candidate.classList.toggle("is-active", candidate === button);
+        candidate.setAttribute("aria-pressed", candidate === button ? "true" : "false");
+      });
       renderProducts();
     });
   });
-  document.querySelectorAll("[data-category-shortcut]").forEach((link)=>{
-    link.addEventListener("click",()=>{
-      const id=link.dataset.categoryShortcut;
-      const target=[...document.querySelectorAll("[data-category-filter]")].find((button)=>button.dataset.categoryFilter===id);
-      if(target) target.click();
+  shortcutLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      const id = link.dataset.categoryShortcut;
+      const target = categoryButtons.find((button) => button.dataset.categoryFilter === id);
+      target?.click();
     });
   });
   renderProducts();
