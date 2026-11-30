@@ -273,6 +273,7 @@ assert.equal(facilitiesImgWithAltCount, facilitiesImgCount, "Every Facilities pa
 const supplyPath = join(outDir, "supply", "index.html");
 assert.ok(existsSync(supplyPath), "Supply page must be generated");
 const supplyHtml = readFileSync(supplyPath, "utf8");
+assert.match(supplyHtml, /Materiais e equipamentos para construir, manter e operar\./, "Portuguese Supply H1 must state the operational outcome");
 assert.match(supplyHtml, /Consulte o índice e peça uma cotação\./, "Portuguese Supply page must use the product index and quotation heading");
 assert.match(supplyHtml, /supplySearchInput/, "Supply page must provide product and reference search");
 assert.match(supplyHtml, /supplyCatalogData/, "Supply page must embed the public SOURCE AO catalogue index");
@@ -521,7 +522,7 @@ const englishRoutes = [
   ["en/office-remodelling", /Office and commercial premises remodelling/, /Proposal after site assessment/],
   ["en/facilities", /Facilities and/, /Building maintenance/],
   ["en/clean", /HMATIAS Clean/, /Prepare a multi-item request/],
-  ["en/supply", /Products and solutions for your operations/, /Price and availability confirmed per request/i],
+  ["en/supply", /Materials and equipment to build, maintain and operate\./, /Price, availability, origin, lead time and logistics are confirmed before each proposal/i],
   ["en/business-services", /Administrative,/, /Professional CV structuring/],
   ["en/works-catalogue", /Works, interventions/, /Pavilions with metal roofing/],
   ["en/blog", /Practical Guides/, /FEATURED/],
