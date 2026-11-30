@@ -297,7 +297,7 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
       const brokenImages = await page.locator("img").evaluateAll(async (images) => {
         const results = await Promise.all(images.map(async (image) => {
           image.loading = "eager";
-          if (!image.complete) {
+          if (!image.complete || image.naturalWidth === 0) {
             await new Promise((resolve) => {
               const timeout = window.setTimeout(resolve, 5000);
               const finish = () => { window.clearTimeout(timeout); resolve(null); };
