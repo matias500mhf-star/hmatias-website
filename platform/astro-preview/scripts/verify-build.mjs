@@ -520,7 +520,7 @@ const englishRoutes = [
   ["en/office-remodelling", /Office and commercial premises remodelling/, /Proposal after site assessment/],
   ["en/facilities", /Facilities and/, /Building maintenance/],
   ["en/clean", /HMATIAS Clean/, /Prepare a multi-item request/],
-  ["en/supply", /Procurement and/, /Availability is checked for each request/i],
+  ["en/supply", /Products and solutions for your operations/, /Price and availability confirmed per request/i],
   ["en/business-services", /Administrative,/, /Professional CV structuring/],
   ["en/works-catalogue", /Works, interventions/, /Pavilions with metal roofing/],
   ["en/blog", /Practical Guides/, /FEATURED/],
