@@ -283,8 +283,6 @@ assert.match(supplyHtml, /ferramentas-diamantadas-referencias/, "Supply page mus
 assert.match(supplyHtml, /supply-source-bridge/, "Supply page must connect to SOURCE AO");
 assert.ok(supplyHtml.includes("/source-ao/smart-rfq/"), "Supply page must link to SOURCE AO Smart RFQ");
 assert.match(supplyHtml, /Não constitui confirmação de stock/i, "Supply page must not imply live stock availability");
-const supplyImgCount = (supplyHtml.match(/<img\\b/g) || []).length;
-const supplyImgWithAltCount = (supplyHtml.match(/<img\\b[^>]*\\balt=/g) || []).length;
 const supplyImgCount = supplyHtml.split("<img").length - 1;
 const supplyImgWithAltCount = (supplyHtml.match(/<img[^>]*alt=/g) || []).length;
 assert.equal(supplyImgWithAltCount, supplyImgCount, "Every Supply page image must have an alt attribute");
@@ -298,8 +296,6 @@ assert.match(englishSupplyHtml, /item-carbodiam-pantera-115/, "English Supply pa
 assert.match(englishSupplyHtml, /supply-filter-rail/, "English Supply page must provide category filters");
 assert.match(englishSupplyHtml, /Add to request/, "English Supply page must allow adding a product to Smart RFQ");
 assert.match(englishSupplyHtml, /supply-source-bridge/, "English Supply page must connect to SOURCE AO");
-const englishSupplyImgCount = (englishSupplyHtml.match(/<img\\b/g) || []).length;
-const englishSupplyImgWithAltCount = (englishSupplyHtml.match(/<img\\b[^>]*\\balt=/g) || []).length;
 const englishSupplyImgCount = englishSupplyHtml.split("<img").length - 1;
 const englishSupplyImgWithAltCount = (englishSupplyHtml.match(/<img[^>]*alt=/g) || []).length;
 assert.equal(englishSupplyImgWithAltCount, englishSupplyImgCount, "Every English Supply page image must have an alt attribute");
