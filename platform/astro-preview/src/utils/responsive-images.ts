@@ -21,7 +21,7 @@ export function responsiveImageUrl(
 }
 
 export function responsiveImageSrcset(source: string, aspectRatio: number = 4 / 3): string {
-  return [480, 768, 1024, 1440]
+  return [480, 768, 1024, 1440, 1920]
     .map((width) => `${responsiveImageUrl(source, width, aspectRatio)} ${width}w`)
     .join(", ");
 }
