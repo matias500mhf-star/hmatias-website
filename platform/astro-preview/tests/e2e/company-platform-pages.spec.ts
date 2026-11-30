@@ -447,7 +447,7 @@ test.describe("HMATIAS company and platform pages", () => {
       },
       {
         route: "/en/supply/",
-        productName: /Diamond tools/,
+        productName: /Diamond cutting, drilling and grinding tools/,
         diamondPdf: "/catalogos/hmatias-diamond-tools-2026.pdf",
         diamondLabel: "Diamond tools",
         ppeLabel: /PPE and workwear/,

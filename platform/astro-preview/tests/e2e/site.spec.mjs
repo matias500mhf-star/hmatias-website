@@ -294,9 +294,17 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
       );
       expect(missingAlt, `Imagens sem texto alternativo em ${route}`).toEqual([]);
 
-      await page.locator("img").evaluateAll((images) => images.forEach((image) => { image.loading = "eager"; }));
       const brokenImages = await page.locator("img").evaluateAll(async (images) => {
         const results = await Promise.all(images.map(async (image) => {
+          image.loading = "eager";
+          if (!image.complete) {
+            await new Promise((resolve) => {
+              const timeout = window.setTimeout(resolve, 5000);
+              const finish = () => { window.clearTimeout(timeout); resolve(null); };
+              image.addEventListener("load", finish, { once: true });
+              image.addEventListener("error", finish, { once: true });
+            });
+          }
           try { await image.decode(); return null; }
           catch { return image.currentSrc || image.src || "(imagem sem origem)"; }
         }));

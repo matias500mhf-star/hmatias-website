@@ -1,5 +1,6 @@
 ---
 import { Picture } from "astro:assets";
+import sourceLogo from "../../../../../images/source-ao-logo.svg";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
@@ -190,7 +191,7 @@ const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponen
     </section>
 
     <section class="supply-source-bridge" aria-labelledby="supply-source-heading">
-      <div class="supply-source-logo"><img src="/images/source-ao-logo.svg" width="190" height="90" alt="SOURCE AO"/></div>
+      <div class="supply-source-logo"><img src={sourceLogo.src} width="190" height="90" alt="SOURCE AO"/></div>
       <div class="supply-source-copy"><p class="supply-kicker">PESQUISA E PEDIDOS ESTRUTURADOS</p><h2 id="supply-source-heading">A referência não está no índice?</h2><p>Use o SOURCE AO Smart RFQ para descrever o artigo, indicar requisitos técnicos, quantidades, destino e prazo num único pedido.</p></div>
       <div class="supply-source-actions"><a class="supply-source-button" href={company.sourceAoUrl}>Explorar SOURCE AO ↗</a><a href="/source-ao/smart-rfq/">Preparar Smart RFQ</a><a href="/source-ao/radar/">Consultar Radar</a></div>
     </section>

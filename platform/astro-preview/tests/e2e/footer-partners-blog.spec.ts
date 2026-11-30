@@ -232,7 +232,8 @@ for (const homepage of homepageRoutes) {
     const supplyLink = operations.getByRole("link", { name: supplyLabel, exact: true });
     await expect(supplyLink).toBeVisible();
     await expect(supplyLink).toHaveAttribute("href", homepage.language === "en" ? "/en/supply/" : "/supply/");
-    await expect(operations.getByRole("link", { name: "Business Services" })).toBeVisible();
+    const businessLabel = homepage.language === "en" ? "Business Services" : "Serviços empresariais";
+    await expect(operations.getByRole("link", { name: businessLabel, exact: true })).toBeVisible();
     await expect(operations.locator(".footer-subnav").getByRole("link", { name: /Works catalogue|Catálogo de Obras/ }))
       .toHaveAttribute("href", homepage.language === "en" ? "/en/works-catalogue/" : "/catalogo-obras/");
     await expect(operations.locator(".footer-subnav").getByRole("link", { name: /Projects in development|Projetos em desenvolvimento/ }))
