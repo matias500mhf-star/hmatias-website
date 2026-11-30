@@ -1,216 +1,344 @@
 ---
-import { Image, Picture } from "astro:assets";
+import { Picture } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
 import { company } from "../../data/site";
-import heroPhoto from "../../../../../images/catalogue/chapas-cobertura-fornecimento.webp";
-import metalProfiles from "../../../../../images/catalogue/perfis-metalicos-estrutura.webp";
-import logisticsPhoto from "../../../../../images/catalogue/logistica-estrutura-metalica.webp";
-import sourceAoLogo from "../../../../../images/source-ao-logo.svg";
+import publicCatalog from "../../../../../source-ao/data/public-catalog.json";
+import diamondPhoto from "../../../../../images/catalogue/ferramentas-diamantadas-referencias.webp";
+import profilesPhoto from "../../../../../images/catalogue/perfis-metalicos-estrutura.webp";
+import sheetsPhoto from "../../../../../images/catalogue/chapas-cobertura-fornecimento.webp";
 
-const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent(
-  "Olá, HMATIAS. Pretendo solicitar uma cotação de fornecimento. Seguem a especificação, quantidade, destino e prazo pretendido:"
-);
+const categories = publicCatalog.taxonomy.map((category) => ({
+  ...category,
+  count: publicCatalog.items.filter((item) => item.category === category.id).length
+})).filter((category) => category.count > 0);
+const featuredIds = [
+  "item-carbodiam-pantera-115",
+  "item-carbodiam-pantera-neutre-115",
+  "item-carbodiam-crack-chaser-115",
+  "item-crown-family-carbodiam-profor",
+  "item-pipes-profiles",
+  "item-electrical-materials",
+  "item-hvac",
+  "item-industrial-supply"
+];
+const featuredProducts = featuredIds.map((id) => publicCatalog.items.find((item) => item.id === id)).filter((item) => item !== undefined);
+const searchIndex = publicCatalog.items.map((item) => ({
+  id: item.id,
+  name: item.name,
+  name_pt: item.name_pt || item.name,
+  category: item.category,
+  subcategory: item.subcategory,
+  specification: item.specification,
+  aliases: item.aliases || [],
+  keywords: item.keywords || []
+}));
+const categoryNames = Object.fromEntries(categories.map((category) => [category.id, category.name_pt]));
+const referenceOf = (item) => item.name_pt?.match(/Ref\.?\s*([A-Za-z0-9./-]+)/i)?.[1] || "";
+const quoteUrl = (item) => {
+  const params = new URLSearchParams({
+    from: "supply",
+    item: item.id,
+    category: item.category,
+    request: item.name_pt || item.name,
+    quantity: "1",
+    unit: "un"
+  });
+  return "/source-ao/smart-rfq/?" + params.toString();
+};
+const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Olá, HMATIAS. Pretendo solicitar uma cotação de fornecimento. Seguem a referência, quantidade, destino e prazo pretendido:");
 ---
 <BaseLayout
-  title="Supply | Procurement e Fornecimento Empresarial"
-  description="Fornecimento empresarial e procurement em Angola. Consumíveis diamantados, fardamento, EPI, materiais e equipamentos mediante consulta e confirmação."
+  title="Supply | Catálogo de produtos e procurement HMATIAS"
+  description="Catálogo público HMATIAS de produtos, famílias e referências para construção, manutenção e operações empresariais. Pesquisa e pedidos de cotação integrados com SOURCE AO."
 >
-  <div class="preview-bar"><span><i aria-hidden="true"></i> SUPPLY</span><span>PROCUREMENT · SOURCING · FORNECIMENTO</span></div>
+  <div class="preview-bar"><span><i aria-hidden="true"></i> SUPPLY</span><span>CATÁLOGO · PROCUREMENT · FORNECIMENTO</span></div>
   <SiteHeader />
-  <main class="supply-page">
-    <section class="construction-hero supply-hero" id="inicio" aria-labelledby="pages-supply-index-section-1-heading">
-      <div class="construction-hero-copy">
-        <nav class="construction-breadcrumb" aria-label="Navegação estrutural"><a href="/">Início</a><span aria-hidden="true">/</span><span>Supply</span></nav>
-        <p class="eyebrow"><span class="eyebrow-line"></span> SUPPLY · PROCUREMENT</p>
-        <h1 id="pages-supply-index-section-1-heading">Fornecimento<br /><em>com critério.</em></h1>
-        <p class="hero-lead">Identificamos soluções de fornecimento a partir da especificação do cliente, consultamos o mercado e verificamos as condições comerciais antes de apresentar uma proposta.</p>
-        <div class="hero-actions"><a class="button button-light" href="#pedido">Solicitar cotação <span aria-hidden="true">↓</span></a><a class="text-link text-link-light" href={company.sourceAoUrl}>SOURCE AO <span aria-hidden="true">↗</span></a></div>
-        <div class="hero-meta"><span>Materiais de construção · Consumíveis · EPI e fardamento · Equipamentos</span><span>Angola · consultas regionais quando aplicável</span></div>
+  <main class="supply-premium" data-rfq-path="/source-ao/smart-rfq/" data-diamond-image={diamondPhoto.src}>
+    <section class="supply-premium-hero" aria-labelledby="supply-main-heading">
+      <div class="supply-premium-hero-copy">
+        <nav class="supply-breadcrumb" aria-label="Navegação estrutural"><a href="/">Início</a><span>/</span><span>Supply</span></nav>
+        <p class="supply-eyebrow"><span></span> HMATIAS SUPPLY · PROCUREMENT</p>
+        <h1 id="supply-main-heading">Catálogo de produtos e soluções para as suas operações.</h1>
+        <p class="supply-hero-lead">Materiais, equipamentos e consumíveis para construção, manutenção e operações empresariais em Angola.</p>
+        <form class="supply-search" id="supplySearchForm" role="search">
+          <label class="visually-hidden" for="supplySearchInput">Pesquisar produto, marca ou referência</label>
+          <span aria-hidden="true">⌕</span>
+          <input id="supplySearchInput" type="search" autocomplete="off" placeholder="Pesquisar produto, marca, referência ou aplicação..." />
+          <button type="submit">Pesquisar</button>
+        </form>
+        <div class="supply-hero-proof">
+          <span><b>01</b> Catálogos e fichas técnicas</span>
+          <span><b>02</b> Famílias e referências</span>
+          <span><b>03</b> Cotação por pedido · Smart RFQ</span>
+        </div>
       </div>
-      <figure class="construction-hero-image supply-hero-image">
-        <Picture src={heroPhoto} alt="Chapas perfiladas documentadas para consultas de fornecimento" widths={[640,960,1280]} sizes="(max-width:900px) 100vw,48vw" formats={["avif", "webp"]} fallbackFormat="jpg" quality={84} loading="eager" fetchpriority="high" decoding="async" />
-        <figcaption><span>01</span> REGISTO DE MATERIAL · HMATIAS</figcaption>
+      <figure class="supply-premium-hero-image">
+        <Picture src={diamondPhoto} alt="Discos diamantados e coroas de perfuração apresentados como imagem representativa da família de ferramentas diamantadas" widths={[640]} sizes="(max-width: 800px) 100vw, 48vw" formats={["webp"]} quality={82} loading="eager" decoding="async" />
+        <figcaption>IMAGEM REPRESENTATIVA · FERRAMENTAS DIAMANTADAS</figcaption>
       </figure>
     </section>
 
-    <section class="construction-intro section-pad supply-intro" aria-labelledby="pages-supply-index-section-2-heading">
-      <div class="section-kicker">01 / MODELO DE FORNECIMENTO</div>
-      <div class="construction-intro-content">
-        <h2 id="pages-supply-index-section-2-heading">Da especificação<br /><em>à proposta.</em></h2>
-        <div class="construction-intro-copy"><p>A disponibilidade de cada artigo é confirmada por pedido. As consultas de procurement e fornecimento são avaliadas por referência, quantidade, aplicação, destino e prazo. Preço, documentação e logística são confirmados antes da proposta.</p></div>
+    <section class="supply-category-section" aria-labelledby="supply-categories-heading">
+      <div class="supply-section-heading">
+        <div><p class="supply-kicker">NAVEGAR POR FAMÍLIA</p><h2 id="supply-categories-heading">Áreas de fornecimento</h2></div>
+        <p>Comece pela família de produto ou pesquise directamente uma referência técnica.</p>
+      </div>
+      <div class="supply-category-tiles">
+        <a class="supply-category-tile supply-category-tile-photo" href="#catalogo" data-category-shortcut="diamond-tools">
+          <Picture src={diamondPhoto} alt="Discos de corte diamantados e coroas" widths={[360,640]} sizes="(max-width:700px) 100vw, 25vw" formats={["webp"]} quality={78} loading="lazy" decoding="async"/>
+          <span class="supply-tile-label"><b>Ferramentas diamantadas</b><small>Discos · coroas · corte · perfuração</small></span>
+          <span class="supply-tile-arrow">↗</span>
+        </a>
+        <a class="supply-category-tile supply-category-tile-photo" href="#catalogo" data-category-shortcut="construction">
+          <Picture src={profilesPhoto} alt="Perfis metálicos para aplicações de construção" widths={[360,640]} sizes="(max-width:700px) 100vw, 25vw" formats={["avif","webp"]} quality={78} loading="lazy" decoding="async"/>
+          <span class="supply-tile-label"><b>Materiais e perfis</b><small>Tubos · perfis · chapas · construção</small></span>
+          <span class="supply-tile-arrow">↗</span>
+        </a>
+        <a class="supply-category-tile supply-category-tile-photo" href="#catalogo" data-category-shortcut="industrial-supply">
+          <Picture src={sheetsPhoto} alt="Chapas metálicas perfiladas para cobertura" widths={[360,640]} sizes="(max-width:700px) 100vw, 25vw" formats={["avif","webp"]} quality={78} loading="lazy" decoding="async"/>
+          <span class="supply-tile-label"><b>Fornecimento industrial</b><small>Materiais · consumíveis · aplicações técnicas</small></span>
+          <span class="supply-tile-arrow">↗</span>
+        </a>
+        <a class="supply-category-tile supply-category-tile-text" href="#catalogo" data-category-shortcut="hvac-electrical">
+          <span class="supply-tile-index">04</span><span class="supply-tile-label"><b>Climatização e elétrica</b><small>Equipamentos · cabos · instalação</small></span><span class="supply-tile-arrow">↗</span>
+        </a>
+        <a class="supply-category-tile supply-category-tile-text" href="#catalogo" data-category-shortcut="tools-equipment">
+          <span class="supply-tile-index">05</span><span class="supply-tile-label"><b>Ferramentas e equipamentos</b><small>Máquinas · ferramentas · acessórios</small></span><span class="supply-tile-arrow">↗</span>
+        </a>
       </div>
     </section>
 
-
-    <section class="supply-categories section-pad" id="categorias" aria-labelledby="pages-supply-index-section-3-heading">
-      <div class="section-heading">
-        <div><div class="section-kicker">02 / CATEGORIAS DE FORNECIMENTO</div><h2 id="pages-supply-index-section-3-heading">O pedido começa<br /><em>pela especificação.</em></h2></div>
-        <p>Consultamos o mercado de acordo com a aplicação, os requisitos técnicos, a quantidade e o destino indicado pelo cliente.</p>
+    <section class="supply-catalogue-section" id="catalogo" aria-labelledby="supply-catalogue-heading">
+      <div class="supply-section-heading supply-catalogue-heading">
+        <div><p class="supply-kicker">CATÁLOGO PÚBLICO HMATIAS + SOURCE AO</p><h2 id="supply-catalogue-heading">Encontre a referência certa.</h2></div>
+        <div class="supply-catalogue-count"><strong>{publicCatalog.items.length}</strong><span>famílias e referências<br/>no índice público</span></div>
       </div>
-      <div class="supply-category-grid">
-        <article class="supply-category-card"><span>01</span><h3>Materiais de construção</h3><p>Perfis, chapas, elementos metálicos e outros materiais identificados por referência, dimensão e aplicação.</p></article>
-        <article class="supply-category-card"><span>02</span><h3>Consumíveis industriais</h3><p>Discos diamantados, coroas de perfuração e consumíveis técnicos sujeitos a consulta por marca e especificação.</p></article>
-        <article class="supply-category-card"><span>03</span><h3>EPI e fardamento</h3><p>Equipamentos de proteção individual e vestuário profissional, com verificação de tamanhos, normas e documentação exigida.</p></article>
-        <article class="supply-category-card"><span>04</span><h3>Equipamentos e ferramentas</h3><p>Equipamentos e ferramentas avaliados conforme requisitos técnicos, disponibilidade, condições comerciais e logística.</p></article>
-        <article class="supply-category-card"><span>05</span><h3>Lubrificantes e fluidos técnicos</h3><p>Gamas de lubrificação para aplicações automóveis e industriais, consultadas por marca, tipo, viscosidade, embalagem e documentação técnica.</p></article>
+      <div class="supply-catalogue-layout">
+        <aside class="supply-filter-rail" aria-label="Filtrar por categoria">
+          <p>FILTRAR POR FAMÍLIA</p>
+          <button type="button" class="is-active" data-category-filter="all" aria-pressed="true">Todas as famílias <span>{publicCatalog.items.length}</span></button>
+          {categories.map((category) => <button type="button" data-category-filter={category.id} aria-pressed="false">{category.name_pt}<span>{category.count}</span></button>)}
+          <div class="supply-filter-note"><b>Não encontrou?</b><span>Descreva o artigo ou envie a sua lista através do Smart RFQ.</span><a href="/source-ao/smart-rfq/">Preparar pedido ↗</a></div>
+        </aside>
+        <div class="supply-products-area">
+          <div class="supply-results-toolbar"><p id="supplyResultsCount" role="status">Referências em destaque</p><span>Preço e disponibilidade confirmados por pedido</span></div>
+          <div class="supply-product-grid" id="supplyProductGrid">
+            {featuredProducts.map((item) => <article class="supply-product-card">
+              <div class:list={["supply-product-visual", item.category === "diamond-tools" ? "has-photo" : ""]}>
+                {item.category === "diamond-tools" ? <Picture src={diamondPhoto} alt="Imagem representativa de ferramentas diamantadas" widths={[320]} sizes="(max-width:700px) 100vw, 18vw" formats={["webp"]} quality={75} loading="lazy" decoding="async"/> : <span class="supply-product-glyph">{item.category === "construction" ? "MAT" : item.category === "hvac-electrical" ? "ELE" : item.category === "tools-equipment" ? "EQP" : "IND"}</span>}
+                <span class="supply-product-type">{item.subcategory === "general" ? "FAMÍLIA" : "REFERÊNCIA"}</span>
+              </div>
+              <div class="supply-product-info">
+                <p class="supply-product-category">{categoryNames[item.category] || item.category}</p>
+                <h3>{item.name_pt || item.name}</h3>
+                {referenceOf(item) && <span class="supply-product-reference">REF. {referenceOf(item)}</span>}
+                <p class="supply-product-spec">{item.specification}</p>
+                <a class="supply-product-cta" href={quoteUrl(item)}>Adicionar ao pedido <span>↗</span></a>
+              </div>
+            </article>)}
+          </div>
+          <div class="supply-empty-results" id="supplyEmptyResults" hidden>
+            <b>Não encontrámos essa referência.</b>
+            <span>Experimente outra palavra ou envie uma descrição através do SOURCE AO.</span>
+            <a href="/source-ao/smart-rfq/">Preparar Smart RFQ ↗</a>
+          </div>
+          <p class="supply-index-note">O índice apresenta famílias e referências públicas. Não constitui confirmação de stock, preço, origem ou prazo de entrega.</p>
+        </div>
       </div>
-      <div class="specialist-inline-links">
-        <a href="/fornecimento-de-epi-e-fardamento/">Página especializada: EPI e fardamento ↗</a>
-      </div>
+      <script type="application/json" id="supplyCatalogData" set:html={JSON.stringify(searchIndex)}></script>
     </section>
-    <section class="supply-catalogue-library section-pad" id="catalogos" aria-labelledby="supply-catalogue-heading">
-      <div class="section-heading">
-        <div><div class="section-kicker">03 / CATÁLOGOS DE PRODUTOS</div><h2 id="supply-catalogue-heading">Referências claras.<br /><em>Pedidos bem definidos.</em></h2></div>
-        <p>Consulte as famílias de produto e abra os documentos técnicos disponíveis. Quando a referência não estiver identificada, o SOURCE AO ajuda a estruturar o pedido de pesquisa e cotação.</p>
+
+    <section class="supply-documents-section" aria-labelledby="supply-documents-heading">
+      <div class="supply-section-heading">
+        <div><p class="supply-kicker">DOCUMENTAÇÃO DISPONÍVEL</p><h2 id="supply-documents-heading">Catálogos e documentos técnicos</h2></div>
+        <p>Consulte o documento completo antes de preparar o pedido. As versões são identificadas pelo idioma e pela origem editorial.</p>
       </div>
-      <div class="supply-catalogue-grid">
-        <article class="supply-catalogue-card">
-          <div class="supply-catalogue-cover supply-catalogue-cover-diamond" role="img" aria-label="Capa gráfica ilustrativa de ferramentas diamantadas, discos de corte e coroas de perfuração">
-            <span class="supply-cover-index">CATÁLOGO TÉCNICO · 01</span>
-            <svg class="supply-cover-art supply-cover-art-diamond" viewBox="0 0 560 240" aria-hidden="true" focusable="false">
-              <circle cx="184" cy="126" r="93" fill="none" stroke="#d6e4ef" stroke-width="20"/>
-              <circle cx="184" cy="126" r="66" fill="none" stroke="#7794aa" stroke-width="3"/>
-              <circle cx="184" cy="126" r="15" fill="#d6e4ef"/>
-              <circle cx="375" cy="142" r="70" fill="none" stroke="#9cb0bf" stroke-width="16"/>
-              <circle cx="375" cy="142" r="43" fill="none" stroke="#d6e4ef" stroke-width="3"/>
-              <path d="M184 15v18m0 186v18M73 126h18m186 0h18M106 48l13 13m130 130 13 13m-156-1 13-13m130-130 13-13" stroke="#d6e4ef" stroke-width="7" stroke-linecap="round"/>
-              <path d="M330 66h90v18h-90zM341 84h68v94h-68z" fill="#183d59" stroke="#b9cbd8" stroke-width="3"/>
-              <path d="M341 178h68l-8 20h-52z" fill="#d6e4ef"/>
-            </svg>
-            <span class="supply-cover-caption">CORTE · PERFURAÇÃO · DESBASTE</span>
+      <div class="supply-document-grid">
+        <article class="supply-document-card">
+          <div class="supply-document-cover supply-document-cover-photo">
+            <Picture src={diamondPhoto} alt="Discos e coroas diamantadas" widths={[480]} sizes="(max-width:700px) 100vw, 28vw" formats={["webp"]} quality={78} loading="lazy" decoding="async"/>
+            <span>HMATIAS · CATÁLOGO TÉCNICO</span>
           </div>
-          <div class="supply-catalogue-card-body">
-            <div class="supply-catalogue-card-top"><span>DOCUMENTO HMATIAS</span><span>PDF · PT</span></div>
-            <h3>Ferramentas diamantadas</h3>
-            <p>Discos de corte, coroas de perfuração e soluções de desbaste e polimento, organizados por famílias e referências técnicas.</p>
-            <ul><li>Corte de betão, asfalto, pedra e cerâmica</li><li>Perfuração e carotagem</li><li>Diâmetros e interfaces por referência</li></ul>
-            <a class="button button-dark" href="/catalogos/hmatias-ferramentas-diamantadas-2026.pdf" target="_blank" rel="noopener noreferrer">Abrir catálogo PDF <span aria-hidden="true">↗</span></a>
-            <small>Imagem gráfica de enquadramento; confirme a referência, compatibilidade, disponibilidade e prazo antes da encomenda.</small>
-          </div>
+          <div class="supply-document-info"><div><span>PDF · PORTUGUÊS · 2026</span><h3>Ferramentas diamantadas</h3><p>Discos, coroas e soluções de corte, perfuração e desbaste.</p></div><a href="/catalogos/hmatias-ferramentas-diamantadas-2026.pdf" target="_blank" rel="noopener noreferrer">Consultar PDF ↗</a></div>
         </article>
-        <article class="supply-catalogue-card">
-          <div class="supply-catalogue-cover supply-catalogue-cover-ppe" role="img" aria-label="Capa gráfica ilustrativa de equipamentos de proteção individual e fardamento">
-            <span class="supply-cover-index">CATÁLOGO DE PARCEIRO · 02</span>
-            <svg class="supply-cover-art supply-cover-art-ppe" viewBox="0 0 560 240" aria-hidden="true" focusable="false">
-              <path d="M148 151c0-56 36-95 89-95s89 39 89 95v16H148z" fill="#e8b84c" stroke="#f8e3a5" stroke-width="5"/>
-              <path d="M125 164h224v17c0 12-10 22-22 22H147c-12 0-22-10-22-22z" fill="#d69a2f" stroke="#f8e3a5" stroke-width="5"/>
-              <path d="M237 57v-22m-43 25 6-20m80 20-6-20" stroke="#f8e3a5" stroke-width="7" stroke-linecap="round"/>
-              <path d="M385 83h88v56h-88z" fill="none" stroke="#d6e4ef" stroke-width="7"/>
-              <path d="M385 111h88M429 83v56" stroke="#7794aa" stroke-width="4"/>
-              <path d="M388 175c14-22 34-28 52-19l35 18-20 40-57-7z" fill="#d6e4ef" stroke="#f6fbff" stroke-width="4"/>
-              <path d="M386 181l-22-12-18 31 39 14m67-16 22-10 13 20-28 18" fill="none" stroke="#f6fbff" stroke-width="8" stroke-linecap="round"/>
-              <path d="M111 215h365" stroke="#7590a3" stroke-width="2"/>
-            </svg>
-            <span class="supply-cover-caption">PROTECÇÃO · SEGURANÇA · FARDAMENTO</span>
+        <article class="supply-document-card">
+          <div class="supply-document-cover supply-document-cover-pdf">
+            <span class="supply-pdf-mark">PDF</span><span>CATÁLOGO DE PARCEIRO</span><b>EPI<br/> & FARDAMENTO</b><small>PROTECÇÃO · SEGURANÇA · VESTUÁRIO</small>
           </div>
-          <div class="supply-catalogue-card-body">
-            <div class="supply-catalogue-card-top"><span>CATÁLOGO DE PARCEIRO · ADY-FERRAZ</span><span>PDF · EPI</span></div>
-            <h3>EPI e fardamento</h3>
-            <p>Seleção de equipamentos de protecção individual e artigos de segurança para consultas empresariais, com validação das características exigidas.</p>
-            <ul><li>Equipamentos de protecção individual</li><li>Artigos de segurança e protecção</li><li>Referências, tamanhos e especificações</li></ul>
-            <a class="button button-dark" href="/catalogos/ady-ferraz-catalogo-epi.pdf" target="_blank" rel="noopener noreferrer">Abrir catálogo PDF <span aria-hidden="true">↗</span></a>
-            <small>Capa gráfica de enquadramento; as fotografias e especificações válidas são as constantes do documento do parceiro.</small>
-          </div>
+          <div class="supply-document-info"><div><span>PDF · EPI</span><h3>EPI e fardamento</h3><p>Documento de parceiro com fotografias e especificações dos artigos.</p></div><a href="/catalogos/ady-ferraz-catalogo-epi.pdf" target="_blank" rel="noopener noreferrer">Consultar PDF ↗</a></div>
         </article>
       </div>
-      <div class="supply-source-ao-bridge" aria-labelledby="supply-source-ao-heading">
-        <div class="supply-source-ao-brand"><Image class="supply-source-ao-logo" src={sourceAoLogo} alt="SOURCE AO" width={190} height={90} /></div>
-        <div class="supply-source-ao-copy"><p class="section-kicker">DA CONSULTA À COTAÇÃO</p><h3 id="supply-source-ao-heading">Não encontrou a referência?</h3><p>A Supply apresenta famílias de produto e documentos disponíveis. O SOURCE AO amplia a pesquisa, permite consultar oportunidades e encaminhar um Smart RFQ estruturado para análise comercial da HMATIAS.</p></div>
-        <div class="supply-source-ao-actions"><a class="button button-dark" href="/source-ao/">Explorar SOURCE AO <span aria-hidden="true">↗</span></a><a class="supply-source-ao-text-link" href="/source-ao/smart-rfq/">Preparar Smart RFQ</a><a class="supply-source-ao-text-link" href="/source-ao/radar/">Ver Radar de Oportunidades</a></div>
-      </div>
-      <ol class="supply-source-ao-flow" aria-label="Percurso de consulta e cotação">
-        <li><span>01</span><strong>Identificar</strong><small>Escolher a família de produto ou a referência.</small></li>
-        <li><span>02</span><strong>Consultar</strong><small>Pesquisar ou preparar um Smart RFQ no SOURCE AO.</small></li>
-        <li><span>03</span><strong>Confirmar</strong><small>Validar preço, disponibilidade, documentação, prazo e logística.</small></li>
-      </ol>
-      <div class="supply-catalogue-principles">
-        <p class="section-kicker">CRITÉRIO DE PUBLICAÇÃO</p>
-        <p>Os catálogos identificam famílias e referências sem divulgar fornecedores, canais de aquisição, contactos comerciais de terceiros, preços de compra ou condições internas. Uma referência publicada não significa stock confirmado.</p>
-        <p>Preço, disponibilidade, compatibilidade, documentação e logística são confirmados para cada pedido antes da proposta comercial.</p>
-      </div>
     </section>
 
-    <section class="supply-evidence section-pad" id="materiais" aria-labelledby="pages-supply-index-section-4-heading">
-      <div class="portfolio-top">
-        <div><div class="section-kicker">04 / REGISTOS DE FORNECIMENTO</div><h2 id="pages-supply-index-section-4-heading">Materiais e logística<br /><em>em contexto.</em></h2></div>
-        <p>Registos visuais existentes da atividade HMATIAS. Não representam confirmação de stock ou disponibilidade actual.</p>
-      </div>
-      <div class="supply-evidence-grid">
-        <figure class="supply-evidence-photo"><Picture src={metalProfiles} alt="Perfis metálicos documentados para aplicações de construção" widths={[640,960]} sizes="(max-width:700px) 100vw,50vw" formats={["avif", "webp"]} fallbackFormat="jpg" quality={82} decoding="async" loading="lazy" /><figcaption>Perfis metálicos · materiais para construção</figcaption></figure>
-        <figure class="supply-evidence-photo"><Picture src={logisticsPhoto} alt="Mobilização logística de elementos metálicos" widths={[640,960]} sizes="(max-width:700px) 100vw,50vw" formats={["avif", "webp"]} fallbackFormat="jpg" quality={82} decoding="async" loading="lazy" /><figcaption>Logística · mobilização de materiais</figcaption></figure>
-      </div>
+    <section class="supply-source-bridge" aria-labelledby="supply-source-heading">
+      <div class="supply-source-logo"><img src="/images/source-ao-logo.svg" width="190" height="90" alt="SOURCE AO"/></div>
+      <div class="supply-source-copy"><p class="supply-kicker">PESQUISA · FORNECEDORES · OPORTUNIDADES</p><h2 id="supply-source-heading">Não encontrou o que procura?</h2><p>Continue no SOURCE AO. Pesquise fornecedores, consulte oportunidades e envie um pedido estruturado através do Smart RFQ.</p></div>
+      <div class="supply-source-actions"><a class="supply-source-button" href={company.sourceAoUrl}>Explorar SOURCE AO ↗</a><a href="/source-ao/smart-rfq/">Preparar Smart RFQ</a><a href="/source-ao/radar/">Consultar Radar</a></div>
     </section>
 
-    <section class="construction-request section-pad supply-request" id="pedido" aria-labelledby="pages-supply-index-section-5-heading">
-      <div class="construction-request-copy">
-        <p class="section-kicker">05 / PEDIDO DE FORNECIMENTO</p>
-        <h2 id="pages-supply-index-section-5-heading">Indique o que<br /><em>precisa.</em></h2>
-        <p>Envie a referência ou descrição técnica, quantidade, local de entrega e prazo pretendido. A HMATIAS analisará o pedido e confirmará as condições antes de apresentar uma proposta.</p>
-        <div class="construction-request-actions"><a class="button button-light" href={company.sourceAoRfqUrl + "?from=supply"}>Registar pedido de cotação <span aria-hidden="true">↗</span></a><a class="construction-email-link" href={whatsappSupply} target="_blank" rel="noopener noreferrer">Enviar pelo WhatsApp <span aria-hidden="true">↗</span></a></div>
-      </div>
-      <aside class="construction-request-guide"><h3>Informação necessária</h3><ul><li>Referência, marca ou descrição do artigo</li><li>Especificação técnica e aplicação</li><li>Quantidade e unidade</li><li>Destino e prazo pretendido</li><li>Normas ou documentação exigida</li></ul><p>O pedido inicia uma consulta. Não constitui confirmação de stock, preço ou prazo.</p></aside>
+    <section class="supply-process-section" aria-label="Como funciona o fornecimento">
+      <div><span>01</span><b>Identificar</b><small>Produto, família ou referência.</small></div>
+      <div><span>02</span><b>Consultar</b><small>Especificação, quantidade e destino.</small></div>
+      <div><span>03</span><b>Confirmar</b><small>Preço, disponibilidade, prazo e logística.</small></div>
+    </section>
+
+    <section class="supply-request-strip">
+      <div><p class="supply-kicker">PEDIDO DE FORNECIMENTO</p><h2>Já tem uma lista de materiais?</h2><p>Envie várias linhas de produto num único pedido, com quantidades e requisitos técnicos.</p></div>
+      <div><a class="supply-request-primary" href="/source-ao/smart-rfq/?from=supply">Criar pedido no Smart RFQ ↗</a><a class="supply-request-secondary" href={whatsappSupply} target="_blank" rel="noopener noreferrer">Contactar pelo WhatsApp</a></div>
     </section>
   </main>
   <SiteFooter />
   <div class="preview-disclaimer">Protótipo tecnológico independente. Não substitui nem modifica o website oficial da HMATIAS.</div>
 </BaseLayout>
+<script>
+  const root = document.querySelector(".supply-premium");
+  const searchInput = document.querySelector("#supplySearchInput");
+  const searchForm = document.querySelector("#supplySearchForm");
+  const productGrid = document.querySelector("#supplyProductGrid");
+  const resultsCount = document.querySelector("#supplyResultsCount");
+  const emptyResults = document.querySelector("#supplyEmptyResults");
+  const dataNode = document.querySelector("#supplyCatalogData");
+  const publicItems = dataNode ? JSON.parse(dataNode.textContent || "[]") : [];
+  const categoryNames = Object.fromEntries([...document.querySelectorAll("[data-category-filter]")].map((button) => [button.dataset.categoryFilter, button.firstChild.textContent.trim()]));
+  const imageUrl = root?.dataset.diamondImage || "";
+  const rfqPath = root?.dataset.rfqPath || "/source-ao/smart-rfq/";
+  let activeCategory = "all";
+
+  function quoteHref(item) {
+    const params = new URLSearchParams({from:"supply",item:item.id,category:item.category,request:item.name_pt || item.name,quantity:"1",unit:"un"});
+    return rfqPath + "?" + params.toString();
+  }
+  function makeElement(tag, className, text) {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text) node.textContent = text;
+    return node;
+  }
+  function makeCard(item) {
+    const card = makeElement("article","supply-product-card");
+    const visual = makeElement("div","supply-product-visual");
+    if (item.category === "diamond-tools" && imageUrl) {
+      visual.classList.add("has-photo");
+      const img = document.createElement("img");
+      img.src = imageUrl; img.alt = "Imagem representativa de ferramentas diamantadas"; img.loading = "lazy"; img.decoding = "async";
+      visual.append(img);
+    } else {
+      visual.append(makeElement("span","supply-product-glyph",(item.category || "MAT").slice(0,3).toUpperCase()));
+    }
+    const reference = (item.name_pt || item.name).match(/Ref\.?\s*([A-Za-z0-9./-]+)/i)?.[1] || "";
+    visual.append(makeElement("span","supply-product-type",item.subcategory === "general" ? "FAMÍLIA" : "REFERÊNCIA"));
+    const info = makeElement("div","supply-product-info");
+    info.append(makeElement("p","supply-product-category",categoryNames[item.category] || item.category));
+    info.append(makeElement("h3","",item.name_pt || item.name));
+    if (reference) info.append(makeElement("span","supply-product-reference","REF. " + reference));
+    info.append(makeElement("p","supply-product-spec",item.specification || "Especificação e configuração a confirmar no pedido."));
+    const link = makeElement("a","supply-product-cta","Adicionar ao pedido ↗");
+    link.href = quoteHref(item); info.append(link);
+    card.append(visual,info);
+    return card;
+  }
+  function renderProducts() {
+    const query = searchInput.value.trim().toLocaleLowerCase("pt-AO");
+    const filtered = publicItems.filter((item) => {
+      const inCategory = activeCategory === "all" || item.category === activeCategory;
+      const haystack = [item.name,item.name_pt,item.category,item.subcategory,item.specification,...(item.aliases || []),...(item.keywords || [])].join(" ").toLocaleLowerCase("pt-AO");
+      return inCategory && (!query || haystack.includes(query));
+    });
+    const defaultSet = !query && activeCategory === "all"
+      ? publicItems.filter((item) => ["item-carbodiam-pantera-115","item-carbodiam-pantera-neutre-115","item-carbodiam-crack-chaser-115","item-crown-family-carbodiam-profor","item-pipes-profiles","item-electrical-materials","item-hvac","item-industrial-supply"].includes(item.id))
+      : filtered.slice(0,24);
+    productGrid.replaceChildren(...defaultSet.map(makeCard));
+    resultsCount.textContent = query || activeCategory !== "all" ? filtered.length + " resultado(s) encontrado(s)" : "Referências em destaque";
+    emptyResults.hidden = defaultSet.length > 0;
+    productGrid.hidden = defaultSet.length === 0;
+  }
+  searchInput?.addEventListener("input",renderProducts);
+  searchForm?.addEventListener("submit",(event)=>{event.preventDefault();renderProducts();document.querySelector("#catalogo")?.scrollIntoView({behavior:"smooth",block:"start"});});
+  document.querySelectorAll("[data-category-filter]").forEach((button)=>{
+    button.addEventListener("click",()=>{
+      activeCategory=button.dataset.categoryFilter || "all";
+      document.querySelectorAll("[data-category-filter]").forEach((candidate)=>{candidate.classList.toggle("is-active",candidate===button);candidate.setAttribute("aria-pressed",candidate===button?"true":"false");});
+      renderProducts();
+    });
+  });
+  document.querySelectorAll("[data-category-shortcut]").forEach((link)=>{
+    link.addEventListener("click",()=>{
+      const id=link.dataset.categoryShortcut;
+      const target=[...document.querySelectorAll("[data-category-filter]")].find((button)=>button.dataset.categoryFilter===id);
+      if(target) target.click();
+    });
+  });
+  renderProducts();
+</script>
 <style>
-.supply-hero-image { aspect-ratio:auto; }
-.supply-hero-image img { height:auto; background:transparent; }
-.supply-categories { background:var(--hm-paper); }
-.supply-category-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:42px; }
-.supply-category-card { min-height:220px; padding:22px 20px; border:1px solid var(--hm-line); background:var(--hm-paper); }
-.supply-category-card > span { color:var(--hm-blue); font-family:var(--hm-serif); font-size:17px; }
-.supply-category-card h3 { margin:28px 0 12px; font-size:16px; line-height:1.35; font-weight:650; letter-spacing:-.025em; }
-.supply-category-card p { margin:0; color:var(--hm-muted); font-size:11px; line-height:1.8; }
-.supply-evidence { background:var(--hm-paper); }
-.supply-evidence-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:25px; margin-top:40px; }
-.supply-evidence-photo { min-width:0; margin:0; }
-.supply-evidence-photo img { display:block; width:100%; height:auto; object-fit:contain; }
-.supply-evidence-photo figcaption { padding-top:12px; color:var(--hm-muted); font-size:11px; }
-.supply-request .construction-request-guide a { color:var(--hm-ink); }
-@media(max-width:900px) { .supply-category-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-
-.specialist-inline-links{display:flex;flex-wrap:wrap;gap:12px 22px;margin-top:22px;padding:18px 20px;background:var(--hm-sky-soft);border-left:3px solid var(--hm-blue)}.specialist-inline-links a{color:var(--hm-blue);font-size:11px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-
-.supply-catalogue-library{background:var(--hm-light)}
-.supply-catalogue-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:42px;align-items:stretch}
-.supply-catalogue-card{display:flex;flex-direction:column;min-width:0;overflow:hidden;border:1px solid var(--hm-line);background:var(--hm-paper);box-shadow:0 10px 30px rgb(8 31 52 / 6%)}
-.supply-catalogue-cover{position:relative;display:flex;min-height:0;aspect-ratio:16/9;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(135deg,#071f34 0%,#123d5d 58%,#1d5b84 100%)}
-.supply-catalogue-cover::after{position:absolute;inset:0;content:"";background:linear-gradient(90deg,rgb(3 23 40 / 10%),transparent 65%),radial-gradient(circle at 80% 20%,rgb(181 210 229 / 14%),transparent 35%);pointer-events:none}
-.supply-catalogue-cover-ppe{background:linear-gradient(135deg,#0b2940 0%,#174b6c 56%,#d49a34 160%)}
-.supply-cover-index,.supply-cover-caption{position:absolute;z-index:2;left:22px;color:#d7e8f4;font:700 9px/1.5 var(--hm-mono);letter-spacing:.14em}
-.supply-cover-index{top:18px}
-.supply-cover-caption{bottom:18px;color:#c2d8e8}
-.supply-cover-art{position:relative;z-index:1;width:min(84%,500px);height:auto;max-height:190px;filter:drop-shadow(0 14px 18px rgb(0 0 0 / 22%))}
-.supply-cover-art-diamond{width:min(88%,520px)}
-.supply-cover-art-ppe{width:min(82%,500px)}
-.supply-catalogue-card-body{display:flex;flex:1;flex-direction:column;padding:26px 28px 24px}
-.supply-catalogue-card-top{display:flex;justify-content:space-between;gap:12px;color:var(--hm-blue-accessible);font:700 9px/1.5 var(--hm-mono);letter-spacing:.1em}
-.supply-catalogue-card h3{margin:17px 0 12px;color:var(--hm-navy);font-size:clamp(22px,2.5vw,30px);font-weight:620;letter-spacing:-.04em}
-.supply-catalogue-card-body>p{margin:0;color:var(--hm-muted);font-size:13px;line-height:1.8}
-.supply-catalogue-card ul{display:grid;gap:8px;margin:20px 0 24px;padding-left:18px;color:var(--hm-ink);font-size:12px;line-height:1.6}
-.supply-catalogue-card .button{align-self:flex-start;margin-top:auto}
-.supply-catalogue-card small{display:block;margin-top:14px;color:var(--hm-muted);font-size:10px;line-height:1.65}
-.supply-source-ao-bridge{display:grid;grid-template-columns:minmax(180px,.55fr) minmax(0,1fr) minmax(190px,.65fr);gap:24px;align-items:center;margin-top:26px;padding:clamp(22px,3vw,32px);border:1px solid #c8d9e7;background:linear-gradient(110deg,#eaf2f8 0%,#f8fbfd 65%,#eaf2f8 100%)}
-.supply-source-ao-brand{display:flex;align-items:center;min-width:0;padding-right:22px;border-right:1px solid #c7d7e3}
-.supply-source-ao-logo{display:block;width:min(190px,100%);height:auto;object-fit:contain}
-.supply-source-ao-brand div{display:grid;gap:4px}
-.supply-source-ao-brand strong{color:#10283b;font-size:20px;font-weight:800;letter-spacing:-.05em}
-.supply-source-ao-brand small{color:#526a7c;font:700 8px/1.5 var(--hm-mono);letter-spacing:.09em}
-.supply-source-ao-copy .section-kicker{margin:0 0 8px;color:#1265a5}
-.supply-source-ao-copy h3{margin:0;color:#10283b;font-size:clamp(19px,2.2vw,25px);line-height:1.15;letter-spacing:-.035em}
-.supply-source-ao-copy p:last-child{margin:9px 0 0;color:#526a7c;font-size:12px;line-height:1.75}
-.supply-source-ao-actions{display:grid;justify-items:start;gap:9px}
-.supply-source-ao-actions .button{white-space:nowrap}
-.supply-source-ao-text-link{color:#1265a5;font-size:10px;font-weight:750;text-decoration:underline;text-underline-offset:3px}
-.supply-source-ao-flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:12px 0 0;padding:0;border:1px solid #c8d9e7;background:#c8d9e7;list-style:none}.supply-source-ao-flow li{display:grid;grid-template-columns:24px 1fr;gap:3px 10px;min-width:0;padding:15px 17px;background:#f8fbfd}.supply-source-ao-flow li>span{grid-row:1 / span 2;color:#1265a5;font:700 9px/1.6 var(--hm-mono)}.supply-source-ao-flow strong{color:#10283b;font-size:11px;line-height:1.4}.supply-source-ao-flow small{color:#526a7c;font-size:10px;line-height:1.6}.supply-catalogue-principles{display:grid;grid-template-columns:minmax(180px,.55fr) minmax(0,1fr);gap:14px 34px;margin-top:22px;padding:22px 24px;border-left:3px solid var(--hm-blue);background:var(--hm-sky-soft)}
-.supply-catalogue-principles .section-kicker{grid-row:1 / span 2;margin:0;color:var(--hm-blue);font:700 10px/1.6 var(--hm-mono);letter-spacing:.1em}
-.supply-catalogue-principles p:not(.section-kicker){margin:0;color:var(--hm-ink);font-size:12px;line-height:1.75}
-@media(max-width:1050px){.supply-source-ao-bridge{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}.supply-source-ao-brand{grid-column:1/-1;max-width:100%;padding:0 0 15px;border-right:0;border-bottom:1px solid #c7d7e3}.supply-source-ao-actions{grid-column:2;grid-row:2}}
-@media(max-width:760px){.supply-source-ao-flow{grid-template-columns:1fr}.supply-catalogue-grid{grid-template-columns:minmax(0,1fr)}.supply-catalogue-card-body{padding:22px}.supply-catalogue-cover{min-height:0}.supply-source-ao-bridge{grid-template-columns:1fr;gap:16px}.supply-source-ao-brand{grid-column:auto;grid-row:auto}.supply-source-ao-actions{grid-column:auto;grid-row:auto}.supply-catalogue-principles{grid-template-columns:1fr;gap:10px}.supply-catalogue-principles .section-kicker{grid-row:auto}}
-@media(max-width:650px){.supply-category-grid{grid-template-columns:1fr}.supply-category-card{min-height:0}.supply-category-card h3{margin-top:17px}.supply-evidence-grid{grid-template-columns:1fr;gap:28px}}
-
+  .supply-premium{--s-navy:#082747;--s-navy-2:#0e355b;--s-blue:#145d91;--s-gold:#c99a38;--s-ink:#102b45;--s-muted:#647587;--s-line:#dce4eb;color:var(--s-ink)}
+  .supply-premium-hero{display:grid;grid-template-columns:minmax(0,1.03fr) minmax(360px,.97fr);min-height:460px;background:var(--s-navy);color:#fff;overflow:hidden}
+  .supply-premium-hero-copy{display:flex;flex-direction:column;justify-content:center;padding:34px clamp(24px,5.2vw,78px) 40px}
+  .supply-breadcrumb{display:flex;gap:10px;align-items:center;margin-bottom:30px;color:#afc4d7;font-size:11px}.supply-breadcrumb a{color:#d5e4f0;text-decoration:none}
+  .supply-eyebrow,.supply-kicker{margin:0;color:var(--s-gold);font:700 10px/1.5 var(--hm-mono);letter-spacing:.15em}
+  .supply-eyebrow{display:flex;align-items:center;gap:10px}.supply-eyebrow span{display:block;width:22px;height:3px;background:var(--s-gold)}
+  .supply-premium-hero h1{max-width:690px;margin:18px 0 15px;color:#fff;font-size:clamp(34px,4vw,58px);line-height:1.04;letter-spacing:-.045em;font-weight:670}
+  .supply-hero-lead{max-width:550px;margin:0;color:#d9e4ed;font-size:15px;line-height:1.75}
+  .supply-search{display:flex;align-items:center;gap:12px;margin-top:28px;padding:6px 7px 6px 16px;border:1px solid #d6e0e9;border-radius:5px;background:#fff;color:var(--s-navy)}
+  .supply-search>span{font-size:24px;line-height:1}.supply-search input{flex:1;min-width:0;height:42px;border:0;outline:0;color:#112f4d;font-size:13px}.supply-search input::placeholder{color:#7c8b99}
+  .supply-search button{height:42px;padding:0 22px;border:0;border-radius:3px;background:var(--s-gold);color:#122c45;font-weight:800;font-size:12px;cursor:pointer}
+  .supply-hero-proof{display:flex;flex-wrap:wrap;gap:14px 22px;margin-top:22px;color:#e4edf4;font-size:10px;line-height:1.5}.supply-hero-proof span{display:flex;align-items:center;gap:8px}.supply-hero-proof b{color:var(--s-gold);font:700 9px var(--hm-mono)}
+  .supply-premium-hero-image{position:relative;min-height:460px;margin:0;background:#152e43}.supply-premium-hero-image img{display:block;width:100%;height:100%;min-height:460px;object-fit:cover}
+  .supply-premium-hero-image:after{position:absolute;inset:0;content:"";background:linear-gradient(90deg,rgb(8 39 71 / 32%),transparent 40%);pointer-events:none}
+  .supply-premium-hero-image figcaption{position:absolute;z-index:1;bottom:14px;left:18px;color:#f1f5f8;font:700 8px/1.5 var(--hm-mono);letter-spacing:.13em}
+  .supply-category-section,.supply-catalogue-section,.supply-documents-section{padding:58px clamp(20px,4vw,60px)}.supply-category-section{background:#fff}
+  .supply-section-heading{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:25px}
+  .supply-section-heading h2{margin:8px 0 0;color:#0d2b49;font-size:clamp(25px,3vw,36px);line-height:1.12;letter-spacing:-.04em}
+  .supply-section-heading>p{max-width:440px;margin:0;color:var(--s-muted);font-size:12px;line-height:1.7}.supply-kicker{color:#8c6827}
+  .supply-category-tiles{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+  .supply-category-tile{position:relative;display:flex;flex-direction:column;min-width:0;min-height:210px;overflow:hidden;border:1px solid var(--s-line);background:#f4f7f9;color:var(--s-ink);text-decoration:none;transition:transform .18s ease,border-color .18s ease}
+  .supply-category-tile:hover{transform:translateY(-3px);border-color:#9cb3c7}
+  .supply-category-tile-photo img{display:block;width:100%;height:126px;object-fit:cover}
+  .supply-tile-label{display:grid;gap:5px;padding:14px 15px 16px}.supply-tile-label b{font-size:13px;line-height:1.25}.supply-tile-label small{color:var(--s-muted);font-size:10px;line-height:1.45}
+  .supply-tile-arrow{position:absolute;right:13px;bottom:14px;color:var(--s-blue);font-size:17px}
+  .supply-category-tile-text{justify-content:space-between;padding:17px 16px;background:#f4f7f9}.supply-category-tile-text .supply-tile-label{padding:0 0 8px}.supply-tile-index{color:var(--s-gold);font:700 11px var(--hm-mono)}
+  .supply-catalogue-section{background:#f3f6f8;border-top:1px solid #e3e9ee;border-bottom:1px solid #e3e9ee}.supply-catalogue-heading{align-items:center}
+  .supply-catalogue-count{display:flex;align-items:center;gap:12px;padding:12px 16px;border-left:1px solid #ccd7e0}.supply-catalogue-count strong{color:var(--s-navy);font-size:36px;line-height:1}.supply-catalogue-count span{color:var(--s-muted);font-size:10px;line-height:1.4}
+  .supply-catalogue-layout{display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;align-items:start}
+  .supply-filter-rail{display:grid;gap:6px;padding:15px;border:1px solid var(--s-line);background:#fff}.supply-filter-rail>p{margin:0 0 8px;padding:0 5px;color:#738597;font:700 9px var(--hm-mono);letter-spacing:.12em}
+  .supply-filter-rail button{display:flex;justify-content:space-between;gap:8px;align-items:center;width:100%;padding:10px 9px;border:0;border-radius:3px;background:transparent;color:#29445d;text-align:left;font-size:11px;cursor:pointer}
+  .supply-filter-rail button span{color:#7d8d9a;font:600 9px var(--hm-mono)}.supply-filter-rail button:hover,.supply-filter-rail button.is-active{background:#e9f0f5;color:var(--s-navy);font-weight:800}
+  .supply-filter-note{display:grid;gap:7px;margin-top:14px;padding:13px;border-top:1px solid var(--s-line);background:#f7f9fb}.supply-filter-note b{font-size:12px}.supply-filter-note span{color:var(--s-muted);font-size:10px;line-height:1.5}.supply-filter-note a{color:var(--s-blue);font-size:10px;font-weight:800;text-decoration:none}
+  .supply-results-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:13px}.supply-results-toolbar p{margin:0;color:var(--s-ink);font-size:12px;font-weight:800}.supply-results-toolbar span{color:var(--s-muted);font-size:9px}
+  .supply-product-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+  .supply-product-card{display:flex;flex-direction:column;min-width:0;border:1px solid var(--s-line);background:#fff;box-shadow:0 3px 10px rgb(15 43 67 / 3%)}
+  .supply-product-visual{position:relative;display:grid;place-items:center;height:124px;overflow:hidden;background:linear-gradient(140deg,#e4ebf0,#f4f7f9)}
+  .supply-product-visual img{width:100%;height:100%;object-fit:cover}.supply-product-glyph{color:#8ca1b3;font:800 29px var(--hm-mono);letter-spacing:-.08em}
+  .supply-product-type{position:absolute;top:9px;left:10px;padding:4px 6px;background:#fff;color:#38536b;font:700 8px var(--hm-mono);letter-spacing:.08em}
+  .supply-product-info{display:flex;flex:1;flex-direction:column;padding:14px}.supply-product-category{margin:0 0 7px;color:#8b6728;font:700 8px var(--hm-mono);letter-spacing:.07em;text-transform:uppercase}
+  .supply-product-info h3{margin:0;color:#102e4a;font-size:13px;line-height:1.35;font-weight:780}.supply-product-reference{display:inline-block;margin-top:8px;color:#1b5d8c;font:800 9px var(--hm-mono)}
+  .supply-product-spec{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:3;min-height:45px;margin:9px 0 14px;color:#627487;font-size:10px;line-height:1.55}
+  .supply-product-cta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:11px;border-top:1px solid #e6ebef;color:#145b8d;font-size:10px;font-weight:800;text-decoration:none}.supply-product-cta:hover{text-decoration:underline}
+  .supply-empty-results{padding:34px;border:1px dashed #b9c7d2;background:#fff;text-align:center}.supply-empty-results b,.supply-empty-results span{display:block;margin-bottom:8px}.supply-empty-results span{color:var(--s-muted);font-size:11px}.supply-empty-results a{color:var(--s-blue);font-size:11px;font-weight:800}
+  .supply-index-note{margin:17px 0 0;color:#6d7f8e;font-size:9px;line-height:1.6}
+  .supply-documents-section{background:#fff}.supply-document-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+  .supply-document-card{display:grid;grid-template-columns:minmax(160px,.8fr) minmax(0,1.2fr);min-width:0;border:1px solid var(--s-line);background:#fff}
+  .supply-document-cover{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:190px;overflow:hidden;padding:18px;background:#0c2e4d;color:#fff}
+  .supply-document-cover-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.supply-document-cover-photo:after{position:absolute;inset:0;content:"";background:linear-gradient(180deg,rgb(4 22 39 / 30%),rgb(4 22 39 / 62%))}
+  .supply-document-cover>span{position:relative;z-index:1;color:#eef5fa;font:700 8px var(--hm-mono);letter-spacing:.1em}
+  .supply-document-cover-pdf{background:linear-gradient(135deg,#0b2c4a,#1b537a)}.supply-pdf-mark{display:grid;place-items:center;width:42px;height:46px;border:1px solid #d2a64b;color:#e5bf67;font:800 11px var(--hm-mono)}
+  .supply-document-cover-pdf b{font-size:25px;line-height:1.05;letter-spacing:-.04em}.supply-document-cover-pdf small{font:700 8px var(--hm-mono);letter-spacing:.12em;color:#c1d4e3}
+  .supply-document-info{display:flex;flex-direction:column;justify-content:space-between;gap:18px;padding:20px}.supply-document-info span{color:#8c6827;font:700 8px var(--hm-mono);letter-spacing:.1em}
+  .supply-document-info h3{margin:8px 0;color:#102e4a;font-size:17px;line-height:1.2}.supply-document-info p{margin:0;color:var(--s-muted);font-size:10px;line-height:1.6}
+  .supply-document-info>a{color:var(--s-blue);font-size:10px;font-weight:800;text-decoration:none}
+  .supply-source-bridge{display:grid;grid-template-columns:210px minmax(0,1fr) 210px;gap:25px;align-items:center;margin:0 clamp(20px,4vw,60px) 42px;padding:30px;border:1px solid #24496a;background:linear-gradient(105deg,#082747,#0d3d68);color:#fff}
+  .supply-source-logo{display:flex;justify-content:center;padding-right:22px;border-right:1px solid rgb(255 255 255 / 22%)}.supply-source-logo img{width:180px;height:auto;filter:brightness(0) invert(1)}
+  .supply-source-copy .supply-kicker{color:#d5aa51}.supply-source-copy h2{margin:8px 0;color:#fff;font-size:clamp(22px,2.4vw,31px);letter-spacing:-.035em}.supply-source-copy p:last-child{max-width:620px;margin:0;color:#d5e1eb;font-size:11px;line-height:1.7}
+  .supply-source-actions{display:grid;gap:9px;justify-items:start}.supply-source-actions a{color:#e8eff5;font-size:10px;font-weight:750;text-decoration:none}.supply-source-actions .supply-source-button{padding:12px 14px;background:var(--s-gold);color:#102a44;font-size:11px}
+  .supply-process-section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin:0 clamp(20px,4vw,60px) 40px;background:#d7e0e7}
+  .supply-process-section>div{display:grid;grid-template-columns:34px 1fr;gap:4px 10px;padding:17px 20px;background:#f1f5f7}.supply-process-section span{grid-row:1 / span 2;color:#a77b2a;font:800 11px var(--hm-mono)}.supply-process-section b{font-size:12px}.supply-process-section small{color:var(--s-muted);font-size:10px;line-height:1.5}
+  .supply-request-strip{display:flex;align-items:center;justify-content:space-between;gap:25px;margin:0 clamp(20px,4vw,60px) 58px;padding:24px 28px;border-left:3px solid var(--s-gold);background:#f5f7f8}
+  .supply-request-strip h2{margin:6px 0;color:#102e4a;font-size:21px}.supply-request-strip p:last-child{margin:0;color:var(--s-muted);font-size:11px}.supply-request-strip>div:last-child{display:grid;gap:10px;justify-items:start}
+  .supply-request-primary{padding:12px 16px;background:#0c2e4d;color:#fff;font-size:10px;font-weight:800;text-decoration:none}.supply-request-secondary{color:#145b8d;font-size:10px;font-weight:800;text-decoration:none}
+  .visually-hidden{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  @media(max-width:1120px){.supply-category-tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.supply-product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.supply-source-bridge{grid-template-columns:170px minmax(0,1fr)}.supply-source-actions{grid-column:2;grid-row:2;display:flex;flex-wrap:wrap;align-items:center}.supply-document-grid{grid-template-columns:1fr}}
+  @media(max-width:760px){.supply-premium-hero{grid-template-columns:1fr}.supply-premium-hero-copy{padding:25px 22px 30px}.supply-breadcrumb{margin-bottom:22px}.supply-premium-hero-image{min-height:245px}.supply-premium-hero-image img{min-height:245px;max-height:300px}.supply-category-section,.supply-catalogue-section,.supply-documents-section{padding:42px 20px}.supply-section-heading{align-items:flex-start;flex-direction:column;gap:10px}.supply-category-tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.supply-category-tile{min-height:180px}.supply-category-tile-photo img{height:105px}.supply-catalogue-layout{grid-template-columns:1fr;gap:14px}.supply-filter-rail{display:flex;overflow:auto;gap:6px;padding:8px}.supply-filter-rail>p,.supply-filter-note{display:none}.supply-filter-rail button{flex:0 0 auto;width:auto;white-space:nowrap;border:1px solid var(--s-line);padding:9px 11px}.supply-product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.supply-product-visual{height:100px}.supply-product-info{padding:11px}.supply-product-info h3{font-size:11px}.supply-product-spec{font-size:9px}.supply-document-card{grid-template-columns:120px minmax(0,1fr)}.supply-document-cover{min-height:175px;padding:12px}.supply-document-info{padding:14px}.supply-document-info h3{font-size:14px}.supply-source-bridge{grid-template-columns:1fr;margin:0 20px 30px;padding:22px;gap:15px}.supply-source-logo{justify-content:flex-start;padding:0 0 14px;border-right:0;border-bottom:1px solid rgb(255 255 255 / 22%)}.supply-source-logo img{width:150px}.supply-source-actions{grid-column:auto;grid-row:auto}.supply-process-section{grid-template-columns:1fr;margin:0 20px 30px}.supply-process-section>div{padding:14px 18px}.supply-request-strip{align-items:flex-start;flex-direction:column;margin:0 20px 40px;padding:20px}.supply-catalogue-count{margin-top:4px}}
+  @media(max-width:430px){.supply-category-tiles{grid-template-columns:1fr}.supply-category-tile{min-height:0}.supply-category-tile-photo{display:grid;grid-template-columns:42% 1fr;min-height:116px}.supply-category-tile-photo img{height:100%;min-height:116px}.supply-tile-label{align-self:center;padding:12px}.supply-tile-arrow{right:10px;bottom:8px}.supply-product-grid{grid-template-columns:1fr}.supply-product-card{display:grid;grid-template-columns:110px minmax(0,1fr)}.supply-product-visual{height:auto;min-height:100%;grid-row:1}.supply-product-info{padding:12px}.supply-results-toolbar{align-items:flex-start;flex-direction:column;gap:5px}}
 </style>
