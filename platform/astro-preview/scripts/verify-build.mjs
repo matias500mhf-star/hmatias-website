@@ -282,7 +282,8 @@ assert.match(supplyHtml, /supply-filter-rail/, "Supply page must provide categor
 assert.match(supplyHtml, /supply-product-cta/, "Portuguese Supply cards must provide a product-level quotation CTA");
 assert.match(supplyHtml, /https:\/\/synvor-industrial\.com\/assets\/hero-disco-[^"]+\.jpg/, "Supply page must use the official SYNVOR diamond-disc reference photo");
 assert.match(supplyHtml, /FOTOGRAFIA OFICIAL DE REFERÊNCIA · SYNVOR INDUSTRIAL/, "Supply page must credit the source of its diamond-disc photo");
-assert.match(supplyHtml, /supply-source-bridge/, "Supply page must connect to SOURCE AO");
+assert.doesNotMatch(supplyHtml, /supply-source-bridge|supply-process-section/, "Supply page must omit the generic bridge and process block");
+assert.doesNotMatch(supplyHtml, /class="supply-product-spec"/, "Supply product cards must not render long family descriptions");
 assert.ok(supplyHtml.includes("/source-ao/smart-rfq/"), "Supply page must link to SOURCE AO Smart RFQ");
 assert.match(supplyHtml, /A HMATIAS não mantém stock próprio/i, "Portuguese Supply page must disclose that HMATIAS carries no own stock");
 const supplyImgCount = supplyHtml.split("<img").length - 1;
@@ -300,7 +301,8 @@ assert.match(englishSupplyHtml, /https:\/\/synvor-industrial\.com\/assets\/hero-
 assert.match(englishSupplyHtml, /OFFICIAL REFERENCE PHOTO · SYNVOR INDUSTRIAL/, "English Supply page must credit the source of its diamond-disc photo");
 assert.match(englishSupplyHtml, /supply-filter-rail/, "English Supply page must provide category filters");
 assert.match(englishSupplyHtml, /supply-product-cta/, "English Supply cards must provide a product-level quotation CTA");
-assert.match(englishSupplyHtml, /supply-source-bridge/, "English Supply page must connect to SOURCE AO");
+assert.doesNotMatch(englishSupplyHtml, /supply-source-bridge|supply-process-section/, "English Supply page must omit the generic bridge and process block");
+assert.doesNotMatch(englishSupplyHtml, /class="supply-product-spec"/, "English Supply product cards must not render long family descriptions");
 const englishSupplyImgCount = englishSupplyHtml.split("<img").length - 1;
 const englishSupplyImgWithAltCount = (englishSupplyHtml.match(/<img[^>]*alt=/g) || []).length;
 assert.equal(englishSupplyImgWithAltCount, englishSupplyImgCount, "Every English Supply page image must have an alt attribute");
