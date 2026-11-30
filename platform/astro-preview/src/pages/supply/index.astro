@@ -138,7 +138,6 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Olá
         </aside>
         <div class="supply-products-area">
           <div class="supply-results-toolbar"><p id="supplyResultsCount" role="status">Referências em destaque</p><span>Preço e disponibilidade confirmados por pedido</span></div>
-          <button class="supply-load-more" id="supplyLoadMore" type="button" hidden>Mostrar mais referências</button>
           <div class="supply-product-grid" id="supplyProductGrid">
             {featuredProducts.map((item) => <article class="supply-product-card">
               <div class:list={["supply-product-visual", item.category === "diamond-tools" ? "has-photo" : ""]}>
@@ -153,7 +152,7 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Olá
                 <a class="supply-product-cta" href={quoteUrl(item)}>Adicionar ao pedido <span>↗</span></a>
               </div>
             </article>)}
-          </div>
+          <button class="supply-load-more" id="supplyLoadMore" type="button" hidden>Mostrar mais referências</button>
           <div class="supply-empty-results" id="supplyEmptyResults" hidden>
             <b>Não encontrámos essa referência.</b>
             <span>Experimente outra palavra ou envie uma descrição através do SOURCE AO.</span>

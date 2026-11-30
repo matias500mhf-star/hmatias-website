@@ -104,7 +104,6 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Hell
         </aside>
         <div class="supply-products-area">
           <div class="supply-results-toolbar"><p id="supplyResultsCount" role="status">Featured references</p><span>Price and availability confirmed per request</span></div>
-          <button class="supply-load-more" id="supplyLoadMore" type="button" hidden>Show more references</button>
           <div class="supply-product-grid" id="supplyProductGrid">
             {featuredProducts.map((item) => <article class="supply-product-card">
               <div class:list={["supply-product-visual", item.category === "diamond-tools" ? "has-photo" : ""]}>
@@ -113,7 +112,7 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Hell
               </div>
               <div class="supply-product-info"><p class="supply-product-category">{categoryNames[item.category] || item.category}</p><h3>{item.name}</h3>{referenceOf(item) && <span class="supply-product-reference">REF. {referenceOf(item)}</span>}<p class="supply-product-spec">{item.specification}</p><a class="supply-product-cta" href={quoteUrl(item)}>Add to request <span>↗</span></a></div>
             </article>)}
-          </div>
+          <button class="supply-load-more" id="supplyLoadMore" type="button" hidden>Show more references</button>
           <div class="supply-empty-results" id="supplyEmptyResults" hidden><b>No matching reference found.</b><span>Try another term or send a description through SOURCE AO.</span><a href="/en/source-ao/smart-rfq/">Prepare Smart RFQ ↗</a></div>
           <p class="supply-index-note">The index lists public product families and references. It does not confirm stock, price, origin or delivery lead time.</p>
         </div>
