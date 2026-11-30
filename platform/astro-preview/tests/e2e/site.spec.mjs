@@ -66,7 +66,7 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
   test("página Supply apresenta categorias reais, condições comerciais e pedidos estruturados", async ({ page }) => {
     const response = await page.goto("/supply/");
     expect(response?.status()).toBe(200);
-    await expect(page).toHaveTitle(/HMATIAS Supply \| Materiais, equipamentos e procurement em Angola/);
+    await expect(page).toHaveTitle(/HMATIAS Supply \| Procurement em Angola/);
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Materiais e equipamentos para construir, manter e operar");
     await expect(page.locator(".supply-category-tile")).toHaveCount(3);
     for (const label of ["Ferramentas diamantadas", "Tubos e perfis metálicos", "Chapas metálicas perfiladas"]) {
@@ -74,6 +74,11 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     }
     await expect(page.locator(".supply-commercial-note")).toContainText("não mantém stock próprio");
     await expect(page.locator(".supply-commercial-note")).toContainText("Preço, disponibilidade, origem, prazo e logística são confirmados");
+    await expect(page.locator(".supply-source-bridge, .supply-process-section")).toHaveCount(0);
+    await expect(page.locator(".supply-product-visual")).toHaveCount(0);
+    const visibleSupplyCopy = await page.locator("main").innerText();
+    expect(visibleSupplyCopy).not.toMatch(/General product family|Exact brand, measure and stock require confirmation/i);
+    expect(visibleSupplyCopy).toContain("FOTOGRAFIA OFICIAL DE REFERÊNCIA · SYNVOR INDUSTRIAL");
     await expect(page.locator(".supply-product-card").first()).toBeVisible();
     await expect(page.locator(".supply-hero-quote")).toHaveAttribute("href", "/source-ao/smart-rfq/?from=supply");
     await expect(page.locator(".supply-request-primary")).toHaveAttribute("href", "/source-ao/smart-rfq/?from=supply");
