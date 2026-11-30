@@ -527,7 +527,7 @@ const englishRoutes = [
   ["en/office-remodelling", /Office and commercial premises remodelling/, /Proposal after site assessment/],
   ["en/facilities", /Facilities and/, /Building maintenance/],
   ["en/clean", /HMATIAS Clean/, /Prepare a multi-item request/],
-  ["en/supply", /Materials and equipment to build, maintain and operate\./, /Price, availability, origin, lead time and logistics are confirmed before each proposal/i],
+  ["en/supply", /Materials and equipment to build, maintain and operate\./, /Price, availability, origin, lead time, documents and logistics are confirmed for each request/i],
   ["en/business-services", /Administrative,/, /Professional CV structuring/],
   ["en/works-catalogue", /Works, interventions/, /Pavilions with metal roofing/],
   ["en/blog", /Practical Guides/, /FEATURED/],
