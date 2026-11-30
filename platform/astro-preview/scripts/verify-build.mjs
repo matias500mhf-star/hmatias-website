@@ -49,7 +49,10 @@ if (productionIndexingEnabled) {
 assert.match(html, /property="og:title"/, "Open Graph title is missing");
 assert.match(html, /property="og:description"/, "Open Graph description is missing");
 assert.match(html, /name="twitter:card" content="summary_large_image"/, "Twitter card metadata is missing");
-assert.match(html, /Capacidade para/, "Homepage hero is missing");
+assert.match(html, /Construção, manutenção e fornecimento/, "Homepage hero must identify the main commercial service areas");
+assert.match(html, /<body class="site-preview">/, "Non-production builds must keep the preview environment marker");
+const sharedStyles = readFileSync(join(repoRoot, "platform/astro-preview/src/styles/global.css"), "utf8");
+assert.match(sharedStyles, /body\.site-production \.preview-bar,[\s\S]*?body\.site-production \.preview-disclaimer\s*\{[^}]*display:\s*none/, "Preview labels must be hidden in production builds");
 assert.match(html, /geral@comercialhmatiasps\.com/, "Commercial email is missing");
 assert.match(html, /info@comercialhmatiasps\.com/, "Institutional email is missing");
 assert.match(html, /Viana, Bairro 1 de Maio/, "Company address is missing");
@@ -484,7 +487,7 @@ for (const route of ["construcao", "facilities", "coberturas-industriais", "limp
 
 // English routes must exist as independently translated pages, not as Portuguese pages with a changed label.
 const englishRoutes = [
-  ["en", /Capability to/, /Construction, Facilities, Supply and Business Services/],
+  ["en", /Construction, maintenance and supply/, /Construction, Facilities, Supply and Business Services/],
   ["en/about", /An Angolan company/, /Areas and services/],
   ["en/credibility", /HMATIAS CREDIBILITY/, /COMPANY IDENTIFICATION/],
   ["en/construction", /Construction and/, /Metal-frame building/],
@@ -494,7 +497,7 @@ const englishRoutes = [
   ["en/office-remodelling", /Office and commercial premises remodelling/, /Proposal after site assessment/],
   ["en/facilities", /Facilities and/, /Building maintenance/],
   ["en/clean", /HMATIAS Clean/, /Prepare a multi-item request/],
-  ["en/supply", /Procurement and/, /does not hold its own stock/i],
+  ["en/supply", /Procurement and/, /Availability is checked for each request/i],
   ["en/business-services", /Administrative,/, /Professional CV structuring/],
   ["en/works-catalogue", /Works, interventions/, /Pavilions with metal roofing/],
   ["en/blog", /Practical Guides/, /FEATURED/],
