@@ -88,11 +88,6 @@ if (root) {
     return english ? item.name : (item.name_pt || item.name);
   }
 
-  function hasSpecificSpecification(value?: string): boolean {
-    const specification = value?.trim() || "";
-    return Boolean(specification && !/^General\b/i.test(specification));
-  }
-
   function makeCard(item: SupplySearchItem): HTMLElement {
     const card = makeElement("article", "supply-product-card supply-product-card--text", "");
     const label = displayName(item);
@@ -104,10 +99,6 @@ if (root) {
 
     if (reference) {
       info.append(makeElement("span", "supply-product-reference", "REF. " + reference));
-    }
-
-    if (hasSpecificSpecification(item.specification)) {
-      info.append(makeElement("p", "supply-product-spec", item.specification || ""));
     }
 
     const link = makeElement("a", "supply-product-cta", copy.request);
