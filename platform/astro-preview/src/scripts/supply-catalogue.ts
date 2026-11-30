@@ -14,10 +14,7 @@ if (root) {
   const english = root.dataset.language === "en";
   const copy = english
     ? {
-        family: "FAMILY",
-        reference: "REFERENCE",
         request: "Request a quote ↗",
-        specFallback: "Specifications and configuration to be confirmed in the request.",
         results: "result(s) found",
         featured: "featured first",
         more: "Show",
@@ -25,10 +22,7 @@ if (root) {
         noMore: "No more references"
       }
     : {
-        family: "FAMÍLIA",
-        reference: "REFERÊNCIA",
         request: "Pedir cotação ↗",
-        specFallback: "Especificação e configuração a confirmar no pedido.",
         results: "resultado(s) encontrado(s)",
         featured: "em destaque",
         more: "Mostrar mais",
@@ -61,22 +55,11 @@ if (root) {
       button.firstChild?.textContent?.trim() || button.textContent?.trim() || ""
     ])
   );
-  const imageByItemId: Record<string, { src: string; alt: string }> = {
-    "item-diamond-tools": {
-      src: root.dataset.diamondImage || "",
-      alt: english ? "Diamond tools — reference photograph for the product family" : "Ferramentas diamantadas — fotografia de referência da família"
-    },
-    "item-pipes-profiles": {
-      src: root.dataset.profilesImage || "",
-      alt: english ? "Metal profiles arranged beside a construction area" : "Perfis metálicos organizados junto a uma frente de construção"
-    }
-  };
   const rfqPath = root.dataset.rfqPath || (english ? "/en/source-ao/smart-rfq/" : "/source-ao/smart-rfq/");
   let activeCategory = "all";
   let visibleLimit = 2;
 
   const featuredIds = ["item-diamond-tools", "item-pipes-profiles"];
-  const familyIds = new Set(featuredIds);
 
   function quoteHref(item: SupplySearchItem): string {
     const params = new URLSearchParams({
@@ -105,28 +88,15 @@ if (root) {
     return english ? item.name : (item.name_pt || item.name);
   }
 
+  function hasSpecificSpecification(value?: string): boolean {
+    const specification = value?.trim() || "";
+    return Boolean(specification && !/^General\b/i.test(specification));
+  }
+
   function makeCard(item: SupplySearchItem): HTMLElement {
-    const photo = imageByItemId[item.id];
-    const card = makeElement("article", "supply-product-card", "");
-    card.classList.add(photo?.src ? "has-product-photo" : "supply-product-card--text");
-
+    const card = makeElement("article", "supply-product-card supply-product-card--text", "");
     const label = displayName(item);
-const reference = label.match(/Ref\.?\s*([A-Za-z0-9./-]+)/i)?.[1] || "";
-    const isFamily = familyIds.has(item.id) || item.subcategory === "general" || /família|family/i.test(
-      (item.name_pt || "") + " " + item.name
-    );
-
-    if (photo?.src) {
-      const visual = makeElement("div", "supply-product-visual", "");
-      const img = document.createElement("img");
-      img.src = photo.src;
-      img.alt = photo.alt;
-      img.loading = "lazy";
-      img.decoding = "async";
-      visual.append(img);
-      visual.append(makeElement("span", "supply-product-type", isFamily ? copy.family : copy.reference));
-      card.append(visual);
-    }
+    const reference = label.match(/Ref\.?\s*([A-Za-z0-9./-]+)/i)?.[1] || "";
 
     const info = makeElement("div", "supply-product-info", "");
     info.append(makeElement("p", "supply-product-category", categoryNames[item.category] || item.category));
@@ -136,7 +106,9 @@ const reference = label.match(/Ref\.?\s*([A-Za-z0-9./-]+)/i)?.[1] || "";
       info.append(makeElement("span", "supply-product-reference", "REF. " + reference));
     }
 
-    info.append(makeElement("p", "supply-product-spec", item.specification || copy.specFallback));
+    if (hasSpecificSpecification(item.specification)) {
+      info.append(makeElement("p", "supply-product-spec", item.specification || ""));
+    }
 
     const link = makeElement("a", "supply-product-cta", copy.request);
     link.href = quoteHref(item);
