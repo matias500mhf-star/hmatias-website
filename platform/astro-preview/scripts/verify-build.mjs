@@ -273,7 +273,7 @@ assert.equal(facilitiesImgWithAltCount, facilitiesImgCount, "Every Facilities pa
 const supplyPath = join(outDir, "supply", "index.html");
 assert.ok(existsSync(supplyPath), "Supply page must be generated");
 const supplyHtml = readFileSync(supplyPath, "utf8");
-assert.match(supplyHtml, /Catálogo de produtos e soluções/, "Supply page must use the premium product catalogue heading");
+assert.match(supplyHtml, /Consulte o índice e peça uma cotação\./, "Portuguese Supply page must use the product index and quotation heading");
 assert.match(supplyHtml, /supplySearchInput/, "Supply page must provide product and reference search");
 assert.match(supplyHtml, /supplyCatalogData/, "Supply page must embed the public SOURCE AO catalogue index");
 assert.match(supplyHtml, /item-carbodiam-pantera-115/, "Supply page must expose real diamond-tool references");
@@ -289,7 +289,7 @@ assert.equal(supplyImgWithAltCount, supplyImgCount, "Every Supply page image mus
 const englishSupplyPath = join(outDir, "en", "supply", "index.html");
 assert.ok(existsSync(englishSupplyPath), "English Supply page must be generated");
 const englishSupplyHtml = readFileSync(englishSupplyPath, "utf8");
-assert.match(englishSupplyHtml, /Products and solutions for your operations/, "English Supply page must use the premium product catalogue heading");
+assert.match(englishSupplyHtml, /Search the index and request a quotation\./, "English Supply page must use the product index and quotation heading");
 assert.match(englishSupplyHtml, /supplySearchInput/, "English Supply page must provide product and reference search");
 assert.match(englishSupplyHtml, /supplyCatalogData/, "English Supply page must embed the public SOURCE AO catalogue index");
 assert.match(englishSupplyHtml, /item-carbodiam-pantera-115/, "English Supply page must expose real diamond-tool references");
