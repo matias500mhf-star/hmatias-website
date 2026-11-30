@@ -8,7 +8,7 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     const response = await page.goto("/");
     expect(response?.status()).toBe(200);
     await expect(page).toHaveTitle(/HMATIAS/);
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Capacidade para");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Construção, manutenção e fornecimento");
     await expect(page.locator("#main-nav")).toBeAttached();
     await expect(page.getByRole("link", { name: /Contactar a equipa/ })).toBeVisible();
     await expect(page.getByText("geral@comercialhmatiasps.com").first()).toBeAttached();
@@ -70,7 +70,7 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Fornecimento");
     await expect(page.locator("#categorias").getByRole("heading", { name: "Materiais de construção" })).toBeVisible();
     await expect(page.locator("#categorias").getByRole("heading", { name: "EPI e fardamento" })).toBeVisible();
-    await expect(page.getByText("A HMATIAS não mantém stock próprio.", { exact: false })).toBeVisible();
+    await expect(page.getByText("A disponibilidade de cada artigo é confirmada por pedido.", { exact: false })).toBeVisible();
     await expect(page.locator(".supply-evidence-photo img")).toHaveCount(2);
     await expect(page.getByRole("link", { name: "Registar pedido de cotação" })).toBeVisible();
     await expect(page.getByRole("link", { name: "Voltar ao topo" })).toHaveAttribute("href", "/#inicio");
