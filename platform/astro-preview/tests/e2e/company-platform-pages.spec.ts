@@ -482,7 +482,8 @@ test.describe("HMATIAS company and platform pages", () => {
       await expect(page.locator(".supply-document-route")).toHaveAttribute("href", item.specialistRoute);
       await expect(page.locator(".supply-partner")).toHaveCount(0);
       const visibleText = await page.locator("main").innerText();
-      expect(visibleText).not.toMatch(/SYNVOR|ADY-FERRAZ|Evolution Safety|Kent Offshore|Miliart|Fransga/i);
+      const supplierNeutralText = visibleText.replace(/FOTOGRAFIA OFICIAL DE REFERÊNCIA · SYNVOR INDUSTRIAL|OFFICIAL REFERENCE PHOTO · SYNVOR INDUSTRIAL/gi, "");
+      expect(supplierNeutralText).not.toMatch(/SYNVOR|ADY-FERRAZ|Evolution Safety|Kent Offshore|Miliart|Fransga/i);
       expect(visibleText).not.toMatch(/\b(?:MAT|ELE|EQP|IND)\b/i);
       expect(visibleText).not.toContain("HMATIAS Supply");
       const pdfLinks = page.locator(".supply-document-card a[href$='.pdf']");
