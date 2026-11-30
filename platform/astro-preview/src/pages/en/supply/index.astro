@@ -104,11 +104,12 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Hell
         </aside>
         <div class="supply-products-area">
           <div class="supply-results-toolbar"><p id="supplyResultsCount" role="status">Featured references</p><span>Price and availability confirmed per request</span></div>
+          <button class="supply-load-more" id="supplyLoadMore" type="button" hidden>Show more references</button>
           <div class="supply-product-grid" id="supplyProductGrid">
             {featuredProducts.map((item) => <article class="supply-product-card">
               <div class:list={["supply-product-visual", item.category === "diamond-tools" ? "has-photo" : ""]}>
                 {item.category === "diamond-tools" ? <Picture src={diamondPhoto} alt="Representative image of diamond tools" widths={[320]} sizes="(max-width:700px) 100vw, 18vw" formats={["webp"]} quality={75} loading="lazy" decoding="async"/> : <span class="supply-product-glyph">{item.category === "construction" ? "MAT" : item.category === "hvac-electrical" ? "ELE" : item.category === "tools-equipment" ? "EQP" : "IND"}</span>}
-                <span class="supply-product-type">{item.subcategory === "general" ? "FAMILY" : "REFERENCE"}</span>
+                <span class="supply-product-type">{item.subcategory === "general" || /família|family/i.test((item.name_pt || "") + " " + item.name) ? "FAMILY" : "REFERENCE"}</span>
               </div>
               <div class="supply-product-info"><p class="supply-product-category">{categoryNames[item.category] || item.category}</p><h3>{item.name}</h3>{referenceOf(item) && <span class="supply-product-reference">REF. {referenceOf(item)}</span>}<p class="supply-product-spec">{item.specification}</p><a class="supply-product-cta" href={quoteUrl(item)}>Add to request <span>↗</span></a></div>
             </article>)}
@@ -157,6 +158,7 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Hell
   const productGrid = document.querySelector<HTMLDivElement>("#supplyProductGrid");
   const resultsCount = document.querySelector<HTMLParagraphElement>("#supplyResultsCount");
   const emptyResults = document.querySelector<HTMLDivElement>("#supplyEmptyResults");
+  const loadMoreButton = document.querySelector<HTMLButtonElement>("#supplyLoadMore");
   const dataNode = document.querySelector<HTMLScriptElement>("#supplyCatalogData");
   const publicItems: SupplySearchItem[] = dataNode ? JSON.parse(dataNode.textContent || "[]") as SupplySearchItem[] : [];
   const categoryButtons = [...document.querySelectorAll<HTMLButtonElement>("[data-category-filter]")];
@@ -168,6 +170,8 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Hell
   const imageUrl = root?.dataset.diamondImage || "";
   const rfqPath = root?.dataset.rfqPath || "/en/source-ao/smart-rfq/";
   let activeCategory = "all";
+  let visibleLimit = 8;
+  const featuredIds = ["item-carbodiam-pantera-115", "item-carbodiam-pantera-neutre-115", "item-carbodiam-crack-chaser-115", "item-crown-family-carbodiam-profor", "item-pipes-profiles", "item-electrical-materials", "item-hvac", "item-industrial-supply"];
 
   function quoteHref(item: SupplySearchItem): string {
     const params = new URLSearchParams({
@@ -203,7 +207,7 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Hell
       visual.append(makeElement("span", "supply-product-glyph", (item.category || "MAT").slice(0, 3).toUpperCase()));
     }
     const reference = (item.name).match(/Ref\.?\s*([A-Za-z0-9./-]+)/i)?.[1] || "";
-    visual.append(makeElement("span", "supply-product-type", item.subcategory === "general" ? "FAMILY" : "REFERENCE"));
+    visual.append(makeElement("span", "supply-product-type", item.subcategory === "general" || /família|family/i.test((item.name_pt || "") + " " + item.name) ? "FAMILY" : "REFERENCE"));
     const info = makeElement("div", "supply-product-info", "");
     info.append(makeElement("p", "supply-product-category", categoryNames[item.category] || item.category));
     info.append(makeElement("h3", "", item.name));
@@ -217,7 +221,7 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Hell
   }
 
   function renderProducts(): void {
-    if (!searchInput || !productGrid || !resultsCount || !emptyResults) return;
+    if (!searchInput || !productGrid || !resultsCount || !emptyResults || !loadMoreButton) return;
     const query = searchInput.value.trim().toLocaleLowerCase("en");
     const filtered = publicItems.filter((item) => {
       const inCategory = activeCategory === "all" || item.category === activeCategory;
@@ -227,22 +231,23 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Hell
       ].join(" ").toLocaleLowerCase("en");
       return inCategory && (!query || haystack.includes(query));
     });
-    const defaultSet = !query && activeCategory === "all"
-      ? publicItems.filter((item) => [
-          "item-carbodiam-pantera-115", "item-carbodiam-pantera-neutre-115",
-          "item-carbodiam-crack-chaser-115", "item-crown-family-carbodiam-profor",
-          "item-pipes-profiles", "item-electrical-materials", "item-hvac", "item-industrial-supply"
-        ].includes(item.id))
-      : filtered.slice(0, 24);
-    productGrid.replaceChildren(...defaultSet.map(makeCard));
+    const featured = featuredIds
+      .map((id) => publicItems.find((item) => item.id === id))
+      .filter((item): item is SupplySearchItem => item !== undefined);
+    const allResults = !query && activeCategory === "all"
+      ? [...featured, ...publicItems.filter((item) => !featuredIds.includes(item.id))]
+      : filtered;
+    const visibleItems = allResults.slice(0, visibleLimit);
+    productGrid.replaceChildren(...visibleItems.map(makeCard));
     resultsCount.textContent = query || activeCategory !== "all"
       ? filtered.length + " result(s) found"
-      : "Featured references";
-    emptyResults.hidden = defaultSet.length > 0;
-    productGrid.hidden = defaultSet.length === 0;
+      : visibleItems.length + " of " + allResults.length + " references · featured first";
+    emptyResults.hidden = allResults.length > 0;
+    productGrid.hidden = allResults.length === 0;
+    loadMoreButton.hidden = visibleItems.length >= allResults.length;
+    loadMoreButton.textContent = "Show " + Math.min(24, allResults.length - visibleItems.length) + " more references";
   }
-
-  searchInput?.addEventListener("input", renderProducts);
+  searchInput?.addEventListener("input", () => { visibleLimit = 24; renderProducts(); });
   searchForm?.addEventListener("submit", (event) => {
     event.preventDefault();
     renderProducts();
@@ -255,9 +260,11 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Hell
         candidate.classList.toggle("is-active", candidate === button);
         candidate.setAttribute("aria-pressed", candidate === button ? "true" : "false");
       });
+      visibleLimit = 24;
       renderProducts();
     });
   });
+  loadMoreButton?.addEventListener("click", () => { visibleLimit += 24; renderProducts(); });
   shortcutLinks.forEach((link) => {
     link.addEventListener("click", () => {
       const id = link.dataset.categoryShortcut;
@@ -300,6 +307,7 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Hell
   .supply-product-category{margin:0 0 7px;color:#8b6728;font:700 8px var(--hm-mono);letter-spacing:.07em;text-transform:uppercase}.supply-product-info h3{margin:0;color:#102e4a;font-size:13px;line-height:1.35;font-weight:780}
   .supply-product-reference{display:inline-block;margin-top:8px;color:#1b5d8c;font:800 9px var(--hm-mono)}.supply-product-spec{display:-webkit-box;overflow:hidden;-webkit-box-orient:vertical;-webkit-line-clamp:3;min-height:45px;margin:9px 0 14px;color:#627487;font-size:10px;line-height:1.55}
   .supply-product-cta{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto;padding-top:11px;border-top:1px solid #e6ebef;color:#145b8d;font-size:10px;font-weight:800;text-decoration:none}.supply-product-cta:hover{text-decoration:underline}
+  .supply-load-more{display:block;margin:20px auto 0;padding:12px 22px;border:1px solid #c7d3dd;background:#fff;color:#145b8d;font-size:10px;font-weight:800;cursor:pointer}.supply-load-more:hover{background:#edf3f7}
   .supply-empty-results{padding:34px;border:1px dashed #b9c7d2;background:#fff;text-align:center}.supply-empty-results b,.supply-empty-results span{display:block;margin-bottom:8px}.supply-empty-results span{color:var(--s-muted);font-size:11px}.supply-empty-results a{color:var(--s-blue);font-size:11px;font-weight:800}.supply-index-note{margin:17px 0 0;color:#6d7f8e;font-size:9px;line-height:1.6}
   .supply-documents-section{background:#fff}.supply-document-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}.supply-document-card{display:grid;grid-template-columns:minmax(160px,.8fr) minmax(0,1.2fr);min-width:0;border:1px solid var(--s-line);background:#fff}
   .supply-document-cover{position:relative;display:flex;flex-direction:column;justify-content:space-between;min-height:190px;overflow:hidden;padding:18px;background:#0c2e4d;color:#fff}.supply-document-cover-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.supply-document-cover-photo:after{position:absolute;inset:0;content:"";background:linear-gradient(180deg,rgb(4 22 39 / 30%),rgb(4 22 39 / 62%))}
