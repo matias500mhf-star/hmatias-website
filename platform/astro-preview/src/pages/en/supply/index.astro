@@ -39,7 +39,6 @@ const quoteUrl = (item: SupplyProduct) => {
   const params = new URLSearchParams({from:"supply",item:item.id,category:item.category,request:item.name,quantity:"1",unit:"un"});
   return "/en/source-ao/smart-rfq/?" + params.toString();
 };
-const hasSpecificSpecification = (value?: string) => Boolean(value?.trim() && !/^General\b/i.test(value.trim()));
 const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Hello HMATIAS. I would like to request a supply quotation. Please find the reference, quantity, delivery location and required timing:");
 const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponent("Hello HMATIAS. I would like to quote profiled metal roofing sheets. Quantity, profile, thickness, length, finish, delivery location and required date:");
 ---
@@ -114,7 +113,6 @@ const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponen
                     <p class="supply-product-category">{categoryNames[item.category] || item.category}</p>
                     <h3>{item.name}</h3>
                     {referenceOf(item) && <span class="supply-product-reference">REF. {referenceOf(item)}</span>}
-                    {hasSpecificSpecification(item.specification) && <p class="supply-product-spec">{item.specification}</p>}
                     <a class="supply-product-cta" href={quoteUrl(item)}>Request a quote <span>↗</span></a>
                   </div>
                 </article>
