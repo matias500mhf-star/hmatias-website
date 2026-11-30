@@ -40,9 +40,9 @@ const quoteUrl = (item: SupplyProduct) => {
   const params = new URLSearchParams({from:"supply",item:item.id,category:item.category,request:item.name,quantity:"1",unit:"un"});
   return "/en/source-ao/smart-rfq/?" + params.toString();
 };
-const photoFor = (item: SupplyProduct) => {
+const photoFor = (item: SupplyProduct): { src: typeof profilesPhoto | null; alt: string } | undefined => {
   if (item.id === "item-diamond-tools") {
-    return { src: diamondPhotoUrl, alt: "Diamond discs — official reference photograph provided by SYNVOR Industrial" };
+    return { src: null, alt: "Diamond discs — official reference photograph provided by SYNVOR Industrial" };
   }
   if (item.id === "item-pipes-profiles") {
     return { src: profilesPhoto, alt: "Metal profiles arranged beside a construction area" };
@@ -127,7 +127,7 @@ const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponen
               return (
                 <article class:list={["supply-product-card", photo ? "has-product-photo" : "supply-product-card--text"]}>
                   {photo && <div class="supply-product-visual">
-                    {photo.src === diamondPhotoUrl ? <picture><img src={photo.src} alt={photo.alt} width="1200" height="900" loading="lazy" decoding="async"/></picture> : <Picture src={photo.src} alt={photo.alt} widths={[360,640]} sizes="(max-width:700px) 100vw, 42vw" formats={["jpeg"]} quality={82} loading="lazy" decoding="async"/>}
+                    {photo.src === null ? <picture><img src={photo.src} alt={photo.alt} width="1200" height="900" loading="lazy" decoding="async"/></picture> : <Picture src={photo.src} alt={photo.alt} widths={[360,640]} sizes="(max-width:700px) 100vw, 42vw" formats={["jpeg"]} quality={82} loading="lazy" decoding="async"/>}
                     <span class="supply-product-type">{isFamily ? "FAMILY" : "REFERENCE"}</span>
                   </div>}
                   <div class="supply-product-info">
