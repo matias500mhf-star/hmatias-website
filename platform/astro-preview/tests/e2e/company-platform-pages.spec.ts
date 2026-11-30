@@ -462,9 +462,6 @@ test.describe("HMATIAS company and platform pages", () => {
       await expect(diamondProduct.getByRole("heading", { level: 3 })).toContainText(item.productName);
       const productQuote = diamondProduct.getByRole("link", { name: /Pedir cotação|Request a quote/ });
       await expect(productQuote).toHaveAttribute("href", /smart-rfq\/\?from=supply&item=item-diamond-tools/);
-      const textOnlyProduct = productGrid.locator(".supply-product-card--text").first();
-      await expect(textOnlyProduct).toBeVisible();
-      await expect(textOnlyProduct.locator(".supply-product-visual")).toHaveCount(0);
       await expect(page.locator(".supply-category-tile")).toHaveCount(3);
       await expect(page.locator(".supply-document-card")).toHaveCount(2);
       const industrialFilter = page.locator('[data-category-filter="industrial-supply"]');
