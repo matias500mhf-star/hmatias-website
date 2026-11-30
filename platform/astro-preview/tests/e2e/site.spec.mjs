@@ -76,6 +76,7 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.locator(".supply-commercial-note")).toContainText("Preço, disponibilidade, origem, prazo e logística são confirmados");
     await expect(page.locator(".supply-source-bridge, .supply-process-section")).toHaveCount(0);
     await expect(page.locator(".supply-product-visual")).toHaveCount(0);
+    await expect(page.locator(".supply-product-spec")).toHaveCount(0);
     const visibleSupplyCopy = await page.locator("main").innerText();
     expect(visibleSupplyCopy).not.toMatch(/General product family|Exact brand, measure and stock require confirmation/i);
     expect(visibleSupplyCopy).toContain("FOTOGRAFIA OFICIAL DE REFERÊNCIA · SYNVOR INDUSTRIAL");
