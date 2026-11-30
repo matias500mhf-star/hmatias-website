@@ -266,7 +266,7 @@ const supplyPath = join(outDir, "supply", "index.html");
 assert.ok(existsSync(supplyPath), "Supply page must be generated");
 const supplyHtml = readFileSync(supplyPath, "utf8");
 assert.match(supplyHtml, /Procurement e/, "Supply page heading is missing");
-assert.match(supplyHtml, /não mantém stock próprio/i, "Supply stock disclosure is missing");
+assert.match(supplyHtml, /A disponibilidade de cada artigo é confirmada por pedido/i, "Supply availability must be confirmed request by request");
 assert.match(supplyHtml, /Materiais de construção/, "Supply construction-materials category is missing");
 assert.match(supplyHtml, /EPI e fardamento/, "Supply PPE and workwear category is missing");
 assert.match(supplyHtml, /Fornecimento industrial/i, "Supply industrial category is missing");
