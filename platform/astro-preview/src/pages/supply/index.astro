@@ -230,7 +230,7 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Olá
   const shortcutLinks = [...document.querySelectorAll<HTMLAnchorElement>("[data-category-shortcut]")];
   const categoryNames = Object.fromEntries(categoryButtons.map((button) => [
     button.dataset.categoryFilter || "",
-    button.firstElementChild?.textContent?.trim() || button.textContent?.trim() || ""
+    button.firstChild?.textContent?.trim() || button.textContent?.trim() || ""
   ]));
   const imageUrl = root?.dataset.diamondImage || "";
   const rfqPath = root?.dataset.rfqPath || "/source-ao/smart-rfq/";
