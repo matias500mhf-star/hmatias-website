@@ -50,7 +50,7 @@ assert.match(html, /property="og:title"/, "Open Graph title is missing");
 assert.match(html, /property="og:description"/, "Open Graph description is missing");
 assert.match(html, /name="twitter:card" content="summary_large_image"/, "Twitter card metadata is missing");
 assert.match(html, /Construção, manutenção e fornecimento/, "Homepage hero must identify the main commercial service areas");
-assert.match(html, /<body class="site-preview">/, "Non-production builds must keep the preview environment marker");
+assert.match(html, /<body class="site-preview"(?:\s|>)/, "Non-production builds must keep the preview environment marker");
 const sharedStyles = readFileSync(join(repoRoot, "platform/astro-preview/src/styles/global.css"), "utf8");
 assert.match(sharedStyles, /body\.site-production \.preview-bar,[\s\S]*?body\.site-production \.preview-disclaimer\s*\{[^}]*display:\s*none/, "Preview labels must be hidden in production builds");
 assert.match(html, /geral@comercialhmatiasps\.com/, "Commercial email is missing");
