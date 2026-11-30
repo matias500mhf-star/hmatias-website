@@ -35,7 +35,7 @@ const links = isEnglish
       <p class="footer-company">{company.legalName}</p>
       <p class="footer-summary">{isEnglish
         ? "Construction, Facilities, Supply and Business Services for companies and projects in Angola."
-        : "Construção, Facilities, Supply e Business Services para empresas e projetos em Angola."}</p>
+        : "Construção, manutenção de instalações, fornecimento e serviços empresariais para empresas e projetos em Angola."}</p>
     </div>
 
     <nav class="footer-column footer-explore" aria-label={isEnglish ? "Explore HMATIAS" : "Explorar HMATIAS"}>
@@ -52,9 +52,9 @@ const links = isEnglish
         <a data-analytics-event="catalogue_open" data-analytics-catalogue="works" href={links.works}>{isEnglish ? "Works catalogue" : "Catálogo de Obras"}</a>
         <a href={links.projects}>{isEnglish ? "Projects in development" : "Projetos em desenvolvimento"}</a>
       </div>
-      <a class="footer-area-link" href={links.facilities}>{isEnglish ? "Facilities and Maintenance" : "Facilities e Manutenção"}</a>
-      <a class="footer-area-link" href={links.supply}>Supply</a>
-      <a class="footer-area-link" href={links.business}>Business Services</a>
+      <a class="footer-area-link" href={links.facilities}>{isEnglish ? "Facilities and maintenance" : "Facilities e manutenção"}</a>
+      <a class="footer-area-link" href={links.supply}>{isEnglish ? "Supply" : "Fornecimento e procurement"}</a>
+      <a class="footer-area-link" href={links.business}>{isEnglish ? "Business Services" : "Serviços empresariais"}</a>
     </nav>
 
 
