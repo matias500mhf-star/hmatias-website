@@ -63,16 +63,25 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     }
   });
 
-  test("página Supply explica procurement e categorias de fornecimento", async ({ page }) => {
+  test("página Supply apresenta categorias reais, condições comerciais e pedidos estruturados", async ({ page }) => {
     const response = await page.goto("/supply/");
     expect(response?.status()).toBe(200);
-    await expect(page).toHaveTitle(/Supply \| Procurement/);
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Fornecimento");
-    await expect(page.locator("#categorias").getByRole("heading", { name: "Materiais de construção" })).toBeVisible();
-    await expect(page.locator("#categorias").getByRole("heading", { name: "EPI e fardamento" })).toBeVisible();
-    await expect(page.getByText("A disponibilidade de cada artigo é confirmada por pedido.", { exact: false })).toBeVisible();
-    await expect(page.locator(".supply-evidence-photo img")).toHaveCount(2);
-    await expect(page.getByRole("link", { name: "Registar pedido de cotação" })).toBeVisible();
+    await expect(page).toHaveTitle(/HMATIAS Supply \| Materiais, equipamentos e procurement em Angola/);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Materiais e equipamentos para construir, manter e operar");
+    await expect(page.locator(".supply-category-tile")).toHaveCount(3);
+    for (const label of ["Ferramentas diamantadas", "Tubos e perfis metálicos", "Chapas metálicas perfiladas"]) {
+      await expect(page.locator(".supply-category-tile").filter({ hasText: label })).toBeVisible();
+    }
+    await expect(page.locator(".supply-commercial-note")).toContainText("não mantém stock próprio");
+    await expect(page.locator(".supply-commercial-note")).toContainText("Preço, disponibilidade, origem, prazo e logística são confirmados");
+    await expect(page.locator(".supply-product-card").first()).toBeVisible();
+    await expect(page.locator(".supply-hero-quote")).toHaveAttribute("href", "/source-ao/smart-rfq/?from=supply");
+    await expect(page.locator(".supply-request-primary")).toHaveAttribute("href", "/source-ao/smart-rfq/?from=supply");
+    await expect(page.locator(".supply-product-cta").first()).toHaveAttribute("href", /from=supply&item=/);
+    const roofingTile = page.locator(".supply-category-tile").filter({ hasText: "Chapas metálicas perfiladas" });
+    const roofingRequest = new URL(await roofingTile.getAttribute("href"));
+    expect(roofingRequest.hostname).toBe("wa.me");
+    expect(roofingRequest.searchParams.get("text")?.toLowerCase()).toContain("chapas metálicas perfiladas para cobertura");
     await expect(page.getByRole("link", { name: "Voltar ao topo" })).toHaveAttribute("href", "/#inicio");
   });
 
@@ -259,7 +268,9 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
       await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
 
       if (route === "/supply/") {
-        await expect(page.getByRole("link", { name: "Registar pedido de cotação" }))
+        await expect(page.locator(".supply-hero-quote"))
+          .toHaveAttribute("href", "/source-ao/smart-rfq/?from=supply");
+        await expect(page.locator(".supply-request-primary"))
           .toHaveAttribute("href", "/source-ao/smart-rfq/?from=supply");
       }
       if (route === "/source-ao/smart-rfq/") {

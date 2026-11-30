@@ -48,10 +48,11 @@ test.describe("HMATIAS company and platform pages", () => {
     expect(serviceTitles).toEqual([
       "Construção e remodelação",
       "Facilities e manutenção",
-      "Supply e procurement",
-      "Business Services",
+      "Fornecimento e procurement",
+      "Serviços empresariais",
     ]);
-    const businessLink = page.locator(".service-row").filter({ hasText: "Business Services" });
+    const businessLink = page.locator('.service-row[href="/business-services/"]');
+    await expect(businessLink).toContainText("Serviços empresariais");
     await expect(businessLink).toHaveAttribute("href", "/business-services/");
     await businessLink.click();
     await expect(page).toHaveURL(/\/business-services\/$/);
@@ -360,6 +361,8 @@ test.describe("HMATIAS company and platform pages", () => {
     await expect(page.locator('a[href="/limpeza-pos-obra/"]')).toBeVisible();
     await page.goto("/supply/");
     await expect(page.locator('a[href="/fornecimento-de-epi-e-fardamento/"]')).toBeVisible();
+    await page.goto("/en/supply/");
+    await expect(page.locator('a[href="/en/ppe-workwear/"]')).toBeVisible();
     await page.goto("/en/facilities/");
     await expect(page.locator('a[href="/en/clean/"]')).toBeVisible();
     await expect(page.locator('a[href="/en/post-construction-cleaning/"]')).toBeVisible();
@@ -432,31 +435,69 @@ test.describe("HMATIAS company and platform pages", () => {
     }
   });
 
-  test("Supply pages publish supplier-neutral catalogues in Portuguese and English", async ({ page }) => {
+  test("Supply presents supplier-neutral references and quotation paths in Portuguese and English", async ({ page }) => {
     const cases = [
-      { route: "/supply/", pdf: "/catalogos/hmatias-ferramentas-diamantadas-2026.pdf", link: /Abrir catálogo PDF/ },
-      { route: "/en/supply/", pdf: "/catalogos/hmatias-diamond-tools-2026.pdf", link: /Open PDF catalogue/ },
+      {
+        route: "/supply/",
+        productName: /Ferramentas diamantadas/,
+        diamondPdf: "/catalogos/hmatias-ferramentas-diamantadas-2026.pdf",
+        diamondLabel: "Ferramentas diamantadas",
+        ppeLabel: /EPI e fardamento/,
+        specialistRoute: "/fornecimento-de-epi-e-fardamento/",
+      },
+      {
+        route: "/en/supply/",
+        productName: /Diamond tools/,
+        diamondPdf: "/catalogos/hmatias-diamond-tools-2026.pdf",
+        diamondLabel: "Diamond tools",
+        ppeLabel: /PPE and workwear/,
+        specialistRoute: "/en/ppe-workwear/",
+      },
     ];
     for (const item of cases) {
       await page.goto(item.route);
-      await expect(page.getByRole("heading", { name: /Ferramentas diamantadas|Diamond tools/ })).toBeVisible();
-      await expect(page.locator(".supply-catalogue-card")).toHaveCount(2);
-      const diamondCatalogue = page.locator(".supply-catalogue-card").filter({
-        hasText: /Ferramentas diamantadas|Diamond tools/,
-      });
-      await expect(diamondCatalogue).toHaveCount(1);
-      await expect(diamondCatalogue.getByRole("link", { name: item.link })).toHaveAttribute("href", item.pdf);
+      const productGrid = page.locator(".supply-product-grid");
+      const diamondProduct = productGrid.locator(".supply-product-card").filter({ hasText: item.productName }).first();
+      await expect(diamondProduct).toBeVisible();
+      await expect(diamondProduct.getByRole("heading", { level: 3 })).toContainText(item.productName);
+      const productQuote = diamondProduct.getByRole("link", { name: /Pedir cotação|Request a quote/ });
+      await expect(productQuote).toHaveAttribute("href", /smart-rfq\/\?from=supply&item=item-diamond-tools/);
+      const textOnlyProduct = productGrid.locator(".supply-product-card--text").first();
+      await expect(textOnlyProduct).toBeVisible();
+      await expect(textOnlyProduct.locator(".supply-product-visual")).toHaveCount(0);
+      await expect(page.locator(".supply-category-tile")).toHaveCount(3);
+      await expect(page.locator(".supply-document-card")).toHaveCount(2);
+      const industrialFilter = page.locator('[data-category-filter="industrial-supply"]');
+      await expect(industrialFilter).toBeVisible();
+      await industrialFilter.click();
+      const textOnlyProduct = productGrid.locator(".supply-product-card--text").first();
+      await expect(textOnlyProduct).toBeVisible();
+      await expect(textOnlyProduct.locator(".supply-product-visual")).toHaveCount(0);
+      await page.locator('[data-category-filter="all"]').click();
+      const diamondDocument = page.locator(".supply-document-card").filter({ hasText: item.diamondLabel });
+      await expect(diamondDocument).toHaveCount(1);
+      await expect(diamondDocument.locator('a[href$=".pdf"]')).toHaveAttribute("href", item.diamondPdf);
+      const ppeDocument = page.locator(".supply-document-card").filter({ hasText: item.ppeLabel });
+      await expect(ppeDocument).toHaveCount(1);
+      await expect(ppeDocument).toContainText(/parceiro|partner/i);
+      await expect(ppeDocument.getByRole("link", { name: /Consultar PDF|View PDF/ }))
+        .toHaveAttribute("href", "/catalogos/ady-ferraz-catalogo-epi.pdf");
+      await expect(page.locator(".supply-document-route")).toHaveAttribute("href", item.specialistRoute);
       await expect(page.locator(".supply-partner")).toHaveCount(0);
       const visibleText = await page.locator("main").innerText();
       expect(visibleText).not.toMatch(/SYNVOR|ADY-FERRAZ|Evolution Safety|Kent Offshore|Miliart|Fransga/i);
+      expect(visibleText).not.toMatch(/\b(?:MAT|ELE|EQP|IND)\b/i);
       expect(visibleText).not.toContain("HMATIAS Supply");
-
-      const response = await page.request.get(new URL(item.pdf, page.url()).toString());
-      expect(response.ok()).toBeTruthy();
-      expect(response.headers()["content-type"]).toContain("application/pdf");
-      const bytes = await response.body();
-      expect(Buffer.from(bytes.subarray(0, 8)).toString("ascii")).toBe("%PDF-1.4");
-      expect(Buffer.from(bytes.subarray(-6)).toString("ascii")).toContain("%%EOF");
+      const pdfLinks = page.locator(".supply-document-card a[href$='.pdf']");
+      await expect(pdfLinks).toHaveCount(2);
+      const pdfPaths = await pdfLinks.evaluateAll((links) => links.map((link) => link.getAttribute("href")));
+      for (const pdfPath of pdfPaths) {
+        const response = await page.request.get(new URL(pdfPath, page.url()).toString());
+        expect(response.ok()).toBeTruthy();
+        expect(response.headers()["content-type"]).toContain("application/pdf");
+        const bytes = await response.body();
+        expect(bytes.subarray(0, 5).toString("ascii")).toBe("%PDF-");
+      }
     }
   });
 });
