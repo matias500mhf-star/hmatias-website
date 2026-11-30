@@ -1,7 +1,7 @@
 export function responsiveImageUrl(
   source: string,
   width: number,
-  aspectRatio: number = 4 / 3,
+  aspectRatio: number = 16 / 9,
 ): string {
   const url = new URL(source);
   if (url.hostname !== "images.unsplash.com") {
@@ -21,7 +21,7 @@ export function responsiveImageUrl(
 }
 
 export function responsiveImageSrcset(source: string, aspectRatio: number = 4 / 3): string {
-  return [480, 768, 1024, 1440, 1920]
+  return [360, 480, 640, 768, 1024, 1280, 1440, 1920]
     .map((width) => `${responsiveImageUrl(source, width, aspectRatio)} ${width}w`)
     .join(", ");
 }

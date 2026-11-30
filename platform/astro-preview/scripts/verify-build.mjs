@@ -212,8 +212,8 @@ for (const [archiveHtml, languageLabel] of [[blogHtml, "Portuguese"], [englishBl
   assert.match(archiveHtml, /h=675/, languageLabel + " Blog archive image URLs must use the 16:9 crop");
 }
 const editorialStyles = readFileSync(join(repoRoot, "platform/astro-preview/src/styles/global.css"), "utf8");
-assert.match(editorialStyles, /\.editorial-feature-visual img,[\\s\\S]*?aspect-ratio:16 \/ 9/, "Blog archive imagery must keep a consistent 16:9 crop");
-assert.match(editorialStyles, /\.article-cover-figure img[\\s\\S]*?aspect-ratio:16 \/ 9/, "Blog article covers must keep a consistent 16:9 crop");
+assert.match(editorialStyles, /\.editorial-feature-visual img,[\s\S]*?aspect-ratio:\s*16\s*\/\s*9/, "Blog archive imagery must keep a consistent 16:9 crop");
+assert.match(editorialStyles, /\.article-cover-figure img[\s\S]*?aspect-ratio:\s*16\s*\/\s*9/, "Blog article covers must keep a consistent 16:9 crop");
 const supplyGuidePath = join(outDir, "blog", "como-preparar-um-pedido-de-cotacao", "index.html");
 assert.ok(existsSync(supplyGuidePath), "The published HMATIAS Supply guide must be generated");
 const supplyGuideHtml = readFileSync(supplyGuidePath, "utf8");
@@ -281,6 +281,8 @@ assert.match(supplyHtml, /Consumíveis industriais/i, "Supply industrial consuma
 assert.match(supplyHtml, /supply-catalogue-cover-diamond/, "Diamond tools catalogue cover is missing");
 assert.match(supplyHtml, /supply-catalogue-cover-ppe/, "PPE catalogue cover is missing");
 assert.match(supplyHtml, /supply-source-ao-bridge/, "Supply page must connect to SOURCE AO");
+assert.match(supplyHtml, /alt="SOURCE AO"/, "Supply page must use the official SOURCE AO logo");
+assert.match(supplyHtml, /supply-source-ao-flow/, "Supply page must explain the handoff to SOURCE AO");
 assert.match(supplyHtml, /\/source-ao\/smart-rfq\//, "Supply page must link to SOURCE AO Smart RFQ");
 assert.match(supplyHtml, /SOURCE AO/, "Supply page must link to SOURCE AO");
 assert.match(supplyHtml, /Registar pedido de cotação/, "Supply RFQ action is missing");
@@ -288,6 +290,11 @@ const supplyImgCount = (supplyHtml.match(/<img\b/g) || []).length;
 const supplyImgWithAltCount = (supplyHtml.match(/<img\b[^>]*\balt=/g) || []).length;
 assert.equal(supplyImgWithAltCount, supplyImgCount, "Every Supply page image must have an alt attribute");
 assert.equal((supplyHtml.match(/class="supply-evidence-photo"/g) || []).length, 2, "Two Supply evidence photographs are expected");
+const englishSupplyPath = join(outDir, "en", "supply", "index.html");
+assert.ok(existsSync(englishSupplyPath), "English Supply page must be generated");
+const englishSupplyHtml = readFileSync(englishSupplyPath, "utf8");
+assert.match(englishSupplyHtml, /alt="SOURCE AO"/, "English Supply page must use the official SOURCE AO logo");
+assert.match(englishSupplyHtml, /supply-source-ao-flow/, "English Supply page must explain the handoff to SOURCE AO");
 
 const smartRfqPath = join(outDir, "source-ao", "smart-rfq", "index.html");
 assert.ok(existsSync(smartRfqPath), "SOURCE AO Smart RFQ page must be generated");
