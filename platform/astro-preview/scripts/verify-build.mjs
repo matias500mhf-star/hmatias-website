@@ -278,7 +278,7 @@ assert.match(supplyHtml, /supplySearchInput/, "Supply page must provide product 
 assert.match(supplyHtml, /supplyCatalogData/, "Supply page must embed the public SOURCE AO catalogue index");
 assert.match(supplyHtml, /item-carbodiam-pantera-115/, "Supply page must expose real diamond-tool references");
 assert.match(supplyHtml, /supply-filter-rail/, "Supply page must provide category filters");
-assert.match(supplyHtml, /Adicionar ao pedido/, "Supply page must allow adding a product to Smart RFQ");
+assert.match(supplyHtml, /supply-product-cta/, "Portuguese Supply cards must provide a product-level quotation CTA");
 assert.match(supplyHtml, /ferramentas-diamantadas-referencias/, "Supply page must use a representative diamond-tools product image");
 assert.match(supplyHtml, /supply-source-bridge/, "Supply page must connect to SOURCE AO");
 assert.ok(supplyHtml.includes("/source-ao/smart-rfq/"), "Supply page must link to SOURCE AO Smart RFQ");
@@ -294,7 +294,7 @@ assert.match(englishSupplyHtml, /supplySearchInput/, "English Supply page must p
 assert.match(englishSupplyHtml, /supplyCatalogData/, "English Supply page must embed the public SOURCE AO catalogue index");
 assert.match(englishSupplyHtml, /item-carbodiam-pantera-115/, "English Supply page must expose real diamond-tool references");
 assert.match(englishSupplyHtml, /supply-filter-rail/, "English Supply page must provide category filters");
-assert.match(englishSupplyHtml, /Add to request/, "English Supply page must allow adding a product to Smart RFQ");
+assert.match(englishSupplyHtml, /supply-product-cta/, "English Supply cards must provide a product-level quotation CTA");
 assert.match(englishSupplyHtml, /supply-source-bridge/, "English Supply page must connect to SOURCE AO");
 const englishSupplyImgCount = englishSupplyHtml.split("<img").length - 1;
 const englishSupplyImgWithAltCount = (englishSupplyHtml.match(/<img[^>]*alt=/g) || []).length;
