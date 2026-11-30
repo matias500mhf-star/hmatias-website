@@ -1,6 +1,5 @@
 ---
 import { Picture } from "astro:assets";
-import sourceLogo from "../../../../../images/source-ao-logo.svg";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
@@ -53,43 +52,31 @@ const quoteUrl = (item: SupplyProduct) => {
   });
   return "/source-ao/smart-rfq/?" + params.toString();
 };
-const photoFor = (item: SupplyProduct): { src: typeof profilesPhoto | null; alt: string } | undefined => {
-  if (item.id === "item-diamond-tools") {
-    return { src: null, alt: "Discos diamantados — fotografia oficial de referência fornecida pela SYNVOR Industrial" };
-  }
-  if (item.id === "item-pipes-profiles") {
-    return { src: profilesPhoto, alt: "Perfis metálicos organizados junto a uma frente de construção" };
-  }
-  return undefined;
-};
+const hasSpecificSpecification = (value?: string) => Boolean(value?.trim() && !/^General\b/i.test(value.trim()));
 const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Olá, HMATIAS. Pretendo solicitar uma cotação de fornecimento. Seguem a referência, quantidade, destino e prazo pretendido:");
 const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponent("Olá, HMATIAS. Pretendo cotar chapas metálicas perfiladas para cobertura. Quantidade, perfil, espessura, comprimento, acabamento, local de entrega e prazo:");
 ---
 <BaseLayout
-  title="HMATIAS Supply | Materiais, equipamentos e procurement em Angola"
-  description="Pesquisa e fornecimento sob consulta de materiais, ferramentas e equipamentos para construção e operações empresariais em Angola. Pedidos estruturados por especificação, quantidade, destino e prazo."
+  title="HMATIAS Supply | Procurement em Angola"
+  description="Fornecimento sob consulta de materiais e equipamentos em Angola. Prepare o pedido com referência, especificação, quantidade, destino e prazo."
 >
   <SiteHeader />
-  <main class="supply-premium" data-language="pt" data-rfq-path="/source-ao/smart-rfq/" data-diamond-image={diamondPhotoUrl} data-profiles-image={profilesPhoto.src}>
+  <main class="supply-premium" data-language="pt" data-rfq-path="/source-ao/smart-rfq/">
     <section class="supply-premium-hero" aria-labelledby="supply-main-heading">
       <div class="supply-premium-hero-copy">
         <nav class="supply-breadcrumb" aria-label="Navegação estrutural"><a href="/">Início</a><span>/</span><span>Supply</span></nav>
         <p class="supply-eyebrow"><span></span> HMATIAS SUPPLY · PROCUREMENT</p>
         <h1 id="supply-main-heading">Materiais e equipamentos para construir, manter e operar.</h1>
-        <p class="supply-hero-lead">A HMATIAS pesquisa referências, consulta fornecedores e estrutura propostas de fornecimento conforme a especificação, a quantidade, o destino e o prazo pretendido.</p>
+        <p class="supply-hero-lead">A HMATIAS pesquisa fornecedores e prepara propostas segundo a referência, especificação, quantidade, destino e prazo pretendido.</p>
         <form class="supply-search" id="supplySearchForm" role="search">
           <label class="visually-hidden" for="supplySearchInput">Pesquisar produto, marca ou referência</label>
           <span aria-hidden="true">⌕</span>
-          <input id="supplySearchInput" type="search" autocomplete="off" placeholder="Pesquisar produto, marca, referência ou aplicação..." />
+          <input id="supplySearchInput" type="search" autocomplete="off" placeholder="Produto, marca, aplicação ou referência" />
           <button type="submit">Pesquisar</button>
         </form>
-        <div class="supply-hero-proof">
-          <span><b>01</b> Pesquisa nacional e regional</span>
-          <span><b>02</b> Validação da especificação</span>
-          <span><b>03</b> Proposta e coordenação do fornecimento</span>
-        </div>
+        <p class="supply-request-criteria">Para uma proposta comparável, inclua referência ou descrição técnica, especificação, quantidade e unidade, local de entrega e prazo pretendido.</p>
         <div class="supply-hero-actions"><a class="supply-hero-quote" href="/source-ao/smart-rfq/?from=supply">Preparar pedido de cotação ↗</a></div>
-        <p class="supply-commercial-note">FORNECIMENTO SOB CONSULTA · A HMATIAS não mantém stock próprio. Preço, disponibilidade, origem, prazo e logística são confirmados antes de cada proposta.</p>
+        <p class="supply-commercial-note">FORNECIMENTO SOB CONSULTA · A HMATIAS não mantém stock próprio. Preço, disponibilidade, origem, prazo e logística são confirmados para cada pedido. Documentos aplicáveis são identificados na proposta.</p>
       </div>
       <figure class="supply-premium-hero-image">
         <picture><img src={diamondPhotoUrl} alt="Discos diamantados — fotografia oficial de referência fornecida pela SYNVOR Industrial" width="1200" height="900" loading="eager" decoding="async"/></picture>
@@ -99,12 +86,11 @@ const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponen
 
     <section class="supply-category-section" aria-labelledby="supply-categories-heading">
       <div class="supply-section-heading">
-        <div><p class="supply-kicker">FAMÍLIAS DE FORNECIMENTO</p><h2 id="supply-categories-heading">Materiais e equipamentos por aplicação</h2></div>
-        <p>Fotografias do arquivo HMATIAS, usadas apenas nas famílias que representam. Não indicam stock disponível.</p>
+        <div><p class="supply-kicker">LINHAS EM DESTAQUE</p><h2 id="supply-categories-heading">Ferramentas diamantadas, perfis e chapas</h2></div>
       </div>
       <div class="supply-category-tiles">
-        <a class="supply-category-tile supply-category-tile-photo" href="#catalogo" data-category-shortcut="diamond-tools">
-          <picture><img src={diamondPhotoUrl} alt="Discos diamantados — fotografia de referência fornecida pela SYNVOR Industrial" width="1200" height="900" loading="lazy" decoding="async"/></picture>
+        <a class="supply-category-tile supply-category-tile-text" href="#catalogo" data-category-shortcut="diamond-tools">
+          <span class="supply-tile-index">01</span>
           <span class="supply-tile-label"><b>Ferramentas diamantadas</b><small>Discos · coroas · corte · perfuração · desbaste</small></span>
           <span class="supply-tile-arrow">↗</span>
         </a>
@@ -115,7 +101,7 @@ const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponen
         </a>
         <a class="supply-category-tile supply-category-tile-photo" href={roofingSheetsWhatsApp} target="_blank" rel="noopener noreferrer">
           <Picture src={sheetsPhoto} alt="Chapas metálicas perfiladas empilhadas para aplicação em cobertura" widths={[480,720]} sizes="(max-width:700px) 100vw, 33vw" formats={["jpeg"]} quality={82} loading="lazy" decoding="async"/>
-          <span class="supply-tile-label"><b>Chapas metálicas perfiladas</b><small>Coberturas · perfil · espessura · comprimento</small></span>
+          <span class="supply-tile-label"><b>Chapas metálicas perfiladas</b><small>Perfil · espessura · comprimento · acabamento</small><small>Solicitar cotação pelo WhatsApp</small></span>
           <span class="supply-tile-arrow">↗</span>
         </a>
       </div>
@@ -124,32 +110,26 @@ const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponen
     <section class="supply-catalogue-section" id="catalogo" aria-labelledby="supply-catalogue-heading">
       <div class="supply-section-heading supply-catalogue-heading">
         <div><p class="supply-kicker">PESQUISA DE REFERÊNCIAS</p><h2 id="supply-catalogue-heading">Consulte o índice e peça uma cotação.</h2></div>
-        <div class="supply-catalogue-count"><strong>{catalogue.items.length}</strong><span>referências públicas<br/>para consulta</span></div>
+        <div class="supply-catalogue-count"><strong>{catalogue.items.length}</strong><span>referências no índice</span></div>
       </div>
       <div class="supply-catalogue-layout">
         <aside class="supply-filter-rail" aria-label="Filtrar por categoria">
           <p>FILTRAR POR FAMÍLIA</p>
           <button type="button" class="is-active" data-category-filter="all" aria-pressed="true">Todas as famílias <span>{catalogue.items.length}</span></button>
           {categories.map((category) => <button type="button" data-category-filter={category.id} aria-pressed="false">{category.name_pt}<span>{category.count}</span></button>)}
-          <div class="supply-filter-note"><b>Referência não listada?</b><span>Envie a descrição, quantidade, local de entrega e prazo pretendido.</span><a href="/source-ao/smart-rfq/">Pedir cotação ↗</a></div>
+          <div class="supply-filter-note"><b>Artigo não listado?</b><span>Indique descrição técnica, quantidade/unidade, local de entrega e prazo.</span><a href="/source-ao/smart-rfq/">Preparar cotação ↗</a></div>
         </aside>
         <div class="supply-products-area">
-          <div class="supply-results-toolbar"><p id="supplyResultsCount" role="status">Referências em destaque</p><span>Preço e disponibilidade sujeitos a confirmação comercial</span></div>
+          <div class="supply-results-toolbar"><p id="supplyResultsCount" role="status">Referências em destaque</p></div>
           <div class="supply-product-grid" id="supplyProductGrid">
             {featuredProducts.map((item) => {
-              const photo = photoFor(item);
-              const isFamily = item.id === "item-diamond-tools" || item.id === "item-pipes-profiles" || item.subcategory === "general" || /família|family/i.test((item.name_pt || "") + " " + item.name);
               return (
-                <article class:list={["supply-product-card", photo ? "has-product-photo" : "supply-product-card--text"]}>
-                  {photo && <div class="supply-product-visual">
-                    {photo.src === null ? <picture><img src={photo.src} alt={photo.alt} width="1200" height="900" loading="lazy" decoding="async"/></picture> : <Picture src={photo.src} alt={photo.alt} widths={[360,640]} sizes="(max-width:700px) 100vw, 42vw" formats={["jpeg"]} quality={82} loading="lazy" decoding="async"/>}
-                    <span class="supply-product-type">{isFamily ? "FAMÍLIA" : "REFERÊNCIA"}</span>
-                  </div>}
+                <article class="supply-product-card supply-product-card--text">
                   <div class="supply-product-info">
                     <p class="supply-product-category">{categoryNames[item.category] || item.category}</p>
                     <h3>{item.name_pt || item.name}</h3>
                     {referenceOf(item) && <span class="supply-product-reference">REF. {referenceOf(item)}</span>}
-                    <p class="supply-product-spec">{item.specification}</p>
+                    {hasSpecificSpecification(item.specification) && <p class="supply-product-spec">{item.specification}</p>}
                     <a class="supply-product-cta" href={quoteUrl(item)}>Pedir cotação <span>↗</span></a>
                   </div>
                 </article>
@@ -158,11 +138,10 @@ const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponen
           </div>
           <button class="supply-load-more" id="supplyLoadMore" type="button" hidden>Mostrar mais referências</button>
           <div class="supply-empty-results" id="supplyEmptyResults" hidden>
-            <b>Não encontrámos essa referência.</b>
-            <span>Experimente outra palavra ou envie uma descrição através do SOURCE AO.</span>
-            <a href="/source-ao/smart-rfq/">Preparar Smart RFQ ↗</a>
+            <b>Não encontrámos este artigo.</b>
+            <span>Pesquise por modelo ou referência, ou envie a descrição técnica pelo Smart RFQ.</span>
+            <a href="/source-ao/smart-rfq/">Preparar cotação ↗</a>
           </div>
-          <p class="supply-index-note">As fotografias só são associadas às famílias que representam. As restantes referências são apresentadas sem imagem própria até existir fotografia de produto validada. Nenhuma imagem confirma stock, preço ou disponibilidade.</p>
         </div>
       </div>
       <script type="application/json" id="supplyCatalogData" set:html={JSON.stringify(searchIndex)}></script>
@@ -170,41 +149,23 @@ const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponen
 
     <section class="supply-documents-section" aria-labelledby="supply-documents-heading">
       <div class="supply-section-heading">
-        <div><p class="supply-kicker">DOCUMENTAÇÃO PARA CONSULTA</p><h2 id="supply-documents-heading">Catálogos e fichas disponíveis</h2></div>
-        <p>Consulte os documentos completos para confirmar modelos, imagens e características antes de solicitar a cotação.</p>
+        <div><p class="supply-kicker">CATÁLOGOS TÉCNICOS</p><h2 id="supply-documents-heading">Documentos para identificar artigos</h2></div>
       </div>
       <div class="supply-document-grid">
         <article class="supply-document-card">
-          <div class="supply-document-cover supply-document-cover-photo">
-            <picture><img src={diamondPhotoUrl} alt="Discos diamantados — fotografia de referência fornecida pela SYNVOR Industrial" width="1200" height="900" loading="lazy" decoding="async"/></picture>
-            <span>HMATIAS · CATÁLOGO TÉCNICO</span>
-          </div>
-          <div class="supply-document-info"><div><span>PDF · PORTUGUÊS · 2026</span><h3>Ferramentas diamantadas</h3><p>Discos, coroas e soluções de corte, perfuração e desbaste.</p></div><a href="/catalogos/hmatias-ferramentas-diamantadas-2026.pdf" target="_blank" rel="noopener noreferrer">Consultar PDF ↗</a></div>
+          <div class="supply-document-cover supply-document-cover-pdf"><span class="supply-pdf-mark">PDF</span><span>HMATIAS · CATÁLOGO TÉCNICO</span><b>FERRAMENTAS<br/>DIAMANTADAS</b><small>REFERÊNCIAS · DIMENSÕES · APLICAÇÕES</small></div>
+          <div class="supply-document-info"><div><span>PDF · PORTUGUÊS · 2026</span><h3>Ferramentas diamantadas</h3></div><a href="/catalogos/hmatias-ferramentas-diamantadas-2026.pdf" target="_blank" rel="noopener noreferrer">Consultar PDF ↗</a></div>
         </article>
         <article class="supply-document-card">
-          <div class="supply-document-cover supply-document-cover-pdf">
-            <span class="supply-pdf-mark">PDF</span><span>CATÁLOGO DE PARCEIRO</span><b>EPI<br/> & FARDAMENTO</b><small>PROTECÇÃO · SEGURANÇA · VESTUÁRIO</small>
-          </div>
-          <div class="supply-document-info"><div><span>PDF · EPI</span><h3>EPI e fardamento</h3><p>Documento de parceiro com fotografias e especificações dos artigos.</p><a class="supply-document-route" href="/fornecimento-de-epi-e-fardamento/">Explorar EPI e fardamento ↗</a></div><a href="/catalogos/ady-ferraz-catalogo-epi.pdf" target="_blank" rel="noopener noreferrer">Consultar PDF ↗</a></div>
+          <div class="supply-document-cover supply-document-cover-pdf"><span class="supply-pdf-mark">PDF</span><span>CATÁLOGO DE PARCEIRO</span><b>EPI<br/> & FARDAMENTO</b><small>PROTECÇÃO · SEGURANÇA · VESTUÁRIO</small></div>
+          <div class="supply-document-info"><div><span>PDF · EPI</span><h3>EPI e fardamento</h3><a class="supply-document-route" href="/fornecimento-de-epi-e-fardamento/">Ver categorias e requisitos ↗</a></div><a href="/catalogos/ady-ferraz-catalogo-epi.pdf" target="_blank" rel="noopener noreferrer">Consultar PDF ↗</a></div>
         </article>
       </div>
     </section>
 
-    <section class="supply-source-bridge" aria-labelledby="supply-source-heading">
-      <div class="supply-source-logo"><img src={sourceLogo.src} width="190" height="90" alt="SOURCE AO"/></div>
-      <div class="supply-source-copy"><p class="supply-kicker">PESQUISA E PEDIDOS ESTRUTURADOS</p><h2 id="supply-source-heading">A referência não está no índice?</h2><p>Use o SOURCE AO Smart RFQ para descrever o artigo, indicar requisitos técnicos, quantidades, destino e prazo num único pedido.</p></div>
-      <div class="supply-source-actions"><a class="supply-source-button" href={company.sourceAoUrl}>Explorar SOURCE AO ↗</a><a href="/source-ao/smart-rfq/">Preparar Smart RFQ</a><a href="/source-ao/radar/">Consultar Radar</a></div>
-    </section>
-
-    <section class="supply-process-section" aria-label="Etapas do pedido de fornecimento">
-      <div><span>01</span><b>Especificar</b><small>Referência, aplicação, quantidade e destino.</small></div>
-      <div><span>02</span><b>Consultar</b><small>Pesquisa de alternativas e validação comercial.</small></div>
-      <div><span>03</span><b>Propor</b><small>Preço, prazo, logística e condições aplicáveis.</small></div>
-    </section>
-
     <section class="supply-request-strip">
-      <div><p class="supply-kicker">PEDIDO DE FORNECIMENTO</p><h2>Envie a sua lista para cotação.</h2><p>Uma única consulta pode incluir vários artigos, quantidades, especificações e locais de entrega.</p></div>
-      <div><a class="supply-request-primary" href="/source-ao/smart-rfq/?from=supply">Criar pedido no Smart RFQ ↗</a><a class="supply-request-secondary" href={whatsappSupply} target="_blank" rel="noopener noreferrer">Contactar pelo WhatsApp</a></div>
+      <div><p class="supply-kicker">PEDIDO DE COTAÇÃO</p><h2>Vários artigos? Envie uma lista única.</h2><p>Agrupe referências, quantidades, locais de entrega e prazos num só pedido.</p></div>
+      <div><a class="supply-request-primary" href="/source-ao/smart-rfq/?from=supply">Preparar pedido de cotação ↗</a><a class="supply-request-secondary" href={whatsappSupply} target="_blank" rel="noopener noreferrer">Falar com a HMATIAS pelo WhatsApp</a></div>
     </section>
   </main>
   <SiteFooter />
