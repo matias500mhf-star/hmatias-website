@@ -6,9 +6,9 @@ import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
 import { company } from "../../data/site";
 import publicCatalog from "../../../../../source-ao/data/public-catalog.json";
-import diamondPhoto from "../../../../../images/catalogue/ferramentas-diamantadas-referencias.webp";
 import profilesPhoto from "../../../../../images/catalogue/perfis-metalicos-estrutura.webp";
 import sheetsPhoto from "../../../../../images/catalogue/chapas-cobertura-fornecimento.webp";
+const diamondPhotoUrl = "https://synvor-industrial.com/assets/hero-disco-D1f_Holr.jpg";
 type SupplyProduct = {
   id: string;
   name: string;
@@ -55,7 +55,7 @@ const quoteUrl = (item: SupplyProduct) => {
 };
 const photoFor = (item: SupplyProduct) => {
   if (item.id === "item-diamond-tools") {
-    return { src: diamondPhoto, alt: "Ferramentas diamantadas — fotografia de referência da família" };
+    return { src: diamondPhotoUrl, alt: "Discos diamantados — fotografia oficial de referência fornecida pela SYNVOR Industrial" };
   }
   if (item.id === "item-pipes-profiles") {
     return { src: profilesPhoto, alt: "Perfis metálicos organizados junto a uma frente de construção" };
@@ -70,7 +70,7 @@ const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponen
   description="Pesquisa e fornecimento sob consulta de materiais, ferramentas e equipamentos para construção e operações empresariais em Angola. Pedidos estruturados por especificação, quantidade, destino e prazo."
 >
   <SiteHeader />
-  <main class="supply-premium" data-language="pt" data-rfq-path="/source-ao/smart-rfq/" data-diamond-image={diamondPhoto.src} data-profiles-image={profilesPhoto.src}>
+  <main class="supply-premium" data-language="pt" data-rfq-path="/source-ao/smart-rfq/" data-diamond-image={diamondPhotoUrl} data-profiles-image={profilesPhoto.src}>
     <section class="supply-premium-hero" aria-labelledby="supply-main-heading">
       <div class="supply-premium-hero-copy">
         <nav class="supply-breadcrumb" aria-label="Navegação estrutural"><a href="/">Início</a><span>/</span><span>Supply</span></nav>
@@ -92,8 +92,8 @@ const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponen
         <p class="supply-commercial-note">FORNECIMENTO SOB CONSULTA · A HMATIAS não mantém stock próprio. Preço, disponibilidade, origem, prazo e logística são confirmados antes de cada proposta.</p>
       </div>
       <figure class="supply-premium-hero-image">
-        <Picture src={diamondPhoto} alt="Discos diamantados e coroas de perfuração apresentados como imagem representativa da família de ferramentas diamantadas" widths={[640]} sizes="(max-width: 800px) 100vw, 48vw" formats={["jpeg"]} quality={82} loading="eager" decoding="async" />
-        <figcaption>IMAGEM REPRESENTATIVA · FERRAMENTAS DIAMANTADAS</figcaption>
+        <picture><img src={diamondPhotoUrl} alt="Discos diamantados — fotografia oficial de referência fornecida pela SYNVOR Industrial" width="1200" height="900" loading="eager" decoding="async"/></picture>
+        <figcaption>FOTOGRAFIA OFICIAL DE REFERÊNCIA · SYNVOR INDUSTRIAL</figcaption>
       </figure>
     </section>
 
@@ -104,7 +104,7 @@ const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponen
       </div>
       <div class="supply-category-tiles">
         <a class="supply-category-tile supply-category-tile-photo" href="#catalogo" data-category-shortcut="diamond-tools">
-          <Picture src={diamondPhoto} alt="Ferramentas diamantadas, discos e coroas de perfuração" widths={[480,720]} sizes="(max-width:700px) 100vw, 33vw" formats={["jpeg"]} quality={82} loading="lazy" decoding="async"/>
+          <picture><img src={diamondPhotoUrl} alt="Discos diamantados — fotografia de referência fornecida pela SYNVOR Industrial" width="1200" height="900" loading="lazy" decoding="async"/></picture>
           <span class="supply-tile-label"><b>Ferramentas diamantadas</b><small>Discos · coroas · corte · perfuração · desbaste</small></span>
           <span class="supply-tile-arrow">↗</span>
         </a>
@@ -142,7 +142,7 @@ const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponen
               return (
                 <article class:list={["supply-product-card", photo ? "has-product-photo" : "supply-product-card--text"]}>
                   {photo && <div class="supply-product-visual">
-                    <Picture src={photo.src} alt={photo.alt} widths={[360,640]} sizes="(max-width:700px) 100vw, 42vw" formats={["jpeg"]} quality={82} loading="lazy" decoding="async"/>
+                    {photo.src === diamondPhotoUrl ? <picture><img src={photo.src} alt={photo.alt} width="1200" height="900" loading="lazy" decoding="async"/></picture> : <Picture src={photo.src} alt={photo.alt} widths={[360,640]} sizes="(max-width:700px) 100vw, 42vw" formats={["jpeg"]} quality={82} loading="lazy" decoding="async"/>}
                     <span class="supply-product-type">{isFamily ? "FAMÍLIA" : "REFERÊNCIA"}</span>
                   </div>}
                   <div class="supply-product-info">
@@ -176,7 +176,7 @@ const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponen
       <div class="supply-document-grid">
         <article class="supply-document-card">
           <div class="supply-document-cover supply-document-cover-photo">
-            <Picture src={diamondPhoto} alt="Discos e coroas diamantadas" widths={[480]} sizes="(max-width:700px) 100vw, 28vw" formats={["jpeg"]} quality={78} loading="lazy" decoding="async"/>
+            <picture><img src={diamondPhotoUrl} alt="Discos diamantados — fotografia de referência fornecida pela SYNVOR Industrial" width="1200" height="900" loading="lazy" decoding="async"/></picture>
             <span>HMATIAS · CATÁLOGO TÉCNICO</span>
           </div>
           <div class="supply-document-info"><div><span>PDF · PORTUGUÊS · 2026</span><h3>Ferramentas diamantadas</h3><p>Discos, coroas e soluções de corte, perfuração e desbaste.</p></div><a href="/catalogos/hmatias-ferramentas-diamantadas-2026.pdf" target="_blank" rel="noopener noreferrer">Consultar PDF ↗</a></div>
