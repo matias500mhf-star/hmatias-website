@@ -282,7 +282,7 @@ assert.match(supplyHtml, /supply-product-cta/, "Portuguese Supply cards must pro
 assert.match(supplyHtml, /ferramentas-diamantadas-referencias/, "Supply page must use a representative diamond-tools product image");
 assert.match(supplyHtml, /supply-source-bridge/, "Supply page must connect to SOURCE AO");
 assert.ok(supplyHtml.includes("/source-ao/smart-rfq/"), "Supply page must link to SOURCE AO Smart RFQ");
-assert.match(supplyHtml, /Não constitui confirmação de stock/i, "Supply page must not imply live stock availability");
+assert.match(supplyHtml, /A HMATIAS não mantém stock próprio/i, "Portuguese Supply page must disclose that HMATIAS carries no own stock");
 const supplyImgCount = supplyHtml.split("<img").length - 1;
 const supplyImgWithAltCount = (supplyHtml.match(/<img[^>]*alt=/g) || []).length;
 assert.equal(supplyImgWithAltCount, supplyImgCount, "Every Supply page image must have an alt attribute");
@@ -290,6 +290,7 @@ const englishSupplyPath = join(outDir, "en", "supply", "index.html");
 assert.ok(existsSync(englishSupplyPath), "English Supply page must be generated");
 const englishSupplyHtml = readFileSync(englishSupplyPath, "utf8");
 assert.match(englishSupplyHtml, /Search the index and request a quotation\./, "English Supply page must use the product index and quotation heading");
+assert.match(englishSupplyHtml, /HMATIAS does not hold its own stock/i, "English Supply page must disclose that HMATIAS carries no own stock");
 assert.match(englishSupplyHtml, /supplySearchInput/, "English Supply page must provide product and reference search");
 assert.match(englishSupplyHtml, /supplyCatalogData/, "English Supply page must embed the public SOURCE AO catalogue index");
 assert.match(englishSupplyHtml, /item-carbodiam-pantera-115/, "English Supply page must expose real diamond-tool references");
