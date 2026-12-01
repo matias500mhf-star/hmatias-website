@@ -1,38 +1,79 @@
 ---
 import { Picture } from "astro:assets";
-import { projects } from "../data/projects";
+import foundationPhoto from "../../../../images/catalogue/obra-privada-luanda-cofragem-armadura-fundacao.avif";
+import masonryPhoto from "../../../../images/catalogue/obra-privada-luanda-detalhe-alvenaria.avif";
 import { company } from "../data/site";
+
+const isEnglish = Astro.url.pathname.startsWith("/en/");
+const catalogueUrl = isEnglish ? "/en/works-catalogue/" : company.worksCatalogueUrl;
 ---
-<section class="portfolio section-pad" id="projetos" aria-labelledby="components-projectgallery-section-1-heading">
+
+<section class="portfolio section-pad" id={isEnglish ? "projects" : "projetos"} aria-labelledby="homepage-work-heading">
   <div class="portfolio-top">
     <div>
-      <div class="section-kicker">03 / REFERÊNCIAS VISUAIS</div>
-      <h2 id="components-projectgallery-section-1-heading">Construção em detalhe<br /><em>elementos e fases visíveis.</em></h2>
+      <div class="section-kicker">{isEnglish ? "02 / PROJECT RECORD" : "02 / REGISTO DE INTERVENÇÃO"}</div>
+      <h2 id="homepage-work-heading">
+        {isEnglish ? <>Foundations and masonry<br /><em>in Luanda.</em></> : <>Fundações e alvenaria<br /><em>em Luanda.</em></>}
+      </h2>
     </div>
-    <p>Uma seleção de elementos construtivos e fases de execução presentes no arquivo visual. As legendas descrevem apenas o que é observável.</p>
+    <p>{isEnglish
+      ? "A documented private construction intervention. The photographs show foundation formwork and reinforcement, alongside blockwork details. The client's identity remains confidential."
+      : "Uma intervenção de construção civil documentada. As fotografias mostram cofragem e armaduras num elemento de fundação, bem como pormenores de alvenaria em blocos. A identidade do cliente permanece confidencial."}</p>
   </div>
 
-  <div class="project-grid">
-    {projects.map((project) => (
-      <article class="project-card">
-        <figure class="project-photo">
-          <Picture
-            src={project.image}
-            alt={project.alt}
-            widths={[480, 720, 1040]}
-            sizes="(max-width: 650px) 100vw, 50vw"
-            formats={["avif", "webp"]} fallbackFormat="jpg"
-            quality={82} decoding="async" loading="lazy" />
-        </figure>
-        <div class="project-caption">
-          <span>{project.category}</span>
-          <h3>{project.title}</h3>
-          <p>{project.description}</p>
-        </div>
-      </article>
-    ))}
+  <div class="project-grid project-feature-grid">
+    <article class="project-card">
+      <figure class="project-photo">
+        <Picture
+          src={foundationPhoto}
+          alt={isEnglish ? "Formwork and reinforcement positioned in a foundation element" : "Cofragem e armaduras posicionadas num elemento de fundação"}
+          widths={[480, 720, 960]}
+          sizes="(max-width: 700px) 100vw, 50vw"
+          formats={["avif", "webp"]} fallbackFormat="jpg"
+          quality={84} decoding="async" loading="lazy" />
+      </figure>
+      <div class="project-caption">
+        <span>{isEnglish ? "FOUNDATION PREPARATION" : "PREPARAÇÃO DE FUNDAÇÃO"}</span>
+        <h3>{isEnglish ? "Formwork and reinforcement" : "Cofragem e armaduras"}</h3>
+        <p>{isEnglish
+          ? "Formwork and reinforcement visible in a foundation element."
+          : "Cofragem e armaduras visíveis num elemento de fundação."}</p>
+      </div>
+    </article>
+
+    <article class="project-card">
+      <figure class="project-photo">
+        <Picture
+          src={masonryPhoto}
+          alt={isEnglish ? "Close view of a wall built with concrete blocks" : "Pormenor de uma parede executada em blocos de betão"}
+          widths={[480, 720, 960]}
+          sizes="(max-width: 700px) 100vw, 50vw"
+          formats={["avif", "webp"]} fallbackFormat="jpg"
+          quality={84} decoding="async" loading="lazy" />
+      </figure>
+      <div class="project-caption">
+        <span>{isEnglish ? "BLOCKWORK" : "ALVENARIA"}</span>
+        <h3>{isEnglish ? "Concrete blockwork" : "Alvenaria em blocos de betão"}</h3>
+        <p>{isEnglish
+          ? "A close view of the blockwork visible in the intervention record."
+          : "Pormenor da alvenaria em blocos documentada nesta intervenção."}</p>
+      </div>
+    </article>
   </div>
-  <div class="portfolio-note"><span>ARQUIVO FOTOGRÁFICO · ELEMENTOS VISÍVEIS</span><span>HMATIAS · ANGOLA</span></div>
-  <div class="portfolio-catalogue-link"><a data-analytics-event="catalogue_open" data-analytics-catalogue="works" href={company.worksCatalogueUrl}>Ver catálogo de obras, intervenções e fornecimentos <span aria-hidden="true">↗</span></a></div>
-  <style>.portfolio-catalogue-link { display:flex; justify-content:flex-end; margin-top:24px; } .portfolio-catalogue-link a { display:inline-flex; align-items:center; gap:18px; padding-bottom:9px; color:var(--hm-blue); border-bottom:1px solid var(--hm-blue); font-size:11px; font-weight:700; }</style>
+
+  <div class="portfolio-note">
+    <span>{isEnglish ? "PRIVATE CLIENT · IDENTITY WITHHELD" : "CLIENTE PRIVADO · IDENTIDADE CONFIDENCIAL"}</span>
+    <span>{isEnglish ? "LUANDA, ANGOLA" : "LUANDA, ANGOLA"}</span>
+  </div>
+  <div class="portfolio-catalogue-link">
+    <a data-analytics-event="catalogue_open" data-analytics-catalogue="works" href={catalogueUrl}>
+      {isEnglish ? "View works and supply catalogue" : "Ver catálogo de obras e fornecimentos"} <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+  <style>
+    .project-feature-grid { align-items: start; }
+    .portfolio-catalogue-link { display:flex; justify-content:flex-end; margin-top:24px; }
+    .portfolio-catalogue-link a { display:inline-flex; align-items:center; gap:18px; padding-bottom:9px; color:var(--hm-blue); border-bottom:1px solid var(--hm-blue); font-size:11px; font-weight:700; }
+    @media(max-width:650px) { .project-feature-grid { grid-template-columns:1fr; gap:28px; } }
+  </style>
 </section>
