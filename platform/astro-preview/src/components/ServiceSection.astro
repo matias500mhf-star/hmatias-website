@@ -1,17 +1,32 @@
 ---
 import { services } from "../data/site";
+
+const isEnglish = Astro.url.pathname.startsWith("/en/");
+const serviceItems = isEnglish
+  ? [
+      { number: "01", title: "Construction and remodelling", description: "Buildings · Infrastructure · Paving · Finishes", href: "/en/construction/", icon: "building" },
+      { number: "02", title: "Facilities and maintenance", description: "Building maintenance · Cleaning · Operational support", href: "/en/facilities/", icon: "maintenance" },
+      { number: "03", title: "Supply and procurement", description: "Sourcing · Materials · Consumables · Equipment", href: "/en/supply/", icon: "supply" },
+      { number: "04", title: "Business Services", description: "Administrative support · Documentation · Business services", href: "/en/business-services/", icon: "business" }
+    ]
+  : services;
 ---
-<section class="services section-pad" id="servicos" aria-labelledby="components-servicesection-section-1-heading">
+
+<section class="services section-pad" id={isEnglish ? "services" : "servicos"} aria-labelledby="components-servicesection-section-1-heading">
   <div class="section-heading">
     <div>
-      <div class="section-kicker">02 / O QUE FAZEMOS</div>
-      <h2 id="components-servicesection-section-1-heading">Serviços que respondem<br /><em>a necessidades reais.</em></h2>
+      <div class="section-kicker">{isEnglish ? "01 / WHAT WE DO" : "01 / O QUE FAZEMOS"}</div>
+      <h2 id="components-servicesection-section-1-heading">
+        {isEnglish ? <>Services built<br /><em>around real requirements.</em></> : <>Serviços orientados<br /><em>para necessidades reais.</em></>}
+      </h2>
     </div>
-    <p>Quatro áreas de atuação. Um ponto de contacto para analisar o pedido e definir a melhor forma de execução.</p>
+    <p>{isEnglish
+      ? "Four business areas, one point of contact to assess the requirement and define a suitable scope."
+      : "Quatro áreas de negócio. Um ponto de contacto para analisar cada pedido e definir o âmbito adequado."}</p>
   </div>
 
   <div class="service-list">
-    {services.map((service) => (
+    {serviceItems.map((service) => (
       <article class="service-item">
         <a class="service-row" href={service.href}>
           <span class="service-number">{service.number}</span>
@@ -30,5 +45,5 @@ import { services } from "../data/site";
       </article>
     ))}
   </div>
-  <div class="services-foot"><span>01—04</span><span>CAPACIDADES HMATIAS</span></div>
+  <div class="services-foot"><span>01—04</span><span>{isEnglish ? "HMATIAS BUSINESS AREAS" : "ÁREAS DE NEGÓCIO HMATIAS"}</span></div>
 </section>
