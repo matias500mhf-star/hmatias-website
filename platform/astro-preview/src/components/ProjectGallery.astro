@@ -1,69 +1,75 @@
 ---
 import { Picture } from "astro:assets";
-import foundationPhoto from "../../../../images/catalogue/obra-privada-luanda-cofragem-armadura-fundacao.avif";
-import masonryPhoto from "../../../../images/catalogue/obra-privada-luanda-detalhe-alvenaria.avif";
+import { projects } from "../data/projects";
 import { company } from "../data/site";
 
 const isEnglish = Astro.url.pathname.startsWith("/en/");
 const catalogueUrl = isEnglish ? "/en/works-catalogue/" : company.worksCatalogueUrl;
+const englishCaptions = [
+  {
+    category: "METAL STRUCTURES",
+    title: "Metal structure and supporting masonry",
+    description: "Metal structure, sheet roof covering and supporting masonry visible during an execution stage.",
+    alt: "Metal structure with sheet roof covering and supporting masonry"
+  },
+  {
+    category: "INFRASTRUCTURE",
+    title: "Earthmoving and site preparation",
+    description: "Earthmoving equipment on natural ground, with excavated and levelled material visible.",
+    alt: "Earthmoving equipment on natural ground"
+  },
+  {
+    category: "FACILITIES · MAINTENANCE",
+    title: "Profiled roofing sheets",
+    description: "New profiled sheets positioned beside existing sheets on a roof under intervention.",
+    alt: "New profiled roofing sheets beside existing sheets"
+  },
+  {
+    category: "RURAL CONSTRUCTION",
+    title: "Pavilions with metal roofing",
+    description: "Two elongated pavilions with metal roofing and partially open sides.",
+    alt: "Two elongated pavilions with metal roofing and partially open sides"
+  }
+];
 ---
 
 <section class="portfolio section-pad" id={isEnglish ? "projects" : "projetos"} aria-labelledby="homepage-work-heading">
   <div class="portfolio-top">
     <div>
-      <div class="section-kicker">{isEnglish ? "02 / PROJECT RECORD" : "02 / REGISTO DE INTERVENÇÃO"}</div>
+      <div class="section-kicker">{isEnglish ? "02 / VISUAL REFERENCES" : "02 / REFERÊNCIAS VISUAIS"}</div>
       <h2 id="homepage-work-heading">
-        {isEnglish ? <>Foundations and masonry<br /><em>in Luanda.</em></> : <>Fundações e alvenaria<br /><em>em Luanda.</em></>}
+        {isEnglish ? <>Construction in detail<br /><em>visible elements and stages.</em></> : <>Construção em detalhe<br /><em>elementos e fases visíveis.</em>}
       </h2>
     </div>
     <p>{isEnglish
-      ? "A documented private construction intervention. The photographs show foundation formwork and reinforcement, alongside blockwork details. The client's identity remains confidential."
-      : "Uma intervenção de construção civil documentada. As fotografias mostram cofragem e armaduras num elemento de fundação, bem como pormenores de alvenaria em blocos. A identidade do cliente permanece confidencial."}</p>
+      ? "A selection of construction elements and execution stages from the visual archive. Captions describe only what can be observed."
+      : "Uma selecção de elementos construtivos e fases de execução presentes no arquivo visual. As legendas descrevem apenas o que é observável."}</p>
   </div>
 
-  <div class="project-grid project-feature-grid">
-    <article class="project-card">
-      <figure class="project-photo">
-        <Picture
-          src={foundationPhoto}
-          alt={isEnglish ? "Formwork and reinforcement positioned in a foundation element" : "Cofragem e armaduras posicionadas num elemento de fundação"}
-          widths={[480, 720, 960]}
-          sizes="(max-width: 700px) 100vw, 50vw"
-          formats={["avif", "webp"]} fallbackFormat="jpg"
-          quality={84} decoding="async" loading="lazy" />
-      </figure>
-      <div class="project-caption">
-        <span>{isEnglish ? "FOUNDATION PREPARATION" : "PREPARAÇÃO DE FUNDAÇÃO"}</span>
-        <h3>{isEnglish ? "Formwork and reinforcement" : "Cofragem e armaduras"}</h3>
-        <p>{isEnglish
-          ? "Formwork and reinforcement visible in a foundation element."
-          : "Cofragem e armaduras visíveis num elemento de fundação."}</p>
-      </div>
-    </article>
-
-    <article class="project-card">
-      <figure class="project-photo">
-        <Picture
-          src={masonryPhoto}
-          alt={isEnglish ? "Close view of a wall built with concrete blocks" : "Pormenor de uma parede executada em blocos de betão"}
-          widths={[480, 720, 960]}
-          sizes="(max-width: 700px) 100vw, 50vw"
-          formats={["avif", "webp"]} fallbackFormat="jpg"
-          quality={84} decoding="async" loading="lazy" />
-      </figure>
-      <div class="project-caption">
-        <span>{isEnglish ? "BLOCKWORK" : "ALVENARIA"}</span>
-        <h3>{isEnglish ? "Concrete blockwork" : "Alvenaria em blocos de betão"}</h3>
-        <p>{isEnglish
-          ? "A close view of the blockwork visible in the intervention record."
-          : "Pormenor da alvenaria em blocos documentada nesta intervenção."}</p>
-      </div>
-    </article>
+  <div class="project-grid">
+    {projects.map((project, index) => (
+      <article class="project-card">
+        <figure class="project-photo">
+          <Picture
+            src={project.image}
+            alt={isEnglish ? englishCaptions[index].alt : project.alt}
+            widths={[480, 720, 1040]}
+            sizes="(max-width: 650px) 100vw, 50vw"
+            formats={["avif", "webp"]} fallbackFormat="jpg"
+            quality={82} decoding="async" loading="lazy" />
+        </figure>
+        <div class="project-caption">
+          <span>{isEnglish ? englishCaptions[index].category : project.category}</span>
+          <h3>{isEnglish ? englishCaptions[index].title : project.title}</h3>
+          <p>{isEnglish ? englishCaptions[index].description : project.description}</p>
+        </div>
+      </article>
+    ))}
   </div>
 
   <div class="portfolio-note">
-    <span>{isEnglish ? "PRIVATE CLIENT · IDENTITY WITHHELD" : "CLIENTE PRIVADO · IDENTIDADE CONFIDENCIAL"}</span>
-    <span>{isEnglish ? "LUANDA, ANGOLA" : "LUANDA, ANGOLA"}</span>
+    <span>{isEnglish ? "VISUAL ARCHIVE · VISIBLE ELEMENTS" : "ARQUIVO VISUAL · ELEMENTOS VISÍVEIS"}</span>
+    <span>HMATIAS · ANGOLA</span>
   </div>
   <div class="portfolio-catalogue-link">
     <a data-analytics-event="catalogue_open" data-analytics-catalogue="works" href={catalogueUrl}>
@@ -71,9 +77,7 @@ const catalogueUrl = isEnglish ? "/en/works-catalogue/" : company.worksCatalogue
     </a>
   </div>
   <style>
-    .project-feature-grid { align-items: start; }
     .portfolio-catalogue-link { display:flex; justify-content:flex-end; margin-top:24px; }
     .portfolio-catalogue-link a { display:inline-flex; align-items:center; gap:18px; padding-bottom:9px; color:var(--hm-blue); border-bottom:1px solid var(--hm-blue); font-size:11px; font-weight:700; }
-    @media(max-width:650px) { .project-feature-grid { grid-template-columns:1fr; gap:28px; } }
   </style>
 </section>
