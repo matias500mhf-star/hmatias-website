@@ -1,0 +1,71 @@
+---
+const isEnglish = Astro.url.pathname.startsWith("/en/");
+---
+<div class="hero-artwork" aria-hidden="true">
+  <svg viewBox="0 0 720 600" role="presentation" focusable="false">
+    <defs>
+      <pattern id="hm-hero-grid" width="36" height="36" patternUnits="userSpaceOnUse">
+        <path d="M36 0H0V36" fill="none" stroke="#9dbbd2" stroke-opacity=".10" stroke-width="1"/>
+      </pattern>
+      <linearGradient id="hm-hero-wash" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#174a76" stop-opacity=".55"/>
+        <stop offset="1" stop-color="#061d35" stop-opacity=".04"/>
+      </linearGradient>
+    </defs>
+    <rect x="0" y="0" width="720" height="600" fill="url(#hm-hero-grid)"/>
+    <rect x="0" y="0" width="720" height="600" fill="url(#hm-hero-wash)"/>
+
+    <g fill="none" stroke="#a9c8de" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter">
+      <path d="M118 270 360 112 602 270"/>
+      <path d="M146 280 360 142 574 280"/>
+      <path d="M146 280V462H574V280"/>
+      <path d="M574 280 626 313V490L574 462"/>
+      <path d="M146 462 94 492V313L146 280"/>
+      <path d="M94 313 308 173 626 313"/>
+      <path d="M308 173V353"/>
+      <path d="M360 142V462"/>
+      <path d="M412 175V462"/>
+      <path d="M146 338H574"/>
+      <path d="M146 393H574"/>
+      <path d="M94 365 308 226 626 365"/>
+      <path d="M94 423 308 284 626 423"/>
+      <path d="M194 249V462M256 209V462M464 209V462M526 249V462"/>
+    </g>
+
+    <g fill="none" stroke="#d2ad6b" stroke-width="2.2" stroke-linecap="round">
+      <path d="M118 270 360 112 602 270"/>
+      <path d="M146 462H574"/>
+      <path d="M308 173 360 142 412 175"/>
+    </g>
+
+    <g fill="none" stroke="#9dbbd2" stroke-opacity=".65" stroke-width="1.2">
+      <path d="M80 520H640"/>
+      <path d="M80 512V528M640 512V528"/>
+      <path d="M62 112V490"/>
+      <path d="M54 112H70M54 490H70"/>
+      <path d="M118 82H602"/>
+      <path d="M118 74V90M602 74V90"/>
+    </g>
+
+    <g fill="#dce9f2" font-family="Arial, sans-serif" font-size="10" letter-spacing="2">
+      <text x="80" y="548">HMATIAS / ANGOLA</text>
+      <text x="510" y="548">01—04</text>
+      <text x="80" y="100">ENGINEERING · PROCUREMENT · SERVICES</text>
+    </g>
+    <g fill="#d2ad6b">
+      <circle cx="118" cy="270" r="4"/>
+      <circle cx="360" cy="112" r="4"/>
+      <circle cx="602" cy="270" r="4"/>
+      <circle cx="146" cy="462" r="4"/>
+      <circle cx="574" cy="462" r="4"/>
+    </g>
+  </svg>
+  <div class="hero-artwork-frame"></div>
+</div>
+<style>
+  .hero-artwork{position:relative;isolation:isolate;justify-self:end;width:100%;max-width:620px;aspect-ratio:1.08;overflow:visible;background:#082846;border:1px solid #6f98b8;box-shadow:0 24px 70px rgb(0 0 0 / 13%)}
+  .hero-artwork svg{position:relative;z-index:1;display:block;width:100%;height:100%}
+  .hero-artwork-frame{position:absolute;z-index:-1;inset:18px -18px -18px 18px;border:1px solid #75bdf27a;pointer-events:none}
+  @media(max-width:900px){.hero-artwork{justify-self:end;width:min(100%,620px)}}
+  @media(max-width:650px){.hero-artwork{width:94%;margin:0 12px 10px 0;aspect-ratio:1.02}.hero-artwork-frame{inset:12px -12px -12px 12px}}
+</style>
