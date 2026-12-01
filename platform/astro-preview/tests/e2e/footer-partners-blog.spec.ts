@@ -56,9 +56,11 @@ for (const homepage of homepageRoutes) {
     const serviceSection = page.locator(homepage.language === "en" ? "#services" : "#servicos");
     const workSection = page.locator(homepage.language === "en" ? "#projects" : "#projetos");
     await expect(serviceSection.locator(".service-row")).toHaveCount(4);
-    await expect(workSection.locator(".project-card img")).toHaveCount(4);
-    await expect(workSection).toContainText(homepage.language === "en" ? "Construction in detail" : "Construção em detalhe");
-    await expect(page.locator(".hero-image-wrap img")).toHaveAttribute("alt", /interior/i);
+    await expect(workSection.locator(".catalogue-bridge-index > div")).toHaveCount(2);
+    await expect(workSection).toContainText(homepage.language === "en" ? "Works, interventions" : "Obras, intervenções");
+    await expect(workSection.locator("a.button-dark")).toHaveAttribute("href", homepage.language === "en" ? "/en/works-catalogue/" : "/catalogo-obras/");
+    await expect(page.locator(".hero-artwork svg")).toHaveCount(1);
+    await expect(page.locator(".hero-image-wrap, .project-card img")).toHaveCount(0);
     await expect(page.locator(".supply-home-points > div")).toHaveCount(4);
     const logoFits = await page.locator(".partner-logo img").evaluateAll((images) => images.every((image) => getComputedStyle(image).objectFit === "contain"));
     expect(logoFits).toBe(true);
