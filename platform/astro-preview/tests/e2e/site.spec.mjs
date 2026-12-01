@@ -13,9 +13,9 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.getByRole("link", { name: /Contactar a equipa/ })).toBeVisible();
     await expect(page.getByText("geral@comercialhmatiasps.com").first()).toBeAttached();
     await expect(page.locator("#servicos .service-row")).toHaveCount(4);
-    await expect(page.locator("#projetos")).toContainText("Fundações e alvenaria");
+    await expect(page.locator("#projetos")).toContainText("Construção em detalhe");
     await expect(page.locator("#projetos")).toContainText("Luanda, Angola");
-    await expect(page.locator("#projetos .project-card img")).toHaveCount(2);
+    await expect(page.locator("#projetos .project-card img")).toHaveCount(4);
     await expect(page.locator(".supply-home-points > div")).toHaveCount(4);
     await expect(page.locator(".intro, .statement")).toHaveCount(0);
   });
