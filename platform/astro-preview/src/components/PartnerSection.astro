@@ -9,7 +9,7 @@ const isEnglish = Astro.url.pathname.startsWith("/en/");
 ---
 <section class="partner-section" id={isEnglish ? "partners" : "parceiros"} aria-labelledby="partner-section-heading">
   <div class="partner-section-head"><div>
-    <p class="section-kicker">{isEnglish ? "PARTNER NETWORK" : "REDE DE PARCEIROS"}</p>
+    <p class="section-kicker">{isEnglish ? "04 / PARTNER NETWORK" : "04 / REDE DE PARCEIROS"}</p>
     <h2 id="partner-section-heading">{isEnglish ? <>Working together.<br /><em>Delivering with reach.</em></> : <>Parcerias que ampliam<br /><em>a capacidade de resposta.</em></>}</h2>
     <p>{isEnglish ? "The companies shown are part of HMATIAS commercial and technical relationships. Their participation, scope and availability are confirmed for each specific request." : "As entidades identificadas integram relações comerciais e técnicas da HMATIAS. A participação, o âmbito e a disponibilidade de cada uma são confirmados para cada pedido."}</p>
   </div></div>
