@@ -61,6 +61,32 @@ if (root) {
 
   const featuredIds = ["item-diamond-tools", "item-pipes-profiles"];
 
+  function normalizeSearchText(value: string): string {
+    return value
+      .normalize("NFD")
+      .replace(/[\\u0300-\\u036f]/g, "")
+      .toLowerCase()
+      .replace(/([a-z])([0-9])/g, "$1 $2")
+      .replace(/([0-9])([a-z])/g, "$1 $2")
+      .replace(/[^a-z0-9]+/g, " ")
+      .trim();
+  }
+
+  const searchableText = new Map(
+    publicItems.map((item) => [
+      item.id,
+      normalizeSearchText([
+        item.name,
+        item.name_pt,
+        item.category,
+        item.subcategory,
+        item.specification,
+        ...(item.aliases || []),
+        ...(item.keywords || [])
+      ].join(" "))
+    ])
+  );
+
   function quoteHref(item: SupplySearchItem): string {
     const params = new URLSearchParams({
       from: "supply",
@@ -111,35 +137,27 @@ if (root) {
   function renderProducts(): void {
     if (!searchInput || !productGrid || !resultsCount || !emptyResults || !loadMoreButton) return;
 
-    const locale = english ? "en" : "pt-AO";
-    const query = searchInput.value.trim().toLocaleLowerCase(locale);
+    const queryTerms = normalizeSearchText(searchInput.value).split(" ").filter(Boolean);
+    const hasQuery = queryTerms.length > 0;
 
     const filtered = publicItems.filter((item) => {
       const inCategory = activeCategory === "all" || item.category === activeCategory;
-      const haystack = [
-        item.name,
-        item.name_pt,
-        item.category,
-        item.subcategory,
-        item.specification,
-        ...(item.aliases || []),
-        ...(item.keywords || [])
-      ].join(" ").toLocaleLowerCase(locale);
-      return inCategory && (!query || haystack.includes(query));
+      const searchable = searchableText.get(item.id) || "";
+      return inCategory && (!hasQuery || queryTerms.every((term) => searchable.includes(term)));
     });
 
     const featured = featuredIds
       .map((id) => publicItems.find((item) => item.id === id))
       .filter((item): item is SupplySearchItem => item !== undefined);
 
-    const allResults = !query && activeCategory === "all"
+    const allResults = !hasQuery && activeCategory === "all"
       ? [...featured, ...publicItems.filter((item) => !featuredIds.includes(item.id))]
       : filtered;
 
     const visibleItems = allResults.slice(0, visibleLimit);
     productGrid.replaceChildren(...visibleItems.map(makeCard));
 
-    resultsCount.textContent = query || activeCategory !== "all"
+    resultsCount.textContent = hasQuery || activeCategory !== "all"
       ? filtered.length + " " + copy.results
       : visibleItems.length + " de " + allResults.length + " referências · " + copy.featured;
 
