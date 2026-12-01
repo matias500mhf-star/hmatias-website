@@ -64,7 +64,7 @@ if (root) {
   function normalizeSearchText(value: string): string {
     return value
       .normalize("NFD")
-      .replace(/[\\u0300-\\u036f]/g, "")
+      .replace(/[\u0300-\u036f]/g, "")
       .toLowerCase()
       .replace(/([a-z])([0-9])/g, "$1 $2")
       .replace(/([0-9])([a-z])/g, "$1 $2")
