@@ -51,7 +51,7 @@ test.describe("HMATIAS Supply catalogue search", () => {
 
   test("product search ignores accents and punctuation", async ({ page }) => {
     await page.goto("/supply/");
-    await page.locator("#supplySearchInput").fill("ferramentas diamantadas");
+    await page.locator("#supplySearchInput").fill("ferramentas perfuracao");
     await expect(
       page.locator("#supplyProductGrid article").filter({
         hasText: "Ferramentas diamantadas para corte, perfuração e desbaste",
