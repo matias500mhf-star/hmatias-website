@@ -18,16 +18,16 @@ async function htmlFiles(directory) {
 
 test("preview robots blocks crawling and does not advertise a sitemap", async () => {
   const robots = await readFile(new URL("robots.txt", dist), "utf8");
-  assert.match(robots, /^User-agent: \\*\\s+Disallow: \/\\s*$/);
+  assert.match(robots, /^User-agent: \*\s+Disallow: \/\s*$/);
   await assert.rejects(readFile(new URL("sitemap.xml", dist), "utf8"), { code: "ENOENT" });
 });
 
 test("every generated HTML page is explicitly noindex,nofollow", async () => {
   const files = await htmlFiles(dist);
-  assert.ok(files.length >= 40, `Expected the complete bilingual preview, found ${files.length} HTML files`);
+  assert.ok(files.length >= 40, \`Expected the complete bilingual preview, found \${files.length} HTML files\`);
   for (const file of files) {
     const html = await readFile(file, "utf8");
-    assert.match(html, /<meta[^>]+name=["']robots["'][^>]+content=["']noindex,\\s*nofollow["']/i, file);
+    assert.match(html, /<meta[^>]+name=["']robots["'][^>]+content=["']noindex,\s*nofollow["']/i, file);
   }
 });
 
@@ -36,6 +36,6 @@ test("preview pages do not publish production canonicals", async () => {
   for (const file of files) {
     const html = await readFile(file, "utf8");
     const canonical = html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["']/i);
-    if (canonical) assert.doesNotMatch(canonical[1], /^https:\\/\\/comercialhmatiasps\\.com(?:\/|$)/i, file);
+    if (canonical) assert.doesNotMatch(canonical[1], /^https:\/\/comercialhmatiasps\.com(?:\/|$)/i, file);
   }
 });
