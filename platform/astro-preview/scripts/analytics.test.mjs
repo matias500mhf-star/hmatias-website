@@ -59,3 +59,29 @@ test("existing SOURCE AO and Smart RFQ scripts are connected to the privacy-safe
   assert.match(partnerApplication, /confirmLead\?\.\('partner_application'/);
   assert.match(smartRfq, /hmatiasAnalytics\?\.track/);
 });
+
+test("commercial service pages expose measurable, service-specific quotation actions", async () => {
+  const pages = [
+    ["../src/pages/construcao/index.astro", "construction", "whatsapp", "email"],
+    ["../src/pages/facilities/index.astro", "facilities", "whatsapp", "email"],
+    ["../src/pages/business-services/index.astro", "business_services", "official_form", "whatsapp", "email", "booking"],
+    ["../src/pages/supply/index.astro", "supply", "smart_rfq", "whatsapp"]
+  ];
+  for (const [path, service, ...methods] of pages) {
+    const content = await readFile(new URL(path, import.meta.url), "utf8");
+    for (const method of methods) {
+      assert.ok(content.includes(`data-analytics-service="${service}" data-analytics-method="${method}"`),
+        `${path} must expose a measurable ${service} ${method} quote action`);
+    }
+  }
+});
+
+test("Supply catalogue search and public catalogues expose privacy-safe measurement hooks", async () => {
+  const supply = await readFile(new URL("../src/pages/supply/index.astro", import.meta.url), "utf8");
+  assert.match(supply, /data-analytics-form="supply_catalogue_search"/);
+  assert.match(supply, /data-analytics-event="catalogue_open" data-analytics-catalogue="diamond_tools"/);
+  assert.match(supply, /data-analytics-event="catalogue_open" data-analytics-catalogue="ppe_workwear"/);
+  assert.match(supply, /data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq"/);
+  assert.match(analytics, /form_id: formId/);
+  assert.doesNotMatch(analytics, /form\.elements|FormData\(/);
+});
