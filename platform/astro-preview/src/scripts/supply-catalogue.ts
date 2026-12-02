@@ -7,6 +7,9 @@ type SupplySearchItem = {
   specification?: string;
   aliases?: string[];
   keywords?: string[];
+  imageUrl?: string;
+  imageAlt?: string;
+  imageFit?: "contain" | "cover";
 };
 
 const root = document.querySelector<HTMLElement>(".supply-premium");
@@ -115,8 +118,25 @@ if (root) {
   }
 
   function makeCard(item: SupplySearchItem): HTMLElement {
-    const card = makeElement("article", "supply-product-card supply-product-card--text", "");
+    const card = makeElement(
+      "article",
+      "supply-product-card " + (item.imageUrl ? "supply-product-card--visual" : "supply-product-card--text"),
+      ""
+    );
     const label = displayName(item);
+    if (item.imageUrl) {
+      const visual = makeElement("div", "supply-product-visual", "");
+      const image = makeElement("img", "", "");
+      image.src = item.imageUrl;
+      image.alt = item.imageAlt || label;
+      image.loading = "lazy";
+      image.decoding = "async";
+      image.width = 640;
+      image.height = 480;
+      image.style.objectFit = item.imageFit || "contain";
+      visual.append(image);
+      card.append(visual);
+    }
     const reference = label.match(/Ref\.?\s*([A-Za-z0-9./-]+)/i)?.[1] || "";
 
     const info = makeElement("div", "supply-product-info", "");
