@@ -186,7 +186,7 @@ assert.match(html, /Acessibilidade/, "Accessibility footer link is missing");
 assert.match(html, /5001578065/, "Company tax number is missing");
 assert.match(html, /24\.094-23/, "Company commercial registration is missing");
 assert.match(html, /Instagram/, "Instagram footer link is missing");
-assert.match(html, /ARQUIVO FOTOGRÁFICO · ELEMENTOS VISÍVEIS/, "Portuguese homepage project gallery must use evidence-safe visual-reference wording");
+assert.match(html, /ARQUIVO VISUAL · ELEMENTOS VISÍVEIS/, "Portuguese homepage project gallery must use evidence-safe visual-reference wording");
 assert.doesNotMatch(html, /OBRA REAL HMATIAS|IMAGENS DE TRABALHOS REAIS/, "Portuguese homepage must not attribute unverified archive photos to HMATIAS work");
 
 for (const activity of ["Construção e remodelação", "Facilities e manutenção", "Fornecimento e procurement", "Serviços empresariais"]) {
