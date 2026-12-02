@@ -32,9 +32,10 @@ const isEnglish = Astro.url.pathname.startsWith("/en/");
     <div class="partner-logo">
       <img src={kentOffshoreLogo.src} alt="Kent Offshore" width="320" height="142" loading="lazy" decoding="async" />
     </div>
-    <div class="partner-logo partner-logo-lola" role="img" aria-label="LOLA">
+    <a class="partner-logo partner-logo-lola" href="https://www.lolaeng.pt/" target="_blank" rel="noopener noreferrer" aria-label={isEnglish ? "LOLA — Civil Engineering & Hydraulics, Lda. official website" : "Website oficial da LOLA — Engenharia Civil & Hidráulica, Lda."}>
       <span class="partner-name">LOLA</span>
-    </div>
+      <span class="partner-full-name">Engenharia Civil &amp; Hidráulica, Lda.</span>
+    </a>
   </div>
   <div class="partner-section-foot">
     <p>{isEnglish ? "Partner participation depends on the project scope, technical fit and confirmation of availability." : "A participação de cada parceiro depende do âmbito do projeto, da adequação técnica e da confirmação de disponibilidade."}</p>
