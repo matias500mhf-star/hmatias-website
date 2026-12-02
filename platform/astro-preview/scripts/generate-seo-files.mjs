@@ -9,6 +9,29 @@ const productionIndexingEnabled = process.env.PUBLIC_INDEXING_ENABLED === "true"
   && configuredSite.protocol === "https:"
   && configuredSite.hostname === "comercialhmatiasps.com";
 
+// Keep the generated production policy aligned with the reviewed repository policy.
+// Public company pages are discoverable; internal SOURCE AO and administrative
+// routes remain excluded. GPTBot is intentionally blocked; OAI-SearchBot is
+// allowed to discover public pages and inherits the operational exclusions.
+const operationalDisallows = [
+  "/admin/",
+  "/.git/",
+  "/node_modules/",
+  "/source-ao/ops.html",
+  "/source-ao/review.html",
+  "/source-ao/requests.html",
+  "/source-ao/website-leads.html",
+  "/source-ao/supplier-discovery.html",
+  "/source-ao/backend/",
+  "/source-ao/docs/",
+  "/source-ao/ops/",
+  "/source-ao/review/",
+  "/source-ao/requests/",
+  "/source-ao/confirm/",
+  "/source-ao/track/"
+];
+const disallowRules = operationalDisallows.map((path) => `Disallow: ${path}`).join("\n");
+
 async function collectHtml(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
   const files = [];
@@ -21,8 +44,19 @@ async function collectHtml(directory) {
 }
 
 const robots = productionIndexingEnabled
-  ? `User-agent: *
+  ? `# Public HMATIAS pages are discoverable; operational routes remain excluded.
+User-agent: OAI-SearchBot
 Allow: /
+${disallowRules}
+
+# Do not allow GPTBot to crawl the website for model training.
+User-agent: GPTBot
+Disallow: /
+
+# Google, Bing and other general search crawlers.
+User-agent: *
+Allow: /
+${disallowRules}
 
 Sitemap: ${new URL("/sitemap.xml", configuredSite).toString()}
 `
