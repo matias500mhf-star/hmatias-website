@@ -32,6 +32,9 @@ const isEnglish = Astro.url.pathname.startsWith("/en/");
     <div class="partner-logo">
       <img src={kentOffshoreLogo.src} alt="Kent Offshore" width="320" height="142" loading="lazy" decoding="async" />
     </div>
+    <div class="partner-logo partner-logo-lola" role="img" aria-label="LOLA">
+      <span class="partner-name">LOLA</span>
+    </div>
   </div>
   <div class="partner-section-foot">
     <p>{isEnglish ? "Partner participation depends on the project scope, technical fit and confirmation of availability." : "A participação de cada parceiro depende do âmbito do projeto, da adequação técnica e da confirmação de disponibilidade."}</p>
