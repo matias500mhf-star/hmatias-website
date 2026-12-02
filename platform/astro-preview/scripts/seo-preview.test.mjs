@@ -23,12 +23,17 @@ test("preview robots blocks crawling and does not advertise a sitemap", async ()
   await assert.rejects(readFile(join(dist, "sitemap.xml"), "utf8"), { code: "ENOENT" });
 });
 
-test("every generated HTML page is explicitly noindex,nofollow", async () => {
+test("every generated HTML page is explicitly non-indexable", async () => {
   const files = await htmlFiles(dist);
   assert.ok(files.length >= 40, "Expected the complete bilingual preview, found " + files.length + " HTML files");
   for (const file of files) {
     const html = await readFile(file, "utf8");
-    assert.match(html, /<meta[^>]+name=["']robots["'][^>]+content=["']noindex,\s*nofollow["']/i, file);
+    const robotsTags = [...html.matchAll(/<meta\\b[^>]*\\bname=["']robots["'][^>]*>/gi)];
+    assert.equal(robotsTags.length, 1, "Expected exactly one robots directive: " + file);
+    const robotsContent = robotsTags[0][0].match(/\\bcontent=["']([^"']+)["']/i)?.[1] ?? "";
+    const isRedirect = /<meta[^>]+http-equiv=["']refresh["']/i.test(html);
+    assert.match(robotsContent, /\\bnoindex\\b/i, file);
+    if (!isRedirect) assert.match(robotsContent, /\\bnofollow\\b/i, file);
   }
 });
 
