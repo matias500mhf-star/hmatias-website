@@ -24,7 +24,7 @@ test("preview robots blocks crawling and does not advertise a sitemap", async ()
 
 test("every generated HTML page is explicitly noindex,nofollow", async () => {
   const files = await htmlFiles(dist);
-  assert.ok(files.length >= 40, \`Expected the complete bilingual preview, found \${files.length} HTML files\`);
+  assert.ok(files.length >= 40, "Expected the complete bilingual preview, found " + files.length + " HTML files");
   for (const file of files) {
     const html = await readFile(file, "utf8");
     assert.match(html, /<meta[^>]+name=["']robots["'][^>]+content=["']noindex,\s*nofollow["']/i, file);
