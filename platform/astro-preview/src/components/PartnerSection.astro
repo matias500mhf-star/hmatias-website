@@ -42,3 +42,18 @@ const isEnglish = Astro.url.pathname.startsWith("/en/");
     <a href={isEnglish ? company.partnerApplicationEnUrl : company.partnerApplicationUrl}>{isEnglish ? "Become a partner" : "Apresentar candidatura a parceiro"} <span aria-hidden="true">↗</span></a>
   </div>
 </section>
+
+<style>
+  .partner-full-name {
+    display: block;
+    max-width: 100%;
+    margin-top: 7px;
+    color: var(--hm-muted);
+    font-size: clamp(9px, 0.9vw, 11px);
+    font-weight: 600;
+    line-height: 1.4;
+    letter-spacing: 0;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+</style>
