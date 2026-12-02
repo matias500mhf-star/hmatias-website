@@ -1,9 +1,10 @@
 import assert from "node:assert/strict";
 import { readdir, readFile } from "node:fs/promises";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import test from "node:test";
 
-const dist = new URL("../dist/", import.meta.url);
+const dist = fileURLToPath(new URL("../dist/", import.meta.url));
 
 async function htmlFiles(directory) {
   const entries = await readdir(directory, { withFileTypes: true });
@@ -17,9 +18,9 @@ async function htmlFiles(directory) {
 }
 
 test("preview robots blocks crawling and does not advertise a sitemap", async () => {
-  const robots = await readFile(new URL("robots.txt", dist), "utf8");
+  const robots = await readFile(join(dist, "robots.txt"), "utf8");
   assert.match(robots, /^User-agent: \*\s+Disallow: \/\s*$/);
-  await assert.rejects(readFile(new URL("sitemap.xml", dist), "utf8"), { code: "ENOENT" });
+  await assert.rejects(readFile(join(dist, "sitemap.xml"), "utf8"), { code: "ENOENT" });
 });
 
 test("every generated HTML page is explicitly noindex,nofollow", async () => {
