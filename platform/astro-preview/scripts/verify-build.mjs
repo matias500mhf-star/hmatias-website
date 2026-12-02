@@ -34,7 +34,12 @@ const robotsTxtPath = join(outDir, "robots.txt");
 assert.ok(existsSync(robotsTxtPath), "Every deployment must publish an explicit robots.txt");
 const robotsTxt = readFileSync(robotsTxtPath, "utf8");
 if (productionIndexingEnabled) {
-  assert.ok(robotsTxt.includes("User-agent: *\nAllow: /"), "Production robots.txt must allow crawling");
+  assert.ok(robotsTxt.includes("User-agent: OAI-SearchBot\nAllow: /"), "Production robots.txt must explicitly allow ChatGPT search crawling");
+  assert.ok(robotsTxt.includes("User-agent: GPTBot\nDisallow: /"), "Production robots.txt must keep GPTBot blocked");
+  assert.ok(robotsTxt.includes("User-agent: *\nAllow: /"), "Production robots.txt must allow general search crawling");
+  for (const privatePath of ["/admin/", "/source-ao/ops.html", "/source-ao/review.html", "/source-ao/requests.html", "/source-ao/backend/", "/source-ao/docs/", "/source-ao/confirm/", "/source-ao/track/"]) {
+    assert.ok(robotsTxt.includes("Disallow: " + privatePath), "Production robots.txt must exclude operational path: " + privatePath);
+  }
   assert.ok(robotsTxt.includes("Sitemap: https://comercialhmatiasps.com/sitemap.xml"), "Production robots.txt must reference the official sitemap");
   const sitemapPath = join(outDir, "sitemap.xml");
   assert.ok(existsSync(sitemapPath), "Indexable production build must generate sitemap.xml");
