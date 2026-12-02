@@ -24,6 +24,17 @@ test.describe("HMATIAS Supply catalogue search", () => {
       await expect(page.locator("html")).toHaveAttribute("lang", route.language);
       await expect(page.locator("#supplySearchInput")).toBeVisible();
 
+      const featuredCards = page.locator("#supplyProductGrid article");
+      await expect(featuredCards).toHaveCount(2);
+      await expect(featuredCards.nth(0).locator(".supply-product-visual img")).toHaveAttribute(
+        "alt",
+        /Diamond discs|Discos diamantados/
+      );
+      await expect(featuredCards.nth(1).locator(".supply-product-visual img")).toHaveAttribute(
+        "alt",
+        /Metal profiles|Perfis metálicos/
+      );
+
       // The terms are deliberately separated in the source catalogue.
       // Search must match both the factory reference and product family.
       await page.locator("#supplySearchInput").fill("9193 PANTERA");
