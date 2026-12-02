@@ -76,7 +76,7 @@ O checklist `docs/GA4-MEASUREMENT-AND-MIGRATION-CHECKLIST-2026-11-26.md` documen
 - `llms.txt` descreve a identidade, as quatro áreas de serviço, limites comerciais, SOURCE AO, Smart RFQ e KARTA com regras de integridade factual.
 - `generate-seo-files.mjs` gera os ficheiros finais do build e, em preview, bloqueia crawling e remove sitemap.
 
-**Lacuna crítica:** no modo de produção, `generate-seo-files.mjs` escreve um `robots.txt` genérico com `User-agent: * / Allow: /`. Isso substitui a política mais restritiva do ficheiro de origem e não preserva as exclusões operacionais nem a regra específica de OAI-SearchBot. Corrigir antes de qualquer build de produção. O ficheiro gerado deve preservar a política aprovada: permitir descoberta das páginas públicas, permitir OAI-SearchBot nas páginas públicas e excluir explicitamente rotas internas/operacionais. A política GPTBot deve manter-se alinhada com a decisão aprovada no trabalho SEO separado, sem alargar permissões por acidente.
+**Estado verificado nesta revisão:** o script `generate-seo-files.mjs` já gera uma política de produção alinhada com o `robots.txt` da branch: permite OAI-SearchBot nas páginas públicas, mantém GPTBot bloqueado e replica as exclusões das rotas administrativas e operacionais SOURCE AO. Em preview, mantém `Disallow: /` e remove o sitemap. Portanto, a alegação anterior de que o script substituía a política por regras genéricas estava desactualizada e foi corrigida nesta documentação. **Trabalho ainda necessário:** criar/executar testes de regressão que comparem a política gerada com a política aprovada nos dois modos, validar o sitemap com o build real e confirmar que nenhuma rota operacional aparece como URL indexável. Não alterar a decisão actual de GPTBot sem aprovação específica.
 
 **Critérios de aceitação:**
 - teste automatizado compara a política de robots gerada em preview e produção;
@@ -273,5 +273,5 @@ A primeira meta é estabelecer um baseline actualizado. Não declarar metas num�
 - O âmbito cobre todas as áreas HMATIAS e a plataforma SOURCE AO enquanto canal de procurement.
 - A prioridade é equilibrar visibilidade e vendas.
 - O trabalho fica associado ao PR #316 e à branch `feat/hmatias-platform-modernization-20261111`.
-- A primeira correcção técnica a executar é a consistência entre o robots.txt de origem e o robots.txt gerado para produção.
+- A política de robots de origem e a política gerada para produção já estão alinhadas no código inspeccionado; a próxima tarefa técnica é acrescentar e executar testes de regressão para robots, sitemap e rotas operacionais.
 - O website oficial, formulários Resend, DNS, GTM, GA4, Worker e D1 de produção permanecem inalterados até validação e aprovação explícitas.
