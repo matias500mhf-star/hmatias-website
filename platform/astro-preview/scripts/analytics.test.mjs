@@ -85,3 +85,11 @@ test("Supply catalogue search and public catalogues expose privacy-safe measurem
   assert.match(analytics, /form_id: formId/);
   assert.doesNotMatch(analytics, /form\.elements|FormData\(/);
 });
+
+
+test("Business Services quotation CTAs have unique analytics attributes", async () => {
+  const business = await readFile(new URL("../src/pages/business-services/index.astro", import.meta.url), "utf8");
+  assert.doesNotMatch(business, /data-analytics-event="quote_cta_click"[^>]*data-analytics-event=/);
+  assert.doesNotMatch(business, /data-analytics-service="business_services"[^>]*data-analytics-service=/);
+  assert.doesNotMatch(business, /data-analytics-method="whatsapp"[^>]*data-analytics-method=/);
+});
