@@ -162,6 +162,18 @@ A implementação de `analytics.ts` no PR é condicionada por domínio de produ�
 
 **Painel mínimo:** origem/meio, landing page, idioma, serviço, contactos por canal, RFQ, leads confirmados, downloads de catálogos e conversão sessão→lead confirmado. Mostrar volume e taxa com denominadores explícitos; não equiparar cliques a leads.
 
+### 3.8 Instrumentação dos percursos comerciais — P1 (execução iniciada em 02/12)
+
+Foram adicionados atributos de medição aos CTAs comerciais das páginas:
+- Construção: WhatsApp e e-mail, identificados como serviço `construction`;
+- Facilities: WhatsApp e e-mail, identificados como `facilities`;
+- Business Services: formulário oficial, WhatsApp, e-mail e marcação, identificados como `business_services`;
+- Supply: Smart RFQ, WhatsApp, abertura dos dois catálogos PDF e submissão da pesquisa de catálogo.
+
+A pesquisa Supply envia apenas o identificador fixo do formulário (`supply_catalogue_search`); não envia o texto pesquisado. Os cliques de CTA usam valores fixos de serviço e método. A submissão do formulário continua a ser distinguida de um lead confirmado; nenhum clique é contado como venda ou lead confirmado.
+
+Foram acrescentados testes estáticos para exigir os atributos de medição nas quatro páginas e verificar que a pesquisa/catálogos mantêm os hooks sem recolher valores dos campos. A instrumentação continua sujeita ao consentimento Cookiebot e à activação explícita em produção. Ainda falta validar o container GTM real, a ausência de duplicação de eventos e os dados no GA4 DebugView antes de ligar analytics no domínio oficial.
+
 ### 3.7 Descoberta por IA — P1
 
 A base técnica já inclui `llms.txt`, OAI-SearchBot no robots de origem e conteúdo institucional estruturado. Isto melhora a legibilidade e a possibilidade de descoberta, mas não garante inclusão ou recomendação por modelos.
