@@ -174,7 +174,7 @@ for (const homepage of homepageRoutes) {
     await page.locator(".partner-logos").scrollIntoViewIfNeeded();
 
     const partners = page.locator(".partner-logo");
-    await expect(partners).toHaveCount(6);
+    await expect(partners).toHaveCount(7);
     await expect(partners.nth(0).locator("img")).toHaveAttribute("alt", "Miliart");
     await expect(partners.nth(1).locator("img")).toHaveAttribute("alt", /FRANSGA/);
     await expect(partners.nth(2).locator("img")).toHaveAttribute("alt", "D&WOOD");
@@ -182,6 +182,11 @@ for (const homepage of homepageRoutes) {
     await expect(partners.nth(3).locator("img")).toHaveCount(0);
     await expect(partners.nth(4).locator("img")).toHaveAttribute("alt", "SYNVOR Industrial");
     await expect(partners.nth(5).locator("img")).toHaveAttribute("alt", "Kent Offshore");
+    await expect(partners.nth(6)).toContainText("LOLA");
+    await expect(partners.nth(6)).toContainText("Engenharia Civil & Hidráulica, Lda.");
+    await expect(partners.nth(6)).toHaveAttribute("href", "https://www.lolaeng.pt/");
+    await expect(partners.nth(6)).toHaveAttribute("target", "_blank");
+    await expect(partners.nth(6)).toHaveAttribute("rel", "noopener noreferrer");
     await expect(page.locator(".partner-logo img")).toHaveCount(5);
 
     await expect.poll(() => page.locator(".partner-logo img").evaluateAll((images) =>
