@@ -28,10 +28,24 @@ const categories = catalogue.taxonomy.map((category) => ({
   count: catalogue.items.filter((item) => item.category === category.id).length
 })).filter((category) => category.count > 0);
 const featuredIds = ["item-diamond-tools", "item-pipes-profiles"];
+const productVisuals: Record<string, { imageUrl: string; imageAlt: string; imageFit: "contain" | "cover" }> = {
+  "item-diamond-tools": {
+    imageUrl: diamondPhotoUrl,
+    imageAlt: "Diamond discs — official reference photograph provided by SYNVOR Industrial",
+    imageFit: "contain"
+  },
+  "item-pipes-profiles": {
+    imageUrl: "/images/catalogue/perfis-metalicos-estrutura.webp",
+    imageAlt: "Metal profiles arranged beside a construction area",
+    imageFit: "cover"
+  }
+};
+
 const featuredProducts = featuredIds.map((id) => catalogue.items.find((item) => item.id === id)).filter((item): item is SupplyProduct => item !== undefined);
 const searchIndex = catalogue.items.map((item) => ({
   id: item.id, name: item.name, name_pt: item.name_pt || item.name, category: item.category,
-  subcategory: item.subcategory, specification: item.specification, aliases: item.aliases || [], keywords: item.keywords || []
+  subcategory: item.subcategory, specification: item.specification, aliases: item.aliases || [], keywords: item.keywords || [],
+  ...(productVisuals[item.id] || {})
 }));
 const categoryNames = Object.fromEntries(categories.map((category) => [category.id, category.name_en]));
 const referenceOf = (item: SupplyProduct) => item.name?.match(/Ref\.?\s*([A-Za-z0-9./-]+)/i)?.[1] || "";
@@ -108,7 +122,8 @@ const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponen
           <div class="supply-product-grid" id="supplyProductGrid">
             {featuredProducts.map((item) => {
               return (
-                <article class="supply-product-card supply-product-card--text">
+                <article class={"supply-product-card " + (productVisuals[item.id] ? "supply-product-card--visual" : "supply-product-card--text")}>
+                  {productVisuals[item.id] && <div class="supply-product-visual"><img src={productVisuals[item.id].imageUrl} alt={productVisuals[item.id].imageAlt} style={"object-fit:" + productVisuals[item.id].imageFit} width="640" height="480" loading="lazy" decoding="async" /></div>}
                   <div class="supply-product-info">
                     <p class="supply-product-category">{categoryNames[item.category] || item.category}</p>
                     <h3>{item.name}</h3>
