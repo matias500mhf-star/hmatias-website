@@ -12,28 +12,28 @@ export const services: Service[] = [
   {
     number: "01",
     title: "Construção e remodelação",
-    description: "Obras · Infraestruturas · Pavimentos · Acabamentos",
+    description: "Obras civis · Remodelação · Pavimentação e drenagem",
     href: "/construcao/",
     icon: "building"
   },
   {
     number: "02",
     title: "Facilities e manutenção",
-    description: "Manutenção de instalações · Limpeza · Apoio operacional",
+    description: "Manutenção de instalações · Coberturas industriais · Limpeza pós-obra",
     href: "/facilities/",
     icon: "maintenance"
   },
   {
     number: "03",
     title: "Fornecimento e procurement",
-    description: "Consulta ao mercado · Materiais · Consumíveis · Equipamentos",
+    description: "Materiais de construção · Tubos e perfis · Ferramentas · EPI",
     href: "/supply/",
     icon: "supply"
   },
   {
     number: "04",
     title: "Serviços empresariais",
-    description: "Apoio administrativo · Documentação · Serviços empresariais",
+    description: "Apoio administrativo · Preparação documental · Organização de processos",
     href: "/business-services/",
     icon: "business"
   }

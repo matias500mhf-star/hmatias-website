@@ -4,10 +4,10 @@ import { services } from "../data/site";
 const isEnglish = Astro.url.pathname.startsWith("/en/");
 const serviceItems = isEnglish
   ? [
-      { number: "01", title: "Construction and remodelling", description: "Buildings · Infrastructure · Paving · Finishes", href: "/en/construction/", icon: "building" },
-      { number: "02", title: "Facilities and maintenance", description: "Building maintenance · Cleaning · Operational support", href: "/en/facilities/", icon: "maintenance" },
-      { number: "03", title: "Supply and procurement", description: "Sourcing · Materials · Consumables · Equipment", href: "/en/supply/", icon: "supply" },
-      { number: "04", title: "Business Services", description: "Administrative support · Documentation · Business services", href: "/en/business-services/", icon: "business" }
+      { number: "01", title: "Construction and remodelling", description: "Civil works · Remodelling · Paving and drainage", href: "/en/construction/", icon: "building" },
+      { number: "02", title: "Facilities and maintenance", description: "Facilities maintenance · Industrial roofing · Post-construction cleaning", href: "/en/facilities/", icon: "maintenance" },
+      { number: "03", title: "Supply and procurement", description: "Construction materials · Metal profiles · Diamond tools · PPE", href: "/en/supply/", icon: "supply" },
+      { number: "04", title: "Business Services", description: "Administrative support · Business documentation · Process organisation", href: "/en/business-services/", icon: "business" }
     ]
   : services;
 ---
@@ -17,12 +17,12 @@ const serviceItems = isEnglish
     <div>
       <div class="section-kicker">{isEnglish ? "01 / WHAT WE DO" : "01 / O QUE FAZEMOS"}</div>
       <h2 id="components-servicesection-section-1-heading">
-        {isEnglish ? <>Services built<br /><em>around real requirements.</em></> : <>Serviços orientados<br /><em>para necessidades reais.</em></>}
+        {isEnglish ? <>Construction, facilities and supply<br /><em>across four business areas.</em></> : <>Obras, instalações e fornecimentos<br /><em>em quatro áreas de negócio.</em></>}
       </h2>
     </div>
     <p>{isEnglish
-      ? "Four business areas, one point of contact to assess the requirement and define a suitable scope."
-      : "Quatro áreas de negócio. Um ponto de contacto para analisar cada pedido e definir o âmbito adequado."}</p>
+      ? "Construction and remodelling, facilities maintenance, materials and equipment sourcing, and administrative support. Select an area to review its scope and enquiry requirements."
+      : "Construção e remodelação, manutenção de instalações, consulta de materiais e equipamentos e apoio administrativo. Seleccione a área para consultar o âmbito e os dados necessários para cada pedido."}</p>
   </div>
 
   <div class="service-list">

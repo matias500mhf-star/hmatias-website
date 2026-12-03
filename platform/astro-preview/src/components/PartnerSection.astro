@@ -46,16 +46,32 @@ const isEnglish = Astro.url.pathname.startsWith("/en/");
       <span class="partner-name">Telewise</span>
     </div>
 
-    <a class="partner-logo partner-logo-synvor" href="https://synvor-industrial.com/" target="_blank" rel="noopener noreferrer" aria-label={isEnglish ? "SYNVOR Industrial official website" : "Website oficial da SYNVOR Industrial"}>
+    <a class="partner-logo partner-logo-synvor" href="https://synvor-industrial.com/" target="_blank" rel="noopener noreferrer" aria-label={isEnglish ? "SYNVOR Industrial, Portugal — official website" : "SYNVOR Industrial, Portugal — website oficial"}>
       <img src={synvorLogo.src} alt="SYNVOR Industrial" width="320" height="142" loading="lazy" decoding="async" />
+      <span class="partner-country-badge">PT</span>
+      <svg class="partner-country-flag" viewBox="0 0 30 20" role="img" aria-label={isEnglish ? "Flag of Portugal" : "Bandeira de Portugal"} xmlns="http://www.w3.org/2000/svg">
+        <rect width="12" height="20" fill="#046A38" />
+        <rect x="12" width="18" height="20" fill="#DA291C" />
+        <circle cx="12" cy="10" r="4.7" fill="#FFCD00" />
+        <path d="M9.5 7.7h5v4.7h-5z" fill="#fff" stroke="#DA291C" stroke-width=".65" />
+        <path d="M10.4 8.5h3.2v3h-3.2z" fill="#DA291C" />
+      </svg>
     </a>
 
     <div class="partner-logo">
       <img src={kentOffshoreLogo.src} alt="Kent Offshore" width="320" height="142" loading="lazy" decoding="async" />
     </div>
 
-    <div class="partner-logo partner-logo-potential" aria-label={isEnglish ? "FORMICASA — potential partner, under discussion" : "FORMICASA — potencial parceiro, em aproximação"}>
+    <div class="partner-logo partner-logo-potential" aria-label={isEnglish ? "FORMICASA, Portugal — potential partner, under discussion" : "FORMICASA, Portugal — potencial parceiro, em aproximação"}>
       <span class="partner-formicasa-name">FORMICASA</span>
+      <span class="partner-country-badge">PT</span>
+      <svg class="partner-country-flag" viewBox="0 0 30 20" role="img" aria-label={isEnglish ? "Flag of Portugal" : "Bandeira de Portugal"} xmlns="http://www.w3.org/2000/svg">
+        <rect width="12" height="20" fill="#046A38" />
+        <rect x="12" width="18" height="20" fill="#DA291C" />
+        <circle cx="12" cy="10" r="4.7" fill="#FFCD00" />
+        <path d="M9.5 7.7h5v4.7h-5z" fill="#fff" stroke="#DA291C" stroke-width=".65" />
+        <path d="M10.4 8.5h3.2v3h-3.2z" fill="#DA291C" />
+      </svg>
       <span class="partner-potential-label">{isEnglish ? "Potential partner" : "Potencial parceiro"}</span>
     </div>
   </div>
@@ -119,10 +135,38 @@ const isEnglish = Astro.url.pathname.startsWith("/en/");
     border-radius: 2px;
   }
 
+  .partner-logo-synvor,
+  .partner-logo-potential {
+    position: relative;
+  }
+
   .partner-logo-potential {
     flex-direction: column;
     gap: 9px;
     background: var(--hm-paper);
+  }
+
+  .partner-country-flag {
+    position: absolute;
+    top: 13px;
+    right: 12px;
+    width: 30px;
+    height: 20px;
+    border: 1px solid rgba(0, 0, 0, .08);
+    border-radius: 2px;
+  }
+
+  .partner-country-badge {
+    position: absolute;
+    top: 15px;
+    right: 50px;
+    padding: 3px 5px;
+    border: 1px solid var(--hm-line);
+    background: #fff;
+    color: var(--hm-muted);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: .08em;
   }
 
   .partner-formicasa-name {

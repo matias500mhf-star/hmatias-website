@@ -12,23 +12,23 @@ import { company } from "../data/site";
 ---
 
 <BaseLayout
-  title="HMATIAS — Construção, Facilities, Supply e Business Services | Angola"
-  description="Construção, manutenção, fornecimento e serviços para empresas, instituições e clientes particulares em Angola."
+  title="HMATIAS | Construção, Facilities e Supply em Angola"
+  description="Obras e remodelações, manutenção de instalações, fornecimento de materiais e serviços empresariais. HMATIAS em Viana, Luanda, Angola."
 >
   <SiteHeader />
   <main>
     <section class="hero" id="inicio" aria-labelledby="pages-index-section-1-heading">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span> CONSTRUÇÃO · FACILITIES · SUPPLY · BUSINESS SERVICES</p>
-        <h1 id="pages-index-section-1-heading">Construção, manutenção e fornecimento<br /><em>para empresas e particulares.</em></h1>
-        <p class="hero-lead">Construção e remodelação, manutenção de instalações, procurement e serviços empresariais. Âmbito, prazos e condições são definidos antes de cada intervenção.</p>
+        <p class="eyebrow"><span class="eyebrow-line"></span> OBRAS · FACILITIES · SUPPLY · SERVIÇOS EMPRESARIAIS</p>
+        <h1 id="pages-index-section-1-heading">Obras, manutenção e fornecimento<br /><em>para empresas e particulares.</em></h1>
+        <p class="hero-lead">A HMATIAS recebe pedidos de construção e remodelação, manutenção de instalações, materiais e equipamentos sob consulta e apoio administrativo. Para avaliar cada pedido, analisamos a localização, as especificações, as quantidades e o prazo.</p>
         <div class="hero-actions">
-          <a class="button button-light" href="#servicos">Explorar áreas de negócio <span aria-hidden="true">↓</span></a>
-          <a class="text-link text-link-light" href={company.whatsappUri} target="_blank" rel="noopener noreferrer">Contactar a equipa <span aria-hidden="true">↗</span></a>
+          <a class="button button-light" data-analytics-event="quote_cta_click" data-analytics-service="general" data-analytics-method="official_form" href={company.contactFormUrl} target="_blank" rel="noopener noreferrer">Solicitar proposta <span aria-hidden="true">↗</span></a>
+          <a class="text-link text-link-light" href="#servicos">Ver áreas de negócio <span aria-hidden="true">↓</span></a>
         </div>
         <div class="hero-meta">
-          <span>HMATIAS · LUANDA, ANGOLA</span>
-          <span>SOLUÇÕES PARA EMPRESAS E PARTICULARES</span>
+          <span>VIANA · LUANDA · ANGOLA</span>
+          <span>EMPRESA CERTIFICADA INAPEM · MPME N.º 3451/2026</span>
         </div>
       </div>
       <div class="hero-image-wrap">
@@ -51,16 +51,16 @@ import { company } from "../data/site";
 
     <section class="supply-home-highlight section-pad" aria-labelledby="supply-home-heading">
       <div class="supply-home-copy">
-        <p class="section-kicker">SUPPLY / PROCUREMENT E FORNECIMENTO</p>
-        <h2 id="supply-home-heading">Materiais e equipamentos<br /><em>por consulta comercial.</em></h2>
-        <p>Apoiamos consultas para materiais, consumíveis, ferramentas, equipamentos, EPI e componentes metálicos. Cada pedido é analisado por especificação, quantidade, destino e prazo; preço e disponibilidade são confirmados com o fornecedor.</p>
-        <a class="button button-dark" href="/supply/">Explorar Supply e solicitar cotação <span aria-hidden="true">↗</span></a>
+        <p class="section-kicker">03 / SUPPLY E PROCUREMENT</p>
+        <h2 id="supply-home-heading">Materiais e equipamentos<br /><em>por consulta e confirmação.</em></h2>
+        <p>A consulta pode abranger materiais de construção, tubos e perfis metálicos, materiais eléctricos, climatização, ferramentas diamantadas, equipamentos industriais e EPI. A marca, a especificação, a origem, o preço, o stock e o prazo são confirmados para cada referência.</p>
+        <a class="button button-dark" href="/supply/">Consultar catálogo Supply e solicitar cotação <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="supply-home-points" aria-label="Categorias de fornecimento HMATIAS">
-        <div><span>01</span><p><strong>Materiais e consumíveis</strong><small>Consultas por referência, aplicação e quantidade.</small></p></div>
-        <div><span>02</span><p><strong>Ferramentas e equipamentos</strong><small>Especificação técnica e finalidade de utilização.</small></p></div>
-        <div><span>03</span><p><strong>EPI e fardamento</strong><small>Normas, tamanhos, quantidades e personalização.</small></p></div>
-        <div><span>04</span><p><strong>Perfis e chapas metálicas</strong><small>Dimensões, espessura, acabamento e aplicação.</small></p></div>
+      <div class="supply-home-points" aria-label="Famílias de produtos do catálogo Supply HMATIAS">
+        <div><span>01</span><p><strong>Materiais de construção</strong><small>Cimento, blocos, argamassas e tintas por especificação.</small></p></div>
+        <div><span>02</span><p><strong>Tubos e perfis metálicos</strong><small>Material, diâmetro, espessura e acabamento.</small></p></div>
+        <div><span>03</span><p><strong>Materiais eléctricos e climatização</strong><small>Cabos, disjuntores, iluminação e ar condicionado.</small></p></div>
+        <div><span>04</span><p><strong>Ferramentas diamantadas e EPI</strong><small>Corte, perfuração, desbaste e protecção individual.</small></p></div>
       </div>
     </section>
 

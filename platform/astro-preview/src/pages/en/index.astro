@@ -5,14 +5,15 @@ import SiteHeader from "../../components/SiteHeader.astro";
 import ServiceSection from "../../components/ServiceSection.astro";
 import ProjectGallery from "../../components/ProjectGallery.astro";
 import PartnerSection from "../../components/PartnerSection.astro";
+import ContactSection from "../../components/ContactSection.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
 import heroPhoto from "../../../../../images/catalogue/instalacoes-embutidas-construcao.webp";
 import { company } from "../../data/site";
 ---
 
 <BaseLayout
-  title="HMATIAS | Construction, Facilities, Supply and Business Services in Angola"
-  description="Construction, maintenance, supply and services for businesses, institutions and private clients in Angola."
+  title="HMATIAS | Construction, Facilities and Supply in Angola"
+  description="Construction and remodelling, facilities maintenance, materials supply and business services. HMATIAS in Viana, Luanda, Angola."
   lang="en"
 >
   <SiteHeader />
@@ -21,14 +22,14 @@ import { company } from "../../data/site";
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-line"></span> CONSTRUCTION · FACILITIES · SUPPLY · BUSINESS SERVICES</p>
         <h1 id="pages-en-index-section-1-heading">Construction, maintenance and supply<br /><em>for businesses and private clients.</em></h1>
-        <p class="hero-lead">Construction and remodelling, facilities maintenance, procurement and business services. Scope, timing and terms are defined before each intervention.</p>
+        <p class="hero-lead">HMATIAS handles enquiries for construction and remodelling, facilities maintenance, materials and equipment sourcing, and administrative support. Each request is assessed against location, specifications, quantities and required timing.</p>
         <div class="hero-actions">
-          <a class="button button-light" href="#services">Explore business areas <span aria-hidden="true">↓</span></a>
-          <a class="text-link text-link-light" href={company.whatsappUri} target="_blank" rel="noopener noreferrer">Contact our team <span aria-hidden="true">↗</span></a>
+          <a class="button button-light" data-analytics-event="quote_cta_click" data-analytics-service="general" data-analytics-method="official_form" href={company.contactFormEnUrl} target="_blank" rel="noopener noreferrer">Request a proposal <span aria-hidden="true">↗</span></a>
+          <a class="text-link text-link-light" href="#services">View business areas <span aria-hidden="true">↓</span></a>
         </div>
         <div class="hero-meta">
-          <span>HMATIAS · LUANDA, ANGOLA</span>
-          <span>SOLUTIONS FOR BUSINESSES AND PRIVATE CLIENTS</span>
+          <span>VIANA · LUANDA · ANGOLA</span>
+          <span>INAPEM-CERTIFIED MPME · CERTIFICATE NO. 3451/2026</span>
         </div>
       </div>
       <div class="hero-image-wrap">
@@ -51,26 +52,21 @@ import { company } from "../../data/site";
 
     <section class="supply-home-highlight section-pad" aria-labelledby="supply-home-heading">
       <div class="supply-home-copy">
-        <p class="section-kicker">SUPPLY / PROCUREMENT</p>
-        <h2 id="supply-home-heading">Materials and equipment<br /><em>on commercial enquiry.</em></h2>
-        <p>We support enquiries for materials, consumables, tools, equipment, PPE and metal components. Each request is reviewed against specification, quantity, destination and timing; price and availability are confirmed with the supplier.</p>
-        <a class="button button-dark" href="/en/supply/">Explore Supply and request a quotation <span aria-hidden="true">↗</span></a>
+        <p class="section-kicker">03 / SUPPLY AND PROCUREMENT</p>
+        <h2 id="supply-home-heading">Materials and equipment<br /><em>subject to enquiry and confirmation.</em></h2>
+        <p>The public catalogue covers construction materials, pipes and metal profiles, electrical supplies, air conditioning, diamond tools, industrial equipment and PPE. Brand, specification, origin, price, stock and lead time are checked for each requested reference.</p>
+        <a class="button button-dark" href="/en/supply/">Consult the Supply catalogue and request a quote <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="supply-home-points" aria-label="HMATIAS supply categories">
-        <div><span>01</span><p><strong>Materials and consumables</strong><small>Enquiries by reference, application and quantity.</small></p></div>
-        <div><span>02</span><p><strong>Tools and equipment</strong><small>Technical specifications and intended use.</small></p></div>
-        <div><span>03</span><p><strong>PPE and workwear</strong><small>Standards, sizes, quantities and customisation.</small></p></div>
-        <div><span>04</span><p><strong>Metal profiles and sheets</strong><small>Dimensions, thickness, finish and application.</small></p></div>
+      <div class="supply-home-points" aria-label="Product families in the HMATIAS Supply catalogue">
+        <div><span>01</span><p><strong>Construction materials</strong><small>Cement, blocks, mortar and paint by specification.</small></p></div>
+        <div><span>02</span><p><strong>Pipes and metal profiles</strong><small>Material, diameter, thickness and finish.</small></p></div>
+        <div><span>03</span><p><strong>Electrical supplies and air conditioning</strong><small>Cables, breakers, lighting and air-conditioning units.</small></p></div>
+        <div><span>04</span><p><strong>Diamond tools and PPE</strong><small>Cutting, drilling, grinding and personal protection.</small></p></div>
       </div>
     </section>
 
     <PartnerSection />
-    <section class="contact section-pad" id="contact" aria-labelledby="pages-en-index-section-6-heading">
-      <div class="contact-grid">
-        <div class="contact-copy"><div class="section-kicker">04 / CONTACT</div><h2 id="pages-en-index-section-6-heading">Let's discuss<br /><em>your requirement.</em></h2><p>Share the service required, the location and what you need to achieve. The HMATIAS team can review the request and outline the next steps.</p><div class="contact-details"><a href={company.telephoneUri}>{company.phone}</a><a href={`mailto:${company.commercialEmail}`}>{company.commercialEmail}</a><a href={`mailto:${company.institutionalEmail}`}>{company.institutionalEmail}</a><span class="contact-address">{company.address}</span></div></div>
-        <div class="contact-actions"><a class="contact-action" href={company.whatsappUri} target="_blank" rel="noopener noreferrer">Contact us on WhatsApp <b>↗</b></a><a class="contact-action" href={`mailto:${company.commercialEmail}?subject=HMATIAS%20service%20enquiry`}>Send an email <b>↗</b></a><a class="contact-action" href={company.contactFormEnUrl} target="_blank" rel="noopener noreferrer">Open official contact form <b>↗</b></a><a class="contact-action" href="/en/source-ao/smart-rfq/">Prepare a supply request <b>↗</b></a><p class="contact-small">A submitted enquiry is subject to review and does not constitute acceptance of a contract or confirmation of supply availability.</p></div>
-      </div>
-    </section>
+    <ContactSection />
   </main>
   <SiteFooter />
 <style>
