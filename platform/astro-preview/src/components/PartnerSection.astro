@@ -7,43 +7,216 @@ import kentOffshoreLogo from "../../../../images/partners/kent-offshore-logo.png
 import { company } from "../data/site";
 const isEnglish = Astro.url.pathname.startsWith("/en/");
 ---
+
 <section class="partner-section" id={isEnglish ? "partners" : "parceiros"} aria-labelledby="partner-section-heading">
-  <div class="partner-section-head"><div>
-    <p class="section-kicker">{isEnglish ? "PARTNER NETWORK" : "REDE DE PARCEIROS"}</p>
-    <h2 id="partner-section-heading">{isEnglish ? <>Working together.<br /><em>Delivering with reach.</em></> : <>Parcerias que ampliam<br /><em>a capacidade de resposta.</em></>}</h2>
-    <p>{isEnglish ? "The companies shown are part of HMATIAS commercial and technical relationships. Their participation, scope and availability are confirmed for each specific request." : "As entidades identificadas integram relações comerciais e técnicas da HMATIAS. A participação, o âmbito e a disponibilidade de cada uma são confirmados para cada pedido."}</p>
-  </div></div>
-  <div class="partner-logos" aria-label={isEnglish ? "Featured partner identities" : "Identidades de parceiros em destaque"}>
-    <a class="partner-logo partner-logo-miliart" href="https://www.miliart-angola.com/" target="_blank" rel="noopener noreferrer" aria-label={isEnglish ? "Miliart official website" : "Website oficial da Miliart"}>
-      <img src={miliartLogo.src} alt="Miliart" width="320" height="142" loading="lazy" decoding="async" />
-    </a>
-    <div class="partner-logo">
-      <img src={fransgaLogo.src} alt="FRANSGA — Comércio e Prestação de Serviços" width="320" height="142" loading="lazy" decoding="async" />
+  <div class="partner-section-head">
+    <div>
+      <p class="section-kicker">{isEnglish ? "HMATIAS PARTNER ECOSYSTEM" : "ECOSSISTEMA DE PARCEIROS HMATIAS"}</p>
+      <h2 id="partner-section-heading">
+        {isEnglish ? <>Integrated expertise.<br /><em>Coordinated solutions.</em></> : <>Competências integradas.<br /><em>Soluções coordenadas.</em></>}
+      </h2>
+      <p>{isEnglish
+        ? "HMATIAS brings together complementary expertise in technology, business management and engineering, coordinating each opportunity around the client's needs."
+        : "A HMATIAS reúne competências complementares em tecnologia, gestão empresarial e engenharia, coordenando cada oportunidade em função das necessidades do cliente."}</p>
     </div>
-    <div class="partner-logo partner-logo-dwood">
-      <img src={dwoodLogo.src} alt="D&WOOD" width="320" height="142" loading="lazy" decoding="async" />
-    </div>
-    <div class="partner-logo partner-logo-telewise" role="img" aria-label="Telewise">
-      <span class="partner-name">Telewise</span>
-    </div>
-    <a class="partner-logo partner-logo-synvor" href="https://synvor-industrial.com/" target="_blank" rel="noopener noreferrer" aria-label={isEnglish ? "SYNVOR Industrial official website" : "Website oficial da SYNVOR Industrial"}>
-      <img src={synvorLogo.src} alt="SYNVOR Industrial" width="320" height="142" loading="lazy" decoding="async" />
-    </a>
-    <div class="partner-logo">
-      <img src={kentOffshoreLogo.src} alt="Kent Offshore" width="320" height="142" loading="lazy" decoding="async" />
-    </div>
-    <a class="partner-logo partner-logo-lola" href="https://www.lolaeng.pt/" target="_blank" rel="noopener noreferrer" aria-label={isEnglish ? "LOLA Civil Engineering & Hydraulics, Lda. — official website" : "LOLA Engenharia Civil & Hidráulica, Lda. — website oficial"}>
-      <span class="partner-name">LOLA</span>
-      <span class="partner-full-name">Engenharia Civil &amp; Hidráulica, Lda.</span>
-    </a>
   </div>
+
+  <div class="ecosystem-block" aria-labelledby="ecosystem-heading">
+    <div class="ecosystem-intro">
+      <div>
+        <p class="section-kicker">{isEnglish ? "FOUR COMPLEMENTARY AREAS" : "QUATRO COMPETÊNCIAS COMPLEMENTARES"}</p>
+        <h3 id="ecosystem-heading">{isEnglish ? "One coordinated business network." : "Uma rede de colaboração coordenada."}</h3>
+      </div>
+      <p>{isEnglish
+        ? "Each organisation contributes its specialism. HMATIAS coordinates the commercial relationship, client communication and delivery model."
+        : "Cada entidade contribui com a sua especialidade. A HMATIAS coordena a relação comercial, a comunicação com o cliente e o modelo de entrega."}</p>
+    </div>
+
+    <div class="ecosystem-grid" aria-label={isEnglish ? "HMATIAS ecosystem members and areas of responsibility" : "Entidades e áreas de responsabilidade do ecossistema HMATIAS"}>
+      <article class="ecosystem-card ecosystem-card--lead">
+        <span class="ecosystem-index">01 / {isEnglish ? "COORDINATION" : "COORDENAÇÃO"}</span>
+        <h4>HMATIAS</h4>
+        <p class="ecosystem-speciality">{isEnglish ? "Business development and delivery" : "Desenvolvimento e execução de negócios"}</p>
+        <p>{isEnglish
+          ? "Coordination, commercial strategy, client relationships and business delivery."
+          : "Coordenação, estratégia comercial, relacionamento com clientes e execução dos negócios."}</p>
+      </article>
+
+      <article class="ecosystem-card">
+        <span class="ecosystem-index">02 / {isEnglish ? "TECHNOLOGY" : "TECNOLOGIA"}</span>
+        <h4>AfriNex Technologies</h4>
+        <p class="ecosystem-speciality">{isEnglish ? "Digital development and automation" : "Desenvolvimento digital e automação"}</p>
+        <p>{isEnglish
+          ? "Digital development, forms and commercial process automation."
+          : "Desenvolvimento digital, formulários e automação comercial."}</p>
+      </article>
+
+      <article class="ecosystem-card">
+        <span class="ecosystem-index">03 / {isEnglish ? "BUSINESS MANAGEMENT" : "GESTÃO EMPRESARIAL"}</span>
+        <h4>NEXORA</h4>
+        <p class="ecosystem-speciality">{isEnglish ? "Administration and business intelligence" : "Organização e inteligência comercial"}</p>
+        <p>{isEnglish
+          ? "Administrative organisation, documentation and commercial intelligence."
+          : "Organização administrativa, documentação e inteligência comercial."}</p>
+      </article>
+
+      <article class="ecosystem-card">
+        <span class="ecosystem-index">04 / {isEnglish ? "ENGINEERING" : "ENGENHARIA"}</span>
+        <h4>LOLA</h4>
+        <p class="ecosystem-speciality">{isEnglish ? "Engineering and technical preparation" : "Engenharia e preparação técnica"}</p>
+        <p>{isEnglish
+          ? "Engineering, measurements, cost estimating and technical preparation of tenders."
+          : "Engenharia, medições, orçamentação e preparação técnica de concursos."}</p>
+      </article>
+    </div>
+  </div>
+
+  <div class="partner-network">
+    <div class="partner-network-heading">
+      <div>
+        <p class="section-kicker">{isEnglish ? "COMMERCIAL AND TECHNICAL NETWORK" : "REDE COMERCIAL E TÉCNICA"}</p>
+        <h3>{isEnglish ? "Suppliers and specialist collaborators." : "Fornecedores e colaboradores especializados."}</h3>
+      </div>
+      <p>{isEnglish
+        ? "These organisations form part of HMATIAS commercial and technical relationships. Participation and availability are confirmed for each request."
+        : "Estas entidades integram relações comerciais e técnicas da HMATIAS. A participação e a disponibilidade são confirmadas para cada pedido."}</p>
+    </div>
+
+    <div class="partner-logos" aria-label={isEnglish ? "Commercial and technical partner identities" : "Identidades da rede comercial e técnica"}>
+      <a class="partner-logo partner-logo-miliart" href="https://www.miliart-angola.com/" target="_blank" rel="noopener noreferrer" aria-label={isEnglish ? "Miliart official website" : "Website oficial da Miliart"}>
+        <img src={miliartLogo.src} alt="Miliart" width="320" height="142" loading="lazy" decoding="async" />
+      </a>
+      <div class="partner-logo">
+        <img src={fransgaLogo.src} alt="FRANSGA — Comércio e Prestação de Serviços" width="320" height="142" loading="lazy" decoding="async" />
+      </div>
+      <div class="partner-logo partner-logo-dwood">
+        <img src={dwoodLogo.src} alt="D&WOOD" width="320" height="142" loading="lazy" decoding="async" />
+      </div>
+      <div class="partner-logo partner-logo-telewise" role="img" aria-label="Telewise">
+        <span class="partner-name">Telewise</span>
+      </div>
+      <a class="partner-logo partner-logo-synvor" href="https://synvor-industrial.com/" target="_blank" rel="noopener noreferrer" aria-label={isEnglish ? "SYNVOR Industrial official website" : "Website oficial da SYNVOR Industrial"}>
+        <img src={synvorLogo.src} alt="SYNVOR Industrial" width="320" height="142" loading="lazy" decoding="async" />
+      </a>
+      <div class="partner-logo">
+        <img src={kentOffshoreLogo.src} alt="Kent Offshore" width="320" height="142" loading="lazy" decoding="async" />
+      </div>
+    </div>
+  </div>
+
   <div class="partner-section-foot">
-    <p>{isEnglish ? "Partner participation depends on the project scope, technical fit and confirmation of availability." : "A participação de cada parceiro depende do âmbito do projeto, da adequação técnica e da confirmação de disponibilidade."}</p>
+    <p>{isEnglish
+      ? "Collaboration is defined for each project, according to scope, technical fit, availability and agreed responsibilities."
+      : "A colaboração é definida por projecto, de acordo com o âmbito, a adequação técnica, a disponibilidade e as responsabilidades acordadas."}</p>
     <a href={isEnglish ? company.partnerApplicationEnUrl : company.partnerApplicationUrl}>{isEnglish ? "Become a partner" : "Apresentar candidatura a parceiro"} <span aria-hidden="true">↗</span></a>
   </div>
 </section>
 
 <style>
+  .ecosystem-block {
+    margin: clamp(34px, 5vw, 64px) 0;
+    padding-top: clamp(24px, 3vw, 38px);
+    border-top: 1px solid var(--hm-line);
+  }
+
+  .ecosystem-intro,
+  .partner-network-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(240px, 0.72fr);
+    gap: clamp(24px, 5vw, 72px);
+    align-items: end;
+    margin-bottom: 22px;
+  }
+
+  .ecosystem-intro h3,
+  .partner-network-heading h3 {
+    margin: 10px 0 0;
+    color: var(--hm-ink);
+    font-family: var(--hm-serif);
+    font-size: clamp(25px, 3vw, 36px);
+    font-weight: 450;
+    line-height: 1.12;
+    letter-spacing: -.035em;
+  }
+
+  .ecosystem-intro > p,
+  .partner-network-heading > p {
+    max-width: 540px;
+    margin: 0;
+    color: var(--hm-muted);
+    font-size: 13px;
+    line-height: 1.8;
+  }
+
+  .ecosystem-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .ecosystem-card {
+    display: flex;
+    min-width: 0;
+    min-height: 220px;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: clamp(17px, 1.8vw, 24px);
+    border: 1px solid var(--hm-line);
+    background: rgba(255, 255, 255, .72);
+  }
+
+  .ecosystem-card--lead {
+    border-color: var(--hm-blue);
+    background: var(--hm-light);
+  }
+
+  .ecosystem-index {
+    color: var(--hm-blue);
+    font-size: 9px;
+    font-weight: 750;
+    letter-spacing: .105em;
+    line-height: 1.5;
+  }
+
+  .ecosystem-card h4 {
+    margin: 23px 0 7px;
+    color: var(--hm-ink);
+    font-family: var(--hm-serif);
+    font-size: clamp(19px, 1.8vw, 25px);
+    font-weight: 550;
+    line-height: 1.1;
+    letter-spacing: -.025em;
+    overflow-wrap: anywhere;
+  }
+
+  .ecosystem-speciality {
+    margin: 0 0 10px;
+    color: var(--hm-ink);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.5;
+  }
+
+  .ecosystem-card > p:last-child {
+    margin: 0;
+    color: var(--hm-muted);
+    font-size: 11px;
+    line-height: 1.7;
+  }
+
+  .partner-network {
+    padding-top: clamp(24px, 3vw, 38px);
+    border-top: 1px solid var(--hm-line);
+  }
+
+  .partner-network-heading {
+    margin-bottom: 20px;
+  }
+
+  .partner-logos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
   .partner-full-name {
     display: block;
     max-width: 100%;
@@ -55,5 +228,21 @@ const isEnglish = Astro.url.pathname.startsWith("/en/");
     letter-spacing: 0;
     text-align: center;
     overflow-wrap: anywhere;
+  }
+
+  @media (max-width: 980px) {
+    .ecosystem-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+
+  @media (max-width: 760px) {
+    .ecosystem-intro,
+    .partner-network-heading { grid-template-columns: 1fr; gap: 12px; }
+    .ecosystem-card { min-height: 194px; }
+  }
+
+  @media (max-width: 480px) {
+    .ecosystem-grid { grid-template-columns: 1fr; }
+    .ecosystem-card { min-height: 0; }
+    .ecosystem-card h4 { margin-top: 15px; font-size: 23px; }
   }
 </style>
