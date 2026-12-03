@@ -83,7 +83,10 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.locator(".supply-commercial-note")).toContainText("não mantém stock próprio");
     await expect(page.locator(".supply-commercial-note")).toContainText("Preço, disponibilidade, origem, prazo e logística são confirmados");
     await expect(page.locator(".supply-source-bridge, .supply-process-section")).toHaveCount(0);
-    await expect(page.locator(".supply-product-visual")).toHaveCount(0);
+    await expect(page.locator(".supply-product-visual")).toHaveCount(2);
+    await expect(page.locator(".supply-product-visual img")).toHaveCount(2);
+    const featuredImageAlts = await page.locator(".supply-product-visual img").evaluateAll((images) => images.map((image) => image.getAttribute("alt") || ""));
+    expect(featuredImageAlts.every((alt) => alt.trim().length > 0)).toBe(true);
     await expect(page.locator(".supply-product-spec")).toHaveCount(0);
     const visibleSupplyCopy = await page.locator("main").innerText();
     expect(visibleSupplyCopy).not.toMatch(/General product family|Exact brand, measure and stock require confirmation/i);
