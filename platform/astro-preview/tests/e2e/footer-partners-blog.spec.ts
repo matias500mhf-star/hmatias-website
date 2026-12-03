@@ -53,16 +53,10 @@ for (const homepage of homepageRoutes) {
     expect(response?.status()).toBe(200);
     await expect(page.locator("html")).toHaveAttribute("lang", homepage.language);
     await expect(page.locator(".partner-section")).toBeVisible();
-    const ecosystemCards = page.locator(".ecosystem-card");
-    await expect(ecosystemCards).toHaveCount(4);
-    await expect(ecosystemCards.nth(0).getByRole("heading", { level: 4 })).toHaveText("HMATIAS");
-    await expect(ecosystemCards.nth(1).getByRole("heading", { level: 4 })).toHaveText("AfriNex Technologies");
-    await expect(ecosystemCards.nth(2).getByRole("heading", { level: 4 })).toHaveText("NEXORA");
-    await expect(ecosystemCards.nth(3).getByRole("heading", { level: 4 })).toHaveText("LOLA");
-    await expect(ecosystemCards.nth(0)).toContainText(homepage.language === "en" ? "Coordination" : "Coordenação");
-    await expect(ecosystemCards.nth(1)).toContainText(homepage.language === "en" ? "Digital development and automation" : "Desenvolvimento digital e automação");
-    await expect(ecosystemCards.nth(2)).toContainText(homepage.language === "en" ? "Administrative organisation" : "Organização administrativa");
-    await expect(ecosystemCards.nth(3)).toContainText(homepage.language === "en" ? "Engineering" : "Engenharia");
+    await expect(page.locator(".ecosystem-block, .ecosystem-card, .ecosystem-grid")).toHaveCount(0);
+    await expect(page.locator(".partner-section")).toContainText(homepage.language === "en" ? "COMMERCIAL AND TECHNICAL NETWORK" : "REDE COMERCIAL E TÉCNICA");
+    await expect(page.locator("#partner-section-heading")).toContainText(homepage.language === "en" ? "Suppliers and specialist" : "Fornecedores e colaboradores");
+    await expect(page.locator(".partner-section")).not.toContainText(/AfriNex Technologies|NEXORA/i);
     const serviceSection = page.locator(homepage.language === "en" ? "#services" : "#servicos");
     const workSection = page.locator(homepage.language === "en" ? "#projects" : "#projetos");
     await expect(serviceSection.locator(".service-row")).toHaveCount(4);
@@ -184,15 +178,24 @@ for (const homepage of homepageRoutes) {
     await page.locator(".partner-logos").scrollIntoViewIfNeeded();
 
     const partners = page.locator(".partner-logo");
-    await expect(partners).toHaveCount(6);
+    await expect(partners).toHaveCount(7);
     await expect(partners.nth(0).locator("img")).toHaveAttribute("alt", "Miliart");
-    await expect(partners.nth(1).locator("img")).toHaveAttribute("alt", /FRANSGA/);
+    const lola = partners.nth(1);
+    await expect(lola).toContainText("LOLA");
+    await expect(lola).toContainText("Engenharia Civil & Hidráulica, Lda.");
+    await expect(lola).toHaveAttribute("href", "https://www.lolaeng.pt/");
+    await expect(lola.locator("svg[aria-label*='Portugal']")).toHaveCount(1);
     await expect(partners.nth(2).locator("img")).toHaveAttribute("alt", "D&WOOD");
     await expect(partners.nth(3)).toHaveText("Telewise");
     await expect(partners.nth(3).locator("img")).toHaveCount(0);
     await expect(partners.nth(4).locator("img")).toHaveAttribute("alt", "SYNVOR Industrial");
     await expect(partners.nth(5).locator("img")).toHaveAttribute("alt", "Kent Offshore");
-    await expect(page.locator(".partner-logo img")).toHaveCount(5);
+    const potentialPartner = partners.nth(6);
+    await expect(potentialPartner).toContainText("FORMICASA");
+    await expect(potentialPartner).toContainText(homepage.language === "en" ? "Potential partner" : "Potencial parceiro");
+    await expect(potentialPartner).not.toHaveAttribute("href", /.+/);
+    await expect(page.locator(".partner-section")).not.toContainText("FRANSGA");
+    await expect(page.locator(".partner-logo img")).toHaveCount(4);
 
     await expect.poll(() => page.locator(".partner-logo img").evaluateAll((images) =>
       images.every((image) => image.complete && image.naturalWidth > 0)
@@ -215,12 +218,7 @@ for (const homepage of homepageRoutes) {
         getComputedStyle(element).gridTemplateColumns.trim().split(/\s+/).length
       );
       expect(gridColumns, "Footer columns at " + layout.width + "px").toBe(layout.footerColumns);
-      const ecosystemGridColumns = await page.locator(".ecosystem-grid").evaluate((element) =>
-        getComputedStyle(element).gridTemplateColumns.trim().split(/\\s+/).length
-      );
-      const expectedEcosystemColumns = layout.width >= 981 ? 4 : layout.width > 480 ? 2 : 1;
       expect(partnerGridColumns, "Partner columns at " + layout.width + "px").toBe(layout.partnerColumns);
-      expect(ecosystemGridColumns, "Ecosystem columns at " + layout.width + "px").toBe(expectedEcosystemColumns);
 
       const contactRight = await page.locator(".footer-contacts").evaluate((element) => element.getBoundingClientRect().right);
       const socials = page.locator(".footer-socials");
