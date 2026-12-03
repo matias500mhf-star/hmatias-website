@@ -464,7 +464,10 @@ test.describe("HMATIAS company and platform pages", () => {
       await expect(productQuote).toHaveAttribute("href", /smart-rfq\/\?from=supply&item=item-diamond-tools/);
       await expect(page.locator(".supply-category-tile")).toHaveCount(3);
       await expect(page.locator(".supply-source-bridge, .supply-process-section")).toHaveCount(0);
-      await expect(page.locator(".supply-product-visual")).toHaveCount(0);
+      await expect(page.locator(".supply-product-visual")).toHaveCount(2);
+      await expect(page.locator(".supply-product-visual img")).toHaveCount(2);
+      const featuredImageAlts = await page.locator(".supply-product-visual img").evaluateAll((images) => images.map((image) => image.getAttribute("alt") || ""));
+      expect(featuredImageAlts.every((alt) => alt.trim().length > 0)).toBe(true);
       await expect(page.locator(".supply-document-card")).toHaveCount(2);
       const industrialFilter = page.locator('[data-category-filter="industrial-supply"]');
       await expect(industrialFilter).toBeVisible();
