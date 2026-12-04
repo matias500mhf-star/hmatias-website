@@ -3,6 +3,8 @@ import galpao from "../../../../images/catalogue/galpao-estrutura-metalica.webp"
 import terraplanagem from "../../../../images/catalogue/terraplanagem-preparacao-terreno.webp";
 import cobertura from "../../../../images/catalogue/cobertura-metalica-substituicao.webp";
 import pavilhoes from "../../../../images/catalogue/pavilhoes-rurais-concluidos.webp";
+import masonry from "../../../../images/catalogue/alvenaria-elementos-estruturais.webp";
+import waterTank from "../../../../images/catalogue/reservatorio-compartimentado-betao.webp";
 
 export interface Project {
   category: string;
@@ -40,5 +42,19 @@ export const projects: Project[] = [
     description: "Dois pavilhões alongados com cobertura metálica e laterais parcialmente abertas.",
     image: pavilhoes,
     alt: "Dois pavilhões alongados com cobertura metálica e laterais parcialmente abertas"
+  },
+  {
+    category: "Alvenaria e estrutura",
+    title: "Paredes, vãos e elementos estruturais",
+    description: "Paredes de alvenaria com vãos e elementos de betão visíveis numa fase de execução.",
+    image: masonry,
+    alt: "Parede de alvenaria com vãos e elementos estruturais de betão"
+  },
+  {
+    category: "Estruturas de betão",
+    title: "Reservatório compartimentado",
+    description: "Estrutura compartimentada em betão, apresentada durante a fase de construção.",
+    image: waterTank,
+    alt: "Estrutura compartimentada em betão com divisórias internas"
   }
 ];
