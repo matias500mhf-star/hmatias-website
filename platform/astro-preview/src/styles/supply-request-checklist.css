@@ -16,3 +16,8 @@
 @media(max-width:760px){.supply-checklist-layout{grid-template-columns:1fr}.supply-checklist-shell{padding:22px}}
 @media(max-width:560px){.supply-checklist-items{grid-template-columns:1fr}.supply-checklist-item{min-height:0}.supply-checklist-actions{align-items:flex-start;flex-direction:column}}
 @media(prefers-reduced-motion:reduce){.supply-checklist-progress-track span{transition:none}}
+
+/* Keep checklist CTA and helper copy readable against the dark component surface. */
+.supply-checklist-shell .supply-checklist-cta{color:#fff;background-color:#062d56}
+.supply-checklist-shell .supply-checklist-cta:hover{background-color:#0b477c}
+.supply-checklist-privacy{color:#526273}
