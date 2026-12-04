@@ -67,7 +67,7 @@ for (const homepage of homepageRoutes) {
     const serviceSection = page.locator(homepage.language === "en" ? "#services" : "#servicos");
     const workSection = page.locator(homepage.language === "en" ? "#projects" : "#projetos");
     await expect(serviceSection.locator(".service-row")).toHaveCount(4);
-    await expect(workSection.locator(".project-card img")).toHaveCount(4);
+    await expect(workSection.locator(".project-card img")).toHaveCount(6);
     await expect(workSection).toContainText(homepage.language === "en" ? "Construction in detail" : "Construção em detalhe");
     await expect(page.locator(".hero-image-wrap img")).toHaveAttribute("alt", /interior/i);
     await expect(page.locator(".supply-home-points > div")).toHaveCount(4);
