@@ -35,12 +35,22 @@ const serviceItems = [
         </div>
         <div class="business-meta"><span>Consultas de todo o país</span><span>Suporte remoto quando aplicável</span></div>
       </div>
-      <aside class="business-hero-panel">
-        <span class="business-panel-label">ÂMBITO DO SERVIÇO</span>
-        <strong>Entregáveis claros.<br />Condições acordadas.</strong>
-        <p>O serviço, o volume de trabalho, os documentos necessários e o prazo são definidos após análise do pedido.</p>
-        <span class="business-panel-rule"></span>
-        <div><small>HMATIAS</small><small>LUANDA · ANGOLA</small></div>
+      <aside class="business-document-board" aria-label="Exemplos de formatos de trabalho da área Business Services">
+        <p class="business-document-board-label">FORMATOS DE TRABALHO</p>
+        <article class="business-document-main">
+          <span class="business-document-brand">HMATIAS · BUSINESS SERVICES</span>
+          <small>MODELO DE ENTREGÁVEL · 01</small>
+          <strong>PROPOSTA<br />COMERCIAL</strong>
+          <span class="business-document-rule"></span>
+          <span class="business-document-lines"></span>
+          <span class="business-document-lines short"></span>
+          <span class="business-document-footer">ÂMBITO · PRAZO · CONDIÇÕES</span>
+        </article>
+        <div class="business-document-stack">
+          <article><span>02</span><strong>CV PROFISSIONAL</strong><small>Experiência · formação</small></article>
+          <article><span>03</span><strong>DOCUMENTAÇÃO</strong><small>Cartas · declarações</small></article>
+        </div>
+        <p class="business-document-board-note">EXEMPLOS DE FORMATO · CONTEÚDO DEFINIDO POR PEDIDO</p>
       </aside>
     </section>
 
@@ -124,6 +134,23 @@ const serviceItems = [
 .business-panel-rule { display:block; height:1px; margin:28px 0 18px; background:var(--hm-line); }
 .business-hero-panel div { display:flex; justify-content:space-between; gap:12px; }
 .business-hero-panel small:last-child { color:var(--hm-muted); }
+.business-document-board{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:12px;align-items:stretch;padding:17px;background:#eaf1f7;border:1px solid #ffffff40}
+.business-document-board-label{grid-column:1/-1;margin:0;color:#315a7c;font:700 9px var(--hm-mono);letter-spacing:.15em}
+.business-document-main{min-height:275px;padding:24px 21px 18px;display:flex;flex-direction:column;align-items:flex-start;background:#fff;border:1px solid #d7e1eb;box-shadow:0 12px 26px rgb(3 31 61 / 12%);transform:translateY(5px)}
+.business-document-brand{color:#0b477c;font:700 8px var(--hm-mono);letter-spacing:.08em}
+.business-document-main>small{margin-top:32px;color:#6b7c8d;font:600 7px var(--hm-mono);letter-spacing:.11em}
+.business-document-main>strong{display:block;margin-top:13px;color:#062d56;font:600 clamp(21px,2.2vw,27px)/1.05 var(--hm-display);letter-spacing:-.045em}
+.business-document-rule{width:44px;height:3px;margin:16px 0;background:#0065cc}
+.business-document-lines{display:block;width:100%;height:5px;margin:4px 0;background:#e5edf4}
+.business-document-lines.short{width:68%}
+.business-document-footer{margin-top:auto;padding-top:16px;color:#59728a;font:600 7px var(--hm-mono);letter-spacing:.08em}
+.business-document-stack{display:flex;flex-direction:column;gap:12px;padding:5px 0}
+.business-document-stack article{min-height:120px;padding:17px 14px;display:flex;flex-direction:column;justify-content:space-between;background:#fff;border:1px solid #d7e1eb;box-shadow:0 8px 17px rgb(3 31 61 / 8%)}
+.business-document-stack article>span{color:#0065cc;font:400 16px var(--hm-serif)}
+.business-document-stack article strong{color:#062d56;font-size:10px;letter-spacing:.02em}
+.business-document-stack article small{color:#667b8e;font-size:8px}
+.business-document-board-note{grid-column:1/-1;margin:0;color:#57718a;font:600 7px var(--hm-mono);letter-spacing:.08em;line-height:1.6}
+
 .business-intro { display:grid; grid-template-columns:1fr 3fr; gap:35px; }
 .business-intro-content { display:grid; grid-template-columns:1.1fr .75fr; align-items:end; gap:clamp(30px,7vw,110px); }
 .business-intro h2,.business-contact-cta h2 { margin:0; font-size:clamp(36px,4.6vw,62px); line-height:1.08; font-weight:520; letter-spacing:-.06em; }
@@ -152,5 +179,5 @@ const serviceItems = [
 .business-contact-cta aside p { margin:17px 0 20px; color:#e0edf8; font-size:11px; line-height:1.8; }
 .business-contact-cta aside a { color:#fff; font-size:10px; text-decoration:underline; text-underline-offset:4px; }
 @media(max-width:900px) { .business-hero { grid-template-columns:1fr; } .business-hero-panel { max-width:600px; } .business-intro { grid-template-columns:1fr; } .business-intro-content { grid-template-columns:1fr 1fr; } }
-@media(max-width:680px) { .business-hero { min-height:0; padding-top:55px; padding-bottom:60px; } .business-hero h1 { font-size:clamp(42px,12vw,59px); } .business-hero-panel { padding:24px 20px; box-shadow:10px 10px 0 #0b477c; } .business-meta { margin-top:40px; } .business-intro-content,.business-service-grid,.business-contact-cta { grid-template-columns:1fr; } .business-service-grid { margin-top:35px; } .business-service-card { min-height:0; } .business-service-card h3 { margin-top:18px; } }
+@media(max-width:680px) { .business-hero { min-height:0; padding-top:55px; padding-bottom:60px; } .business-hero h1 { font-size:clamp(42px,12vw,59px); } .business-hero-panel { padding:24px 20px; box-shadow:10px 10px 0 #0b477c; } .business-document-board{padding:13px;gap:9px}.business-document-main{min-height:240px;padding:17px 14px}.business-document-stack article{min-height:104px;padding:13px 11px} .business-meta { margin-top:40px; } .business-intro-content,.business-service-grid,.business-contact-cta { grid-template-columns:1fr; } .business-service-grid { margin-top:35px; } .business-service-card { min-height:0; } .business-service-card h3 { margin-top:18px; } }
 </style>
