@@ -7,6 +7,7 @@ const repositoryFonts = resolve(scriptDir, "../../../fonts");
 const publicFonts = resolve(scriptDir, "../public/fonts");
 const repositoryPhotos = resolve(scriptDir, "../../../images/catalogue");
 const publicPhotos = resolve(scriptDir, "../public/images/hmatias");
+const publicCataloguePhotos = resolve(scriptDir, "../public/images/catalogue");
 const publicCatalogues = resolve(scriptDir, "../public/catalogos");
 const repositoryRoot = resolve(scriptDir, "../../../");
 const requiredAssistantAssets = ["assistant.css", "assistant-api-bridge.js", "assistant.js", "assistant-knowledge.js"];
@@ -37,10 +38,13 @@ for (const filename of requiredFonts) {
 }
 if (!existsSync(repositoryPhotos)) throw new Error("HMATIAS project photo directory was not found.");
 mkdirSync(publicPhotos, { recursive: true });
+mkdirSync(publicCataloguePhotos, { recursive: true });
 for (const filename of requiredPhotos) {
   const source = resolve(repositoryPhotos, filename);
   if (!existsSync(source)) throw new Error(`Required HMATIAS project photo is missing: ${filename}`);
   cpSync(source, resolve(publicPhotos, filename));
+  // Preserve legacy catalogue URLs used by the bilingual Supply pages.
+  cpSync(source, resolve(publicCataloguePhotos, filename));
 }
 for (const filename of requiredAssistantAssets) {
   const source = resolve(repositoryRoot, filename);
