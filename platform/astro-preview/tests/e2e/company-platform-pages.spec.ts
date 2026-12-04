@@ -465,7 +465,7 @@ test.describe("HMATIAS company and platform pages", () => {
       await firstChecklistItem.check();
       await expect(requestChecklist.locator('[role="progressbar"]')).toHaveAttribute("aria-valuenow", "1");
       await expect(requestChecklist).toContainText(item.route === "/supply/" ? "1 de 6 pontos preparados" : "1 of 6 details prepared");
-      await requestChecklist.getByRole("button", { name: /Limpar selecção|Clear selection/ }).click();
+      await requestChecklist.getByRole("button", { name: /Limpar marcações|Clear selection/ }).click();
       await expect(requestChecklist.locator('[role="progressbar"]')).toHaveAttribute("aria-valuenow", "0");
       const productGrid = page.locator(".supply-product-grid");
       const diamondProduct = productGrid.locator(".supply-product-card").filter({ hasText: item.productName }).first();
