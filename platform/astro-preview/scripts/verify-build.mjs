@@ -268,7 +268,7 @@ assert.ok(existsSync(facilitiesPath), "Facilities page must be generated");
 const facilitiesHtml = readFileSync(facilitiesPath, "utf8");
 assert.match(facilitiesHtml, /Facilities e/, "Facilities page title is missing");
 assert.match(facilitiesHtml, /Manutenção de instalações/, "Facilities services are missing");
-assert.match(facilitiesHtml, /Chapas de cobertura perfilada/, "Facilities visual reference is missing");
+assert.match(facilitiesHtml, /Chapas perfiladas novas junto a chapas existentes/, "Facilities roofing intervention visual reference is missing");
 assert.match(facilitiesHtml, /Pedido de serviço/i, "Facilities contact section is missing");
 assert.match(facilitiesHtml, /href="https:\/\/wa\.me\/244948806673\?text=/, "Facilities WhatsApp enquiry must include a prefilled service brief");
 const facilitiesImgCount = (facilitiesHtml.match(/<img\b/g) || []).length;
