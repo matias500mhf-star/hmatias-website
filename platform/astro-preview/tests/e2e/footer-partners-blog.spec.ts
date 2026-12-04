@@ -194,7 +194,7 @@ for (const homepage of homepageRoutes) {
     await expect(partners.nth(0).locator("img")).toHaveAttribute("alt", "Miliart");
     const lola = partners.nth(1);
     await expect(lola).toContainText("LOLA");
-    await expect(lola).toContainText("Engenharia Civil & Hidráulica, Lda.");
+    await expect(lola).toContainText(homepage.language === "en" ? "Civil Engineering & Hydraulics, Lda." : "Engenharia Civil & Hidráulica, Lda.");
     await expect(lola).toHaveAttribute("href", "https://www.lolaeng.pt/");
     await expect(lola.locator("svg[aria-label*='Portugal']")).toHaveCount(1);
     await expect(partners.nth(2).locator("img")).toHaveAttribute("alt", "D&WOOD");
