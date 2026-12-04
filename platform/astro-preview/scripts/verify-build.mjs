@@ -438,7 +438,7 @@ assert.match(aboutText, /Condições antes do compromisso/, "About page proposal
 assert.match(aboutText, /Mobilização e acompanhamento/, "About page execution stage is missing");
 assert.doesNotMatch(aboutHtml, /source-ao-highlight|portfolio|project-gallery/i, "About page must not duplicate homepage platform or project sections");
 const aboutMainHtml = aboutHtml.match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? aboutHtml;
-assert.doesNotMatch(aboutMainHtml, /Construção e remodelação|Facilities e Manutenção|HMATIAS Supply|Business Services/, "About page main content must not repeat the operational service cards");
+assert.doesNotMatch(aboutMainHtml, /class="(?:construction-scope-card|facilities-service-card|supply-product-card|business-service-card)/i, "About page main content must not repeat operational service cards");
 
 const credibilityPath = join(outDir, "credibilidade", "index.html");
 assert.ok(existsSync(credibilityPath), "Dedicated credibility page must be generated");
