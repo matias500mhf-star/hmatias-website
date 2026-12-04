@@ -107,7 +107,7 @@ test.describe("HMATIAS company and platform pages", () => {
 
   test("company page presents its registered identity and four service areas", async ({ page }) => {
     await page.goto("/empresa/");
-    await expect(page.locator(".about-intro h1")).toContainText(/Construção, manutenção/;
+    await expect(page.locator(".about-intro h1")).toContainText(/Construção, manutenção/);
     await expect(page.locator(".about-lead").first()).toContainText("HMATIAS - PRESTAÇÃO DE SERVIÇOS, (SU), LDA");
     await expect(page.getByRole("heading", { name: "Identidade e enquadramento." })).toBeVisible();
     await page.setViewportSize({ width: 1440, height: 1000 });
@@ -173,7 +173,7 @@ test.describe("HMATIAS company and platform pages", () => {
   test("English About page presents the current company profile, mission, vision and values", async ({ page }) => {
     await page.goto("/en/about/");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
-    await expect(page.locator(".about-intro h1")).toContainText(/Construction, maintenance/;
+    await expect(page.locator(".about-intro h1")).toContainText(/Construction, maintenance/);
     await expect(page.locator(".about-lead").first()).toContainText("HMATIAS - PRESTAÇÃO DE SERVIÇOS, (SU), LDA");
     await expect(page.getByRole("heading", { name: "Identity and profile." })).toBeVisible();
     await page.setViewportSize({ width: 1440, height: 1000 });
