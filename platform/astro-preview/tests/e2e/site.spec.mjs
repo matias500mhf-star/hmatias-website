@@ -16,7 +16,7 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.locator("#projetos")).toContainText("Construção em detalhe");
     await expect(page.locator("#projetos")).toContainText("ARQUIVO VISUAL · ELEMENTOS VISÍVEIS");
     await expect(page.locator("#projetos")).not.toContainText("Luanda, Angola");
-    await expect(page.locator("#projetos .project-card img")).toHaveCount(4);
+    await expect(page.locator("#projetos .project-card img")).toHaveCount(6);
     await expect(page.locator(".hero-image-wrap img")).toHaveAttribute("alt", /interior/i);
     await expect(page.locator(".supply-home-points > div")).toHaveCount(4);
     await expect(page.locator(".intro, .statement")).toHaveCount(0);
@@ -29,7 +29,7 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.getByRole("heading", { name: "Construção civil" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Movimentação e regularização de terreno" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Pavilhões com cobertura metálica" })).toBeVisible();
-    await expect(page.locator(".construction-work-card img")).toHaveCount(4);
+    await expect(page.locator(".construction-work-card img")).toHaveCount(6);
     await expect(page.locator("#trabalhos")).toContainText(/arquivo visual/i);
     await expect(page.locator("#trabalhos")).not.toContainText(/registos de trabalhos HMATIAS/i);
     const constructionWhatsApp = new URL(await page.locator(".construction-request-actions a[href^='https://wa.me/']").getAttribute("href"));
@@ -46,8 +46,8 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.getByRole("heading", { name: "Manutenção de instalações" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Limpeza e conservação" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Apoio operacional", exact: true })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Chapas de cobertura perfilada" })).toBeVisible();
-    await expect(page.locator(".facilities-work-card img")).toHaveCount(2);
+    await expect(page.getByRole("heading", { name: "Coberturas e estruturas" })).toBeVisible();
+    await expect(page.locator(".facilities-work-card img")).toHaveCount(3);
     await expect(page.locator("#intervencoes")).toContainText(/arquivo fotográfico/i);
     await expect(page.locator("#intervencoes")).not.toContainText(/realizados pela HMATIAS|registos de trabalhos HMATIAS/i);
     const facilitiesWhatsApp = new URL(await page.locator(".construction-request-actions a[href^='https://wa.me/']").getAttribute("href"));
@@ -76,21 +76,22 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     expect(response?.status()).toBe(200);
     await expect(page).toHaveTitle(/HMATIAS Supply \| Procurement em Angola/);
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Materiais e equipamentos para construir, manter e operar");
-    await expect(page.locator(".supply-category-tile")).toHaveCount(3);
+    await expect(page.locator(".supply-category-tile")).toHaveCount(4);
     for (const label of ["Ferramentas diamantadas", "Tubos e perfis metálicos", "Chapas metálicas perfiladas"]) {
       await expect(page.locator(".supply-category-tile").filter({ hasText: label })).toBeVisible();
     }
     await expect(page.locator(".supply-commercial-note")).toContainText("não mantém stock próprio");
     await expect(page.locator(".supply-commercial-note")).toContainText("Preço, disponibilidade, origem, prazo e logística são confirmados");
     await expect(page.locator(".supply-source-bridge, .supply-process-section")).toHaveCount(0);
-    await expect(page.locator(".supply-product-visual")).toHaveCount(2);
-    await expect(page.locator(".supply-product-visual img")).toHaveCount(2);
+    await expect(page.locator(".supply-product-visual")).toHaveCount(4);
+    await expect(page.locator(".supply-product-visual img")).toHaveCount(4);
     const featuredImageAlts = await page.locator(".supply-product-visual img").evaluateAll((images) => images.map((image) => image.getAttribute("alt") || ""));
     expect(featuredImageAlts.every((alt) => alt.trim().length > 0)).toBe(true);
-    await expect(page.locator(".supply-product-spec")).toHaveCount(0);
+    await expect(page.locator(".supply-product-spec")).toHaveCount(6);
     const visibleSupplyCopy = await page.locator("main").innerText();
     expect(visibleSupplyCopy).not.toMatch(/General product family|Exact brand, measure and stock require confirmation/i);
-    expect(visibleSupplyCopy).toContain("FOTOGRAFIA OFICIAL DE REFERÊNCIA · SYNVOR INDUSTRIAL");
+    expect(featuredImageAlts.some((alt) => /Carbodiam PANTERA/i.test(alt))).toBe(true);
+    expect(featuredImageAlts.some((alt) => /Carbodiam INCISOR/i.test(alt))).toBe(true);
     await expect(page.locator(".supply-product-card").first()).toBeVisible();
     await expect(page.locator(".supply-hero-quote")).toHaveAttribute("href", "/source-ao/smart-rfq/?from=supply");
     await expect(page.locator(".supply-request-primary")).toHaveAttribute("href", "/source-ao/smart-rfq/?from=supply");
