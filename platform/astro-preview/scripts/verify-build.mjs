@@ -541,7 +541,7 @@ for (const route of ["construcao", "facilities", "coberturas-industriais", "limp
 // English routes must exist as independently translated pages, not as Portuguese pages with a changed label.
 const englishRoutes = [
   ["en", /Construction, maintenance and supply/, /Construction, Facilities, Supply and Business Services/],
-  ["en/about", /An Angolan company/, /Areas and services/],
+  ["en/about", /Construction, maintenance/, /Identity and profile/],
   ["en/credibility", /HMATIAS CREDIBILITY/, /COMPANY IDENTIFICATION/],
   ["en/construction", /Construction and/, /Metal-frame building/],
   ["en/industrial-roofing", /Industrial roofing:/, /Execution subject to assessment/],
