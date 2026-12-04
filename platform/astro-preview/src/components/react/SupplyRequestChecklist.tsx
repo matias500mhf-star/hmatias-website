@@ -28,7 +28,7 @@ const checklist: Record<"pt" | "en", {
     title: "Reúna os dados antes de pedir cotação.",
     description: "Uma solicitação completa ajuda a comparar referências, disponibilidade, prazo e logística.",
     progressLabel: "Dados reunidos",
-    clear: "Limpar selecção",
+    clear: "Limpar marcações",
     openRfq: "Preparar pedido no Smart RFQ",
     privacyNote: "Esta lista é apenas local. As selecções não são guardadas nem enviadas; o pedido só é transmitido quando preencher e submeter o Smart RFQ.",
     progress: (count, total) => `${count} de ${total} pontos preparados`,
