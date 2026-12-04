@@ -60,7 +60,7 @@ if (root) {
   );
   const rfqPath = root.dataset.rfqPath || (english ? "/en/source-ao/smart-rfq/" : "/source-ao/smart-rfq/");
   let activeCategory = "all";
-  let visibleLimit = 2;
+  let visibleLimit = 6;
 
   const featuredIds = ["item-diamond-tools", "item-pipes-profiles"];
 
@@ -142,6 +142,8 @@ if (root) {
     const info = makeElement("div", "supply-product-info", "");
     info.append(makeElement("p", "supply-product-category", categoryNames[item.category] || item.category));
     info.append(makeElement("h3", "", label));
+    const specification = (item.specification || "").trim();
+    if (specification) info.append(makeElement("p", "supply-product-spec", specification));
 
     if (reference) {
       info.append(makeElement("span", "supply-product-reference", "REF. " + reference));
