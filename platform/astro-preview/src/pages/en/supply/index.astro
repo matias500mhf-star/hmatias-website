@@ -3,6 +3,7 @@ import { Picture } from "astro:assets";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import SiteHeader from "../../../components/SiteHeader.astro";
 import SiteFooter from "../../../components/SiteFooter.astro";
+import SupplyRequestChecklist from "../../../components/react/SupplyRequestChecklist";
 import { company } from "../../../data/site";
 import publicCatalog from "../../../../../../source-ao/data/public-catalog.json";
 import profilesPhoto from "../../../../../../images/catalogue/perfis-metalicos-estrutura.webp";
@@ -165,6 +166,8 @@ const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponen
       </div>
       <script type="application/json" id="supplyCatalogData" set:html={JSON.stringify(searchIndex)}></script>
     </section>
+
+    <SupplyRequestChecklist client:visible language="en" rfqHref="/en/source-ao/smart-rfq/?from=supply" />
 
     <section class="supply-documents-section" aria-labelledby="supply-documents-heading">
       <div class="supply-section-heading">
