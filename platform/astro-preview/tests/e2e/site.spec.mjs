@@ -313,20 +313,18 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
       expect(missingAlt, `Imagens sem texto alternativo em ${route}`).toEqual([]);
 
       const brokenImages = await page.locator("img").evaluateAll(async (images) => {
-        const results = await Promise.all(images.map(async (image) => {
+        const results = [];
+        for (const image of images) {
           image.loading = "eager";
-          if (!image.complete || image.naturalWidth === 0) {
-            await new Promise((resolve) => {
-              const timeout = window.setTimeout(resolve, 5000);
-              const finish = () => { window.clearTimeout(timeout); resolve(null); };
-              image.addEventListener("load", finish, { once: true });
-              image.addEventListener("error", finish, { once: true });
-            });
+          image.scrollIntoView({ block: "center", inline: "nearest" });
+          try {
+            await image.decode();
+            if (image.naturalWidth === 0) results.push(image.currentSrc || image.src || "(imagem sem origem)");
+          } catch {
+            results.push(image.currentSrc || image.src || "(imagem sem origem)");
           }
-          try { await image.decode(); return null; }
-          catch { return image.currentSrc || image.src || "(imagem sem origem)"; }
-        }));
-        return results.filter(Boolean);
+        }
+        return results;
       });
       expect(brokenImages, `Imagens que não carregam em ${route}`).toEqual([]);
 
