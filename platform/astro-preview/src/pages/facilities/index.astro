@@ -50,10 +50,10 @@ const evidence = [
         <Picture
           src={heroPhoto}
           alt="Vãos com perfis de alumínio, painéis de vidro fumado e porta de correr"
-          widths={[640, 960, 1280]}
+          widths={[480, 720, 960, 1120]}
           sizes="(max-width: 900px) 100vw, 48vw"
           formats={["avif", "webp"]} fallbackFormat="jpg"
-          quality={84}
+          quality={90}
           loading="eager"
           fetchpriority="high" decoding="async" />
         <figcaption><span>01</span> CAIXILHARIA · PERFIS DE ALUMÍNIO E VIDRO FUMADO</figcaption>
@@ -129,10 +129,10 @@ const evidence = [
               <Picture
                 src={work.image}
                 alt={work.alt}
-                widths={[480, 720, 1040]}
+                widths={[480, 720, 960, 1120]}
                 sizes="(max-width: 650px) 100vw, 50vw"
                 formats={["avif", "webp"]} fallbackFormat="jpg"
-                quality={82} decoding="async" loading="lazy" />
+                quality={88} decoding="async" loading="lazy" />
             </figure>
             <div class="construction-work-caption">
               <span>{String(index + 2).padStart(2, "0")} · {work.category}</span>
