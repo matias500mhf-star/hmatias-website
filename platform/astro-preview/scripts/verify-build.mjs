@@ -486,12 +486,12 @@ assert.match(worksCatalogueHtml, /Fornecimentos/, "Catalogue must include supply
 assert.match(worksCatalogueHtml, /divulgação é adequada ou autorizada/i, "Catalogue must preserve its client and location disclosure");
 assert.match(worksCatalogueHtml, /faturas/, "Catalogue disclaimer must use current Portuguese orthography");
 assert.match(worksCatalogueHtml, /Apresente o seu projeto/, "Catalogue CTA must use current Portuguese orthography");
-const poultryProjectPt = worksCatalogueHtml.match(/<section[^>]*id="terceira-nave-avicultura"[^>]*>[\\s\\S]*?<\\/section>/)?.[0];
+const poultryProjectPt = worksCatalogueHtml.split('id="terceira-nave-avicultura"')[1]?.split("</section>")[0] ?? "";
 assert.ok(poultryProjectPt, "Third poultry house project entry must be present in Portuguese");
-assert.match(poultryProjectPt, /Construção da 3\\.ª Nave/, "Poultry project Portuguese title is missing");
+assert.ok(poultryProjectPt.includes("Construção da 3.ª Nave"), "Poultry project Portuguese title is missing");
 assert.match(poultryProjectPt, /10 de Setembro de 2024/, "Poultry project Portuguese date is missing");
 assert.match(poultryProjectPt, /não representa a conclusão da nave/i, "Poultry project must not claim completion");
-assert.match(poultryProjectPt, /avicultura-nave-03-vista-implantacao\\.webp/, "Poultry project image is missing from the Portuguese entry");
+assert.ok(poultryProjectPt.includes("avicultura-nave-03-vista-implantacao.webp"), "Poultry project image is missing from the Portuguese entry");
 const poultryProjectImage = join(outDir, "images", "works", "avicultura-nave-03-vista-implantacao.webp");
 assert.ok(existsSync(poultryProjectImage), "Optimized poultry project photo must be emitted");
 const poultryImageBytes = readFileSync(poultryProjectImage);
