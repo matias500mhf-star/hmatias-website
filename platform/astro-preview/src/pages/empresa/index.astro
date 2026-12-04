@@ -6,16 +6,16 @@ import { company } from "../../data/site";
 ---
 <BaseLayout
   title="Sobre a HMATIAS | Quem Somos"
-  description="Perfil institucional da HMATIAS – Prestação de Serviços, (SU), LDA, empresa angolana orientada para serviços empresariais e execução de projectos."
+  description="Perfil da HMATIAS – Prestação de Serviços, (SU), LDA: empresa angolana nas áreas de construção, facilities, procurement e serviços empresariais."
 >
   <div class="preview-bar"><span><i aria-hidden="true"></i> SOBRE A HMATIAS</span><span>PERFIL INSTITUCIONAL</span></div>
   <SiteHeader />
   <main class="about-page">
     <section class="about-intro" aria-labelledby="about-heading">
       <p class="eyebrow"><span class="eyebrow-line"></span> QUEM SOMOS</p>
-      <h1 id="about-heading">Uma empresa angolana, com uma abordagem <em>prática e responsável.</em></h1>
-      <p class="about-lead">A {company.legalName} é uma empresa angolana que desenvolve a sua actividade no apoio a empresas e projectos. Trabalhamos a partir das necessidades de cada cliente, procurando definir claramente o serviço, os recursos envolvidos e as condições de execução.</p>
-      <p class="about-lead">A nossa organização reúne competências complementares e uma rede de parceiros, permitindo enquadrar solicitações de diferentes naturezas sem perder de vista o âmbito, a viabilidade e os compromissos assumidos.</p>
+      <h1 id="about-heading">Construção, manutenção,<br /><em>fornecimento e apoio empresarial.</em></h1>
+      <p class="about-lead">A {company.legalName} é uma empresa angolana, constituída em 2023, com actividade organizada em quatro áreas: Construção e Remodelação, Facilities e Manutenção, Supply e Procurement, e Business Services.</p>
+      <p class="about-lead">Prestamos serviços de construção civil e adaptação de espaços, conservação de instalações, pesquisa e cotação de materiais e equipamentos, e apoio documental e administrativo. Cada pedido é enquadrado segundo o local, os requisitos, o prazo e os recursos necessários.</p>
     </section>
 
     <section class="company-profile section-pad" aria-labelledby="profile-heading">
@@ -25,40 +25,25 @@ import { company } from "../../data/site";
       </div>
       <dl class="profile-list">
         <div><dt>Denominação</dt><dd>{company.legalName}</dd></div>
-        <div><dt>Natureza</dt><dd>Empresa angolana de prestação de serviços</dd></div>
-        <div><dt>Mercado</dt><dd>Angola</dd></div>
-        <div><dt>Modelo de actuação</dt><dd>Prestação de serviços, coordenação de projectos e articulação com parceiros especializados.</dd></div>
+        <div><dt>Constituição</dt><dd>2023</dd></div>
+        <div><dt>NIF</dt><dd>{company.taxNumber}</dd></div>
+        <div><dt>Registo Comercial</dt><dd>{company.commercialRegistration}</dd></div>
+        <div><dt>Sede</dt><dd>{company.address}</dd></div>
+        <div><dt>Áreas de actividade</dt><dd>Construção e Remodelação · Facilities e Manutenção · Supply e Procurement · Business Services</dd></div>
       </dl>
     </section>
 
     <section class="about-purpose section-pad" aria-labelledby="purpose-heading">
       <div class="section-heading">
-        <p class="section-kicker">IDENTIDADE ESTRATÉGICA</p>
-        <h2 id="purpose-heading">O que orienta a empresa.</h2>
+        <p class="section-kicker">PROCESSO DE TRABALHO</p>
+        <h2 id="purpose-heading">Do pedido à entrega.</h2>
       </div>
       <div class="purpose-grid">
-        <article class="purpose-card"><span>MISSÃO</span><h3>Responder com clareza e responsabilidade às necessidades dos nossos clientes.</h3><p>Compreender cada solicitação, definir o seu âmbito e organizar uma resposta adequada, com atenção às condições acordadas.</p></article>
-        <article class="purpose-card purpose-vision"><span>VISÃO</span><h3>Construir uma empresa sólida, reconhecida pela consistência da sua actuação.</h3><p>Consolidar a presença no mercado angolano através de processos organizados, capacidade de execução e relações profissionais duradouras.</p></article>
+        <article class="purpose-card"><span>01 · PEDIDO</span><h3>Levantamento da necessidade</h3><p>Recolhemos a descrição do serviço, localização, quantidades, referências técnicas, fotografias e prazo pretendido.</p></article>
+        <article class="purpose-card"><span>02 · ÂMBITO</span><h3>Definição do trabalho</h3><p>Identificamos os trabalhos ou materiais, os entregáveis, os recursos envolvidos e os limites da intervenção.</p></article>
+        <article class="purpose-card"><span>03 · PROPOSTA</span><h3>Condições antes do compromisso</h3><p>Apresentamos preço, prazo, condições comerciais e logística aplicável para apreciação e aceitação do cliente.</p></article>
+        <article class="purpose-card"><span>04 · EXECUÇÃO</span><h3>Mobilização e acompanhamento</h3><p>Após aprovação, avançamos de acordo com o âmbito e as responsabilidades acordadas, acompanhando a entrega.</p></article>
       </div>
-      <div class="values-block">
-        <p class="section-kicker">PRINCÍPIOS DE ACTUAÇÃO</p>
-        <ul class="values-list">
-          <li><strong>Integridade</strong><span>Relações profissionais transparentes e compromissos claros.</span></li>
-          <li><strong>Responsabilidade</strong><span>Respeito pelo âmbito acordado e pelas obrigações assumidas.</span></li>
-          <li><strong>Rigor</strong><span>Atenção aos requisitos, à informação e às condições de cada trabalho.</span></li>
-          <li><strong>Cooperação</strong><span>Articulação eficaz com clientes, equipas e parceiros.</span></li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="about-ceo section-pad" aria-labelledby="ceo-heading">
-      <div class="section-heading">
-        <p class="section-kicker">MENSAGEM DO CEO</p>
-        <h2 id="ceo-heading">Um compromisso claro em cada projecto.</h2>
-      </div>
-      <blockquote class="ceo-message">
-        <p>Na HMATIAS, acreditamos que bons resultados começam com a compreensão das necessidades e com compromissos realistas. Trabalhamos com rigor, responsabilidade e transparência, articulando as competências certas para responder a cada projecto.</p>
-      </blockquote>
     </section>
   </main>
   <SiteFooter />
