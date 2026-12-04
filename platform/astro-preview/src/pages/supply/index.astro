@@ -7,6 +7,7 @@ import { company } from "../../data/site";
 import publicCatalog from "../../../../../source-ao/data/public-catalog.json";
 import profilesPhoto from "../../../../../images/catalogue/perfis-metalicos-estrutura.webp";
 import sheetsPhoto from "../../../../../images/catalogue/chapas-cobertura-fornecimento.webp";
+import logisticsPhoto from "../../../../../images/catalogue/logistica-estrutura-metalica.webp";
 const diamondPhotoUrl = "https://synvor-industrial.com/assets/hero-disco-D1f_Holr.jpg";
 type SupplyProduct = {
   id: string;
@@ -92,7 +93,7 @@ const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponen
         <p class="supply-commercial-note">FORNECIMENTO SOB CONSULTA · A HMATIAS não mantém stock próprio. Preço, disponibilidade, origem, prazo e logística são confirmados para cada pedido. Documentos aplicáveis são identificados na proposta.</p>
       </div>
       <figure class="supply-premium-hero-image">
-        <picture><img src={diamondPhotoUrl} alt="Discos diamantados — fotografia oficial de referência fornecida pela SYNVOR Industrial" width="1200" height="900" loading="eager" decoding="async"/></picture>
+        <picture><img src={diamondPhotoUrl} alt="Discos diamantados — fotografia oficial de referência fornecida pela SYNVOR Industrial" width="1200" height="900" loading="eager" fetchpriority="high" decoding="async"/></picture>
         <figcaption>FOTOGRAFIA OFICIAL DE REFERÊNCIA · SYNVOR INDUSTRIAL</figcaption>
       </figure>
     </section>
@@ -108,16 +109,21 @@ const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponen
           <span class="supply-tile-arrow">↗</span>
         </a>
         <a class="supply-category-tile supply-category-tile-photo" href="#catalogo" data-supply-search="perfis">
-          <Picture src={profilesPhoto} alt="Perfis metálicos organizados junto a uma frente de construção" widths={[480,720]} sizes="(max-width:700px) 100vw, 33vw" formats={["jpeg"]} quality={82} loading="lazy" decoding="async"/>
+          <Picture src={profilesPhoto} alt="Perfis metálicos organizados junto a uma frente de construção" widths={[480,720,960,1120]} sizes="(max-width:700px) 100vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={90} loading="lazy" decoding="async"/>
           <span class="supply-tile-label"><b>Tubos e perfis metálicos</b><small>Perfis · tubos · secções metálicas</small></span>
           <span class="supply-tile-arrow">↗</span>
         </a>
         <a class="supply-category-tile supply-category-tile-photo" href={roofingSheetsWhatsApp} target="_blank" rel="noopener noreferrer">
-          <Picture src={sheetsPhoto} alt="Chapas metálicas perfiladas empilhadas para aplicação em cobertura" widths={[480,720]} sizes="(max-width:700px) 100vw, 33vw" formats={["jpeg"]} quality={82} loading="lazy" decoding="async"/>
+          <Picture src={sheetsPhoto} alt="Chapas metálicas perfiladas empilhadas para aplicação em cobertura" widths={[480,720,960,1120]} sizes="(max-width:700px) 100vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={90} loading="lazy" decoding="async"/>
           <span class="supply-tile-label"><b>Chapas metálicas perfiladas</b><small>Perfil · espessura · comprimento · acabamento</small><small>Solicitar cotação pelo WhatsApp</small></span>
           <span class="supply-tile-arrow">↗</span>
         </a>
-      </div>
+              <a class="supply-category-tile supply-category-tile-photo" href="#catalogo" data-supply-search="estrutura metálica perfis">
+          <Picture src={logisticsPhoto} alt="Perfis metálicos transportados em viatura para mobilização numa obra" widths={[480,720,960,1120]} sizes="(max-width:700px) 100vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={90} loading="lazy" decoding="async"/>
+          <span class="supply-tile-label"><b>Estruturas e logística</b><small>Perfis metálicos · mobilização · transporte</small></span>
+          <span class="supply-tile-arrow">↗</span>
+        </a>
+</div>
     </section>
 
     <section class="supply-catalogue-section" id="catalogo" aria-labelledby="supply-catalogue-heading">
