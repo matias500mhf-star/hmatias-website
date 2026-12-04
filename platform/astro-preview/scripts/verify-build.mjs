@@ -498,9 +498,10 @@ assert.ok(poultryProjectPt, "Third poultry house project entry must be present i
 assert.ok(poultryProjectPt.includes("Construção da 3.ª Nave"), "Poultry project Portuguese title is missing");
 assert.match(poultryProjectPt, /10 de Setembro de 2024/, "Poultry project Portuguese date is missing");
 assert.match(poultryProjectPt, /não representa a conclusão da nave/i, "Poultry project must not claim completion");
-assert.ok(poultryProjectPt.includes("avicultura-nave-03-vista-implantacao.webp"), "Poultry project image is missing from the Portuguese entry");
-const poultryProjectImage = join(outDir, "images", "works", "avicultura-nave-03-vista-implantacao.webp");
-assert.ok(existsSync(poultryProjectImage), "Optimized poultry project photo must be emitted");
+const poultryAssetMatch = poultryProjectPt.match(/_astro\/(avicultura-nave-03-vista-implantacao[^"\\s]*\\.webp)/);
+assert.ok(poultryAssetMatch, "Optimized WebP poultry project image must be referenced from the Portuguese entry");
+const poultryProjectImage = join(outDir, "_astro", poultryAssetMatch[1]);
+assert.ok(existsSync(poultryProjectImage), "Optimized poultry project photo must be emitted in Astro's hashed asset directory");
 const poultryImageBytes = readFileSync(poultryProjectImage);
 assert.equal(poultryImageBytes.subarray(0, 4).toString("ascii"), "RIFF", "Poultry project photo must be a valid WebP file");
 assert.equal(poultryImageBytes.subarray(8, 12).toString("ascii"), "WEBP", "Poultry project photo must use WebP encoding");
