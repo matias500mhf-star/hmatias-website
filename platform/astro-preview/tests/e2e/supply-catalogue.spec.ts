@@ -25,14 +25,14 @@ test.describe("HMATIAS Supply catalogue search", () => {
       await expect(page.locator("#supplySearchInput")).toBeVisible();
 
       const featuredCards = page.locator("#supplyProductGrid article");
-      await expect(featuredCards).toHaveCount(2);
+      await expect(featuredCards).toHaveCount(6);
       await expect(featuredCards.nth(0).locator(".supply-product-visual img")).toHaveAttribute(
         "alt",
-        /Diamond discs|Discos diamantados/
+        /Carbodiam PANTERA/
       );
       await expect(featuredCards.nth(1).locator(".supply-product-visual img")).toHaveAttribute(
         "alt",
-        /Metal profiles|Perfis metálicos/
+        /Carbodiam INCISOR/
       );
 
       // The terms are deliberately separated in the source catalogue.
