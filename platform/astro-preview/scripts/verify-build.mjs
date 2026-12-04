@@ -607,18 +607,23 @@ assert.ok(englishHomepage.includes('href="/en/business-services/"'), "English ho
 
 const englishAbout = readFileSync(join(outDir, "en", "about", "index.html"), "utf8");
 const englishAboutText = englishAbout.replace(/<[^>]*>/g, " ");
-assert.match(englishAboutText, /MISSION/, "English About page mission is missing");
-assert.match(englishAboutText, /VISION/, "English About page vision is missing");
-assert.match(englishAboutText, /OPERATING PRINCIPLES/, "English About operating principles are missing");
-const englishValuesHtml = englishAbout.match(/<ul class="values-list"[^>]*>([\s\S]*?)<\/ul>/)?.[1];
-assert.ok(englishValuesHtml, "English About values list is missing");
-const expectedEnglishValues = ["Integrity", "Responsibility", "Rigour", "Cooperation"];
-for (const value of expectedEnglishValues) {
-  assert.match(englishValuesHtml, new RegExp(value), `English About page is missing the ${value} principle`);
+assert.match(englishAboutText, /Identity and profile/, "English About company profile section is missing");
+assert.match(englishAboutText, /From request to delivery/, "English About working-process section is missing");
+assert.match(englishAboutText, /Legal name/, "English About legal identity is missing");
+assert.match(englishAboutText, /Commercial registration/, "English About commercial registration is missing");
+const englishPurposeGrid = englishAbout.match(/<div class="purpose-grid"[^>]*>([\\s\\S]*?)<\\/div>/)?.[1];
+assert.ok(englishPurposeGrid, "English About working-process cards are missing");
+const expectedEnglishStages = [
+  "Understand the requirement",
+  "Define the work",
+  "Agree terms before commitment",
+  "Mobilise and follow through"
+];
+for (const stage of expectedEnglishStages) {
+  assert.ok(englishPurposeGrid.includes(stage), `English About page is missing the ${stage} stage`);
 }
-assert.equal((englishValuesHtml.match(/<li\b/g) || []).length, expectedEnglishValues.length, "English About page must present four operating principles");
-assert.match(englishAboutText, /Areas and services/, "English About page footer service navigation is missing");
-assert.doesNotMatch(englishAboutText, /Our commitment|THE CEO.s COMMITMENT|Integrity in every relationship/i, "Generic executive copy must not return");
+assert.equal((englishPurposeGrid.match(/class="purpose-card"/g) || []).length, 4, "English About page must present four working stages");
+assert.doesNotMatch(englishAboutText, /MISSION|VISION|OPERATING PRINCIPLES|Our commitment|THE CEO.s COMMITMENT|Integrity in every relationship/i, "Generic executive copy must not return");
 
 for (const [route] of englishRoutes) {
   const content = readFileSync(join(outDir, route, "index.html"), "utf8");
