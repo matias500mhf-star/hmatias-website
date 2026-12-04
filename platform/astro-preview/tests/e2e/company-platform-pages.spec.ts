@@ -460,6 +460,7 @@ test.describe("HMATIAS company and platform pages", () => {
       await page.goto(item.route);
       const requestChecklist = page.locator(".supply-request-checklist");
       await requestChecklist.scrollIntoViewIfNeeded();
+      await expect(requestChecklist).toHaveAttribute("data-hydrated", "true");
       await expect(requestChecklist.getByRole("checkbox")).toHaveCount(6);
       const firstChecklistItem = requestChecklist.getByRole("checkbox").first();
       await firstChecklistItem.check();
