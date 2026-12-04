@@ -31,6 +31,14 @@ const categories = catalogue.taxonomy.map((category) => ({
   count: catalogue.items.filter((item) => item.category === category.id).length
 })).filter((category) => category.count > 0);
 const featuredIds = ["item-disc-family-carbodiam-pantera", "item-disc-family-carbodiam-incisor", "item-pipes-profiles", "item-diamond-tools"];
+const specificationPt: Record<string, string> = {
+  "item-disc-family-carbodiam-pantera": "A gama publicada inclui a família Carbodiam PANTERA, com diâmetros entre Ø115 e Ø400 mm e 11 versões de fábrica. A referência representa uma família de modelos, não um único artigo. Antes da cotação, confirmar o diâmetro, o furo ou interface, a aplicação, a máquina e a referência exacta. A ficha não pressupõe stock nem preço disponíveis.",
+  "item-disc-family-carbodiam-incisor": "A gama publicada inclui a família Carbodiam INCISOR, com diâmetros entre Ø125 e Ø400 mm e 9 versões de fábrica. A referência representa uma família de modelos, não um único artigo. Antes da cotação, confirmar o diâmetro, o furo ou interface, a aplicação, a máquina e a referência exacta. A ficha não pressupõe stock nem preço disponíveis.",
+  "item-pipes-profiles": "Família geral de tubos e perfis metálicos. Confirmar tipo de perfil, material, secção ou diâmetro, espessura, comprimento, acabamento e disponibilidade antes da cotação.",
+  "item-diamond-tools": "Gama de ferramentas diamantadas para corte, perfuração com coroa, desbaste e polimento. Inclui referências Carbodiam e SAMEDIA para aplicações em betão, asfalto, pedra natural e cerâmica. Indicar material, aplicação, diâmetro, máquina, furo ou ligação, operação a húmido ou a seco e quantidade. A referência exacta, disponibilidade, preço e prazo de entrega para Angola carecem de confirmação comercial.",
+  "item-construction-general": "Família geral de materiais de construção. A marca, as medidas, as características técnicas e a disponibilidade em stock devem ser confirmadas antes da cotação.",
+  "item-electrical-materials": "Família geral de materiais eléctricos. A referência exacta, características técnicas e disponibilidade em stock devem ser confirmadas antes da cotação."
+};
 const productVisuals: Record<string, { imageUrl: string; imageAlt: string; imageFit: "contain" | "cover" }> = {
   "item-diamond-tools": {
     imageUrl: diamondPhotoUrl,
@@ -62,7 +70,7 @@ const searchIndex = catalogue.items.map((item) => ({
   name_pt: item.name_pt || item.name,
   category: item.category,
   subcategory: item.subcategory,
-  specification: item.specification,
+  specification: specificationPt[item.id] || "",
   aliases: item.aliases || [],
   keywords: item.keywords || [],
   ...(productVisuals[item.id] || {})
@@ -161,7 +169,7 @@ const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponen
                   <div class="supply-product-info">
                     <p class="supply-product-category">{categoryNames[item.category] || item.category}</p>
                     <h3>{item.name_pt || item.name}</h3>
-                    {item.specification && <p class="supply-product-spec">{item.specification}</p>}
+                    {specificationPt[item.id] && <p class="supply-product-spec">{specificationPt[item.id]}</p>}
                     {referenceOf(item) && <span class="supply-product-reference">REF. {referenceOf(item)}</span>}
                     <a class="supply-product-cta" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href={quoteUrl(item)}>Pedir cotação <span>↗</span></a>
                   </div>
