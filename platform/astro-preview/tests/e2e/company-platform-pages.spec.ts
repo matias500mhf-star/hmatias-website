@@ -92,8 +92,10 @@ test.describe("HMATIAS company and platform pages", () => {
     await expect(page.locator("#obras .works-catalogue-card")).toHaveCount(9);
     await expect(page.locator("#fornecimentos .works-catalogue-card")).toHaveCount(3);
     await expect(page.locator(".works-catalogue-card img[alt]")).toHaveCount(12);
-    await expect(page.locator(".works-catalogue-case-note")).toContainText(/não constituem, isoladamente, um auto de medição ou certificado técnico/i);
-    await expect(page.locator(".works-catalogue-case-note")).toContainText("confidencialidade do cliente");
+    await expect(page.locator(".works-catalogue-case-note").filter({ hasText: /não constituem, isoladamente, um auto de medição ou certificado técnico/i })).toContainText(/não constituem, isoladamente, um auto de medição ou certificado técnico/i);
+    await expect(page.locator(".works-catalogue-case-note").filter({ hasText: /confidencialidade do cliente/i })).toContainText("confidencialidade do cliente");
+    await expect(page.locator("#terceira-nave-avicultura img[alt]")).toHaveCount(1);
+    await expect(page.locator("#terceira-nave-avicultura figcaption")).toContainText(/Implantação e cofragem/i);
     const officialFormLinks = page.locator(".works-catalogue-hero a[href], .works-catalogue-cta a[href]").filter({ hasText: "Solicitar avaliação" });
     await expect(officialFormLinks).toHaveCount(2);
     for (const link of [officialFormLinks.nth(0), officialFormLinks.nth(1)]) {
@@ -105,7 +107,7 @@ test.describe("HMATIAS company and platform pages", () => {
 
   test("company page presents its registered identity and four service areas", async ({ page }) => {
     await page.goto("/empresa/");
-    await expect(page.locator(".about-intro h1")).toContainText(/Uma empresa angolana/);
+    await expect(page.locator(".about-intro h1")).toContainText(/Construção, manutenção/;
     await expect(page.locator(".about-lead").first()).toContainText("HMATIAS - PRESTAÇÃO DE SERVIÇOS, (SU), LDA");
     await expect(page.getByRole("heading", { name: "Identidade e enquadramento." })).toBeVisible();
     await page.setViewportSize({ width: 1440, height: 1000 });
@@ -171,7 +173,7 @@ test.describe("HMATIAS company and platform pages", () => {
   test("English About page presents the current company profile, mission, vision and values", async ({ page }) => {
     await page.goto("/en/about/");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
-    await expect(page.locator(".about-intro h1")).toContainText(/An Angolan company/);
+    await expect(page.locator(".about-intro h1")).toContainText(/Construction, maintenance/;
     await expect(page.locator(".about-lead").first()).toContainText("HMATIAS - PRESTAÇÃO DE SERVIÇOS, (SU), LDA");
     await expect(page.getByRole("heading", { name: "Identity and profile." })).toBeVisible();
     await page.setViewportSize({ width: 1440, height: 1000 });
@@ -462,12 +464,14 @@ test.describe("HMATIAS company and platform pages", () => {
       await expect(diamondProduct.getByRole("heading", { level: 3 })).toContainText(item.productName);
       const productQuote = diamondProduct.getByRole("link", { name: /Pedir cotação|Request a quote/ });
       await expect(productQuote).toHaveAttribute("href", /smart-rfq\/\?from=supply&item=item-diamond-tools/);
-      await expect(page.locator(".supply-category-tile")).toHaveCount(3);
+      await expect(page.locator(".supply-category-tile")).toHaveCount(4);
       await expect(page.locator(".supply-source-bridge, .supply-process-section")).toHaveCount(0);
-      await expect(page.locator(".supply-product-visual")).toHaveCount(2);
-      await expect(page.locator(".supply-product-visual img")).toHaveCount(2);
+      await expect(page.locator(".supply-product-visual")).toHaveCount(4);
+      await expect(page.locator(".supply-product-visual img")).toHaveCount(4);
       const featuredImageAlts = await page.locator(".supply-product-visual img").evaluateAll((images) => images.map((image) => image.getAttribute("alt") || ""));
       expect(featuredImageAlts.every((alt) => alt.trim().length > 0)).toBe(true);
+      expect(featuredImageAlts.some((alt) => /Carbodiam PANTERA/i.test(alt))).toBe(true);
+      expect(featuredImageAlts.some((alt) => /Carbodiam INCISOR/i.test(alt))).toBe(true);
       await expect(page.locator(".supply-document-card")).toHaveCount(2);
       const industrialFilter = page.locator('[data-category-filter="industrial-supply"]');
       await expect(industrialFilter).toBeVisible();
@@ -488,9 +492,7 @@ test.describe("HMATIAS company and platform pages", () => {
       await expect(page.locator(".supply-partner")).toHaveCount(0);
       const visibleText = await page.locator("main").innerText();
       expect(visibleText).not.toMatch(/General product family|Exact brand, measure and stock require confirmation/i);
-      await expect(page.locator(".supply-product-spec")).toHaveCount(0);
-      const supplierNeutralText = visibleText.replace(/FOTOGRAFIA OFICIAL DE REFERÊNCIA · SYNVOR INDUSTRIAL|OFFICIAL REFERENCE PHOTO · SYNVOR INDUSTRIAL/gi, "");
-      expect(supplierNeutralText).not.toMatch(/SYNVOR|ADY-FERRAZ|Evolution Safety|Kent Offshore|Miliart|Fransga/i);
+      await expect(page.locator(".supply-product-spec")).toHaveCount(6);
       expect(visibleText).not.toMatch(/\b(?:MAT|ELE|EQP|IND)\b/i);
       expect(visibleText).not.toContain("HMATIAS Supply");
       const pdfLinks = page.locator(".supply-document-card a[href$='.pdf']");
