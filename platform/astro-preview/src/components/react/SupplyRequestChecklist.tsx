@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import "../../styles/supply-request-checklist.css";
 
 type SupplyRequestChecklistProps = {
@@ -64,6 +64,11 @@ const checklist: Record<"pt" | "en", {
 export default function SupplyRequestChecklist({ language, rfqHref }: SupplyRequestChecklistProps) {
   const content = checklist[language];
   const [checkedItems, setCheckedItems] = useState<string[]>([]);
+  const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    setHydrated(true);
+  }, []);
   const total = content.items.length;
   const percent = Math.round((checkedItems.length / total) * 100);
 
@@ -74,7 +79,7 @@ export default function SupplyRequestChecklist({ language, rfqHref }: SupplyRequ
   }
 
   return (
-    <section className="supply-request-checklist hmtw:mx-auto hmtw:max-w-7xl hmtw:px-5 hmtw:py-10" aria-labelledby="supply-request-checklist-heading">
+    <section className="supply-request-checklist hmtw:mx-auto hmtw:max-w-7xl hmtw:px-5 hmtw:py-10" aria-labelledby="supply-request-checklist-heading" data-hydrated={hydrated ? "true" : "false"}>
       <div className="supply-checklist-shell hmtw:rounded-2xl hmtw:border hmtw:border-[#d7e1eb] hmtw:bg-white hmtw:p-6 hmtw:shadow-sm">
         <div className="supply-checklist-layout hmtw:grid hmtw:gap-8">
           <header className="hmtw:flex hmtw:flex-col hmtw:gap-3">
