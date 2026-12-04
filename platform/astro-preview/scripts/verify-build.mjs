@@ -781,7 +781,6 @@ for (const pagePath of generatedPages) {
   assert.match(pageHtml, /<meta property="og:title" content="[^"]+"/, "Every generated page must have an Open Graph title: " + relativePagePath);
   assert.match(pageHtml, /<meta property="og:description" content="[^"]+"/, "Every generated page must have an Open Graph description: " + relativePagePath);
   assert.match(pageHtml, /<meta name="twitter:card" content="summary_large_image"/, "Every generated page must have a Twitter card: " + relativePagePath);
-  const expectedLanguage = isEnglishPage ? "en" : "pt";
   // SOURCE AO standalone product routes use dedicated footers, not the corporate footer.
   const isSourceAoLanding = relativePagePath === "source-ao/index.html" || relativePagePath === "en/source-ao/index.html";
   const isSourceAoPartner = relativePagePath === "source-ao/parceiros/index.html" || relativePagePath === "en/source-ao/partners/index.html";
