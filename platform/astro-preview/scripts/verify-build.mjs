@@ -290,7 +290,7 @@ assert.match(supplyHtml, /FOTOGRAFIA OFICIAL DE REFERÊNCIA · SYNVOR INDUSTRIAL
 assert.doesNotMatch(supplyHtml, /supply-source-bridge|supply-process-section/, "Supply page must omit the generic bridge and process block");
 assert.doesNotMatch(supplyHtml, /class="supply-product-spec"/, "Supply product cards must not render long family descriptions");
 assert.ok(supplyHtml.includes("/source-ao/smart-rfq/"), "Supply page must link to SOURCE AO Smart RFQ");
-assert.match(supplyHtml, /A cotação é emitida após verificação de disponibilidade/i, "Portuguese Supply page must confirm availability before issuing quotations");
+assert.match(supplyHtml, /A HMATIAS não mantém stock próprio/i, "Portuguese Supply page must disclose on-demand supply without own stock");
 const supplyImgCount = supplyHtml.split("<img").length - 1;
 const supplyImgWithAltCount = (supplyHtml.match(/<img[^>]*alt=/g) || []).length;
 assert.equal(supplyImgWithAltCount, supplyImgCount, "Every Supply page image must have an alt attribute");
@@ -298,7 +298,7 @@ const englishSupplyPath = join(outDir, "en", "supply", "index.html");
 assert.ok(existsSync(englishSupplyPath), "English Supply page must be generated");
 const englishSupplyHtml = readFileSync(englishSupplyPath, "utf8");
 assert.match(englishSupplyHtml, /Search the index and request a quotation\./, "English Supply page must use the product index and quotation heading");
-assert.match(englishSupplyHtml, /Quotations are issued after checking availability/i, "English Supply page must confirm availability before issuing quotations");
+assert.match(englishSupplyHtml, /HMATIAS does not hold its own stock/i, "English Supply page must disclose on-demand supply without own stock");
 assert.match(englishSupplyHtml, /supplySearchInput/, "English Supply page must provide product and reference search");
 assert.match(englishSupplyHtml, /supplyCatalogData/, "English Supply page must embed the public SOURCE AO catalogue index");
 assert.match(englishSupplyHtml, /item-carbodiam-pantera-115/, "English Supply page must expose real diamond-tool references");
