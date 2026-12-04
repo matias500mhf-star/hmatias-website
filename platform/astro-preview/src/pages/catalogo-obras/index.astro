@@ -82,11 +82,13 @@ const works = [
         </dl>
       </div>
       <p class="works-catalogue-featured-description">Registo da preparação da implantação e da cofragem para a terceira nave/pavilhão destinado à avicultura. A fotografia principal documenta uma fase de execução registada em 10 de Setembro de 2024; não representa a conclusão da nave.</p>
-      <div class="poultry-project-visual">
-        <figure>
-          <img src="/images/works/avicultura-nave-03-vista-implantacao.webp" alt="Vista geral do terreno e da preparação da cofragem para a construção da terceira nave de avicultura" width="360" height="270" loading="lazy" decoding="async" />
-          <figcaption><strong>01 · Implantação e cofragem</strong><span>Preparação da área de construção · 10 de Setembro de 2024</span></figcaption>
-        </figure>
+      <div class="poultry-project-visual poultry-project-visual--pending" role="note" aria-label="Estado do registo fotográfico">
+        <div>
+          <span class="poultry-project-status">REGISTO FOTOGRÁFICO EM VALIDAÇÃO</span>
+          <strong>Implantação e cofragem</strong>
+          <p>O ficheiro original está a ser reconstruído e validado antes da publicação. Não apresentamos uma fotografia substituta nem uma imagem que possa induzir em erro sobre esta obra.</p>
+          <small>Registo de execução · 10 de Setembro de 2024</small>
+        </div>
       </div>
       <p class="works-catalogue-case-note">A ficha apresenta apenas a fase comprovada pela fotografia seleccionada. Não é apresentada como obra concluída nem inclui uma localização que não tenha sido confirmada.</p>
     </section>
@@ -158,7 +160,7 @@ const works = [
 .works-catalogue-copy > span { color:var(--hm-blue); font-size:9px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; }
 .works-catalogue-copy h3 { margin:10px 0 8px; color:var(--hm-ink); font-size:16px; line-height:1.35; font-weight:650; letter-spacing:-.025em; }
 .works-catalogue-copy p { margin:0; color:var(--hm-muted); font-size:11px; line-height:1.8; }
-.poultry-project-visual{display:flex;justify-content:center;margin-top:30px}.poultry-project-visual figure{width:min(100%,360px);margin:0;background:#fff;border:1px solid var(--hm-line)}.poultry-project-visual img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--hm-light)}.poultry-project-visual figcaption{display:grid;gap:5px;padding:13px 14px 16px}.poultry-project-visual figcaption strong{color:var(--hm-ink);font-size:12px;line-height:1.4}.poultry-project-visual figcaption span{color:var(--hm-muted);font-size:10px;line-height:1.5}
+.poultry-project-visual{display:flex;justify-content:center;margin-top:30px}.poultry-project-visual--pending>div{width:min(100%,720px);display:grid;gap:12px;padding:24px 26px;border:1px solid var(--hm-line);border-left:3px solid var(--hm-blue);background:#fff}.poultry-project-status{color:var(--hm-blue-accessible);font:700 9px var(--hm-mono);letter-spacing:.12em}.poultry-project-visual--pending strong{color:var(--hm-ink);font-size:17px}.poultry-project-visual--pending p{max-width:620px;margin:0;color:var(--hm-muted);font-size:12px;line-height:1.8}.poultry-project-visual--pending small{color:var(--hm-muted);font-size:10px}
 .works-catalogue-note { max-width:900px; margin:44px auto 0; padding:19px 22px; color:var(--hm-muted); background:var(--hm-light); border-left:2px solid var(--hm-blue); font-size:10px; line-height:1.8; }
 .works-catalogue-cta { padding:clamp(60px,8vw,95px) var(--hm-gutter); display:flex; justify-content:space-between; align-items:center; gap:35px; color:#fff; background:var(--hm-navy); }
 .works-catalogue-cta .section-kicker { margin:0 0 18px; padding:0; color:#b9d8ed; }
