@@ -611,7 +611,11 @@ assert.match(englishAboutText, /Identity and profile/, "English About company pr
 assert.match(englishAboutText, /From request to delivery/, "English About working-process section is missing");
 assert.match(englishAboutText, /Legal name/, "English About legal identity is missing");
 assert.match(englishAboutText, /Commercial registration/, "English About commercial registration is missing");
-const englishPurposeGrid = englishAbout.match(/<div class="purpose-grid"[^>]*>([\\s\\S]*?)<\\/div>/)?.[1];
+const englishPurposeStart = englishAbout.indexOf('<div class="purpose-grid"');
+const englishPurposeEnd = englishAbout.indexOf("</div>", englishPurposeStart);
+const englishPurposeGrid = englishPurposeStart >= 0 && englishPurposeEnd > englishPurposeStart
+  ? englishAbout.slice(englishPurposeStart, englishPurposeEnd)
+  : "";
 assert.ok(englishPurposeGrid, "English About working-process cards are missing");
 const expectedEnglishStages = [
   "Understand the requirement",
