@@ -7,6 +7,7 @@ import { company } from "../../../data/site";
 import publicCatalog from "../../../../../../source-ao/data/public-catalog.json";
 import profilesPhoto from "../../../../../../images/catalogue/perfis-metalicos-estrutura.webp";
 import sheetsPhoto from "../../../../../../images/catalogue/chapas-cobertura-fornecimento.webp";
+import logisticsPhoto from "../../../../../../images/catalogue/logistica-estrutura-metalica.webp";
 const diamondPhotoUrl = "https://synvor-industrial.com/assets/hero-disco-D1f_Holr.jpg";
 type SupplyProduct = {
   id: string;
@@ -80,7 +81,7 @@ const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponen
         <p class="supply-commercial-note">ON-DEMAND SUPPLY · HMATIAS does not hold its own stock. Price, availability, origin, lead time, documents and logistics are confirmed for each request.</p>
       </div>
       <figure class="supply-premium-hero-image">
-        <picture><img src={diamondPhotoUrl} alt="Diamond discs — official reference photograph provided by SYNVOR Industrial" width="1200" height="900" loading="eager" decoding="async"/></picture>
+        <picture><img src={diamondPhotoUrl} alt="Diamond discs — official reference photograph provided by SYNVOR Industrial" width="1200" height="900" loading="eager" fetchpriority="high" decoding="async"/></picture>
         <figcaption>OFFICIAL REFERENCE PHOTO · SYNVOR INDUSTRIAL</figcaption>
       </figure>
     </section>
@@ -96,16 +97,21 @@ const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponen
           <span class="supply-tile-arrow">↗</span>
         </a>
         <a class="supply-category-tile supply-category-tile-photo" href="#catalogue" data-supply-search="profiles">
-          <Picture src={profilesPhoto} alt="Metal profiles arranged beside a construction area" widths={[480,720]} sizes="(max-width:700px) 100vw, 33vw" formats={["jpeg"]} quality={82} loading="lazy" decoding="async"/>
+          <Picture src={profilesPhoto} alt="Metal profiles arranged beside a construction area" widths={[480,720,960,1120]} sizes="(max-width:700px) 100vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={90} loading="lazy" decoding="async"/>
           <span class="supply-tile-label"><b>Pipes and metal profiles</b><small>Profiles · pipes · metal sections</small></span>
           <span class="supply-tile-arrow">↗</span>
         </a>
         <a class="supply-category-tile supply-category-tile-photo" href={roofingSheetsWhatsApp} target="_blank" rel="noopener noreferrer">
-          <Picture src={sheetsPhoto} alt="Profiled metal sheets stacked for roofing applications" widths={[480,720]} sizes="(max-width:700px) 100vw, 33vw" formats={["jpeg"]} quality={82} loading="lazy" decoding="async"/>
+          <Picture src={sheetsPhoto} alt="Profiled metal sheets stacked for roofing applications" widths={[480,720,960,1120]} sizes="(max-width:700px) 100vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={90} loading="lazy" decoding="async"/>
           <span class="supply-tile-label"><b>Profiled metal roofing sheets</b><small>Profile · thickness · length · finish</small><small>Request a WhatsApp quotation</small></span>
           <span class="supply-tile-arrow">↗</span>
         </a>
-      </div>
+              <a class="supply-category-tile supply-category-tile-photo" href="#catalogue" data-supply-search="metal structure profiles">
+          <Picture src={logisticsPhoto} alt="Metal profiles transported by truck for mobilisation to a work site" widths={[480,720,960,1120]} sizes="(max-width:700px) 100vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={90} loading="lazy" decoding="async"/>
+          <span class="supply-tile-label"><b>Structures and logistics</b><small>Metal profiles · mobilisation · transport</small></span>
+          <span class="supply-tile-arrow">↗</span>
+        </a>
+</div>
     </section>
 
     <section class="supply-catalogue-section" id="catalogue" aria-labelledby="supply-catalogue-heading">
