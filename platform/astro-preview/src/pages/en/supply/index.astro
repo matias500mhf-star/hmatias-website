@@ -31,6 +31,11 @@ const categories = catalogue.taxonomy.map((category) => ({
   count: catalogue.items.filter((item) => item.category === category.id).length
 })).filter((category) => category.count > 0);
 const featuredIds = ["item-disc-family-carbodiam-pantera", "item-disc-family-carbodiam-incisor", "item-pipes-profiles", "item-diamond-tools"];
+const specificationEn: Record<string, string> = {
+  "item-pipes-profiles": "Pipes and metal profiles. Specify material or grade, section or diameter, wall thickness, length, finish and quantity. Availability and delivery terms are confirmed against the exact requested specification.",
+  "item-construction-general": "Construction materials for building and refurbishment works. Specify the material type, applicable standard or technical grade, dimensions, finish, quantity and delivery location. Exact references, availability and price are confirmed for each request.",
+  "item-electrical-materials": "Electrical materials and installation components. Specify the equipment or component, voltage or current rating, applicable installation standard, technical reference, quantity and delivery point. Compatibility and availability require confirmation."
+};
 const productVisuals: Record<string, { imageUrl: string; imageAlt: string; imageFit: "contain" | "cover" }> = {
   "item-diamond-tools": {
     imageUrl: diamondPhotoUrl,
@@ -58,7 +63,7 @@ const featuredProducts = featuredIds.map((id) => catalogue.items.find((item) => 
 const initialProducts = [...featuredProducts, ...catalogue.items.filter((item) => !featuredIds.includes(item.id))].slice(0, 6);
 const searchIndex = catalogue.items.map((item) => ({
   id: item.id, name: item.name, name_pt: item.name_pt || item.name, category: item.category,
-  subcategory: item.subcategory, specification: item.specification, aliases: item.aliases || [], keywords: item.keywords || [],
+  subcategory: item.subcategory, specification: specificationEn[item.id] || item.specification, aliases: item.aliases || [], keywords: item.keywords || [],
   ...(productVisuals[item.id] || {})
 }));
 const categoryNames = Object.fromEntries(categories.map((category) => [category.id, category.name_en]));
@@ -146,7 +151,7 @@ const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponen
                   <div class="supply-product-info">
                     <p class="supply-product-category">{categoryNames[item.category] || item.category}</p>
                     <h3>{item.name}</h3>
-                    {item.specification && <p class="supply-product-spec">{item.specification}</p>}
+                    {(specificationEn[item.id] || item.specification) && <p class="supply-product-spec">{specificationEn[item.id] || item.specification}</p>}
                     {referenceOf(item) && <span class="supply-product-reference">REF. {referenceOf(item)}</span>}
                     <a class="supply-product-cta" href={quoteUrl(item)}>Request a quote <span>↗</span></a>
                   </div>
