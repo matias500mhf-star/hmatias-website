@@ -441,7 +441,7 @@ test.describe("HMATIAS company and platform pages", () => {
     const cases = [
       {
         route: "/supply/",
-        productName: /Ferramentas diamantadas/,
+        productName: /Ferramentas diamantadas para corte, perfuração e desbaste/,
         diamondPdf: "/catalogos/hmatias-ferramentas-diamantadas-2026.pdf",
         diamondLabel: "Ferramentas diamantadas",
         ppeLabel: /EPI e fardamento/,
@@ -465,6 +465,7 @@ test.describe("HMATIAS company and platform pages", () => {
       const productQuote = diamondProduct.getByRole("link", { name: /Pedir cotação|Request a quote/ });
       await expect(productQuote).toHaveAttribute("href", /smart-rfq\/\?from=supply&item=item-diamond-tools/);
       await expect(page.locator(".supply-category-tile")).toHaveCount(4);
+      await expect(page.locator(".supply-category-tile").filter({ hasText: "Estruturas e logística" })).toBeVisible();
       await expect(page.locator(".supply-source-bridge, .supply-process-section")).toHaveCount(0);
       await expect(page.locator(".supply-product-visual")).toHaveCount(4);
       await expect(page.locator(".supply-product-visual img")).toHaveCount(4);
