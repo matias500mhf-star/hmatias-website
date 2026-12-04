@@ -43,6 +43,7 @@ const productVisuals: Record<string, { imageUrl: string; imageAlt: string; image
 };
 
 const featuredProducts = featuredIds.map((id) => catalogue.items.find((item) => item.id === id)).filter((item): item is SupplyProduct => item !== undefined);
+const initialProducts = [...featuredProducts, ...catalogue.items.filter((item) => !featuredIds.includes(item.id))].slice(0, 6);
 const searchIndex = catalogue.items.map((item) => ({
   id: item.id,
   name: item.name,
@@ -118,12 +119,12 @@ const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponen
           <span class="supply-tile-label"><b>Chapas metálicas perfiladas</b><small>Perfil · espessura · comprimento · acabamento</small><small>Solicitar cotação pelo WhatsApp</small></span>
           <span class="supply-tile-arrow">↗</span>
         </a>
-              <a class="supply-category-tile supply-category-tile-photo" href="#catalogo" data-supply-search="estrutura metálica perfis">
+        <a class="supply-category-tile supply-category-tile-photo" href="#catalogo" data-supply-search="estrutura metálica perfis">
           <Picture src={logisticsPhoto} alt="Perfis metálicos transportados em viatura para mobilização numa obra" widths={[480,720,960,1120]} sizes="(max-width:700px) 100vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={90} loading="lazy" decoding="async"/>
           <span class="supply-tile-label"><b>Estruturas e logística</b><small>Perfis metálicos · mobilização · transporte</small></span>
           <span class="supply-tile-arrow">↗</span>
         </a>
-</div>
+      </div>
     </section>
 
     <section class="supply-catalogue-section" id="catalogo" aria-labelledby="supply-catalogue-heading">
@@ -141,13 +142,14 @@ const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponen
         <div class="supply-products-area">
           <div class="supply-results-toolbar"><p id="supplyResultsCount" role="status">Referências em destaque</p></div>
           <div class="supply-product-grid" id="supplyProductGrid">
-            {featuredProducts.map((item) => {
+            {initialProducts.map((item) => {
               return (
                 <article class={"supply-product-card " + (productVisuals[item.id] ? "supply-product-card--visual" : "supply-product-card--text")}>
                   {productVisuals[item.id] && <div class="supply-product-visual"><img src={productVisuals[item.id].imageUrl} alt={productVisuals[item.id].imageAlt} style={"object-fit:" + productVisuals[item.id].imageFit} width="640" height="480" loading="lazy" decoding="async" /></div>}
                   <div class="supply-product-info">
                     <p class="supply-product-category">{categoryNames[item.category] || item.category}</p>
                     <h3>{item.name_pt || item.name}</h3>
+                    {item.specification && <p class="supply-product-spec">{item.specification}</p>}
                     {referenceOf(item) && <span class="supply-product-reference">REF. {referenceOf(item)}</span>}
                     <a class="supply-product-cta" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href={quoteUrl(item)}>Pedir cotação <span>↗</span></a>
                   </div>
@@ -172,7 +174,7 @@ const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponen
       </div>
       <div class="supply-document-grid">
         <article class="supply-document-card">
-          <div class="supply-document-cover supply-document-cover-pdf"><span class="supply-pdf-mark">PDF</span><span>HMATIAS · CATÁLOGO TÉCNICO</span><b>FERRAMENTAS<br/>DIAMANTADAS</b><small>REFERÊNCIAS · DIMENSÕES · APLICAÇÕES</small></div>
+          <div class="supply-document-cover supply-document-cover-photo"><img src={diamondPhotoUrl} alt="Discos diamantados — fotografia oficial de referência fornecida pela SYNVOR Industrial" width="1200" height="900" loading="lazy" decoding="async"/><span class="supply-pdf-mark">PDF</span><span>HMATIAS · CATÁLOGO TÉCNICO</span><b>FERRAMENTAS<br/>DIAMANTADAS</b><small>REFERÊNCIAS · DIMENSÕES · APLICAÇÕES</small></div>
           <div class="supply-document-info"><div><span>PDF · PORTUGUÊS · 2026</span><h3>Ferramentas diamantadas</h3></div><a data-analytics-event="catalogue_open" data-analytics-catalogue="diamond_tools" href="/catalogos/hmatias-ferramentas-diamantadas-2026.pdf" target="_blank" rel="noopener noreferrer">Consultar PDF ↗</a></div>
         </article>
         <article class="supply-document-card">
