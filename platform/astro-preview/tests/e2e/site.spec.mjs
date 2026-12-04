@@ -77,7 +77,7 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page).toHaveTitle(/HMATIAS Supply \| Procurement em Angola/);
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Materiais e equipamentos para construir, manter e operar");
     await expect(page.locator(".supply-category-tile")).toHaveCount(4);
-    for (const label of ["Ferramentas diamantadas", "Tubos e perfis metálicos", "Chapas metálicas perfiladas"]) {
+    for (const label of ["Ferramentas diamantadas", "Tubos e perfis metálicos", "Chapas metálicas perfiladas", "Estruturas e logística"]) {
       await expect(page.locator(".supply-category-tile").filter({ hasText: label })).toBeVisible();
     }
     await expect(page.locator(".supply-commercial-note")).toContainText("não mantém stock próprio");
