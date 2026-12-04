@@ -62,7 +62,7 @@ if (root) {
   let activeCategory = "all";
   let visibleLimit = 6;
 
-  const featuredIds = ["item-diamond-tools", "item-pipes-profiles"];
+  const featuredIds = ["item-disc-family-carbodiam-pantera", "item-disc-family-carbodiam-incisor", "item-pipes-profiles", "item-diamond-tools"];
 
   function normalizeSearchText(value: string): string {
     return value
