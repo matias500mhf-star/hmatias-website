@@ -11,11 +11,13 @@ const facilitiesWhatsapp = company.whatsappUri + "?text=" + encodeURIComponent(
 
 import heroPhoto from "../../../../../images/catalogue/caixilharia-vidro-fumado.webp";
 import roofMaintenance from "../../../../../images/catalogue/cobertura-metalica-substituicao.webp";
-import annexStructure from "../../../../../images/catalogue/anexo-coberto-estrutura-metalica.webp";
+import interiorStair from "../../../../../images/catalogue/facilities-interior-stair-finishing.webp";
+import embeddedServices from "../../../../../images/catalogue/instalacoes-embutidas-construcao.webp";
 
 const evidence = [
-  { category: "COBERTURAS · CHAPAS PERFILADAS", title: "Chapas de cobertura perfilada", description: "Chapas perfiladas novas junto a chapas existentes numa cobertura em intervenção.", image: roofMaintenance, alt: "Chapas perfiladas novas junto a chapas existentes numa cobertura em intervenção" },
-  { category: "ESTRUTURAS · ÁREA COBERTA", title: "Estrutura metálica de cobertura", description: "Área coberta junto a uma edificação, com estrutura metálica e cobertura.", image: annexStructure, alt: "Área coberta junto a uma edificação, com estrutura metálica e cobertura" },
+  { category: "COBERTURAS · MANUTENÇÃO", title: "Intervenção em cobertura metálica", description: "Chapas perfiladas novas junto a chapas existentes numa cobertura em intervenção.", image: roofMaintenance, alt: "Chapas perfiladas novas junto a chapas existentes numa cobertura em intervenção" },
+  { category: "INTERIORES · ACABAMENTOS", title: "Circulação e acabamento interior", description: "Registo de escada em betão e pavimento cerâmico durante trabalhos de acabamento interior.", image: interiorStair, alt: "Escada em betão e pavimento cerâmico numa zona interior durante trabalhos de acabamento" },
+  { category: "INSTALAÇÕES · CONSTRUÇÃO", title: "Instalações técnicas embutidas", description: "Pontos técnicos e tubagens integrados numa fase de construção interior.", image: embeddedServices, alt: "Pontos de instalação técnica e tubagens embutidas numa parede em construção" },
 ];
 ---
 <BaseLayout
@@ -117,9 +119,9 @@ const evidence = [
       <div class="portfolio-top">
         <div>
           <div class="section-kicker">03 / ELEMENTOS DE REFERÊNCIA</div>
-          <h2 id="pages-facilities-index-section-4-heading">Coberturas e estruturas<br /><em>em detalhe.</em></h2>
+          <h2 id="pages-facilities-index-section-4-heading">Manutenção e acabamento<br /><em>nas instalações.</em></h2>
         </div>
-        <p>As imagens mostram chapas de cobertura perfilada e uma área coberta com estrutura metálica, tal como observáveis no arquivo fotográfico.</p>
+        <p>O arquivo fotográfico apresenta uma intervenção em cobertura metálica, uma zona interior com trabalhos de acabamento e pontos de instalação técnica. As legendas limitam-se aos elementos visíveis.</p>
       </div>
 
       <div class="construction-work-grid facilities-work-grid">
@@ -129,7 +131,7 @@ const evidence = [
               <Picture
                 src={work.image}
                 alt={work.alt}
-                widths={[480, 720, 960, 1120]}
+                widths={work.image === interiorStair ? [480, 720, 900] : [480, 720, 960, 1120]}
                 sizes="(max-width: 650px) 100vw, 50vw"
                 formats={["avif", "webp"]} fallbackFormat="jpg"
                 quality={88} decoding="async" loading="lazy" />
@@ -142,7 +144,7 @@ const evidence = [
           </article>
         ))}
       </div>
-      <div class="portfolio-note"><span>ARQUIVO VISUAL · ELEMENTOS DE CONSTRUÇÃO</span><span>ANGOLA</span></div>
+      <div class="portfolio-note"><span>ARQUIVO FOTOGRÁFICO · MANUTENÇÃO E INTERIORES</span><span>ANGOLA</span></div>
     </section>
 
 
