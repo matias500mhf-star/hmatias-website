@@ -54,7 +54,7 @@ const evidence = [
           alt="Vãos com perfis de alumínio, painéis de vidro fumado e porta de correr"
           widths={[480, 720, 960, 1120]}
           sizes="(max-width: 900px) 100vw, 48vw"
-          formats={work.image === interiorStair ? ["webp"] : ["avif", "webp"]} fallbackFormat="jpg"
+          formats={["avif", "webp"]} fallbackFormat="jpg"
           quality={90}
           loading="eager"
           fetchpriority="high" decoding="async" />
@@ -133,7 +133,7 @@ const evidence = [
                 alt={work.alt}
                 widths={work.image === interiorStair ? [480, 720, 900] : [480, 720, 960, 1120]}
                 sizes="(max-width: 650px) 100vw, 50vw"
-                formats={["avif", "webp"]} fallbackFormat="jpg"
+                formats={work.image === interiorStair ? ["webp"] : ["avif", "webp"]} fallbackFormat="jpg"
                 quality={88} decoding="async" loading="lazy" />
             </figure>
             <div class="construction-work-caption">
