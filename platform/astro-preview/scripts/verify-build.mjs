@@ -520,8 +520,8 @@ const compiledCss = assets
   .join("\n");
 assert.match(compiledCss, /HMATIAS Manrope/, "Local Manrope display font must be active");
 assert.match(compiledCss, /HMATIAS IBM Plex Mono/, "Local IBM Plex Mono utility font must be active");
-assert.ok(assets.some((file) => file.includes("manrope-latin-variable")), "Manrope font asset must be emitted");
-assert.ok(assets.some((file) => file.includes("ibm-plex-mono-latin-600")), "IBM Plex Mono font asset must be emitted");
+assert.ok(existsSync(join(outDir, "fonts", "manrope-latin-variable.woff2")), "Manrope font asset must be copied to the public fonts directory");
+assert.ok(existsSync(join(outDir, "fonts", "ibm-plex-mono-latin-600.woff2")), "IBM Plex Mono font asset must be copied to the public fonts directory");
 
 for (const route of ["construcao", "facilities", "coberturas-industriais", "limpeza-pos-obra", "fornecimento-de-epi-e-fardamento", "remodelacao-de-escritorios", "supply", "business-services", "catalogo-obras", "empresa", "credibilidade", "blog", "blog/como-preparar-um-pedido-de-cotacao", "acessibilidade", "privacidade", "termos", "source-ao/smart-rfq", "source-ao/radar", "source-ao/parceiros"]) {
   const content = readFileSync(join(outDir, route, "index.html"), "utf8");
