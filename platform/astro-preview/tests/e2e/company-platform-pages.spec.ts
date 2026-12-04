@@ -191,7 +191,7 @@ test.describe("HMATIAS company and platform pages", () => {
     expect(profileHeadingLayout.display).toBe("block");
     expect(profileHeadingLayout.leftDelta).toBeLessThanOrEqual(1);
     expect(profileHeadingLayout.verticalGap).toBeGreaterThanOrEqual(8);
-    await expect(page.locator(".profile-list > div")).toHaveCount(4);
+    await expect(page.locator(".profile-list > div")).toHaveCount(6);
     await expect(page.locator(".profile-list")).toContainText("Service delivery, project coordination");
     await expect(page.locator(".about-purpose")).toBeVisible();
     await expect(page.locator(".purpose-card")).toHaveCount(2);
