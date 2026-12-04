@@ -125,7 +125,7 @@ test.describe("HMATIAS company and platform pages", () => {
     expect(profileHeadingLayout.display).toBe("block");
     expect(profileHeadingLayout.leftDelta).toBeLessThanOrEqual(1);
     expect(profileHeadingLayout.verticalGap).toBeGreaterThanOrEqual(8);
-    await expect(page.locator(".profile-list > div")).toHaveCount(4);
+    await expect(page.locator(".profile-list > div")).toHaveCount(6);
     await expect(page.locator(".profile-list")).toContainText("Prestação de serviços, coordenação de projectos");
     await expect(page.locator(".about-purpose")).toBeVisible();
     await expect(page.locator(".ceo-message")).toBeVisible();
@@ -444,6 +444,7 @@ test.describe("HMATIAS company and platform pages", () => {
         productName: /Ferramentas diamantadas para corte, perfuração e desbaste/,
         diamondPdf: "/catalogos/hmatias-ferramentas-diamantadas-2026.pdf",
         diamondLabel: "Ferramentas diamantadas",
+        categoryLabel: "Estruturas e logística",
         ppeLabel: /EPI e fardamento/,
         specialistRoute: "/fornecimento-de-epi-e-fardamento/",
       },
@@ -452,6 +453,7 @@ test.describe("HMATIAS company and platform pages", () => {
         productName: /Diamond cutting, drilling and grinding tools/,
         diamondPdf: "/catalogos/hmatias-diamond-tools-2026.pdf",
         diamondLabel: "Diamond tools",
+        categoryLabel: "Structures and logistics",
         ppeLabel: /PPE and workwear/,
         specialistRoute: "/en/ppe-workwear/",
       },
@@ -475,7 +477,7 @@ test.describe("HMATIAS company and platform pages", () => {
       const productQuote = diamondProduct.getByRole("link", { name: /Pedir cotação|Request a quote/ });
       await expect(productQuote).toHaveAttribute("href", /smart-rfq\/\?from=supply&item=item-diamond-tools/);
       await expect(page.locator(".supply-category-tile")).toHaveCount(4);
-      await expect(page.locator(".supply-category-tile").filter({ hasText: "Estruturas e logística" })).toBeVisible();
+      await expect(page.locator(".supply-category-tile").filter({ hasText: item.categoryLabel })).toBeVisible();
       await expect(page.locator(".supply-source-bridge, .supply-process-section")).toHaveCount(0);
       await expect(page.locator(".supply-product-visual")).toHaveCount(4);
       await expect(page.locator(".supply-product-visual img")).toHaveCount(4);
