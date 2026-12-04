@@ -29,6 +29,18 @@ const englishCaptions = [
     title: "Pavilions with metal roofing",
     description: "Two elongated pavilions with metal roofing and partially open sides.",
     alt: "Two elongated pavilions with metal roofing and partially open sides"
+  },
+  {
+    category: "MASONRY AND STRUCTURE",
+    title: "Masonry, openings and structural elements",
+    description: "Masonry walls with openings and visible concrete structural elements during construction.",
+    alt: "Masonry wall with openings and visible concrete structural elements"
+  },
+  {
+    category: "CONCRETE STRUCTURES",
+    title: "Compartmented concrete structure",
+    description: "A compartmented concrete structure shown during the construction phase.",
+    alt: "Compartmented concrete structure with internal divisions"
   }
 ];
 ---
@@ -53,10 +65,10 @@ const englishCaptions = [
           <Picture
             src={project.image}
             alt={isEnglish ? englishCaptions[index].alt : project.alt}
-            widths={[480, 720, 1040]}
+            widths={[480, 720, 960, 1120]}
             sizes="(max-width: 650px) 100vw, 50vw"
             formats={["avif", "webp"]} fallbackFormat="jpg"
-            quality={82} decoding="async" loading="lazy" />
+            quality={88} decoding="async" loading="lazy" />
         </figure>
         <div class="project-caption">
           <span>{isEnglish ? englishCaptions[index].category : project.category}</span>
