@@ -288,7 +288,11 @@ assert.match(supplyHtml, /supply-product-cta/, "Portuguese Supply cards must pro
 assert.match(supplyHtml, /https:\/\/synvor-industrial\.com\/assets\/hero-disco-[^"]+\.jpg/, "Supply page must use the official SYNVOR diamond-disc reference photo");
 assert.match(supplyHtml, /FOTOGRAFIA OFICIAL DE REFERÊNCIA · SYNVOR INDUSTRIAL/, "Supply page must credit the source of its diamond-disc photo");
 assert.doesNotMatch(supplyHtml, /supply-source-bridge|supply-process-section/, "Supply page must omit the generic bridge and process block");
-assert.doesNotMatch(supplyHtml, /class="supply-product-spec"/, "Supply product cards must not render long family descriptions");
+assert.equal((supplyHtml.match(/class="supply-product-spec"/g) || []).length, 6, "Portuguese Supply must render six concise, localised product specifications");
+assert.match(supplyHtml, /A gama publicada inclui a família Carbodiam PANTERA/, "Portuguese Supply must describe the PANTERA family accurately");
+assert.match(supplyHtml, /A gama publicada inclui a família Carbodiam INCISOR/, "Portuguese Supply must describe the INCISOR family accurately");
+assert.match(supplyHtml, /A referência exacta, disponibilidade, preço e prazo de entrega para Angola carecem de confirmação comercial/, "Portuguese Supply must preserve quotation and availability caveats");
+assert.doesNotMatch(supplyHtml, /General product family|Exact brand, measure and stock require confirmation/i, "Portuguese Supply must not expose untranslated generic catalogue copy");
 assert.ok(supplyHtml.includes("/source-ao/smart-rfq/"), "Supply page must link to SOURCE AO Smart RFQ");
 assert.match(supplyHtml, /A HMATIAS não mantém stock próprio/i, "Portuguese Supply page must disclose on-demand supply without own stock");
 const supplyImgCount = supplyHtml.split("<img").length - 1;
@@ -307,7 +311,10 @@ assert.match(englishSupplyHtml, /OFFICIAL REFERENCE PHOTO · SYNVOR INDUSTRIAL/,
 assert.match(englishSupplyHtml, /supply-filter-rail/, "English Supply page must provide category filters");
 assert.match(englishSupplyHtml, /supply-product-cta/, "English Supply cards must provide a product-level quotation CTA");
 assert.doesNotMatch(englishSupplyHtml, /supply-source-bridge|supply-process-section/, "English Supply page must omit the generic bridge and process block");
-assert.doesNotMatch(englishSupplyHtml, /class="supply-product-spec"/, "English Supply product cards must not render long family descriptions");
+assert.equal((englishSupplyHtml.match(/class="supply-product-spec"/g) || []).length, 6, "English Supply must render six concise product specifications");
+assert.match(englishSupplyHtml, /The published product range includes Carbodiam PANTERA/, "English Supply must describe the PANTERA family accurately");
+assert.match(englishSupplyHtml, /The published product range includes Carbodiam INCISOR/, "English Supply must describe the INCISOR family accurately");
+assert.doesNotMatch(englishSupplyHtml, /General product family|Exact brand, measure and stock require confirmation/i, "English Supply must not publish generic placeholder specifications");
 const englishSupplyImgCount = englishSupplyHtml.split("<img").length - 1;
 const englishSupplyImgWithAltCount = (englishSupplyHtml.match(/<img[^>]*alt=/g) || []).length;
 assert.equal(englishSupplyImgWithAltCount, englishSupplyImgCount, "Every English Supply page image must have an alt attribute");
