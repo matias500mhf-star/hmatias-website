@@ -4,44 +4,35 @@ import SiteHeader from "../../../components/SiteHeader.astro";
 import SiteFooter from "../../../components/SiteFooter.astro";
 import { company } from "../../../data/site";
 ---
-<BaseLayout title="About HMATIAS | Company Profile" description="Company profile of HMATIAS – Prestação de Serviços, (SU), LDA, an Angolan company focused on business services and project delivery." lang="en">
+<BaseLayout title="About HMATIAS | Company Profile" description="HMATIAS – Prestação de Serviços, (SU), LDA company profile: an Angolan business in construction, facilities, procurement and business services." lang="en">
   <div class="preview-bar"><span><i aria-hidden="true"></i> ABOUT HMATIAS</span><span>COMPANY PROFILE</span></div>
   <SiteHeader />
   <main class="about-page">
     <section class="about-intro" aria-labelledby="about-heading">
       <p class="eyebrow"><span class="eyebrow-line"></span> WHO WE ARE</p>
-      <h1 id="about-heading">An Angolan company with a <em>practical and responsible approach.</em></h1>
-      <p class="about-lead">{company.legalName} is an Angolan company supporting businesses and projects. We start with each client's requirements and seek to define the service, the resources involved and the conditions for delivery clearly.</p>
-      <p class="about-lead">Our organisation brings together complementary capabilities and a network of partners, allowing us to address different types of requests while keeping scope, feasibility and commitments in view.</p>
+      <h1 id="about-heading">Construction, maintenance,<br /><em>supply and business support.</em></h1>
+      <p class="about-lead">{company.legalName} is an Angolan company established in 2023, organised around four business areas: Construction and Remodelling, Facilities and Maintenance, Supply and Procurement, and Business Services.</p>
+      <p class="about-lead">Our work covers civil construction and space adaptation, facility upkeep, sourcing and quotations for materials and equipment, and administrative and document support. Each request is assessed against location, requirements, timing and resources.</p>
     </section>
     <section class="company-profile section-pad" aria-labelledby="profile-heading">
       <div class="section-heading"><p class="section-kicker">THE COMPANY</p><h2 id="profile-heading">Identity and profile.</h2></div>
       <dl class="profile-list">
         <div><dt>Legal name</dt><dd>{company.legalName}</dd></div>
-        <div><dt>Nature</dt><dd>Angolan services company</dd></div>
-        <div><dt>Market</dt><dd>Angola</dd></div>
-        <div><dt>Operating model</dt><dd>Service delivery, project coordination and collaboration with specialist partners.</dd></div>
+        <div><dt>Established</dt><dd>2023</dd></div>
+        <div><dt>Tax ID</dt><dd>{company.taxNumber}</dd></div>
+        <div><dt>Commercial registration</dt><dd>{company.commercialRegistration}</dd></div>
+        <div><dt>Registered address</dt><dd>{company.address}</dd></div>
+        <div><dt>Business areas</dt><dd>Construction and Remodelling · Facilities and Maintenance · Supply and Procurement · Business Services</dd></div>
       </dl>
     </section>
     <section class="about-purpose section-pad" aria-labelledby="purpose-heading">
-      <div class="section-heading"><p class="section-kicker">STRATEGIC IDENTITY</p><h2 id="purpose-heading">What guides the company.</h2></div>
+      <div class="section-heading"><p class="section-kicker">WORKING PROCESS</p><h2 id="purpose-heading">From request to delivery.</h2></div>
       <div class="purpose-grid">
-        <article class="purpose-card"><span>MISSION</span><h3>Respond to our clients' needs with clarity and responsibility.</h3><p>Understand each request, define its scope and organise an appropriate response, with attention to the agreed conditions.</p></article>
-        <article class="purpose-card purpose-vision"><span>VISION</span><h3>Build a solid company recognised for consistent delivery.</h3><p>Strengthen our position in the Angolan market through organised processes, delivery capability and lasting professional relationships.</p></article>
+        <article class="purpose-card"><span>01 · REQUEST</span><h3>Understand the requirement</h3><p>We collect the service description, location, quantities, technical references, photographs and requested timing.</p></article>
+        <article class="purpose-card"><span>02 · SCOPE</span><h3>Define the work</h3><p>We identify the work or materials, deliverables, resources involved and limits of the engagement.</p></article>
+        <article class="purpose-card"><span>03 · PROPOSAL</span><h3>Agree terms before commitment</h3><p>We present price, timing, commercial terms and applicable logistics for the client’s review and acceptance.</p></article>
+        <article class="purpose-card"><span>04 · DELIVERY</span><h3>Mobilise and follow through</h3><p>After approval, work proceeds according to the agreed scope and responsibilities, with delivery follow-up.</p></article>
       </div>
-      <div class="values-block">
-        <p class="section-kicker">OPERATING PRINCIPLES</p>
-        <ul class="values-list">
-          <li><strong>Integrity</strong><span>Transparent professional relationships and clear commitments.</span></li>
-          <li><strong>Responsibility</strong><span>Respect for agreed scope and accepted obligations.</span></li>
-          <li><strong>Rigour</strong><span>Attention to requirements, information and the conditions of each engagement.</span></li>
-          <li><strong>Cooperation</strong><span>Effective coordination with clients, teams and partners.</span></li>
-        </ul>
-      </div>
-    </section>
-    <section class="about-ceo section-pad" aria-labelledby="ceo-heading">
-      <div class="section-heading"><p class="section-kicker">MESSAGE FROM THE CEO</p><h2 id="ceo-heading">A clear commitment in every project.</h2></div>
-      <blockquote class="ceo-message"><p>At HMATIAS, we believe good results begin with understanding requirements and making realistic commitments. We work with rigour, responsibility and transparency, bringing together the right capabilities to respond to each project.</p></blockquote>
     </section>
   </main>
   <SiteFooter />
