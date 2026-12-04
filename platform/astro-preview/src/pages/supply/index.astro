@@ -9,6 +9,8 @@ import profilesPhoto from "../../../../../images/catalogue/perfis-metalicos-estr
 import sheetsPhoto from "../../../../../images/catalogue/chapas-cobertura-fornecimento.webp";
 import logisticsPhoto from "../../../../../images/catalogue/logistica-estrutura-metalica.webp";
 const diamondPhotoUrl = "https://synvor-industrial.com/assets/hero-disco-D1f_Holr.jpg";
+const panteraPhotoUrl = "https://synvor-industrial.com/__l5e/assets-v1/062e120e-61ff-4522-9289-526fafee4e26/carbodiam-pantera.jpg";
+const incisorPhotoUrl = "https://synvor-industrial.com/__l5e/assets-v1/f11453b7-5ccd-478e-863b-2afabb06e288/carbodiam-incisor.jpg";
 type SupplyProduct = {
   id: string;
   name: string;
@@ -28,11 +30,21 @@ const categories = catalogue.taxonomy.map((category) => ({
   ...category,
   count: catalogue.items.filter((item) => item.category === category.id).length
 })).filter((category) => category.count > 0);
-const featuredIds = ["item-diamond-tools", "item-pipes-profiles"];
+const featuredIds = ["item-disc-family-carbodiam-pantera", "item-disc-family-carbodiam-incisor", "item-pipes-profiles", "item-diamond-tools"];
 const productVisuals: Record<string, { imageUrl: string; imageAlt: string; imageFit: "contain" | "cover" }> = {
   "item-diamond-tools": {
     imageUrl: diamondPhotoUrl,
     imageAlt: "Discos diamantados — fotografia oficial de referência fornecida pela SYNVOR Industrial",
+    imageFit: "contain"
+  },
+  "item-disc-family-carbodiam-pantera": {
+    imageUrl: panteraPhotoUrl,
+    imageAlt: "Disco diamantado Carbodiam PANTERA — fotografia oficial da gama publicada pela SYNVOR Industrial",
+    imageFit: "contain"
+  },
+  "item-disc-family-carbodiam-incisor": {
+    imageUrl: incisorPhotoUrl,
+    imageAlt: "Disco diamantado Carbodiam INCISOR — fotografia oficial da gama publicada pela SYNVOR Industrial",
     imageFit: "contain"
   },
   "item-pipes-profiles": {
@@ -104,8 +116,8 @@ const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponen
         <div><p class="supply-kicker">LINHAS EM DESTAQUE</p><h2 id="supply-categories-heading">Ferramentas diamantadas, perfis e chapas</h2></div>
       </div>
       <div class="supply-category-tiles">
-        <a class="supply-category-tile supply-category-tile-text" href="#catalogo" data-category-shortcut="diamond-tools">
-          <span class="supply-tile-index">01</span>
+        <a class="supply-category-tile supply-category-tile-photo" href="#catalogo" data-category-shortcut="diamond-tools">
+          <img src={panteraPhotoUrl} alt="Disco diamantado Carbodiam PANTERA — fotografia oficial da gama" width="800" height="800" loading="lazy" decoding="async"/>
           <span class="supply-tile-label"><b>Ferramentas diamantadas</b><small>Discos · coroas · corte · perfuração · desbaste</small></span>
           <span class="supply-tile-arrow">↗</span>
         </a>
@@ -174,7 +186,7 @@ const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponen
       </div>
       <div class="supply-document-grid">
         <article class="supply-document-card">
-          <div class="supply-document-cover supply-document-cover-photo"><img src={diamondPhotoUrl} alt="Discos diamantados — fotografia oficial de referência fornecida pela SYNVOR Industrial" width="1200" height="900" loading="lazy" decoding="async"/><span class="supply-pdf-mark">PDF</span><span>HMATIAS · CATÁLOGO TÉCNICO</span><b>FERRAMENTAS<br/>DIAMANTADAS</b><small>REFERÊNCIAS · DIMENSÕES · APLICAÇÕES</small></div>
+          <div class="supply-document-cover supply-document-cover-photo"><img src={panteraPhotoUrl} alt="Disco diamantado Carbodiam PANTERA — fotografia oficial da gama publicada pela SYNVOR Industrial" width="800" height="800" loading="lazy" decoding="async"/><span class="supply-pdf-mark">PDF</span><span>HMATIAS · CATÁLOGO TÉCNICO</span><b>FERRAMENTAS<br/>DIAMANTADAS</b><small>REFERÊNCIAS · DIMENSÕES · APLICAÇÕES</small></div>
           <div class="supply-document-info"><div><span>PDF · PORTUGUÊS · 2026</span><h3>Ferramentas diamantadas</h3></div><a data-analytics-event="catalogue_open" data-analytics-catalogue="diamond_tools" href="/catalogos/hmatias-ferramentas-diamantadas-2026.pdf" target="_blank" rel="noopener noreferrer">Consultar PDF ↗</a></div>
         </article>
         <article class="supply-document-card">
