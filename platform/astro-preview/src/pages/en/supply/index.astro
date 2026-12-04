@@ -9,6 +9,8 @@ import profilesPhoto from "../../../../../../images/catalogue/perfis-metalicos-e
 import sheetsPhoto from "../../../../../../images/catalogue/chapas-cobertura-fornecimento.webp";
 import logisticsPhoto from "../../../../../../images/catalogue/logistica-estrutura-metalica.webp";
 const diamondPhotoUrl = "https://synvor-industrial.com/assets/hero-disco-D1f_Holr.jpg";
+const panteraPhotoUrl = "https://synvor-industrial.com/__l5e/assets-v1/062e120e-61ff-4522-9289-526fafee4e26/carbodiam-pantera.jpg";
+const incisorPhotoUrl = "https://synvor-industrial.com/__l5e/assets-v1/f11453b7-5ccd-478e-863b-2afabb06e288/carbodiam-incisor.jpg";
 type SupplyProduct = {
   id: string;
   name: string;
@@ -28,11 +30,21 @@ const categories = catalogue.taxonomy.map((category) => ({
   ...category,
   count: catalogue.items.filter((item) => item.category === category.id).length
 })).filter((category) => category.count > 0);
-const featuredIds = ["item-diamond-tools", "item-pipes-profiles"];
+const featuredIds = ["item-disc-family-carbodiam-pantera", "item-disc-family-carbodiam-incisor", "item-pipes-profiles", "item-diamond-tools"];
 const productVisuals: Record<string, { imageUrl: string; imageAlt: string; imageFit: "contain" | "cover" }> = {
   "item-diamond-tools": {
     imageUrl: diamondPhotoUrl,
     imageAlt: "Diamond discs — official reference photograph provided by SYNVOR Industrial",
+    imageFit: "contain"
+  },
+  "item-disc-family-carbodiam-pantera": {
+    imageUrl: panteraPhotoUrl,
+    imageAlt: "Carbodiam PANTERA diamond disc — official product-family photograph published by SYNVOR Industrial",
+    imageFit: "contain"
+  },
+  "item-disc-family-carbodiam-incisor": {
+    imageUrl: incisorPhotoUrl,
+    imageAlt: "Carbodiam INCISOR diamond disc — official product-family photograph published by SYNVOR Industrial",
     imageFit: "contain"
   },
   "item-pipes-profiles": {
@@ -43,6 +55,7 @@ const productVisuals: Record<string, { imageUrl: string; imageAlt: string; image
 };
 
 const featuredProducts = featuredIds.map((id) => catalogue.items.find((item) => item.id === id)).filter((item): item is SupplyProduct => item !== undefined);
+const initialProducts = [...featuredProducts, ...catalogue.items.filter((item) => !featuredIds.includes(item.id))].slice(0, 6);
 const searchIndex = catalogue.items.map((item) => ({
   id: item.id, name: item.name, name_pt: item.name_pt || item.name, category: item.category,
   subcategory: item.subcategory, specification: item.specification, aliases: item.aliases || [], keywords: item.keywords || [],
@@ -91,8 +104,8 @@ const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponen
         <div><p class="supply-kicker">FEATURED PRODUCT LINES</p><h2 id="supply-categories-heading">Diamond tools, profiles and roofing sheets</h2></div>
       </div>
       <div class="supply-category-tiles">
-        <a class="supply-category-tile supply-category-tile-text" href="#catalogue" data-category-shortcut="diamond-tools">
-          <span class="supply-tile-index">01</span>
+        <a class="supply-category-tile supply-category-tile-photo" href="#catalogue" data-category-shortcut="diamond-tools">
+          <img src={panteraPhotoUrl} alt="Carbodiam PANTERA diamond disc — official product-family photograph" width="800" height="800" loading="lazy" decoding="async"/>
           <span class="supply-tile-label"><b>Diamond tools</b><small>Discs · crowns · cutting · drilling · grinding</small></span>
           <span class="supply-tile-arrow">↗</span>
         </a>
@@ -126,13 +139,14 @@ const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponen
         <div class="supply-products-area">
           <div class="supply-results-toolbar"><p id="supplyResultsCount" role="status">Featured references</p></div>
           <div class="supply-product-grid" id="supplyProductGrid">
-            {featuredProducts.map((item) => {
+            {initialProducts.map((item) => {
               return (
                 <article class={"supply-product-card " + (productVisuals[item.id] ? "supply-product-card--visual" : "supply-product-card--text")}>
                   {productVisuals[item.id] && <div class="supply-product-visual"><img src={productVisuals[item.id].imageUrl} alt={productVisuals[item.id].imageAlt} style={"object-fit:" + productVisuals[item.id].imageFit} width="640" height="480" loading="lazy" decoding="async" /></div>}
                   <div class="supply-product-info">
                     <p class="supply-product-category">{categoryNames[item.category] || item.category}</p>
                     <h3>{item.name}</h3>
+                    {item.specification && <p class="supply-product-spec">{item.specification}</p>}
                     {referenceOf(item) && <span class="supply-product-reference">REF. {referenceOf(item)}</span>}
                     <a class="supply-product-cta" href={quoteUrl(item)}>Request a quote <span>↗</span></a>
                   </div>
@@ -153,7 +167,7 @@ const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponen
       </div>
       <div class="supply-document-grid">
         <article class="supply-document-card">
-          <div class="supply-document-cover supply-document-cover-pdf"><span class="supply-pdf-mark">PDF</span><span>HMATIAS · TECHNICAL CATALOGUE</span><b>DIAMOND<br/>TOOLS</b><small>REFERENCES · DIMENSIONS · APPLICATIONS</small></div>
+          <div class="supply-document-cover supply-document-cover-photo"><img src={panteraPhotoUrl} alt="Carbodiam PANTERA diamond disc — official product-family photograph published by SYNVOR Industrial" width="800" height="800" loading="lazy" decoding="async"/><span class="supply-pdf-mark">PDF</span><span>HMATIAS · TECHNICAL CATALOGUE</span><b>DIAMOND<br/>TOOLS</b><small>REFERENCES · DIMENSIONS · APPLICATIONS</small></div>
           <div class="supply-document-info"><div><span>PDF · ENGLISH · 2026</span><h3>Diamond tools</h3></div><a href="/catalogos/hmatias-diamond-tools-2026.pdf" target="_blank" rel="noopener noreferrer">View PDF ↗</a></div>
         </article>
         <article class="supply-document-card">
