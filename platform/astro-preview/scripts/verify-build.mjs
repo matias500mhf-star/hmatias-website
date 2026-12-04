@@ -486,11 +486,29 @@ assert.match(worksCatalogueHtml, /Fornecimentos/, "Catalogue must include supply
 assert.match(worksCatalogueHtml, /divulgação é adequada ou autorizada/i, "Catalogue must preserve its client and location disclosure");
 assert.match(worksCatalogueHtml, /faturas/, "Catalogue disclaimer must use current Portuguese orthography");
 assert.match(worksCatalogueHtml, /Apresente o seu projeto/, "Catalogue CTA must use current Portuguese orthography");
+const poultryProjectPt = worksCatalogueHtml.match(/<section[^>]*id="terceira-nave-avicultura"[^>]*>[\\s\\S]*?<\\/section>/)?.[0];
+assert.ok(poultryProjectPt, "Third poultry house project entry must be present in Portuguese");
+assert.match(poultryProjectPt, /Construção da 3\\.ª Nave/, "Poultry project Portuguese title is missing");
+assert.match(poultryProjectPt, /10 de Setembro de 2024/, "Poultry project Portuguese date is missing");
+assert.match(poultryProjectPt, /não representa a conclusão da nave/i, "Poultry project must not claim completion");
+assert.match(poultryProjectPt, /avicultura-nave-03-vista-implantacao\\.webp/, "Poultry project image is missing from the Portuguese entry");
+const poultryProjectImage = join(outDir, "images", "works", "avicultura-nave-03-vista-implantacao.webp");
+assert.ok(existsSync(poultryProjectImage), "Optimized poultry project photo must be emitted");
+const poultryImageBytes = readFileSync(poultryProjectImage);
+assert.equal(poultryImageBytes.subarray(0, 4).toString("ascii"), "RIFF", "Poultry project photo must be a valid WebP file");
+assert.equal(poultryImageBytes.subarray(8, 12).toString("ascii"), "WEBP", "Poultry project photo must use WebP encoding");
 assert.equal((worksCatalogueHtml.match(/<article class="works-catalogue-card"/g) || []).length, 12, "The complete 12-record catalogue must be present");
 const catalogueImgCount = (worksCatalogueHtml.match(/<img\b/g) || []).length;
 const catalogueImgWithAltCount = (worksCatalogueHtml.match(/<img\b[^>]*\balt=/g) || []).length;
-assert.equal(catalogueImgCount, 19, "Fifteen documentary catalogue photographs, two shared brand marks and two footer social icons must be rendered");
+assert.equal(catalogueImgCount, 20, "Sixteen documentary catalogue photographs, two shared brand marks and two footer social icons must be rendered");
 assert.equal(catalogueImgWithAltCount, catalogueImgCount, "Every catalogue image must have alt text");
+
+const poultryProjectEnPath = join(outDir, "en", "works-catalogue", "index.html");
+assert.ok(existsSync(poultryProjectEnPath), "English works catalogue must be generated");
+const poultryProjectEnHtml = readFileSync(poultryProjectEnPath, "utf8");
+assert.match(poultryProjectEnHtml, /Construction of the 3rd Poultry House/, "Poultry project English title is missing");
+assert.match(poultryProjectEnHtml, /10 September 2024/, "Poultry project English date is missing");
+assert.match(poultryProjectEnHtml, /does not show the completed poultry house/i, "Poultry project English copy must not claim completion");
 
 const assetDir = join(outDir, "_astro");
 assert.ok(existsSync(assetDir), "Astro must emit processed assets");

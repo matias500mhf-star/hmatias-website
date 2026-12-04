@@ -1,4 +1,4 @@
-import { cpSync, mkdirSync, existsSync } from "node:fs";
+import { cpSync, mkdirSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 
@@ -9,6 +9,12 @@ const repositoryPhotos = resolve(scriptDir, "../../../images/catalogue");
 const publicPhotos = resolve(scriptDir, "../public/images/hmatias");
 const publicCataloguePhotos = resolve(scriptDir, "../public/images/catalogue");
 const publicCatalogues = resolve(scriptDir, "../public/catalogos");
+
+const poultryPhotoParts = [
+  "avicultura-nave-03-vista-implantacao.webp.b64.part-01",
+  "avicultura-nave-03-vista-implantacao.webp.b64.part-02"
+];
+const publicWorkPhotos = resolve(scriptDir, "../public/images/works");
 const repositoryRoot = resolve(scriptDir, "../../../");
 const requiredAssistantAssets = ["assistant.css", "assistant-api-bridge.js", "assistant.js", "assistant-knowledge.js"];
 const requiredCatalogues = ["hmatias-ferramentas-diamantadas-2026.pdf", "hmatias-diamond-tools-2026.pdf"];
@@ -46,6 +52,22 @@ for (const filename of requiredPhotos) {
   // Preserve legacy catalogue URLs used by the bilingual Supply pages.
   cpSync(source, resolve(publicCataloguePhotos, filename));
 }
+
+mkdirSync(publicWorkPhotos, { recursive: true });
+const poultryBase64 = poultryPhotoParts.map((filename) => {
+  const source = resolve(repositoryPhotos, filename);
+  if (!existsSync(source)) throw new Error("Poultry project photo source part is missing: " + filename);
+  return readFileSync(source, "utf8").trim();
+}).join("");
+if (!poultryBase64 || poultryBase64.length % 4 !== 0 || !/^[A-Za-z0-9+/]+={0,2}$/.test(poultryBase64)) {
+  throw new Error("Poultry project photo base64 source is incomplete or invalid.");
+}
+const poultryBytes = Buffer.from(poultryBase64, "base64");
+if (poultryBytes.length < 1000 || poultryBytes.subarray(0, 4).toString("ascii") !== "RIFF" || poultryBytes.subarray(8, 12).toString("ascii") !== "WEBP") {
+  throw new Error("Poultry project photo did not decode to a valid WebP image.");
+}
+writeFileSync(resolve(publicWorkPhotos, "avicultura-nave-03-vista-implantacao.webp"), poultryBytes);
+
 for (const filename of requiredAssistantAssets) {
   const source = resolve(repositoryRoot, filename);
   if (!existsSync(source)) throw new Error(`Required HMATIAS assistant asset is missing: ${filename}`);
@@ -59,4 +81,4 @@ for (const filename of requiredCatalogues) {
   const generated = resolve(publicCatalogues, filename);
   if (!existsSync(generated)) throw new Error(`Generated HMATIAS catalogue is missing: ${filename}`);
 }
-console.log(`Prepared ${requiredFonts.length} licensed font assets, ${requiredPhotos.length} authentic HMATIAS project photos, ${requiredAssistantAssets.length} assistant assets and ${requiredCatalogues.length} generated HMATIAS supply catalogues.`);
+console.log(`Prepared ${requiredFonts.length} licensed font assets, ${requiredPhotos.length} authentic HMATIAS project photos, one poultry-project photo, ${requiredAssistantAssets.length} assistant assets and ${requiredCatalogues.length} generated HMATIAS supply catalogues.`);

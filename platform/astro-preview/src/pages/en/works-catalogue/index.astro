@@ -65,9 +65,31 @@ const works = [
       </div>
       <p class="works-catalogue-case-note">The location is shown at municipality level to protect client confidentiality. The photographs document execution stages and do not, by themselves, constitute a measurement record or technical certificate.</p>
     </section>
+
+    <section class="works-catalogue-featured section-pad poultry-project" id="third-poultry-house" aria-labelledby="third-poultry-house-heading">
+      <div class="works-catalogue-featured-heading">
+        <div>
+          <p class="section-kicker">02 / DOCUMENTED PROJECT</p>
+          <h2 id="third-poultry-house-heading">Construction of the 3rd Poultry House<br /><em>Aviculture facility.</em></h2>
+        </div>
+        <dl class="works-catalogue-project-meta">
+          <div><dt>Documented date</dt><dd>10 September 2024</dd></div>
+          <div><dt>Visible stage</dt><dd>Site layout and formwork</dd></div>
+        </dl>
+      </div>
+      <p class="works-catalogue-featured-description">Photographic record of site layout and formwork preparation for the third poultry house. The selected photograph documents a construction stage recorded on 10 September 2024; it does not show the completed poultry house.</p>
+      <div class="poultry-project-visual">
+        <figure>
+          <img src="/images/works/avicultura-nave-03-vista-implantacao.webp" alt="General view of the site and formwork preparation for construction of the third poultry house" width="360" height="270" loading="lazy" decoding="async" />
+          <figcaption><strong>01 · Site layout and formwork</strong><span>Construction area preparation · 10 September 2024</span></figcaption>
+        </figure>
+      </div>
+      <p class="works-catalogue-case-note">This entry shows only the stage evidenced by the selected photograph. It is not presented as a completed project, and no unconfirmed location is stated.</p>
+    </section>
+
     <section class="works-catalogue-body section-pad" id="works" aria-labelledby="pages-en-works-catalogue-index-section-2-heading">
       <div class="section-heading">
-        <div><div class="section-kicker">02 / EXECUTION RECORDS</div><h2 id="pages-en-works-catalogue-index-section-2-heading">Photographic records of<br /><em>works and interventions.</em></h2></div>
+        <div><div class="section-kicker">03 / EXECUTION RECORDS</div><h2 id="pages-en-works-catalogue-index-section-2-heading">Photographic records of<br /><em>works and interventions.</em></h2></div>
         <p>Records of structures, site preparation, masonry, roofing, reservoirs and ancillary works. Each caption describes only what can be observed in the photograph.</p>
       </div>
       <div class="works-catalogue-grid">
@@ -80,7 +102,7 @@ const works = [
       </div>
     </section>
     <section class="works-catalogue-supply section-pad" id="supply-records" aria-labelledby="works-catalogue-supply-heading">
-      <div class="section-heading"><div><div class="section-kicker">03 / MATERIALS AND LOGISTICS</div><h2 id="works-catalogue-supply-heading">Supply and mobilisation<br /><em>of materials.</em></h2></div><p>Visual records of materials and transport. These photographs do not confirm current stock or availability.</p></div>
+      <div class="section-heading"><div><div class="section-kicker">04 / MATERIALS AND LOGISTICS</div><h2 id="works-catalogue-supply-heading">Supply and mobilisation<br /><em>of materials.</em></h2></div><p>Visual records of materials and transport. These photographs do not confirm current stock or availability.</p></div>
       <div class="works-catalogue-grid works-catalogue-supply-grid">
         {works.filter((work) => work.group === "supply").map((work,index) => (
           <article class="works-catalogue-card">
@@ -133,6 +155,7 @@ const works = [
 .works-catalogue-copy > span { color:var(--hm-blue); font-size:9px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; }
 .works-catalogue-copy h3 { margin:10px 0 8px; color:var(--hm-ink); font-size:16px; line-height:1.35; font-weight:650; letter-spacing:-.025em; }
 .works-catalogue-copy p { margin:0; color:var(--hm-muted); font-size:11px; line-height:1.8; }
+.poultry-project-visual{display:flex;justify-content:center;margin-top:30px}.poultry-project-visual figure{width:min(100%,360px);margin:0;background:#fff;border:1px solid var(--hm-line)}.poultry-project-visual img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;background:var(--hm-light)}.poultry-project-visual figcaption{display:grid;gap:5px;padding:13px 14px 16px}.poultry-project-visual figcaption strong{color:var(--hm-ink);font-size:12px;line-height:1.4}.poultry-project-visual figcaption span{color:var(--hm-muted);font-size:10px;line-height:1.5}
 .works-catalogue-note { max-width:900px; margin:44px auto 0; padding:19px 22px; color:var(--hm-muted); background:var(--hm-light); border-left:2px solid var(--hm-blue); font-size:10px; line-height:1.8; }
 .works-catalogue-cta { padding:clamp(60px,8vw,95px) var(--hm-gutter); display:flex; justify-content:space-between; align-items:center; gap:35px; color:#fff; background:var(--hm-navy); }
 .works-catalogue-cta .section-kicker { margin:0 0 18px; padding:0; color:#b9d8ed; }
