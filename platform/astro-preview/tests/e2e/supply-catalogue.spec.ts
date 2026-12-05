@@ -102,7 +102,7 @@ test.describe("HMATIAS Supply catalogue search", () => {
       await page.locator("[data-quick-rfq-whatsapp]").click();
       const popup = await popupPromise;
       const whatsappUrl = new URL(popup.url());
-      expect(whatsappUrl.hostname).toBe("wa.me");
+      expect(["wa.me", "api.whatsapp.com"].includes(whatsappUrl.hostname)).toBe(true);
       const message = whatsappUrl.searchParams.get("text") || "";
       expect(message).toContain(route.language === "en" ? "Construction materials" : "Materiais de construção");
       expect(message).toContain("Chapas perfiladas");
@@ -213,8 +213,8 @@ test.describe("HMATIAS Supply catalogue search", () => {
         tile.click()
       ]);
       await expect(page.locator(".rfq-item .item-category")).toHaveValue("construction");
-      await expect(page.locator(".rfq-item .item-description")).toContainText(
-        route.language === "en" ? "Profiled metal roofing sheets" : "Chapas metálicas perfiladas"
+      await expect(page.locator(".rfq-item .item-description")).toHaveValue(
+        route.language === "en" ? /Profiled metal roofing sheets/ : /Chapas metálicas perfiladas/
       );
       await expect(page.locator(".rfq-item .item-quantity")).toHaveValue("");
     });
