@@ -55,6 +55,7 @@ test.describe("HMATIAS Supply catalogue search", () => {
       const quotationUrl = new URL(href!, "https://preview.example");
       expect(quotationUrl.pathname).toBe(route.quotationPath);
       expect(quotationUrl.searchParams.get("item")).toBe("item-carbodiam-pantera-115");
+      expect(quotationUrl.searchParams.get("quantity")).toBeNull();
 
       expect(pageErrors).toEqual([]);
     });
@@ -82,6 +83,7 @@ test.describe("HMATIAS Supply catalogue search", () => {
       expect(destination.searchParams.get("unit")).toBe("un");
       expect(destination.searchParams.get("location")).toBe("Viana, Luanda");
 
+      await expect(page.locator(".item-category").first()).toHaveValue("construction");
       await expect(page.locator(".item-description").first()).toHaveValue("Perfis IPE 200");
       await expect(page.locator(".item-quantity").first()).toHaveValue("20");
       await expect(page.locator(".item-unit").first()).toHaveValue("un");
@@ -128,10 +130,15 @@ test.describe("HMATIAS Supply catalogue search", () => {
       expect(destination.pathname).toBe(route.quotationPath);
       expect(destination.searchParams.get("from")).toBe("supply");
       const items = JSON.parse(destination.searchParams.get("items") || "[]");
-      expect(items).toEqual([
+      expect(items.map((item: { catalog_item_id: string; category: string }) => ({
+        catalog_item_id: item.catalog_item_id,
+        category: item.category
+      }))).toEqual([
         { catalog_item_id: "item-carbodiam-pantera-115", category: "diamond-tools" },
         { catalog_item_id: "item-ppe-workplace-safety", category: "industrial-supply" }
       ]);
+      expect(items[0].description).toContain("PANTERA");
+      expect(items[1].description).toMatch(/EPI|PPE/);
 
       await Promise.all([
         page.waitForURL(url => url.pathname === route.quotationPath),
@@ -158,6 +165,23 @@ test.describe("HMATIAS Supply catalogue search", () => {
       }).first()
     ).toBeVisible();
   });
+
+  for (const route of routes) {
+    test(`roofing sheets shortcut prepares a categorised RFQ in ${route.language}`, async ({ page }) => {
+      await page.goto(route.path);
+      const tile = page.locator(".supply-category-tile").filter({
+        hasText: route.language === "en" ? "Profiled metal roofing sheets" : "Chapas metálicas perfiladas"
+      });
+      await expect(tile).toHaveAttribute("href", /smart-rfq\/\?from=supply&category=construction&request=/);
+      await tile.click();
+      await expect(page).toHaveURL(new RegExp(route.quotationPath.replace(/[.*+?^${}()|[\]\\]/g, "\\  test("category filters and search can be combined", async ({ page }) => {")));
+      await expect(page.locator(".rfq-item .item-category")).toHaveValue("construction");
+      await expect(page.locator(".rfq-item .item-description")).toContainText(
+        route.language === "en" ? "Profiled metal roofing sheets" : "Chapas metálicas perfiladas"
+      );
+      await expect(page.locator(".rfq-item .item-quantity")).toHaveValue("");
+    });
+  }
 
   test("category filters and search can be combined", async ({ page }) => {
     await page.goto("/supply/");
