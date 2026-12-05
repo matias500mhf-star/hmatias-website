@@ -262,14 +262,14 @@ if (root) {
           `Quantity: ${quantity} ${unit}`,
           `Delivery location: ${location}`,
           "Please confirm the technical requirements, availability, price and delivery terms."
-        ].join("\\n")
+        ].join("\n")
       : [
           "Olá HMATIAS. Pretendo solicitar uma cotação de fornecimento.",
           `Material / referência: ${item}`,
           `Quantidade: ${quantity} ${unit}`,
           `Local de entrega: ${location}`,
           "Agradeço a confirmação dos requisitos técnicos, disponibilidade, preço e condições de entrega."
-        ].join("\\n");
+        ].join("\n");
 
     try {
       const whatsapp = new URL(root.dataset.whatsappBase || "https://wa.me/244948806673");
