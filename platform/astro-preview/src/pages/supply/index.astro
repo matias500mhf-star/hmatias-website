@@ -1,0 +1,336 @@
+---
+import { Picture } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import { company } from "../../data/site";
+import publicCatalog from "../../../../../source-ao/data/public-catalog.json";
+import profilesPhoto from "../../../../../images/catalogue/perfis-metalicos-estrutura.webp";
+import sheetsPhoto from "../../../../../images/catalogue/chapas-cobertura-fornecimento.webp";
+import logisticsPhoto from "../../../../../images/catalogue/logistica-estrutura-metalica.webp";
+const diamondPhotoUrl = "https://synvor-industrial.com/assets/hero-disco-D1f_Holr.jpg";
+const panteraPhotoUrl = "https://synvor-industrial.com/__l5e/assets-v1/062e120e-61ff-4522-9289-526fafee4e26/carbodiam-pantera.jpg";
+const incisorPhotoUrl = "https://synvor-industrial.com/__l5e/assets-v1/f11453b7-5ccd-478e-863b-2afabb06e288/carbodiam-incisor.jpg";
+type SupplyProduct = {
+  id: string;
+  name: string;
+  name_pt?: string;
+  category: string;
+  subcategory: string;
+  specification: string;
+  aliases?: string[];
+  keywords?: string[];
+};
+type SupplyCategory = { id: string; name_pt: string; name_en: string };
+type PublicSupplyCatalog = { items: SupplyProduct[]; taxonomy: SupplyCategory[] };
+const catalogue = publicCatalog as PublicSupplyCatalog;
+
+
+const categories = catalogue.taxonomy.map((category) => ({
+  ...category,
+  count: catalogue.items.filter((item) => item.category === category.id).length
+})).filter((category) => category.count > 0);
+const featuredIds = ["item-disc-family-carbodiam-pantera", "item-disc-family-carbodiam-incisor", "item-pipes-profiles", "item-diamond-tools"];
+const specificationPt: Record<string, string> = {
+  "item-carbodiam-pantera-115": "Referência publicada do fabricante: Carbodiam PANTERA DIA 115 mm, ref. 9193. Os dados técnicos publicados indicam Ø115 mm, normalmente utilizado em rebarbadora. A ficha desta versão não especifica o diâmetro do furo. Confirmar material e aplicação, compatibilidade da máquina, interface de fixação, operação a húmido ou a seco, quantidade, disponibilidade e entrega antes da cotação.",
+  "item-disc-family-carbodiam-pantera": "A gama publicada inclui a família Carbodiam PANTERA, com diâmetros entre Ø115 e Ø400 mm e 11 versões de fábrica. A referência representa uma família de modelos, não um único artigo. Antes da cotação, confirmar o diâmetro, o furo ou interface, a aplicação, a máquina e a referência exacta. A ficha não pressupõe stock nem preço disponíveis.",
+  "item-disc-family-carbodiam-incisor": "A gama publicada inclui a família Carbodiam INCISOR, com diâmetros entre Ø125 e Ø400 mm e 9 versões de fábrica. A referência representa uma família de modelos, não um único artigo. Antes da cotação, confirmar o diâmetro, o furo ou interface, a aplicação, a máquina e a referência exacta. A ficha não pressupõe stock nem preço disponíveis.",
+  "item-pipes-profiles": "Família geral de tubos e perfis metálicos. Confirmar tipo de perfil, material, secção ou diâmetro, espessura, comprimento, acabamento e disponibilidade antes da cotação.",
+  "item-diamond-tools": "Gama de ferramentas diamantadas para corte, perfuração com coroa, desbaste e polimento. Inclui referências Carbodiam e SAMEDIA para aplicações em betão, asfalto, pedra natural e cerâmica. Indicar material, aplicação, diâmetro, máquina, furo ou ligação, operação a húmido ou a seco e quantidade. A referência exacta, disponibilidade, preço e prazo de entrega para Angola carecem de confirmação comercial.",
+  "item-construction-general": "Família geral de materiais de construção. A marca, as medidas, as características técnicas e a disponibilidade em stock devem ser confirmadas antes da cotação.",
+  "item-electrical-materials": "Família geral de materiais eléctricos. A referência exacta, características técnicas e disponibilidade em stock devem ser confirmadas antes da cotação."
+};
+const productVisuals: Record<string, { imageUrl: string; imageAlt: string; imageFit: "contain" | "cover" }> = {
+  "item-diamond-tools": {
+    imageUrl: diamondPhotoUrl,
+    imageAlt: "Discos diamantados — fotografia oficial de referência fornecida pela SYNVOR Industrial",
+    imageFit: "contain"
+  },
+  "item-disc-family-carbodiam-pantera": {
+    imageUrl: panteraPhotoUrl,
+    imageAlt: "Disco diamantado Carbodiam PANTERA — fotografia oficial da gama publicada pela SYNVOR Industrial",
+    imageFit: "contain"
+  },
+  "item-disc-family-carbodiam-incisor": {
+    imageUrl: incisorPhotoUrl,
+    imageAlt: "Disco diamantado Carbodiam INCISOR — fotografia oficial da gama publicada pela SYNVOR Industrial",
+    imageFit: "contain"
+  },
+  "item-pipes-profiles": {
+    imageUrl: "/images/catalogue/perfis-metalicos-estrutura.webp",
+    imageAlt: "Perfis metálicos organizados junto a uma frente de construção",
+    imageFit: "cover"
+  }
+};
+
+const featuredProducts = featuredIds.map((id) => catalogue.items.find((item) => item.id === id)).filter((item): item is SupplyProduct => item !== undefined);
+const initialProducts = [...featuredProducts, ...catalogue.items.filter((item) => !featuredIds.includes(item.id))].slice(0, 6);
+const searchIndex = catalogue.items.map((item) => ({
+  id: item.id,
+  name: item.name,
+  name_pt: item.name_pt || item.name,
+  category: item.category,
+  subcategory: item.subcategory,
+  specification: specificationPt[item.id] || "",
+  aliases: item.aliases || [],
+  keywords: item.keywords || [],
+  ...(productVisuals[item.id] || {})
+}));
+const categoryNames = Object.fromEntries(categories.map((category) => [category.id, category.name_pt]));
+const referenceOf = (item: SupplyProduct) => item.name_pt?.match(/Ref\.?\s*([A-Za-z0-9./-]+)/i)?.[1] || "";
+const familyQuoteUrl = (category: string, request: string) => {
+  const params = new URLSearchParams({ from: "supply", category, request });
+  return "/source-ao/smart-rfq/?" + params.toString();
+};
+const quoteUrl = (item: SupplyProduct) => {
+  const params = new URLSearchParams({
+    from: "supply",
+    item: item.id,
+    category: item.category,
+    request: item.name_pt || item.name,
+    specification: specificationPt[item.id] || ""
+  });
+  return "/source-ao/smart-rfq/?" + params.toString();
+};
+const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Olá, HMATIAS. Pretendo solicitar uma cotação de fornecimento. Seguem a referência, quantidade, destino e prazo pretendido:");
+---
+<BaseLayout
+  title="HMATIAS Supply | Procurement em Angola"
+  description="Fornecimento sob consulta de materiais e equipamentos em Angola. Prepare o pedido com referência, especificação, quantidade, destino e prazo."
+>
+  <SiteHeader />
+  <main class="supply-premium" data-language="pt" data-rfq-path="/source-ao/smart-rfq/" data-whatsapp-base={company.whatsappUri}>
+    <section class="supply-premium-hero" aria-labelledby="supply-main-heading">
+      <div class="supply-premium-hero-copy">
+        <nav class="supply-breadcrumb" aria-label="Navegação estrutural"><a href="/">Início</a><span>/</span><span>Supply</span></nav>
+        <p class="supply-eyebrow"><span></span> HMATIAS SUPPLY · PROCUREMENT</p>
+        <h1 id="supply-main-heading">Materiais e equipamentos para construir, manter e operar.</h1>
+        <p class="supply-hero-lead">A HMATIAS pesquisa fornecedores e prepara propostas segundo a referência, especificação, quantidade, destino e prazo pretendido.</p>
+        <form class="supply-search" id="supplySearchForm" role="search" data-analytics-form="supply_catalogue_search">
+          <label class="visually-hidden" for="supplySearchInput">Pesquisar produto, marca ou referência</label>
+          <span aria-hidden="true">⌕</span>
+          <input id="supplySearchInput" type="search" autocomplete="off" placeholder="Produto, marca, aplicação ou referência" />
+          <button type="submit">Pesquisar</button>
+        </form>
+        <p class="supply-request-criteria">Para uma proposta comparável, inclua referência ou descrição técnica, especificação, quantidade e unidade, local de entrega e prazo pretendido.</p>
+        <div class="supply-hero-actions"><a class="supply-hero-quote" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href="/source-ao/smart-rfq/?from=supply">Preparar pedido de cotação ↗</a></div>
+        <p class="supply-commercial-note">FORNECIMENTO SOB CONSULTA · A HMATIAS não mantém stock próprio. Preço, disponibilidade, origem, prazo e logística são confirmados para cada pedido. Documentos aplicáveis são identificados na proposta.</p>
+      </div>
+      <figure class="supply-premium-hero-image">
+        <picture><img src={diamondPhotoUrl} alt="Discos diamantados — fotografia oficial de referência fornecida pela SYNVOR Industrial" width="1200" height="900" loading="eager" fetchpriority="high" decoding="async"/></picture>
+        <figcaption>FOTOGRAFIA OFICIAL DE REFERÊNCIA · SYNVOR INDUSTRIAL</figcaption>
+      </figure>
+    </section>
+
+    <section class="supply-quick-rfq" id="quick-rfq" aria-labelledby="quick-rfq-heading">
+      <div class="supply-quick-rfq-shell">
+        <div class="supply-quick-rfq-heading">
+          <div>
+            <p class="supply-kicker">COTAÇÃO RÁPIDA · FORNECIMENTO SOB CONSULTA</p>
+            <h2 id="quick-rfq-heading">O que precisa de adquirir?</h2>
+          </div>
+          <p>Prepare o pedido com os dados essenciais. A cotação completa é estruturada no SOURCE AO.</p>
+        </div>
+        <form class="supply-quick-rfq-form" data-quick-rfq-form action="/source-ao/smart-rfq/" method="get">
+          <input type="hidden" name="from" value="supply" />
+          <div class="supply-quick-rfq-fields">
+
+            <div class="supply-quick-rfq-field supply-quick-rfq-category">
+              <label for="quick-rfq-category">Área de fornecimento *</label>
+              <select id="quick-rfq-category" name="category" required>
+                <option value="">Selecione a área</option>
+                <option value="construction">Materiais de construção e estruturas</option>
+                <option value="industrial-supply">Fornecimento industrial, EPI e consumíveis</option>
+                <option value="tools-equipment">Ferramentas e equipamentos</option>
+                <option value="diamond-tools">Ferramentas diamantadas</option>
+                <option value="hvac-electrical">Climatização e materiais eléctricos</option>
+                <option value="cleaning-facilities">Limpeza e facilities</option>
+                <option value="services-contractors">Serviços técnicos e empreiteiros</option>
+                <option value="measurement-instruments">Instrumentos de medição</option>
+                <option value="other">Outra necessidade / artigo não listado</option>
+              </select>
+            </div>
+            <div class="supply-quick-rfq-field supply-quick-rfq-item">
+              <label for="quick-rfq-item">Material, produto ou referência *</label>
+              <input id="quick-rfq-item" name="request" type="text" maxlength="200" required placeholder="Ex.: Perfis IPE 200" autocomplete="off" />
+            </div>
+            <div class="supply-quick-rfq-field">
+              <label for="quick-rfq-quantity">Quantidade *</label>
+              <input id="quick-rfq-quantity" name="quantity" type="number" min="0.000001" max="1000000000" step="any" inputmode="decimal" required placeholder="Ex.: 20" />
+            </div>
+            <div class="supply-quick-rfq-field">
+              <label for="quick-rfq-unit">Unidade *</label>
+              <select id="quick-rfq-unit" name="unit" required>
+                <option value="">Unidade</option>
+                <option value="un">Unidade</option>
+                <option value="caixa">Caixa</option>
+                <option value="rolo">Rolo</option>
+                <option value="par">Par</option>
+                <option value="kit">Kit</option>
+                <option value="m">Metro</option>
+                <option value="m²">m²</option>
+                <option value="m³">m³</option>
+                <option value="kg">kg</option>
+                <option value="L">Litro</option>
+                <option value="serviço">Serviço</option>
+              </select>
+            </div>
+            <div class="supply-quick-rfq-field supply-quick-rfq-location">
+              <label for="quick-rfq-location">Local de entrega *</label>
+              <input id="quick-rfq-location" name="location" type="text" maxlength="100" required placeholder="Província e município" value="Luanda" autocomplete="address-level2" />
+            </div>
+            <div class="supply-quick-rfq-actions">
+              <button class="supply-quick-rfq-submit" type="submit" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq">Preparar pedido <span aria-hidden="true">↗</span></button>
+              <button class="supply-quick-rfq-whatsapp" type="button" data-quick-rfq-whatsapp>WhatsApp</button>
+            </div>
+          </div>
+          <p class="supply-quick-rfq-note">Preço, disponibilidade, origem e prazo são confirmados após validação do pedido. O envio deste formulário não constitui uma compra.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="supply-credibility" aria-label="Compromissos do processo de fornecimento">
+      <div class="supply-credibility-item">
+        <span class="supply-credibility-index">01</span>
+        <div><h3>Pedido técnico estruturado</h3><p>Registamos referência, especificação, quantidade, unidade e destino para reduzir ambiguidades.</p></div>
+      </div>
+      <div class="supply-credibility-item">
+        <span class="supply-credibility-index">02</span>
+        <div><h3>Pesquisa orientada ao pedido</h3><p>Analisamos opções de fornecimento adequadas à especificação e às condições solicitadas.</p></div>
+      </div>
+      <div class="supply-credibility-item">
+        <span class="supply-credibility-index">03</span>
+        <div><h3>Condições confirmadas</h3><p>Preço, disponibilidade, origem, transporte, prazo e documentação são sujeitos a confirmação.</p></div>
+      </div>
+    </section>
+
+    <section class="supply-category-section" aria-labelledby="supply-categories-heading">
+      <div class="supply-section-heading">
+        <div><p class="supply-kicker">LINHAS EM DESTAQUE</p><h2 id="supply-categories-heading">Ferramentas diamantadas, perfis e chapas</h2></div>
+      </div>
+      <div class="supply-category-tiles">
+        <a class="supply-category-tile supply-category-tile-photo" href="#catalogo" data-category-shortcut="diamond-tools">
+          <img src={panteraPhotoUrl} alt="Disco diamantado Carbodiam PANTERA — fotografia oficial da gama" width="800" height="800" loading="lazy" decoding="async"/>
+          <span class="supply-tile-label"><b>Ferramentas diamantadas</b><small>Discos · coroas · corte · perfuração · desbaste</small></span>
+          <span class="supply-tile-arrow">↗</span>
+        </a>
+        <a class="supply-category-tile supply-category-tile-photo" href="#catalogo" data-supply-search="perfis">
+          <Picture src={profilesPhoto} alt="Perfis metálicos organizados junto a uma frente de construção" widths={[480,720,960,1120]} sizes="(max-width:700px) 100vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={90} loading="lazy" decoding="async"/>
+          <span class="supply-tile-label"><b>Tubos e perfis metálicos</b><small>Perfis · tubos · secções metálicas</small></span>
+          <span class="supply-tile-arrow">↗</span>
+        </a>
+        <a class="supply-category-tile supply-category-tile-photo" href={familyQuoteUrl("construction", "Chapas metálicas perfiladas para cobertura")}>
+          <Picture src={sheetsPhoto} alt="Chapas metálicas perfiladas empilhadas para aplicação em cobertura" widths={[480,720,960,1120]} sizes="(max-width:700px) 100vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={90} loading="lazy" decoding="async"/>
+          <span class="supply-tile-label"><b>Chapas metálicas perfiladas</b><small>Perfil · espessura · comprimento · acabamento</small><small>Preparar pedido técnico</small></span>
+          <span class="supply-tile-arrow">↗</span>
+        </a>
+        <a class="supply-category-tile supply-category-tile-photo" href="#catalogo" data-supply-search="estrutura metálica perfis">
+          <Picture src={logisticsPhoto} alt="Perfis metálicos transportados em viatura para mobilização numa obra" widths={[480,720,960,1120]} sizes="(max-width:700px) 100vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={90} loading="lazy" decoding="async"/>
+          <span class="supply-tile-label"><b>Estruturas e logística</b><small>Perfis metálicos · mobilização · transporte</small></span>
+          <span class="supply-tile-arrow">↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section class="supply-demand-shortcuts" aria-labelledby="supply-demand-heading">
+      <div>
+        <p class="supply-kicker">ACESSO AO CATÁLOGO</p>
+        <h2 id="supply-demand-heading">Pesquise diretamente por família de compra.</h2>
+      </div>
+      <div class="supply-demand-shortcut-links">
+        <a href="#catalogo" data-supply-search="EPI segurança profissional">EPI e segurança</a>
+        <a href="#catalogo" data-supply-search="fardamento uniformes profissionais">Fardamento e uniformes</a>
+        <a href="#catalogo" data-supply-search="tubos perfis metálicos">Tubos e perfis</a>
+        <a href="#catalogo" data-supply-search="climatização ar condicionado">Climatização</a>
+        <a href="/clean/">Produtos de limpeza e higiene</a>
+        <a href="#catalogo" data-supply-search="consumíveis industriais manutenção">Consumíveis industriais</a>
+        <a href="#catalogo" data-supply-search="ferramentas diamantadas">Ferramentas diamantadas</a>
+      </div>
+    </section>
+
+    <section class="supply-catalogue-section" id="catalogo" aria-labelledby="supply-catalogue-heading">
+      <div class="supply-section-heading supply-catalogue-heading">
+        <div><p class="supply-kicker">CATÁLOGO DE FORNECIMENTO</p><h2 id="supply-catalogue-heading">Encontre a referência ou família de que precisa.</h2><p class="supply-catalogue-explainer">O índice reúne artigos e famílias de fornecimento. As medidas, normas e referências exactas são confirmadas no pedido.</p></div>
+        <div class="supply-catalogue-count"><strong>{catalogue.items.length}</strong><span>entradas de catálogo</span></div>
+      </div>
+
+      <div class="supply-quote-cart" id="supplyQuoteCart" hidden>
+        <div class="supply-quote-cart-copy">
+          <p class="supply-kicker">LISTA DE COTAÇÃO</p>
+          <strong id="supplyQuoteCartCount" role="status" aria-live="polite">0 artigos selecionados</strong>
+          <p>Selecione referências no catálogo. No SOURCE AO indica a quantidade, unidade, especificação e prazo de cada artigo.</p>
+          <ul id="supplyQuoteCartItems"></ul>
+        </div>
+        <div class="supply-quote-cart-actions">
+          <a id="supplyQuotePrepare" class="supply-request-primary" href="/source-ao/smart-rfq/?from=supply">Continuar no Smart RFQ ↗</a>
+          <button id="supplyQuoteClear" type="button">Limpar lista</button>
+          <small>Até 20 artigos por pedido. A seleção não é enviada nem guardada nesta página.</small>
+        </div>
+      </div>
+
+      <div class="supply-catalogue-layout">
+        <aside class="supply-filter-rail" aria-label="Filtrar por categoria">
+          <p>FILTRAR POR FAMÍLIA</p>
+          <button type="button" class="is-active" data-category-filter="all" aria-pressed="true">Todas as famílias <span>{catalogue.items.length}</span></button>
+          {categories.map((category) => <button type="button" data-category-filter={category.id} aria-pressed="false">{category.name_pt}<span>{category.count}</span></button>)}
+          <div class="supply-filter-note"><b>Artigo não listado?</b><span>Indique descrição técnica, quantidade/unidade, local de entrega e prazo.</span><a href="/source-ao/smart-rfq/">Preparar cotação ↗</a></div>
+        </aside>
+        <div class="supply-products-area">
+          <div class="supply-results-toolbar"><p id="supplyResultsCount" role="status">Entradas em destaque</p></div>
+          <div class="supply-product-grid" id="supplyProductGrid">
+            {initialProducts.map((item) => {
+              return (
+                <article class={"supply-product-card " + (productVisuals[item.id] ? "supply-product-card--visual" : "supply-product-card--text")}>
+                  {productVisuals[item.id] && <div class="supply-product-visual"><img src={productVisuals[item.id].imageUrl} alt={productVisuals[item.id].imageAlt} style={"object-fit:" + productVisuals[item.id].imageFit} width="640" height="480" loading="lazy" decoding="async" /></div>}
+                  <div class="supply-product-info">
+                    <p class="supply-product-category">{categoryNames[item.category] || item.category}</p>
+                    <h3>{item.name_pt || item.name}</h3>
+                    {specificationPt[item.id] && <p class="supply-product-spec">{specificationPt[item.id]}</p>}
+                    {referenceOf(item) && <span class="supply-product-reference">REF. {referenceOf(item)}</span>}
+                    <div class="supply-product-actions">
+                    <a class="supply-product-cta" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href={quoteUrl(item)}>Pedir cotação <span>↗</span></a>
+                    <button class="supply-product-add" type="button" data-supply-add-item={item.id}>Adicionar à lista</button>
+                  </div>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+          <button class="supply-load-more" id="supplyLoadMore" type="button" hidden>Mostrar mais referências</button>
+          <div class="supply-empty-results" id="supplyEmptyResults" hidden>
+            <b>Não encontrámos este artigo.</b>
+            <span>Pesquise por modelo ou referência, ou envie a descrição técnica pelo Smart RFQ.</span>
+            <a href="/source-ao/smart-rfq/">Preparar cotação ↗</a>
+          </div>
+        </div>
+      </div>
+      <script type="application/json" id="supplyCatalogData" set:html={JSON.stringify(searchIndex)}></script>
+    </section>
+
+    <section class="supply-documents-section" aria-labelledby="supply-documents-heading">
+      <div class="supply-section-heading">
+        <div><p class="supply-kicker">CATÁLOGOS TÉCNICOS</p><h2 id="supply-documents-heading">Documentos para identificar artigos</h2></div>
+      </div>
+      <div class="supply-document-grid">
+        <article class="supply-document-card">
+          <div class="supply-document-cover supply-document-cover-photo"><img src={panteraPhotoUrl} alt="Disco diamantado Carbodiam PANTERA — fotografia oficial da gama publicada pela SYNVOR Industrial" width="800" height="800" loading="lazy" decoding="async"/><span class="supply-pdf-mark">PDF</span><span>HMATIAS · CATÁLOGO TÉCNICO</span><b>FERRAMENTAS<br/>DIAMANTADAS</b><small>REFERÊNCIAS · DIMENSÕES · APLICAÇÕES</small></div>
+          <div class="supply-document-info"><div><span>PDF · PORTUGUÊS · 2026</span><h3>Ferramentas diamantadas</h3></div><a data-analytics-event="catalogue_open" data-analytics-catalogue="diamond_tools" href="/catalogos/hmatias-ferramentas-diamantadas-2026.pdf" target="_blank" rel="noopener noreferrer">Consultar PDF ↗</a></div>
+        </article>
+        <article class="supply-document-card">
+          <div class="supply-document-cover supply-document-cover-pdf"><span class="supply-pdf-mark">PDF</span><span>CATÁLOGO DE PARCEIRO</span><b>EPI<br/> & FARDAMENTO</b><small>PROTECÇÃO · SEGURANÇA · VESTUÁRIO</small></div>
+          <div class="supply-document-info"><div><span>PDF · EPI</span><h3>EPI e fardamento</h3><a class="supply-document-route" href="/fornecimento-de-epi-e-fardamento/">Ver categorias e requisitos ↗</a></div><a data-analytics-event="catalogue_open" data-analytics-catalogue="ppe_workwear" href="/catalogos/ady-ferraz-catalogo-epi.pdf" target="_blank" rel="noopener noreferrer">Consultar PDF ↗</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="supply-request-strip">
+      <div><p class="supply-kicker">PEDIDO DE COTAÇÃO</p><h2>Vários artigos? Envie uma lista única.</h2><p>Selecione até 20 referências numa lista única. No Smart RFQ completa a quantidade, unidade, especificação técnica, destino, prazo e contacto de cada pedido.</p></div>
+      <div><a class="supply-request-primary" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href="/source-ao/smart-rfq/?from=supply">Preparar pedido de cotação ↗</a><a class="supply-request-secondary" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="whatsapp" href={whatsappSupply} target="_blank" rel="noopener noreferrer">Falar com a HMATIAS pelo WhatsApp</a></div>
+    </section>
+  </main>
+  <SiteFooter />
+</BaseLayout>
+
+<script>
+  import "../../scripts/supply-catalogue";
+</script>
