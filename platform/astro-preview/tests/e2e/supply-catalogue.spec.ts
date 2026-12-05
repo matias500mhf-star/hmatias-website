@@ -172,9 +172,12 @@ test.describe("HMATIAS Supply catalogue search", () => {
       const tile = page.locator(".supply-category-tile").filter({
         hasText: route.language === "en" ? "Profiled metal roofing sheets" : "Chapas metálicas perfiladas"
       });
-      await expect(tile).toHaveAttribute("href", /smart-rfq\/\?from=supply&category=construction&request=/);
-      await tile.click();
-      await expect(page).toHaveURL(new RegExp(route.quotationPath.replace(/[.*+?^${}()|[\]\\]/g, "\\  test("category filters and search can be combined", async ({ page }) => {")));
+      const tileHref = await tile.getAttribute("href");
+      expect(tileHref).toContain("smart-rfq/?from=supply&category=construction&request=");
+      await Promise.all([
+        page.waitForURL(url => url.pathname === route.quotationPath),
+        tile.click()
+      ]);
       await expect(page.locator(".rfq-item .item-category")).toHaveValue("construction");
       await expect(page.locator(".rfq-item .item-description")).toContainText(
         route.language === "en" ? "Profiled metal roofing sheets" : "Chapas metálicas perfiladas"
