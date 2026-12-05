@@ -147,11 +147,11 @@ test.describe("HMATIAS Supply catalogue search", () => {
       await expect(page.locator(".rfq-item")).toHaveCount(2);
       await expect(page.locator(".rfq-item").nth(0).locator(".item-category")).toHaveValue("diamond-tools");
       await expect(page.locator(".rfq-item").nth(0).locator(".item-product")).toHaveValue("item-carbodiam-pantera-115");
-      await expect(page.locator(".rfq-item").nth(0).locator(".item-description")).toContainText("PANTERA");
+      await expect(page.locator(".rfq-item").nth(0).locator(".item-description")).toHaveValue(/PANTERA/);
       await expect(page.locator(".rfq-item").nth(0).locator(".item-quantity")).toHaveValue("");
       await expect(page.locator(".rfq-item").nth(1).locator(".item-category")).toHaveValue("industrial-supply");
       await expect(page.locator(".rfq-item").nth(1).locator(".item-product")).toHaveValue("item-ppe-workplace-safety");
-      await expect(page.locator(".rfq-item").nth(1).locator(".item-description")).toContainText(/EPI|PPE/);
+      await expect(page.locator(".rfq-item").nth(1).locator(".item-description")).toHaveValue(/EPI|PPE/);
       await expect(page.locator(".rfq-item").nth(1).locator(".item-quantity")).toHaveValue("");
 
       // The multi-item request is completed with customer-confirmed values.
