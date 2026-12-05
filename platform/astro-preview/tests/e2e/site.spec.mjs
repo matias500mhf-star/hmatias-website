@@ -94,7 +94,7 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     expect(featuredImageAlts.some((alt) => /Carbodiam INCISOR/i.test(alt))).toBe(true);
     await expect(page.locator(".supply-product-card").first()).toBeVisible();
     await expect(page.locator(".supply-hero-quote")).toHaveAttribute("href", "/source-ao/smart-rfq/?from=supply");
-    await expect(page.locator(".supply-request-primary")).toHaveAttribute("href", "/source-ao/smart-rfq/?from=supply");
+    await expect(page.locator(".supply-request-strip .supply-request-primary")).toHaveAttribute("href", "/source-ao/smart-rfq/?from=supply");
     await expect(page.locator(".supply-product-cta").first()).toHaveAttribute("href", /from=supply&item=/);
     const roofingTile = page.locator(".supply-category-tile").filter({ hasText: "Chapas metálicas perfiladas" });
     const roofingRequest = new URL(await roofingTile.getAttribute("href"));
@@ -288,7 +288,7 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
       if (route === "/supply/") {
         await expect(page.locator(".supply-hero-quote"))
           .toHaveAttribute("href", "/source-ao/smart-rfq/?from=supply");
-        await expect(page.locator(".supply-request-primary"))
+        await expect(page.locator(".supply-request-strip .supply-request-primary"))
           .toHaveAttribute("href", "/source-ao/smart-rfq/?from=supply");
       }
       if (route === "/source-ao/smart-rfq/") {
