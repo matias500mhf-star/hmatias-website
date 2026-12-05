@@ -11,12 +11,10 @@ const facilitiesWhatsapp = company.whatsappUri + "?text=" + encodeURIComponent(
 
 import heroPhoto from "../../../../../images/catalogue/caixilharia-vidro-fumado.webp";
 import roofMaintenance from "../../../../../images/catalogue/cobertura-metalica-substituicao.webp";
-import interiorStair from "../../../../../images/catalogue/facilities-interior-stair-finishing.webp";
 import embeddedServices from "../../../../../images/catalogue/instalacoes-embutidas-construcao.webp";
 
 const evidence = [
   { category: "COBERTURAS · MANUTENÇÃO", title: "Intervenção em cobertura metálica", description: "Chapas perfiladas novas junto a chapas existentes numa cobertura em intervenção.", image: roofMaintenance, alt: "Chapas perfiladas novas junto a chapas existentes numa cobertura em intervenção" },
-  { category: "INTERIORES · ACABAMENTOS", title: "Circulação e acabamento interior", description: "Registo de escada em betão e pavimento cerâmico durante trabalhos de acabamento interior.", image: interiorStair, alt: "Escada em betão e pavimento cerâmico numa zona interior durante trabalhos de acabamento" },
   { category: "INSTALAÇÕES · CONSTRUÇÃO", title: "Instalações técnicas embutidas", description: "Pontos técnicos e tubagens integrados numa fase de construção interior.", image: embeddedServices, alt: "Pontos de instalação técnica e tubagens embutidas numa parede em construção" },
 ];
 ---
@@ -121,7 +119,7 @@ const evidence = [
           <div class="section-kicker">03 / ELEMENTOS DE REFERÊNCIA</div>
           <h2 id="pages-facilities-index-section-4-heading">Manutenção e acabamento<br /><em>nas instalações.</em></h2>
         </div>
-        <p>O arquivo fotográfico apresenta uma intervenção em cobertura metálica, uma zona interior com trabalhos de acabamento e pontos de instalação técnica. As legendas limitam-se aos elementos visíveis.</p>
+        <p>O arquivo fotográfico apresenta duas referências visuais verificadas: uma intervenção em cobertura metálica e pontos de instalação técnica. As legendas limitam-se aos elementos visíveis.</p>
       </div>
 
       <div class="construction-work-grid facilities-work-grid">
@@ -131,9 +129,9 @@ const evidence = [
               <Picture
                 src={work.image}
                 alt={work.alt}
-                widths={work.image === interiorStair ? [480, 720, 900] : [480, 720, 960, 1120]}
+                widths={[480, 720, 960, 1120]}
                 sizes="(max-width: 650px) 100vw, 50vw"
-                formats={work.image === interiorStair ? ["webp"] : ["avif", "webp"]} fallbackFormat="jpg"
+                formats={["avif", "webp"]} fallbackFormat="jpg"
                 quality={88} decoding="async" loading="lazy" />
             </figure>
             <div class="construction-work-caption">
