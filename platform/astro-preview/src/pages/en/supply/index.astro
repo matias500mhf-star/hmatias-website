@@ -68,8 +68,12 @@ const searchIndex = catalogue.items.map((item) => ({
 }));
 const categoryNames = Object.fromEntries(categories.map((category) => [category.id, category.name_en]));
 const referenceOf = (item: SupplyProduct) => item.name?.match(/Ref\.?\s*([A-Za-z0-9./-]+)/i)?.[1] || "";
+const familyQuoteUrl = (category: string, request: string) => {
+  const params = new URLSearchParams({ from: "supply", category, request });
+  return "/en/source-ao/smart-rfq/?" + params.toString();
+};
 const quoteUrl = (item: SupplyProduct) => {
-  const params = new URLSearchParams({from:"supply",item:item.id,category:item.category,request:item.name});
+  const params = new URLSearchParams({from:"supply",item:item.id,category:item.category,request:item.name,specification:specificationEn[item.id]||item.specification||""});
   return "/en/source-ao/smart-rfq/?" + params.toString();
 };
 const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Hello HMATIAS. I would like to request a supply quotation. Please find the reference, quantity, delivery location and required timing:");
@@ -201,7 +205,7 @@ const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponen
           <span class="supply-tile-label"><b>Pipes and metal profiles</b><small>Profiles · pipes · metal sections</small></span>
           <span class="supply-tile-arrow">↗</span>
         </a>
-        <a class="supply-category-tile supply-category-tile-photo" href={roofingSheetsWhatsApp} target="_blank" rel="noopener noreferrer">
+        <a class="supply-category-tile supply-category-tile-photo" href={familyQuoteUrl("construction", "Profiled metal roofing sheets for roofing application")}>
           <Picture src={sheetsPhoto} alt="Profiled metal sheets stacked for roofing applications" widths={[480,720,960,1120]} sizes="(max-width:700px) 100vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={90} loading="lazy" decoding="async"/>
           <span class="supply-tile-label"><b>Profiled metal roofing sheets</b><small>Profile · thickness · length · finish</small><small>Request a WhatsApp quotation</small></span>
           <span class="supply-tile-arrow">↗</span>
