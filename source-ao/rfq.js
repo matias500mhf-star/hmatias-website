@@ -85,6 +85,7 @@ function addItem(initial={}){
   if(rows().length>=MAX_ITEMS)return;
   const id=++rowNumber;
   const row=document.createElement('article');row.className='rfq-item';row.dataset.row=String(id);
+  row.dataset.catalogItemId=typeof initial.catalog_item_id==='string'?initial.catalog_item_id:'';
   row.innerHTML=`<div class="item-heading"><h2></h2><button class="item-remove" type="button" aria-label="${copy('Remover artigo','Remove item')}">${copy('Remover','Remove')}</button></div><div class="field-grid">
     <label>${copy('Categoria *','Category *')}<select class="item-category" required aria-label="${copy('Categoria do artigo','Item category')}"></select></label>
     <label>${copy('Família de fornecimento','Supply family')}<select class="item-product" aria-label="${copy('Família de fornecimento','Supply family')}"></select></label>
@@ -289,9 +290,33 @@ function updateCatalogNotice(){
     copy('As famílias de fornecimento não estão disponíveis neste momento. Pode descrever o artigo exato e selecionar a categoria manualmente.','Supply families are temporarily unavailable. Describe the exact item and choose the category manually.');
 }
 
+function presetCatalogItems(){
+  const raw=params.get('items');
+  if(!raw)return [];
+  try{
+    const parsed=JSON.parse(raw);
+    if(!Array.isArray(parsed)||!parsed.length||parsed.length>MAX_ITEMS)return [];
+    const prepared=parsed.map(item=>{
+      if(!item||typeof item!=='object'||Array.isArray(item))return null;
+      const id=typeof item.catalog_item_id==='string'?item.catalog_item_id:'';
+      const category=typeof item.category==='string'&&Object.hasOwn(CATEGORY_LABELS,item.category)?item.category:'';
+      if(!/^[a-z0-9-]{1,100}$/i.test(id)||!category)return null;
+      return {catalog_item_id:id,category,description:'',quantity:'',unit:'un',specification:''};
+    });
+    return prepared.every(Boolean)&&new Set(prepared.map(item=>item.catalog_item_id)).size===prepared.length?prepared:[];
+  }catch{
+    return [];
+  }
+}
+const presetItems=presetCatalogItems();
 staticLanguage();
 renderFields();
-addItem({category:params.get('category'),description:(params.get('request')||'').slice(0,200),quantity:/^\d+(\.\d+)?$/.test(params.get('quantity')||'')?params.get('quantity'):'',specification:(params.get('specification')||'').slice(0,600),unit:UNITS.includes(params.get('unit'))?params.get('unit'):'un'});
+if(presetItems.length){
+  presetItems.forEach(addItem);
+}else{
+  addItem({category:params.get('category'),description:(params.get('request')||'').slice(0,200),quantity:/^\d+(\.\d+)?$/.test(params.get('quantity')||'')?params.get('quantity'):'',specification:(params.get('specification')||'').slice(0,600),unit:UNITS.includes(params.get('unit'))?params.get('unit'):'un'});
+  if(params.has('items'))$('#catalogStatus').textContent=copy('A lista recebida não é válida. Seleccione novamente os artigos no catálogo.','The received item list is invalid. Please select the items again from the catalogue.');
+}
 $('#rfqLocation').value=(params.get('location')||'Luanda').slice(0,100);
 if(params.get('alternatives')==='no')$('#rfqAlternatives').value='no';
 if(params.get('urgency')==='urgent')$('#rfqUrgency').value='urgent';
@@ -333,21 +358,22 @@ if(catalogLoaded){
       .map(alias=>({item,alias:normalize(alias)}))
   ).filter(match=>match.alias.length>=3 && query.includes(' '+match.alias+' '))
     .sort((a,b)=>b.alias.length-a.alias.length)[0]?.item;
-  const matched=catalog.items.find(item=>item.id===params.get('item')&&!PUBLIC_EXCLUDED_CATALOG_ITEMS.has(item.id))||inferred;
   const first=rows()[0];
-  const firstCategory=first?.querySelector('.item-category');
-  if(matched && firstCategory && !firstCategory.value){
-    firstCategory.value=matched.category;
-  }
-  rows().forEach(row=>{
+  rows().forEach((row,index)=>{
+    const requestedId=row.dataset.catalogItemId||(index===0?params.get('item')||'':'');
+    const exact=requestedId?catalog.items.find(item=>item.id===requestedId&&!PUBLIC_EXCLUDED_CATALOG_ITEMS.has(item.id)):null;
+    const matched=exact||(index===0?inferred:null);
+    const category=row.querySelector('.item-category');
     const selected=row.querySelector('.item-product');
-    const formerSelection=selected.value;
-    row.querySelector('.item-category').dispatchEvent(new Event('change'));
-    if(formerSelection)selected.value=formerSelection;
-    if(row===first && matched && row.querySelector('.item-category').value===matched.category){
+    const selectedCategory=matched?.category||category.value;
+    if(selectedCategory!==category.value)category.value=selectedCategory;
+    category.dispatchEvent(new Event('change'));
+    if(matched){
       selected.value=matched.id;
-      const desc=row.querySelector('.item-description');
-      if(!desc.value.trim())desc.value=itemLabel(matched,en);
+      const description=row.querySelector('.item-description');
+      if(!description.value.trim())description.value=itemLabel(matched,en);
+    }else if(requestedId){
+      row.querySelector('.item-description').value=copy('Referência não encontrada no catálogo público. Descreva o artigo para prosseguir.','Reference not found in the public catalogue. Describe the item to continue.');
     }
   });
   summary();
