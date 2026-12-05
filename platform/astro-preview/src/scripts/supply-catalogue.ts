@@ -18,6 +18,11 @@ if (root) {
   const copy = english
     ? {
         request: "Request a quote ↗",
+        add: "Add to request list",
+        added: "Added to list",
+        remove: "Remove",
+        selected: "items selected",
+        maxReached: "The request list is limited to 20 items.",
         results: "result(s) found",
         featured: "featured first",
         more: "Show",
@@ -26,6 +31,11 @@ if (root) {
       }
     : {
         request: "Pedir cotação ↗",
+        add: "Adicionar à lista",
+        added: "Adicionado",
+        remove: "Remover",
+        selected: "artigos seleccionados",
+        maxReached: "A lista de cotação permite até 20 artigos.",
         results: "resultado(s) encontrado(s)",
         featured: "em destaque",
         more: "Mostrar mais",
@@ -59,6 +69,12 @@ if (root) {
     ])
   );
   const rfqPath = root.dataset.rfqPath || (english ? "/en/source-ao/smart-rfq/" : "/source-ao/smart-rfq/");
+  const quoteCart = root.querySelector<HTMLDivElement>("#supplyQuoteCart");
+  const quoteCartCount = root.querySelector<HTMLElement>("#supplyQuoteCartCount");
+  const quoteCartItems = root.querySelector<HTMLUListElement>("#supplyQuoteCartItems");
+  const quotePrepare = root.querySelector<HTMLAnchorElement>("#supplyQuotePrepare");
+  const quoteClear = root.querySelector<HTMLButtonElement>("#supplyQuoteClear");
+  const selectedItems: SupplySearchItem[] = [];
   let activeCategory = "all";
   let visibleLimit = 6;
 
@@ -96,8 +112,6 @@ if (root) {
       item: item.id,
       category: item.category,
       request: english ? item.name : (item.name_pt || item.name),
-      quantity: "1",
-      unit: "un"
     });
     return rfqPath + "?" + params.toString();
   }
@@ -149,9 +163,14 @@ if (root) {
       info.append(makeElement("span", "supply-product-reference", "REF. " + reference));
     }
 
+    const actions = makeElement("div", "supply-product-actions", "");
     const link = makeElement("a", "supply-product-cta", copy.request);
     link.href = quoteHref(item);
-    info.append(link);
+    const add = makeElement("button", "supply-product-add", copy.add);
+    add.type = "button";
+    add.dataset.supplyAddItem = item.id;
+    actions.append(link, add);
+    info.append(actions);
     card.append(info);
     return card;
   }
@@ -189,7 +208,70 @@ if (root) {
     loadMoreButton.textContent = visibleItems.length < allResults.length
       ? copy.more + " " + Math.min(24, allResults.length - visibleItems.length) + " " + copy.moreTail
       : copy.noMore;
+    renderQuoteCart();
   }
+
+  function buildMultiItemRfqHref(): string {
+    const items = selectedItems.map(item => ({ catalog_item_id: item.id, category: item.category }));
+    const params = new URLSearchParams({ from: "supply", items: JSON.stringify(items) });
+    return rfqPath + "?" + params.toString();
+  }
+
+  function renderQuoteCart(): void {
+    if (!quoteCart || !quoteCartCount || !quoteCartItems || !quotePrepare) return;
+    quoteCart.hidden = selectedItems.length === 0;
+    quoteCartCount.textContent = selectedItems.length + " / 20 " + copy.selected;
+    quoteCartItems.replaceChildren();
+
+    selectedItems.forEach(item => {
+      const li = document.createElement("li");
+      const name = makeElement("span", "", displayName(item));
+      const remove = makeElement("button", "supply-quote-remove", copy.remove);
+      remove.type = "button";
+      remove.dataset.removeSupplyItem = item.id;
+      remove.setAttribute("aria-label", copy.remove + " " + displayName(item));
+      li.append(name, remove);
+      quoteCartItems.append(li);
+    });
+
+    quotePrepare.href = buildMultiItemRfqHref();
+    productGrid?.querySelectorAll<HTMLButtonElement>("[data-supply-add-item]").forEach(button => {
+      const selected = selectedItems.some(item => item.id === button.dataset.supplyAddItem);
+      button.disabled = selected || selectedItems.length >= 20;
+      button.textContent = selected ? copy.added : copy.add;
+      button.setAttribute("aria-pressed", selected ? "true" : "false");
+    });
+  }
+
+  productGrid?.addEventListener("click", event => {
+    if (!(event.target instanceof Element)) return;
+    const button = event.target.closest<HTMLButtonElement>("[data-supply-add-item]");
+    if (!button) return;
+    const id = button.dataset.supplyAddItem || "";
+    const item = publicItems.find(candidate => candidate.id === id);
+    if (!item || selectedItems.some(candidate => candidate.id === id)) return;
+    if (selectedItems.length >= 20) {
+      if (quoteCartCount) quoteCartCount.textContent = copy.maxReached;
+      return;
+    }
+    selectedItems.push(item);
+    renderQuoteCart();
+  });
+
+  quoteCartItems?.addEventListener("click", event => {
+    if (!(event.target instanceof Element)) return;
+    const button = event.target.closest<HTMLButtonElement>("[data-remove-supply-item]");
+    if (!button) return;
+    const id = button.dataset.removeSupplyItem || "";
+    const index = selectedItems.findIndex(item => item.id === id);
+    if (index >= 0) selectedItems.splice(index, 1);
+    renderQuoteCart();
+  });
+
+  quoteClear?.addEventListener("click", () => {
+    selectedItems.splice(0, selectedItems.length);
+    renderQuoteCart();
+  });
 
   searchInput?.addEventListener("input", () => {
     visibleLimit = 24;
@@ -255,9 +337,23 @@ if (root) {
     const quantity = String(values.get("quantity") || "").trim();
     const unit = String(values.get("unit") || "").trim();
     const location = String(values.get("location") || "").trim();
+    const category = String(values.get("category") || "");
+    const categoryLabels: Record<string, [string, string]> = {
+      construction: ["Materiais de construção e estruturas", "Construction materials and structures"],
+      "industrial-supply": ["Fornecimento industrial, EPI e consumíveis", "Industrial supply, PPE and consumables"],
+      "tools-equipment": ["Ferramentas e equipamentos", "Tools and equipment"],
+      "diamond-tools": ["Ferramentas diamantadas", "Diamond tools"],
+      "hvac-electrical": ["Climatização e materiais eléctricos", "HVAC and electrical materials"],
+      "cleaning-facilities": ["Limpeza e facilities", "Cleaning and facilities"],
+      "services-contractors": ["Serviços técnicos e empreiteiros", "Technical services and contractors"],
+      "measurement-instruments": ["Instrumentos de medição", "Measurement instruments"],
+      other: ["Outra necessidade / artigo não listado", "Other requirement / unlisted item"]
+    };
+    const categoryLabel = categoryLabels[category]?.[english ? 1 : 0] || category;
     const message = english
       ? [
           "Hello HMATIAS. I would like to request a supply quotation.",
+          `Supply area: ${categoryLabel}`,
           `Material / reference: ${item}`,
           `Quantity: ${quantity} ${unit}`,
           `Delivery location: ${location}`,
@@ -265,6 +361,7 @@ if (root) {
         ].join("\n")
       : [
           "Olá HMATIAS. Pretendo solicitar uma cotação de fornecimento.",
+          `Área de fornecimento: ${categoryLabel}`,
           `Material / referência: ${item}`,
           `Quantidade: ${quantity} ${unit}`,
           `Local de entrega: ${location}`,
