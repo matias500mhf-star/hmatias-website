@@ -60,6 +60,52 @@ test.describe("HMATIAS Supply catalogue search", () => {
     });
   }
 
+  for (const route of routes) {
+    test(`quick quotation bar passes request details to Smart RFQ in ${route.language}`, async ({ page }) => {
+      await page.goto(route.path);
+      await page.locator("#quick-rfq-item").fill("Perfis IPE 200");
+      await page.locator("#quick-rfq-quantity").fill("20");
+      await page.locator("#quick-rfq-unit").selectOption("un");
+      await page.locator("#quick-rfq-location").fill("Viana, Luanda");
+
+      await Promise.all([
+        page.waitForURL(url => url.pathname === route.quotationPath),
+        page.locator("[data-quick-rfq-form] button[type=submit]").click()
+      ]);
+
+      const destination = new URL(page.url());
+      expect(destination.searchParams.get("from")).toBe("supply");
+      expect(destination.searchParams.get("request")).toBe("Perfis IPE 200");
+      expect(destination.searchParams.get("quantity")).toBe("20");
+      expect(destination.searchParams.get("unit")).toBe("un");
+      expect(destination.searchParams.get("location")).toBe("Viana, Luanda");
+
+      await expect(page.locator(".item-description").first()).toHaveValue("Perfis IPE 200");
+      await expect(page.locator(".item-quantity").first()).toHaveValue("20");
+      await expect(page.locator(".item-unit").first()).toHaveValue("un");
+      await expect(page.locator("#rfqLocation")).toHaveValue("Viana, Luanda");
+    });
+
+    test(`WhatsApp handoff includes the completed request in ${route.language}`, async ({ page }) => {
+      await page.goto(route.path);
+      await page.locator("#quick-rfq-item").fill("Chapas perfiladas");
+      await page.locator("#quick-rfq-quantity").fill("50");
+      await page.locator("#quick-rfq-unit").selectOption("m²");
+      await page.locator("#quick-rfq-location").fill("Benguela, Lobito");
+
+      const popupPromise = page.waitForEvent("popup");
+      await page.locator("[data-quick-rfq-whatsapp]").click();
+      const popup = await popupPromise;
+      const whatsappUrl = new URL(popup.url());
+      expect(whatsappUrl.hostname).toBe("wa.me");
+      const message = whatsappUrl.searchParams.get("text") || "";
+      expect(message).toContain("Chapas perfiladas");
+      expect(message).toContain("50 m²");
+      expect(message).toContain("Benguela, Lobito");
+      await popup.close();
+    });
+  }
+
   test("product search ignores accents and punctuation", async ({ page }) => {
     await page.goto("/supply/");
     await page.locator("#supplySearchInput").fill("ferramentas perfuracao");
