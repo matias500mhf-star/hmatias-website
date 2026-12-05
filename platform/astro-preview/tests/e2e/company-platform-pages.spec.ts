@@ -126,7 +126,24 @@ test.describe("HMATIAS company and platform pages", () => {
     expect(profileHeadingLayout.leftDelta).toBeLessThanOrEqual(1);
     expect(profileHeadingLayout.verticalGap).toBeGreaterThanOrEqual(8);
     await expect(page.locator(".profile-list > div")).toHaveCount(6);
-    await expect(page.locator(".profile-list")).toContainText("Prestação de serviços, coordenação de projectos");
+    const registeredProfile = page.locator(".profile-list");
+    for (const fact of [
+      "Denominação",
+      "HMATIAS - PRESTAÇÃO DE SERVIÇOS, (SU), LDA",
+      "Constituição",
+      "2023",
+      "NIF",
+      "5001578065",
+      "Registo Comercial",
+      "24.094-23",
+      "Sede",
+      "Viana, Bairro 1 de Maio",
+      "Áreas de actividade",
+      "Construção e Remodelação",
+      "Business Services",
+    ]) {
+      await expect(registeredProfile).toContainText(fact);
+    }
     await expect(page.locator(".about-purpose")).toBeVisible();
     await expect(page.locator(".ceo-message")).toBeVisible();
     await expect(page.locator(".purpose-card")).toHaveCount(2);
@@ -192,7 +209,24 @@ test.describe("HMATIAS company and platform pages", () => {
     expect(profileHeadingLayout.leftDelta).toBeLessThanOrEqual(1);
     expect(profileHeadingLayout.verticalGap).toBeGreaterThanOrEqual(8);
     await expect(page.locator(".profile-list > div")).toHaveCount(6);
-    await expect(page.locator(".profile-list")).toContainText("Service delivery, project coordination");
+    const registeredProfile = page.locator(".profile-list");
+    for (const fact of [
+      "Legal name",
+      "HMATIAS - PRESTAÇÃO DE SERVIÇOS, (SU), LDA",
+      "Established",
+      "2023",
+      "Tax ID",
+      "5001578065",
+      "Commercial registration",
+      "24.094-23",
+      "Registered address",
+      "Viana, Bairro 1 de Maio",
+      "Business areas",
+      "Supply and Procurement",
+      "Business Services",
+    ]) {
+      await expect(registeredProfile).toContainText(fact);
+    }
     await expect(page.locator(".about-purpose")).toBeVisible();
     await expect(page.locator(".purpose-card")).toHaveCount(2);
     await expect(page.locator(".purpose-card").filter({ hasText: "MISSION" }))
