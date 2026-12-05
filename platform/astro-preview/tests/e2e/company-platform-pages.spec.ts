@@ -470,6 +470,8 @@ test.describe("HMATIAS company and platform pages", () => {
       const productQuote = diamondProduct.getByRole("link", { name: /Pedir cotação|Request a quote/ });
       await expect(productQuote).toHaveAttribute("href", /smart-rfq\/\?from=supply&item=item-diamond-tools/);
       await expect(page.locator(".supply-category-tile")).toHaveCount(4);
+      const roofingTile = page.locator(".supply-category-tile").filter({ hasText: item.route === "/supply/" ? "Chapas metálicas perfiladas" : "Profiled metal roofing sheets" });
+      await expect(roofingTile).toHaveAttribute("href", /smart-rfq\\/\\?from=supply&category=construction&request=/);
       await expect(page.locator(".supply-category-tile").filter({ hasText: item.categoryLabel })).toBeVisible();
       await expect(page.locator(".supply-source-bridge, .supply-process-section")).toHaveCount(0);
       await expect(page.locator(".supply-product-visual")).toHaveCount(4);
