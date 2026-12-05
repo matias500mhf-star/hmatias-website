@@ -82,7 +82,7 @@ const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponen
   lang="en"
 >
   <SiteHeader />
-  <main class="supply-premium" data-language="en" data-rfq-path="/en/source-ao/smart-rfq/">
+  <main class="supply-premium" data-language="en" data-rfq-path="/en/source-ao/smart-rfq/" data-whatsapp-base={company.whatsappUri}>
     <section class="supply-premium-hero" aria-labelledby="supply-main-heading">
       <div class="supply-premium-hero-copy">
         <nav class="supply-breadcrumb" aria-label="Breadcrumb"><a href="/en/">Home</a><span>/</span><span>Supply</span></nav>
@@ -103,6 +103,72 @@ const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponen
         <picture><img src={diamondPhotoUrl} alt="Diamond discs — official reference photograph provided by SYNVOR Industrial" width="1200" height="900" loading="eager" fetchpriority="high" decoding="async"/></picture>
         <figcaption>OFFICIAL REFERENCE PHOTO · SYNVOR INDUSTRIAL</figcaption>
       </figure>
+    </section>
+
+    <section class="supply-quick-rfq" id="quick-rfq" aria-labelledby="quick-rfq-heading">
+      <div class="supply-quick-rfq-shell">
+        <div class="supply-quick-rfq-heading">
+          <div>
+            <p class="supply-kicker">QUICK QUOTE · REQUEST-BASED SUPPLY</p>
+            <h2 id="quick-rfq-heading">What do you need to source?</h2>
+          </div>
+          <p>Prepare your request with the essential details. The full quotation is structured in SOURCE AO.</p>
+        </div>
+        <form class="supply-quick-rfq-form" data-quick-rfq-form action="/en/source-ao/smart-rfq/" method="get">
+          <input type="hidden" name="from" value="supply" />
+          <div class="supply-quick-rfq-fields">
+            <div class="supply-quick-rfq-field supply-quick-rfq-item">
+              <label for="quick-rfq-item">Material, product or reference *</label>
+              <input id="quick-rfq-item" name="request" type="text" maxlength="200" required placeholder="E.g. IPE 200 steel profiles" autocomplete="off" />
+            </div>
+            <div class="supply-quick-rfq-field">
+              <label for="quick-rfq-quantity">Quantity *</label>
+              <input id="quick-rfq-quantity" name="quantity" type="number" min="0.000001" max="1000000000" step="any" inputmode="decimal" required placeholder="E.g. 20" />
+            </div>
+            <div class="supply-quick-rfq-field">
+              <label for="quick-rfq-unit">Unit *</label>
+              <select id="quick-rfq-unit" name="unit" required>
+                <option value="">Select unit</option>
+                <option value="un">Unit</option>
+                <option value="caixa">Box</option>
+                <option value="rolo">Roll</option>
+                <option value="par">Pair</option>
+                <option value="kit">Kit</option>
+                <option value="m">Metre</option>
+                <option value="m²">m²</option>
+                <option value="m³">m³</option>
+                <option value="kg">kg</option>
+                <option value="L">Litre</option>
+                <option value="serviço">Service</option>
+              </select>
+            </div>
+            <div class="supply-quick-rfq-field supply-quick-rfq-location">
+              <label for="quick-rfq-location">Delivery location *</label>
+              <input id="quick-rfq-location" name="location" type="text" maxlength="100" required placeholder="Province and municipality" value="Luanda" autocomplete="address-level2" />
+            </div>
+            <div class="supply-quick-rfq-actions">
+              <button class="supply-quick-rfq-submit" type="submit" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq">Prepare request <span aria-hidden="true">↗</span></button>
+              <button class="supply-quick-rfq-whatsapp" type="button" data-quick-rfq-whatsapp>WhatsApp</button>
+            </div>
+          </div>
+          <p class="supply-quick-rfq-note">Price, availability, origin and lead time are confirmed after request review. Submitting a request is not a purchase.</p>
+        </form>
+      </div>
+    </section>
+
+    <section class="supply-credibility" aria-label="Supply process commitments">
+      <div class="supply-credibility-item">
+        <span class="supply-credibility-index">01</span>
+        <div><h3>Structured technical request</h3><p>We capture the reference, specification, quantity, unit and destination to reduce ambiguity.</p></div>
+      </div>
+      <div class="supply-credibility-item">
+        <span class="supply-credibility-index">02</span>
+        <div><h3>Request-led sourcing</h3><p>We assess supply options against the specification and the requested conditions.</p></div>
+      </div>
+      <div class="supply-credibility-item">
+        <span class="supply-credibility-index">03</span>
+        <div><h3>Conditions confirmed</h3><p>Price, availability, origin, transport, lead time and documentation are subject to confirmation.</p></div>
+      </div>
     </section>
 
     <section class="supply-category-section" aria-labelledby="supply-categories-heading">
