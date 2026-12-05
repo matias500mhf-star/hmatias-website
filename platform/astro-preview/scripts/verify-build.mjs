@@ -510,13 +510,14 @@ assert.ok(poultryProjectPt, "Third poultry house project entry must be present i
 assert.ok(poultryProjectPt.includes("Construção da 3.ª Nave"), "Poultry project Portuguese title is missing");
 assert.match(poultryProjectPt, /10 de Setembro de 2024/, "Poultry project Portuguese date is missing");
 assert.match(poultryProjectPt, /não representa a conclusão da nave/i, "Poultry project must not claim completion");
-const poultryAssetMatch = poultryProjectPt.match(/_astro\/(avicultura-nave-03-vista-implantacao[^"\s]*\.webp)/);
-assert.ok(poultryAssetMatch, "Optimized WebP poultry project image must be referenced from the Portuguese entry");
-const poultryProjectImage = join(outDir, "_astro", poultryAssetMatch[1]);
-assert.ok(existsSync(poultryProjectImage), "Optimized poultry project photo must be emitted in Astro's hashed asset directory");
+const poultryAssetPath = "/images/works/avicultura-nave-03-vista-implantacao.webp";
+assert.ok(poultryProjectPt.includes(`src="${poultryAssetPath}"`), "Validated public WebP poultry project image must be referenced from the Portuguese entry");
+const poultryProjectImage = join(outDir, "images", "works", "avicultura-nave-03-vista-implantacao.webp");
+assert.ok(existsSync(poultryProjectImage), "Reconstructed poultry project photo must be emitted to the public works assets");
 const poultryImageBytes = readFileSync(poultryProjectImage);
 assert.equal(poultryImageBytes.subarray(0, 4).toString("ascii"), "RIFF", "Poultry project photo must be a valid WebP file");
 assert.equal(poultryImageBytes.subarray(8, 12).toString("ascii"), "WEBP", "Poultry project photo must use WebP encoding");
+assert.equal(poultryImageBytes.readUInt32LE(4) + 8, poultryImageBytes.length, "Poultry project WebP RIFF length must match the complete file");
 assert.equal((worksCatalogueHtml.match(/<article class="works-catalogue-card"/g) || []).length, 12, "The complete 12-record catalogue must be present");
 const catalogueImgCount = (worksCatalogueHtml.match(/<img\b/g) || []).length;
 const catalogueImgWithAltCount = (worksCatalogueHtml.match(/<img\b[^>]*\balt=/g) || []).length;
