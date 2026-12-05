@@ -98,7 +98,7 @@ test.describe("HMATIAS Supply catalogue search", () => {
       await page.locator("#quick-rfq-unit").selectOption("m²");
       await page.locator("#quick-rfq-location").fill("Benguela, Lobito");
 
-      const popupPromise = page.waitForEvent("popup");
+      const popupPromise = page.context().waitForEvent("page");
       await page.locator("[data-quick-rfq-whatsapp]").click();
       const popup = await popupPromise;
       const whatsappUrl = new URL(popup.url());
