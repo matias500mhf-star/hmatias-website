@@ -77,12 +77,17 @@ const searchIndex = catalogue.items.map((item) => ({
 }));
 const categoryNames = Object.fromEntries(categories.map((category) => [category.id, category.name_pt]));
 const referenceOf = (item: SupplyProduct) => item.name_pt?.match(/Ref\.?\s*([A-Za-z0-9./-]+)/i)?.[1] || "";
+const familyQuoteUrl = (category: string, request: string) => {
+  const params = new URLSearchParams({ from: "supply", category, request });
+  return "/source-ao/smart-rfq/?" + params.toString();
+};
 const quoteUrl = (item: SupplyProduct) => {
   const params = new URLSearchParams({
     from: "supply",
     item: item.id,
     category: item.category,
     request: item.name_pt || item.name,
+    specification: specificationPt[item.id] || item.specification || ""
   });
   return "/source-ao/smart-rfq/?" + params.toString();
 };
@@ -214,7 +219,7 @@ const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponen
           <span class="supply-tile-label"><b>Tubos e perfis metálicos</b><small>Perfis · tubos · secções metálicas</small></span>
           <span class="supply-tile-arrow">↗</span>
         </a>
-        <a class="supply-category-tile supply-category-tile-photo" href={roofingSheetsWhatsApp} target="_blank" rel="noopener noreferrer">
+        <a class="supply-category-tile supply-category-tile-photo" href={familyQuoteUrl("construction", "Chapas metálicas perfiladas para cobertura")}>
           <Picture src={sheetsPhoto} alt="Chapas metálicas perfiladas empilhadas para aplicação em cobertura" widths={[480,720,960,1120]} sizes="(max-width:700px) 100vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={90} loading="lazy" decoding="async"/>
           <span class="supply-tile-label"><b>Chapas metálicas perfiladas</b><small>Perfil · espessura · comprimento · acabamento</small><small>Solicitar cotação pelo WhatsApp</small></span>
           <span class="supply-tile-arrow">↗</span>
