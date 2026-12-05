@@ -461,7 +461,8 @@ test.describe("HMATIAS company and platform pages", () => {
     for (const item of cases) {
       await page.goto(item.route);
       await expect(page.locator("#supplyQuoteCart")).toBeHidden();
-      await expect(page.locator(".supply-demand-shortcuts a")).toHaveCount(6);
+      await expect(page.locator(".supply-demand-shortcuts a")).toHaveCount(7);
+      await expect(page.locator(".supply-demand-shortcuts a").filter({ hasText: item.route === "/supply/" ? "Produtos de limpeza e higiene" : "Cleaning and hygiene products" })).toHaveAttribute("href", item.route === "/supply/" ? "/clean/" : "/en/clean/");
       await expect(page.locator(".supply-product-add").first()).toBeVisible();
       const productGrid = page.locator(".supply-product-grid");
       const diamondProduct = productGrid.locator(".supply-product-card").filter({ hasText: item.productName }).first();
