@@ -364,7 +364,6 @@ if(catalogLoaded){
       .map(alias=>({item,alias:normalize(alias)}))
   ).filter(match=>match.alias.length>=3 && query.includes(' '+match.alias+' '))
     .sort((a,b)=>b.alias.length-a.alias.length)[0]?.item;
-  const first=rows()[0];
   rows().forEach((row,index)=>{
     const requestedId=row.dataset.catalogItemId||(index===0?params.get('item')||'':'');
     const exact=requestedId?catalog.items.find(item=>item.id===requestedId&&!PUBLIC_EXCLUDED_CATALOG_ITEMS.has(item.id)):null;
