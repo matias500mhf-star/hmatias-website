@@ -255,14 +255,14 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Olá
       <div class="supply-quote-cart" id="supplyQuoteCart" hidden>
         <div class="supply-quote-cart-copy">
           <p class="supply-kicker">LISTA DE COTAÇÃO</p>
-          <strong id="supplyQuoteCartCount" role="status" aria-live="polite">0 artigos seleccionados</strong>
-          <p>Seleccione referências no catálogo. No SOURCE AO indica a quantidade, unidade, especificação e prazo de cada artigo.</p>
+          <strong id="supplyQuoteCartCount" role="status" aria-live="polite">0 artigos selecionados</strong>
+          <p>Selecione referências no catálogo. No SOURCE AO indica a quantidade, unidade, especificação e prazo de cada artigo.</p>
           <ul id="supplyQuoteCartItems"></ul>
         </div>
         <div class="supply-quote-cart-actions">
           <a id="supplyQuotePrepare" class="supply-request-primary" href="/source-ao/smart-rfq/?from=supply">Continuar no Smart RFQ ↗</a>
           <button id="supplyQuoteClear" type="button">Limpar lista</button>
-          <small>Até 20 artigos por pedido. A selecção não é enviada nem guardada nesta página.</small>
+          <small>Até 20 artigos por pedido. A seleção não é enviada nem guardada nesta página.</small>
         </div>
       </div>
 
@@ -322,7 +322,7 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Olá
     </section>
 
     <section class="supply-request-strip">
-      <div><p class="supply-kicker">PEDIDO DE COTAÇÃO</p><h2>Vários artigos? Envie uma lista única.</h2><p>Seleccione até 20 referências numa lista única. No Smart RFQ completa a quantidade, unidade, especificação técnica, destino, prazo e contacto de cada pedido.</p></div>
+      <div><p class="supply-kicker">PEDIDO DE COTAÇÃO</p><h2>Vários artigos? Envie uma lista única.</h2><p>Selecione até 20 referências numa lista única. No Smart RFQ completa a quantidade, unidade, especificação técnica, destino, prazo e contacto de cada pedido.</p></div>
       <div><a class="supply-request-primary" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href="/source-ao/smart-rfq/?from=supply">Preparar pedido de cotação ↗</a><a class="supply-request-secondary" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="whatsapp" href={whatsappSupply} target="_blank" rel="noopener noreferrer">Falar com a HMATIAS pelo WhatsApp</a></div>
     </section>
   </main>
