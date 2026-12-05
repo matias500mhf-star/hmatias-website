@@ -248,8 +248,8 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Olá
 
     <section class="supply-catalogue-section" id="catalogo" aria-labelledby="supply-catalogue-heading">
       <div class="supply-section-heading supply-catalogue-heading">
-        <div><p class="supply-kicker">PESQUISA DE REFERÊNCIAS</p><h2 id="supply-catalogue-heading">Consulte o índice e peça uma cotação.</h2></div>
-        <div class="supply-catalogue-count"><strong>{catalogue.items.length}</strong><span>referências no índice</span></div>
+        <div><p class="supply-kicker">CATÁLOGO DE FORNECIMENTO</p><h2 id="supply-catalogue-heading">Encontre a referência ou família de que precisa.</h2><p class="supply-catalogue-explainer">O índice reúne artigos e famílias de fornecimento. As medidas, normas e referências exactas são confirmadas no pedido.</p></div>
+        <div class="supply-catalogue-count"><strong>{catalogue.items.length}</strong><span>entradas de catálogo</span></div>
       </div>
 
       <div class="supply-quote-cart" id="supplyQuoteCart" hidden>
@@ -274,7 +274,7 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Olá
           <div class="supply-filter-note"><b>Artigo não listado?</b><span>Indique descrição técnica, quantidade/unidade, local de entrega e prazo.</span><a href="/source-ao/smart-rfq/">Preparar cotação ↗</a></div>
         </aside>
         <div class="supply-products-area">
-          <div class="supply-results-toolbar"><p id="supplyResultsCount" role="status">Referências em destaque</p></div>
+          <div class="supply-results-toolbar"><p id="supplyResultsCount" role="status">Entradas em destaque</p></div>
           <div class="supply-product-grid" id="supplyProductGrid">
             {initialProducts.map((item) => {
               return (
