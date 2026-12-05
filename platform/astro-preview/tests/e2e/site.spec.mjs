@@ -47,7 +47,8 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.getByRole("heading", { name: "Limpeza e conservação" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Apoio operacional", exact: true })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Coberturas e estruturas" })).toBeVisible();
-    await expect(page.locator(".facilities-work-card img")).toHaveCount(3);
+    await expect(page.locator(".facilities-work-card")).toHaveCount(2);
+    await expect(page.locator(".facilities-work-card img")).toHaveCount(2);
     await expect(page.locator("#intervencoes")).toContainText(/arquivo fotográfico/i);
     await expect(page.locator("#intervencoes")).not.toContainText(/realizados pela HMATIAS|registos de trabalhos HMATIAS/i);
     const facilitiesWhatsApp = new URL(await page.locator(".construction-request-actions a[href^='https://wa.me/']").getAttribute("href"));
