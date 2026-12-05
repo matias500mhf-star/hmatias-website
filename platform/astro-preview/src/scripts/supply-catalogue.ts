@@ -239,7 +239,7 @@ if (root) {
       quoteCartItems.append(li);
     });
 
-    quotePrepare.href = buildMultiItemRfqHref();
+    quotePrepare.href = selectedItems.length ? buildMultiItemRfqHref() : rfqPath + "?from=supply";
     productGrid?.querySelectorAll<HTMLButtonElement>("[data-supply-add-item]").forEach(button => {
       const selected = selectedItems.some(item => item.id === button.dataset.supplyAddItem);
       button.disabled = selected || selectedItems.length >= 20;
@@ -297,7 +297,7 @@ if (root) {
         candidate.classList.toggle("is-active", candidate === button);
         candidate.setAttribute("aria-pressed", candidate === button ? "true" : "false");
       });
-      visibleLimit = 24;
+      visibleLimit = 6;
       renderProducts();
     });
   });
