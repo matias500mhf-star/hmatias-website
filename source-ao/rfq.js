@@ -357,28 +357,17 @@ try{
 }
 
 if(catalogLoaded){
-  const normalize=text=>String(text||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
-  const query=' '+normalize(params.get('request'))+' ';
-  const inferred=catalog.items.flatMap(item=>
-    [item.name,item.name_pt,...(item.aliases||[])].filter(Boolean).filter(()=>!PUBLIC_EXCLUDED_CATALOG_ITEMS.has(item.id))
-      .map(alias=>({item,alias:normalize(alias)}))
-  ).filter(match=>match.alias.length>=3 && query.includes(' '+match.alias+' '))
-    .sort((a,b)=>b.alias.length-a.alias.length)[0]?.item;
   rows().forEach((row,index)=>{
     const requestedId=row.dataset.catalogItemId||(index===0?params.get('item')||'':'');
-    const exact=requestedId?catalog.items.find(item=>item.id===requestedId&&!PUBLIC_EXCLUDED_CATALOG_ITEMS.has(item.id)):null;
-    const matched=exact||(index===0?inferred:null);
+    const matched=requestedId?catalog.items.find(item=>item.id===requestedId&&!PUBLIC_EXCLUDED_CATALOG_ITEMS.has(item.id)):null;
     const category=row.querySelector('.item-category');
     const selected=row.querySelector('.item-product');
-    const selectedCategory=matched?.category||category.value;
-    if(selectedCategory!==category.value)category.value=selectedCategory;
-    category.dispatchEvent(new Event('change'));
     if(matched){
+      if(category.value!==matched.category)category.value=matched.category;
+      category.dispatchEvent(new Event('change'));
       selected.value=matched.id;
       const description=row.querySelector('.item-description');
       if(!description.value.trim())description.value=itemLabel(matched,en);
-      const specification=row.querySelector('.item-specification');
-      if(!specification.value.trim()&&typeof matched.specification==='string')specification.value=matched.specification.slice(0,600);
     }else if(requestedId){
       row.querySelector('.item-description').value=copy('Referência não encontrada no catálogo público. Descreva o artigo para prosseguir.','Reference not found in the public catalogue. Describe the item to continue.');
     }
