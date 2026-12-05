@@ -378,6 +378,8 @@ if(catalogLoaded){
       selected.value=matched.id;
       const description=row.querySelector('.item-description');
       if(!description.value.trim())description.value=itemLabel(matched,en);
+      const specification=row.querySelector('.item-specification');
+      if(!specification.value.trim()&&typeof matched.specification==='string')specification.value=matched.specification.slice(0,600);
     }else if(requestedId){
       row.querySelector('.item-description').value=copy('Referência não encontrada no catálogo público. Descreva o artigo para prosseguir.','Reference not found in the public catalogue. Describe the item to continue.');
     }
