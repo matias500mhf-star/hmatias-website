@@ -276,7 +276,7 @@ if (root) {
       whatsapp.searchParams.set("text", message);
       window.open(whatsapp.toString(), "_blank", "noopener,noreferrer");
       if (window.hmatiasAnalytics?.track) {
-        window.hmatiasAnalytics.track("quote_cta_click", { service_name: "supply", method: "whatsapp" });
+        window.hmatiasAnalytics.track("rfq_handoff", { service_name: "supply", method: "whatsapp" });
       }
     } catch {
       // The form remains usable through the Smart RFQ submit action if the WhatsApp URI is invalid.
