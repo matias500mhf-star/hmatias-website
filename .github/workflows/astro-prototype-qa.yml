@@ -99,6 +99,7 @@ jobs:
           retention-days: 14
           include-hidden-files: true
       - name: Upload generated dependency lockfile
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: hmatias-astro-lockfile
@@ -106,9 +107,7 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-      # Keep the security gate, but run it after build and QA so reports are still produced.
-      # Current blocker: GHSA-fc5q-39xc-vjpf affects picomatch 2.3.2/4.0.7; no patched
-      # npm release is currently published. This step remains a hard failure until resolved.
+      # Keep the dependency security gate active even when a preceding QA stage fails.
       - name: Check dependency security
         if: always()
         run: npm audit --audit-level=high
