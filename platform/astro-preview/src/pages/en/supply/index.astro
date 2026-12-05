@@ -3,7 +3,6 @@ import { Picture } from "astro:assets";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import SiteHeader from "../../../components/SiteHeader.astro";
 import SiteFooter from "../../../components/SiteFooter.astro";
-import SupplyRequestChecklist from "../../../components/react/SupplyRequestChecklist";
 import { company } from "../../../data/site";
 import publicCatalog from "../../../../../../source-ao/data/public-catalog.json";
 import profilesPhoto from "../../../../../../images/catalogue/perfis-metalicos-estrutura.webp";
@@ -70,7 +69,7 @@ const searchIndex = catalogue.items.map((item) => ({
 const categoryNames = Object.fromEntries(categories.map((category) => [category.id, category.name_en]));
 const referenceOf = (item: SupplyProduct) => item.name?.match(/Ref\.?\s*([A-Za-z0-9./-]+)/i)?.[1] || "";
 const quoteUrl = (item: SupplyProduct) => {
-  const params = new URLSearchParams({from:"supply",item:item.id,category:item.category,request:item.name,quantity:"1",unit:"un"});
+  const params = new URLSearchParams({from:"supply",item:item.id,category:item.category,request:item.name});
   return "/en/source-ao/smart-rfq/?" + params.toString();
 };
 const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Hello HMATIAS. I would like to request a supply quotation. Please find the reference, quantity, delivery location and required timing:");
@@ -117,6 +116,22 @@ const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponen
         <form class="supply-quick-rfq-form" data-quick-rfq-form action="/en/source-ao/smart-rfq/" method="get">
           <input type="hidden" name="from" value="supply" />
           <div class="supply-quick-rfq-fields">
+
+            <div class="supply-quick-rfq-field supply-quick-rfq-category">
+              <label for="quick-rfq-category">Supply area *</label>
+              <select id="quick-rfq-category" name="category" required>
+                <option value="">Select an area</option>
+                <option value="construction">Construction materials and structures</option>
+                <option value="industrial-supply">Industrial supply, PPE and consumables</option>
+                <option value="tools-equipment">Tools and equipment</option>
+                <option value="diamond-tools">Diamond tools</option>
+                <option value="hvac-electrical">HVAC and electrical materials</option>
+                <option value="cleaning-facilities">Cleaning and facilities</option>
+                <option value="services-contractors">Technical services and contractors</option>
+                <option value="measurement-instruments">Measurement instruments</option>
+                <option value="other">Other requirement / unlisted item</option>
+              </select>
+            </div>
             <div class="supply-quick-rfq-field supply-quick-rfq-item">
               <label for="quick-rfq-item">Material, product or reference *</label>
               <input id="quick-rfq-item" name="request" type="text" maxlength="200" required placeholder="E.g. IPE 200 steel profiles" autocomplete="off" />
@@ -199,8 +214,38 @@ const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponen
 </div>
     </section>
 
+    <section class="supply-demand-shortcuts" aria-labelledby="supply-demand-heading">
+      <div>
+        <p class="supply-kicker">CATALOGUE ACCESS</p>
+        <h2 id="supply-demand-heading">Search directly by purchasing family.</h2>
+      </div>
+      <div class="supply-demand-shortcut-links">
+        <a href="#catalogue" data-supply-search="PPE workplace safety">PPE and safety</a>
+        <a href="#catalogue" data-supply-search="workwear uniforms">Workwear and uniforms</a>
+        <a href="#catalogue" data-supply-search="pipes metal profiles">Pipes and profiles</a>
+        <a href="#catalogue" data-supply-search="HVAC air conditioning">HVAC</a>
+        <a href="#catalogue" data-supply-search="industrial maintenance consumables">Industrial consumables</a>
+        <a href="#catalogue" data-supply-search="diamond tools">Diamond tools</a>
+      </div>
+    </section>
+
     <section class="supply-catalogue-section" id="catalogue" aria-labelledby="supply-catalogue-heading">
       <div class="supply-section-heading supply-catalogue-heading"><div><p class="supply-kicker">REFERENCE SEARCH</p><h2 id="supply-catalogue-heading">Search the index and request a quotation.</h2></div><div class="supply-catalogue-count"><strong>{catalogue.items.length}</strong><span>references in the index</span></div></div>
+
+      <div class="supply-quote-cart" id="supplyQuoteCart" hidden>
+        <div class="supply-quote-cart-copy">
+          <p class="supply-kicker">QUOTATION LIST</p>
+          <strong id="supplyQuoteCartCount" role="status" aria-live="polite">0 items selected</strong>
+          <p>Select references from the catalogue. In SOURCE AO, add each item's quantity, unit, specification and required date.</p>
+          <ul id="supplyQuoteCartItems"></ul>
+        </div>
+        <div class="supply-quote-cart-actions">
+          <a id="supplyQuotePrepare" class="supply-request-primary" href="/en/source-ao/smart-rfq/?from=supply">Continue to Smart RFQ ↗</a>
+          <button id="supplyQuoteClear" type="button">Clear list</button>
+          <small>Up to 20 items per request. This selection is not sent or stored on this page.</small>
+        </div>
+      </div>
+
       <div class="supply-catalogue-layout">
         <aside class="supply-filter-rail" aria-label="Filter by category">
           <p>FILTER BY FAMILY</p>
@@ -220,7 +265,10 @@ const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponen
                     <h3>{item.name}</h3>
                     {(specificationEn[item.id] || item.specification) && <p class="supply-product-spec">{specificationEn[item.id] || item.specification}</p>}
                     {referenceOf(item) && <span class="supply-product-reference">REF. {referenceOf(item)}</span>}
+                    <div class="supply-product-actions">
                     <a class="supply-product-cta" href={quoteUrl(item)}>Request a quote <span>↗</span></a>
+                    <button class="supply-product-add" type="button" data-supply-add-item={item.id}>Add to list</button>
+                  </div>
                   </div>
                 </article>
               );
@@ -232,8 +280,6 @@ const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponen
       </div>
       <script type="application/json" id="supplyCatalogData" set:html={JSON.stringify(searchIndex)}></script>
     </section>
-
-    <SupplyRequestChecklist client:visible language="en" rfqHref="/en/source-ao/smart-rfq/?from=supply" />
 
     <section class="supply-documents-section" aria-labelledby="supply-documents-heading">
       <div class="supply-section-heading">
@@ -252,7 +298,7 @@ const roofingSheetsWhatsApp = company.whatsappUri + "?text=" + encodeURIComponen
     </section>
 
     <section class="supply-request-strip">
-      <div><p class="supply-kicker">QUOTATION REQUEST</p><h2>Several items? Send one clear list.</h2><p>Group references, quantities, delivery locations and target dates in one request.</p></div>
+      <div><p class="supply-kicker">QUOTATION REQUEST</p><h2>Several items? Send one clear list.</h2><p>Select up to 20 references in one list. In Smart RFQ, complete each item's quantity, unit, technical specification, destination, required date and contact details.</p></div>
       <div><a class="supply-request-primary" href="/en/source-ao/smart-rfq/?from=supply">Prepare a quotation request ↗</a><a class="supply-request-secondary" href={whatsappSupply} target="_blank" rel="noopener noreferrer">Contact HMATIAS on WhatsApp</a></div>
     </section>
   </main>
