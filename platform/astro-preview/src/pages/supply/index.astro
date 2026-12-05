@@ -32,6 +32,7 @@ const categories = catalogue.taxonomy.map((category) => ({
 })).filter((category) => category.count > 0);
 const featuredIds = ["item-disc-family-carbodiam-pantera", "item-disc-family-carbodiam-incisor", "item-pipes-profiles", "item-diamond-tools"];
 const specificationPt: Record<string, string> = {
+  "item-carbodiam-pantera-115": "Referência publicada do fabricante: Carbodiam PANTERA DIA 115 mm, ref. 9193. Os dados técnicos publicados indicam Ø115 mm, normalmente utilizado em rebarbadora. A ficha desta versão não especifica o diâmetro do furo. Confirmar material e aplicação, compatibilidade da máquina, interface de fixação, operação a húmido ou a seco, quantidade, disponibilidade e entrega antes da cotação.",
   "item-disc-family-carbodiam-pantera": "A gama publicada inclui a família Carbodiam PANTERA, com diâmetros entre Ø115 e Ø400 mm e 11 versões de fábrica. A referência representa uma família de modelos, não um único artigo. Antes da cotação, confirmar o diâmetro, o furo ou interface, a aplicação, a máquina e a referência exacta. A ficha não pressupõe stock nem preço disponíveis.",
   "item-disc-family-carbodiam-incisor": "A gama publicada inclui a família Carbodiam INCISOR, com diâmetros entre Ø125 e Ø400 mm e 9 versões de fábrica. A referência representa uma família de modelos, não um único artigo. Antes da cotação, confirmar o diâmetro, o furo ou interface, a aplicação, a máquina e a referência exacta. A ficha não pressupõe stock nem preço disponíveis.",
   "item-pipes-profiles": "Família geral de tubos e perfis metálicos. Confirmar tipo de perfil, material, secção ou diâmetro, espessura, comprimento, acabamento e disponibilidade antes da cotação.",
@@ -87,7 +88,7 @@ const quoteUrl = (item: SupplyProduct) => {
     item: item.id,
     category: item.category,
     request: item.name_pt || item.name,
-    specification: specificationPt[item.id] || item.specification || ""
+    specification: specificationPt[item.id] || ""
   });
   return "/source-ao/smart-rfq/?" + params.toString();
 };
