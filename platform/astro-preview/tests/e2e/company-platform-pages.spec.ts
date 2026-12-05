@@ -147,18 +147,12 @@ test.describe("HMATIAS company and platform pages", () => {
     await expect(page.locator(".about-purpose")).toBeVisible();
     const processCards = page.locator(".about-purpose .purpose-card");
     await expect(processCards).toHaveCount(4);
-    for (const detail of [
-      "PEDIDO",
-      "Levantamento da necessidade",
-      "ÂMBITO",
-      "Definição do trabalho",
-      "PROPOSTA",
-      "Condições antes do compromisso",
-      "EXECUÇÃO",
-      "Mobilização e acompanhamento",
-    ]) {
-      await expect(processCards).toContainText(detail);
-    }
+    await expect(processCards).toContainText([
+      /PEDIDO[\s\S]*Levantamento da necessidade/,
+      /ÂMBITO[\s\S]*Definição do trabalho/,
+      /PROPOSTA[\s\S]*Condições antes do compromisso/,
+      /EXECUÇÃO[\s\S]*Mobilização e acompanhamento/,
+    ]);
 
     await page.setViewportSize({ width: 390, height: 844 });
     const aboutTitleSize = await page.locator(".about-intro h1").evaluate((element) => parseFloat(getComputedStyle(element).fontSize));
@@ -234,18 +228,12 @@ test.describe("HMATIAS company and platform pages", () => {
     await expect(page.locator(".about-purpose")).toBeVisible();
     const processCards = page.locator(".about-purpose .purpose-card");
     await expect(processCards).toHaveCount(4);
-    for (const detail of [
-      "REQUEST",
-      "Understand the requirement",
-      "SCOPE",
-      "Define the work",
-      "PROPOSAL",
-      "Agree terms before commitment",
-      "DELIVERY",
-      "Mobilise and follow through",
-    ]) {
-      await expect(processCards).toContainText(detail);
-    }
+    await expect(processCards).toContainText([
+      /REQUEST[\s\S]*Understand the requirement/,
+      /SCOPE[\s\S]*Define the work/,
+      /PROPOSAL[\s\S]*Agree terms before commitment/,
+      /DELIVERY[\s\S]*Mobilise and follow through/,
+    ]);
 
     await page.setViewportSize({ width: 390, height: 844 });
     const aboutTitleSize = await page.locator(".about-intro h1").evaluate((element) => parseFloat(getComputedStyle(element).fontSize));
