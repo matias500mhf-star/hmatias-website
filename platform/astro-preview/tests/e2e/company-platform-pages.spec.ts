@@ -105,7 +105,7 @@ test.describe("HMATIAS company and platform pages", () => {
     }
   });
 
-  test("company page presents its registered identity and four service areas", async ({ page }) => {
+  test("company page presents its registered identity and service-delivery process", async ({ page }) => {
     await page.goto("/empresa/");
     await expect(page.locator(".about-intro h1")).toContainText(/Construção, manutenção/);
     await expect(page.locator(".about-lead").first()).toContainText("HMATIAS - PRESTAÇÃO DE SERVIÇOS, (SU), LDA");
@@ -145,15 +145,19 @@ test.describe("HMATIAS company and platform pages", () => {
       await expect(registeredProfile).toContainText(fact);
     }
     await expect(page.locator(".about-purpose")).toBeVisible();
-    await expect(page.locator(".ceo-message")).toBeVisible();
-    await expect(page.locator(".purpose-card")).toHaveCount(2);
-    await expect(page.locator(".purpose-card").filter({ hasText: "MISSÃO" }))
-      .toContainText("Compreender cada solicitação, definir o seu âmbito e organizar uma resposta adequada");
-    await expect(page.locator(".purpose-card").filter({ hasText: "VISÃO" }))
-      .toContainText("Consolidar a presença no mercado angolano");
-    await expect(page.locator(".values-list li")).toHaveCount(4);
-    for (const value of ["Integridade", "Responsabilidade", "Rigor", "Cooperação"]) {
-      await expect(page.locator(".values-list")).toContainText(value);
+    const processCards = page.locator(".about-purpose .purpose-card");
+    await expect(processCards).toHaveCount(4);
+    for (const detail of [
+      "PEDIDO",
+      "Levantamento da necessidade",
+      "ÂMBITO",
+      "Definição do trabalho",
+      "PROPOSTA",
+      "Condições antes do compromisso",
+      "EXECUÇÃO",
+      "Mobilização e acompanhamento",
+    ]) {
+      await expect(processCards).toContainText(detail);
     }
 
     await page.setViewportSize({ width: 390, height: 844 });
@@ -187,7 +191,7 @@ test.describe("HMATIAS company and platform pages", () => {
     ]);
   });
 
-  test("English About page presents the current company profile, mission, vision and values", async ({ page }) => {
+  test("English About page presents the current registered identity and service-delivery process", async ({ page }) => {
     await page.goto("/en/about/");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(page.locator(".about-intro h1")).toContainText(/Construction, maintenance/);
@@ -228,14 +232,19 @@ test.describe("HMATIAS company and platform pages", () => {
       await expect(registeredProfile).toContainText(fact);
     }
     await expect(page.locator(".about-purpose")).toBeVisible();
-    await expect(page.locator(".purpose-card")).toHaveCount(2);
-    await expect(page.locator(".purpose-card").filter({ hasText: "MISSION" }))
-      .toContainText("Understand each request, define its scope and organise an appropriate response");
-    await expect(page.locator(".purpose-card").filter({ hasText: "VISION" }))
-      .toContainText("Strengthen our position in the Angolan market");
-    await expect(page.locator(".values-list li")).toHaveCount(4);
-    for (const value of ["Integrity", "Responsibility", "Rigour", "Cooperation"]) {
-      await expect(page.locator(".values-list")).toContainText(value);
+    const processCards = page.locator(".about-purpose .purpose-card");
+    await expect(processCards).toHaveCount(4);
+    for (const detail of [
+      "REQUEST",
+      "Understand the requirement",
+      "SCOPE",
+      "Define the work",
+      "PROPOSAL",
+      "Agree terms before commitment",
+      "DELIVERY",
+      "Mobilise and follow through",
+    ]) {
+      await expect(processCards).toContainText(detail);
     }
 
     await page.setViewportSize({ width: 390, height: 844 });
