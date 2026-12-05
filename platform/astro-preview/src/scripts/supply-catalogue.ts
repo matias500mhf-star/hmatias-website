@@ -212,7 +212,12 @@ if (root) {
   }
 
   function buildMultiItemRfqHref(): string {
-    const items = selectedItems.map(item => ({ catalog_item_id: item.id, category: item.category }));
+    const items = selectedItems.map(item => ({
+      catalog_item_id: item.id,
+      category: item.category,
+      description: displayName(item).slice(0, 200),
+      specification: String(item.specification || "").slice(0, 600)
+    }));
     const params = new URLSearchParams({ from: "supply", items: JSON.stringify(items) });
     return rfqPath + "?" + params.toString();
   }
