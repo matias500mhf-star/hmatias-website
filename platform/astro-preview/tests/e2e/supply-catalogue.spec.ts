@@ -137,8 +137,8 @@ test.describe("HMATIAS Supply catalogue search", () => {
         { catalog_item_id: "item-carbodiam-pantera-115", category: "diamond-tools" },
         { catalog_item_id: "item-ppe-workplace-safety", category: "industrial-supply" }
       ]);
-      expect(items[0].description).toContain("PANTERA");
-      expect(items[1].description).toMatch(/EPI|PPE/);
+      expect(items).toHaveLength(2);
+      expect(items.every((item: Record<string, unknown>) => Object.keys(item).sort().join(",") === "catalog_item_id,category")).toBe(true);
 
       await Promise.all([
         page.waitForURL(url => url.pathname === route.quotationPath),
@@ -153,6 +153,40 @@ test.describe("HMATIAS Supply catalogue search", () => {
       await expect(page.locator(".rfq-item").nth(1).locator(".item-product")).toHaveValue("item-ppe-workplace-safety");
       await expect(page.locator(".rfq-item").nth(1).locator(".item-description")).toContainText(/EPI|PPE/);
       await expect(page.locator(".rfq-item").nth(1).locator(".item-quantity")).toHaveValue("");
+
+      // The multi-item request is completed with customer-confirmed values.
+      await page.locator(".rfq-item").nth(0).locator(".item-quantity").fill("20");
+      await page.locator(".rfq-item").nth(0).locator(".item-unit").selectOption("un");
+      await page.locator(".rfq-item").nth(0).locator(".item-specification").fill("Ø115 mm; confirmar furo e aplicação.");
+      await page.locator(".rfq-item").nth(1).locator(".item-quantity").fill("250");
+      await page.locator(".rfq-item").nth(1).locator(".item-unit").selectOption("par");
+      await page.locator(".rfq-item").nth(1).locator(".item-specification").fill("Tamanhos e classe de protecção a confirmar.");
+
+      await page.locator("#rfqNext").click();
+      await page.locator("#rfqLocation").fill("Viana, Luanda");
+      await page.locator("#rfqNext").click();
+      await page.locator("#rfqName").fill("Contacto de teste HMATIAS");
+      await page.locator("#rfqContact").fill("+244 948 806 673");
+      await page.locator("#rfqConsent").check();
+
+      const registrationRequests: string[] = [];
+      page.on("request", request => {
+        const url = new URL(request.url());
+        if (request.method() === "POST" && url.pathname === "/api/sourcing-requests") registrationRequests.push(request.url());
+      });
+      await page.locator("#rfqSubmit").click();
+
+      const result = page.locator("#rfqResult");
+      await expect(result).toBeVisible();
+      await expect(result).toContainText(/não foi registado nem guardado|has not been registered or stored/i);
+      const message = await result.locator("textarea").inputValue();
+      expect(message).toContain("20 un");
+      expect(message).toContain("250 par");
+      expect(message).toContain("Viana, Luanda");
+      expect(message).toContain("Contacto de teste HMATIAS");
+      expect(registrationRequests).toEqual([]);
+      const whatsappLink = result.getByRole("link", { name: /Abrir WhatsApp com o pedido|Open WhatsApp with the request/ });
+      await expect(whatsappLink).toHaveAttribute("href", /^https:\/\/wa\.me\/244948806673\?text=/);
     });
   }
 
