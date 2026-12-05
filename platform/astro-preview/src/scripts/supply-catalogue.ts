@@ -35,7 +35,7 @@ if (root) {
         add: "Adicionar à lista",
         added: "Adicionado",
         remove: "Remover",
-        selected: "artigos seleccionados",
+        selected: "artigos selecionados",
         maxReached: "A lista de cotação permite até 20 artigos.",
         resultsSingular: "entrada de catálogo encontrada",
         resultsPlural: "entradas de catálogo encontradas",
