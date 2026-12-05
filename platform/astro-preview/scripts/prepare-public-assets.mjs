@@ -14,7 +14,6 @@ const poultryPhotoParts = [
   "avicultura-nave-03-vista-implantacao.webp.b64.part-01",
   "avicultura-nave-03-vista-implantacao.webp.b64.part-02"
 ];
-const publicWorkPhotos = resolve(scriptDir, "../public/images/works");
 const repositoryRoot = resolve(scriptDir, "../../../");
 const requiredAssistantAssets = ["assistant.css", "assistant-api-bridge.js", "assistant.js", "assistant-knowledge.js"];
 const requiredCatalogues = ["hmatias-ferramentas-diamantadas-2026.pdf", "hmatias-diamond-tools-2026.pdf"];
@@ -53,7 +52,6 @@ for (const filename of requiredPhotos) {
   cpSync(source, resolve(publicCataloguePhotos, filename));
 }
 
-mkdirSync(publicWorkPhotos, { recursive: true });
 const poultryBase64 = poultryPhotoParts.map((filename) => {
   const source = resolve(repositoryPhotos, filename);
   if (!existsSync(source)) throw new Error("Poultry project photo source part is missing: " + filename);
@@ -69,7 +67,10 @@ if (poultryBytes.length < 1000 || poultryBytes.subarray(0, 4).toString("ascii") 
 if (poultryBytes.readUInt32LE(4) + 8 !== poultryBytes.length) {
   throw new Error("Poultry project photo WebP RIFF length does not match the complete source file.");
 }
-writeFileSync(resolve(publicWorkPhotos, "avicultura-nave-03-vista-implantacao.webp"), poultryBytes);
+const originalPoultryPhoto = readFileSync(resolve(repositoryPhotos, "avicultura-nave-03-vista-implantacao.webp"));
+if (!poultryBytes.equals(originalPoultryPhoto)) {
+  throw new Error("Poultry project photo parts do not match the original source image.");
+}
 
 for (const filename of requiredAssistantAssets) {
   const source = resolve(repositoryRoot, filename);
@@ -84,4 +85,4 @@ for (const filename of requiredCatalogues) {
   const generated = resolve(publicCatalogues, filename);
   if (!existsSync(generated)) throw new Error(`Generated HMATIAS catalogue is missing: ${filename}`);
 }
-console.log(`Prepared ${requiredFonts.length} licensed font assets, ${requiredPhotos.length} authentic HMATIAS project photos, one poultry-project photo, ${requiredAssistantAssets.length} assistant assets and ${requiredCatalogues.length} generated HMATIAS supply catalogues.`);
+console.log(`Prepared ${requiredFonts.length} licensed font assets, ${requiredPhotos.length} authentic HMATIAS project photos, verified one poultry-project source photo, ${requiredAssistantAssets.length} assistant assets and ${requiredCatalogues.length} generated HMATIAS supply catalogues.`);
