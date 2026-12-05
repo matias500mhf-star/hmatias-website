@@ -66,6 +66,9 @@ const poultryBytes = Buffer.from(poultryBase64, "base64");
 if (poultryBytes.length < 1000 || poultryBytes.subarray(0, 4).toString("ascii") !== "RIFF" || poultryBytes.subarray(8, 12).toString("ascii") !== "WEBP") {
   throw new Error("Poultry project photo did not decode to a valid WebP image.");
 }
+if (poultryBytes.readUInt32LE(4) + 8 !== poultryBytes.length) {
+  throw new Error("Poultry project photo WebP RIFF length does not match the complete source file.");
+}
 writeFileSync(resolve(publicWorkPhotos, "avicultura-nave-03-vista-implantacao.webp"), poultryBytes);
 
 for (const filename of requiredAssistantAssets) {
