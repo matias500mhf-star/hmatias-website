@@ -215,8 +215,7 @@ if (root) {
     const items = selectedItems.map(item => ({
       catalog_item_id: item.id,
       category: item.category,
-      description: displayName(item).slice(0, 200),
-      specification: String(item.specification || "").slice(0, 600)
+      description: displayName(item).slice(0, 200)
     }));
     const params = new URLSearchParams({ from: "supply", items: JSON.stringify(items) });
     return rfqPath + "?" + params.toString();
