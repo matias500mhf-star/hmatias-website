@@ -23,11 +23,11 @@ if (root) {
         remove: "Remove",
         selected: "items selected",
         maxReached: "The request list is limited to 20 items.",
-        results: "result(s) found",
+        results: "catalogue entr(y/ies) found",
         featured: "featured first",
         more: "Show",
-        moreTail: "more references",
-        noMore: "No more references"
+        moreTail: "more entries",
+        noMore: "No more catalogue entries"
       }
     : {
         request: "Pedir cotação ↗",
@@ -36,11 +36,11 @@ if (root) {
         remove: "Remover",
         selected: "artigos seleccionados",
         maxReached: "A lista de cotação permite até 20 artigos.",
-        results: "resultado(s) encontrado(s)",
+        results: "entrada(s) de catálogo encontrada(s)",
         featured: "em destaque",
         more: "Mostrar mais",
-        moreTail: "referências",
-        noMore: "Não existem mais referências"
+        moreTail: "entradas",
+        noMore: "Não existem mais entradas de catálogo"
       };
 
   const searchInput = document.querySelector<HTMLInputElement>("#supplySearchInput");
@@ -200,7 +200,7 @@ if (root) {
 
     resultsCount.textContent = hasQuery || activeCategory !== "all"
       ? filtered.length + " " + copy.results
-      : visibleItems.length + " de " + allResults.length + " referências · " + copy.featured;
+      : visibleItems.length + " de " + allResults.length + " entradas · " + copy.featured;
 
     emptyResults.hidden = allResults.length > 0;
     productGrid.hidden = allResults.length === 0;
