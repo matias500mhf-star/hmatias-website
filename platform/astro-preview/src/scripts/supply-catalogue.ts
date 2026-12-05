@@ -199,7 +199,7 @@ if (root) {
     productGrid.replaceChildren(...visibleItems.map(makeCard));
 
     resultsCount.textContent = hasQuery || activeCategory !== "all"
-      ? filtered.length + " " + copy.results
+      ? filtered.length + " " + (filtered.length === 1 ? copy.resultsSingular : copy.resultsPlural)
       : visibleItems.length + " de " + allResults.length + " entradas · " + copy.featured;
 
     emptyResults.hidden = allResults.length > 0;
