@@ -243,4 +243,43 @@ if (root) {
   });
 
   renderProducts();
+
+  const quickRfqForm = root.querySelector<HTMLFormElement>("[data-quick-rfq-form]");
+  const quickRfqWhatsapp = root.querySelector<HTMLButtonElement>("[data-quick-rfq-whatsapp]");
+
+  quickRfqWhatsapp?.addEventListener("click", () => {
+    if (!quickRfqForm || !quickRfqForm.reportValidity()) return;
+
+    const values = new FormData(quickRfqForm);
+    const item = String(values.get("request") || "").trim();
+    const quantity = String(values.get("quantity") || "").trim();
+    const unit = String(values.get("unit") || "").trim();
+    const location = String(values.get("location") || "").trim();
+    const message = english
+      ? [
+          "Hello HMATIAS. I would like to request a supply quotation.",
+          `Material / reference: ${item}`,
+          `Quantity: ${quantity} ${unit}`,
+          `Delivery location: ${location}`,
+          "Please confirm the technical requirements, availability, price and delivery terms."
+        ].join("\\n")
+      : [
+          "Olá HMATIAS. Pretendo solicitar uma cotação de fornecimento.",
+          `Material / referência: ${item}`,
+          `Quantidade: ${quantity} ${unit}`,
+          `Local de entrega: ${location}`,
+          "Agradeço a confirmação dos requisitos técnicos, disponibilidade, preço e condições de entrega."
+        ].join("\\n");
+
+    try {
+      const whatsapp = new URL(root.dataset.whatsappBase || "https://wa.me/244948806673");
+      whatsapp.searchParams.set("text", message);
+      window.open(whatsapp.toString(), "_blank", "noopener,noreferrer");
+      if (window.hmatiasAnalytics?.track) {
+        window.hmatiasAnalytics.track("quote_cta_click", { service_name: "supply", method: "whatsapp" });
+      }
+    } catch {
+      // The form remains usable through the Smart RFQ submit action if the WhatsApp URI is invalid.
+    }
+  });
 }
