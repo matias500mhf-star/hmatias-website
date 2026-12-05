@@ -97,9 +97,11 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.locator(".supply-request-strip .supply-request-primary")).toHaveAttribute("href", "/source-ao/smart-rfq/?from=supply");
     await expect(page.locator(".supply-product-cta").first()).toHaveAttribute("href", /from=supply&item=/);
     const roofingTile = page.locator(".supply-category-tile").filter({ hasText: "Chapas metálicas perfiladas" });
-    const roofingRequest = new URL(await roofingTile.getAttribute("href"));
-    expect(roofingRequest.hostname).toBe("wa.me");
-    expect(roofingRequest.searchParams.get("text")?.toLowerCase()).toContain("chapas metálicas perfiladas para cobertura");
+    const roofingRequest = new URL(await roofingTile.getAttribute("href"), page.url());
+    expect(roofingRequest.pathname).toBe("/source-ao/smart-rfq/");
+    expect(roofingRequest.searchParams.get("from")).toBe("supply");
+    expect(roofingRequest.searchParams.get("category")).toBe("construction");
+    expect(roofingRequest.searchParams.get("request")?.toLowerCase()).toContain("chapas metálicas perfiladas para cobertura");
     await expect(page.getByRole("link", { name: "Voltar ao topo" })).toHaveAttribute("href", "/#inicio");
   });
 
