@@ -19,7 +19,8 @@
 
   const english = (document.documentElement.lang || "").toLowerCase().startsWith("en") || path.startsWith("/en/");
   const API = "https://api.comercialhmatiasps.com/api/ai";
-  const KB_SRC = "/assistant-knowledge.js?v=20261117-t563p-colour1";
+  const KB_SRC = "/assistant-knowledge.js?v=20261206-sourceao1";
+  window.SOURCE_AO_ASSISTANT_VERSION = "20261206-sourceao1";
   const WHATSAPP = "https://wa.me/244948806673";
   let knowledgePromise = null;
 
