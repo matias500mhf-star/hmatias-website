@@ -1,5 +1,5 @@
 ---
-import { Picture } from "astro:assets";
+import { Image, Picture } from "astro:assets";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import SiteHeader from "../../../components/SiteHeader.astro";
 import SiteFooter from "../../../components/SiteFooter.astro";
@@ -15,6 +15,7 @@ import metalProfiles from "../../../../../../images/catalogue/perfis-metalicos-e
 import roofSheets from "../../../../../../images/catalogue/chapas-cobertura-fornecimento.webp";
 import logistics from "../../../../../../images/catalogue/logistica-estrutura-metalica.webp";
 import embeddedServices from "../../../../../../images/catalogue/instalacoes-embutidas-construcao.webp";
+import poultryNave from "../../../../../../images/catalogue/avicultura-nave-03-vista-implantacao.webp";
 import luandaOverview from "../../../../../../images/catalogue/obra-privada-luanda-alvenaria-vista-geral.avif";
 import luandaFormwork from "../../../../../../images/catalogue/obra-privada-luanda-cofragem-armadura-fundacao.avif";
 import luandaMasonry from "../../../../../../images/catalogue/obra-privada-luanda-detalhe-alvenaria.avif";
@@ -80,7 +81,7 @@ const works = [
       <p class="works-catalogue-featured-description">Photographic record of site layout and formwork preparation for the third poultry house. The selected photograph documents a construction stage recorded on 10 September 2024; it does not show the completed poultry house.</p>
       <div class="poultry-project-visual">
         <figure>
-          <img src="/images/works/avicultura-nave-03-vista-implantacao.webp" alt="General view of the site and formwork preparation for construction of the third poultry house" width="360" height="270" loading="lazy" decoding="async" />
+          <Image src={poultryNave} alt="Site layout and formwork preparation for the third poultry house, photographed on 10 September 2024" width={360} format="webp" quality={90} loading="lazy" decoding="async" />
           <figcaption><strong>01 · Site layout and formwork</strong><span>Construction area preparation · 10 September 2024</span></figcaption>
         </figure>
       </div>
