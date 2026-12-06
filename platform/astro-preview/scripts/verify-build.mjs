@@ -510,7 +510,7 @@ assert.ok(poultryProjectPt, "Third poultry house project entry must be present i
 assert.ok(poultryProjectPt.includes("Construção da 3.ª Nave"), "Poultry project Portuguese title is missing");
 assert.match(poultryProjectPt, /10 de Setembro de 2024/, "Poultry project Portuguese date is missing");
 assert.match(poultryProjectPt, /não representa a conclusão da nave/i, "Poultry project must not claim completion");
-const poultryAssetMatch = poultryProjectPt.match(/<img\b[^>]*\bsrc="\/_astro\/([^"\s]+\.jpg)"[^>]*>/);
+const poultryAssetMatch = poultryProjectPt.match(/<img\b[^>]*\bsrc="\/_astro\/([^"\s]+\.jpe?g)"[^>]*>/);
 assert.ok(poultryAssetMatch, "Optimized JPEG poultry project image must be referenced from the Portuguese entry");
 const poultryProjectImage = join(outDir, "_astro", poultryAssetMatch[1]);
 assert.ok(existsSync(poultryProjectImage), "Optimized poultry project JPEG must be emitted in Astro's asset directory");
