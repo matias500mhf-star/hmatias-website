@@ -70,7 +70,7 @@ test("SOURCE AO retrieval calls only the configured staging public-search route"
   assert.equal(requestedUrl.searchParams.get("location"), "Luanda");
 
   const prompt = capture.messages.map(item => item.content).join("\n");
-  assert.match(prompt, /quatro áreas oficiais/i);
+  assert.match(prompt, /SOURCE AO Assistant/i);
   assert.match(prompt, /Disco diamantado 115 mm/);
   assert.match(prompt, /source_checked/);
   assert.doesNotMatch(prompt, /PRIVATE SUPPLIER MUST NOT PASS/);
@@ -135,7 +135,7 @@ test("a SOURCE AO outage does not break the chat response", async t => {
   assert.match(prompt, /temporarily_unavailable/);
 });
 
-test("assistant prompt defines exactly four HMATIAS operating areas", async () => {
+test("assistant prompt defines SOURCE AO public scope and separates the internal Copilot", async () => {
   const capture = {};
   const response = await assistant.fetch(
     makeRequest("Que serviços prestam?"),
@@ -143,10 +143,10 @@ test("assistant prompt defines exactly four HMATIAS operating areas", async () =
   );
   assert.equal(response.status, 200);
   const systemPrompt = capture.messages[0].content;
-  assert.match(systemPrompt, /1\. Construção e Remodelação/);
-  assert.match(systemPrompt, /2\. Facilities e Manutenção/);
-  assert.match(systemPrompt, /3\. Supply e Procurement/);
-  assert.match(systemPrompt, /4\. Business Services/);
-  assert.match(systemPrompt, /HMATIAS Clean integra esta área/);
-  assert.match(systemPrompt, /KARTA WALLET é um projeto digital autónomo/);
+  assert.match(systemPrompt, /SOURCE AO Assistant, assistente público/i);
+  assert.match(systemPrompt, /não é o SOURCE Copilot interno/i);
+  assert.match(systemPrompt, /Nunca aceda a rotas administrativas/i);
+  assert.match(systemPrompt, /Fornecedores privados|fornecedores privados/i);
+  assert.match(systemPrompt, /Smart RFQ/);
+  assert.doesNotMatch(systemPrompt, /Você é o assistente virtual oficial da HMATIAS/);
 });
