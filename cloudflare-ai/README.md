@@ -1,4 +1,4 @@
-# HMATIAS AI Assistant — Cloudflare Worker
+# SOURCE AO Public AI Assistant — Cloudflare Worker
 
 ## Current architecture
 
