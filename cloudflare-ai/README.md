@@ -5,7 +5,7 @@
 - The public website is published through GitHub Pages by `.github/workflows/jekyll-docker.yml` (workflow display name: **HMATIAS Pages Deploy**).
 - The public browser assistant is loaded only on approved public SOURCE AO routes (landing/search, Radar and Smart RFQ), not across the institutional HMATIAS website. `assistant-api-bridge.js` routes its legacy API URL to `https://hmatias-ai-assistant.matias500-mhf.workers.dev/api/ai`.
 - The public SOURCE AO Assistant is distinct from the authenticated internal `SOURCE Copilot` used in `source-ao/ops.html`; never connect the public assistant to administrative Copilot endpoints or private records.
-- The assistant Worker source is `cloudflare-ai/src/index.js`.
+- The public SOURCE AO assistant Worker source is `cloudflare-ai/src/index.js`; it is separate from the authenticated SOURCE Copilot routes in the SOURCE AO backend.
 - Its authoritative Wrangler configuration is `cloudflare-ai/wrangler.jsonc`, with Worker name `hmatias-ai-assistant` and entry point `src/index.js`.
 - The deployment and post-deploy smoke tests for that Worker are owned by `.github/workflows/hmatias-ai-worker-deploy.yml`. Changes under `cloudflare-ai/**` or to `assistant-api-bridge.js` trigger the validation workflow; pushes to `main` deploy the dedicated assistant Worker and test both its health endpoint and a real AI response.
 
@@ -26,14 +26,14 @@ Do not deploy the assistant with the root config. Use the config inside this fol
 ## Security and answer-quality controls
 
 The Worker:
-- allows the HMATIAS website origins;
+- allows only the exact production origins listed in `ALLOWED_ORIGINS`; do not add a preview host to the production allowlist. Use a separate staging Worker with a separate allowlist for live preview testing.
 - accepts POST JSON only for chat requests;
 - rejects empty and oversized messages and limits history length;
 - uses `Cache-Control: no-store`, `X-Content-Type-Options: nosniff` and a restrictive referrer policy;
 - instructs the assistant not to invent prices, stock, contracts, certifications, partnerships or guarantees;
 - does not ask visitors for passwords, banking information or unnecessary sensitive data.
 
-The website bridge and Worker are separately validated by the GitHub Actions workflow. A successful GitHub Actions run confirms the dedicated assistant deployment; it does not prove that the separate `hmatias-website1` native Cloudflare Builds project is healthy.
+The SOURCE AO assistant bridge and Worker are separately validated by the GitHub Actions workflow. A successful GitHub Actions run confirms the dedicated assistant deployment; it does not prove that the separate `hmatias-website1` native Cloudflare Builds project is healthy.
 
 
 ## SOURCE AO — recuperação pública e limites de ligação
