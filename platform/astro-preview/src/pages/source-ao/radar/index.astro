@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import SourceAoAssistant from "../../../../components/SourceAoAssistant.astro";
 import SourceAoOpportunityRadar from "../../../components/SourceAoOpportunityRadar.astro";
 
 const candidateApiBase = String(import.meta.env.PUBLIC_SOURCE_AO_API_BASE ?? "").trim();
@@ -18,4 +19,5 @@ try {
   description="Oportunidades públicas de procurement em Angola, filtradas por área, prazo, fonte e adequação comercial. A publicação depende de revisão."
 >
   <SourceAoOpportunityRadar apiBase={sourceAoApiBase} lang="pt-AO" />
+  <SourceAoAssistant />
 </BaseLayout>
