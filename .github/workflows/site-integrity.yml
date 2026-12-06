@@ -351,7 +351,7 @@ jobs:
               if 'if (noindex || privateSurface) return;' not in tag_manager_text:
                   fail('Microsoft Clarity must exclude noindex and private operational pages')
 
-          # Keep the website assistant synchronized with the public site.
+          # Keep the public assistant scoped to SOURCE AO and synchronized with its own knowledge bundle.
           assistant_path = ROOT / 'assistant.js'
           knowledge_path = ROOT / 'assistant-knowledge.js'
           if not assistant_path.exists():
@@ -362,65 +362,69 @@ jobs:
               assistant_text = assistant_path.read_text(encoding='utf-8')
               knowledge_text = knowledge_path.read_text(encoding='utf-8')
 
-              assistant_version_match = re.search(r"HMATIAS_ASSISTANT_VERSION=['\"]([^'\"]+)", assistant_text)
-              kb_src_match = re.search(r"KB_SRC=['\"]assistant-knowledge\.js\?v=([^'\"]+)", assistant_text)
-              knowledge_updated_match = re.search(r"updated:\s*['\"](\d{4}-\d{2}-\d{2})['\"]", knowledge_text)
+              assistant_version_match = re.search(r"SOURCE_AO_ASSISTANT_VERSION\\s*=\\s*['\\\"]([^'\\\"]+)", assistant_text)
+              kb_src_match = re.search(r"KB_SRC\\s*=\\s*['\\\"]/?assistant-knowledge\\.js\\?v=([^'\\\"]+)", assistant_text)
+              knowledge_updated_match = re.search(r"updated:\\s*['\\\"](\\d{4}-\\d{2}-\\d{2})['\\\"]", knowledge_text)
 
               if not assistant_version_match:
-                  fail('assistant.js does not declare HMATIAS_ASSISTANT_VERSION')
+                  fail('assistant.js does not declare SOURCE_AO_ASSISTANT_VERSION')
                   assistant_version = ''
               else:
                   assistant_version = assistant_version_match.group(1)
 
-              expected_cache_version = re.sub(r'^(\d{4})-(\d{2})-(\d{2})-', r'\1\2\3-', assistant_version) if assistant_version else ''
+              expected_cache_version = assistant_version
 
               if not kb_src_match:
                   fail('assistant.js does not declare a versioned assistant-knowledge.js source')
               elif expected_cache_version and kb_src_match.group(1) != expected_cache_version:
                   fail(
-                      'assistant/knowledge cache versions differ: '
+                      'SOURCE AO assistant/knowledge cache versions differ: '
                       f"{expected_cache_version} != {kb_src_match.group(1)}"
                   )
 
               required_knowledge = {
-                  'SOURCE AO': 'sourceAO: {',
-                  'KARTA': 'karta: {',
-                  'Smart RFQ': 'smartRfq: {',
-                  'Projectos em Desenvolvimento': 'developmentYard: {',
-                  'Directório de páginas do site': 'siteDirectory: {',
+                  'SOURCE AO positioning': 'sourceAO: {',
+                  'Evidence states': 'coreRulePt:',
+                  'Commercial intake limits': 'intakeTruthPt:',
+                  'SOURCE AO privacy boundaries': 'privacyPt:',
               }
               for label, needle in required_knowledge.items():
                   if needle not in knowledge_text:
-                      fail(f'assistant knowledge is missing {label}')
+                      fail(f'SOURCE AO assistant knowledge is missing {label}')
 
-              if sitemap_path.exists() and knowledge_updated_match:
-                  try:
-                      site_tree = ET.parse(sitemap_path)
-                      site_root = site_tree.getroot()
-                      sm = {'sm': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
-                      lastmods = [
-                          (node.text or '').strip()
-                          for node in site_root.findall('sm:url/sm:lastmod', sm)
-                          if (node.text or '').strip()
-                      ]
-                      if lastmods and knowledge_updated_match.group(1) < max(lastmods):
-                          fail(
-                              'assistant knowledge is older than the newest sitemap update: '
-                              f"{knowledge_updated_match.group(1)} < {max(lastmods)}"
-                          )
-                  except Exception as exc:
-                      fail(f'cannot compare assistant freshness with sitemap: {exc}')
-              elif not knowledge_updated_match:
+              if not knowledge_updated_match:
                   fail('assistant-knowledge.js does not declare an updated YYYY-MM-DD date')
+
+              required_public_routes = (
+                  '/source-ao/',
+                  '/en/source-ao/',
+                  '/source-ao/radar/',
+                  '/en/source-ao/radar/',
+                  '/source-ao/smart-rfq/',
+                  '/en/source-ao/smart-rfq/',
+              )
+              if 'const allowedPaths = new Set([' not in assistant_text:
+                  fail('SOURCE AO assistant public route allowlist is missing')
+              for route in required_public_routes:
+                  if f'"{route}"' not in assistant_text:
+                      fail(f'SOURCE AO assistant route missing from allowlist: {route}')
+
+              for private_route in (
+                  '/source-ao/ops.html',
+                  '/source-ao/review.html',
+                  '/source-ao/requests.html',
+              ):
+                  if f'"{private_route}"' in assistant_text:
+                      fail(f'public SOURCE AO assistant must not allow private route: {private_route}')
 
               if expected_cache_version:
                   for html_path in ROOT.glob('*.html'):
                       html = html_path.read_text(encoding='utf-8')
-                      for match in re.finditer(r'assistant\.js\?v=([^"\'<>\s]+)', html):
+                      for match in re.finditer(r'assistant\\.js\\?v=([^"\\'<>\\s]+)', html):
                           page_cache_version = match.group(1)
                           if not page_cache_version.startswith(expected_cache_version):
                               fail(
-                                  f'stale assistant cache version in {html_path}: '
+                                  f'stale SOURCE AO assistant cache version in {html_path}: '
                                   f"{page_cache_version} does not start with {expected_cache_version}"
                               )
 
