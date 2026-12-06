@@ -8,6 +8,8 @@ interface Props {
 
 const { apiBase = "", lang = "pt-AO" } = Astro.props;
 const english = lang === "en";
+const privacyUrl = english ? "/en/source-ao/privacy.html" : "/source-ao/privacy.html";
+const termsUrl = english ? "/en/source-ao/terms.html" : "/source-ao/terms.html";
 ---
 
 <a class="skip-link" href="#rfqForm" data-en="Skip to request">Ir para o pedido</a>
@@ -24,7 +26,7 @@ const english = lang === "en";
         <form id="rfqForm" data-analytics-form="source_ao_rfq" data-analytics-lead-type="sourcing_request" novalidate>
           <fieldset data-step="0"><legend data-en="Your item list">A sua lista de artigos</legend><p class="field-help" data-en="Choose a supply family or describe the exact item. Fields marked * are required.">Escolha uma família de fornecimento ou descreva o artigo exato. Os campos com * são obrigatórios.</p><div id="rfqItems"></div><button class="text-button" id="addItem" type="button" data-en="+ Add another item">+ Adicionar outro artigo</button></fieldset>
           <fieldset data-step="1" hidden><legend data-en="Delivery and purchasing needs">Entrega e condições do pedido</legend><div id="deliveryFields" class="field-grid"></div></fieldset>
-          <fieldset data-step="2" hidden><legend data-en="Who should receive the proposal?">Quem deve receber a proposta?</legend><div id="contactFields" class="field-grid"></div><div id="rfqReview" class="rfq-review"></div><label class="consent"><input id="rfqConsent" type="checkbox" required><span data-en="I authorise HMATIAS to use these details to assess and respond to this request. I have read the Privacy notice.">Autorizo a HMATIAS a utilizar estes dados para avaliar e responder ao pedido. Li o aviso de Privacidade.</span></label><p class="field-help"><a id="rfqPrivacyNoticeLink" href="/source-ao/privacy.html" target="_blank" rel="noopener" data-en="Read Privacy notice">Ler aviso de Privacidade</a> · <a id="rfqTermsLink" href="/source-ao/terms.html" target="_blank" rel="noopener" data-en="Terms">Termos</a></p></fieldset>
+          <fieldset data-step="2" hidden><legend data-en="Who should receive the proposal?">Quem deve receber a proposta?</legend><div id="contactFields" class="field-grid"></div><div id="rfqReview" class="rfq-review"></div><label class="consent"><input id="rfqConsent" type="checkbox" required><span data-en="I authorise HMATIAS to use these details to assess and respond to this request. I have read the Privacy notice.">Autorizo a HMATIAS a utilizar estes dados para avaliar e responder ao pedido. Li o aviso de Privacidade.</span></label><p class="field-help"><a id="rfqPrivacyNoticeLink" href={privacyUrl} target="_blank" rel="noopener" data-en="Read Privacy notice">Ler aviso de Privacidade</a> · <a id="rfqTermsLink" href={termsUrl} target="_blank" rel="noopener" data-en="Terms">Termos</a></p></fieldset>
           <div class="honeypot" aria-hidden="true"><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
           <p id="rfqError" class="rfq-error" role="alert" hidden></p>
           <div class="rfq-navigation"><button id="rfqBack" class="secondary" type="button" hidden data-en="Back">Voltar</button><button id="rfqNext" class="primary" type="button" data-en="Continue to delivery">Continuar para entrega</button><button id="rfqSubmit" class="primary" type="submit" hidden data-en="Send quotation request">Enviar pedido de cotação</button></div>
