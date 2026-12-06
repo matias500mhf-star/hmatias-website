@@ -2,7 +2,7 @@ name: HMATIAS Site Integrity
 
 on:
   pull_request:
-    branches: ["main", "qa-base/hmatias-astro-20261111"]
+    branches: ["main"]
   workflow_call:
 
 jobs:
