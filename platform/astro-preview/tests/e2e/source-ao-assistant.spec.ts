@@ -52,6 +52,7 @@ test.describe("SOURCE AO public AI assistant", () => {
         await intercepted.fulfill({
           status: 200,
           contentType: "application/json",
+          headers: { "access-control-allow-origin": "*" },
           body: JSON.stringify({ answer: route.response }),
         });
       });
@@ -88,6 +89,7 @@ test.describe("SOURCE AO public AI assistant", () => {
       await intercepted.fulfill({
         status: 200,
         contentType: "application/json",
+        headers: { "access-control-allow-origin": "*" },
         body: JSON.stringify({ answer: "A resposta do modelo não deve substituir a verificação comercial." }),
       });
     });
