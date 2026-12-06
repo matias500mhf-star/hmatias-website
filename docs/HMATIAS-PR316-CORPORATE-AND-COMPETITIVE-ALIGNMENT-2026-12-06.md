@@ -16,7 +16,7 @@ A direcção técnica e comercial do PR #316 é adequada à HMATIAS. Não é nec
 - Cloudflare Workers/D1 para serviços operacionais SOURCE AO e APIs, isolados do website estático.
 - GitHub Actions como controlo de qualidade e publicação; Vercel/Cloudflare Pages como previews isolados, sem ligação ao domínio oficial durante QA.
 
-**Estado:** arquitectura coerente e QA automatizado do HEAD aprovado. Por decisão do proprietário em 6 de Dezembro de 2026, o assistente AI público será transferido do website institucional para o SOURCE AO; por isso, a sua ausência no `BaseLayout.astro` global é intencional, não uma regressão. Falta implementar e validar a experiência pública do assistente dentro do SOURCE AO, separada do SOURCE Copilot interno. O preview Cloudflare continua bloqueado por permissão de conta Pages, e a revisão visual manual e os testes de integração em staging permanecem pendentes.
+**Estado:** arquitectura coerente. Por decisão do proprietário em 6 de Dezembro de 2026, a implementação do assistente público foi movida para o SOURCE AO nesta branch do PR #316. O widget está ligado às páginas públicas PT/EN de landing/pesquisa, Radar e Smart RFQ; o `BaseLayout.astro` institucional permanece sem assistente. O `SOURCE Copilot` interno continua separado. Foram adicionados testes Playwright de âmbito, presença/ausência e troca simulada com o Worker, testes do prompt no Worker e avisos de privacidade específicos. A validação CI, revisão visual manual e teste com Worker de staging ainda precisam de aprovação. O preview Cloudflare continua bloqueado por permissão de conta Pages.
 
 A prioridade agora é fechar paridade funcional, staging, revisão e migração. Não ampliar o âmbito com funcionalidades promocionais ou módulos novos sem necessidade para o lançamento.
 
@@ -59,7 +59,7 @@ Não afirmar sem evidência: cobertura nacional garantida, stock próprio, repre
 | Supply | Explica que a HMATIAS não possui stock próprio; pedido e condições sob consulta | Catálogo pesquisável e multiartigo, atalhos por família e SOURCE AO Smart RFQ | Evolução comercial relevante; preservar a mensagem de ausência de stock próprio e esclarecer que 135 entradas misturam referências de produto e famílias, não 135 SKUs individuais |
 | Business Services | Página com formulário de pedido e alternativa manual | Página Astro com ligação para canal oficial, WhatsApp, e-mail e marcação | Não substituir o formulário operacional antes de testar API, Turnstile, D1, notificações e consentimento em staging |
 | SOURCE AO | RFQ, Radar, aplicação de parceiros e ferramentas existentes no publisher oficial | Páginas Astro bilingues para Smart RFQ, Radar e parceiros | Boa evolução visual e estrutural; activar registo apenas contra API/D1 de staging verificados |
-| Assistente AI público | O site oficial ainda o apresenta globalmente em páginas HMATIAS | O `BaseLayout.astro` Astro não carrega o widget globalmente; o SOURCE AO ainda não tem o novo assistente público visível. Já existe um SOURCE Copilot interno em `ops.html`/`ops.js` | **Decisão intencional:** mover o assistente público para o SOURCE AO. Não o voltar a injectar no website institucional; criar uma experiência SOURCE AO própria, PT/EN, separada do SOURCE Copilot administrativo |
+| Assistente AI público | O site oficial tinha um assistente geral carregado em páginas HMATIAS | O PR #316 agora monta o Assistente SOURCE AO nas páginas públicas PT/EN de landing/pesquisa, Radar e Smart RFQ; o widget não é carregado no website institucional, candidaturas de parceiros ou páginas privadas | **Implementação na branch:** o assistente público está separado do SOURCE Copilot interno, com allowlist de rotas, contexto de sourcing, limites comerciais e testes dedicados. Falta validação CI e teste real em staging |
 | SEO e indexação | URLs HTML históricas, sitemap e robots indexáveis | Preview com `noindex,nofollow`; canonicals/hreflang e geração de sitemap condicionados ao ambiente | Boa salvaguarda; concluir inventário de URLs, equivalências, redirects e sitemap no release |
 | Medição | Cookiebot, GTM e GA4 no site oficial | Nova implementação condicionada a host de produção e consentimento | Preservar consentimento e eventos; auditar o container GTM real e impedir pageviews duplicados |
 
@@ -93,6 +93,16 @@ A vantagem digital deve ser demonstrada por:
 ## 4.1. Decisão de produto — transferência do assistente AI para SOURCE AO
 
 **Decisão aprovada pelo proprietário em 6 de Dezembro de 2026.** O assistente AI conversacional deixa de ser um elemento geral do website institucional HMATIAS e passa a integrar a experiência pública SOURCE AO.
+
+### Implementação registada exclusivamente no PR #316
+
+- Novo componente `SourceAoAssistant.astro`, montado apenas nas rotas públicas `/source-ao/`, `/source-ao/radar/`, `/source-ao/smart-rfq/` e equivalentes em inglês.
+- `assistant.js` e `assistant.css` passam a identificar o SOURCE AO Assistant, usar uma allowlist explícita e não iniciar noutras páginas institucionais ou rotas privadas.
+- O prompt de `cloudflare-ai/src/index.js` foi reorientado para sourcing/procurement, sem acesso ao SOURCE Copilot interno, D1 directa, rotas administrativas ou contactos privados.
+- Foram adicionados testes Playwright em `source-ao-assistant.spec.ts`, testes de política do Worker e validações CI específicas para a nova versão/cache e rotas permitidas.
+- Os avisos de privacidade HMATIAS foram corrigidos e foram publicadas cópias PT/EN do aviso SOURCE AO e termos dentro de `platform/astro-preview/public/`.
+- As alterações encontram-se apenas na branch `feat/hmatias-platform-modernization-20261111`. Não foi alterado `main`, DNS, website oficial publicado, Cloudflare Worker em produção ou base de dados de produção. O workflow de deploy do Worker só publica em `push` para `main`; neste PR corre apenas a validação.
+
 
 ### Separação obrigatória de dois produtos
 
@@ -159,7 +169,7 @@ Fontes técnicas:
 ### P0 — antes de promover para produção
 
 1. **Preview fiável:** corrigir a autorização Cloudflare Pages. No workflow actual, o token está activo, mas a consulta ao projecto Pages devolve `10000 Authentication error`. Confirmar a conta Cloudflare e conceder apenas a permissão necessária `Account → Cloudflare Pages → Edit`. O preview Vercel está READY para o HEAD actual, mas exige autenticação SSO e não substitui a revisão num preview partilhável.
-2. **Assistente AI do SOURCE AO:** implementar o assistente público apenas nos percursos públicos SOURCE AO (homepage, pesquisa/Radar e apoio ao Smart RFQ, conforme a revisão UX); não o carregar globalmente no website institucional. Distinguir claramente o assistente público do `SOURCE Copilot` interno, que continua protegido por autenticação e acesso administrativo. Reutilizar o Worker público existente apenas com origem exacta permitida e acesso read-only a pesquisa pública/staging quando configurado; sem ligação D1 directa, rotas administrativas, fornecedores privados, contactos, margens, tokens ou dados de clientes. Actualizar a base de conhecimento para SOURCE AO, suportar PT/EN, limites de uso, fallback seguro e testes de acessibilidade. Rever os avisos de privacidade HMATIAS/SOURCE AO para reflectir correctamente o novo local e tratamento das conversas antes do lançamento.
+2. **Assistente AI do SOURCE AO:** a implementação inicial está na branch: componente Astro próprio, widget carregado apenas nas seis rotas públicas PT/EN de landing/pesquisa, Radar e Smart RFQ; prompt do Worker orientado para sourcing; allowlist de rotas; separação do SOURCE Copilot; links de privacidade PT/EN; testes Playwright para visibilidade, ausência noutras áreas, mensagens e resposta simulada; testes unitários de política do Worker. **Pendente:** CI verde no HEAD exacto, teste funcional contra um Worker de staging com origem restrita, revisão de acessibilidade/UX e aceitação da política de dados. Não abrir CORS, não usar o SOURCE Copilot, não ligar D1 de produção e não publicar o Worker público a partir desta branch.
 3. **SOURCE AO staging:** confirmar endpoint HTTPS de staging, Worker correcto, D1 de staging, migrações necessárias, CORS, controlo de rate limit, validação de consentimento, referência privada, prevenção de duplicados e notificações. Testar RFQ e candidatura de parceiro com dados sintéticos. Não ligar o preview à base de produção.
 4. **Formulários empresariais:** testar Business Services, agendamento e Website Lead API/Turnstile/D1 com resposta de referência, estado de falha e notificação. Preservar o formulário principal Resend e os endpoints existentes até equivalência aprovada.
 5. **Revisão humana:** abrir o preview no commit exacto e verificar homepage, menus, pesquisa Supply, lista multiartigo, Smart RFQ, serviços, catálogo, footer, páginas legais e alternador PT/EN em desktop, tablet e mobile. Verificar teclado, foco, imagens, links e mensagens de erro.
@@ -178,7 +188,7 @@ Fontes técnicas:
 O PR só pode deixar Draft e avançar para uma promoção de produção quando:
 - todos os jobs obrigatórios do HEAD exacto estejam verdes;
 - o preview seja acessível para revisão e todos os fluxos críticos tenham teste real em staging;
-- o assistente público esteja disponível apenas nos percursos públicos SOURCE AO, com limites e política de privacidade alinhados; o SOURCE Copilot administrativo continue separado e protegido;
+- os testes Playwright e unitários do Assistente SOURCE AO passem e o Worker de staging seja validado com origem exacta; o SOURCE Copilot administrativo continue separado e protegido;
 - nenhuma URL histórica importante seja perdida sem decisão documentada;
 - analytics e consentimento estejam validados;
 - exista plano de rollback e aprovação explícita da janela de migração.
