@@ -211,7 +211,7 @@
     root.innerHTML =
       '<div class="source-ao-assistant-panel" hidden aria-hidden="true">' +
         '<div class="source-ao-assistant-head"><div><strong></strong><small></small></div><button class="source-ao-assistant-close" type="button"></button></div>' +
-        '<div class="source-ao-assistant-messages" aria-live="polite" aria-relevant="additions text"></div>' +
+        '<div class="source-ao-assistant-messages" aria-live="polite" aria-relevant="additions text" data-clarity-mask="true"></div>' +
         '<div class="source-ao-assistant-links"></div>' +
         '<form class="source-ao-assistant-form"><input type="text" maxlength="1200" autocomplete="off"><button type="submit"></button></form>' +
       '</div>' +
