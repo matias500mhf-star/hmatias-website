@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import SourceAoAssistant from "../../../../components/SourceAoAssistant.astro";
 import SourceAoRfqForm from "../../../components/SourceAoRfqForm.astro";
 
 const candidateApiBase = String(import.meta.env.PUBLIC_SOURCE_AO_API_BASE ?? "").trim();
@@ -23,6 +24,7 @@ try {
   </div>
   {!sourceAoApiBase && <p class="source-rfq-stage-note" role="status">Pré-visualização isolada: o registo online só será activado quando a API de staging estiver configurada. Esta página não envia pedidos para a base de dados de produção.</p>}
   <SourceAoRfqForm apiBase={sourceAoApiBase} />
+  <SourceAoAssistant />
 </BaseLayout>
 <style>
 .source-rfq-preview-bar{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:12px clamp(16px,5vw,72px);background:#061827;color:#c8d7e4;font-size:10px;font-weight:750;letter-spacing:.13em}
