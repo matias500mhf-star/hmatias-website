@@ -425,7 +425,7 @@ jobs:
                       if not page_cache_version.startswith(expected_cache_version):
                           fail(
                               f'stale SOURCE AO assistant cache version in {html_path}: '
-                              f\"{page_cache_version} does not start with {expected_cache_version}\"
+                              f'{page_cache_version} does not start with {expected_cache_version}'
                           )
 
           # GitHub Pages should have a custom lightweight 404 page.
