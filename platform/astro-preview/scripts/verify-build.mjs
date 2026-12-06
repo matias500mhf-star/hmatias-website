@@ -510,12 +510,13 @@ assert.ok(poultryProjectPt, "Third poultry house project entry must be present i
 assert.ok(poultryProjectPt.includes("Construção da 3.ª Nave"), "Poultry project Portuguese title is missing");
 assert.match(poultryProjectPt, /10 de Setembro de 2024/, "Poultry project Portuguese date is missing");
 assert.match(poultryProjectPt, /não representa a conclusão da nave/i, "Poultry project must not claim completion");
-const poultryAssetMatch = poultryProjectPt.match(/<img\b[^>]*\bsrc="\/_astro\/([^"\s]+\.jpe?g)"[^>]*>/);
-assert.ok(poultryAssetMatch, "Optimized JPEG poultry project image must be referenced from the Portuguese entry");
+const poultryAssetMatch = poultryProjectPt.match(/<img\b[^>]*\bsrc="\/_astro\/([^"\s]+\.webp)"[^>]*>/);
+assert.ok(poultryAssetMatch, "Optimized WebP poultry project image must be referenced from the Portuguese entry");
 const poultryProjectImage = join(outDir, "_astro", poultryAssetMatch[1]);
-assert.ok(existsSync(poultryProjectImage), "Optimized poultry project JPEG must be emitted in Astro's asset directory");
+assert.ok(existsSync(poultryProjectImage), "Optimized poultry project WebP must be emitted in Astro's asset directory");
 const poultryImageBytes = readFileSync(poultryProjectImage);
-assert.deepEqual([...poultryImageBytes.subarray(0, 3)], [0xff, 0xd8, 0xff], "Poultry project image must be a valid JPEG file");
+assert.deepEqual([...poultryImageBytes.subarray(0, 3)], [0x52, 0x49, 0x46], "Poultry project image must have a valid RIFF container");
+assert.equal(poultryImageBytes.subarray(8, 12).toString("ascii"), "WEBP", "Poultry project image must contain a valid WebP signature");
 assert.equal((worksCatalogueHtml.match(/<article class="works-catalogue-card"/g) || []).length, 12, "The complete 12-record catalogue must be present");
 const catalogueImgCount = (worksCatalogueHtml.match(/<img\b/g) || []).length;
 const catalogueImgWithAltCount = (worksCatalogueHtml.match(/<img\b[^>]*\balt=/g) || []).length;
