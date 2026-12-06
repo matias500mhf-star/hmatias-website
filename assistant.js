@@ -89,7 +89,8 @@
   }
 
   function languageFor(message) {
-    return english || /\b(hello|please|what|where|when|how|find|source|supplier|supply|price|stock|quote|quotation|availability|delivery|partner|radar|tender)\b/i.test(String(message || ""));
+    if (english) return true;
+    return /\b(hello|please|what|where|when|how|find|supplier|supply|price|quotation|availability|delivery|partner|opportunity|tender)\b/i.test(String(message || ""));
   }
 
   function knownAnswer(message) {
