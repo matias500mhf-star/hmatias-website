@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../../layouts/BaseLayout.astro";
+import SourceAoAssistant from "../../../../components/SourceAoAssistant.astro";
 import { Image } from "astro:assets";
 import sourceLogo from "../../../../../../images/source-ao-logo.svg";
 import { company } from "../../../data/site";
@@ -34,6 +35,7 @@ try {
     <section class="source-rfq" aria-labelledby="pages-en-source-ao-index-section-4-heading"><div><p class="source-kicker">04 / SMART RFQ</p><h2 id="pages-en-source-ao-index-section-4-heading">Submit a request that can be actioned.</h2><p>Record your requirements in a structured format. Review the details before sending them to the HMATIAS commercial team.</p></div><div class="source-actions"><a class="source-button" href="/en/source-ao/smart-rfq/">Start a request ↗</a><a class="source-secondary source-dark-link" href="/en/source-ao/radar/">View Opportunity Radar</a><a class="source-secondary source-dark-link" href="/en/source-ao/partners/">Partner application</a></div></section>
   </main>
   <footer class="source-footer"><a href="/en/source-ao/">SOURCE AO</a><span>A sourcing platform operated by HMATIAS.</span><a href="/en/privacy/">Privacy</a><a href="/en/terms/">Terms</a><a href={company.whatsappUri}>Commercial contact ↗</a></footer>
+  <SourceAoAssistant />
 </BaseLayout>
 <style>
 /* The English preview uses the same SOURCE AO design system as the Portuguese page. */
