@@ -125,12 +125,12 @@
         ? "The SOURCE AO Opportunity Radar presents public opportunities that have passed the applicable publication review. Check the source, deadline and current status on the opportunity page. Open: " + pages.radar
         : "O Radar de Oportunidades SOURCE AO apresenta oportunidades públicas que passaram pela revisão aplicável à publicação. Verifique a fonte, o prazo e o estado actual na página da oportunidade. Abrir: " + pages.radar;
     }
-    if (/\\b(quero ser fornecedor|quero ser parceiro|candidatura a parceiro|candidatura de fornecedor|tornar-me parceiro|become a supplier|become a partner|partner application|register as a supplier)\\b/.test(text)) {
+    if (/\b(quero ser fornecedor|quero ser parceiro|candidatura a parceiro|candidatura de fornecedor|tornar-me parceiro|become a supplier|become a partner|partner application|register as a supplier)\b/.test(text)) {
       return en
         ? "Companies can submit their capabilities for review through the SOURCE AO partner application. Submission does not automatically approve a supplier or create a contract. Open: " + pages.partners
         : "As empresas podem apresentar as suas capacidades para avaliação através da candidatura a parceiros SOURCE AO. A submissão não aprova automaticamente um fornecedor nem cria um contrato. Abrir: " + pages.partners;
     }
-    if (/\\b(como funciona|how does|how it works|processo|process|etapas|steps|namibia|africa do sul|south africa|angola)\\b/.test(text)) {
+    if (/\b(como funciona|how does|how it works|processo|process|etapas|steps|namibia|africa do sul|south africa|angola)\b/.test(text)) {
       const source = getKnowledge()?.sourceAO;
       if (source) return en
         ? String(source.positioningEn || "") + " " + String(source.searchTruthEn || "") + " " + String(source.commercialFlowEn || "")
@@ -139,7 +139,7 @@
         ? "SOURCE AO structures buying requirements, identifies public market references, supports supplier verification and prepares requests for commercial review. Angola is the main market; regional sourcing may include Namibia and South Africa."
         : "O SOURCE AO estrutura necessidades de compra, identifica referências públicas, apoia a verificação de fornecedores e prepara pedidos para avaliação comercial. Angola é o mercado principal; o sourcing regional pode incluir Namíbia e África do Sul.";
     }
-    if (/\\b(construcao|construction|facilities|manutencao|maintenance|limpeza|cleaning|business services|servicos empresariais|karta|wallet|obras|projects in development)\\b/.test(text)) {
+    if (/\b(construcao|construction|facilities|manutencao|maintenance|limpeza|cleaning|business services|servicos empresariais|karta|wallet|obras|projects in development)\b/.test(text)) {
       return copy.outsideScope;
     }
     return null;
