@@ -103,4 +103,46 @@ test.describe("SOURCE AO public AI assistant", () => {
     await expect(page.locator(".source-ao-assistant-messages")).toContainText("não confirma stock");
     expect(apiRequests).toBe(0);
   });
+
+  test("assistant uses the current SOURCE AO page language for evidence questions", async ({ page }) => {
+    const cases = [
+      {
+        path: "/source-ao/",
+        question: "Existe stock confirmado e qual é o preço?",
+        answer: "não confirma stock",
+        notExpected: "does not confirm current stock",
+      },
+      {
+        path: "/en/source-ao/",
+        question: "Is stock confirmed and what is the price?",
+        answer: "does not confirm current stock",
+        notExpected: "não confirma stock",
+      },
+    ];
+
+    for (const item of cases) {
+      await page.goto(item.path);
+      await page.locator(".source-ao-assistant-toggle").click();
+      await page.locator(".source-ao-assistant-form input").fill(item.question);
+      await page.locator(".source-ao-assistant-form button[type='submit']").click();
+      const messages = page.locator(".source-ao-assistant-messages");
+      await expect(messages).toContainText(item.answer);
+      await expect(messages).not.toContainText(item.notExpected);
+    }
+  });
+
+  test("SOURCE AO privacy notices explain the public AI assistant without exposing a global widget", async ({ page }) => {
+    for (const item of [
+      { path: "/source-ao/privacy.html", lang: "pt-AO", phrase: "Cloudflare Workers AI" },
+      { path: "/en/source-ao/privacy.html", lang: "en", phrase: "Cloudflare Workers AI" },
+    ]) {
+      const response = await page.goto(item.path);
+      expect(response?.status()).toBe(200);
+      await expect(page.locator("html")).toHaveAttribute("lang", item.lang);
+      await expect(page.getByRole("heading", { level: 1 })).toContainText(/privacy|dados necessários/i);
+      await expect(page.locator("main, .content")).toContainText(item.phrase);
+      await expect(page.locator(".source-ao-assistant")).toHaveCount(0);
+    }
+  });
+
 });
