@@ -98,6 +98,7 @@ A vantagem digital deve ser demonstrada por:
 
 - Novo componente `SourceAoAssistant.astro`, montado apenas nas rotas públicas `/source-ao/`, `/source-ao/radar/`, `/source-ao/smart-rfq/` e equivalentes em inglês.
 - `assistant.js` e `assistant.css` passam a identificar o SOURCE AO Assistant, usar uma allowlist explícita e não iniciar noutras páginas institucionais ou rotas privadas.
+- O conhecimento carregado pelo browser foi isolado em `source-ao-assistant-knowledge.js`, contendo apenas factos públicos de SOURCE AO. O bundle geral `assistant-knowledge.js`, com informação de outras áreas HMATIAS, deixou de ser carregado pelo widget e deixou de ser copiado para o preview Astro.
 - O prompt de `cloudflare-ai/src/index.js` foi reorientado para sourcing/procurement, sem acesso ao SOURCE Copilot interno, D1 directa, rotas administrativas ou contactos privados.
 - Foram adicionados testes Playwright em `source-ao-assistant.spec.ts`, testes de política do Worker e validações CI específicas para a nova versão/cache e rotas permitidas.
 - Os avisos de privacidade HMATIAS foram corrigidos e foram publicadas cópias PT/EN do aviso SOURCE AO e termos dentro de `platform/astro-preview/public/`.
