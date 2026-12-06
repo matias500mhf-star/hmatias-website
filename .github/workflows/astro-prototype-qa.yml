@@ -5,6 +5,12 @@ on:
     types: [opened, synchronize, reopened]
     paths:
       - "platform/astro-preview/**"
+      - "assistant.js"
+      - "assistant.css"
+      - "assistant-api-bridge.js"
+      - "source-ao-assistant-knowledge.js"
+      - "cloudflare-ai/**"
+      - ".github/workflows/site-integrity.yml"
       - "source-ao/data/catalog.json"
       - "source-ao/data/public-catalog.json"
       - "source-ao/data/public-catalog-privacy.mjs"
