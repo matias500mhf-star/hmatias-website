@@ -19,7 +19,7 @@
 
   const english = (document.documentElement.lang || "").toLowerCase().startsWith("en") || path.startsWith("/en/");
   const API = "https://api.comercialhmatiasps.com/api/ai";
-  const KB_SRC = "/assistant-knowledge.js?v=20261206-sourceao1";
+  const KB_SRC = "/source-ao-assistant-knowledge.js?v=20261206-sourceao1";
   window.SOURCE_AO_ASSISTANT_VERSION = "20261206-sourceao1";
   const WHATSAPP = "https://wa.me/244948806673";
   let knowledgePromise = null;
@@ -52,7 +52,7 @@
     links: [["Smart RFQ", "/source-ao/smart-rfq/"], ["Radar de Oportunidades", "/source-ao/radar/"], ["WhatsApp", WHATSAPP]]
   };
 
-  const getKnowledge = () => window.HMATIAS_KNOWLEDGE || null;
+  const getKnowledge = () => window.SOURCE_AO_KNOWLEDGE || null;
 
   function loadKnowledge() {
     if (getKnowledge()) return Promise.resolve(getKnowledge());
