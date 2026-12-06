@@ -318,13 +318,27 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
       const brokenImages = await page.locator("img").evaluateAll(async (images) => {
         const results = [];
         for (const image of images) {
+          const source = () => image.currentSrc || image.src || "(imagem sem origem)";
           image.loading = "eager";
           image.scrollIntoView({ block: "center", inline: "nearest" });
+
+          // WebKit can report a lazy image as incomplete for a short period
+          // after loading="eager" is applied. Wait for its actual load/error
+          // event before treating decode() as a definitive failure.
+          if (!image.complete) {
+            await new Promise((resolve) => {
+              const finish = () => resolve();
+              image.addEventListener("load", finish, { once: true });
+              image.addEventListener("error", finish, { once: true });
+              window.setTimeout(finish, 10000);
+            });
+          }
+
           try {
             await image.decode();
-            if (image.naturalWidth === 0) results.push(image.currentSrc || image.src || "(imagem sem origem)");
+            if (image.naturalWidth === 0) results.push(source());
           } catch {
-            results.push(image.currentSrc || image.src || "(imagem sem origem)");
+            if (!image.complete || image.naturalWidth === 0) results.push(source());
           }
         }
         return results;
