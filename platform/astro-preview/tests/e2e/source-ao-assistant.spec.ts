@@ -26,6 +26,7 @@ test.describe("SOURCE AO public AI assistant", () => {
       await page.locator(".source-ao-assistant-toggle").click();
       await expect(page.locator(".source-ao-assistant-panel")).toBeVisible();
       await expect(page.locator(".source-ao-assistant-head strong")).toContainText("SOURCE AO");
+      await expect(page.locator(".source-ao-assistant-messages")).toHaveAttribute("data-clarity-mask", "true");
       await expect(page.locator(".source-ao-assistant-form input")).toHaveAttribute("aria-label", route.input);
       await expect(page.locator(".source-ao-assistant-form input")).toBeEnabled();
       expect(errors).toEqual([]);
@@ -150,7 +151,7 @@ test.describe("SOURCE AO public AI assistant", () => {
       const response = await page.goto(item.path);
       expect(response?.status()).toBe(200);
       await expect(page.locator("html")).toHaveAttribute("lang", item.lang);
-      await expect(page.getByRole("heading", { level: 1 })).toContainText(/privacy|dados necessários/i);
+      await expect(page.getByRole("heading", { level: 1 })).toContainText(/privacidade|privacy/i);
       await expect(page.locator("main, .content")).toContainText(item.phrase);
       await expect(page.locator(".source-ao-assistant")).toHaveCount(0);
     }
