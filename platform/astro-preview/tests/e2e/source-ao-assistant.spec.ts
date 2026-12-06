@@ -145,4 +145,15 @@ test.describe("SOURCE AO public AI assistant", () => {
     }
   });
 
+
+  test("Astro preview publishes a minimal SOURCE AO-only knowledge bundle", async ({ page }) => {
+    const response = await page.request.get("/source-ao-assistant-knowledge.js");
+    expect(response.status()).toBe(200);
+    const bundle = await response.text();
+    expect(bundle).toContain("window.SOURCE_AO_KNOWLEDGE");
+    expect(bundle).toContain("SOURCE AO is the sourcing and procurement platform");
+    expect(bundle).not.toMatch(/KARTA|HMATIAS Clean|Business Services|Integrated Yard|supplier_contact|purchase_price|adminToken|commercial margins/i);
+    expect(bundle).not.toContain("window.HMATIAS_KNOWLEDGE");
+  });
+
 });
