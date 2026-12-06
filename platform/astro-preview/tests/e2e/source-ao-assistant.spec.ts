@@ -36,6 +36,17 @@ test.describe("SOURCE AO public AI assistant", () => {
     test("assistant sends only public SOURCE AO context and renders the API answer on " + route.path, async ({ page }) => {
       let requests = 0;
       await page.route(assistantApi, async intercepted => {
+        if (intercepted.request().method() === "OPTIONS") {
+          await intercepted.fulfill({
+            status: 204,
+            headers: {
+              "access-control-allow-origin": "*",
+              "access-control-allow-methods": "POST, OPTIONS",
+              "access-control-allow-headers": "Content-Type",
+            },
+          });
+          return;
+        }
         requests += 1;
         const payload = intercepted.request().postDataJSON() as {
           message?: string;
