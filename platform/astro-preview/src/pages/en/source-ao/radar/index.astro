@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import SourceAoAssistant from "../../../../components/SourceAoAssistant.astro";
 import SourceAoOpportunityRadar from "../../../../components/SourceAoOpportunityRadar.astro";
 
 const candidateApiBase = String(import.meta.env.PUBLIC_SOURCE_AO_API_BASE ?? "").trim();
@@ -19,4 +20,5 @@ try {
   lang="en"
 >
   <SourceAoOpportunityRadar apiBase={sourceAoApiBase} lang="en" />
+  <SourceAoAssistant />
 </BaseLayout>
