@@ -10,8 +10,8 @@ const { apiBase = "", lang = "pt-AO" } = Astro.props;
 const english = lang === "en";
 const homeUrl = english ? "/en/source-ao/" : "/source-ao/";
 const rfqUrl = english ? "/en/source-ao/smart-rfq/" : "/source-ao/smart-rfq/";
-const privacyUrl = english ? company.privacyUrl.replace("/privacidade/", "/en/privacy/") : company.privacyUrl;
-const termsUrl = english ? company.termsUrl.replace("/termos/", "/en/terms/") : company.termsUrl;
+const privacyUrl = english ? "/en/source-ao/privacy.html" : "/source-ao/privacy.html";
+const termsUrl = english ? "/en/source-ao/terms.html" : "/source-ao/terms.html";
 ---
 
 <div class="op-body">
