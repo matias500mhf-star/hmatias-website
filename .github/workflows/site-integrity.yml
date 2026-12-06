@@ -200,7 +200,7 @@ jobs:
           # All hard-coded WhatsApp links must use the single commercial number.
           whatsapp_refs = 0
           for path in list(ROOT.glob('*.html')) + list(ROOT.glob('*.js')):
-                      for match in re.finditer(r'assistant\.js\?v=([^"\'<>\s]+)', html):
+                  for match in re.finditer(r'assistant\.js\?v=([^"\'<>\s]+)', html):
                           page_cache_version = match.group(1)
                           if not page_cache_version.startswith(expected_cache_version):
                               fail(
@@ -364,9 +364,9 @@ jobs:
           else:
               knowledge_text = knowledge_path.read_text(encoding='utf-8')
 
-          assistant_version_match = re.search(r"SOURCE_AO_ASSISTANT_VERSION\\s*=\\s*['\\\"]([^'\\\"]+)", assistant_text)
-          kb_src_match = re.search(r"KB_SRC\\s*=\\s*['\\\"]/?source-ao-assistant-knowledge\\.js\\?v=([^'\\\"]+)", assistant_text)
-          knowledge_updated_match = re.search(r"updated:\\s*['\\\"](\\d{4}-\\d{2}-\\d{2})['\\\"]", knowledge_text)
+          assistant_version_match = re.search(r"SOURCE_AO_ASSISTANT_VERSION\s*=\s*['\"]([^'\"]+)", assistant_text)
+          kb_src_match = re.search(r"KB_SRC\s*=\s*['\"]/?source-ao-assistant-knowledge\.js\?v=([^'\"]+)", assistant_text)
+          knowledge_updated_match = re.search(r"updated:\s*['\"](\d{4}-\d{2}-\d{2})['\"]", knowledge_text)
 
           if not assistant_version_match:
               fail('assistant.js does not declare SOURCE_AO_ASSISTANT_VERSION')
@@ -420,7 +420,7 @@ jobs:
           if expected_cache_version:
               for html_path in ROOT.glob('*.html'):
                   html = html_path.read_text(encoding='utf-8')
-                  for match in re.finditer(r'assistant\\.js\\?v=([^\"\\\'<>\\s]+)', html):
+                  for match in re.finditer(r'assistant\.js\?v=([^"\'<>\s]+)', html):
                       page_cache_version = match.group(1)
                       if not page_cache_version.startswith(expected_cache_version):
                           fail(
