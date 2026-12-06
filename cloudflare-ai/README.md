@@ -4,7 +4,7 @@
 
 - The public website is published through GitHub Pages by `.github/workflows/jekyll-docker.yml` (workflow display name: **HMATIAS Pages Deploy**).
 - The public browser assistant is loaded only on approved public SOURCE AO routes (landing/search, Radar and Smart RFQ), not across the institutional HMATIAS website. `assistant-api-bridge.js` routes its legacy API URL to `https://hmatias-ai-assistant.matias500-mhf.workers.dev/api/ai`.
-- The public SOURCE AO Assistant is distinct from the authenticated internal `SOURCE Copilot` used in `source-ao/ops.html`; never connect the public assistant to administrative Copilot endpoints or private records.
+- The public SOURCE AO Assistant is distinct from the authenticated internal `SOURCE Copilot` used in `source-ao/ops.html`; never connect the public assistant to administrative Copilot endpoints or private records. Its browser knowledge is isolated in `source-ao-assistant-knowledge.js`; do not load the broader HMATIAS knowledge bundle in public SOURCE AO pages.
 - The public SOURCE AO assistant Worker source is `cloudflare-ai/src/index.js`; it is separate from the authenticated SOURCE Copilot routes in the SOURCE AO backend.
 - Its authoritative Wrangler configuration is `cloudflare-ai/wrangler.jsonc`, with Worker name `hmatias-ai-assistant` and entry point `src/index.js`.
 - The deployment and post-deploy smoke tests for that Worker are owned by `.github/workflows/hmatias-ai-worker-deploy.yml`. Changes under `cloudflare-ai/**` or to `assistant-api-bridge.js` trigger the validation workflow; pushes to `main` deploy the dedicated assistant Worker and test both its health endpoint and a real AI response.
