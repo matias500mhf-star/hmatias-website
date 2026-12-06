@@ -75,6 +75,8 @@ test.describe("SOURCE AO public AI assistant", () => {
       "/business-services/",
       "/source-ao/parceiros/",
       "/en/source-ao/partners/",
+      "/source-ao/privacy.html",
+      "/en/source-ao/privacy.html",
     ]) {
       await page.goto(path);
       await expect(page.locator(".source-ao-assistant"), path).toHaveCount(0);
