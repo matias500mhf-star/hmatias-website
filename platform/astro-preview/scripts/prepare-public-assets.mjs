@@ -15,7 +15,7 @@ const poultryPhotoParts = [
   "avicultura-nave-03-vista-implantacao.webp.b64.part-02"
 ];
 const repositoryRoot = resolve(scriptDir, "../../../");
-const requiredAssistantAssets = ["assistant.css", "assistant-api-bridge.js", "assistant.js", "assistant-knowledge.js"];
+const requiredAssistantAssets = ["assistant.css", "assistant-api-bridge.js", "assistant.js", "source-ao-assistant-knowledge.js"];
 const requiredCatalogues = ["hmatias-ferramentas-diamantadas-2026.pdf", "hmatias-diamond-tools-2026.pdf"];
 const approvedEpiCatalogue = "ady-ferraz-catalogo-epi.pdf";
 const requiredPhotos = [
