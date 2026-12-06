@@ -6,8 +6,8 @@ const radarRoutes = [
   { path: "/en/source-ao/radar/", lang: "en", unavailable: "Staging API not configured" },
 ];
 const partnerRoutes = [
-  { path: "/source-ao/parceiros/", lang: "pt-AO", privacy: "/privacidade/", title: "Apresente a sua empresa para avaliação." },
-  { path: "/en/source-ao/partners/", lang: "en", privacy: "/en/privacy/", title: "Submit your company for assessment." },
+  { path: "/source-ao/parceiros/", lang: "pt-AO", privacy: "/source-ao/privacy.html", title: "Apresente a sua empresa para avaliação." },
+  { path: "/en/source-ao/partners/", lang: "en", privacy: "/en/source-ao/privacy.html", title: "Submit your company for assessment." },
 ];
 
 test.describe("SOURCE AO — Radar e candidaturas de parceiros", () => {
