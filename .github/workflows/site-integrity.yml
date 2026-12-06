@@ -353,79 +353,80 @@ jobs:
           # Keep the public assistant scoped to SOURCE AO and synchronized with its own knowledge bundle.
           assistant_path = ROOT / 'assistant.js'
           knowledge_path = ROOT / 'source-ao-assistant-knowledge.js'
+          assistant_text = ''
+          knowledge_text = ''
           if not assistant_path.exists():
               fail('assistant.js is missing')
+          else:
+              assistant_text = assistant_path.read_text(encoding='utf-8')
           if not knowledge_path.exists():
               fail('source-ao-assistant-knowledge.js is missing')
-          if assistant_path.exists() and knowledge_path.exists():
-              assistant_text = assistant_path.read_text(encoding='utf-8')
+          else:
               knowledge_text = knowledge_path.read_text(encoding='utf-8')
 
-              assistant_version_match = re.search(r"SOURCE_AO_ASSISTANT_VERSION\s*=\s*['\"]([^'\"]+)", assistant_text)
-              kb_src_match = re.search(r"KB_SRC\s*=\s*['\"]/?assistant-knowledge\.js\?v=([^'\"]+)", assistant_text)
-              knowledge_updated_match = re.search(r"updated:\s*['\"](\d{4}-\d{2}-\d{2})['\"]", knowledge_text)
+          assistant_version_match = re.search(r"SOURCE_AO_ASSISTANT_VERSION\\s*=\\s*['\\\"]([^'\\\"]+)", assistant_text)
+          kb_src_match = re.search(r"KB_SRC\\s*=\\s*['\\\"]/?source-ao-assistant-knowledge\\.js\\?v=([^'\\\"]+)", assistant_text)
+          knowledge_updated_match = re.search(r"updated:\\s*['\\\"](\\d{4}-\\d{2}-\\d{2})['\\\"]", knowledge_text)
 
-              if not assistant_version_match:
-                  fail('assistant.js does not declare SOURCE_AO_ASSISTANT_VERSION')
-                  assistant_version = ''
-              else:
-                  assistant_version = assistant_version_match.group(1)
+          if not assistant_version_match:
+              fail('assistant.js does not declare SOURCE_AO_ASSISTANT_VERSION')
+              expected_cache_version = ''
+          else:
+              expected_cache_version = assistant_version_match.group(1)
 
-              expected_cache_version = assistant_version
-
-              if not kb_src_match:
-                  fail('assistant.js does not declare a versioned source-ao-assistant-knowledge.js source')
-              elif expected_cache_version and kb_src_match.group(1) != expected_cache_version:
-                  fail(
-                      'SOURCE AO assistant/knowledge cache versions differ: '
-                      f"{expected_cache_version} != {kb_src_match.group(1)}"
-                  )
-
-              required_knowledge = {
-                  'SOURCE AO positioning': 'sourceAO: Object.freeze({',
-                  'Evidence states': 'coreRulePt:',
-                  'Commercial intake limits': 'intakeTruthPt:',
-                  'SOURCE AO privacy boundaries': 'privacyPt:',
-              }
-              for label, needle in required_knowledge.items():
-                  if needle not in knowledge_text:
-                      fail(f'SOURCE AO assistant knowledge is missing {label}')
-
-              if not knowledge_updated_match:
-                  fail('source-ao-assistant-knowledge.js does not declare an updated YYYY-MM-DD date')
-
-              required_public_routes = (
-                  '/source-ao/',
-                  '/en/source-ao/',
-                  '/source-ao/radar/',
-                  '/en/source-ao/radar/',
-                  '/source-ao/smart-rfq/',
-                  '/en/source-ao/smart-rfq/',
+          if not kb_src_match:
+              fail('assistant.js does not declare a versioned source-ao-assistant-knowledge.js source')
+          elif expected_cache_version and kb_src_match.group(1) != expected_cache_version:
+              fail(
+                  'SOURCE AO assistant/knowledge cache versions differ: '
+                  f"{expected_cache_version} != {kb_src_match.group(1)}"
               )
-              if 'const allowedPaths = new Set([' not in assistant_text:
-                  fail('SOURCE AO assistant public route allowlist is missing')
-              for route in required_public_routes:
-                  if f'"{route}"' not in assistant_text:
-                      fail(f'SOURCE AO assistant route missing from allowlist: {route}')
 
-              for private_route in (
-                  '/source-ao/ops.html',
-                  '/source-ao/review.html',
-                  '/source-ao/requests.html',
-              ):
-                  if f'"{private_route}"' in assistant_text:
-                      fail(f'public SOURCE AO assistant must not allow private route: {private_route}')
+          required_knowledge = {
+              'SOURCE AO positioning': 'sourceAO: Object.freeze({',
+              'Evidence states': 'coreRulePt:',
+              'Commercial intake limits': 'intakeTruthPt:',
+              'SOURCE AO privacy boundaries': 'privacyPt:',
+          }
+          for label, needle in required_knowledge.items():
+              if needle not in knowledge_text:
+                  fail(f'SOURCE AO assistant knowledge is missing {label}')
 
-              if expected_cache_version:
-                  for html_path in ROOT.glob('*.html'):
-                      html = html_path.read_text(encoding='utf-8')
-                      for match in re.finditer(r'assistant\.js\?v=([^"\'<>\s]+)', html):
-                          page_cache_version = match.group(1)
-                          if not page_cache_version.startswith(expected_cache_version):
-                              fail(
-                                  f'stale SOURCE AO assistant cache version in {html_path}: '
-                                  f"{page_cache_version} does not start with {expected_cache_version}"
-                              )
+          if not knowledge_updated_match:
+              fail('source-ao-assistant-knowledge.js does not declare an updated YYYY-MM-DD date')
+
+          required_public_routes = (
+              '/source-ao/',
+              '/en/source-ao/',
+              '/source-ao/radar/',
+              '/en/source-ao/radar/',
+              '/source-ao/smart-rfq/',
+              '/en/source-ao/smart-rfq/',
+          )
+          if 'const allowedPaths = new Set([' not in assistant_text:
+              fail('SOURCE AO assistant public route allowlist is missing')
+          for route in required_public_routes:
+              if f'\"{route}\"' not in assistant_text:
+                  fail(f'SOURCE AO assistant route missing from allowlist: {route}')
+
+          for private_route in (
+              '/source-ao/ops.html',
+              '/source-ao/review.html',
+              '/source-ao/requests.html',
+          ):
+              if f'\"{private_route}\"' in assistant_text:
+                  fail(f'public SOURCE AO assistant must not allow private route: {private_route}')
+
+          if expected_cache_version:
+              for html_path in ROOT.glob('*.html'):
+                  html = html_path.read_text(encoding='utf-8')
+                  for match in re.finditer(r'assistant\\.js\\?v=([^\"\\\'<>\\s]+)', html):
+                      page_cache_version = match.group(1)
+                      if not page_cache_version.startswith(expected_cache_version):
+                          fail(
+                              f'stale SOURCE AO assistant cache version in {html_path}: '
+                              f\"{page_cache_version} does not start with {expected_cache_version}\"
+                          )
 
           # GitHub Pages should have a custom lightweight 404 page.
           not_found = ROOT / '404.html'
