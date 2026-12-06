@@ -35,6 +35,10 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Check SOURCE AO assistant and isolated knowledge syntax
+        run: |
+          node --check assistant.js
+          node --check source-ao-assistant-knowledge.js
       - name: Check assistant API bridge syntax
         run: node --check assistant-api-bridge.js
       - name: Test assistant policy and SOURCE AO retrieval boundary
