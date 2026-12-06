@@ -56,7 +56,7 @@ test.describe("SOURCE AO Smart RFQ", () => {
     await expect(page.locator("#rfqForm")).toBeVisible();
     await expect(page.locator("#sourceAoPreviewHomeLink")).toHaveAttribute("href", "/en/source-ao/");
     await expect(page.locator("#sourceAoSupplyLink")).toHaveAttribute("href", "/en/supply/");
-    await expect(page.locator("#sourceAoPrivacyLink")).toHaveAttribute("href", "/en/privacy/");
+    await expect(page.locator("#sourceAoPrivacyLink")).toHaveAttribute("href", "/en/source-ao/privacy.html");
 
     const first = page.locator(".rfq-item").first();
     await first.locator(".item-category").selectOption("cleaning-facilities");
@@ -76,7 +76,7 @@ test.describe("SOURCE AO Smart RFQ", () => {
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("What do you need to source?");
     await expect(page.locator(".item-description").first()).toHaveValue("Monthly maintenance of an office building");
     await expect(page.locator("#sourceAoPreviewHomeLink")).toHaveAttribute("href", "/en/source-ao/");
-    await expect(page.locator("#rfqPrivacyNoticeLink")).toHaveAttribute("href", "/en/privacy/");
+    await expect(page.locator("#rfqPrivacyNoticeLink")).toHaveAttribute("href", "/en/source-ao/privacy.html");
   });
 
   test("form has no horizontal overflow in Portuguese or English", async ({ page }) => {
