@@ -102,6 +102,8 @@ A vantagem digital deve ser demonstrada por:
 - O prompt de `cloudflare-ai/src/index.js` foi reorientado para sourcing/procurement, sem acesso ao SOURCE Copilot interno, D1 directa, rotas administrativas ou contactos privados.
 - Foram adicionados testes Playwright em `source-ao-assistant.spec.ts`, testes de política do Worker e validações CI específicas para a nova versão/cache e rotas permitidas.
 - Os avisos de privacidade HMATIAS foram corrigidos e foram publicadas cópias PT/EN do aviso SOURCE AO e termos dentro de `platform/astro-preview/public/`.
+- O widget marca a zona das mensagens com `data-clarity-mask="true"`; os avisos PT/EN informam que a conversa não é parâmetro de eventos GA4 e que o texto do chat é ocultado nas gravações Clarity quando a ferramenta está activa após consentimento.
+- O novo script `prepare-source-ao-legal-pages.mjs` aplica exactamente uma directiva robots às quatro páginas legais PT/EN: `noindex,nofollow` no preview e `index,follow` apenas num build explicitamente indexável no domínio oficial.
 - As alterações encontram-se apenas na branch `feat/hmatias-platform-modernization-20261111`. Não foi alterado `main`, DNS, website oficial publicado, Cloudflare Worker em produção ou base de dados de produção. O workflow de deploy do Worker só publica em `push` para `main`; neste PR corre apenas a validação.
 
 
