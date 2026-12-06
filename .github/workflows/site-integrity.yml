@@ -383,7 +383,7 @@ jobs:
                   )
 
               required_knowledge = {
-                  'SOURCE AO positioning': 'sourceAO: {',
+                  'SOURCE AO positioning': 'sourceAO: Object.freeze({',
                   'Evidence states': 'coreRulePt:',
                   'Commercial intake limits': 'intakeTruthPt:',
                   'SOURCE AO privacy boundaries': 'privacyPt:',
