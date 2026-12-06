@@ -65,8 +65,8 @@ jobs:
           const version = '20261206-sourceao1';
           if (!assistant.includes(`/source-ao-assistant-knowledge.js?v=${version}`)) throw new Error('SOURCE AO assistant knowledge cache URL is stale.');
           if (!assistant.includes(`window.SOURCE_AO_ASSISTANT_VERSION = "${version}"`)) throw new Error('SOURCE AO assistant version is stale.');
-          if (!knowledge.includes("version: '2026-12-06.1'")) throw new Error('SOURCE AO knowledge version is stale.');
-          for (const fact of ['sourceAO: {', 'coreRulePt:', 'intakeTruthPt:', 'searchTruthEn:']) {
+          if (!knowledge.includes('version: "2026-12-06.1"')) throw new Error('SOURCE AO knowledge version is stale.');
+          for (const fact of ['sourceAO: Object.freeze({', 'coreRulePt:', 'intakeTruthPt:', 'searchTruthEn:']) {
             if (!knowledge.includes(fact)) throw new Error('SOURCE AO knowledge is missing ' + fact);
           }
           if (!assistant.includes('const allowedPaths = new Set([')) throw new Error('SOURCE AO route allowlist is missing.');
