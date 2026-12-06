@@ -1,5 +1,6 @@
 ---
 import BaseLayout from "../../layouts/BaseLayout.astro";
+import SourceAoAssistant from "../../components/SourceAoAssistant.astro";
 import { Image } from "astro:assets";
 import sourceLogo from "../../../../../images/source-ao-logo.svg";
 import { company } from "../../data/site";
@@ -62,6 +63,7 @@ try {
     </section>
   </main>
   <footer class="source-footer"><a href="/source-ao/">SOURCE AO</a><span>Uma plataforma de sourcing operada pela HMATIAS.</span><a href={company.privacyUrl}>Privacidade</a><a href={company.termsUrl}>Termos</a><a href={company.whatsappUri}>Contacto comercial ↗</a></footer>
+  <SourceAoAssistant />
 </BaseLayout>
 <style>
 :root{--sa-ink:#10283b;--sa-navy:#071f34;--sa-blue:#1265a5;--sa-pale:#eaf2f8;--sa-muted:#5d6d7d;--sa-line:#d7e0e8;--sa-white:#fff}
