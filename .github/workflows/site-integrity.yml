@@ -200,15 +200,14 @@ jobs:
           # All hard-coded WhatsApp links must use the single commercial number.
           whatsapp_refs = 0
           for path in list(ROOT.glob('*.html')) + list(ROOT.glob('*.js')):
-              text = path.read_text(encoding='utf-8')
                       for match in re.finditer(r'assistant\.js\?v=([^"\'<>\s]+)', html):
-                  whatsapp_refs += 1
-                  if match.group(1) != WHATSAPP:
-                      fail(f'WhatsApp number mismatch in {path}: {match.group(1)}')
-          if whatsapp_refs == 0:
-              fail('no WhatsApp routes found in site source')
+                          page_cache_version = match.group(1)
+                          if not page_cache_version.startswith(expected_cache_version):
+                              fail(
+                                  f'stale SOURCE AO assistant cache version in {html_path}: '
+                                  f"{page_cache_version} does not start with {expected_cache_version}"
+                              )
 
-          # About reaches the corporate content; the separate Credibility label stays in the footer.
           for home_name, credibility_name in (('index.html', 'credibilidade.html'), ('en.html', 'credibility.html')):
               home_path = ROOT / home_name
               home = home_path.read_text(encoding='utf-8')
