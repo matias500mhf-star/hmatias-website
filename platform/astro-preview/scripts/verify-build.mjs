@@ -362,8 +362,8 @@ for (const [route, language, previewLabel, rfqHref] of radarRoutes) {
 }
 
 const partnerRoutes = [
-  ["source-ao/parceiros", "pt-AO", "/privacidade/", "/en/source-ao/partners/"],
-  ["en/source-ao/partners", "en", "/en/privacy/", "/source-ao/parceiros/"],
+  ["source-ao/parceiros", "pt-AO", "/source-ao/privacy.html", "/en/source-ao/partners/"],
+  ["en/source-ao/partners", "en", "/en/source-ao/privacy.html", "/source-ao/parceiros/"],
 ];
 for (const [route, language, privacyHref, languageHref] of partnerRoutes) {
   const file = join(outDir, route, "index.html");
