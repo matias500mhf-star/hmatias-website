@@ -76,11 +76,11 @@ async function completeStaticLegalSocialMetadata() {
   for (const relativePath of legalPaths) {
     const path = new URL(relativePath, distRoot);
     let html = await readFile(path, "utf8");
-    const title = html.match(/<title>([^<]+)<\\/title>/i)?.[1]?.trim();
-    const description = html.match(/<meta\\b[^>]*\\bname=["']description["'][^>]*>/i)?.[0]
-      ?.match(/\\bcontent=["']([^"']+)["']/i)?.[1];
-    const canonical = html.match(/<link\\b[^>]*\\brel=["']canonical["'][^>]*>/i)?.[0]
-      ?.match(/\\bhref=["']([^"']+)["']/i)?.[1];
+    const title = html.match(/<title>([^<]+)<\/title>/i)?.[1]?.trim();
+    const descriptionTag = html.match(/<meta\b[^>]*\bname=["']description["'][^>]*>/i)?.[0];
+    const description = descriptionTag?.match(/\bcontent=["']([^"']+)["']/i)?.[1];
+    const canonicalTag = html.match(/<link\b[^>]*\brel=["']canonical["'][^>]*>/i)?.[0];
+    const canonical = canonicalTag?.match(/\bhref=["']([^"']+)["']/i)?.[1];
     assert.ok(title && description && canonical, "Static SOURCE AO legal page is missing title, description or canonical: " + relativePath);
     const escapeAttribute = (value) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
     const metadata = [
@@ -95,7 +95,7 @@ async function completeStaticLegalSocialMetadata() {
       ['name="twitter:image"', '<meta name="twitter:image" content="' + configuredSite.origin + '/og-hmatias.jpg">'],
     ];
     const missing = metadata.filter(([marker]) => !html.includes(marker)).map(([, tag]) => tag);
-    if (missing.length) html = html.replace(/<\\/head>/i, "  " + missing.join("\\n  ") + "\\n</head>");
+    if (missing.length) html = html.replace(/<\/head>/i, "  " + missing.join("\n  ") + "\n</head>");
     await writeFile(path, html, "utf8");
   }
 }
