@@ -30,8 +30,8 @@ function staticLanguage(){
   const localizedLinks = {
     sourceAo: en ? '/en/source-ao/' : '/source-ao/',
     supply: en ? '/en/supply/' : '/supply/',
-    privacy: en ? '/en/privacy/' : '/privacidade/',
-    terms: en ? '/en/terms/' : '/termos/'
+    privacy: en ? '/en/source-ao/privacy.html' : '/source-ao/privacy.html',
+    terms: en ? '/en/source-ao/terms.html' : '/source-ao/terms.html'
   };
   for (const selector of ['#sourceAoLogoLink', '#sourceAoBackLink', '#sourceAoPreviewHomeLink']) {
     const node = $(selector);
