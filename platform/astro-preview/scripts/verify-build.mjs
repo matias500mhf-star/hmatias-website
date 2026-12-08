@@ -884,6 +884,30 @@ for (const pagePath of generatedPages) {
     continue;
   }
 
+  const isSourceAoPrivacy = relativePagePath === "source-ao/privacy.html" || relativePagePath === "en/source-ao/privacy.html";
+  const isSourceAoTerms = relativePagePath === "source-ao/terms.html" || relativePagePath === "en/source-ao/terms.html";
+  if (isSourceAoPrivacy || isSourceAoTerms) {
+    // Legal pages are standalone public product pages, not corporate-layout pages.
+    // Validate their own single footer and the required cross-link instead of
+    // incorrectly forcing the shared HMATIAS footer onto them.
+    const legalFooterMatches = [...pageHtml.matchAll(/<footer\\b[^>]*>[\\s\\S]*?<\\/footer>/g)];
+    assert.equal(legalFooterMatches.length, 1,
+      "SOURCE AO legal page must render exactly one product footer: " + relativePagePath);
+    const legalFooter = legalFooterMatches[0][0];
+    assert.match(legalFooter, /SOURCE AO/i,
+      "SOURCE AO legal footer must identify the product: " + relativePagePath);
+    assert.match(
+      legalFooter,
+      isSourceAoPrivacy
+        ? /href="[^"]*(?:terms|termos)[^"]*"/i
+        : /href="[^"]*(?:privacy|privacidade)[^"]*"/i,
+      "SOURCE AO legal footer must link to its complementary legal page: " + relativePagePath,
+    );
+    assert.match(pageHtml, /href="\\/+(?:en\\/)?source-ao\\/"/i,
+      "SOURCE AO legal page must provide a route back to the product: " + relativePagePath);
+    continue;
+  }
+
   const pageFooterMatches = [...pageHtml.matchAll(/<footer\b(?=[^>]*\bclass="site-footer")[^>]*>[\s\S]*?<\/footer>/g)];
   assert.equal(pageFooterMatches.length, 1, "Every generated corporate page must render exactly one shared footer: " + relativePagePath);
 
