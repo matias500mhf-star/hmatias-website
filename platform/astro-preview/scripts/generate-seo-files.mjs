@@ -66,6 +66,42 @@ Disallow: /
 
 await writeFile(new URL("robots.txt", distRoot), robots, "utf8");
 
+async function completeStaticLegalSocialMetadata() {
+  const legalPaths = [
+    "source-ao/privacy.html",
+    "source-ao/terms.html",
+    "en/source-ao/privacy.html",
+    "en/source-ao/terms.html",
+  ];
+  for (const relativePath of legalPaths) {
+    const path = new URL(relativePath, distRoot);
+    let html = await readFile(path, "utf8");
+    const title = html.match(/<title>([^<]+)<\\/title>/i)?.[1]?.trim();
+    const description = html.match(/<meta\\b[^>]*\\bname=["']description["'][^>]*>/i)?.[0]
+      ?.match(/\\bcontent=["']([^"']+)["']/i)?.[1];
+    const canonical = html.match(/<link\\b[^>]*\\brel=["']canonical["'][^>]*>/i)?.[0]
+      ?.match(/\\bhref=["']([^"']+)["']/i)?.[1];
+    assert.ok(title && description && canonical, "Static SOURCE AO legal page is missing title, description or canonical: " + relativePath);
+    const escapeAttribute = (value) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+    const metadata = [
+      ['property="og:title"', '<meta property="og:title" content="' + escapeAttribute(title) + '">'],
+      ['property="og:description"', '<meta property="og:description" content="' + escapeAttribute(description) + '">'],
+      ['property="og:type"', '<meta property="og:type" content="website">'],
+      ['property="og:url"', '<meta property="og:url" content="' + escapeAttribute(canonical) + '">'],
+      ['property="og:image"', '<meta property="og:image" content="' + configuredSite.origin + '/og-hmatias.jpg">'],
+      ['name="twitter:card"', '<meta name="twitter:card" content="summary_large_image">'],
+      ['name="twitter:title"', '<meta name="twitter:title" content="' + escapeAttribute(title) + '">'],
+      ['name="twitter:description"', '<meta name="twitter:description" content="' + escapeAttribute(description) + '">'],
+      ['name="twitter:image"', '<meta name="twitter:image" content="' + configuredSite.origin + '/og-hmatias.jpg">'],
+    ];
+    const missing = metadata.filter(([marker]) => !html.includes(marker)).map(([, tag]) => tag);
+    if (missing.length) html = html.replace(/<\\/head>/i, "  " + missing.join("\\n  ") + "\\n</head>");
+    await writeFile(path, html, "utf8");
+  }
+}
+
+await completeStaticLegalSocialMetadata();
+
 const sitemapPath = new URL("sitemap.xml", distRoot);
 if (!productionIndexingEnabled) {
   // Preview deployments must not advertise an indexable sitemap.
