@@ -1,36 +1,95 @@
 ---
-import { Image } from "astro:assets";
+import { Picture } from "astro:assets";
 import { projects } from "../data/projects";
+import { company } from "../data/site";
+
+const isEnglish = Astro.url.pathname.startsWith("/en/");
+const catalogueUrl = isEnglish ? "/en/works-catalogue/" : company.worksCatalogueUrl;
+const englishCaptions = [
+  {
+    category: "METAL STRUCTURES",
+    title: "Metal structure and supporting masonry",
+    description: "Metal structure, sheet roof covering and supporting masonry visible during an execution stage.",
+    alt: "Metal structure with sheet roof covering and supporting masonry"
+  },
+  {
+    category: "INFRASTRUCTURE",
+    title: "Earthmoving and site preparation",
+    description: "Earthmoving equipment on natural ground, with excavated and levelled material visible.",
+    alt: "Earthmoving equipment on natural ground"
+  },
+  {
+    category: "FACILITIES · MAINTENANCE",
+    title: "Profiled roofing sheets",
+    description: "New profiled sheets positioned beside existing sheets on a roof under intervention.",
+    alt: "New profiled roofing sheets beside existing sheets"
+  },
+  {
+    category: "RURAL CONSTRUCTION",
+    title: "Pavilions with metal roofing",
+    description: "Two elongated pavilions with metal roofing and partially open sides.",
+    alt: "Two elongated pavilions with metal roofing and partially open sides"
+  },
+  {
+    category: "MASONRY AND STRUCTURE",
+    title: "Masonry, openings and structural elements",
+    description: "Masonry walls with openings and visible concrete structural elements during construction.",
+    alt: "Masonry wall with openings and visible concrete structural elements"
+  },
+  {
+    category: "CONCRETE STRUCTURES",
+    title: "Compartmented concrete structure",
+    description: "A compartmented concrete structure shown during the construction phase.",
+    alt: "Compartmented concrete structure with internal divisions"
+  }
+];
 ---
-<section class="portfolio section-pad" id="projetos">
+
+<section class="portfolio section-pad" id={isEnglish ? "projects" : "projetos"} aria-labelledby="homepage-work-heading">
   <div class="portfolio-top">
     <div>
-      <div class="section-kicker">03 / TRABALHO REAL</div>
-      <h2>O trabalho<br /><em>fala por si.</em></h2>
+      <div class="section-kicker">{isEnglish ? "02 / VISUAL REFERENCES" : "02 / REFERÊNCIAS VISUAIS"}</div>
+      <h2 id="homepage-work-heading">
+        {isEnglish ? <>Construction in detail<br /><em>visible elements and stages.</em></> : <>Construção em detalhe<br /><em>elementos e fases visíveis.</em></>}
+      </h2>
     </div>
-    <p>Uma seleção de trabalhos e registos visuais da atividade da HMATIAS.</p>
+    <p>{isEnglish
+      ? "A selection of construction elements and execution stages from the visual archive. Captions describe only what can be observed."
+      : "Uma selecção de elementos construtivos e fases de execução presentes no arquivo visual. As legendas descrevem apenas o que é observável."}</p>
   </div>
 
   <div class="project-grid">
-    {projects.map((project) => (
+    {projects.map((project, index) => (
       <article class="project-card">
         <figure class="project-photo">
-          <Image
+          <Picture
             src={project.image}
-            alt={project.alt}
-            widths={[480, 720, 1040]}
+            alt={isEnglish ? englishCaptions[index].alt : project.alt}
+            widths={[480, 720, 960, 1120]}
             sizes="(max-width: 650px) 100vw, 50vw"
-            format="webp"
-            quality={82}
-          />
+            formats={["avif", "webp"]} fallbackFormat="jpg"
+            quality={88} decoding="async" loading="lazy" />
         </figure>
         <div class="project-caption">
-          <span>{project.category}</span>
-          <h3>{project.title}</h3>
-          <p>{project.description}</p>
+          <span>{isEnglish ? englishCaptions[index].category : project.category}</span>
+          <h3>{isEnglish ? englishCaptions[index].title : project.title}</h3>
+          <p>{isEnglish ? englishCaptions[index].description : project.description}</p>
         </div>
       </article>
     ))}
   </div>
-  <div class="portfolio-note"><span>IMAGENS DE TRABALHOS REAIS</span><span>HMATIAS · ANGOLA</span></div>
+
+  <div class="portfolio-note">
+    <span>{isEnglish ? "VISUAL ARCHIVE · VISIBLE ELEMENTS" : "ARQUIVO VISUAL · ELEMENTOS VISÍVEIS"}</span>
+    <span>HMATIAS · ANGOLA</span>
+  </div>
+  <div class="portfolio-catalogue-link">
+    <a data-analytics-event="catalogue_open" data-analytics-catalogue="works" href={catalogueUrl}>
+      {isEnglish ? "View works and supply catalogue" : "Ver catálogo de obras e fornecimentos"} <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+  <style>
+    .portfolio-catalogue-link { display:flex; justify-content:flex-end; margin-top:24px; }
+    .portfolio-catalogue-link a { display:inline-flex; align-items:center; gap:18px; padding-bottom:9px; color:var(--hm-blue); border-bottom:1px solid var(--hm-blue); font-size:11px; font-weight:700; }
+  </style>
 </section>
