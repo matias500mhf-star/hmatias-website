@@ -890,7 +890,7 @@ for (const pagePath of generatedPages) {
     // Legal pages are standalone public product pages, not corporate-layout pages.
     // Validate their own single footer and the required cross-link instead of
     // incorrectly forcing the shared HMATIAS footer onto them.
-    const legalFooterMatches = [...pageHtml.matchAll(/<footer\\b[^>]*>[\\s\\S]*?<\\/footer>/g)];
+    const legalFooterMatches = [...pageHtml.matchAll(/<footer\b[^>]*>[\s\S]*?<\/footer>/g)];
     assert.equal(legalFooterMatches.length, 1,
       "SOURCE AO legal page must render exactly one product footer: " + relativePagePath);
     const legalFooter = legalFooterMatches[0][0];
@@ -903,7 +903,7 @@ for (const pagePath of generatedPages) {
         : /href="[^"]*(?:privacy|privacidade)[^"]*"/i,
       "SOURCE AO legal footer must link to its complementary legal page: " + relativePagePath,
     );
-    assert.match(pageHtml, /href="\\/+(?:en\\/)?source-ao\\/"/i,
+    assert.match(pageHtml, /href="\/(?:en\/)?source-ao\/"/i,
       "SOURCE AO legal page must provide a route back to the product: " + relativePagePath);
     continue;
   }
