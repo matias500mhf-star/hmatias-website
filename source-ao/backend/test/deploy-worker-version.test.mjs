@@ -12,6 +12,23 @@ test('builds a single-version 100 percent Cloudflare deployment',()=>{
   assert.deepEqual(Object.keys(payload.annotations),['workers/message']);
 });
 
+test('accepts Cloudflare version response IDs in snake_case or camelCase',async()=>{
+  const result=await deployWorkerVersion({
+    accountId:'account-id',
+    token:'secret-token',
+    workerName:'source-ao-api-staging',
+    versionId:version,
+    message:'Rollback rehearsal baseline',
+    retryDelaysMs:[],
+    fetchImpl:async()=>new Response(JSON.stringify({
+      success:true,
+      result:{id:'deployment-id',versions:[{versionId:version,percentage:100}]}
+    }),{status:200,headers:{'content-type':'application/json'}})
+  });
+  assert.equal(result.versionId,version);
+  assert.equal(result.percentage,100);
+});
+
 test('posts directly to the Worker deployments API with force=true',async()=>{
   let request;
   const result=await deployWorkerVersion({
