@@ -72,8 +72,8 @@ if(pantera.status==='in_stock_confirmed') fail('official catalogue entry must no
 
 const formolMission=await get('/api/procurement-mission?q='+encodeURIComponent('formol 37% 1L urgente')+'&location='+encodeURIComponent('Luanda'));
 if(formolMission?.mission?.interpretation?.item_id!=='item-formaldehyde') fail('formaldehyde acceptance case was not interpreted correctly');
-if(!(formolMission.mission.exact_matches||[]).length) fail('formaldehyde acceptance case returned no exact source-checked match');
-if((formolMission.mission.exact_matches||[]).some(row=>row.status==='in_stock_confirmed'&&!row.verified_at)) fail('formaldehyde mission exposed untraceable stock confirmation');
+if(formolMission.mission.status!=='manual_compliance_review_required'||formolMission.mission.manual_review?.required!==true||formolMission.mission.manual_review?.supplier_discovery_paused!==true) fail('formaldehyde mission must pause supplier discovery pending manual compliance review');
+if((formolMission.mission.exact_matches||[]).length||(formolMission.mission.product_matches||[]).length||(formolMission.mission.supplier_candidates||[]).length||formolMission.mission.rfq) fail('formaldehyde manual-review mission exposed product matches, suppliers or an RFQ before compliance approval');
 
 const strapMission=await get('/api/procurement-mission?q='+encodeURIComponent('cinta PP 9mm 1 rolo urgente')+'&location='+encodeURIComponent('Luanda'));
 if(strapMission?.mission?.interpretation?.item_id!=='item-packaging-strapping') fail('PP strapping acceptance case was not interpreted correctly');
