@@ -58,9 +58,26 @@ export async function deployWorkerVersion({
     }
 
     if(response.ok&&result?.success===true){
-      const deployed=result?.result?.versions||[];
-      const matching=deployed.some(v=>v.version_id===versionId&&Number(v.percentage)===100);
-      if(!matching) throw new Error('Cloudflare did not confirm the requested version at 100% traffic');
+      const deployed=Array.isArray(result?.result?.versions)?result.result.versions:[];
+      const matching=deployed.some(v=>{
+        const returnedVersion=String(v?.version_id??v?.versionId??'').toLowerCase();
+        return returnedVersion===versionId.toLowerCase()&&Number(v?.percentage)===100;
+      });
+      if(!matching){
+        console.log(JSON.stringify({
+          workerName,
+          requestedVersionId:versionId,
+          deploymentId:result?.result?.id||null,
+          returnedVersions:deployed
+        },null,2));
+        throw new Error('Cloudflare accepted the deployment but did not confirm the requested version at 100% traffic');
+      }
+      console.log(JSON.stringify({
+        workerName,
+        deploymentId:result?.result?.id||null,
+        confirmedVersionId:versionId,
+        percentage:100
+      }));
       return {
         workerName,
         deploymentId:result?.result?.id||null,
