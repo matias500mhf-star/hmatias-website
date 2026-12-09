@@ -354,7 +354,26 @@ jobs:
 
           echo "Rolling staging API back to recorded baseline."
           npx wrangler versions deploy "$SOURCE_AO_BASELINE_API_VERSION@100%" --yes             --name source-ao-api-staging             --config wrangler.staging.runtime.jsonc             --message "Source AO staging rollback rehearsal: baseline API"
-          npm run smoke:staging
+          # The recorded baseline may predate candidate-only procurement controls.
+          # Validate baseline availability/readiness here; run full acceptance smoke
+          # only after restoring the reviewed candidate below.
+          node --input-type=module <<'NODE'
+          const base=(process.env.SOURCE_AO_API_BASE||'').replace(/\/$/,'');
+          if(!base) throw new Error('SOURCE_AO_API_BASE is required for baseline smoke');
+          for(const path of ['/health','/ready']){
+            const response=await fetch(base+path,{headers:{accept:'application/json'}});
+            if(!response.ok) throw new Error(`Baseline ${path} returned HTTP ${response.status}`);
+            const payload=await response.json();
+            if(payload?.ok!==true) throw new Error(`Baseline ${path} did not return ok=true`);
+            if(path==='/ready'){
+              if(payload.ready!==true) throw new Error('Baseline /ready did not return ready=true');
+              for(const key of ['configuration','database','rate_limits','contact_retention']){
+                if(payload.checks?.[key]!==true) throw new Error(`Baseline readiness check failed: ${key}`);
+              }
+            }
+          }
+          console.log('Baseline API health/readiness PASS.');
+          NODE
 
           echo "Rolling staging frontend back to recorded baseline."
           npx wrangler versions deploy "$SOURCE_AO_BASELINE_WEB_VERSION@100%" --yes             --name source-ao-web-staging             --config wrangler.web.staging.runtime.jsonc             --message "Source AO staging rollback rehearsal: baseline web"
