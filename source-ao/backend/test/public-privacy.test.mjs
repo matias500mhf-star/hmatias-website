@@ -101,6 +101,8 @@ test('public procurement remains anonymous even with an admin header; the protec
 });
 
 test('public static build and offline search require only catalogue, opportunity and verification policy data',async t=>{
+  assert.equal(PUBLIC_DATA_FILES.includes('catalog.json'),false,'master catalogue must stay private');
+  assert.equal(PUBLIC_DATA_FILES.includes('public-catalog.json'),true,'sanitised catalogue must be present');
   const out=await mkdtemp(path.join(tmpdir(),'source-ao-public-'));t.after(()=>rm(out,{recursive:true,force:true}));
   await copyPublicData(out);
   assert.deepEqual((await readdir(out)).sort(),[...PUBLIC_DATA_FILES].sort());
