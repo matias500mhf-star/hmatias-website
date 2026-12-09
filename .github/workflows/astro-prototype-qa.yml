@@ -50,10 +50,10 @@ jobs:
         working-directory: platform/astro-preview
     steps:
       - name: Checkout source
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js from project pin
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
           node-version-file: platform/astro-preview/.node-version
 
@@ -89,7 +89,7 @@ jobs:
         run: npx lhci autorun --config=./lighthouserc.cjs
 
       - name: Upload static preview artifact
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: hmatias-astro-preview
           path: platform/astro-preview/dist/
@@ -97,7 +97,7 @@ jobs:
           retention-days: 7
       - name: Upload browser and Lighthouse QA reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: hmatias-browser-quality-reports
           path: |
@@ -108,7 +108,7 @@ jobs:
           include-hidden-files: true
       - name: Upload generated dependency lockfile
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: hmatias-astro-lockfile
           path: platform/astro-preview/package-lock.json
@@ -197,14 +197,14 @@ jobs:
 
       - name: Download verified static site artifact
         if: steps.credentials.outputs.ready == 'true' && steps.token.outputs.active == 'true'
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: hmatias-astro-preview
           path: ./cloudflare-pages-dist
 
       - name: Publish Pull Request preview
         if: steps.credentials.outputs.ready == 'true' && steps.token.outputs.active == 'true'
-        uses: cloudflare/wrangler-action@v3
+        uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_PAGES_API_TOKEN }}
           accountId: 080c9eefe0c4dd70619fa213756e69ca
