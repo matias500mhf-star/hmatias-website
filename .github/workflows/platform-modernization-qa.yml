@@ -146,8 +146,6 @@ jobs:
       - name: Regenerate reviewed CSS bundles on isolated QA branch
         if: github.event_name == 'push' && github.ref == 'refs/heads/qa-base/hmatias-astro-20261111'
         shell: bash
-        env:
-          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           node scripts/build-home-css.mjs --write
@@ -157,8 +155,7 @@ jobs:
             git add home-base.css home-details.css clean-base.css clean-details.css
             git commit -m "chore(css): regenerate pinned homepage bundles"
             git push origin HEAD:qa-base/hmatias-astro-20261111
-            gh workflow run .github/workflows/platform-modernization-qa.yml --ref qa-base/hmatias-astro-20261111
-            echo "Generated CSS committed; dispatched a clean validation run for the new branch head."
+            echo "Generated CSS committed. Validation continues in this isolated QA run."
           else
             echo "Generated CSS bundles already match their reviewed source stylesheets."
           fi
