@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - "feat/hmatias-platform-modernization-20261111"
+      - "qa-base/hmatias-astro-20261111"
     paths:
       - "package.json"
       - "package-lock.json"
@@ -19,6 +20,7 @@ on:
       - "source-ao/**"
       - "lead-intake/**"
       - ".github/workflows/platform-modernization-qa.yml"
+  workflow_dispatch:
   pull_request:
     branches:
       - "main"
@@ -140,6 +142,26 @@ jobs:
 
       - name: Map shared page dependencies
         run: npm run map:page-dependencies
+
+      - name: Regenerate reviewed CSS bundles on isolated QA branch
+        if: github.event_name == 'push' && github.ref == 'refs/heads/qa-base/hmatias-astro-20261111'
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          node scripts/build-home-css.mjs --write
+          if ! git diff --quiet -- home-base.css home-details.css clean-base.css clean-details.css; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add home-base.css home-details.css clean-base.css clean-details.css
+            git commit -m "chore(css): regenerate pinned homepage bundles"
+            git push origin HEAD:qa-base/hmatias-astro-20261111
+            gh workflow run .github/workflows/platform-modernization-qa.yml --ref qa-base/hmatias-astro-20261111
+            echo "Generated CSS committed; dispatched a clean validation run for the new branch head."
+          else
+            echo "Generated CSS bundles already match their reviewed source stylesheets."
+          fi
 
       - name: Validate generated CSS bundles
         run: node scripts/build-home-css.mjs
