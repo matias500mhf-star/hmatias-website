@@ -186,33 +186,93 @@ function sourceAoContextMessage(context) {
   return guidance.join("\n");
 }
 
-const ALLOWED_ORIGINS=new Set(["https://comercialhmatiasps.com","https://www.comercialhmatiasps.com"]);
-function corsHeaders(origin){const h={"Access-Control-Allow-Methods":"GET, POST, OPTIONS","Access-Control-Allow-Headers":"Content-Type","Access-Control-Max-Age":"86400","Vary":"Origin"};if(ALLOWED_ORIGINS.has(origin))h["Access-Control-Allow-Origin"]=origin;return h;}
-function json(data,status,origin){return new Response(JSON.stringify(data),{status,headers:{"Content-Type":"application/json; charset=utf-8",...corsHeaders(origin),"Cache-Control":"no-store","X-Content-Type-Options":"nosniff","Referrer-Policy":"strict-origin-when-cross-origin"}});}
+const PRODUCTION_ALLOWED_ORIGINS = new Set([
+  "https://comercialhmatiasps.com",
+  "https://www.comercialhmatiasps.com"
+]);
+
+function getAllowedOrigins(env = {}) {
+  const configured = typeof env.ALLOWED_ORIGINS === "string"
+    ? env.ALLOWED_ORIGINS.trim()
+    : "";
+  if (!configured) return PRODUCTION_ALLOWED_ORIGINS;
+
+  const allowed = new Set();
+  for (const candidate of configured.split(",").map(value => value.trim()).filter(Boolean)) {
+    try {
+      const parsed = new URL(candidate);
+      if (parsed.protocol === "https:" && parsed.origin === candidate &&
+          !parsed.username && !parsed.password) {
+        allowed.add(parsed.origin);
+      }
+    } catch {
+      // Invalid staging origins are ignored; never broaden the allowlist.
+    }
+  }
+  return allowed;
+}
+
+function corsHeaders(origin, allowedOrigins = PRODUCTION_ALLOWED_ORIGINS) {
+  const headers = {
+    "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+    "Access-Control-Allow-Headers": "Content-Type",
+    "Access-Control-Max-Age": "86400",
+    "Vary": "Origin"
+  };
+  if (allowedOrigins.has(origin)) headers["Access-Control-Allow-Origin"] = origin;
+  return headers;
+}
+
+function json(data, status, origin, allowedOrigins = PRODUCTION_ALLOWED_ORIGINS) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: {
+      "Content-Type": "application/json; charset=utf-8",
+      ...corsHeaders(origin, allowedOrigins),
+      "Cache-Control": "no-store",
+      "X-Content-Type-Options": "nosniff",
+      "Referrer-Policy": "strict-origin-when-cross-origin"
+    }
+  });
+}
 export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
+    const allowedOrigins = getAllowedOrigins(env);
     const url = new URL(request.url);
     if (request.method === "OPTIONS") {
-      if (origin && !ALLOWED_ORIGINS.has(origin)) return json({ error: "Origin not allowed" }, 403, origin);
-      return new Response(null, { status: 204, headers: corsHeaders(origin) });
+      if (origin && !allowedOrigins.has(origin)) return json({ error: "Origin not allowed" }, 403, origin, allowedOrigins);
+      return new Response(null, { status: 204, headers: corsHeaders(origin, allowedOrigins) });
     }
     if (request.method === "GET" && (url.pathname === "/health" || url.pathname === "/api/ai")) {
-      return json({ status: "ok", service: "hmatias-ai-assistant" }, 200, origin);
+      return json({ status: "ok", service: "hmatias-ai-assistant" }, 200, origin, allowedOrigins);
     }
-    if (url.pathname !== "/api/ai" || request.method !== "POST") return json({ error: "Not found" }, 404, origin);
-    if (!ALLOWED_ORIGINS.has(origin)) return json({ error: "Origin not allowed" }, 403, origin);
+    if (url.pathname !== "/api/ai" || request.method !== "POST") return json({ error: "Not found" }, 404, origin, allowedOrigins);
+    if (!allowedOrigins.has(origin)) return json({ error: "Origin not allowed" }, 403, origin, allowedOrigins);
+
+    if (env.RATE_LIMITER && typeof env.RATE_LIMITER.limit === "function") {
+      try {
+        const clientKey = request.headers.get("CF-Connecting-IP") || "unknown";
+        const result = await env.RATE_LIMITER.limit({ key: clientKey });
+        if (!result?.success) {
+          return json({ error: "Rate limit exceeded" }, 429, origin, allowedOrigins);
+        }
+      } catch (error) {
+        console.error("HMATIAS AI rate limiter unavailable", error);
+        return json({ error: "Assistant temporarily unavailable" }, 503, origin, allowedOrigins);
+      }
+    }
 
     const contentType = request.headers.get("Content-Type") || "";
-    if (!contentType.toLowerCase().includes("application/json")) return json({ error: "Content-Type must be application/json" }, 415, origin);
+    if (!contentType.toLowerCase().includes("application/json")) return json({ error: "Content-Type must be application/json" }, 415, origin, allowedOrigins);
 
     let body;
     try { body = await request.json(); }
-    catch { return json({ error: "Invalid JSON" }, 400, origin); }
+    catch { return json({ error: "Invalid JSON" }, 400, origin, allowedOrigins); }
 
     const message = typeof body?.message === "string" ? body.message.trim() : "";
-    if (!message) return json({ error: "Message is required" }, 400, origin);
-    if (message.length > 1200) return json({ error: "Message too long" }, 413, origin);
+    if (!message) return json({ error: "Message is required" }, 400, origin, allowedOrigins);
+    if (message.length > 1200) return json({ error: "Message too long" }, 413, origin, allowedOrigins);
 
     const history = Array.isArray(body?.history)
       ? body.history.slice(-6)
@@ -243,14 +303,14 @@ export default {
         temperature: 0.15
       });
       const answer = result?.response?.trim();
-      if (!answer) return json({ error: "Empty AI response" }, 502, origin);
-      return json({ answer, reply: answer }, 200, origin);
+      if (!answer) return json({ error: "Empty AI response" }, 502, origin, allowedOrigins);
+      return json({ answer, reply: answer }, 200, origin, allowedOrigins);
     } catch (error) {
       console.error("HMATIAS AI error", error);
       return json({
         error: "O assistente está temporariamente indisponível.",
         reply: "O assistente está temporariamente indisponível. Contacte a HMATIAS pelo WhatsApp: +244 948 806 673."
-      }, 503, origin);
+      }, 503, origin, allowedOrigins);
     }
   }
 };
