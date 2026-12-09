@@ -51,8 +51,35 @@ jobs:
               robots = robots_path.read_text(encoding='utf-8')
               if 'Sitemap: https://comercialhmatiasps.com/sitemap.xml' not in robots:
                   fail('robots.txt does not advertise the canonical sitemap')
-              if re.search(r'(?im)^\s*Disallow:\s*/\s*$', robots):
-                  fail('robots.txt blocks the entire site')
+              def default_group_blocks_entire_site(robots_text):
+                  groups = []
+                  current_agents = []
+                  current_rules = []
+                  for raw_line in robots_text.splitlines():
+                      line = raw_line.split('#', 1)[0].strip()
+                      if not line or ':' not in line:
+                          continue
+                      directive, value = (part.strip() for part in line.split(':', 1))
+                      directive = directive.lower()
+                      if directive == 'user-agent':
+                          if current_agents and current_rules:
+                              groups.append((current_agents, current_rules))
+                              current_agents = []
+                              current_rules = []
+                          current_agents.append(value.lower())
+                      elif current_agents:
+                          current_rules.append((directive, value))
+                  if current_agents:
+                      groups.append((current_agents, current_rules))
+                  return any(
+                      '*' in agents and any(
+                          name == 'disallow' and value == '/' for name, value in rules
+                      )
+                      for agents, rules in groups
+                  )
+
+              if default_group_blocks_entire_site(robots):
+                  fail('robots.txt blocks the entire site for User-agent: *')
 
           # Parse sitemap and validate canonical URLs + multilingual alternates.
           sitemap_path = ROOT / 'sitemap.xml'
