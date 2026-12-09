@@ -65,7 +65,8 @@ export async function deployWorkerVersion({
       // The create endpoint may return the deployment ID before embedding its
       // versions in the response. Read the deployment back before declaring success.
       if(!deployed.length&&deploymentId){
-        const readBackUrl=new URL(`${url.toString()}/${encodeURIComponent(deploymentId)}`);
+        const basePath=url.pathname.endsWith('/')?url.pathname.slice(0,-1):url.pathname;
+        const readBackUrl=new URL(`${url.origin}${basePath}/${encodeURIComponent(deploymentId)}`);
         const readBack=await fetchImpl(readBackUrl,{
           method:'GET',
           headers:{
