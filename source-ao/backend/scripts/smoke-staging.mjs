@@ -48,7 +48,8 @@ const exactSkuChecks=[
 for(const [reference,itemId] of exactSkuChecks){
   const byReference=await get('/api/search?q='+encodeURIComponent(reference)+'&location='+encodeURIComponent('Portugal'));
   const result=(byReference.results||[]).find(row=>row.id===itemId);
-  if(!result||result.status!=='source_checked') fail('Carbodiam factory reference '+reference+' missing or not source-traceable in staging D1');
+  if(!result||!['source_checked','needs_reconfirmation'].includes(result.status)) fail('Carbodiam factory reference '+reference+' missing or has no source-traceable catalogue record in staging D1');
+  if(result.verification?.source_type!=='supplier_official_channel'||!result.verification?.verified_at||!result.verification?.expires_at) fail('Carbodiam factory reference '+reference+' has no dated official-source provenance');
   const local=await get('/api/search?q='+encodeURIComponent(reference)+'&location='+encodeURIComponent('Luanda'));
   const localResult=(local.results||[]).find(row=>row.id===itemId);
   if(!localResult||localResult.status!=='discovered') fail('Portugal catalogue reference '+reference+' incorrectly implies current Luanda stock');
@@ -66,7 +67,7 @@ if(!(wekaSearch.results||[]).some(row=>row.id==='item-weka-dk17')) fail('WEKA DK
 
 const panteraReference=await get('/api/search?q=9193&location=Portugal');
 const pantera=(panteraReference.results||[]).find(row=>row.id==='item-carbodiam-pantera-115');
-if(!pantera||pantera.status!=='source_checked'||pantera.verification?.source_type!=='supplier_official_channel') fail('Carbodiam PANTERA factory reference 9193 is not source-traceable');
+if(!pantera||!['source_checked','needs_reconfirmation'].includes(pantera.status)||pantera.verification?.source_type!=='supplier_official_channel'||!pantera.verification?.verified_at||!pantera.verification?.expires_at) fail('Carbodiam PANTERA factory reference 9193 is not source-traceable');
 if(pantera.status==='in_stock_confirmed') fail('official catalogue entry must not be treated as confirmed stock');
 
 const formolMission=await get('/api/procurement-mission?q='+encodeURIComponent('formol 37% 1L urgente')+'&location='+encodeURIComponent('Luanda'));
