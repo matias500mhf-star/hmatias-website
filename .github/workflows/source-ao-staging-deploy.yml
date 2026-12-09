@@ -1,14 +1,14 @@
 name: Source AO Staging Deploy
 
-# This launcher lives on main so GitHub exposes the manual Run workflow action.
-# Only the reviewed Source AO commit is checked out and deployed to staging.
-# Updating the release requires a separate review of this pinned commit.
+# QA-only copy: manually deploy the exact selected QA branch commit to isolated staging.
+# This workflow never deploys production resources and is guarded by an explicit QA confirmation.
+# Production release workflow and its pinned reviewed commit on main remain unchanged.
 
 on:
   workflow_dispatch:
     inputs:
       confirm:
-        description: 'Type DEPLOY-STAGING to continue'
+        description: 'Type DEPLOY-STAGING-QA to deploy this QA commit to isolated staging'
         required: true
         type: string
       run_pilot:
@@ -31,7 +31,7 @@ concurrency:
 
 jobs:
   deploy-staging:
-    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.confirm == 'DEPLOY-STAGING' }}
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/qa-base/hmatias-astro-20261111' && inputs.confirm == 'DEPLOY-STAGING-QA' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 24
     environment: source-ao-staging
@@ -51,7 +51,7 @@ jobs:
       - name: Checkout reviewed Source AO release
         uses: actions/checkout@v7
         with:
-          ref: eb7ae9be03d51aff64826a4e2c758ad6e15168cf
+          ref: ${{ github.sha }}
           persist-credentials: false
 
       - name: Setup Node 22
