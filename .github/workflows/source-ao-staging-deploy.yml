@@ -336,6 +336,42 @@ jobs:
             exit 1
           fi
 
+          deploy_baseline_version() {
+            local worker="$1"
+            local version="$2"
+            local config="$3"
+            local message="$4"
+            local log_file="$RUNNER_TEMP/rollback-${worker}.log"
+            local attempt=1
+            local status=1
+
+            while [ "$attempt" -le 6 ]; do
+              echo "Rollback attempt $attempt/6 for $worker using recorded version $version."
+              if npx wrangler versions deploy "$version@100%" --yes --name "$worker" --config "$config" --message "$message" >"$log_file" 2>&1; then
+                cat "$log_file"
+                rm -f "$log_file"
+                return 0
+              else
+                status=$?
+                cat "$log_file"
+              fi
+
+              if grep -Eq 'code: 100146|requested Worker version could not be found' "$log_file"; then
+                echo "Cloudflare returned transient version lookup 100146 for $worker; retrying after propagation delay."
+                sleep $((attempt * 3))
+                attempt=$((attempt+1))
+                continue
+              fi
+
+              rm -f "$log_file"
+              return "$status"
+            done
+
+            echo "::error title=Rollback version lookup exhausted::Cloudflare did not resolve the selected baseline version for $worker after six bounded attempts." >&2
+            rm -f "$log_file"
+            return 1
+          }
+
           restore_candidate_on_error() {
             local failure_status=$?
             trap - ERR
@@ -365,11 +401,11 @@ jobs:
           trap restore_candidate_on_error ERR
 
           echo "Rolling staging API back to the selected latest 100% baseline."
-          npx wrangler versions deploy "$SOURCE_AO_BASELINE_API_VERSION@100%" --yes --name source-ao-api-staging --config wrangler.staging.runtime.jsonc --message "Source AO staging rollback rehearsal: verified baseline API"
+          deploy_baseline_version source-ao-api-staging "$SOURCE_AO_BASELINE_API_VERSION" wrangler.staging.runtime.jsonc "Source AO staging rollback rehearsal: verified baseline API"
           npm run smoke:staging
 
           echo "Rolling staging frontend back to the selected latest 100% baseline."
-          npx wrangler versions deploy "$SOURCE_AO_BASELINE_WEB_VERSION@100%" --yes --name source-ao-web-staging --config wrangler.web.staging.runtime.jsonc --message "Source AO staging rollback rehearsal: verified baseline web"
+          deploy_baseline_version source-ao-web-staging "$SOURCE_AO_BASELINE_WEB_VERSION" wrangler.web.staging.runtime.jsonc "Source AO staging rollback rehearsal: verified baseline web"
           npm run smoke:web:staging
 
           echo "Restoring reviewed Source AO candidate."
