@@ -11,8 +11,7 @@ export function buildWorkerDeploymentPayload(versionId,message){
     strategy:'percentage',
     versions:[{version_id:versionId,percentage:100}],
     annotations:{
-      'workers/message':message,
-      'workers/triggered_by':'source-ao-staging-rollback-rehearsal'
+      'workers/message':message
     }
   };
 }
