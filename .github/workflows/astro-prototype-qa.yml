@@ -120,14 +120,14 @@ jobs:
 
   deploy-cloudflare-pages-preview:
     name: Deploy isolated Cloudflare Pages preview
-    if: github.event_name == 'pull_request' && github.event.pull_request.number == 316
+    if: github.event_name == 'pull_request' && github.event.pull_request.number == 327
     needs: build-and-verify
     runs-on: ubuntu-latest
     timeout-minutes: 10
     environment: source-ao-staging
     env:
-      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID || '080c9eefe0c4dd70619fa213756e69ca' }}
+      CLOUDFLARE_PAGES_API_TOKEN: ${{ secrets.CLOUDFLARE_PAGES_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: 080c9eefe0c4dd70619fa213756e69ca
       CF_PAGES_PROJECT: hmatias-pr316-preview
       CF_PAGES_BRANCH: pr-316
     steps:
@@ -135,9 +135,9 @@ jobs:
         id: credentials
         shell: bash
         run: |
-          if [ -z "${CLOUDFLARE_API_TOKEN:-}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
+          if [ -z "${CLOUDFLARE_PAGES_API_TOKEN:-}" ] || [ -z "${CLOUDFLARE_ACCOUNT_ID:-}" ]; then
             echo "ready=false" >> "$GITHUB_OUTPUT"
-            echo "::warning::Cloudflare Pages deploy skipped. Add CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID to the source-ao-staging environment secrets (or set CLOUDFLARE_ACCOUNT_ID as an environment variable)."
+            echo "::warning::Cloudflare Pages deploy skipped. Add CLOUDFLARE_PAGES_API_TOKEN to the source-ao-staging environment secrets (or set CLOUDFLARE_ACCOUNT_ID as an environment variable)."
           else
             echo "ready=true" >> "$GITHUB_OUTPUT"
           fi
@@ -149,17 +149,17 @@ jobs:
         run: |
           set -euo pipefail
           status="$(curl --silent --show-error --output "$RUNNER_TEMP/cloudflare-token-verify.json" --write-out '%{http_code}' \
-            --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            --header "Authorization: Bearer $CLOUDFLARE_PAGES_API_TOKEN" \
             "https://api.cloudflare.com/client/v4/user/tokens/verify")"
           if [ "$status" != "200" ]; then
             jq -r '.errors[]? | "Cloudflare API error \(.code): \(.message)"' "$RUNNER_TEMP/cloudflare-token-verify.json" || true
-            echo "::error::Cloudflare token verification failed (HTTP $status). Replace CLOUDFLARE_API_TOKEN with a valid active token."
+            echo "::error::Cloudflare token verification failed (HTTP $status). Replace CLOUDFLARE_PAGES_API_TOKEN with a valid active token."
             exit 1
           fi
           token_status="$(jq -r '.result.status // "unknown"' "$RUNNER_TEMP/cloudflare-token-verify.json")"
           token_success="$(jq -r '.success // false' "$RUNNER_TEMP/cloudflare-token-verify.json")"
           if [ "$token_success" != "true" ] || [ "$token_status" != "active" ]; then
-            echo "::error::Cloudflare API token is not active (status: $token_status). Replace CLOUDFLARE_API_TOKEN."
+            echo "::error::Cloudflare API token is not active (status: $token_status). Replace CLOUDFLARE_PAGES_API_TOKEN."
             exit 1
           fi
           echo "active=true" >> "$GITHUB_OUTPUT"
@@ -172,13 +172,13 @@ jobs:
           set -euo pipefail
           api="https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects"
           status="$(curl --silent --show-error --output "$RUNNER_TEMP/pages-project.json" --write-out '%{http_code}' \
-            --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$api/$CF_PAGES_PROJECT")"
+            --header "Authorization: Bearer $CLOUDFLARE_PAGES_API_TOKEN" "$api/$CF_PAGES_PROJECT")"
           if [ "$status" = "200" ]; then
             echo "Cloudflare Pages preview project already exists."
           elif [ "$status" = "404" ]; then
             status="$(curl --silent --show-error --output "$RUNNER_TEMP/pages-create.json" --write-out '%{http_code}' \
               --request POST "$api" \
-              --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+              --header "Authorization: Bearer $CLOUDFLARE_PAGES_API_TOKEN" \
               --header "Content-Type: application/json" \
               --data "{\"name\":\"$CF_PAGES_PROJECT\",\"production_branch\":\"main\"}")"
             [ "$status" = "200" ] || { cat "$RUNNER_TEMP/pages-create.json"; echo "::error::Could not create isolated Cloudflare Pages project (HTTP $status)."; exit 1; }
@@ -204,6 +204,6 @@ jobs:
         if: steps.credentials.outputs.ready == 'true' && steps.token.outputs.active == 'true'
         uses: cloudflare/wrangler-action@v3
         with:
-          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID || '080c9eefe0c4dd70619fa213756e69ca' }}
+          apiToken: ${{ secrets.CLOUDFLARE_PAGES_API_TOKEN }}
+          accountId: 080c9eefe0c4dd70619fa213756e69ca
           command: pages deploy ./cloudflare-pages-dist --project-name=hmatias-pr316-preview --branch=pr-316
