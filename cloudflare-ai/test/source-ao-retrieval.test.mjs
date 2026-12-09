@@ -2,11 +2,11 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import assistant from "../src/index.js";
 
-function makeRequest(message, extra = {}) {
+function makeRequest(message, extra = {}, origin = "https://comercialhmatiasps.com") {
   return new Request("https://hmatias-ai-assistant.workers.dev/api/ai", {
     method: "POST",
     headers: {
-      "Origin": "https://comercialhmatiasps.com",
+      "Origin": origin,
       "Content-Type": "application/json"
     },
     body: JSON.stringify({ message, ...extra })
@@ -25,6 +25,82 @@ function makeEnv(capture, overrides = {}) {
     ...overrides
   };
 }
+
+test("preview allowlist is configurable without expanding production origins", async () => {
+  const capture = {};
+  const previewOrigin = "https://pr-316.hmatias-pr316-preview.pages.dev";
+  const response = await assistant.fetch(
+    makeRequest("Quais são os serviços do SOURCE AO?", {}, previewOrigin),
+    makeEnv(capture, { ALLOWED_ORIGINS: previewOrigin })
+  );
+
+  assert.equal(response.status, 200);
+  assert.equal(response.headers.get("Access-Control-Allow-Origin"), previewOrigin);
+
+  const blocked = await assistant.fetch(
+    makeRequest("Quais são os serviços do SOURCE AO?"),
+    makeEnv({}, { ALLOWED_ORIGINS: previewOrigin })
+  );
+  assert.equal(blocked.status, 403);
+  assert.equal(blocked.headers.get("Access-Control-Allow-Origin"), null);
+});
+
+test("staging allowlist rejects malformed and non-HTTPS origins", async () => {
+  const response = await assistant.fetch(
+    makeRequest("Pergunta de teste.", {}, "http://localhost:4321"),
+    makeEnv({}, {
+      ALLOWED_ORIGINS: "http://localhost:4321, https://pr-316.hmatias-pr316-preview.pages.dev/path"
+    })
+  );
+  assert.equal(response.status, 403);
+});
+
+test("configured rate limiter rejects requests before calling AI", async () => {
+  const capture = {};
+  let rateLimitKey = null;
+  const response = await assistant.fetch(
+    new Request("https://hmatias-ai-assistant-staging.workers.dev/api/ai", {
+      method: "POST",
+      headers: {
+        "Origin": "https://pr-316.hmatias-pr316-preview.pages.dev",
+        "Content-Type": "application/json",
+        "CF-Connecting-IP": "192.0.2.10"
+      },
+      body: JSON.stringify({ message: "Teste de limite." })
+    }),
+    makeEnv(capture, {
+      ALLOWED_ORIGINS: "https://pr-316.hmatias-pr316-preview.pages.dev",
+      RATE_LIMITER: {
+        async limit({ key }) {
+          rateLimitKey = key;
+          return { success: false };
+        }
+      }
+    })
+  );
+
+  assert.equal(response.status, 429);
+  assert.equal(rateLimitKey, "192.0.2.10");
+  assert.equal(capture.model, undefined);
+});
+
+test("configured rate limiter fails closed when the binding is unavailable", async () => {
+  const capture = {};
+  const response = await assistant.fetch(
+    makeRequest("Teste de limite.", {}, "https://pr-316.hmatias-pr316-preview.pages.dev"),
+    makeEnv(capture, {
+      ALLOWED_ORIGINS: "https://pr-316.hmatias-pr316-preview.pages.dev",
+      RATE_LIMITER: {
+        async limit() {
+          throw new Error("rate limiter unavailable");
+        }
+      }
+    })
+  );
+
+  assert.equal(response.status, 503);
+  assert.equal(capture.model, undefined);
+});
 
 test("SOURCE AO retrieval calls only the configured staging public-search route", async t => {
   const originalFetch = globalThis.fetch;
