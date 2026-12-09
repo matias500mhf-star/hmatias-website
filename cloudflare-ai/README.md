@@ -9,6 +9,25 @@
 - Its authoritative Wrangler configuration is `cloudflare-ai/wrangler.jsonc`, with Worker name `hmatias-ai-assistant` and entry point `src/index.js`.
 - The deployment and post-deploy smoke tests for that Worker are owned by `.github/workflows/hmatias-ai-worker-deploy.yml`. Changes under `cloudflare-ai/**` or to `assistant-api-bridge.js` trigger the validation workflow; pushes to `main` deploy the dedicated assistant Worker and test both its health endpoint and a real AI response.
 
+## Dedicated staging Worker
+
+The separate staging assistant is configured by `cloudflare-ai/wrangler.staging.jsonc` and uses the same reviewed `src/index.js` code without sharing the production Worker identity.
+
+- Worker name: `hmatias-ai-assistant-staging`.
+- AI binding: `AI` only.
+- Rate limiting: `RATE_LIMITER`, 20 requests per 60 seconds. Cloudflare documents these limits as approximate and applied independently by Cloudflare location; they are not a globally strict cap.
+- CORS: `ALLOWED_ORIGINS` is restricted to `https://pr-316.hmatias-pr316-preview.pages.dev`.
+- No D1, KV, R2, service bindings, production routes or secrets are configured.
+- `SOURCE_AO_PUBLIC_API_BASE` is deliberately absent. Do not connect the assistant to the SOURCE AO API until its separate staging Worker, D1 migrations, public endpoint and privacy tests have passed.
+
+From the `cloudflare-ai` directory, after explicit approval and confirmation that the rate-limit namespace ID is unique in the account:
+
+```bash
+npx wrangler deploy --config wrangler.staging.jsonc
+```
+
+Never deploy this configuration using the root `wrangler.jsonc` or `cloudflare-ai/wrangler.jsonc`; those identify other Workers. The production Worker and its CORS allowlist remain unchanged.
+
 ## Separate root Wrangler configuration
 
 The repository-root `wrangler.jsonc` is named `hmatias-website1` and points at the same source file using a different Worker identity. It belongs to a separate Cloudflare Workers Builds integration and is **not** the authoritative deployment configuration for the website assistant.
