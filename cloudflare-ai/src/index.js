@@ -239,13 +239,16 @@ export default {
   async fetch(request, env) {
     const origin = request.headers.get("Origin") || "";
     const allowedOrigins = getAllowedOrigins(env);
+    const serviceName = typeof env.SERVICE_NAME === "string" && env.SERVICE_NAME.trim()
+      ? env.SERVICE_NAME.trim().slice(0, 80)
+      : "hmatias-ai-assistant";
     const url = new URL(request.url);
     if (request.method === "OPTIONS") {
       if (origin && !allowedOrigins.has(origin)) return json({ error: "Origin not allowed" }, 403, origin, allowedOrigins);
       return new Response(null, { status: 204, headers: corsHeaders(origin, allowedOrigins) });
     }
     if (request.method === "GET" && (url.pathname === "/health" || url.pathname === "/api/ai")) {
-      return json({ status: "ok", service: "hmatias-ai-assistant" }, 200, origin, allowedOrigins);
+      return json({ status: "ok", service: serviceName }, 200, origin, allowedOrigins);
     }
     if (url.pathname !== "/api/ai" || request.method !== "POST") return json({ error: "Not found" }, 404, origin, allowedOrigins);
     if (!allowedOrigins.has(origin)) return json({ error: "Origin not allowed" }, 403, origin, allowedOrigins);
