@@ -195,7 +195,11 @@ function getAllowedOrigins(env = {}) {
   const configured = typeof env.ALLOWED_ORIGINS === "string"
     ? env.ALLOWED_ORIGINS.trim()
     : "";
-  if (!configured) return PRODUCTION_ALLOWED_ORIGINS;
+  if (!configured) {
+    return env.SERVICE_NAME === "hmatias-ai-assistant-staging"
+      ? new Set()
+      : PRODUCTION_ALLOWED_ORIGINS;
+  }
 
   const allowed = new Set();
   for (const candidate of configured.split(",").map(value => value.trim()).filter(Boolean)) {
@@ -252,6 +256,11 @@ export default {
     }
     if (url.pathname !== "/api/ai" || request.method !== "POST") return json({ error: "Not found" }, 404, origin, allowedOrigins);
     if (!allowedOrigins.has(origin)) return json({ error: "Origin not allowed" }, 403, origin, allowedOrigins);
+
+    if (serviceName === "hmatias-ai-assistant-staging" &&
+        (!env.RATE_LIMITER || typeof env.RATE_LIMITER.limit !== "function")) {
+      return json({ error: "Rate limiter not configured" }, 503, origin, allowedOrigins);
+    }
 
     if (env.RATE_LIMITER && typeof env.RATE_LIMITER.limit === "function") {
       try {
