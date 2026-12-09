@@ -9,7 +9,7 @@ test('builds a single-version 100 percent Cloudflare deployment',()=>{
   assert.equal(payload.strategy,'percentage');
   assert.deepEqual(payload.versions,[{version_id:version,percentage:100}]);
   assert.equal(payload.annotations['workers/message'],'Rollback rehearsal baseline');
-  assert.equal(payload.annotations['workers/triggered_by'],'source-ao-staging-rollback-rehearsal');
+  assert.deepEqual(Object.keys(payload.annotations),['workers/message']);
 });
 
 test('posts directly to the Worker deployments API with force=true',async()=>{
