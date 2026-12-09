@@ -55,10 +55,21 @@ await writeFile(path.join(out,'robots.txt'),'User-agent: *\nDisallow: /\n',{mode
 const config={
   $schema:'node_modules/wrangler/config-schema.json',
   name:'source-ao-web-staging',
+  main:'src/staging-web-worker.js',
   compatibility_date:'2026-09-23',
-  // Source AO staging is a static, multi-page site — never SPA-fallback
-  // unknown/private data paths to index.html with HTTP 200.
-  assets:{directory:'./.staging-web',not_found_handling:'none'}
+  // A Worker-first boundary protects private asset namespaces even if an older
+  // static asset manifest is still present at an edge location.
+  assets:{
+    directory:'./.staging-web',
+    binding:'ASSETS',
+    not_found_handling:'none',
+    run_worker_first:[
+      '/data/*','/DATA/*',
+      '/backend/*','/BACKEND/*',
+      '/docs/*','/DOCS/*',
+      '/verification-desk.html','/review-desk.html','/sourcing-desk.html'
+    ]
+  }
 };
 await writeFile(path.join(backendRoot,'wrangler.web.staging.runtime.jsonc'),JSON.stringify(config,null,2)+'\n',{mode:0o600});
 
