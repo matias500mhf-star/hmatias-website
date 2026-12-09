@@ -13,7 +13,7 @@ const PRIVATE_DESK_PATHS=new Set([
 function normalizePath(pathname){
   let value=String(pathname||'/');
   try{value=decodeURIComponent(value);}catch{return null;}
-  return value.replace(/\\/{2,}/g,'/').toLowerCase();
+  return `/${value.split('/').filter(Boolean).join('/')}`.toLowerCase();
 }
 
 export function shouldBlockStagingPath(pathname){
