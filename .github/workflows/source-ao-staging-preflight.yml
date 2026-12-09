@@ -1,0 +1,199 @@
+name: SOURCE AO staging readiness (read-only)
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+    paths:
+      - "source-ao/backend/**"
+      - "source-ao/data/**"
+      - "platform/astro-preview/**"
+      - "cloudflare-ai/wrangler.staging.jsonc"
+      - ".github/workflows/source-ao-staging-preflight.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: source-ao-staging-preflight-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  staging-readiness:
+    name: Read-only SOURCE AO staging preflight
+    if: github.event_name == 'pull_request' && github.event.pull_request.number == 327
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: source-ao-staging
+    defaults:
+      run:
+        working-directory: source-ao/backend
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID || '080c9eefe0c4dd70619fa213756e69ca' }}
+      SOURCE_AO_STAGING_D1_ID: ${{ secrets.SOURCE_AO_STAGING_D1_ID || vars.SOURCE_AO_STAGING_D1_ID }}
+      SOURCE_AO_STAGING_PUBLIC_ORIGIN: ${{ vars.SOURCE_AO_STAGING_PUBLIC_ORIGIN || secrets.SOURCE_AO_STAGING_PUBLIC_ORIGIN }}
+      SOURCE_AO_API_BASE: ${{ vars.SOURCE_AO_STAGING_API_BASE || secrets.SOURCE_AO_STAGING_API_BASE }}
+
+    steps:
+      - name: Checkout reviewed QA branch
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          package-manager-cache: false
+
+      - name: Check required protected configuration
+        id: config
+        shell: bash
+        run: |
+          set -euo pipefail
+          required=(
+            CLOUDFLARE_API_TOKEN
+            CLOUDFLARE_ACCOUNT_ID
+            SOURCE_AO_STAGING_D1_ID
+            SOURCE_AO_STAGING_PUBLIC_ORIGIN
+            SOURCE_AO_API_BASE
+          )
+          missing=()
+          for key in "${required[@]}"; do
+            if [ -z "${!key:-}" ]; then missing+=("$key"); fi
+          done
+          if [ "${#missing[@]}" -gt 0 ]; then
+            {
+              echo "## SOURCE AO staging preflight"
+              echo
+              echo "**Blocked — missing protected configuration names:**"
+              for key in "${missing[@]}"; do echo "- `$key`"; done
+              echo
+              echo "No deployment, migration, secret change or data write was attempted."
+            } >> "$GITHUB_STEP_SUMMARY"
+            for key in "${missing[@]}"; do
+              echo "::error title=Missing staging configuration::$key is not configured in the source-ao-staging environment."
+            done
+            exit 2
+          fi
+          if [[ ! "$SOURCE_AO_STAGING_D1_ID" =~ ^[0-9a-fA-F-]{32,40}$ ]]; then
+            echo "::error title=Invalid staging D1 identifier::SOURCE_AO_STAGING_D1_ID is not a valid D1 UUID."
+            exit 2
+          fi
+          for pair in "SOURCE_AO_STAGING_PUBLIC_ORIGIN:$SOURCE_AO_STAGING_PUBLIC_ORIGIN" "SOURCE_AO_API_BASE:$SOURCE_AO_API_BASE"; do
+            value="${pair#*:}"
+            [[ "$value" == https://* ]] || { echo "::error title=Invalid staging URL::${pair%%:*} must use HTTPS."; exit 2; }
+          done
+          [[ "$SOURCE_AO_STAGING_PUBLIC_ORIGIN" != "https://comercialhmatiasps.com" ]] || {
+            echo "::error title=Production origin rejected::Staging origin cannot be the official HMATIAS domain."; exit 2;
+          }
+          [[ "$SOURCE_AO_API_BASE" != "https://source-ao-api.comercialhmatiasps.com" ]] || {
+            echo "::error title=Production API rejected::Staging API base cannot point to the production hostname."; exit 2;
+          }
+          case "$CLOUDFLARE_API_TOKEN" in
+            Bearer\ *|bearer\ *|\\"*\\"|\\'*\\')
+              echo "::error title=Malformed Cloudflare token::Use the raw token value without a Bearer prefix or surrounding quotes."
+              exit 2
+              ;;
+          esac
+          if [[ "$CLOUDFLARE_API_TOKEN" =~ [[:space:]] ]]; then
+            echo "::error title=Malformed Cloudflare token::The token contains whitespace."
+            exit 2
+          fi
+          echo "ready=true" >> "$GITHUB_OUTPUT"
+          {
+            echo "## SOURCE AO staging preflight"
+            echo
+            echo "- Required protected settings: present"
+            echo "- D1 identifier syntax: valid"
+            echo "- Staging URLs: HTTPS and not the official production origin"
+            echo "- No deployment, migration or data write will be performed"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Verify Cloudflare token is active
+        if: steps.config.outputs.ready == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          file="$RUNNER_TEMP/cloudflare-token-verify.json"
+          status="$(curl --silent --show-error --output "$file" --write-out '%{http_code}' \
+            --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/user/tokens/verify")"
+          if [ "$status" != "200" ] || [ "$(jq -r '.success // false' "$file")" != "true" ] || [ "$(jq -r '.result.status // "unknown"' "$file")" != "active" ]; then
+            jq -r '.errors[]? | "Cloudflare API error \\(.code): \\(.message)"' "$file" || true
+            echo "::error title=Cloudflare token verification failed::The configured staging token is not active or cannot be verified."
+            exit 1
+          fi
+          echo "Cloudflare API token is active."
+
+      - name: Verify D1 database identity and read access
+        if: steps.config.outputs.ready == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          file="$RUNNER_TEMP/source-ao-d1-metadata.json"
+          status="$(curl --silent --show-error --output "$file" --write-out '%{http_code}' \
+            --header "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/d1/database/$SOURCE_AO_STAGING_D1_ID?fields=name,uuid")"
+          if [ "$status" != "200" ] || [ "$(jq -r '.success // false' "$file")" != "true" ]; then
+            jq -r '.errors[]? | "Cloudflare API error \\(.code): \\(.message)"' "$file" || true
+            echo "::error title=Staging D1 not accessible::Could not read the configured D1 database metadata."
+            exit 1
+          fi
+          name="$(jq -r '.result.name // ""' "$file")"
+          uuid="$(jq -r '.result.uuid // ""' "$file")"
+          if [ "$name" != "source-ao-staging" ] || [ "${uuid,,}" != "${SOURCE_AO_STAGING_D1_ID,,}" ]; then
+            echo "::error title=Wrong D1 database::The configured identifier does not resolve to source-ao-staging."
+            exit 1
+          fi
+          echo "Read-only D1 identity check passed: source-ao-staging."
+
+      - name: Install backend tooling
+        if: steps.config.outputs.ready == 'true'
+        run: npm install --no-audit --no-fund
+
+      - name: Generate temporary staging-only Wrangler config
+        if: steps.config.outputs.ready == 'true'
+        run: node scripts/prepare-staging-config.mjs
+
+      - name: Verify required API Worker secret names without reading values
+        if: steps.config.outputs.ready == 'true'
+        shell: bash
+        run: |
+          set -euo pipefail
+          file="$RUNNER_TEMP/source-ao-staging-secret-names.json"
+          npx wrangler secret list --format json --config wrangler.staging.runtime.jsonc > "$file"
+          node --input-type=module - "$file" <<'NODE'
+          import {readFileSync} from 'node:fs';
+          const records=JSON.parse(readFileSync(process.argv[2],'utf8'));
+          if(!Array.isArray(records)) throw new Error('Invalid Cloudflare Worker secret metadata response');
+          const names=new Set(records.map(record=>record.name));
+          const required=['ADMIN_API_TOKEN','CONFIRMATION_SECRET','PII_ENCRYPTION_KEY','RATE_LIMIT_SECRET'];
+          const missing=required.filter(name=>!names.has(name));
+          if(missing.length) {
+            for(const name of missing) console.error('Missing Cloudflare Worker secret name: '+name);
+            process.exit(2);
+          }
+          console.log('All four required staging API Worker secret names are present; values were not read.');
+          NODE
+
+      - name: Verify staging API and database acceptance checks
+        if: steps.config.outputs.ready == 'true'
+        env:
+          SOURCE_AO_API_BASE: ${{ env.SOURCE_AO_API_BASE }}
+        run: npm run smoke:staging
+
+      - name: Verify public staging frontend isolation
+        if: steps.config.outputs.ready == 'true'
+        env:
+          SOURCE_AO_STAGING_PUBLIC_ORIGIN: ${{ env.SOURCE_AO_STAGING_PUBLIC_ORIGIN }}
+          SOURCE_AO_API_BASE: ${{ env.SOURCE_AO_API_BASE }}
+        run: npm run smoke:web:staging
+
+      - name: Remove temporary configuration and metadata files
+        if: always()
+        shell: bash
+        run: |
+          rm -f wrangler.staging.runtime.jsonc wrangler.web.staging.runtime.jsonc
+          rm -f "$RUNNER_TEMP/cloudflare-token-verify.json" "$RUNNER_TEMP/source-ao-d1-metadata.json"
+          rm -f "$RUNNER_TEMP/source-ao-staging-secret-names.json"
