@@ -23,6 +23,15 @@ test("preview robots blocks crawling and does not advertise a sitemap", async ()
   await assert.rejects(readFile(join(dist, "sitemap.xml"), "utf8"), { code: "ENOENT" });
 });
 
+test("Cloudflare Pages preview publishes route-wide noindex and security headers", async () => {
+  const headers = await readFile(join(dist, "_headers"), "utf8");
+  assert.match(headers, /^\/\*\s*$/m, "Cloudflare Pages header rule must cover every preview path");
+  assert.match(headers, /^\s*X-Robots-Tag:\s*noindex,\s*nofollow\s*$/im);
+  assert.match(headers, /^\s*X-Content-Type-Options:\s*nosniff\s*$/im);
+  assert.match(headers, /^\s*X-Frame-Options:\s*DENY\s*$/im);
+  assert.match(headers, /^\s*Referrer-Policy:\s*strict-origin-when-cross-origin\s*$/im);
+});
+
 test("every generated HTML page is explicitly non-indexable", async () => {
   const files = await htmlFiles(dist);
   assert.ok(files.length >= 40, "Expected the complete bilingual preview, found " + files.length + " HTML files");
