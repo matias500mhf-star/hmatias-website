@@ -61,8 +61,11 @@ async function runCase({name,query,quantity}){
 
   const state=await request(`/api/admin/collector/runs/${encodeURIComponent(runId)}/discovery`,{admin:true});
   const collector=await request(`/api/admin/collector/runs/${encodeURIComponent(runId)}`,{admin:true});
+  // Supplier shortlist and direct contact channels are private operational data.
+  // The acceptance drill must use the authenticated admin projection, never the public route.
   const mission=await request(
-    '/api/procurement-mission?q='+encodeURIComponent(query)+'&location=Luanda&quantity='+encodeURIComponent(quantity)
+    '/api/admin/procurement-mission?q='+encodeURIComponent(query)+'&location=Luanda&quantity='+encodeURIComponent(quantity),
+    {admin:true}
   );
 
   await request(`/api/admin/collector/runs/${encodeURIComponent(runId)}/finish`,{
