@@ -78,8 +78,8 @@ if((formolMission.mission.exact_matches||[]).length||(formolMission.mission.prod
 const strapMission=await get('/api/procurement-mission?q='+encodeURIComponent('cinta PP 9mm 1 rolo urgente')+'&location='+encodeURIComponent('Luanda'));
 if(strapMission?.mission?.interpretation?.item_id!=='item-packaging-strapping') fail('PP strapping acceptance case was not interpreted correctly');
 if(!(strapMission.mission.requirement?.specifications||[]).includes('9mm')) fail('PP strapping acceptance case lost the 9 mm specification');
-if(!(strapMission.mission.supplier_candidates||[]).length) fail('PP strapping acceptance case returned no Angola supplier candidates');
-if(!(strapMission.mission.supplier_candidates||[]).some(row=>row.whatsapp||row.phone||row.email||row.website)) fail('PP strapping acceptance case returned no contactable supplier candidate');
+if(!strapMission.mission.rfq?.pt||!strapMission.mission.rfq?.en) fail('PP strapping acceptance case did not produce bilingual supplier-request text');
+if(Object.hasOwn(strapMission.mission,'supplier_candidates')||Object.hasOwn(strapMission.mission,'fast_path')||Object.hasOwn(strapMission.mission,'contactable_candidates')) fail('public PP strapping mission exposed private supplier shortlist or contact routing');
 
 const opportunities=await get('/api/opportunities');
 const opps=Array.isArray(opportunities)?opportunities:(opportunities.results||opportunities.opportunities||[]);
