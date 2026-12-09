@@ -26,6 +26,7 @@ on:
       - "source-ao/rfq-model.js"
       - "platform/astro-preview/scripts/generate-public-catalog.mjs"
       - ".github/workflows/astro-prototype-qa.yml"
+      - ".github/workflows/source-ao-staging-deploy.yml"
   workflow_dispatch:
 
 permissions:
@@ -120,7 +121,7 @@ jobs:
 
   deploy-cloudflare-pages-preview:
     name: Deploy isolated Cloudflare Pages preview
-    if: github.event_name == 'pull_request' && github.event.pull_request.number == 327
+    if: (github.event_name == 'pull_request' && github.event.pull_request.number == 327) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/qa-base/hmatias-astro-20261111')
     needs: build-and-verify
     runs-on: ubuntu-latest
     timeout-minutes: 10
