@@ -45,6 +45,26 @@ test("preview allowlist is configurable without expanding production origins", a
   assert.equal(blocked.headers.get("Access-Control-Allow-Origin"), null);
 });
 
+test("staging service fails closed when its origin allowlist is missing", async () => {
+  const response = await assistant.fetch(
+    makeRequest("Pergunta de teste."),
+    makeEnv({}, { SERVICE_NAME: "hmatias-ai-assistant-staging" })
+  );
+  assert.equal(response.status, 403);
+});
+
+test("staging service fails closed when its rate limiter binding is missing", async () => {
+  const previewOrigin = "https://pr-316.hmatias-pr316-preview.pages.dev";
+  const response = await assistant.fetch(
+    makeRequest("Pergunta de teste.", {}, previewOrigin),
+    makeEnv({}, {
+      SERVICE_NAME: "hmatias-ai-assistant-staging",
+      ALLOWED_ORIGINS: previewOrigin
+    })
+  );
+  assert.equal(response.status, 503);
+});
+
 test("staging allowlist rejects malformed and non-HTTPS origins", async () => {
   const response = await assistant.fetch(
     makeRequest("Pergunta de teste.", {}, "http://localhost:4321"),
