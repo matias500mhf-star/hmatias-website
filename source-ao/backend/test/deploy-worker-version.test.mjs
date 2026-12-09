@@ -55,6 +55,60 @@ test('posts directly to the Worker deployments API with force=true',async()=>{
   assert.equal(result.percentage,100);
 });
 
+test('reads the created deployment back when the create response omits versions',async()=>{
+  const calls=[];
+  const result=await deployWorkerVersion({
+    accountId:'account-id',
+    token:'secret-token',
+    workerName:'source-ao-api-staging',
+    versionId:version,
+    message:'Rollback rehearsal baseline',
+    retryDelaysMs:[],
+    fetchImpl:async(url,options)=>{
+      calls.push({url:String(url),method:options.method});
+      if(options.method==='POST'){
+        return new Response(JSON.stringify({
+          success:true,
+          result:{id:'deployment-readback-id',versions:[]}
+        }),{status:200,headers:{'content-type':'application/json'}});
+      }
+      return new Response(JSON.stringify({
+        success:true,
+        result:{id:'deployment-readback-id',versions:[{version_id:version,percentage:100}]}
+      }),{status:200,headers:{'content-type':'application/json'}});
+    }
+  });
+  assert.equal(calls.length,2);
+  assert.equal(calls[0].method,'POST');
+  assert.equal(calls[1].method,'GET');
+  assert.match(calls[1].url,/deployments\/deployment-readback-id$/);
+  assert.equal(result.verifiedBy,'deployment-read-back');
+  assert.equal(result.versionId,version);
+});
+
+test('does not pass rollback when deployment read-back reports less than 100 percent',async()=>{
+  await assert.rejects(()=>deployWorkerVersion({
+    accountId:'account-id',
+    token:'secret-token',
+    workerName:'source-ao-api-staging',
+    versionId:version,
+    message:'Rollback rehearsal baseline',
+    retryDelaysMs:[],
+    fetchImpl:async(url,options)=>{
+      if(options.method==='POST'){
+        return new Response(JSON.stringify({
+          success:true,
+          result:{id:'deployment-readback-id',versions:[]}
+        }),{status:200,headers:{'content-type':'application/json'}});
+      }
+      return new Response(JSON.stringify({
+        success:true,
+        result:{id:'deployment-readback-id',versions:[{version_id:version,percentage:90}]}
+      }),{status:200,headers:{'content-type':'application/json'}});
+    }
+  }),/read-back did not confirm the requested version at 100% traffic/);
+});
+
 test('retries only transient Cloudflare version lookup 100146 responses',async()=>{
   let calls=0;
   const result=await deployWorkerVersion({
