@@ -149,6 +149,16 @@ jobs:
           NODE
           rm -f "$api_file" "$web_file"
 
+      - name: Verify rollback baseline before changing staging
+        if: ${{ inputs.rehearse_rollback }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Validating the currently active staging versions before any deployment."
+          npm run smoke:staging
+          npm run smoke:web:staging
+          echo "Recorded rollback baseline passed the full API and frontend privacy smokes."
+
       - name: Verify existing Cloudflare Worker secrets
         # Values stay in Cloudflare. The API readiness test validates them after deploy.
         shell: bash
