@@ -27,6 +27,7 @@ on:
       - "platform/astro-preview/scripts/generate-public-catalog.mjs"
       - ".github/workflows/astro-prototype-qa.yml"
       - ".github/workflows/source-ao-staging-deploy.yml"
+  # Re-run this workflow after updating the dedicated Pages-only token in source-ao-staging.
   workflow_dispatch:
 
 permissions:
