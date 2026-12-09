@@ -321,7 +321,7 @@ jobs:
           set -euo pipefail
           grep -q 'workflow_dispatch:' .github/workflows/source-ao-staging-deploy.yml
           ! grep -Eq '^  (push|pull_request|schedule):' .github/workflows/source-ao-staging-deploy.yml
-          grep -q "inputs.confirm == 'DEPLOY-STAGING'" .github/workflows/source-ao-staging-deploy.yml
+          grep -q "inputs.confirm == 'DEPLOY-STAGING-QA'" .github/workflows/source-ao-staging-deploy.yml
           grep -q 'Verify existing Cloudflare Worker secrets' .github/workflows/source-ao-staging-deploy.yml
           grep -q "PII_ENCRYPTION_KEY" .github/workflows/source-ao-staging-deploy.yml
           grep -q "RATE_LIMIT_SECRET" .github/workflows/source-ao-staging-deploy.yml
