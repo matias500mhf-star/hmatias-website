@@ -56,7 +56,7 @@ for(const [reference,itemId] of exactSkuChecks){
 }
 const proforSearch=await get('/api/search?q='+encodeURIComponent('coroa diamantada PROFOR')+'&location='+encodeURIComponent('Portugal'));
 const proforItem=(proforSearch.results||[]).find(row=>row.id==='item-crown-family-carbodiam-profor');
-if(!proforItem||proforItem.status!=='source_checked') fail('Carbodiam PROFOR crown family is missing or not source-traceable in staging D1');
+if(!proforItem||!['source_checked','needs_reconfirmation'].includes(proforItem.status)||proforItem.verification?.source_type!=='supplier_official_channel'||!proforItem.verification?.verified_at||!proforItem.verification?.expires_at) fail('Carbodiam PROFOR crown family is missing or has no dated official-source provenance in staging D1');
 
 const grindingSearch=await get('/api/search?q='+encodeURIComponent('copos de desbaste diamantados')+'&location='+encodeURIComponent('Luanda'));
 const grindingItem=(grindingSearch.results||[]).find(row=>row.id==='item-synvor-diamond-grinding-cups');
