@@ -84,12 +84,16 @@ jobs:
             value="${pair#*:}"
             [[ "$value" == https://* ]] || { echo "::error title=Invalid staging URL::${pair%%:*} must use HTTPS."; exit 2; }
           done
-          [[ "$SOURCE_AO_STAGING_PUBLIC_ORIGIN" != "https://comercialhmatiasps.com" ]] || {
-            echo "::error title=Production origin rejected::Staging origin cannot be the official HMATIAS domain."; exit 2;
+          node --input-type=module <<'NODE'
+          const productionHosts = new Set(['comercialhmatiasps.com','www.comercialhmatiasps.com']);
+          for (const name of ['SOURCE_AO_STAGING_PUBLIC_ORIGIN','SOURCE_AO_API_BASE']) {
+            const url = new URL(process.env[name]);
+            const host = url.hostname.toLowerCase();
+            if (productionHosts.has(host) || host.endsWith('.comercialhmatiasps.com')) {
+              throw new Error(name + ' must not point to the official HMATIAS production domain or its subdomains.');
+            }
           }
-          [[ "$SOURCE_AO_API_BASE" != "https://source-ao-api.comercialhmatiasps.com" ]] || {
-            echo "::error title=Production API rejected::Staging API base cannot point to the production hostname."; exit 2;
-          }
+          NODE
           case "$CLOUDFLARE_API_TOKEN" in
             Bearer\ *|bearer\ *|\\"*\\"|\\'*\\')
               echo "::error title=Malformed Cloudflare token::Use the raw token value without a Bearer prefix or surrounding quotes."
