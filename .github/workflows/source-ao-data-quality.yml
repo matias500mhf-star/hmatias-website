@@ -299,7 +299,7 @@ jobs:
           test -f .staging-web/track.html
           test -f .staging-web/privacy.html
           test -f .staging-web/terms.html
-          test -f .staging-web/data/catalog.json
+          test ! -e .staging-web/data/catalog.json
           test -f .staging-web/data/public-catalog.json
           ! grep -q 'item-formaldehyde' .staging-web/data/public-catalog.json
           test -f .staging-web/rfq.html
