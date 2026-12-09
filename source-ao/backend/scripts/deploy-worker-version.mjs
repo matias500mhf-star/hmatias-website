@@ -58,7 +58,28 @@ export async function deployWorkerVersion({
     }
 
     if(response.ok&&result?.success===true){
-      const deployed=Array.isArray(result?.result?.versions)?result.result.versions:[];
+      const deploymentId=result?.result?.id||null;
+      let deployed=Array.isArray(result?.result?.versions)?result.result.versions:[];
+      let verifiedBy='create-response';
+
+      // The create endpoint may return the deployment ID before embedding its
+      // versions in the response. Read the deployment back before declaring success.
+      if(!deployed.length&&deploymentId){
+        const readBackUrl=new URL(`${url.toString().replace(/\\/$/,'')}/${encodeURIComponent(deploymentId)}`);
+        const readBack=await fetchImpl(readBackUrl,{
+          method:'GET',
+          headers:{
+            authorization:`Bearer ${token}`,
+            accept:'application/json'
+          }
+        });
+        const readBackResult=await readBack.json().catch(()=>null);
+        if(readBack.ok&&readBackResult?.success===true){
+          deployed=Array.isArray(readBackResult?.result?.versions)?readBackResult.result.versions:[];
+          verifiedBy='deployment-read-back';
+        }
+      }
+
       const matching=deployed.some(v=>{
         const returnedVersion=String(v?.version_id??v?.versionId??'').toLowerCase();
         return returnedVersion===versionId.toLowerCase()&&Number(v?.percentage)===100;
@@ -67,22 +88,25 @@ export async function deployWorkerVersion({
         console.log(JSON.stringify({
           workerName,
           requestedVersionId:versionId,
-          deploymentId:result?.result?.id||null,
+          deploymentId,
+          verifiedBy,
           returnedVersions:deployed
         },null,2));
-        throw new Error('Cloudflare accepted the deployment but did not confirm the requested version at 100% traffic');
+        throw new Error('Cloudflare created the deployment but read-back did not confirm the requested version at 100% traffic');
       }
       console.log(JSON.stringify({
         workerName,
-        deploymentId:result?.result?.id||null,
+        deploymentId,
         confirmedVersionId:versionId,
-        percentage:100
+        percentage:100,
+        verifiedBy
       }));
       return {
         workerName,
-        deploymentId:result?.result?.id||null,
+        deploymentId,
         versionId,
         percentage:100,
+        verifiedBy,
         attempt:attempt+1
       };
     }
