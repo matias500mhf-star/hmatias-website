@@ -95,7 +95,7 @@ console.log(JSON.stringify({
   ready:true,
   search_results:rows.length,
   formaldehyde_exact_matches:formolMission.mission.exact_matches.length,
-  pp_strapping_candidates:strapMission.mission.supplier_candidates.length,
+  pp_strapping_public_matches:(strapMission.mission.product_matches||[]).length,
   opportunities:opps.length,
   checked_at:new Date().toISOString()
 },null,2));
