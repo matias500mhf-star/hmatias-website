@@ -56,7 +56,9 @@ const config={
   $schema:'node_modules/wrangler/config-schema.json',
   name:'source-ao-web-staging',
   compatibility_date:'2026-09-23',
-  assets:{directory:'./.staging-web'}
+  // Source AO staging is a static, multi-page site — never SPA-fallback
+  // unknown/private data paths to index.html with HTTP 200.
+  assets:{directory:'./.staging-web',not_found_handling:'none'}
 };
 await writeFile(path.join(backendRoot,'wrangler.web.staging.runtime.jsonc'),JSON.stringify(config,null,2)+'\n',{mode:0o600});
 
