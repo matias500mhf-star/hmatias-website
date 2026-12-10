@@ -109,7 +109,7 @@ import { company, services } from "../../../data/site";
 .credibility-hero { padding:clamp(70px,9vw,118px) var(--hm-gutter); color:#fff; background:var(--hm-navy); }
 .credibility-hero h1 { margin:22px 0 0; font-size:clamp(44px,6.2vw,82px); line-height:1.01; font-weight:520; letter-spacing:-.065em; }
 .credibility-hero h1 em { color:#b9d8ed; font-family:var(--hm-serif); font-weight:400; }
-.credibility-hero > p:last-child { max-width:670px; margin:27px 0 0; color:#dceafa; font-size:14px; line-height:1.85; }
+.credibility-hero > p:last-of-type { max-width:670px; margin:27px 0 0; color:#dceafa; font-size:14px; line-height:1.85; }
 .credibility-identity { display:grid; grid-template-columns:.75fr 1.25fr; gap:clamp(35px,7vw,95px); background:var(--hm-paper); }
 .credibility-heading h2,.credibility-limits h2,.credibility-contact h2 { margin:22px 0 0; font-size:clamp(35px,4.4vw,58px); line-height:1.08; font-weight:520; letter-spacing:-.06em; }
 .credibility-heading h2 em,.credibility-limits h2 em,.credibility-contact h2 em { color:var(--hm-blue); font-family:var(--hm-serif); font-weight:400; }
@@ -197,4 +197,11 @@ import { company, services } from "../../../data/site";
 .credibility-scope-card:hover h3{color:var(--hm-blue)}
 @media(max-width:900px){.credibility-proof-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.credibility-proof-strip article:nth-child(2){border-right:0}.credibility-proof-strip article:nth-child(3){padding-left:0}.credibility-scope{grid-template-columns:1fr}}
 @media(max-width:520px){.credibility-proof-strip{grid-template-columns:1fr;padding-inline:var(--hm-gutter)}.credibility-proof-strip article,.credibility-proof-strip article:first-child,.credibility-proof-strip article:nth-child(3){padding:17px 0;border-right:0;border-bottom:1px solid var(--hm-line)}.credibility-proof-strip article:last-child{border-bottom:0}.credibility-hero-actions{align-items:flex-start;flex-direction:column;gap:16px}}
+
+.credibility-principle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+.credibility-principle{min-width:0;padding:clamp(20px,2.6vw,30px);border:1px solid var(--hm-line);background:var(--hm-paper)}
+.credibility-principle>span{display:block;margin-bottom:22px;color:var(--hm-blue);font:700 10px var(--hm-mono)}
+.credibility-principle h3{margin:0 0 9px;color:var(--hm-ink);font-size:14px;line-height:1.4}
+.credibility-principle p{margin:0;color:var(--hm-muted);font-size:11px;line-height:1.8}
+@media(max-width:520px){.credibility-principle-grid{grid-template-columns:1fr}.credibility-principle{padding:19px}.credibility-principle>span{margin-bottom:13px}}
 </style>
