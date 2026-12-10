@@ -91,6 +91,9 @@ jobs:
       - name: Run Lighthouse CI audits
         run: npx lhci autorun --config=./lighthouserc.cjs
 
+      - name: Run mobile Lighthouse CI audits
+        run: npx lhci autorun --config=./lighthouserc-mobile.cjs
+
       - name: Upload static preview artifact
         uses: actions/upload-artifact@v7
         with:
