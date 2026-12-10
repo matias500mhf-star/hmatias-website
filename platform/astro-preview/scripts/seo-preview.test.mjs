@@ -64,7 +64,7 @@ test("preview publishes the authoritative HMATIAS AI and company profile files",
   assert.match(llms, /Supply & Procurement/);
   assert.match(llms, /SOURCE AO/);
   assert.match(llms, /all provinces of Angola/i);
-  assert.match(llms, /no permanent offices are claimed outside the registered base/i);
+  assert.match(llms, /do not claim permanent offices in other provinces or countries/i);
   assert.doesNotMatch(llms, /KARTA Wallet/i);
 
   assert.equal(profile.brandName, "HMATIAS");
