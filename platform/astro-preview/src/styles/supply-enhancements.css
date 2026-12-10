@@ -1,0 +1,18 @@
+/* Supply page completion layer — scoped to PT/EN Supply routes. */
+.supply-capabilities-section{padding:54px clamp(20px,4vw,60px);background:#f7f9fb;border-top:1px solid #e2e8ee;border-bottom:1px solid #e2e8ee}
+.supply-capabilities-heading{display:flex;align-items:end;justify-content:space-between;gap:28px;margin:0 0 24px}
+.supply-capabilities-heading h2{max-width:700px;margin:8px 0 0;color:#0d2b49;font-size:clamp(25px,3vw,36px);line-height:1.12;letter-spacing:-.04em}
+.supply-capabilities-heading>p{max-width:430px;margin:0;color:#526477;font-size:12px;line-height:1.75}
+.supply-capability-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.supply-capability-card{display:flex;flex-direction:column;min-width:0;min-height:205px;padding:20px;border:1px solid #dce4eb;background:#fff}
+.supply-capability-number{margin-bottom:22px;color:#8b6728;font:700 9px/1.5 var(--hm-mono);letter-spacing:.1em}
+.supply-capability-card h3{margin:0 0 9px;color:#102e4a;font-size:15px;line-height:1.35;letter-spacing:-.015em}
+.supply-capability-card p{margin:0;color:#526477;font-size:11px;line-height:1.7}
+.supply-capabilities-actions{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-top:18px;padding:16px 18px;border-left:3px solid #c99a38;background:#fff}
+.supply-capabilities-actions p{margin:0;color:#526477;font-size:12px;line-height:1.6}
+.supply-capabilities-actions p strong{color:#102e4a}
+.supply-capabilities-actions .supply-request-primary{flex:0 0 auto}
+.supply-category-tile-text{min-height:285px}
+@media(max-width:1120px){.supply-capability-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.supply-capabilities-section{padding:42px 20px}.supply-capabilities-heading{align-items:flex-start;flex-direction:column;gap:9px}.supply-capability-grid{grid-template-columns:1fr}.supply-capability-card{min-height:0;padding:17px}.supply-capability-number{margin-bottom:13px}.supply-capabilities-actions{align-items:flex-start;flex-direction:column}.supply-capabilities-actions .supply-request-primary{width:100%;text-align:center}.supply-category-tile-text{min-height:220px}}
+@media(max-width:430px){.supply-category-tile-text{min-height:0}}
