@@ -80,7 +80,7 @@ test("preview publishes the authoritative HMATIAS AI and company profile files",
 test("preview company profile publishes verified MPME and quality status", async () => {
   const llms = await readFile(join(dist, "llms.txt"), "utf8");
   const profile = JSON.parse(await readFile(join(dist, "company-profile.json"), "utf8"));
-  assert.match(llms, /MPME certificate No\\. 3451\\/2026/i);
+  assert.match(llms, /MPME certificate No\. 3451\/2026/i);
   assert.match(llms, /ISO 9001:2015.*certification has not been issued/i);
   assert.match(llms, /Do not present HMATIAS as already registered or approved by a named buyer/i);
   assert.equal(profile.founded, "2023-07-12");
