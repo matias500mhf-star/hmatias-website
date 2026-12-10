@@ -471,12 +471,12 @@ assert.ok(credibilityHtml.includes("24.094-23"), "Commercial registration is mis
 assert.ok(credibilityHtml.includes("IDENTIFICAÇÃO EMPRESARIAL"), "Company identification section is missing");
 assert.ok(credibilityHtml.includes("CONTACTO OFICIAL"), "Official contact section is missing");
 assert.ok(credibilityHtml.includes("HMATIAS - PRESTAÇÃO DE SERVIÇOS, (SU), LDA"), "Company legal name must match the official company profile");
-assert.match(credibilityHtml, /Certificado n.º 3451\\/2026/, "MPME certificate number must be displayed accurately");
+assert.match(credibilityHtml, /Certificado n.º 3451\/2026/, "MPME certificate number must be displayed accurately");
 assert.match(credibilityHtml, /classificação Microempresa/, "MPME classification must be described accurately");
 assert.match(credibilityHtml, /A certificação ainda não foi emitida/, "ISO 9001 must not be presented as certified");
 assert.match(credibilityHtml, /supplier-qualification/, "Supplier qualification section must be present");
 assert.match(credibilityHtml, /não representa inscrição aprovada, homologação ou pré-qualificação concluída/i, "Qualification status must not be overstated");
-assert.match(credibilityHtml, /mailto:geral@comercialhmatiasps\\.com/i, "Procurement dossier request must have a working email channel");
+assert.match(credibilityHtml, /mailto:geral@comercialhmatiasps\.com/i, "Procurement dossier request must have a working email channel");
 assert.doesNotMatch(credibilityHtml, /Empresa certificada ISO|ISO 9001 certified/i, "Credibility page must not claim ISO certification");
 assert.equal((credibilityHtml.match(/class="credibility-principle"/g) || []).length, 4, "Credibility page must present four practical trust blocks");
 assert.ok(!credibilityHtml.includes("HMATIAS – Prestação de Serviços SU, LDA"), "Legacy company name without the registered (SU) form must not return");
@@ -500,12 +500,12 @@ for (const [route, heading, marker] of [
 }
 
 const englishCredibilityHtml = readFileSync(join(outDir, "en", "credibility", "index.html"), "utf8");
-assert.match(englishCredibilityHtml, /Certificate No\\. 3451\\/2026/, "English MPME certificate number must be accurate");
+assert.match(englishCredibilityHtml, /Certificate No\. 3451\/2026/, "English MPME certificate number must be accurate");
 assert.match(englishCredibilityHtml, /Microenterprise/, "English MPME classification must be shown");
 assert.match(englishCredibilityHtml, /Certification has not been issued/, "English page must not claim ISO certification");
 assert.match(englishCredibilityHtml, /supplier-qualification/, "English supplier qualification section must be present");
 assert.match(englishCredibilityHtml, /does not represent approved registration/i, "English qualification status must not be overstated");
-assert.match(englishCredibilityHtml, /mailto:geral@comercialhmatiasps\\.com/i, "English Procurement dossier request must have a working email channel");
+assert.match(englishCredibilityHtml, /mailto:geral@comercialhmatiasps\.com/i, "English Procurement dossier request must have a working email channel");
 assert.doesNotMatch(englishCredibilityHtml, /ISO 9001 certified/i, "English credibility page must not claim ISO certification");
 const englishPrivacyHtml = readFileSync(join(outDir, "en", "privacy", "index.html"), "utf8");
 const englishCookieHtml = readFileSync(join(outDir, "en", "cookies", "index.html"), "utf8");
