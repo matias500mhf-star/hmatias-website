@@ -60,7 +60,7 @@ const sharedStyles = readFileSync(join(repoRoot, "platform/astro-preview/src/sty
 assert.match(sharedStyles, /body\.site-production \.preview-bar,[\s\S]*?body\.site-production \.preview-disclaimer\s*\{[^}]*display:\s*none/, "Preview labels must be hidden in production builds");
 assert.match(html, /geral@comercialhmatiasps\.com/, "Commercial email is missing");
 assert.match(html, /info@comercialhmatiasps\.com/, "Institutional email is missing");
-assert.match(html, /Viana, Bairro 1 de Maio/, "Company address is missing");
+assert.match(html, /Rua A, Casa n.º 31, Bairro 1.º de Maio, Viana, Luanda/, "Company address is missing");
 assert.match(html, /WhatsApp/, "WhatsApp contact is missing");
 assert.match(html, /Construção/, "Footer construction links are missing");
 assert.match(html, /Serviços/, "Footer services links are missing");
