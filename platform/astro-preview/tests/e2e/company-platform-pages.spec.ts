@@ -137,7 +137,7 @@ test.describe("HMATIAS company and platform pages", () => {
       "Registo Comercial",
       "24.094-23",
       "Sede",
-      "Viana, Bairro 1 de Maio",
+      "Rua A, Casa n.º 31, Bairro 1.º de Maio",
       "Áreas de actividade",
       "Construção e Remodelação",
       "Business Services",
@@ -218,7 +218,7 @@ test.describe("HMATIAS company and platform pages", () => {
       "Commercial registration",
       "24.094-23",
       "Registered address",
-      "Viana, Bairro 1 de Maio",
+      "Rua A, Casa n.º 31, Bairro 1.º de Maio",
       "Business areas",
       "Supply and Procurement",
       "Business Services",
@@ -251,7 +251,7 @@ test.describe("HMATIAS company and platform pages", () => {
     await expect(page.getByText("24.094-23", { exact: true })).toBeVisible();
     await expect(page.locator(".credibility-principle")).toHaveCount(4);
     await expect(page.locator(".identity-certifications")).toContainText("3451/2026");
-    await expect(page.locator(".identity-certifications")).toContainText("implementation in progress");
+    await expect(page.locator(".identity-certifications")).toContainText("implementation is in progress");
     await expect(page.locator(".credibility-mpme")).toHaveCount(0);
     await expect(page.locator("main img")).toHaveCount(0);
   });
@@ -260,7 +260,7 @@ test.describe("HMATIAS company and platform pages", () => {
   test("Credibilidade PT apresenta certificação de forma discreta e qualidade em implementação", async ({ page }) => {
     await page.goto("/credibilidade/");
     await expect(page.locator(".identity-certifications")).toContainText("3451/2026");
-    await expect(page.locator(".identity-certifications")).toContainText("em fase de implementação");
+    await expect(page.locator(".identity-certifications")).toContainText("em curso");
     await expect(page.locator(".credibility-mpme")).toHaveCount(0);
     await expect(page.locator(".credibility-limits-text p")).toHaveCount(3);
     await page.setViewportSize({ width: 390, height: 844 });
@@ -535,7 +535,7 @@ test.describe("HMATIAS company and platform pages", () => {
       const visibleText = await page.locator("main").innerText();
       expect(visibleText).not.toMatch(/General product family|Exact brand, measure and stock require confirmation/i);
       await expect(page.locator(".supply-product-spec")).toHaveCount(6);
-      expect(visibleText).not.toMatch(/\b(?:MAT|ELE|EQP|IND)\b/i);
+      expect(visibleText).not.toMatch(/(^|[^\p{L}\p{N}_])(?:MAT|ELE|EQP|IND)(?=$|[^\p{L}\p{N}_])/iu);
       expect(visibleText).not.toContain("HMATIAS Supply");
       const pdfLinks = page.locator(".supply-document-card a[href$='.pdf']");
       await expect(pdfLinks).toHaveCount(2);
