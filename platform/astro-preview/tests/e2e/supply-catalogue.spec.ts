@@ -232,4 +232,17 @@ test.describe("HMATIAS Supply catalogue search", () => {
     await expect(results.first()).toContainText("9193");
     await expect(diamondCategory).toHaveAttribute("aria-pressed", "true");
   });
+  for (const route of routes) {
+    test(`industrial supply shortcuts return catalogue results in ${route.language}`, async ({ page }) => {
+      await page.goto(route.path);
+      const query = route.language === "en" ? "industrial supplies" : "fornecimento industrial";
+      const shortcut = page.locator(`[data-supply-search="${query}"]`).first();
+      await expect(shortcut).toBeVisible();
+      await shortcut.click();
+      await expect(page.locator("#supplySearchInput")).toHaveValue(query);
+      await expect(page.locator("#supplyEmptyResults")).toBeHidden();
+      await expect(page.locator("#supplyProductGrid article").first()).toBeVisible();
+    });
+  }
+
 });
