@@ -2,13 +2,24 @@
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import SiteHeader from "../../../components/SiteHeader.astro";
 import SiteFooter from "../../../components/SiteFooter.astro";
-import { company } from "../../../data/site";
+import { company, services } from "../../../data/site";
 ---
 <BaseLayout title="Supplier Qualification & Corporate Credibility | HMATIAS Angola" description="Company identification, MPME classification, quality process and information for supplier registration and procurement qualification in Angola." lang="en">
   <div class="preview-bar"><span><i aria-hidden="true"></i> HMATIAS COMPANY INFORMATION</span><span>IDENTIFICATION · TRANSPARENCY · CONTACT</span></div>
   <SiteHeader />
   <main class="credibility-page">
-    <section class="credibility-hero" aria-labelledby="pages-en-credibility-index-section-1-heading"><p class="eyebrow"><span class="eyebrow-line"></span> HMATIAS CREDIBILITY</p><h1 id="pages-en-credibility-index-section-1-heading">Legal details.<br /><em>Commercial conditions.</em></h1><p>This page brings together HMATIAS' legal identity, official contact details and the general conditions that apply to services and supplies.</p></section>
+    <section class="credibility-hero" aria-labelledby="pages-en-credibility-index-section-1-heading"><p class="eyebrow"><span class="eyebrow-line"></span> HMATIAS CREDIBILITY</p><h1 id="pages-en-credibility-index-section-1-heading">Verifiable information.<br /><em>Clear commitments.</em></h1><p>This page brings together HMATIAS' legal identity, available company evidence and the information required for supplier and service-provider assessment.</p>
+      <div class="credibility-hero-actions">
+        <a class="credibility-action-primary" href="mailto:geral@comercialhmatiasps.com?subject=Request%20for%20company%20dossier">Request company dossier <span aria-hidden="true">↗</span></a>
+        <a href="/en/about/">Meet the company <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section class="credibility-proof-strip" aria-label="Summary of company evidence">
+      <article><span>IDENTIFICATION</span><strong>Tax and company registration</strong><p>Legal details available for verification.</p></article>
+      <article><span>CLASSIFICATION</span><strong>MPME · Microenterprise</strong><p>Certificate No. 3451/2026 issued.</p></article>
+      <article><span>QUALITY</span><strong>ISO 9001:2015</strong><p>System implementation in progress; certification not issued.</p></article>
+      <article><span>QUALIFICATION</span><strong>Category-specific review</strong><p>Documents aligned with each buyer's requirements.</p></article>
+    </section>
     <section class="credibility-identity section-pad" aria-labelledby="pages-en-credibility-index-section-2-heading">
       <div class="credibility-heading"><p class="section-kicker">01 / COMPANY IDENTIFICATION</p><h2 id="pages-en-credibility-index-section-2-heading">Company<br /><em>registration.</em></h2></div>
       <div class="identity-card"><span class="identity-label">REGISTERED COMPANY NAME</span><h3>{company.legalName}</h3>
@@ -27,9 +38,26 @@ import { company } from "../../../data/site";
     </section>
 
 
+    <section class="credibility-scope section-pad" aria-labelledby="credibility-scope-heading">
+      <div class="credibility-scope-intro">
+        <p class="section-kicker">02 / BUSINESS CAPABILITIES</p>
+        <h2 id="credibility-scope-heading">Business areas for assessment and engagement.</h2>
+        <p>HMATIAS presents its areas of activity separately so each buying organisation can assess the scope, requirements and documentation relevant to the requested service.</p>
+      </div>
+      <div class="credibility-scope-grid">
+        {services.map((service) => (
+          <a href={service.number === "01" ? "/en/construction/" : service.number === "02" ? "/en/facilities/" : service.number === "03" ? "/en/supply/" : "/en/business-services/"} class="credibility-scope-card">
+            <span>{service.number}</span>
+            <div><h3>{service.number === "01" ? "Construction and remodelling" : service.number === "02" ? "Facilities and maintenance" : service.number === "03" ? "Supply and procurement" : "Business Services"}</h3><p>{service.number === "01" ? "Construction · Infrastructure · Paving · Finishes" : service.number === "02" ? "Building maintenance · Cleaning · Operational support" : service.number === "03" ? "Market research · Materials · Consumables · Equipment" : "Administrative support · Documentation · Business services"}</p></div>
+            <b aria-hidden="true">↗</b>
+          </a>
+        ))}
+      </div>
+    </section>
+
     <section class="credibility-qualification section-pad" id="supplier-qualification" aria-labelledby="pages-en-credibility-supplier-qualification-heading">
       <div class="credibility-qualification-intro">
-        <p class="section-kicker">02 / PROCUREMENT AND SUPPLIER REGISTRATION</p>
+        <p class="section-kicker">03 / PROCUREMENT AND SUPPLIER REGISTRATION</p>
         <h2 id="pages-en-credibility-supplier-qualification-heading">A clear starting point for supplier qualification.</h2>
         <p>HMATIAS is available to be assessed as a potential service provider and supplier by Procurement, Purchasing, Engineering, Maintenance and Operations teams. Each process follows the categories and requirements set by the buying organisation.</p>
       </div>
@@ -51,7 +79,7 @@ import { company } from "../../../data/site";
     </section>
 
     <section class="credibility-method section-pad" aria-labelledby="pages-en-credibility-index-section-3-heading">
-      <div class="credibility-heading"><p class="section-kicker">03 / HOW WE WORK</p><h2 id="pages-en-credibility-index-section-3-heading">Clarity at every<br /><em>stage.</em></h2></div>
+      <div class="credibility-heading"><p class="section-kicker">04 / HOW WE WORK</p><h2 id="pages-en-credibility-index-section-3-heading">Clarity at every<br /><em>stage.</em></h2></div>
       <div class="credibility-principle-grid">
         <article class="credibility-principle"><span>01</span><h3>Company identity</h3><p>HMATIAS presents its registered name, tax identification, commercial registration and institutional channels to support company verification.</p></article>
         <article class="credibility-principle"><span>02</span><h3>Defined scope</h3><p>Requirements, specifications, location, deliverables and responsibilities are clarified before a proposal is prepared.</p></article>
@@ -60,12 +88,12 @@ import { company } from "../../../data/site";
       </div>
     </section>
     <section class="credibility-limits section-pad" aria-labelledby="pages-en-credibility-index-section-4-heading">
-      <div class="credibility-limits-copy"><p class="section-kicker">04 / COMMERCIAL TRANSPARENCY</p><h2 id="pages-en-credibility-index-section-4-heading">Information before<br /><em>any commitment.</em></h2></div>
+      <div class="credibility-limits-copy"><p class="section-kicker">05 / COMMERCIAL TRANSPARENCY</p><h2 id="pages-en-credibility-index-section-4-heading">Information before<br /><em>any commitment.</em></h2></div>
       <div class="credibility-limits-text"><p>HMATIAS Supply operates on a request basis. Stock is not presented as guaranteed availability without confirmation. Stock status, origin, price, lead time and logistics are checked for each request.</p><p>For construction, remodelling and maintenance, scope and conditions depend on the technical and operational assessment applicable to the requested work.</p><p>Proposals should identify the service or supply, agreed conditions and relevant limitations before acceptance.</p></div>
     </section>
 
     <section class="credibility-contact section-pad" aria-labelledby="pages-en-credibility-index-section-6-heading">
-      <div><p class="section-kicker">05 / OFFICIAL CONTACT</p><h2 id="pages-en-credibility-index-section-6-heading">Speak directly<br /><em>with HMATIAS.</em></h2><p>To verify company details, submit a request or ask for institutional information, use the company's official contact channels.</p></div>
+      <div><p class="section-kicker">06 / OFFICIAL CONTACT</p><h2 id="pages-en-credibility-index-section-6-heading">Speak directly<br /><em>with HMATIAS.</em></h2><p>To verify company details, submit a request or ask for institutional information, use the company's official contact channels.</p></div>
       <div class="credibility-contact-links">
         <a href={"mailto:"+company.commercialEmail}>Commercial email <strong>{company.commercialEmail} ↗</strong></a>
         <a href={"mailto:"+company.institutionalEmail}>Institutional email <strong>{company.institutionalEmail} ↗</strong></a>
@@ -145,4 +173,28 @@ import { company } from "../../../data/site";
   .credibility-identity>*,.credibility-method>*,.credibility-limits>*,.credibility-contact>*{min-width:0}
   .credibility-limits-text{justify-self:stretch}
 }
+
+.credibility-hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-top:28px}
+.credibility-hero-actions>a{color:#fff;font-size:12px;text-decoration:underline;text-decoration-color:#7896b2;text-underline-offset:5px}
+.credibility-hero-actions .credibility-action-primary{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:46px;padding:0 18px;color:var(--hm-navy);background:#fff;font-weight:700;text-decoration:none}
+.credibility-hero-actions .credibility-action-primary:hover{color:#fff;background:var(--hm-blue)}
+.credibility-proof-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 var(--hm-gutter);background:#fff;border-bottom:1px solid var(--hm-line)}
+.credibility-proof-strip article{min-width:0;padding:25px 22px;border-right:1px solid var(--hm-line)}
+.credibility-proof-strip article:first-child{padding-left:0}
+.credibility-proof-strip article:last-child{border-right:0}
+.credibility-proof-strip article>span{display:block;margin-bottom:10px;color:var(--hm-blue);font:700 9px var(--hm-mono);letter-spacing:.12em}
+.credibility-proof-strip strong{display:block;color:var(--hm-ink);font-size:13px;line-height:1.4}
+.credibility-proof-strip p{margin:7px 0 0;color:var(--hm-muted);font-size:10px;line-height:1.65}
+.credibility-scope{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(32px,6vw,78px);background:var(--hm-paper)}
+.credibility-scope-intro h2{margin:15px 0 14px;font-size:clamp(30px,4vw,48px);line-height:1.12;font-weight:520;letter-spacing:-.05em}
+.credibility-scope-intro>p:last-child{margin:0;color:var(--hm-muted);font-size:12px;line-height:1.85}
+.credibility-scope-grid{border-top:1px solid var(--hm-line)}
+.credibility-scope-card{display:grid;grid-template-columns:34px minmax(0,1fr) 20px;gap:14px;align-items:start;padding:20px 0;border-bottom:1px solid var(--hm-line);color:var(--hm-ink);text-decoration:none}
+.credibility-scope-card>span{color:var(--hm-blue);font:700 10px var(--hm-mono)}
+.credibility-scope-card h3{margin:0 0 5px;font-size:14px}
+.credibility-scope-card p{margin:0;color:var(--hm-muted);font-size:11px;line-height:1.7}
+.credibility-scope-card>b{color:var(--hm-blue);font-size:15px}
+.credibility-scope-card:hover h3{color:var(--hm-blue)}
+@media(max-width:900px){.credibility-proof-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.credibility-proof-strip article:nth-child(2){border-right:0}.credibility-proof-strip article:nth-child(3){padding-left:0}.credibility-scope{grid-template-columns:1fr}}
+@media(max-width:520px){.credibility-proof-strip{grid-template-columns:1fr;padding-inline:var(--hm-gutter)}.credibility-proof-strip article,.credibility-proof-strip article:first-child,.credibility-proof-strip article:nth-child(3){padding:17px 0;border-right:0;border-bottom:1px solid var(--hm-line)}.credibility-proof-strip article:last-child{border-bottom:0}.credibility-hero-actions{align-items:flex-start;flex-direction:column;gap:16px}}
 </style>
