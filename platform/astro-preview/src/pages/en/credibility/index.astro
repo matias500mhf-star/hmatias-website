@@ -45,6 +45,7 @@ import { company } from "../../../data/site";
           <a class="credibility-qualification-primary" href="mailto:geral@comercialhmatiasps.com?subject=Request%20for%20company%20profile%20and%20supplier%20qualification">Request the company dossier ↗</a>
           <a href="/en/company-brochure/">View company brochure</a>
           <a href="/en/works-catalogue/">View works portfolio</a>
+          <a href="https://inapem.gov.ao/" target="_blank" rel="noopener noreferrer">INAPEM official portal ↗</a>
         </div>
       </div>
     </section>
@@ -140,4 +141,9 @@ import { company } from "../../../data/site";
 .credibility-qualification-links .credibility-qualification-primary:hover{background:var(--hm-blue)}
 @media(max-width:900px){.credibility-qualification-process{grid-template-columns:repeat(2,minmax(0,1fr))}.credibility-qualification-foot{grid-template-columns:1fr}}
 @media(max-width:520px){.credibility-qualification-process{grid-template-columns:1fr}.credibility-qualification-process article{padding:17px}.credibility-qualification-process article>span{margin-bottom:12px}.credibility-qualification-links{min-width:0;width:100%}.credibility-qualification-links .credibility-qualification-primary{width:100%}}
+@media(max-width:760px){
+  .credibility-identity,.credibility-method,.credibility-limits,.credibility-contact{grid-template-columns:minmax(0,1fr);gap:32px}
+  .credibility-identity>*,.credibility-method>*,.credibility-limits>*,.credibility-contact>*{min-width:0}
+  .credibility-limits-text{justify-self:stretch}
+}
 </style>
