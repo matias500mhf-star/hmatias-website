@@ -68,7 +68,7 @@ test("preview publishes the authoritative HMATIAS AI and company profile files",
   assert.doesNotMatch(llms, /KARTA Wallet/i);
 
   assert.equal(profile.brandName, "HMATIAS");
-  assert.equal(profile.schemaVersion, "1.3");
+  assert.equal(profile.schemaVersion, "1.4");
   assert.equal(profile.marketReach.registeredOperatingBase, "Viana, Luanda, Angola");
   assert.equal(profile.marketReach.overseasOfficesClaimed, false);
   assert.equal(profile.supplyModel.ownedStock, false);
