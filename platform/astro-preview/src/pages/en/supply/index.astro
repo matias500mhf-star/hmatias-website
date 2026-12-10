@@ -4,6 +4,7 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import SiteHeader from "../../../components/SiteHeader.astro";
 import SiteFooter from "../../../components/SiteFooter.astro";
 import { company } from "../../../data/site";
+import "../../../styles/supply-enhancements.css";
 import publicCatalog from "../../../../../../source-ao/data/public-catalog.json";
 import profilesPhoto from "../../../../../../images/catalogue/perfis-metalicos-estrutura.webp";
 import sheetsPhoto from "../../../../../../images/catalogue/chapas-cobertura-fornecimento.webp";
@@ -79,8 +80,8 @@ const quoteUrl = (item: SupplyProduct) => {
 const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Hello HMATIAS. I would like to request a supply quotation. Please find the reference, quantity, delivery location and required timing:");
 ---
 <BaseLayout
-  title="HMATIAS Supply | Procurement in Angola"
-  description="Request-based supply of materials and equipment in Angola. Include the reference, specification, quantity, delivery location and required date."
+  title="Procurement & Business Supply in Angola | HMATIAS"
+  description="Procurement and sourcing in Angola: supplier research, materials, equipment and request-based supply. Submit a quotation request to HMATIAS."
   lang="en"
 >
   <SiteHeader />
@@ -91,19 +92,19 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Hell
         <p class="supply-eyebrow"><span></span> HMATIAS SUPPLY · PROCUREMENT</p>
         <h1 id="supply-main-heading">Materials and equipment to build, maintain and operate.</h1>
         <p class="supply-hero-lead">HMATIAS researches suppliers and prepares proposals around your reference, specification, quantity, delivery location and required timing.</p>
-        <form class="supply-search" id="supplySearchForm" role="search">
+        <form class="supply-search" id="supplySearchForm" role="search" data-analytics-form="supply_catalogue_search">
           <label class="visually-hidden" for="supplySearchInput">Search product, brand or reference</label>
           <span aria-hidden="true">⌕</span>
           <input id="supplySearchInput" type="search" autocomplete="off" placeholder="Product, brand, application or reference" />
           <button type="submit">Search</button>
         </form>
         <p class="supply-request-criteria">For a comparable quotation, include the reference or technical description, specification, quantity and unit, delivery location and required date.</p>
-        <div class="supply-hero-actions"><a class="supply-hero-quote" href="/en/source-ao/smart-rfq/?from=supply">Prepare a quotation request ↗</a></div>
+        <div class="supply-hero-actions"><a class="supply-hero-quote" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href="/en/source-ao/smart-rfq/?from=supply">Prepare a quotation request ↗</a></div>
         <p class="supply-commercial-note">ON-DEMAND SUPPLY · HMATIAS does not hold its own stock. Price, availability, origin, lead time, documents and logistics are confirmed for each request.</p>
       </div>
       <figure class="supply-premium-hero-image">
-        <picture><img src={diamondPhotoUrl} alt="Diamond discs — official reference photograph provided by SYNVOR Industrial" width="1200" height="900" loading="eager" fetchpriority="high" decoding="async"/></picture>
-        <figcaption>OFFICIAL REFERENCE PHOTO · SYNVOR INDUSTRIAL</figcaption>
+        <Picture src={logisticsPhoto} alt="Metal profiles prepared for transport and supply — reference image" widths={[720,960,1200,1440]} sizes="(max-width:760px) 100vw, 50vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={88} loading="eager" decoding="async"/>
+        <figcaption>REFERENCE IMAGE · PROFILES AND SUPPLY LOGISTICS</figcaption>
       </figure>
     </section>
 
@@ -189,9 +190,23 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Hell
       </div>
     </section>
 
+    <section class="supply-capabilities-section" aria-labelledby="supply-capabilities-heading">
+      <div class="supply-capabilities-heading">
+        <div><p class="supply-kicker">SUPPLY CAPABILITIES</p><h2 id="supply-capabilities-heading">More than finding a product: structuring the purchase.</h2></div>
+        <p>HMATIAS supports the enquiry from defining the requirement through to confirming commercial and delivery conditions.</p>
+      </div>
+      <div class="supply-capability-grid">
+        <article class="supply-capability-card"><span class="supply-capability-number">01 / SOURCING</span><h3>National and regional sourcing</h3><p>Supplier identification and enquiries in Angola and regional markets, according to the specification, quantity and feasibility of each request.</p></article>
+        <article class="supply-capability-card"><span class="supply-capability-number">02 / PROCUREMENT</span><h3>Enquiries and comparison</h3><p>Collection and review of proposals, technical alternatives, payment terms, origin and lead times, subject to documentary confirmation.</p></article>
+        <article class="supply-capability-card"><span class="supply-capability-number">03 / VALIDATION</span><h3>Technical review</h3><p>Review of references, dimensions, standards, compatibility and applicable documentation before a proposal is presented.</p></article>
+        <article class="supply-capability-card"><span class="supply-capability-number">04 / DELIVERY</span><h3>Supply coordination</h3><p>Coordination of quantities, destination, transport and delivery requirements for each transaction, according to the agreed conditions.</p></article>
+      </div>
+      <div class="supply-capabilities-actions"><p><strong>Requirement not listed?</strong> Send the specification or a bill of materials.</p><a class="supply-request-primary" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href="/en/source-ao/smart-rfq/?from=supply">Describe your requirement in Smart RFQ ↗</a></div>
+    </section>
+
     <section class="supply-category-section" aria-labelledby="supply-categories-heading">
       <div class="supply-section-heading">
-        <div><p class="supply-kicker">FEATURED PRODUCT LINES</p><h2 id="supply-categories-heading">Diamond tools, profiles and roofing sheets</h2></div>
+        <div><p class="supply-kicker">SUPPLY CATEGORIES</p><h2 id="supply-categories-heading">Materials, equipment and solutions for businesses</h2></div>
       </div>
       <div class="supply-category-tiles">
         <a class="supply-category-tile supply-category-tile-photo" href="#catalogue" data-category-shortcut="diamond-tools">
@@ -213,6 +228,15 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Hell
           <Picture src={logisticsPhoto} alt="Metal profiles transported by truck for mobilisation to a work site" widths={[480,720,960,1120]} sizes="(max-width:700px) 100vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={90} loading="lazy" decoding="async"/>
           <span class="supply-tile-label"><b>Structures and logistics</b><small>Metal profiles · mobilisation · transport</small></span>
           <span class="supply-tile-arrow">↗</span>
+        </a>
+        <a class="supply-category-tile supply-category-tile-text" href="#catalogue" data-supply-search="PPE workplace safety">
+          <span class="supply-tile-index">05 / SAFETY</span><span class="supply-tile-label"><b>PPE and workwear</b><small>Personal protection · uniforms · workplace safety</small></span><span class="supply-tile-arrow">↗</span>
+        </a>
+        <a class="supply-category-tile supply-category-tile-text" href="#catalogue" data-supply-search="HVAC air conditioning">
+          <span class="supply-tile-index">06 / HVAC</span><span class="supply-tile-label"><b>HVAC and electrical</b><small>Air conditioning · components · electrical materials</small></span><span class="supply-tile-arrow">↗</span>
+        </a>
+        <a class="supply-category-tile supply-category-tile-text" href="#catalogue" data-supply-search="industrial consumables">
+          <span class="supply-tile-index">07 / INDUSTRY</span><span class="supply-tile-label"><b>Industrial supply</b><small>Consumables · equipment · operational materials</small></span><span class="supply-tile-arrow">↗</span>
         </a>
 </div>
     </section>
