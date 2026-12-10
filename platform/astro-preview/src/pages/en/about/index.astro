@@ -84,7 +84,7 @@ import projectPhoto from "../../../../../images/catalogue/pavilhoes-rurais-concl
       </div>
       <div class="about-service-grid">
         {services.map((service) => (
-          <a class="about-service-card" href={service.href.replace(/^\/(?!en\/)/, "/en/")}>
+          <a class="about-service-card" href={service.number === "01" ? "/en/construction/" : service.number === "02" ? "/en/facilities/" : service.number === "03" ? "/en/supply/" : "/en/business-services/"}>
             <span class="about-service-number">{service.number}</span>
             <h3>{service.number === "01" ? "Construction and remodelling" : service.number === "02" ? "Facilities and maintenance" : service.number === "03" ? "Supply and procurement" : "Business Services"}</h3>
             <p>{service.number === "01" ? "Construction · Infrastructure · Paving · Finishes" : service.number === "02" ? "Building maintenance · Cleaning · Operational support" : service.number === "03" ? "Market research · Materials · Consumables · Equipment" : "Administrative support · Documentation · Business services"}</p>
