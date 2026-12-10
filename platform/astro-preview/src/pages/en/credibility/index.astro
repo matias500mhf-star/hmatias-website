@@ -4,7 +4,7 @@ import SiteHeader from "../../../components/SiteHeader.astro";
 import SiteFooter from "../../../components/SiteFooter.astro";
 import { company } from "../../../data/site";
 ---
-<BaseLayout title="HMATIAS Credibility | Company Information" description="Company identification, official contacts and operating principles of HMATIAS - PRESTAÇÃO DE SERVIÇOS, (SU), LDA, in Angola." lang="en">
+<BaseLayout title="Supplier Qualification & Corporate Credibility | HMATIAS Angola" description="Company identification, MPME classification, quality process and information for supplier registration and procurement qualification in Angola." lang="en">
   <div class="preview-bar"><span><i aria-hidden="true"></i> HMATIAS COMPANY INFORMATION</span><span>IDENTIFICATION · TRANSPARENCY · CONTACT</span></div>
   <SiteHeader />
   <main class="credibility-page">
@@ -12,10 +12,10 @@ import { company } from "../../../data/site";
     <section class="credibility-identity section-pad" aria-labelledby="pages-en-credibility-index-section-2-heading">
       <div class="credibility-heading"><p class="section-kicker">01 / COMPANY IDENTIFICATION</p><h2 id="pages-en-credibility-index-section-2-heading">Company<br /><em>registration.</em></h2></div>
       <div class="identity-card"><span class="identity-label">REGISTERED COMPANY NAME</span><h3>{company.legalName}</h3>
-        <div class="identity-certifications">
-          <p><strong>INAPEM certification:</strong> Certified MPME enterprise — Certificate No. 3451/2026.</p>
-          <p><strong>Quality:</strong> Quality Management System (ISO 9001) — implementation in progress.</p>
-          <p><strong>Issuing institution:</strong> <a href="https://inapem.gov.ao/" target="_blank" rel="noopener noreferrer">INAPEM official website</a>.</p>
+        <div class="identity-certifications" aria-label="MPME classification and quality">
+          <p><strong>MPME classification:</strong> Certificate No. 3451/2026 — Microenterprise, issued 16 November 2026.</p>
+          <p><strong>Quality:</strong> ISO 9001:2015-based Quality Management System implementation is in progress. Certification has not been issued.</p>
+          <p><strong>Documentary scope:</strong> Applicable licences, qualifications and requirements are checked for each service or supply category.</p>
         </div><dl>
         <div><dt>Location</dt><dd>{company.address}</dd></div>
         <div><dt>Tax number (NIF)</dt><dd>{company.taxNumber}</dd></div>
@@ -24,6 +24,29 @@ import { company } from "../../../data/site";
         <div><dt>Commercial email</dt><dd><a href={"mailto:"+company.commercialEmail}>{company.commercialEmail}</a></dd></div>
         <div><dt>Institutional email</dt><dd><a href={"mailto:"+company.institutionalEmail}>{company.institutionalEmail}</a></dd></div>
       </dl></div>
+    </section>
+
+
+    <section class="credibility-qualification section-pad" id="supplier-qualification" aria-labelledby="pages-en-credibility-supplier-qualification-heading">
+      <div class="credibility-qualification-intro">
+        <p class="section-kicker">02 / PROCUREMENT AND SUPPLIER REGISTRATION</p>
+        <h2 id="pages-en-credibility-supplier-qualification-heading">A clear starting point for supplier qualification.</h2>
+        <p>HMATIAS is available to be assessed as a potential service provider and supplier by Procurement, Purchasing, Engineering, Maintenance and Operations teams. Each process follows the categories and requirements set by the buying organisation.</p>
+      </div>
+      <div class="credibility-qualification-process">
+        <article><span>01</span><h3>Category and scope</h3><p>Identify the service or supply category, location, scale and main requirements.</p></article>
+        <article><span>02</span><h3>Buyer requirements</h3><p>Review registration forms, compliance requirements, specifications and category-specific documentation.</p></article>
+        <article><span>03</span><h3>Document review</h3><p>Check company identification, applicable documents, validity and technical-operational scope.</p></article>
+        <article><span>04</span><h3>Submission and follow-up</h3><p>Prepare information for the relevant process and follow up on requests for clarification.</p></article>
+      </div>
+      <div class="credibility-qualification-foot">
+        <p>The company profile and evidence of MPME classification can be supplied for an initial review. Additional documents depend on each buyer's requirements and validity checks. This presentation does not represent approved registration, client approval or completed prequalification.</p>
+        <div class="credibility-qualification-links">
+          <a class="credibility-qualification-primary" href="mailto:geral@comercialhmatiasps.com?subject=Request%20for%20company%20profile%20and%20supplier%20qualification">Request the company dossier ↗</a>
+          <a href="/en/company-brochure/">View company brochure</a>
+          <a href="/en/works-catalogue/">View works portfolio</a>
+        </div>
+      </div>
     </section>
 
     <section class="credibility-method section-pad" aria-labelledby="pages-en-credibility-index-section-3-heading">
@@ -99,4 +122,22 @@ import { company } from "../../../data/site";
   .credibility-contact-links > a { flex-direction:column; gap:7px; }
   .credibility-contact-links strong { text-align:left; }
 }
+
+.credibility-qualification{display:grid;gap:28px;background:var(--hm-light)}
+.credibility-qualification-intro{max-width:780px}
+.credibility-qualification-intro h2{max-width:760px;margin:15px 0 16px;color:var(--hm-ink);font-size:clamp(30px,4vw,48px);line-height:1.12;font-weight:520;letter-spacing:-.05em}
+.credibility-qualification-intro>p:last-child{max-width:720px;margin:0;color:var(--hm-muted);font-size:13px;line-height:1.85}
+.credibility-qualification-process{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.credibility-qualification-process article{min-width:0;padding:20px;border:1px solid var(--hm-line);background:var(--hm-paper)}
+.credibility-qualification-process article>span{display:block;margin-bottom:20px;color:var(--hm-blue);font:700 10px var(--hm-mono)}
+.credibility-qualification-process h3{margin:0 0 9px;color:var(--hm-ink);font-size:14px;line-height:1.35}
+.credibility-qualification-process p{margin:0;color:var(--hm-muted);font-size:11px;line-height:1.75}
+.credibility-qualification-foot{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;padding:20px 22px;border-left:3px solid var(--hm-gold);background:var(--hm-paper)}
+.credibility-qualification-foot>p{max-width:690px;margin:0;color:var(--hm-muted);font-size:11px;line-height:1.8}
+.credibility-qualification-links{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:225px}
+.credibility-qualification-links a{color:var(--hm-blue);font-size:11px;font-weight:650;text-decoration:underline;text-decoration-color:#a8c6dd;text-underline-offset:4px}
+.credibility-qualification-links .credibility-qualification-primary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;background:var(--hm-navy);color:#fff;text-decoration:none}
+.credibility-qualification-links .credibility-qualification-primary:hover{background:var(--hm-blue)}
+@media(max-width:900px){.credibility-qualification-process{grid-template-columns:repeat(2,minmax(0,1fr))}.credibility-qualification-foot{grid-template-columns:1fr}}
+@media(max-width:520px){.credibility-qualification-process{grid-template-columns:1fr}.credibility-qualification-process article{padding:17px}.credibility-qualification-process article>span{margin-bottom:12px}.credibility-qualification-links{min-width:0;width:100%}.credibility-qualification-links .credibility-qualification-primary{width:100%}}
 </style>

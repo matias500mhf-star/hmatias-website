@@ -1,14 +1,14 @@
 {
-  "schemaVersion": "1.3",
+  "schemaVersion": "1.4",
   "lastUpdated": "2026-12-10",
   "canonicalUrl": "https://comercialhmatiasps.com/",
   "brandName": "HMATIAS",
   "legalName": "HMATIAS – Prestação de Serviços, (SU), LDA.",
   "taxId": "5001578065",
   "commercialRegistration": "24.094-23",
-  "founded": "2023-07-14",
+  "founded": "2023-07-12",
   "address": {
-    "street": "Bairro 1 de Maio, Casa n.º 31",
+    "street": "Rua A, Casa n.º 31, Bairro 1.º de Maio",
     "locality": "Viana",
     "region": "Luanda",
     "country": "AO"
@@ -160,5 +160,29 @@
     "SOURCE AO separates supplier discovery, traceable public evidence and current commercial confirmation.",
     "Portfolio client names, locations and dates are disclosed publicly only when appropriate or authorised.",
     "Do not request identity documents, passwords, banking credentials or other unnecessary sensitive information for general enquiries."
-  ]
+  ],
+  "credentials": {
+    "mpme": {
+      "status": "issued",
+      "certificateNumber": "3451/2026",
+      "classification": "Microempresa",
+      "classificationEn": "Microenterprise",
+      "issuedOn": "2026-11-16",
+      "legalFramework": "Angola MPME Law No. 30/11"
+    },
+    "qualityManagement": {
+      "standard": "ISO 9001:2015",
+      "status": "implementation_in_progress",
+      "certified": false,
+      "statementPt": "Implementação do Sistema de Gestão da Qualidade em curso; certificação ainda não emitida.",
+      "statementEn": "Quality Management System implementation in progress; certification has not been issued."
+    }
+  },
+  "supplierQualification": {
+    "status": "buyer_specific_assessment",
+    "generalPrequalificationClaimed": false,
+    "clientApprovalClaimed": false,
+    "descriptionPt": "O perfil institucional e a evidência do enquadramento MPME podem ser disponibilizados para avaliação inicial. A documentação complementar depende dos requisitos de cada comprador e da confirmação de validade.",
+    "descriptionEn": "The company profile and evidence of MPME classification can be supplied for an initial review. Additional documents depend on each buyer's requirements and validity checks."
+  }
 }

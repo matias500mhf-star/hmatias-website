@@ -84,7 +84,7 @@ const graph: Record<string, unknown>[] = [
     url: "https://comercialhmatiasps.com/",
     logo: "https://comercialhmatiasps.com/logo-hmatias.png",
     image: "https://comercialhmatiasps.com/og-hmatias.jpg",
-    foundingDate: "2023-07-14",
+    foundingDate: "2023-07-12",
     taxID: company.taxNumber,
     identifier: [
       {
@@ -97,10 +97,15 @@ const graph: Record<string, unknown>[] = [
         propertyID: "NIF",
         value: company.taxNumber,
       },
+      {
+        "@type": "PropertyValue",
+        propertyID: "MPME certificate",
+        value: "3451/2026 — Microenterprise classification, issued 2026-11-16",
+      },
     ],
     address: {
       "@type": "PostalAddress",
-      streetAddress: "Bairro 1 de Maio, Casa n.º 31",
+      streetAddress: "Rua A, Casa n.º 31, Bairro 1.º de Maio",
       addressLocality: "Viana",
       addressRegion: "Luanda",
       addressCountry: "AO",

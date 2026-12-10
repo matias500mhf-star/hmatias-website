@@ -333,6 +333,28 @@ const englishSupplyImgCount = englishSupplyHtml.split("<img").length - 1;
 const englishSupplyImgWithAltCount = (englishSupplyHtml.match(/<img[^>]*alt=/g) || []).length;
 assert.equal(englishSupplyImgWithAltCount, englishSupplyImgCount, "Every English Supply page image must have an alt attribute");
 
+
+const credibilityPath = join(outDir, "credibilidade", "index.html");
+assert.ok(existsSync(credibilityPath), "Portuguese company credibility page must be generated");
+const credibilityHtml = readFileSync(credibilityPath, "utf8");
+assert.match(credibilityHtml, /Certificado n.º 3451\\/2026/);
+assert.match(credibilityHtml, /classificação Microempresa/);
+assert.match(credibilityHtml, /A certificação ainda não foi emitida/);
+assert.match(credibilityHtml, /supplier-qualification/);
+assert.match(credibilityHtml, /não representa inscrição aprovada, homologação ou pré-qualificação concluída/i);
+assert.match(credibilityHtml, /mailto:geral@comercialhmatiasps\\.com/i);
+assert.doesNotMatch(credibilityHtml, /Empresa certificada ISO|ISO 9001 certified/i);
+
+const englishCredibilityPath = join(outDir, "en", "credibility", "index.html");
+assert.ok(existsSync(englishCredibilityPath), "English company credibility page must be generated");
+const englishCredibilityHtml = readFileSync(englishCredibilityPath, "utf8");
+assert.match(englishCredibilityHtml, /Certificate No\\. 3451\\/2026/);
+assert.match(englishCredibilityHtml, /Microenterprise/);
+assert.match(englishCredibilityHtml, /Certification has not been issued/);
+assert.match(englishCredibilityHtml, /supplier-qualification/);
+assert.match(englishCredibilityHtml, /does not represent approved registration/i);
+assert.doesNotMatch(englishCredibilityHtml, /ISO 9001 certified/i);
+
 const smartRfqPath = join(outDir, "source-ao", "smart-rfq", "index.html");
 assert.ok(existsSync(smartRfqPath), "SOURCE AO Smart RFQ page must be generated");
 const smartRfqHtml = readFileSync(smartRfqPath, "utf8");

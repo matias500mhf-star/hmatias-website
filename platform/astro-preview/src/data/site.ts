@@ -47,7 +47,7 @@ export const company = {
   whatsappUri: "https://wa.me/244948806673",
   commercialEmail: "geral@comercialhmatiasps.com",
   institutionalEmail: "info@comercialhmatiasps.com",
-  address: "Viana, Bairro 1 de Maio, Casa n.º 31, Luanda – Angola",
+  address: "Rua A, Casa n.º 31, Bairro 1.º de Maio, Viana, Luanda – Angola",
   shortAddress: "Viana · Luanda · Angola",
   taxNumber: "5001578065",
   commercialRegistration: "24.094-23",
