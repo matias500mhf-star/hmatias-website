@@ -35,35 +35,141 @@ const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
 const languagePair = getLanguagePair(Astro.url.pathname);
 const ptUrl = languagePair ? new URL(languagePair.pt, siteUrl).toString() : undefined;
 const enUrl = languagePair ? new URL(languagePair.en, siteUrl).toString() : undefined;
+const organisationId = "https://comercialhmatiasps.com/#organization";
+const websiteId = new URL("/#website", siteUrl).toString();
+const pageService = (() => {
+  const path = Astro.url.pathname.replace(/\\/+$/, "/");
+  const serviceMap: Record<string, { name: string; serviceType: string[] }> = {
+    "/supply/": {
+      name: isEnglish ? "Supply & Procurement" : "Supply e Procurement",
+      serviceType: ["Procurement", "Supplier sourcing", "Business supply"],
+    },
+    "/en/supply/": {
+      name: "Supply & Procurement",
+      serviceType: ["Procurement", "Supplier sourcing", "Business supply"],
+    },
+    "/construcao/": {
+      name: "Construção e Infraestrutura",
+      serviceType: ["Construção civil", "Remodelação", "Infraestrutura"],
+    },
+    "/en/construction/": {
+      name: "Construction & Infrastructure",
+      serviceType: ["Civil construction", "Remodelling", "Infrastructure"],
+    },
+    "/facilities/": {
+      name: "Facilities e Manutenção",
+      serviceType: ["Facilities management", "Manutenção de instalações", "Apoio operacional"],
+    },
+    "/en/facilities/": {
+      name: "Facilities & Maintenance",
+      serviceType: ["Facilities management", "Building maintenance", "Operational support"],
+    },
+    "/business-services/": {
+      name: "Serviços Empresariais",
+      serviceType: ["Apoio administrativo", "Serviços documentais", "Business support"],
+    },
+    "/en/business-services/": {
+      name: "Business Services",
+      serviceType: ["Administrative support", "Document services", "Business support"],
+    },
+  };
+  return serviceMap[path];
+})();
+const graph: Record<string, unknown>[] = [
+  {
+    "@type": "Organization",
+    "@id": organisationId,
+    name: "HMATIAS",
+    legalName: company.legalName,
+    url: "https://comercialhmatiasps.com/",
+    logo: "https://comercialhmatiasps.com/logo-hmatias.png",
+    image: "https://comercialhmatiasps.com/og-hmatias.jpg",
+    foundingDate: "2023-07-14",
+    taxID: company.taxNumber,
+    identifier: [
+      {
+        "@type": "PropertyValue",
+        propertyID: isEnglish ? "Commercial registration" : "Registo Comercial",
+        value: company.commercialRegistration,
+      },
+      {
+        "@type": "PropertyValue",
+        propertyID: "NIF",
+        value: company.taxNumber,
+      },
+    ],
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "Bairro 1 de Maio, Casa n.º 31",
+      addressLocality: "Viana",
+      addressRegion: "Luanda",
+      addressCountry: "AO",
+    },
+    telephone: company.phone,
+    email: company.commercialEmail,
+    areaServed: {
+      "@type": "Country",
+      name: "Angola",
+    },
+    contactPoint: [
+      {
+        "@type": "ContactPoint",
+        contactType: isEnglish ? "Commercial enquiries" : "Contacto comercial",
+        telephone: company.phone,
+        email: company.commercialEmail,
+        availableLanguage: ["pt-AO", "en"],
+      },
+      {
+        "@type": "ContactPoint",
+        contactType: isEnglish ? "Institutional information" : "Informação institucional",
+        email: company.institutionalEmail,
+        availableLanguage: ["pt-AO", "en"],
+      },
+    ],
+    sameAs: [company.instagramUrl],
+    description: isEnglish
+      ? "Angolan company based in Viana, Luanda, providing construction, facilities and maintenance, supply and procurement, and business services for projects in Angola."
+      : "Empresa angolana sediada em Viana, Luanda, com actividade em construção, facilities e manutenção, supply e procurement, e serviços empresariais para projectos em Angola.",
+  },
+  {
+    "@type": "WebSite",
+    "@id": websiteId,
+    url: new URL("/", siteUrl).toString(),
+    name: "HMATIAS",
+    inLanguage: ["pt-AO", "en"],
+    publisher: { "@id": organisationId },
+  },
+  {
+    "@type": "WebPage",
+    "@id": canonicalUrl + "#webpage",
+    url: canonicalUrl,
+    name: title,
+    description,
+    inLanguage: lang,
+    isPartOf: { "@id": websiteId },
+    publisher: { "@id": organisationId },
+    about: pageService ? { "@id": canonicalUrl + "#service" } : { "@id": organisationId },
+    mainEntity: pageService ? { "@id": canonicalUrl + "#service" } : { "@id": organisationId },
+  },
+];
+if (pageService) {
+  graph.push({
+    "@type": "Service",
+    "@id": canonicalUrl + "#service",
+    name: pageService.name,
+    serviceType: pageService.serviceType,
+    description,
+    url: canonicalUrl,
+    provider: { "@id": organisationId },
+    areaServed: {
+      "@type": "Country",
+      name: "Angola",
+    },
+  });
+}
 const structuredData = JSON.stringify({
   "@context": "https://schema.org",
-  "@type": ["GeneralContractor", "LocalBusiness"],
-  "@id": new URL("/#business", siteUrl).toString(),
-  name: company.name,
-  legalName: company.legalName,
-  url: new URL("/", siteUrl).toString(),
-  image: "https://comercialhmatiasps.com/og-hmatias.jpg",
-  logo: "https://comercialhmatiasps.com/logo-hmatias.png",
-  telephone: company.phone,
-  email: company.commercialEmail,
-  identifier: {
-    "@type": "PropertyValue",
-    name: isEnglish ? "Commercial registration" : "Registo Comercial",
-    value: company.commercialRegistration,
-  },
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Bairro 1 de Maio, Casa n.º 31",
-    addressLocality: "Viana",
-    addressRegion: "Luanda",
-    addressCountry: "AO",
-  },
-  areaServed: {
-    "@type": "Country",
-    name: "Angola",
-  },
-  sameAs: [company.instagramUrl],
-  description,
+  "@graph": graph,
 }).replace(/</g, "\\u003c");
 ---
 <!doctype html>

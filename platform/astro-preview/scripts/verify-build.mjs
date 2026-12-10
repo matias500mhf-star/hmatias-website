@@ -292,7 +292,8 @@ assert.match(supplyHtml, /item-carbodiam-pantera-115/, "Supply page must expose 
 assert.match(supplyHtml, /supply-filter-rail/, "Supply page must provide category filters");
 assert.match(supplyHtml, /supply-product-cta/, "Portuguese Supply cards must provide a product-level quotation CTA");
 assert.match(supplyHtml, /https:\/\/synvor-industrial\.com\/assets\/hero-disco-[^"]+\.jpg/, "Supply page must use the official SYNVOR diamond-disc reference photo");
-assert.match(supplyHtml, /FOTOGRAFIA OFICIAL DE REFERÊNCIA · SYNVOR INDUSTRIAL/, "Supply page must credit the source of its diamond-disc photo");
+assert.match(supplyHtml, /IMAGEM DE REFERÊNCIA · PERFIS E LOGÍSTICA DE FORNECIMENTO/, "Supply hero must identify the metal-profile logistics reference image");
+assert.match(supplyHtml, /fotografia oficial de referência fornecida pela SYNVOR Industrial/i, "Supply diamond-tool product imagery must retain its manufacturer-source credit");
 assert.doesNotMatch(supplyHtml, /supply-source-bridge|supply-process-section/, "Supply page must omit the generic bridge and process block");
 assert.equal((supplyHtml.match(/class="supply-product-spec"/g) || []).length, 6, "Portuguese Supply must render six concise, localised product specifications");
 assert.match(supplyHtml, /A gama publicada inclui a família Carbodiam PANTERA/, "Portuguese Supply must describe the PANTERA family accurately");
@@ -319,7 +320,8 @@ assert.match(englishSupplyHtml, /supplySearchInput/, "English Supply page must p
 assert.match(englishSupplyHtml, /supplyCatalogData/, "English Supply page must embed the public SOURCE AO catalogue index");
 assert.match(englishSupplyHtml, /item-carbodiam-pantera-115/, "English Supply page must expose real diamond-tool references");
 assert.match(englishSupplyHtml, /https:\/\/synvor-industrial\.com\/assets\/hero-disco-[^"]+\.jpg/, "English Supply page must use the official SYNVOR diamond-disc reference photo");
-assert.match(englishSupplyHtml, /OFFICIAL REFERENCE PHOTO · SYNVOR INDUSTRIAL/, "English Supply page must credit the source of its diamond-disc photo");
+assert.match(englishSupplyHtml, /REFERENCE IMAGE · PROFILES AND SUPPLY LOGISTICS/, "English Supply hero must identify the metal-profile logistics reference image");
+assert.match(englishSupplyHtml, /official reference photograph provided by SYNVOR Industrial/i, "English Supply diamond-tool product imagery must retain its manufacturer-source credit");
 assert.match(englishSupplyHtml, /supply-filter-rail/, "English Supply page must provide category filters");
 assert.match(englishSupplyHtml, /supply-product-cta/, "English Supply cards must provide a product-level quotation CTA");
 assert.doesNotMatch(englishSupplyHtml, /supply-source-bridge|supply-process-section/, "English Supply page must omit the generic bridge and process block");

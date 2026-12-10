@@ -54,3 +54,24 @@ test("preview pages do not publish production canonicals", async () => {
     if (canonical) assert.doesNotMatch(canonical[1], /^https:\/\/comercialhmatiasps\.com(?:\/|$)/i, file);
   }
 });
+
+test("preview publishes the authoritative HMATIAS AI and company profile files", async () => {
+  const llms = await readFile(join(dist, "llms.txt"), "utf8");
+  const profileText = await readFile(join(dist, "company-profile.json"), "utf8");
+  const profile = JSON.parse(profileText);
+
+  assert.match(llms, /## Four primary service divisions/);
+  assert.match(llms, /Supply & Procurement/);
+  assert.match(llms, /SOURCE AO/);
+  assert.match(llms, /all provinces of Angola/i);
+  assert.match(llms, /no permanent offices are claimed outside the registered base/i);
+  assert.doesNotMatch(llms, /KARTA Wallet/i);
+
+  assert.equal(profile.brandName, "HMATIAS");
+  assert.equal(profile.schemaVersion, "1.3");
+  assert.equal(profile.marketReach.registeredOperatingBase, "Viana, Luanda, Angola");
+  assert.equal(profile.marketReach.overseasOfficesClaimed, false);
+  assert.equal(profile.supplyModel.ownedStock, false);
+  assert.equal(profile.commercialTools.some((tool) => tool.name === "SOURCE AO"), true);
+  assert.equal(profile.commercialTools.some((tool) => /KARTA/i.test(tool.name)), false);
+});
