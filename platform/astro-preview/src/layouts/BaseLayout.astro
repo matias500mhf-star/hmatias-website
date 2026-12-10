@@ -38,7 +38,7 @@ const enUrl = languagePair ? new URL(languagePair.en, siteUrl).toString() : unde
 const organisationId = "https://comercialhmatiasps.com/#organization";
 const websiteId = new URL("/#website", siteUrl).toString();
 const pageService = (() => {
-  const path = Astro.url.pathname.replace(/\\/+$/, "/");
+  const path = Astro.url.pathname.replace(/\/+$/, "/");
   const serviceMap: Record<string, { name: string; serviceType: string[] }> = {
     "/supply/": {
       name: isEnglish ? "Supply & Procurement" : "Supply e Procurement",
