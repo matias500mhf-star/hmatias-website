@@ -4,6 +4,7 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
 import { company } from "../../data/site";
+import "../../styles/supply-enhancements.css";
 import publicCatalog from "../../../../../source-ao/data/public-catalog.json";
 import profilesPhoto from "../../../../../images/catalogue/perfis-metalicos-estrutura.webp";
 import sheetsPhoto from "../../../../../images/catalogue/chapas-cobertura-fornecimento.webp";
@@ -95,8 +96,8 @@ const quoteUrl = (item: SupplyProduct) => {
 const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Olá, HMATIAS. Pretendo solicitar uma cotação de fornecimento. Seguem a referência, quantidade, destino e prazo pretendido:");
 ---
 <BaseLayout
-  title="HMATIAS Supply | Procurement em Angola"
-  description="Fornecimento sob consulta de materiais e equipamentos em Angola. Prepare o pedido com referência, especificação, quantidade, destino e prazo."
+  title="Procurement e Fornecimento Empresarial em Angola | HMATIAS"
+  description="Procurement e sourcing empresarial em Angola: pesquisa de fornecedores, materiais, equipamentos e fornecimento sob consulta. Solicite uma cotação à HMATIAS."
 >
   <SiteHeader />
   <main class="supply-premium" data-language="pt" data-rfq-path="/source-ao/smart-rfq/" data-whatsapp-base={company.whatsappUri}>
@@ -117,8 +118,8 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Olá
         <p class="supply-commercial-note">FORNECIMENTO SOB CONSULTA · A HMATIAS não mantém stock próprio. Preço, disponibilidade, origem, prazo e logística são confirmados para cada pedido. Documentos aplicáveis são identificados na proposta.</p>
       </div>
       <figure class="supply-premium-hero-image">
-        <picture><img src={diamondPhotoUrl} alt="Discos diamantados — fotografia oficial de referência fornecida pela SYNVOR Industrial" width="1200" height="900" loading="eager" fetchpriority="high" decoding="async"/></picture>
-        <figcaption>FOTOGRAFIA OFICIAL DE REFERÊNCIA · SYNVOR INDUSTRIAL</figcaption>
+        <Picture src={logisticsPhoto} alt="Perfis metálicos acondicionados para transporte e fornecimento — imagem de referência" widths={[720,960,1200,1440]} sizes="(max-width:760px) 100vw, 50vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={88} loading="eager" decoding="async"/>
+        <figcaption>IMAGEM DE REFERÊNCIA · PERFIS E LOGÍSTICA DE FORNECIMENTO</figcaption>
       </figure>
     </section>
 
@@ -204,9 +205,23 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Olá
       </div>
     </section>
 
+    <section class="supply-capabilities-section" aria-labelledby="supply-capabilities-heading">
+      <div class="supply-capabilities-heading">
+        <div><p class="supply-kicker">CAPACIDADE DE FORNECIMENTO</p><h2 id="supply-capabilities-heading">Mais do que encontrar um produto: estruturar a compra.</h2></div>
+        <p>A HMATIAS acompanha a consulta desde a identificação da necessidade até à confirmação das condições comerciais e de entrega.</p>
+      </div>
+      <div class="supply-capability-grid">
+        <article class="supply-capability-card"><span class="supply-capability-number">01 / SOURCING</span><h3>Pesquisa nacional e regional</h3><p>Identificação e consulta de fornecedores em Angola e em mercados regionais, de acordo com a especificação, quantidade e viabilidade do pedido.</p></article>
+        <article class="supply-capability-card"><span class="supply-capability-number">02 / PROCUREMENT</span><h3>Consulta e comparação</h3><p>Recolha e análise de propostas, alternativas técnicas, condições de pagamento, origem e prazos, sempre sujeitos a confirmação documental.</p></article>
+        <article class="supply-capability-card"><span class="supply-capability-number">03 / VALIDAÇÃO</span><h3>Enquadramento técnico</h3><p>Conferência de referências, dimensões, normas, compatibilidade e documentação aplicável antes da apresentação da proposta.</p></article>
+        <article class="supply-capability-card"><span class="supply-capability-number">04 / ENTREGA</span><h3>Coordenação do fornecimento</h3><p>Articulação das quantidades, destino, transporte e requisitos de entrega para cada operação, conforme as condições acordadas.</p></article>
+      </div>
+      <div class="supply-capabilities-actions"><p><strong>Necessidade fora do catálogo?</strong> Envie a especificação ou uma lista de materiais.</p><a class="supply-request-primary" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href="/source-ao/smart-rfq/?from=supply">Descrever a necessidade no Smart RFQ ↗</a></div>
+    </section>
+
     <section class="supply-category-section" aria-labelledby="supply-categories-heading">
       <div class="supply-section-heading">
-        <div><p class="supply-kicker">LINHAS EM DESTAQUE</p><h2 id="supply-categories-heading">Ferramentas diamantadas, perfis e chapas</h2></div>
+        <div><p class="supply-kicker">FAMÍLIAS DE FORNECIMENTO</p><h2 id="supply-categories-heading">Materiais, equipamentos e soluções para empresas</h2></div>
       </div>
       <div class="supply-category-tiles">
         <a class="supply-category-tile supply-category-tile-photo" href="#catalogo" data-category-shortcut="diamond-tools">
@@ -228,6 +243,15 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Olá
           <Picture src={logisticsPhoto} alt="Perfis metálicos transportados em viatura para mobilização numa obra" widths={[480,720,960,1120]} sizes="(max-width:700px) 100vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={90} loading="lazy" decoding="async"/>
           <span class="supply-tile-label"><b>Estruturas e logística</b><small>Perfis metálicos · mobilização · transporte</small></span>
           <span class="supply-tile-arrow">↗</span>
+        </a>
+        <a class="supply-category-tile supply-category-tile-text" href="#catalogo" data-supply-search="EPI segurança profissional">
+          <span class="supply-tile-index">05 / PROTECÇÃO</span><span class="supply-tile-label"><b>EPI e fardamento</b><small>Protecção individual · uniformes · segurança profissional</small></span><span class="supply-tile-arrow">↗</span>
+        </a>
+        <a class="supply-category-tile supply-category-tile-text" href="#catalogo" data-supply-search="climatização ar condicionado">
+          <span class="supply-tile-index">06 / AVAC</span><span class="supply-tile-label"><b>Climatização e electricidade</b><small>Ar condicionado · componentes · materiais eléctricos</small></span><span class="supply-tile-arrow">↗</span>
+        </a>
+        <a class="supply-category-tile supply-category-tile-text" href="#catalogo" data-supply-search="consumíveis industriais">
+          <span class="supply-tile-index">07 / INDÚSTRIA</span><span class="supply-tile-label"><b>Fornecimento industrial</b><small>Consumíveis · equipamentos · materiais de apoio</small></span><span class="supply-tile-arrow">↗</span>
         </a>
       </div>
     </section>
