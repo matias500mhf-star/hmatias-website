@@ -57,10 +57,7 @@ jobs:
         with:
           node-version-file: platform/astro-preview/.node-version
 
-      - name: Regenerate and validate dependency lockfile
-        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
-
-      - name: Install dependencies from regenerated lockfile
+      - name: Install dependencies
         run: npm ci --no-audit --no-fund
 
       - name: Type-check Astro and TypeScript
