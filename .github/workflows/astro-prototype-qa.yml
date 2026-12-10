@@ -1,6 +1,19 @@
 name: Astro prototype QA
 
 on:
+  push:
+    branches:
+      - qa-base/hmatias-astro-20261111
+    paths:
+      - "platform/astro-preview/**"
+      - "source-ao/data/catalog.json"
+      - "source-ao/data/public-catalog.json"
+      - "source-ao/api-client.js"
+      - "source-ao/rfq.js"
+      - "source-ao/rfq-model.js"
+      - "assistant.js"
+      - "assistant.css"
+      - ".github/workflows/astro-prototype-qa.yml"
   pull_request:
     types: [opened, synchronize, reopened]
     paths:
@@ -129,7 +142,7 @@ jobs:
 
   deploy-cloudflare-pages-preview:
     name: Deploy isolated Cloudflare Pages preview
-    if: (github.event_name == 'pull_request' && github.event.pull_request.number == 327) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/qa-base/hmatias-astro-20261111')
+    if: (github.event_name == 'pull_request' && github.event.pull_request.number == 327) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/qa-base/hmatias-astro-20261111') || (github.event_name == 'push' && github.ref == 'refs/heads/qa-base/hmatias-astro-20261111')
     needs: build-and-verify
     runs-on: ubuntu-latest
     timeout-minutes: 10
