@@ -475,7 +475,7 @@ test.describe("HMATIAS company and platform pages", () => {
         productName: /Ferramentas diamantadas para corte, perfuração e desbaste/,
         diamondPdf: "/catalogos/hmatias-ferramentas-diamantadas-2026.pdf",
         diamondLabel: "Ferramentas diamantadas",
-        categoryLabel: "Estruturas e logística",
+        categoryLabels: ["Ferramentas diamantadas", "Tubos e perfis metálicos", "Chapas metálicas perfiladas", "Estruturas e logística", "EPI e fardamento", "Climatização e electricidade", "Fornecimento industrial"],
         ppeLabel: /EPI e fardamento/,
         specialistRoute: "/fornecimento-de-epi-e-fardamento/",
       },
@@ -484,7 +484,7 @@ test.describe("HMATIAS company and platform pages", () => {
         productName: /Diamond cutting, drilling and grinding tools/,
         diamondPdf: "/catalogos/hmatias-diamond-tools-2026.pdf",
         diamondLabel: "Diamond tools",
-        categoryLabel: "Structures and logistics",
+        categoryLabels: ["Diamond tools", "Pipes and metal profiles", "Profiled metal roofing sheets", "Structures and logistics", "PPE and workwear", "HVAC and electrical", "Industrial supply"],
         ppeLabel: /PPE and workwear/,
         specialistRoute: "/en/ppe-workwear/",
       },
@@ -501,10 +501,12 @@ test.describe("HMATIAS company and platform pages", () => {
       await expect(diamondProduct.getByRole("heading", { level: 3 })).toContainText(item.productName);
       const productQuote = diamondProduct.getByRole("link", { name: /Pedir cotação|Request a quote/ });
       await expect(productQuote).toHaveAttribute("href", /smart-rfq\/\?from=supply&item=item-diamond-tools/);
-      await expect(page.locator(".supply-category-tile")).toHaveCount(4);
+      await expect(page.locator(".supply-category-tile")).toHaveCount(7);
       const roofingTile = page.locator(".supply-category-tile").filter({ hasText: item.route === "/supply/" ? "Chapas metálicas perfiladas" : "Profiled metal roofing sheets" });
       expect(await roofingTile.getAttribute("href")).toContain("smart-rfq/?from=supply&category=construction&request=");
-      await expect(page.locator(".supply-category-tile").filter({ hasText: item.categoryLabel })).toBeVisible();
+      for (const label of item.categoryLabels) {
+        await expect(page.locator(".supply-category-tile").filter({ hasText: label })).toBeVisible();
+      }
       await expect(page.locator(".supply-source-bridge, .supply-process-section")).toHaveCount(0);
       await expect(page.locator(".supply-product-visual")).toHaveCount(4);
       await expect(page.locator(".supply-product-visual img")).toHaveCount(4);

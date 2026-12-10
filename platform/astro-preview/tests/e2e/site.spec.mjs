@@ -75,10 +75,10 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
   test("página Supply apresenta categorias reais, condições comerciais e pedidos estruturados", async ({ page }) => {
     const response = await page.goto("/supply/");
     expect(response?.status()).toBe(200);
-    await expect(page).toHaveTitle(/HMATIAS Supply \| Procurement em Angola/);
+    await expect(page).toHaveTitle(/Procurement e Fornecimento Empresarial em Angola \| HMATIAS/);
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Materiais e equipamentos para construir, manter e operar");
-    await expect(page.locator(".supply-category-tile")).toHaveCount(4);
-    for (const label of ["Ferramentas diamantadas", "Tubos e perfis metálicos", "Chapas metálicas perfiladas", "Estruturas e logística"]) {
+    await expect(page.locator(".supply-category-tile")).toHaveCount(7);
+    for (const label of ["Ferramentas diamantadas", "Tubos e perfis metálicos", "Chapas metálicas perfiladas", "Estruturas e logística", "EPI e fardamento", "Climatização e electricidade", "Fornecimento industrial"]) {
       await expect(page.locator(".supply-category-tile").filter({ hasText: label })).toBeVisible();
     }
     await expect(page.locator(".supply-commercial-note")).toContainText("não mantém stock próprio");
