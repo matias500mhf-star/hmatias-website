@@ -3,8 +3,9 @@ import { Picture } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
-import { company, services } from "../../data/site";
+import { company, services, getContactHref } from "../../data/site";
 import projectPhoto from "../../../../../images/catalogue/pavilhoes-rurais-concluidos.webp";
+const contactHref = getContactHref(false);
 ---
 <BaseLayout
   title="Sobre a HMATIAS | Empresa Angolana de Serviços e Procurement"
@@ -20,7 +21,7 @@ import projectPhoto from "../../../../../images/catalogue/pavilhoes-rurais-concl
         <p class="about-lead">A HMATIAS é uma empresa angolana de prestação de serviços que integra construção e remodelação, facilities e manutenção, supply e procurement e apoio empresarial. Trabalhamos a partir de necessidades concretas, com âmbito definido e condições confirmadas antes de cada compromisso.</p>
         <div class="about-hero-actions">
           <a class="about-button about-button-primary" href="/#servicos">Explorar áreas de negócio <span aria-hidden="true">↗</span></a>
-          <a class="about-text-link" href={company.contactFormUrl}>Falar com a HMATIAS <span aria-hidden="true">↗</span></a>
+          <a class="about-text-link" href={contactHref}>Falar com a HMATIAS <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <aside class="about-hero-facts" aria-label="Factos institucionais">
@@ -130,7 +131,7 @@ import projectPhoto from "../../../../../images/catalogue/pavilhoes-rurais-concl
     <section class="about-contact section-pad" aria-labelledby="about-contact-heading">
       <div><p class="section-kicker">VAMOS CONVERSAR</p><h2 id="about-contact-heading">Tem um projecto ou uma necessidade empresarial?</h2><p>Partilhe os requisitos essenciais. A nossa equipa fará o enquadramento inicial e indicará os próximos passos.</p></div>
       <div class="about-contact-actions">
-        <a class="about-button about-button-primary" href={company.contactFormUrl}>Enviar pedido <span aria-hidden="true">↗</span></a>
+        <a class="about-button about-button-primary" href={contactHref}>Enviar pedido <span aria-hidden="true">↗</span></a>
         <a href="/catalogo-obras/">Consultar arquivo de trabalhos</a>
         <a href="/credibilidade/">Ver informação institucional</a>
       </div>
