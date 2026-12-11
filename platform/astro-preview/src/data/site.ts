@@ -89,7 +89,7 @@ const configuredSiteHost = explicitSiteUrl
   : netlifyHost
     ? new URL(netlifyHost.startsWith("https://") ? netlifyHost : `https://${netlifyHost}`).hostname
     : vercelHost
-      ? new URL(/^[a-z][a-z\\d+.-]*:\\/\\//i.test(vercelHost) ? vercelHost : `https://${vercelHost}`).hostname
+      ? new URL(vercelHost.startsWith("http") ? vercelHost : `https://${vercelHost}`).hostname
       : "hmatias-astro-preview.onrender.com";
 
 export const isPublicProductionBuild = process.env.PUBLIC_INDEXING_ENABLED === "true"
