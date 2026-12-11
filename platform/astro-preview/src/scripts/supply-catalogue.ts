@@ -334,6 +334,22 @@ if (root) {
   const quickRfqForm = root.querySelector<HTMLFormElement>("[data-quick-rfq-form]");
   const quickRfqWhatsapp = root.querySelector<HTMLButtonElement>("[data-quick-rfq-whatsapp]");
 
+  quickRfqForm?.addEventListener("submit", (event) => {
+    event.preventDefault();
+    if (!quickRfqForm.reportValidity()) return;
+
+    const values = new FormData(quickRfqForm);
+    const params = new URLSearchParams({
+      from: "supply",
+      category: String(values.get("category") || ""),
+      request: String(values.get("request") || "").trim(),
+      quantity: String(values.get("quantity") || "").trim(),
+      unit: String(values.get("unit") || "").trim(),
+      location: String(values.get("location") || "").trim()
+    });
+    window.location.assign(rfqPath + "?" + params.toString());
+  });
+
   quickRfqWhatsapp?.addEventListener("click", () => {
     if (!quickRfqForm || !quickRfqForm.reportValidity()) return;
 
