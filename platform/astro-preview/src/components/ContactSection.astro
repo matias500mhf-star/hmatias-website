@@ -2,9 +2,11 @@
 import { company, getContactHref, getContactRel, getContactTarget, isPublicProductionBuild } from "../data/site";
 
 const isEnglish = Astro.url.pathname.startsWith("/en/");
-const officialContactFormUrl = getContactHref(isEnglish);
-const contactTarget = getContactTarget();
-const contactRel = getContactRel();
+const siteHostname = Astro.site?.hostname;
+const isProductionBuild = isPublicProductionBuild(siteHostname);
+const officialContactFormUrl = getContactHref(isEnglish, siteHostname);
+const contactTarget = getContactTarget(siteHostname);
+const contactRel = getContactRel(siteHostname);
 const supplyRequestUrl = isEnglish ? company.sourceAoRfqEnUrl : company.sourceAoRfqUrl;
 ---
 
@@ -44,8 +46,8 @@ const supplyRequestUrl = isEnglish ? company.sourceAoRfqEnUrl : company.sourceAo
       <a class="contact-action" data-analytics-event="quote_cta_click" data-analytics-service="general" data-analytics-method="email" href={`mailto:${company.commercialEmail}?subject=${encodeURIComponent(isEnglish ? "Service enquiry - HMATIAS" : "Pedido de informação - HMATIAS")}`}>
         <span>{isEnglish ? "Send an email" : "Enviar e-mail"}</span><b aria-hidden="true">↗</b>
       </a>
-      <a class="contact-action" data-analytics-event="quote_cta_click" data-analytics-service="general" data-analytics-method={isPublicProductionBuild ? "official_form" : "email"} href={officialContactFormUrl} target={contactTarget} rel={contactRel}>
-        <span>{isPublicProductionBuild ? (isEnglish ? "Open official contact form" : "Abrir formulário oficial de contacto") : (isEnglish ? "Send an email enquiry" : "Enviar pedido por e-mail")}</span><b aria-hidden="true">↗</b>
+      <a class="contact-action" data-analytics-event="quote_cta_click" data-analytics-service="general" data-analytics-method={isProductionBuild ? "official_form" : "email"} href={officialContactFormUrl} target={contactTarget} rel={contactRel}>
+        <span>{isProductionBuild ? (isEnglish ? "Open official contact form" : "Abrir formulário oficial de contacto") : (isEnglish ? "Send an email enquiry" : "Enviar pedido por e-mail")}</span><b aria-hidden="true">↗</b>
       </a>
       <a class="contact-action" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href={supplyRequestUrl}>
         <span>{isEnglish ? "Request materials and equipment (Smart RFQ)" : "Solicitar materiais e equipamentos (Smart RFQ)"}</span><b aria-hidden="true">↗</b>
