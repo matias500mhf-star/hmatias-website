@@ -40,12 +40,12 @@ test.describe("HMATIAS company and platform pages", () => {
 
   test("homepage keeps enquiry CTAs inside the isolated preview in both languages", async ({ page }) => {
     await page.goto("/");
-    const portugueseForm = page.getByRole("link", { name: "Enviar pedido por e-mail" });
+    const portugueseForm = page.locator(".contact-actions").getByRole("link", { name: "Enviar pedido por e-mail" });
     await expect(portugueseForm).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\.com\?subject=/);
     await expect(portugueseForm).not.toHaveAttribute("target");
 
     await page.goto("/en/");
-    const englishForm = page.getByRole("link", { name: "Send an email enquiry" });
+    const englishForm = page.locator(".contact-actions").getByRole("link", { name: "Send an email enquiry" });
     await expect(englishForm).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\.com\?subject=/);
     await expect(englishForm).not.toHaveAttribute("target");
   });
