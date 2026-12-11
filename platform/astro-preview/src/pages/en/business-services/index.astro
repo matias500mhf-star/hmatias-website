@@ -2,10 +2,10 @@
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import SiteHeader from "../../../components/SiteHeader.astro";
 import SiteFooter from "../../../components/SiteFooter.astro";
-import { company, getContactHref, getContactRel, getContactTarget, getBusinessServicesBookingHref, isPublicProductionBuild } from "../../../data/site";
+import { company, getContactHref, getContactRel, getContactTarget, getBusinessServicesContactHref, getBusinessServicesBookingHref, isPublicProductionBuild } from "../../../data/site";
 const siteHostname = Astro.site?.hostname;
 const isProductionBuild = isPublicProductionBuild(siteHostname);
-const contactHref = getContactHref(true, siteHostname);
+const contactHref = getBusinessServicesContactHref(true, siteHostname);
 const bookingHref = getBusinessServicesBookingHref(true, siteHostname);
 const contactTarget = getContactTarget(siteHostname);
 const contactRel = getContactRel(siteHostname);
