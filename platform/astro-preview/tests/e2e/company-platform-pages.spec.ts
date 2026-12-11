@@ -30,7 +30,7 @@ test.describe("HMATIAS company and platform pages", () => {
       await expect(page.locator(".header-cta")).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\.com\?subject=/);
       await expect(page.locator(".nav-quote")).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\.com\?subject=/);
       await expect(page.locator(".footer-contacts a[href^='mailto:geral@comercialhmatiasps.com']").last()).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\.com\?subject=/);
-      await expect(page.locator(".header-cta, .nav-quote, .footer-contacts a").filter({ has: page.locator('a[href^="https://comercialhmatiasps.com/#contacto"]') })).toHaveCount(0);
+      await expect(page.locator('.header-cta[href^="https://comercialhmatiasps.com"], .nav-quote[href^="https://comercialhmatiasps.com"], .footer-contacts a[href^="https://comercialhmatiasps.com"]')).toHaveCount(0);
       if (route.includes("about")) {
         await expect(page.locator(".about-hero-actions a[href^='mailto:geral@']")).toHaveCount(1);
         await expect(page.locator(".about-contact-actions a[href^='mailto:geral@']")).toHaveCount(1);
