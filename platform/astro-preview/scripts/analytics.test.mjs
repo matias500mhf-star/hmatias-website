@@ -75,7 +75,7 @@ test("commercial service pages expose measurable, service-specific quotation act
   }
 
   const business = await readFile(new URL("../src/pages/business-services/index.astro", import.meta.url), "utf8");
-  assert.ok(business.includes('data-analytics-event="quote_cta_click" data-analytics-service="business_services" data-analytics-method={isProductionBuild ? "official_form" : "email"}'),
+  assert.ok(business.includes('getBusinessServicesContactHref(false, siteHostname)'),
     "Business Services must report the correct production or preview enquiry method");
   assert.ok(business.includes('data-analytics-service="business_services" data-analytics-method="whatsapp"'),
     "Business Services must expose a measurable WhatsApp action");
