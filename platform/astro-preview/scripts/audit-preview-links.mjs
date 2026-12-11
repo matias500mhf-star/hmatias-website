@@ -2,10 +2,15 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+import { resolveSiteUrl } from "./site-url.mjs";
 
 const root = resolve(join(fileURLToPath(new URL(".", import.meta.url)), ".."));
 const dist = join(root, "dist");
 assert.ok(existsSync(dist), "Build output missing. Run npm run build first.");
+const configuredSite = new URL(resolveSiteUrl(process.env));
+const productionIndexingEnabled = process.env.PUBLIC_INDEXING_ENABLED === "true"
+  && configuredSite.protocol === "https:"
+  && configuredSite.hostname === "comercialhmatiasps.com";
 const htmlFiles = [];
 function walk(dir) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -16,14 +21,14 @@ function walk(dir) {
 }
 walk(dist);
 const failures = [];
-const approvedOperationalContactForms = new Set([
+const approvedOperationalContactForms = new Set(productionIndexingEnabled ? [
   "https://comercialhmatiasps.com/#contacto",
   "https://comercialhmatiasps.com/en.html#contact",
-]);
-const approvedBusinessServiceHandoffs = new Set([
+] : []);
+const approvedBusinessServiceHandoffs = new Set(productionIndexingEnabled ? [
   "https://comercialhmatiasps.com/servicos-administrativos.html#contacto-business",
   "https://comercialhmatiasps.com/agendamento.html",
-]);
+] : []);
 const approvedContactFormsUsed = new Set();
 const approvedBusinessHandoffsUsed = new Set();
 const observedOfficialDestinations = new Set();
@@ -69,4 +74,4 @@ if (failures.length) {
   for (const item of failures.slice(0, 100)) console.error("- " + item.route + " -> " + item.href + ": " + item.reason);
   assert.fail(failures.length + " broken/legacy links across " + htmlFiles.length + " pages");
 }
-console.log("Preview link audit PASS: " + checked + " local/approved operational links checked across " + htmlFiles.length + " pages; only the two Resend contact forms and two exact Business Services request/booking handoffs may reach the official website.");
+console.log("Preview link audit PASS: " + checked + " local/approved operational links checked across " + htmlFiles.length + " pages; " + (productionIndexingEnabled ? "only the two Resend contact forms and two exact Business Services request/booking handoffs may reach the official website." : "preview contains no live operational form or Business Services handoff to the official website."));
