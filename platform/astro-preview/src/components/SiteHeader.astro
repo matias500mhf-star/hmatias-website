@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import logo from "../../../../logo-hmatias.png";
 import { getLanguageSwitchPath } from "../data/locales";
-import { company, getContactHref, getContactRel, getContactTarget, isPublicProductionBuild } from "../data/site";
+import { getContactHref, getContactRel, getContactTarget, isPublicProductionBuild } from "../data/site";
 const pathname = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const isEnglish = pathname.startsWith("/en/");
 const languageHref = getLanguageSwitchPath(pathname, isEnglish);
