@@ -5,7 +5,7 @@ import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
 import { company, services, getContactHref } from "../../data/site";
 import projectPhoto from "../../../../../images/catalogue/pavilhoes-rurais-concluidos.webp";
-const contactHref = getContactHref(false);
+const contactHref = getContactHref(false, Astro.site?.hostname);
 ---
 <BaseLayout
   title="Sobre a HMATIAS | Empresa Angolana de Serviços e Procurement"
