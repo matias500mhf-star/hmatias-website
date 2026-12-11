@@ -64,7 +64,6 @@ test("commercial service pages expose measurable, service-specific quotation act
   const pages = [
     ["../src/pages/construcao/index.astro", "construction", "whatsapp", "email"],
     ["../src/pages/facilities/index.astro", "facilities", "whatsapp", "email"],
-    ["../src/pages/business-services/index.astro", "business_services", "official_form", "whatsapp", "email", "booking"],
     ["../src/pages/supply/index.astro", "supply", "smart_rfq", "whatsapp"]
   ];
   for (const [path, service, ...methods] of pages) {
@@ -74,6 +73,16 @@ test("commercial service pages expose measurable, service-specific quotation act
         `${path} must expose a measurable ${service} ${method} quote action`);
     }
   }
+
+  const business = await readFile(new URL("../src/pages/business-services/index.astro", import.meta.url), "utf8");
+  assert.ok(business.includes('data-analytics-event="quote_cta_click" data-analytics-service="business_services" data-analytics-method={isProductionBuild ? "official_form" : "email"}'),
+    "Business Services must report the correct production or preview enquiry method");
+  assert.ok(business.includes('data-analytics-service="business_services" data-analytics-method="whatsapp"'),
+    "Business Services must expose a measurable WhatsApp action");
+  assert.ok(business.includes('data-analytics-service="business_services" data-analytics-method="email"'),
+    "Business Services must expose a measurable email action");
+  assert.ok(business.includes('data-analytics-method={isProductionBuild ? "booking" : "email"}'),
+    "Booking CTA must report its real production or preview destination");
 });
 
 test("Supply catalogue search and public catalogues expose privacy-safe measurement hooks", async () => {
