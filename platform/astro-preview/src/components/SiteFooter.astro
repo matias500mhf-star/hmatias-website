@@ -8,10 +8,12 @@ import { company, getContactHref, getContactRel, getContactTarget, isPublicProdu
 const pathname = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : Astro.url.pathname + "/";
 const isEnglish = pathname.startsWith("/en/");
 const homeUrl = isEnglish ? "/en/" : "/";
-const contactHref = getContactHref(isEnglish);
-const contactTarget = getContactTarget();
-const contactRel = getContactRel();
-const contactLabel = isPublicProductionBuild ? (isEnglish ? "Request a quotation" : "Solicitar orçamento") : (isEnglish ? "Send an email enquiry" : "Enviar pedido por e-mail");
+const siteHostname = Astro.site?.hostname;
+const isProductionBuild = isPublicProductionBuild(siteHostname);
+const contactHref = getContactHref(isEnglish, siteHostname);
+const contactTarget = getContactTarget(siteHostname);
+const contactRel = getContactRel(siteHostname);
+const contactLabel = isProductionBuild ? (isEnglish ? "Request a quotation" : "Solicitar orçamento") : (isEnglish ? "Send an email enquiry" : "Enviar pedido por e-mail");
 const links = isEnglish
   ? {
       about: "/en/about/", credibility: "/en/credibility/", blog: "/en/blog/",
@@ -68,7 +70,7 @@ const links = isEnglish
       <a href={"mailto:" + company.commercialEmail}>{company.commercialEmail}</a>
       <a href={"mailto:" + company.institutionalEmail}>{company.institutionalEmail}</a>
       <address>{company.address}</address>
-      <a data-analytics-event="quote_cta_click" data-analytics-service="general" data-analytics-method={isPublicProductionBuild ? "official_form" : "email"} href={contactHref} target={contactTarget} rel={contactRel}>{contactLabel}</a>
+      <a data-analytics-event="quote_cta_click" data-analytics-service="general" data-analytics-method={isProductionBuild ? "official_form" : "email"} href={contactHref} target={contactTarget} rel={contactRel}>{contactLabel}</a>
       <div class="footer-socials" aria-label={isEnglish ? "Social media" : "Redes sociais"}>
         <a class="footer-icon-link footer-whatsapp" href={company.whatsappUri} target="_blank" rel="noopener noreferrer" aria-label={isEnglish ? "Contact HMATIAS on WhatsApp" : "Contactar a HMATIAS pelo WhatsApp"}>
           <img src={whatsappIcon.src} width="26" height="26" alt="" aria-hidden="true" />
