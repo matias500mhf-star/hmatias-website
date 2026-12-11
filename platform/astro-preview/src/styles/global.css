@@ -2172,3 +2172,17 @@ main:focus {
     transform: none;
   }
 }
+
+
+/* Ensure Astro's responsive <picture> wrappers fill their Bento frames. */
+.hero-image-wrap picture,
+.project-photo picture {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+.project-card > .project-caption {
+  display: flex;
+  grid-row: auto;
+  grid-template-rows: none;
+}
