@@ -441,14 +441,26 @@ for (const service of ["Expediente Administrativo e Redação Institucional", "E
 assert.match(businessHtml, /wa\.me\/244948806673/, "Business Services WhatsApp enquiry channel is missing");
 assert.match(businessHtml, /mailto:geral@comercialhmatiasps\.com/, "Business Services email enquiry channel is missing");
 assert.match(businessHtml, /Consultar Política de Privacidade/, "Business Services privacy notice is missing");
-assert.ok(businessHtml.includes('href="https://comercialhmatiasps.com/servicos-administrativos.html#contacto-business"'), "Business Services must preserve the exact approved official request form until an equivalent intake is validated");
-assert.ok(businessHtml.includes('href="https://comercialhmatiasps.com/agendamento.html"'), "Business Services must preserve the official appointment route until an equivalent booking flow is validated");
+const expectedBusinessContact = productionIndexingEnabled
+  ? 'href="https://comercialhmatiasps.com/servicos-administrativos.html#contacto-business"'
+  : 'href="mailto:geral@comercialhmatiasps.com?subject=Pedido%20de%20informa%C3%A7%C3%A3o%20-%20HMATIAS"';
+const expectedBusinessBooking = productionIndexingEnabled
+  ? 'href="https://comercialhmatiasps.com/agendamento.html"'
+  : 'href="mailto:geral@comercialhmatiasps.com?subject=Pedido%20de%20informa%C3%A7%C3%A3o%20-%20HMATIAS"';
+assert.ok(businessHtml.includes(expectedBusinessContact), "Business Services must use the approved production form or the safe preview email route");
+assert.ok(businessHtml.includes(expectedBusinessBooking), "Business Services must use the official production booking route or the safe preview email route");
 assert.doesNotMatch(businessHtml, /comercialhmatiasps\.com\/(?:rfq|rfq-en)\.html/i, "Business Services must not be diverted to either legacy Smart RFQ form");
 const englishBusinessPath = join(outDir, "en", "business-services", "index.html");
 assert.ok(existsSync(englishBusinessPath), "English Business Services page must be generated");
 const englishBusinessHtml = readFileSync(englishBusinessPath, "utf8");
-assert.ok(englishBusinessHtml.includes('href="https://comercialhmatiasps.com/servicos-administrativos.html#contacto-business"'), "English Business Services must preserve the exact approved official request form");
-assert.ok(englishBusinessHtml.includes('href="https://comercialhmatiasps.com/agendamento.html"'), "English Business Services must preserve the official appointment route");
+const expectedEnglishBusinessContact = productionIndexingEnabled
+  ? 'href="https://comercialhmatiasps.com/servicos-administrativos.html#contacto-business"'
+  : 'href="mailto:geral@comercialhmatiasps.com?subject=Service%20enquiry%20-%20HMATIAS"';
+const expectedEnglishBusinessBooking = productionIndexingEnabled
+  ? 'href="https://comercialhmatiasps.com/agendamento.html"'
+  : 'href="mailto:geral@comercialhmatiasps.com?subject=Service%20enquiry%20-%20HMATIAS"';
+assert.ok(englishBusinessHtml.includes(expectedEnglishBusinessContact), "English Business Services must use the approved production form or safe preview email route");
+assert.ok(englishBusinessHtml.includes(expectedEnglishBusinessBooking), "English Business Services must use the official production booking route or safe preview email route");
 
 const aboutPath = join(outDir, "empresa", "index.html");
 assert.ok(existsSync(aboutPath), "About page must be generated");
