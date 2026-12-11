@@ -69,7 +69,8 @@ assert.match(html, /Todos os direitos reservados/, "Footer legal copyright line 
 assert.match(html, /Voltar ao topo/, "Footer back-to-top link is missing");
 const mainNavHtml = html.match(/<nav class="main-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
 assert.ok(mainNavHtml, "Primary navigation is missing");
-for (const label of ["Início", "Sobre nós", "Áreas de negócio", "Projetos", "SOURCE AO", "Blog", "Solicitar orçamento"]) {
+const expectedPrimaryContactLabel = productionIndexingEnabled ? "Solicitar orçamento" : "Enviar e-mail à HMATIAS";
+for (const label of ["Início", "Sobre nós", "Áreas de negócio", "Projetos", "SOURCE AO", "Blog", expectedPrimaryContactLabel]) {
   assert.ok(mainNavHtml.includes(label), "Portuguese primary navigation is missing: " + label);
 }
 for (const href of ["/#inicio", "/empresa/", "/credibilidade/", "/#parceiros", "/#servicos", "/construcao/", "/facilities/", "/supply/", "/business-services/", "/#projetos", "/catalogo-obras/", "/estaleiro/", "/source-ao/", "/source-ao/radar/", "/source-ao/smart-rfq/", "/source-ao/parceiros/", "/blog/"]) {
