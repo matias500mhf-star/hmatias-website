@@ -3,8 +3,9 @@ import { Picture } from "astro:assets";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import SiteHeader from "../../../components/SiteHeader.astro";
 import SiteFooter from "../../../components/SiteFooter.astro";
-import { company, services } from "../../../data/site";
+import { company, services, getContactHref } from "../../../data/site";
 import projectPhoto from "../../../../../../images/catalogue/pavilhoes-rurais-concluidos.webp";
+const contactHref = getContactHref(true);
 ---
 <BaseLayout title="About HMATIAS | Angolan Services and Procurement Company" description="Meet HMATIAS, an Angolan company established in 2023. Construction and remodelling, facilities and maintenance, supply and procurement, and business services." lang="en">
   <div class="preview-bar"><span><i aria-hidden="true"></i> ABOUT HMATIAS</span><span>COMPANY PROFILE · ANGOLA</span></div>
@@ -17,7 +18,7 @@ import projectPhoto from "../../../../../../images/catalogue/pavilhoes-rurais-co
         <p class="about-lead">HMATIAS is an Angolan services company bringing together construction and remodelling, facilities and maintenance, supply and procurement, and business support. We start with the actual requirement, define the scope and confirm the conditions before each commitment.</p>
         <div class="about-hero-actions">
           <a class="about-button about-button-primary" href="/en/#services">Explore business areas <span aria-hidden="true">↗</span></a>
-          <a class="about-text-link" href={company.contactFormEnUrl}>Contact HMATIAS <span aria-hidden="true">↗</span></a>
+          <a class="about-text-link" href={contactHref}>Contact HMATIAS <span aria-hidden="true">↗</span></a>
         </div>
       </div>
       <aside class="about-hero-facts" aria-label="Company facts">
@@ -127,7 +128,7 @@ import projectPhoto from "../../../../../../images/catalogue/pavilhoes-rurais-co
     <section class="about-contact section-pad" aria-labelledby="about-contact-heading">
       <div><p class="section-kicker">LET'S TALK</p><h2>Have a project or a business requirement?</h2><p>Share the essential details. Our team will review the initial scope and indicate the next steps.</p></div>
       <div class="about-contact-actions">
-        <a class="about-button about-button-primary" href={company.contactFormEnUrl}>Send an enquiry <span aria-hidden="true">↗</span></a>
+        <a class="about-button about-button-primary" href={contactHref}>Send an enquiry <span aria-hidden="true">↗</span></a>
         <a href="/en/works-catalogue/">View works archive</a>
         <a href="/en/credibility/">Company information</a>
       </div>
