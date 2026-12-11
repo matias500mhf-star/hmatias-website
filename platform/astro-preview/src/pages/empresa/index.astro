@@ -58,17 +58,17 @@ const contactHref = getContactHref(false, Astro.site?.hostname);
         <p class="about-section-note">Uma identidade empresarial construída sobre responsabilidade, clareza e capacidade de resposta.</p>
       </div>
       <div class="about-purpose-grid">
-        <article class="about-purpose-card about-purpose-dark">
+        <article class="about-purpose-card about-purpose-dark hm-scroll-reveal">
           <span>MISSÃO</span>
           <h3>Transformar necessidades empresariais em soluções executáveis.</h3>
           <p>Articular serviços e fornecimentos com âmbito definido, comunicação responsável e acompanhamento do trabalho acordado.</p>
         </article>
-        <article class="about-purpose-card">
+        <article class="about-purpose-card hm-scroll-reveal">
           <span>VISÃO</span>
           <h3>Consolidar uma empresa angolana de referência.</h3>
           <p>Desenvolver uma estrutura reconhecida pela organização, rigor técnico e responsabilidade nas relações comerciais e operacionais.</p>
         </article>
-        <article class="about-purpose-card about-values-card">
+        <article class="about-purpose-card about-values-card hm-scroll-reveal">
           <span>PRINCÍPIOS DE ACTUAÇÃO</span>
           <ul>
             <li><strong>Transparência</strong><p>Informação, limites e condições apresentados sem ambiguidades.</p></li>
@@ -88,7 +88,7 @@ const contactHref = getContactHref(false, Astro.site?.hostname);
       </div>
       <div class="about-service-grid">
         {services.map((service) => (
-          <a class="about-service-card" href={service.href}>
+          <a class="about-service-card hm-scroll-reveal" href={service.href}>
             <span class="about-service-number">{service.number}</span>
             <h3>{service.title}</h3>
             <p>{service.description}</p>
@@ -103,7 +103,7 @@ const contactHref = getContactHref(false, Astro.site?.hostname);
         <p class="section-kicker">04 / MÉTODO DE TRABALHO</p>
         <h2 id="about-process-heading">Do primeiro contacto à entrega acompanhada.</h2>
       </div>
-      <div class="about-process-list">
+      <div class="about-process-list hm-scroll-reveal">
         <article><span>01</span><div><h3>Compreender</h3><p>Recolhemos a necessidade, localização, quantidades, especificações e prazo pretendido.</p></div></article>
         <article><span>02</span><div><h3>Enquadrar</h3><p>Avaliamos o âmbito, os requisitos, os recursos, as dependências e os limites da intervenção.</p></div></article>
         <article><span>03</span><div><h3>Propor</h3><p>Apresentamos preço, prazo, condições comerciais, logística e entregáveis para apreciação.</p></div></article>
