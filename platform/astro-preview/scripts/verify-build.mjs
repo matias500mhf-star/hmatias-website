@@ -1012,13 +1012,13 @@ for (const pagePath of generatedPages) {
   // its shared footer structure/navigation checks, but do not require the
   // commercial form handoff on this system page.
   if (relativePagePath !== "404.html") {
-    const contactLink = [...pageFooter.matchAll(/<a\\b[^>]*>/g)]
+    const contactLink = [...pageFooter.matchAll(/<a\b[^>]*>/g)]
       .map((match) => match[0])
       .find((anchor) => {
-        const href = anchor.match(/\\bhref="([^"]+)"/)?.[1] ?? "";
+        const href = anchor.match(/\bhref="([^"]+)"/)?.[1] ?? "";
         return productionIndexingEnabled
           ? href === (isEnglishPage ? "https://comercialhmatiasps.com/en.html#contact" : "https://comercialhmatiasps.com/#contacto")
-          : /^mailto:geral@comercialhmatiasps\\.com\\?subject=/i.test(href);
+          : /^mailto:geral@comercialhmatiasps\.com\?subject=/i.test(href);
       });
     assert.ok(contactLink, productionIndexingEnabled
       ? "Quotation CTA must preserve the approved official form handoff: " + relativePagePath
