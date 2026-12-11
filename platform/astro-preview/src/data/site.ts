@@ -77,16 +77,18 @@ export const company = {
   contactFormUrl: "https://comercialhmatiasps.com/#contacto",
   contactFormEnUrl: "https://comercialhmatiasps.com/en.html#contact"
 } as const;
-export const isPublicProductionBuild = import.meta.env.PUBLIC_INDEXING_ENABLED === "true";
+export const isPublicProductionBuild = (siteHostname?: string) =>
+  import.meta.env.PUBLIC_INDEXING_ENABLED === "true" && siteHostname === "comercialhmatiasps.com";
 
-export const getContactHref = (isEnglish: boolean) => {
-  if (isPublicProductionBuild) {
+export const getContactHref = (isEnglish: boolean, siteHostname?: string) => {
+  if (isPublicProductionBuild(siteHostname)) {
     return isEnglish ? company.contactFormEnUrl : company.contactFormUrl;
   }
   const subject = isEnglish ? "Service enquiry - HMATIAS" : "Pedido de informação - HMATIAS";
   return `mailto:${company.commercialEmail}?subject=${encodeURIComponent(subject)}`;
 };
 
-export const getContactTarget = () => isPublicProductionBuild ? "_blank" : undefined;
-export const getContactRel = () => isPublicProductionBuild ? "noopener noreferrer" : undefined;
-export const getBusinessServicesBookingHref = (isEnglish: boolean) => isPublicProductionBuild ? company.businessServicesBookingUrl : getContactHref(isEnglish);
+export const getContactTarget = (siteHostname?: string) => isPublicProductionBuild(siteHostname) ? "_blank" : undefined;
+export const getContactRel = (siteHostname?: string) => isPublicProductionBuild(siteHostname) ? "noopener noreferrer" : undefined;
+export const getBusinessServicesBookingHref = (isEnglish: boolean, siteHostname?: string) =>
+  isPublicProductionBuild(siteHostname) ? company.businessServicesBookingUrl : getContactHref(isEnglish, siteHostname);
