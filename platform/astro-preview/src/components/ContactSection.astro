@@ -1,8 +1,10 @@
 ---
-import { company } from "../data/site";
+import { company, getContactHref, getContactRel, getContactTarget, isPublicProductionBuild } from "../data/site";
 
 const isEnglish = Astro.url.pathname.startsWith("/en/");
-const officialContactFormUrl = isEnglish ? company.contactFormEnUrl : company.contactFormUrl;
+const officialContactFormUrl = getContactHref(isEnglish);
+const contactTarget = getContactTarget();
+const contactRel = getContactRel();
 const supplyRequestUrl = isEnglish ? company.sourceAoRfqEnUrl : company.sourceAoRfqUrl;
 ---
 
@@ -42,8 +44,8 @@ const supplyRequestUrl = isEnglish ? company.sourceAoRfqEnUrl : company.sourceAo
       <a class="contact-action" data-analytics-event="quote_cta_click" data-analytics-service="general" data-analytics-method="email" href={`mailto:${company.commercialEmail}?subject=${encodeURIComponent(isEnglish ? "Service enquiry - HMATIAS" : "Pedido de informação - HMATIAS")}`}>
         <span>{isEnglish ? "Send an email" : "Enviar e-mail"}</span><b aria-hidden="true">↗</b>
       </a>
-      <a class="contact-action" data-analytics-event="quote_cta_click" data-analytics-service="general" data-analytics-method="official_form" href={officialContactFormUrl} target="_blank" rel="noopener noreferrer">
-        <span>{isEnglish ? "Open official contact form" : "Abrir formulário oficial de contacto"}</span><b aria-hidden="true">↗</b>
+      <a class="contact-action" data-analytics-event="quote_cta_click" data-analytics-service="general" data-analytics-method={isPublicProductionBuild ? "official_form" : "email"} href={officialContactFormUrl} target={contactTarget} rel={contactRel}>
+        <span>{isPublicProductionBuild ? (isEnglish ? "Open official contact form" : "Abrir formulário oficial de contacto") : (isEnglish ? "Send an email enquiry" : "Enviar pedido por e-mail")}</span><b aria-hidden="true">↗</b>
       </a>
       <a class="contact-action" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href={supplyRequestUrl}>
         <span>{isEnglish ? "Request materials and equipment (Smart RFQ)" : "Solicitar materiais e equipamentos (Smart RFQ)"}</span><b aria-hidden="true">↗</b>
