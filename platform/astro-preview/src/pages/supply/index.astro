@@ -176,6 +176,54 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Olá
     </section>
 
 
+    <section class="supply-quick-rfq-section" aria-labelledby="supply-quick-rfq-heading">
+      <div class="supply-quick-rfq-copy">
+        <p class="supply-kicker">PEDIDO RÁPIDO DE COTAÇÃO</p>
+        <h2 id="supply-quick-rfq-heading">Já tem a referência e a quantidade?</h2>
+        <p>Indique o material, a quantidade e o local de entrega. O pedido segue para o Smart RFQ, onde poderá completar a especificação e o prazo pretendido.</p>
+      </div>
+      <form id="quickRfqForm" class="supply-quick-rfq-form" data-quick-rfq-form>
+        <label class="supply-quick-rfq-field" for="quick-rfq-category">Área de fornecimento
+          <select id="quick-rfq-category" name="category" required>
+            <option value="construction">Materiais de construção e estruturas</option>
+            <option value="industrial-supply">Fornecimento industrial e EPI</option>
+            <option value="tools-equipment">Ferramentas e equipamentos</option>
+            <option value="diamond-tools">Ferramentas diamantadas</option>
+            <option value="hvac-electrical">Climatização e electricidade</option>
+            <option value="cleaning-facilities">Limpeza e facilities</option>
+            <option value="services-contractors">Serviços técnicos e empreiteiros</option>
+            <option value="measurement-instruments">Instrumentos de medição</option>
+            <option value="other">Outra necessidade</option>
+          </select>
+        </label>
+        <label class="supply-quick-rfq-field" for="quick-rfq-item">Material ou referência
+          <input id="quick-rfq-item" name="request" type="text" placeholder="Ex.: Perfis IPE 200" autocomplete="off" required />
+        </label>
+        <label class="supply-quick-rfq-field" for="quick-rfq-quantity">Quantidade
+          <input id="quick-rfq-quantity" name="quantity" type="number" min="0.001" step="any" placeholder="Ex.: 20" required />
+        </label>
+        <label class="supply-quick-rfq-field" for="quick-rfq-unit">Unidade
+          <select id="quick-rfq-unit" name="unit" required>
+            <option value="un">unidade</option>
+            <option value="m">metro</option>
+            <option value="m²">m²</option>
+            <option value="kg">kg</option>
+            <option value="par">par</option>
+            <option value="caixa">caixa</option>
+            <option value="l">litro</option>
+          </select>
+        </label>
+        <label class="supply-quick-rfq-field supply-quick-rfq-location" for="quick-rfq-location">Local de entrega
+          <input id="quick-rfq-location" name="location" type="text" placeholder="Ex.: Viana, Luanda" autocomplete="address-level2" required />
+        </label>
+        <div class="supply-quick-rfq-actions">
+          <button class="supply-quick-rfq-submit" type="submit">Continuar no Smart RFQ ↗</button>
+          <button class="supply-quick-rfq-whatsapp" type="button" data-quick-rfq-whatsapp>Preparar pedido no WhatsApp ↗</button>
+        </div>
+        <p class="supply-quick-rfq-note">A informação é preparada para revisão. Não é submetida nem guardada automaticamente nesta página.</p>
+      </form>
+    </section>
+
     <section class="supply-catalogue-section" id="catalogo" aria-labelledby="supply-catalogue-heading">
       <div class="supply-section-heading supply-catalogue-heading">
         <div><p class="supply-kicker">CATÁLOGO DE FORNECIMENTO</p><h2 id="supply-catalogue-heading">Encontre a referência ou família de que precisa.</h2><p class="supply-catalogue-explainer">O índice reúne artigos e famílias de fornecimento. As medidas, normas e referências exactas são confirmadas no pedido.</p></div>
