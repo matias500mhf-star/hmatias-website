@@ -1753,3 +1753,69 @@ main:focus {
 @media(max-width:430px){.supply-quote-cart-copy li{align-items:flex-start}.supply-quote-remove{font-size:9px}.supply-demand-shortcuts h2{font-size:20px}}
 
 .supply-catalogue-explainer{max-width:620px;margin:10px 0 0;color:#526477;font-size:11px;line-height:1.65}
+
+
+/* HMATIAS navigation motion: native multi-page transitions, progressive enhancement only. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root) {
+    animation: hm-page-out 150ms cubic-bezier(0.4, 0, 1, 1) both;
+  }
+
+  ::view-transition-new(root) {
+    animation: hm-page-in 230ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+
+  @keyframes hm-page-out {
+    to {
+      opacity: 0;
+      transform: translateY(-3px);
+    }
+  }
+
+  @keyframes hm-page-in {
+    from {
+      opacity: 0;
+      transform: translateY(5px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+/* Scroll-linked reveals run on capable browsers only; unsupported browsers keep content visible. */
+@supports (animation-timeline: view()) and (animation-range: entry 0% entry 55%) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hm-scroll-reveal {
+      animation: hm-section-reveal 1ms linear both;
+      animation-timeline: view();
+      animation-range: entry 8% entry 62%;
+    }
+
+    @keyframes hm-section-reveal {
+      from {
+        opacity: 0.35;
+        transform: translateY(16px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+  }
+}
+
+@media (max-width: 650px) and (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(root) {
+    animation-duration: 110ms;
+  }
+
+  ::view-transition-new(root) {
+    animation-duration: 180ms;
+  }
+}
