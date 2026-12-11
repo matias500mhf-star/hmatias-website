@@ -22,7 +22,7 @@ import { company, services } from "../../data/site";
         <p class="section-kicker">01 / IDENTIFICAÇÃO EMPRESARIAL</p>
         <h2 id="pages-credibilidade-index-section-2-heading">Registo<br /><em>da empresa.</em></h2>
       </div>
-      <div class="identity-card">
+      <div class="identity-card hm-scroll-reveal">
         <span class="identity-label">DENOMINAÇÃO SOCIAL</span>
         <h3>{company.legalName}</h3>
         <div class="identity-certifications" aria-label="Enquadramento MPME e qualidade">
@@ -51,7 +51,7 @@ import { company, services } from "../../data/site";
       </div>
       <div class="credibility-scope-grid">
         {services.map((service) => (
-          <a href={service.href} class="credibility-scope-card">
+          <a href={service.href} class="credibility-scope-card hm-scroll-reveal">
             <span>{service.number}</span>
             <div><h3>{service.title}</h3><p>{service.description}</p></div>
             <b aria-hidden="true">↗</b>
@@ -66,7 +66,7 @@ import { company, services } from "../../data/site";
         <h2 id="pages-credibilidade-supplier-qualification-heading">Uma apresentação clara para processos de qualificação.</h2>
         <p>A HMATIAS está disponível para ser avaliada como potencial prestador de serviços e fornecedora por departamentos de Procurement, Compras, Engenharia, Manutenção e Operações. O processo é conduzido de acordo com as categorias e os requisitos definidos por cada entidade compradora.</p>
       </div>
-      <div class="credibility-qualification-process">
+      <div class="credibility-qualification-process hm-scroll-reveal">
         <article><span>01</span><h3>Categoria e âmbito</h3><p>Identificação do serviço ou fornecimento pretendido, local, dimensão e requisitos principais.</p></article>
         <article><span>02</span><h3>Requisitos do comprador</h3><p>Receção dos formulários, requisitos de compliance, especificações e documentação exigida para a categoria.</p></article>
         <article><span>03</span><h3>Validação documental</h3><p>Conferência da identificação empresarial, documentos aplicáveis, validade e enquadramento técnico-operacional.</p></article>
@@ -86,10 +86,10 @@ import { company, services } from "../../data/site";
     <section class="credibility-method section-pad" aria-labelledby="pages-credibilidade-index-section-3-heading">
       <div class="credibility-heading"><p class="section-kicker">04 / FORMA DE TRABALHO</p><h2 id="pages-credibilidade-index-section-3-heading">Clareza em cada<br /><em>etapa.</em></h2></div>
       <div class="credibility-principle-grid">
-        <article class="credibility-principle"><span>01</span><h3>Identidade empresarial</h3><p>A HMATIAS apresenta a sua denominação, identificação fiscal, registo comercial e canais institucionais para facilitar a verificação da empresa.</p></article>
-        <article class="credibility-principle"><span>02</span><h3>Âmbito definido</h3><p>Necessidades, especificações, localização, entregáveis e responsabilidades são clarificados antes de estruturar uma proposta.</p></article>
-        <article class="credibility-principle"><span>03</span><h3>Condições confirmadas</h3><p>Preço, disponibilidade, prazo e logística são verificados para cada pedido; informação ainda não confirmada permanece identificada como pendente.</p></article>
-        <article class="credibility-principle"><span>04</span><h3>Comunicação e acompanhamento</h3><p>Alterações relevantes ao âmbito e às condições são comunicadas, e o acompanhamento respeita o serviço e os entregáveis aceites.</p></article>
+        <article class="credibility-principle hm-scroll-reveal"><span>01</span><h3>Identidade empresarial</h3><p>A HMATIAS apresenta a sua denominação, identificação fiscal, registo comercial e canais institucionais para facilitar a verificação da empresa.</p></article>
+        <article class="credibility-principle hm-scroll-reveal"><span>02</span><h3>Âmbito definido</h3><p>Necessidades, especificações, localização, entregáveis e responsabilidades são clarificados antes de estruturar uma proposta.</p></article>
+        <article class="credibility-principle hm-scroll-reveal"><span>03</span><h3>Condições confirmadas</h3><p>Preço, disponibilidade, prazo e logística são verificados para cada pedido; informação ainda não confirmada permanece identificada como pendente.</p></article>
+        <article class="credibility-principle hm-scroll-reveal"><span>04</span><h3>Comunicação e acompanhamento</h3><p>Alterações relevantes ao âmbito e às condições são comunicadas, e o acompanhamento respeita o serviço e os entregáveis aceites.</p></article>
       </div>
     </section>
 
