@@ -976,9 +976,12 @@ for (const pagePath of generatedPages) {
   assert.ok(pageHeader, "Every generated corporate page must render the shared HMATIAS header: " + relativePagePath);
   const pageNav = pageHeader.match(/<nav class="main-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
   assert.ok(pageNav, "Every generated corporate page must render the primary navigation: " + relativePagePath);
+  const expectedNavigationContactLabel = productionIndexingEnabled
+    ? (isEnglishPage ? "Request a quote" : "Solicitar orçamento")
+    : (isEnglishPage ? "Email HMATIAS" : "Enviar e-mail à HMATIAS");
   const expectedNavigationLabels = isEnglishPage
-    ? ["Home", "About us", "Business areas", "Projects", "SOURCE AO", "Blog", "Request a quote"]
-    : ["Início", "Sobre nós", "Áreas de negócio", "Projetos", "SOURCE AO", "Blog", "Solicitar orçamento"];
+    ? ["Home", "About us", "Business areas", "Projects", "SOURCE AO", "Blog", expectedNavigationContactLabel]
+    : ["Início", "Sobre nós", "Áreas de negócio", "Projetos", "SOURCE AO", "Blog", expectedNavigationContactLabel];
   for (const label of expectedNavigationLabels) {
     assert.ok(pageNav.includes(label), "Primary navigation label " + label + " is missing: " + relativePagePath);
   }
