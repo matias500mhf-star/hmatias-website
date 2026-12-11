@@ -73,7 +73,10 @@ for (const homepage of homepageRoutes) {
     await expect(page.locator(".supply-home-points > div")).toHaveCount(4);
     await expect(page.locator(".supply-home-points")).toContainText(homepage.language === "en" ? "Construction materials" : "Materiais de construção");
     await expect(page.locator(".supply-home-points")).toContainText(homepage.language === "en" ? "Pipes and metal profiles" : "Tubos e perfis metálicos");
-    await expect(page.locator(".contact-actions a[data-analytics-method='official_form']")).toContainText(homepage.language === "en" ? "Open official contact form" : "Abrir formulário oficial de contacto");
+    const previewEmailHandoff = page.locator(".contact-actions a[data-analytics-method='email']").last();
+    await expect(previewEmailHandoff).toContainText(homepage.language === "en" ? "Send an email enquiry" : "Enviar pedido por e-mail");
+    await expect(previewEmailHandoff).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\.com\?subject=/);
+    await expect(previewEmailHandoff).not.toHaveAttribute("target");
     await expect(page.locator(".contact-actions a[data-analytics-method='smart_rfq']")).toContainText(homepage.language === "en" ? "Request materials and equipment" : "Solicitar materiais e equipamentos");
     await expect(page.locator(".contact-actions a[data-analytics-method='smart_rfq']")).toHaveAttribute("href", homepage.language === "en" ? "/en/source-ao/smart-rfq/" : "/source-ao/smart-rfq/");
     const logoFits = await page.locator(".partner-logo img").evaluateAll((images) => images.every((image) => getComputedStyle(image).objectFit === "contain"));

@@ -304,7 +304,10 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
       }
       if (route === "/business-services/") {
         await expect(page.locator(".business-contact-cta a[href^='https://wa.me/244948806673']")).toBeVisible();
-        await expect(page.locator(".business-contact-cta a[href^='mailto:geral@comercialhmatiasps.com']")).toBeVisible();
+        const businessEmails = page.locator(".business-contact-cta a[href^='mailto:geral@comercialhmatiasps.com']");
+        await expect(businessEmails).toHaveCount(2);
+        await expect(businessEmails.nth(0)).toBeVisible();
+        await expect(businessEmails.nth(1)).toBeVisible();
         await expect(page.getByRole("link", { name: "Consultar Política de Privacidade" }))
           .toHaveAttribute("href", "/privacidade/");
       }
