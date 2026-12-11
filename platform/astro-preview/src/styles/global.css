@@ -2186,3 +2186,395 @@ main:focus {
   grid-row: auto;
   grid-template-rows: none;
 }
+
+
+/* HMATIAS premium footer and internal-page visual system — shared PT/EN. */
+.site-footer {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-top: 1px solid rgb(201 154 56 / 48%);
+  background:
+    radial-gradient(ellipse at 4% 0%, rgb(26 115 232 / 20%), transparent 36%),
+    radial-gradient(ellipse at 96% 100%, rgb(201 154 56 / 8%), transparent 32%),
+    linear-gradient(128deg, #041126 0%, #071a34 58%, #092344 100%);
+}
+.site-footer::before {
+  position: absolute;
+  top: 0;
+  left: clamp(22px, 6.2vw, 104px);
+  width: clamp(72px, 10vw, 144px);
+  height: 2px;
+  content: "";
+  background: linear-gradient(90deg, #e1bd70, #c99a38 72%, transparent);
+}
+.site-footer::after {
+  position: absolute;
+  top: 48px;
+  right: -110px;
+  z-index: -1;
+  width: 360px;
+  height: 360px;
+  content: "";
+  border: 1px solid rgb(255 255 255 / 5%);
+  border-radius: 50%;
+  box-shadow: 0 0 0 34px rgb(255 255 255 / 2%), 0 0 0 72px rgb(255 255 255 / 1.5%);
+  pointer-events: none;
+}
+.footer-main {
+  position: relative;
+  max-width: 1560px;
+  margin-inline: auto;
+  padding: clamp(58px, 6vw, 82px) var(--hm-gutter) 58px;
+  grid-template-columns: minmax(220px, 1.18fr) minmax(130px, .72fr) minmax(190px, 1fr) minmax(225px, 1.05fr);
+  gap: clamp(22px, 3vw, 48px);
+}
+.footer-column {
+  position: relative;
+  gap: 13px;
+}
+.footer-column h2 {
+  margin: 0 0 10px;
+  color: #dfbd75;
+  font-size: 10px;
+  letter-spacing: .16em;
+}
+.footer-column a,
+.footer-column address {
+  color: #d8e5f0;
+  font-size: 12px;
+  line-height: 1.75;
+  transition: color .18s ease, transform .18s ease;
+}
+.footer-column a:hover {
+  color: #f0d18a;
+}
+.footer-identity {
+  max-width: none;
+  padding-right: clamp(18px, 2.6vw, 38px);
+  border-right: 1px solid rgb(255 255 255 / 12%);
+}
+.footer-logo {
+  width: 104px;
+  min-height: 76px;
+  padding: 9px 12px;
+  border: 1px solid rgb(255 255 255 / 58%);
+  border-radius: 15px;
+  background: #fff;
+  box-shadow: 0 12px 28px rgb(0 0 0 / 16%);
+}
+.footer-logo img {
+  height: 56px;
+}
+.footer-company {
+  margin-top: 15px;
+  color: #fff;
+  font-size: 13px;
+  line-height: 1.6;
+  letter-spacing: -.01em;
+}
+.footer-summary {
+  max-width: 300px;
+  margin-top: 0;
+  color: #b9cadd;
+  font-size: 12px;
+  line-height: 1.85;
+}
+.footer-source-link {
+  color: #e2bf70 !important;
+}
+.footer-subnav {
+  margin-left: 3px;
+  padding-left: 13px;
+  border-left-color: rgb(226 191 112 / 42%);
+}
+.footer-subnav a {
+  color: #b9cadd;
+  font-size: 11px;
+}
+.footer-contacts {
+  gap: 11px;
+  padding: 22px 20px 18px;
+  border: 1px solid rgb(255 255 255 / 13%);
+  border-radius: 20px;
+  background: linear-gradient(145deg, rgb(255 255 255 / 7%), rgb(255 255 255 / 3%));
+  box-shadow: 0 16px 40px rgb(0 0 0 / 12%);
+}
+.footer-contacts h2 {
+  margin-bottom: 4px;
+}
+.footer-contacts address {
+  color: #b9cadd;
+}
+.footer-contacts > a[data-analytics-event="quote_cta_click"] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+  min-height: 44px;
+  margin-top: 4px;
+  padding: 0 15px;
+  border: 1px solid rgb(226 191 112 / 55%);
+  border-radius: 999px;
+  color: #f4e4bf;
+  background: rgb(201 154 56 / 10%);
+  font-weight: 700;
+}
+.footer-contacts > a[data-analytics-event="quote_cta_click"]:hover {
+  color: #071a34;
+  background: #e2bf70;
+  transform: translateY(-2px);
+}
+.footer-socials {
+  justify-content: flex-start;
+  gap: 9px;
+  margin-top: 2px;
+  padding-top: 9px;
+}
+.footer-icon-link {
+  align-self: flex-start;
+  border-color: rgb(255 255 255 / 23%);
+  border-radius: 13px;
+  background: rgb(255 255 255 / 5%);
+  transition: transform .18s ease, border-color .18s ease, background .18s ease;
+}
+.footer-icon-link:hover {
+  transform: translateY(-2px);
+  border-color: rgb(226 191 112 / 70%);
+  background: rgb(255 255 255 / 10%);
+}
+.footer-bottom {
+  position: relative;
+  max-width: 1560px;
+  margin-inline: auto;
+  padding: 20px var(--hm-gutter) 24px;
+  border-top-color: rgb(255 255 255 / 13%);
+  background: rgb(1 10 24 / 17%);
+}
+.footer-legal-id {
+  color: #aebfd0;
+  font-size: 10px;
+}
+.footer-legal-links {
+  gap: 9px 16px;
+}
+.footer-legal-links a,
+.footer-back-top {
+  color: #c8d7e5;
+  font-size: 10px;
+}
+.footer-back-top {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 999px;
+}
+.footer-back-top span {
+  color: #e2bf70;
+}
+
+:is(.construction-page, .facilities-page) .construction-hero,
+.business-page .business-hero,
+.about-page .about-hero,
+.credibility-page .credibility-hero,
+.works-catalogue .works-catalogue-hero,
+.editorial-page .editorial-hero {
+  position: relative;
+  isolation: isolate;
+  width: min(calc(100% - 32px), 1424px);
+  max-width: 1424px;
+  margin: 14px auto 0;
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 10%);
+  border-radius: 30px;
+  background:
+    radial-gradient(circle at 88% 10%, rgb(26 115 232 / 24%), transparent 34%),
+    linear-gradient(128deg, #040d21 0%, #091936 68%, #0b2852 100%);
+  box-shadow: 0 18px 48px rgb(4 13 33 / 13%);
+}
+:is(.construction-page, .facilities-page) .construction-hero::before {
+  border-color: rgb(201 154 56 / 15%);
+}
+:is(.construction-page, .facilities-page) .construction-hero-image {
+  overflow: hidden;
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 22px;
+  background: #0b2852;
+  box-shadow: 0 22px 50px rgb(0 0 0 / 22%);
+}
+:is(.construction-page, .facilities-page) .construction-hero-image::before {
+  inset: 13px -13px -13px 13px;
+  border-color: rgb(201 154 56 / 52%);
+  border-radius: 22px;
+}
+:is(.construction-page, .facilities-page) .construction-hero-image img {
+  object-fit: cover;
+}
+.business-page .business-hero {
+  padding-inline: clamp(26px, 4.6vw, 68px);
+}
+.business-page .business-document-board {
+  border: 1px solid rgb(255 255 255 / 30%);
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgb(255 255 255 / 94%), rgb(232 241 249 / 94%));
+  box-shadow: 0 20px 46px rgb(0 0 0 / 18%);
+}
+.about-page .about-hero {
+  padding-inline: clamp(26px, 4.6vw, 68px);
+}
+.about-page .about-hero-facts {
+  padding: 20px 22px;
+  border: 1px solid rgb(255 255 255 / 16%);
+  border-radius: 18px;
+  background: rgb(255 255 255 / 5%);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.credibility-page .credibility-hero {
+  padding: clamp(54px, 6.5vw, 86px) clamp(26px, 4.6vw, 68px);
+}
+.works-catalogue .works-catalogue-hero {
+  padding: clamp(58px, 7vw, 96px) clamp(26px, 4.6vw, 68px);
+}
+.editorial-page .editorial-hero {
+  padding-inline: clamp(26px, 4.6vw, 68px);
+}
+:is(.construction-page, .facilities-page) .construction-scope-card,
+:is(.construction-page, .facilities-page) .construction-work-card,
+.business-page .business-service-card,
+.about-page .about-purpose-card,
+.about-page .about-service-card,
+.credibility-page .identity-card,
+.credibility-page .credibility-principle,
+.credibility-page .credibility-qualification-process article,
+.works-catalogue .works-catalogue-card,
+.works-catalogue .works-catalogue-featured-grid figure {
+  overflow: hidden;
+  border: 1px solid var(--hm-line);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 8px 25px rgb(4 13 33 / 5%);
+  transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+}
+:is(.construction-page, .facilities-page) .construction-scope-card:hover,
+:is(.construction-page, .facilities-page) .construction-work-card:hover,
+.business-page .business-service-card:hover,
+.about-page .about-purpose-card:hover,
+.about-page .about-service-card:hover,
+.credibility-page .credibility-principle:hover,
+.credibility-page .credibility-qualification-process article:hover,
+.works-catalogue .works-catalogue-card:hover,
+.works-catalogue .works-catalogue-featured-grid figure:hover {
+  transform: translateY(-3px);
+  border-color: rgb(0 82 204 / 26%);
+  box-shadow: 0 16px 36px rgb(4 13 33 / 9%);
+}
+:is(.construction-page, .facilities-page) .construction-scope-card > span,
+.business-page .business-service-card > span,
+.about-page .about-purpose-card > span,
+.credibility-page .credibility-principle > span {
+  color: #9b742b;
+}
+:is(.construction-page, .facilities-page) .construction-work-card figure,
+.works-catalogue .works-catalogue-card figure {
+  overflow: hidden;
+  border-radius: 17px 17px 0 0;
+}
+:is(.construction-page, .facilities-page) .construction-work-card figure img,
+.works-catalogue .works-catalogue-card figure img,
+.works-catalogue .works-catalogue-featured-grid img {
+  transition: transform .45s cubic-bezier(.2,.7,.2,1);
+}
+:is(.construction-page, .facilities-page) .construction-work-card:hover figure img,
+.works-catalogue .works-catalogue-card:hover figure img,
+.works-catalogue .works-catalogue-featured-grid figure:hover img {
+  transform: scale(1.025);
+}
+.about-page .about-purpose-dark {
+  border-color: #091936;
+  background: linear-gradient(145deg, #040d21, #0b2852);
+}
+.credibility-page .identity-card {
+  padding: clamp(22px, 3vw, 32px);
+}
+.credibility-page .identity-card dl div {
+  gap: 16px;
+}
+.works-catalogue .works-catalogue-copy {
+  padding: 18px 18px 20px;
+}
+.works-catalogue .works-catalogue-copy > span {
+  color: #9b742b;
+}
+.works-catalogue .works-catalogue-featured-grid figure {
+  margin: 0;
+}
+.works-catalogue .works-catalogue-featured-grid img {
+  border-radius: 16px 16px 0 0;
+}
+@media (max-width: 1100px) {
+  .footer-main {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 34px 30px;
+  }
+  .footer-identity {
+    padding-right: 22px;
+  }
+}
+@media (max-width: 760px) {
+  .footer-main {
+    grid-template-columns: 1fr;
+    gap: 30px;
+    padding-top: 48px;
+    padding-bottom: 42px;
+  }
+  .footer-identity {
+    padding-right: 0;
+    padding-bottom: 26px;
+    border-right: 0;
+    border-bottom: 1px solid rgb(255 255 255 / 12%);
+  }
+  .footer-contacts {
+    padding: 20px 18px;
+  }
+  .footer-bottom {
+    gap: 13px;
+  }
+  :is(.construction-page, .facilities-page) .construction-hero,
+  .business-page .business-hero,
+  .about-page .about-hero,
+  .credibility-page .credibility-hero,
+  .works-catalogue .works-catalogue-hero,
+  .editorial-page .editorial-hero {
+    width: calc(100% - 24px);
+    margin-top: 10px;
+    border-radius: 22px;
+  }
+  :is(.construction-page, .facilities-page) .construction-hero-image,
+  :is(.construction-page, .facilities-page) .construction-hero-image::before {
+    border-radius: 16px;
+  }
+  :is(.construction-page, .facilities-page) .construction-hero-image::before {
+    inset: 9px -8px -8px 8px;
+  }
+  .about-page .about-hero-facts {
+    padding: 17px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .footer-icon-link,
+  .footer-column a,
+  :is(.construction-page, .facilities-page) .construction-work-card,
+  .works-catalogue .works-catalogue-card,
+  .works-catalogue .works-catalogue-featured-grid img {
+    transition: none !important;
+  }
+  :is(.construction-page, .facilities-page) .construction-work-card:hover,
+  .works-catalogue .works-catalogue-card:hover,
+  .works-catalogue .works-catalogue-featured-grid figure:hover {
+    transform: none;
+  }
+}
