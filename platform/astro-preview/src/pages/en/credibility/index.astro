@@ -14,7 +14,7 @@ import { company, services } from "../../../data/site";
         <a href="/en/about/">Meet the company <span aria-hidden="true">↗</span></a>
       </div>
     </section>
-    <section class="credibility-proof-strip" aria-label="Summary of company evidence">
+    <section class="credibility-proof-strip hm-scroll-reveal" aria-label="Summary of company evidence">
       <article><span>IDENTIFICATION</span><strong>Tax and company registration</strong><p>Legal details available for verification.</p></article>
       <article><span>CLASSIFICATION</span><strong>MPME · Microenterprise</strong><p>Certificate No. 3451/2026 issued.</p></article>
       <article><span>QUALITY</span><strong>ISO 9001:2015</strong><p>System implementation in progress; certification not issued.</p></article>
@@ -22,7 +22,7 @@ import { company, services } from "../../../data/site";
     </section>
     <section class="credibility-identity section-pad" aria-labelledby="pages-en-credibility-index-section-2-heading">
       <div class="credibility-heading"><p class="section-kicker">01 / COMPANY IDENTIFICATION</p><h2 id="pages-en-credibility-index-section-2-heading">Company<br /><em>registration.</em></h2></div>
-      <div class="identity-card"><span class="identity-label">REGISTERED COMPANY NAME</span><h3>{company.legalName}</h3>
+      <div class="identity-card hm-scroll-reveal"><span class="identity-label">REGISTERED COMPANY NAME</span><h3>{company.legalName}</h3>
         <div class="identity-certifications" aria-label="MPME classification and quality">
           <p><strong>MPME classification:</strong> Certificate No. 3451/2026 — Microenterprise, issued 16 November 2026.</p>
           <p><strong>Quality:</strong> ISO 9001:2015-based Quality Management System implementation is in progress. Certification has not been issued.</p>
@@ -46,7 +46,7 @@ import { company, services } from "../../../data/site";
       </div>
       <div class="credibility-scope-grid">
         {services.map((service) => (
-          <a href={service.number === "01" ? "/en/construction/" : service.number === "02" ? "/en/facilities/" : service.number === "03" ? "/en/supply/" : "/en/business-services/"} class="credibility-scope-card">
+          <a href={service.number === "01" ? "/en/construction/" : service.number === "02" ? "/en/facilities/" : service.number === "03" ? "/en/supply/" : "/en/business-services/"} class="credibility-scope-card hm-scroll-reveal">
             <span>{service.number}</span>
             <div><h3>{service.number === "01" ? "Construction and remodelling" : service.number === "02" ? "Facilities and maintenance" : service.number === "03" ? "Supply and procurement" : "Business Services"}</h3><p>{service.number === "01" ? "Construction · Infrastructure · Paving · Finishes" : service.number === "02" ? "Building maintenance · Cleaning · Operational support" : service.number === "03" ? "Market research · Materials · Consumables · Equipment" : "Administrative support · Documentation · Business services"}</p></div>
             <b aria-hidden="true">↗</b>
@@ -61,7 +61,7 @@ import { company, services } from "../../../data/site";
         <h2 id="pages-en-credibility-supplier-qualification-heading">A clear starting point for supplier qualification.</h2>
         <p>HMATIAS is available to be assessed as a potential service provider and supplier by Procurement, Purchasing, Engineering, Maintenance and Operations teams. Each process follows the categories and requirements set by the buying organisation.</p>
       </div>
-      <div class="credibility-qualification-process">
+      <div class="credibility-qualification-process hm-scroll-reveal">
         <article><span>01</span><h3>Category and scope</h3><p>Identify the service or supply category, location, scale and main requirements.</p></article>
         <article><span>02</span><h3>Buyer requirements</h3><p>Review registration forms, compliance requirements, specifications and category-specific documentation.</p></article>
         <article><span>03</span><h3>Document review</h3><p>Check company identification, applicable documents, validity and technical-operational scope.</p></article>
@@ -81,10 +81,10 @@ import { company, services } from "../../../data/site";
     <section class="credibility-method section-pad" aria-labelledby="pages-en-credibility-index-section-3-heading">
       <div class="credibility-heading"><p class="section-kicker">04 / HOW WE WORK</p><h2 id="pages-en-credibility-index-section-3-heading">Clarity at every<br /><em>stage.</em></h2></div>
       <div class="credibility-principle-grid">
-        <article class="credibility-principle"><span>01</span><h3>Company identity</h3><p>HMATIAS presents its registered name, tax identification, commercial registration and institutional channels to support company verification.</p></article>
-        <article class="credibility-principle"><span>02</span><h3>Defined scope</h3><p>Requirements, specifications, location, deliverables and responsibilities are clarified before a proposal is prepared.</p></article>
-        <article class="credibility-principle"><span>03</span><h3>Confirmed conditions</h3><p>Price, availability, lead time and logistics are checked for each request; information that is not yet confirmed remains marked as pending.</p></article>
-        <article class="credibility-principle"><span>04</span><h3>Communication and follow-up</h3><p>Material changes to scope and conditions are communicated, and follow-up remains within the service and deliverables accepted.</p></article>
+        <article class="credibility-principle hm-scroll-reveal"><span>01</span><h3>Company identity</h3><p>HMATIAS presents its registered name, tax identification, commercial registration and institutional channels to support company verification.</p></article>
+        <article class="credibility-principle hm-scroll-reveal"><span>02</span><h3>Defined scope</h3><p>Requirements, specifications, location, deliverables and responsibilities are clarified before a proposal is prepared.</p></article>
+        <article class="credibility-principle hm-scroll-reveal"><span>03</span><h3>Confirmed conditions</h3><p>Price, availability, lead time and logistics are checked for each request; information that is not yet confirmed remains marked as pending.</p></article>
+        <article class="credibility-principle hm-scroll-reveal"><span>04</span><h3>Communication and follow-up</h3><p>Material changes to scope and conditions are communicated, and follow-up remains within the service and deliverables accepted.</p></article>
       </div>
     </section>
     <section class="credibility-limits section-pad" aria-labelledby="pages-en-credibility-index-section-4-heading">
