@@ -108,87 +108,6 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Hell
       </figure>
     </section>
 
-    <section class="supply-quick-rfq" id="quick-rfq" aria-labelledby="quick-rfq-heading">
-      <div class="supply-quick-rfq-shell">
-        <div class="supply-quick-rfq-heading">
-          <div>
-            <p class="supply-kicker">QUICK QUOTE · REQUEST-BASED SUPPLY</p>
-            <h2 id="quick-rfq-heading">What do you need to source?</h2>
-          </div>
-          <p>Prepare your request with the essential details. The full quotation is structured in SOURCE AO.</p>
-        </div>
-        <form class="supply-quick-rfq-form" data-quick-rfq-form action="/en/source-ao/smart-rfq/" method="get">
-          <input type="hidden" name="from" value="supply" />
-          <div class="supply-quick-rfq-fields">
-
-            <div class="supply-quick-rfq-field supply-quick-rfq-category">
-              <label for="quick-rfq-category">Supply area *</label>
-              <select id="quick-rfq-category" name="category" required>
-                <option value="">Select an area</option>
-                <option value="construction">Construction materials and structures</option>
-                <option value="industrial-supply">Industrial supply, PPE and consumables</option>
-                <option value="tools-equipment">Tools and equipment</option>
-                <option value="diamond-tools">Diamond tools</option>
-                <option value="hvac-electrical">HVAC and electrical materials</option>
-                <option value="cleaning-facilities">Cleaning and facilities</option>
-                <option value="services-contractors">Technical services and contractors</option>
-                <option value="measurement-instruments">Measurement instruments</option>
-                <option value="other">Other requirement / unlisted item</option>
-              </select>
-            </div>
-            <div class="supply-quick-rfq-field supply-quick-rfq-item">
-              <label for="quick-rfq-item">Material, product or reference *</label>
-              <input id="quick-rfq-item" name="request" type="text" maxlength="200" required placeholder="E.g. IPE 200 steel profiles" autocomplete="off" />
-            </div>
-            <div class="supply-quick-rfq-field">
-              <label for="quick-rfq-quantity">Quantity *</label>
-              <input id="quick-rfq-quantity" name="quantity" type="number" min="0.000001" max="1000000000" step="any" inputmode="decimal" required placeholder="E.g. 20" />
-            </div>
-            <div class="supply-quick-rfq-field">
-              <label for="quick-rfq-unit">Unit *</label>
-              <select id="quick-rfq-unit" name="unit" required>
-                <option value="">Select unit</option>
-                <option value="un">Unit</option>
-                <option value="caixa">Box</option>
-                <option value="rolo">Roll</option>
-                <option value="par">Pair</option>
-                <option value="kit">Kit</option>
-                <option value="m">Metre</option>
-                <option value="m²">m²</option>
-                <option value="m³">m³</option>
-                <option value="kg">kg</option>
-                <option value="L">Litre</option>
-                <option value="serviço">Service</option>
-              </select>
-            </div>
-            <div class="supply-quick-rfq-field supply-quick-rfq-location">
-              <label for="quick-rfq-location">Delivery location *</label>
-              <input id="quick-rfq-location" name="location" type="text" maxlength="100" required placeholder="Province and municipality" value="Luanda" autocomplete="address-level2" />
-            </div>
-            <div class="supply-quick-rfq-actions">
-              <button class="supply-quick-rfq-submit" type="submit" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq">Prepare request <span aria-hidden="true">↗</span></button>
-              <button class="supply-quick-rfq-whatsapp" type="button" data-quick-rfq-whatsapp>WhatsApp</button>
-            </div>
-          </div>
-          <p class="supply-quick-rfq-note">Price, availability, origin and lead time are confirmed after request review. Submitting a request is not a purchase.</p>
-        </form>
-      </div>
-    </section>
-
-    <section class="supply-credibility" aria-label="Supply process commitments">
-      <div class="supply-credibility-item">
-        <span class="supply-credibility-index">01</span>
-        <div><h3>Structured technical request</h3><p>We capture the reference, specification, quantity, unit and destination to reduce ambiguity.</p></div>
-      </div>
-      <div class="supply-credibility-item">
-        <span class="supply-credibility-index">02</span>
-        <div><h3>Request-led sourcing</h3><p>We assess supply options against the specification and the requested conditions.</p></div>
-      </div>
-      <div class="supply-credibility-item">
-        <span class="supply-credibility-index">03</span>
-        <div><h3>Conditions confirmed</h3><p>Price, availability, origin, transport, lead time and documentation are subject to confirmation.</p></div>
-      </div>
-    </section>
 
     <section class="supply-capabilities-section" aria-labelledby="supply-capabilities-heading">
       <div class="supply-capabilities-heading">
@@ -241,21 +160,6 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Hell
 </div>
     </section>
 
-    <section class="supply-demand-shortcuts" aria-labelledby="supply-demand-heading">
-      <div>
-        <p class="supply-kicker">CATALOGUE ACCESS</p>
-        <h2 id="supply-demand-heading">Search directly by purchasing family.</h2>
-      </div>
-      <div class="supply-demand-shortcut-links">
-        <a href="#catalogue" data-supply-search="PPE workplace safety">PPE and safety</a>
-        <a href="#catalogue" data-supply-search="workwear uniforms">Workwear and uniforms</a>
-        <a href="#catalogue" data-supply-search="pipes metal profiles">Pipes and profiles</a>
-        <a href="#catalogue" data-supply-search="HVAC air conditioning">HVAC</a>
-        <a href="/en/clean/">Cleaning and hygiene products</a>
-        <a href="#catalogue" data-supply-search="industrial supplies">Industrial consumables</a>
-        <a href="#catalogue" data-supply-search="diamond tools">Diamond tools</a>
-      </div>
-    </section>
 
     <section class="supply-catalogue-section" id="catalogue" aria-labelledby="supply-catalogue-heading">
       <div class="supply-section-heading supply-catalogue-heading"><div><p class="supply-kicker">SUPPLY CATALOGUE</p><h2 id="supply-catalogue-heading">Find the product or supply family you need.</h2><p class="supply-catalogue-explainer">The index contains individual products and supply families. Exact dimensions, standards and references are confirmed in the request.</p></div><div class="supply-catalogue-count"><strong>{catalogue.items.length}</strong><span>catalogue entries</span></div></div>
