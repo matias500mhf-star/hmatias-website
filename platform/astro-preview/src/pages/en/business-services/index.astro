@@ -3,10 +3,12 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import SiteHeader from "../../../components/SiteHeader.astro";
 import SiteFooter from "../../../components/SiteFooter.astro";
 import { company, getContactHref, getContactRel, getContactTarget, getBusinessServicesBookingHref, isPublicProductionBuild } from "../../../data/site";
-const contactHref = getContactHref(true);
-const bookingHref = getBusinessServicesBookingHref(true);
-const contactTarget = getContactTarget();
-const contactRel = getContactRel();
+const siteHostname = Astro.site?.hostname;
+const isProductionBuild = isPublicProductionBuild(siteHostname);
+const contactHref = getContactHref(true, siteHostname);
+const bookingHref = getBusinessServicesBookingHref(true, siteHostname);
+const contactTarget = getContactTarget(siteHostname);
+const contactRel = getContactRel(siteHostname);
 const businessWhatsapp = company.whatsappUri + "?text=" + encodeURIComponent(
   "Hello HMATIAS. I would like to request an assessment from Business Services. Service required, documents or source information, volume, preferred format and deadline:"
 );
@@ -29,8 +31,8 @@ const serviceItems = [
         <p class="eyebrow"><span class="eyebrow-line"></span> HMATIAS BUSINESS SERVICES</p>
         <h1 id="pages-en-business-services-index-section-1-heading">Administrative,<br /><em>documentary and business support.</em></h1>
         <p class="business-lead">Document organisation, institutional correspondence and preparation of commercial materials for professionals and small and medium-sized businesses.</p>
-        <div class="hero-actions"><a class="button button-light" href={contactHref} target={contactTarget} rel={contactRel}>{isPublicProductionBuild ? "Open English contact form" : "Send an email enquiry"} <span aria-hidden="true">↗</span></a>
-          <a class="text-link text-link-light" href={contactHref} target={contactTarget} rel={contactRel}>{isPublicProductionBuild ? "Open official Business Services request form" : "Email Business Services"} <span aria-hidden="true">↗</span></a>
+        <div class="hero-actions"><a class="button button-light" href={contactHref} target={contactTarget} rel={contactRel}>{isProductionBuild ? "Open English contact form" : "Send an email enquiry"} <span aria-hidden="true">↗</span></a>
+          <a class="text-link text-link-light" href={contactHref} target={contactTarget} rel={contactRel}>{isProductionBuild ? "Open official Business Services request form" : "Email Business Services"} <span aria-hidden="true">↗</span></a>
           <a class="text-link text-link-light" href={businessWhatsapp} target="_blank" rel="noopener noreferrer">Enquire via WhatsApp <span aria-hidden="true">↗</span></a><a class="text-link text-link-light" href="#services">View services <span aria-hidden="true">↓</span></a></div>
         <div class="business-meta"><span>Enquiries from across Angola</span><span>Remote support where applicable</span></div>
       </div>
@@ -90,7 +92,7 @@ const serviceItems = [
         <span>BEFORE SENDING</span>
         <p>Do not send identity documents, passwords or banking details at the first stage. Share only the information needed to understand your request.</p>
         <a href={company.privacyUrl}>Read the Privacy Policy <span aria-hidden="true">↗</span></a>
-        <a class="business-booking-link" href={bookingHref} target={contactTarget} rel={contactRel}>{isPublicProductionBuild ? "Request an appointment" : "Request an email response"} <span aria-hidden="true">↗</span></a>
+        <a class="business-booking-link" href={bookingHref} target={contactTarget} rel={contactRel}>{isProductionBuild ? "Request an appointment" : "Request an email response"} <span aria-hidden="true">↗</span></a>
       </aside>
     </section>
   </main>
