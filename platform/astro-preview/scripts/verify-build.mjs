@@ -501,7 +501,7 @@ assert.match(credibilityHtml, /supplier-qualification/, "Supplier qualification 
 assert.match(credibilityHtml, /não representa inscrição aprovada, homologação ou pré-qualificação concluída/i, "Qualification status must not be overstated");
 assert.match(credibilityHtml, /mailto:geral@comercialhmatiasps\.com/i, "Procurement dossier request must have a working email channel");
 assert.doesNotMatch(credibilityHtml, /Empresa certificada ISO|ISO 9001 certified/i, "Credibility page must not claim ISO certification");
-assert.equal((credibilityHtml.match(/class="credibility-principle"/g) || []).length, 4, "Credibility page must present four practical trust blocks");
+assert.equal([...credibilityHtml.matchAll(/class="([^"]+)"/g)].filter(([, classes]) => classes.split(" ").includes("credibility-principle")).length, 4, "Credibility page must present four practical trust blocks");
 assert.ok(!credibilityHtml.includes("HMATIAS – Prestação de Serviços SU, LDA"), "Legacy company name without the registered (SU) form must not return");
 assert.ok(credibilityHtml.includes('href="/empresa/"'), "Credibility page must link back to About");
 
