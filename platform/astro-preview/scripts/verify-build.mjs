@@ -480,7 +480,7 @@ for (const fact of ["5001578065", "24.094-23", "12 de Julho de 2023", "Viana"]) 
   assert.ok(aboutText.includes(fact), "About page company identity is missing: " + fact);
 }
 assert.equal((aboutHtml.match(/class="about-purpose-card(?:\s|")/g) || []).length, 3, "About page must present mission, vision and operating-principle cards");
-assert.equal((aboutHtml.match(/class="about-process-list"/g) || []).length, 1, "About page must present one structured working-method list");
+assert.equal((aboutHtml.match(/class="[^"]*\\babout-process-list\\b[^"]*"/g) || []).length, 1, "About page must present one structured working-method list");
 assert.equal((aboutHtml.match(/class="about-profile-data"/g) || []).length, 1, "About page must present the registered company data block");
 assert.doesNotMatch(aboutHtml, /source-ao-highlight|portfolio|project-gallery/i, "About page must not duplicate homepage platform or project sections");
 const aboutMainHtml = aboutHtml.match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? aboutHtml;
@@ -679,7 +679,7 @@ for (const fact of ["5001578065", "24.094-23", "12 July 2023", "Viana"]) {
   assert.ok(englishAboutText.includes(fact), "English About company identity is missing: " + fact);
 }
 assert.equal((englishAbout.match(/class="about-purpose-card(?:\s|")/g) || []).length, 3, "English About page must present mission, vision and operating-principle cards");
-assert.equal((englishAbout.match(/class="about-process-list"/g) || []).length, 1, "English About page must present one structured working-method list");
+assert.equal((englishAbout.match(/class="[^"]*\\babout-process-list\\b[^"]*"/g) || []).length, 1, "English About page must present one structured working-method list");
 assert.equal((englishAbout.match(/class="about-profile-data"/g) || []).length, 1, "English About page must present the registered company data block");
 if (!productionIndexingEnabled) {
   for (const [pageName, pageHtml] of [
