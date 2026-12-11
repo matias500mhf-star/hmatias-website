@@ -77,23 +77,7 @@ export const company = {
   contactFormUrl: "https://comercialhmatiasps.com/#contacto",
   contactFormEnUrl: "https://comercialhmatiasps.com/en.html#contact"
 } as const;
-const explicitSiteUrl = String(process.env.ASTRO_SITE_URL ?? process.env.ASTRO_PREVIEW_SITE_URL ?? "").trim();
-const netlifyHost = String(process.env.DEPLOY_PRIME_URL ?? process.env.URL ?? "").trim();
-const vercelHost = String(
-  process.env.VERCEL_ENV === "production"
-    ? process.env.VERCEL_PROJECT_PRODUCTION_URL ?? process.env.VERCEL_URL ?? ""
-    : process.env.VERCEL_URL ?? ""
-).trim();
-const configuredSiteHost = explicitSiteUrl
-  ? new URL(explicitSiteUrl).hostname
-  : netlifyHost
-    ? new URL(netlifyHost.startsWith("https://") ? netlifyHost : `https://${netlifyHost}`).hostname
-    : vercelHost
-      ? new URL(vercelHost.startsWith("http") ? vercelHost : `https://${vercelHost}`).hostname
-      : "hmatias-astro-preview.onrender.com";
-
-export const isPublicProductionBuild = process.env.PUBLIC_INDEXING_ENABLED === "true"
-  && configuredSiteHost === "comercialhmatiasps.com";
+export const isPublicProductionBuild = import.meta.env.PUBLIC_INDEXING_ENABLED === "true";
 
 export const getContactHref = (isEnglish: boolean) => {
   if (isPublicProductionBuild) {
