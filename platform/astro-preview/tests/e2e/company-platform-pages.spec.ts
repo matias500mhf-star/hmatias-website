@@ -84,14 +84,18 @@ test.describe("HMATIAS company and platform pages", () => {
       await expect(page.getByRole("heading", { name })).toBeVisible();
     }
     await expect(page.locator(".business-contact-cta a[href^='https://wa.me/244948806673']")).toBeVisible();
-    await expect(page.locator(".business-contact-cta a[href^='mailto:geral@comercialhmatiasps.com']")).toBeVisible();
+    const businessEmails = page.locator(".business-contact-cta a[href^='mailto:geral@comercialhmatiasps.com']");
+    await expect(businessEmails).toHaveCount(2);
+    await expect(businessEmails.nth(0)).toBeVisible();
+    await expect(businessEmails.nth(1)).toBeVisible();
     await expect(page.getByRole("link", { name: "Consultar Política de Privacidade" }))
       .toHaveAttribute("href", "/privacidade/");
   });
 
   test("English Business Services keeps enquiry links inside the isolated preview", async ({ page }) => {
     await page.goto("/en/business-services/");
-    const contact = page.getByRole("link", { name: "Send an email enquiry" });
+    const contact = page.locator(".business-hero .button");
+    await expect(contact).toContainText("Send an email enquiry");
     await expect(contact).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\.com\?subject=/);
     await expect(contact).not.toHaveAttribute("target");
     await expect(page.getByRole("link", { name: "Email Business Services" })).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\.com\?subject=/);
@@ -112,7 +116,7 @@ test.describe("HMATIAS company and platform pages", () => {
     const enquiryLinks = page.locator(".works-catalogue-hero a[href], .works-catalogue-cta a[href]").filter({ hasText: "Enviar pedido por e-mail" });
     await expect(enquiryLinks).toHaveCount(2);
     for (const link of [enquiryLinks.nth(0), enquiryLinks.nth(1)]) {
-      await expect(link).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\\.com\\?subject=/);
+      await expect(link).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\.com\?subject=/);
       await expect(link).not.toHaveAttribute("target");
     }
   });
@@ -141,9 +145,12 @@ test.describe("HMATIAS company and platform pages", () => {
     await expect(page.getByRole("heading", { name: "Uma empresa identificada e contactável." })).toBeVisible();
     const registeredProfile = page.locator(".about-profile-data");
     await expect(registeredProfile).toContainText("HMATIAS - PRESTAÇÃO DE SERVIÇOS, (SU), LDA");
-    for (const fact of ["12 de Julho de 2023", "5001578065", "24.094-23", "Rua A, Casa n.º 31, Bairro 1.º de Maio", "geral@comercialhmatiasps.com"]) {
+    for (const fact of ["12 de Julho de 2023", "5001578065", "24.094-23", "Rua A, Casa n.º 31, Bairro 1.º de Maio"]) {
       await expect(registeredProfile).toContainText(fact);
     }
+    const institutionalContact = registeredProfile.locator('a[href^="mailto:"]');
+    await expect(institutionalContact).toHaveCount(1);
+    await expect(institutionalContact).toBeVisible();
     await expect(registeredProfile.locator(":scope > div")).toHaveCount(6);
     await expect(page.locator(".about-service-card")).toHaveCount(4);
     await expect(page.locator(".about-story-visual img[alt]")).toHaveCount(1);
@@ -201,9 +208,12 @@ test.describe("HMATIAS company and platform pages", () => {
     await expect(page.getByRole("heading", { name: "A registered and contactable company." })).toBeVisible();
     const registeredProfile = page.locator(".about-profile-data");
     await expect(registeredProfile).toContainText("HMATIAS - PRESTAÇÃO DE SERVIÇOS, (SU), LDA");
-    for (const fact of ["12 July 2023", "5001578065", "24.094-23", "Rua A, Casa n.º 31, Bairro 1.º de Maio", "geral@comercialhmatiasps.com"]) {
+    for (const fact of ["12 July 2023", "5001578065", "24.094-23", "Rua A, Casa n.º 31, Bairro 1.º de Maio"]) {
       await expect(registeredProfile).toContainText(fact);
     }
+    const institutionalContact = registeredProfile.locator('a[href^="mailto:"]');
+    await expect(institutionalContact).toHaveCount(1);
+    await expect(institutionalContact).toBeVisible();
     await expect(registeredProfile.locator(":scope > div")).toHaveCount(6);
     await expect(page.locator(".about-service-card")).toHaveCount(4);
     await expect(page.locator(".about-story-visual img[alt]")).toHaveCount(1);
@@ -465,8 +475,9 @@ test.describe("HMATIAS company and platform pages", () => {
     for (const item of cases) {
       await page.goto(item.route);
       await expect(page.locator("#supplyQuoteCart")).toBeHidden();
-      await expect(page.locator(".supply-demand-shortcuts a")).toHaveCount(7);
-      await expect(page.locator(".supply-demand-shortcuts a").filter({ hasText: item.route === "/supply/" ? "Produtos de limpeza e higiene" : "Cleaning and hygiene products" })).toHaveAttribute("href", item.route === "/supply/" ? "/clean/" : "/en/clean/");
+      await expect(page.locator("[data-quick-rfq-form]")).toBeVisible();
+      await expect(page.locator("#quick-rfq-category option[value='construction']")).toHaveCount(1);
+      await expect(page.locator("[data-quick-rfq-whatsapp]")).toBeVisible();
       await expect(page.locator(".supply-product-add").first()).toBeVisible();
       const productGrid = page.locator(".supply-product-grid");
       const diamondProduct = productGrid.locator(".supply-product-card").filter({ hasText: item.productName }).first();
