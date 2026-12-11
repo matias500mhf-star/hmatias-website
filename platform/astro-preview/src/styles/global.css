@@ -2380,7 +2380,7 @@ main:focus {
 main.business-page .business-hero,
 main.about-page .about-hero,
 main.credibility-page .credibility-hero,
-main.works-catalogue main.works-catalogue-hero,
+main.works-catalogue .works-catalogue-hero,
 main.editorial-page .editorial-hero {
   position: relative;
   isolation: isolate;
@@ -2436,7 +2436,7 @@ main.about-page .about-hero-facts {
 main.credibility-page .credibility-hero {
   padding: clamp(54px, 6.5vw, 86px) clamp(26px, 4.6vw, 68px);
 }
-main.works-catalogue main.works-catalogue-hero {
+main.works-catalogue .works-catalogue-hero {
   padding: clamp(58px, 7vw, 96px) clamp(26px, 4.6vw, 68px);
 }
 main.editorial-page .editorial-hero {
@@ -2450,8 +2450,8 @@ main.about-page .about-service-card,
 main.credibility-page .identity-card,
 main.credibility-page .credibility-principle,
 main.credibility-page .credibility-qualification-process article,
-main.works-catalogue main.works-catalogue-card,
-main.works-catalogue main.works-catalogue-featured-grid figure {
+main.works-catalogue .works-catalogue-card,
+main.works-catalogue .works-catalogue-featured-grid figure {
   overflow: hidden;
   border: 1px solid var(--hm-line);
   border-radius: 18px;
@@ -2466,8 +2466,8 @@ main.about-page .about-purpose-card:hover,
 main.about-page .about-service-card:hover,
 main.credibility-page .credibility-principle:hover,
 main.credibility-page .credibility-qualification-process article:hover,
-main.works-catalogue main.works-catalogue-card:hover,
-main.works-catalogue main.works-catalogue-featured-grid figure:hover {
+main.works-catalogue .works-catalogue-card:hover,
+main.works-catalogue .works-catalogue-featured-grid figure:hover {
   transform: translateY(-3px);
   border-color: rgb(0 82 204 / 26%);
   box-shadow: 0 16px 36px rgb(4 13 33 / 9%);
@@ -2479,18 +2479,18 @@ main.credibility-page .credibility-principle > span {
   color: #9b742b;
 }
 :is(main.construction-page, main.facilities-page) .construction-work-card figure,
-main.works-catalogue main.works-catalogue-card figure {
+main.works-catalogue .works-catalogue-card figure {
   overflow: hidden;
   border-radius: 17px 17px 0 0;
 }
 :is(main.construction-page, main.facilities-page) .construction-work-card figure img,
-main.works-catalogue main.works-catalogue-card figure img,
-main.works-catalogue main.works-catalogue-featured-grid img {
+main.works-catalogue .works-catalogue-card figure img,
+main.works-catalogue .works-catalogue-featured-grid img {
   transition: transform .45s cubic-bezier(.2,.7,.2,1);
 }
 :is(main.construction-page, main.facilities-page) .construction-work-card:hover figure img,
-main.works-catalogue main.works-catalogue-card:hover figure img,
-main.works-catalogue main.works-catalogue-featured-grid figure:hover img {
+main.works-catalogue .works-catalogue-card:hover figure img,
+main.works-catalogue .works-catalogue-featured-grid figure:hover img {
   transform: scale(1.025);
 }
 main.about-page .about-purpose-dark {
@@ -2503,16 +2503,16 @@ main.credibility-page .identity-card {
 main.credibility-page .identity-card dl div {
   gap: 16px;
 }
-main.works-catalogue main.works-catalogue-copy {
+main.works-catalogue .works-catalogue-copy {
   padding: 18px 18px 20px;
 }
-main.works-catalogue main.works-catalogue-copy > span {
+main.works-catalogue .works-catalogue-copy > span {
   color: #9b742b;
 }
-main.works-catalogue main.works-catalogue-featured-grid figure {
+main.works-catalogue .works-catalogue-featured-grid figure {
   margin: 0;
 }
-main.works-catalogue main.works-catalogue-featured-grid img {
+main.works-catalogue .works-catalogue-featured-grid img {
   border-radius: 16px 16px 0 0;
 }
 @media (max-width: 1100px) {
@@ -2547,7 +2547,7 @@ main.works-catalogue main.works-catalogue-featured-grid img {
   main.business-page .business-hero,
   main.about-page .about-hero,
   main.credibility-page .credibility-hero,
-  main.works-catalogue main.works-catalogue-hero,
+  main.works-catalogue .works-catalogue-hero,
   main.editorial-page .editorial-hero {
     width: calc(100% - 24px);
     margin-top: 10px;
@@ -2568,13 +2568,13 @@ main.works-catalogue main.works-catalogue-featured-grid img {
   .footer-icon-link,
   .footer-column a,
   :is(main.construction-page, main.facilities-page) .construction-work-card,
-  main.works-catalogue main.works-catalogue-card,
-  main.works-catalogue main.works-catalogue-featured-grid img {
+  main.works-catalogue .works-catalogue-card,
+  main.works-catalogue .works-catalogue-featured-grid img {
     transition: none !important;
   }
   :is(main.construction-page, main.facilities-page) .construction-work-card:hover,
-  main.works-catalogue main.works-catalogue-card:hover,
-  main.works-catalogue main.works-catalogue-featured-grid figure:hover {
+  main.works-catalogue .works-catalogue-card:hover,
+  main.works-catalogue .works-catalogue-featured-grid figure:hover {
     transform: none;
   }
 }
