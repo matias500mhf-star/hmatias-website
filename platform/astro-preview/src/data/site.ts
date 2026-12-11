@@ -90,5 +90,8 @@ export const getContactHref = (isEnglish: boolean, siteHostname?: string) => {
 
 export const getContactTarget = (siteHostname?: string) => isPublicProductionBuild(siteHostname) ? "_blank" : undefined;
 export const getContactRel = (siteHostname?: string) => isPublicProductionBuild(siteHostname) ? "noopener noreferrer" : undefined;
+export const getBusinessServicesContactHref = (isEnglish: boolean, siteHostname?: string) =>
+  isPublicProductionBuild(siteHostname) ? company.businessServicesContactUrl : getContactHref(isEnglish, siteHostname);
+
 export const getBusinessServicesBookingHref = (isEnglish: boolean, siteHostname?: string) =>
   isPublicProductionBuild(siteHostname) ? company.businessServicesBookingUrl : getContactHref(isEnglish, siteHostname);
