@@ -154,7 +154,8 @@ assert.match(footerHtml ?? "", /footer-source-link/, "SOURCE AO must remain acce
 const englishHomeHtml = readFileSync(join(outDir, "en", "index.html"), "utf8");
 const englishNavHtml = englishHomeHtml.match(/<nav class="main-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
 assert.ok(englishNavHtml, "English primary navigation is missing");
-for (const label of ["Home", "About us", "Business areas", "Projects", "SOURCE AO", "Blog", "Request a quote"]) {
+const expectedEnglishContactLabel = productionIndexingEnabled ? "Request a quote" : "Email HMATIAS";
+for (const label of ["Home", "About us", "Business areas", "Projects", "SOURCE AO", "Blog", expectedEnglishContactLabel]) {
   assert.ok(englishNavHtml.includes(label), "English primary navigation is missing: " + label);
 }
 for (const href of ["/en/#inicio", "/en/about/", "/en/credibility/", "/en/#partners", "/en/#services", "/en/construction/", "/en/facilities/", "/en/supply/", "/en/business-services/", "/en/#projects", "/en/works-catalogue/", "/en/integrated-yard/", "/en/source-ao/", "/en/source-ao/radar/", "/en/source-ao/smart-rfq/", "/en/source-ao/partners/", "/en/blog/"]) {
