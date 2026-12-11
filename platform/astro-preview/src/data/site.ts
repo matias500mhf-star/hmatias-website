@@ -77,3 +77,15 @@ export const company = {
   contactFormUrl: "https://comercialhmatiasps.com/#contacto",
   contactFormEnUrl: "https://comercialhmatiasps.com/en.html#contact"
 } as const;
+export const isPublicProductionBuild = process.env.PUBLIC_INDEXING_ENABLED === "true";
+
+export const getContactHref = (isEnglish: boolean) => {
+  if (isPublicProductionBuild) {
+    return isEnglish ? company.contactFormEnUrl : company.contactFormUrl;
+  }
+  const subject = isEnglish ? "Service enquiry - HMATIAS" : "Pedido de informação - HMATIAS";
+  return `mailto:${company.commercialEmail}?subject=${encodeURIComponent(subject)}`;
+};
+
+export const getContactTarget = () => isPublicProductionBuild ? "_blank" : undefined;
+export const getContactRel = () => isPublicProductionBuild ? "noopener noreferrer" : undefined;
