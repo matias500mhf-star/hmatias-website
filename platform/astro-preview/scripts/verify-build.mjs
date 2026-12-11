@@ -1012,18 +1012,21 @@ for (const pagePath of generatedPages) {
   // its shared footer structure/navigation checks, but do not require the
   // commercial form handoff on this system page.
   if (relativePagePath !== "404.html") {
-    const expectedContactForm = isEnglishPage
-      ? "https://comercialhmatiasps.com/en.html#contact"
-      : "https://comercialhmatiasps.com/#contacto";
-    const contactLink = [...pageFooter.matchAll(/<a\b[^>]*>/g)]
+    const contactLink = [...pageFooter.matchAll(/<a\\b[^>]*>/g)]
       .map((match) => match[0])
       .find((anchor) => {
-        const href = anchor.match(/\bhref="([^"]+)"/)?.[1];
-        return href === expectedContactForm;
+        const href = anchor.match(/\\bhref="([^"]+)"/)?.[1] ?? "";
+        return productionIndexingEnabled
+          ? href === (isEnglishPage ? "https://comercialhmatiasps.com/en.html#contact" : "https://comercialhmatiasps.com/#contacto")
+          : /^mailto:geral@comercialhmatiasps\\.com\\?subject=/i.test(href);
       });
-    assert.ok(contactLink, "Quotation CTA must preserve the approved official form handoff: " + relativePagePath);
-    assert.match(contactLink, /target="_blank"/, "Official form must open in a new tab: " + relativePagePath);
-    assert.match(contactLink, /rel="noopener noreferrer"/, "Official form handoff must be isolated from the preview tab: " + relativePagePath);
+    assert.ok(contactLink, productionIndexingEnabled
+      ? "Quotation CTA must preserve the approved official form handoff: " + relativePagePath
+      : "Preview CTA must use the approved email fallback, not the live production form: " + relativePagePath);
+    if (productionIndexingEnabled) {
+      assert.match(contactLink, /target="_blank"/, "Official form must open in a new tab: " + relativePagePath);
+      assert.match(contactLink, /rel="noopener noreferrer"/, "Official form handoff must be isolated from the preview tab: " + relativePagePath);
+    }
   }
 }
 console.log("Shared footer structure and language verified on all " + generatedPages.length + " generated HTML pages.");
