@@ -9,10 +9,12 @@ const languageHref = getLanguageSwitchPath(pathname, isEnglish);
 const homeUrl = isEnglish ? "/en/" : "/";
 const servicesHref = isEnglish ? "/en/#services" : "/#servicos";
 const projectsHref = isEnglish ? "/en/#projects" : "/#projetos";
-const contactHref = getContactHref(isEnglish);
-const contactTarget = getContactTarget();
-const contactRel = getContactRel();
-const contactLabel = isPublicProductionBuild ? (isEnglish ? "Request a quote" : "Solicitar orçamento") : (isEnglish ? "Email HMATIAS" : "Enviar e-mail à HMATIAS");
+const siteHostname = Astro.site?.hostname;
+const isProductionBuild = isPublicProductionBuild(siteHostname);
+const contactHref = getContactHref(isEnglish, siteHostname);
+const contactTarget = getContactTarget(siteHostname);
+const contactRel = getContactRel(siteHostname);
+const contactLabel = isProductionBuild ? (isEnglish ? "Request a quote" : "Solicitar orçamento") : (isEnglish ? "Email HMATIAS" : "Enviar e-mail à HMATIAS");
 ---
 <a class="skip-link" href="#main-content">{isEnglish ? "Skip to main content" : "Saltar para o conteúdo principal"}</a>
 <header class="site-header" data-language={isEnglish ? "en" : "pt"}>
