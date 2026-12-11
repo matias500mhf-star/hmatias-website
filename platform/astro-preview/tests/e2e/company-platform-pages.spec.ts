@@ -38,18 +38,16 @@ test.describe("HMATIAS company and platform pages", () => {
     }
   });
 
-  test("homepage preserves the operational Resend contact form in both languages", async ({ page }) => {
+  test("homepage keeps enquiry CTAs inside the isolated preview in both languages", async ({ page }) => {
     await page.goto("/");
-    const portugueseForm = page.getByRole("link", { name: "Abrir formulário oficial de contacto" });
-    await expect(portugueseForm).toHaveAttribute("href", "https://comercialhmatiasps.com/#contacto");
-    await expect(portugueseForm).toHaveAttribute("target", "_blank");
-    await expect(portugueseForm).toHaveAttribute("rel", /noopener noreferrer/);
+    const portugueseForm = page.getByRole("link", { name: "Enviar pedido por e-mail" });
+    await expect(portugueseForm).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\.com\?subject=/);
+    await expect(portugueseForm).not.toHaveAttribute("target");
 
     await page.goto("/en/");
-    const englishForm = page.getByRole("link", { name: "Open official contact form" });
-    await expect(englishForm).toHaveAttribute("href", "https://comercialhmatiasps.com/en.html#contact");
-    await expect(englishForm).toHaveAttribute("target", "_blank");
-    await expect(englishForm).toHaveAttribute("rel", /noopener noreferrer/);
+    const englishForm = page.getByRole("link", { name: "Send an email enquiry" });
+    await expect(englishForm).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\.com\?subject=/);
+    await expect(englishForm).not.toHaveAttribute("target");
   });
 
   test("homepage preserves the approved four-area service sequence and routes Business Services internally", async ({ page }) => {
@@ -91,12 +89,13 @@ test.describe("HMATIAS company and platform pages", () => {
       .toHaveAttribute("href", "/privacidade/");
   });
 
-  test("English Business Services uses the English official contact route", async ({ page }) => {
+  test("English Business Services keeps enquiry links inside the isolated preview", async ({ page }) => {
     await page.goto("/en/business-services/");
-    const contact = page.getByRole("link", { name: "Open English contact form" });
-    await expect(contact).toHaveAttribute("href", "https://comercialhmatiasps.com/en.html#contact");
-    await expect(contact).toHaveAttribute("target", "_blank");
-    await expect(contact).toHaveAttribute("rel", /noopener noreferrer/);
+    const contact = page.getByRole("link", { name: "Send an email enquiry" });
+    await expect(contact).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\.com\?subject=/);
+    await expect(contact).not.toHaveAttribute("target");
+    await expect(page.getByRole("link", { name: "Email Business Services" })).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\.com\?subject=/);
+    await expect(page.getByRole("link", { name: "Request an email response" })).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\.com\?subject=/);
   });
 
   test("works catalogue preserves the Luanda project, twelve archive records and image descriptions", async ({ page }) => {
