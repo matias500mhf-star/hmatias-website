@@ -24,6 +24,20 @@ test.describe("HMATIAS company and platform pages", () => {
     await expect(whatsapp).toHaveCSS("border-radius", "50%");
   });
 
+  test("isolated preview enquiry CTAs never redirect to the live production website", async ({ page }) => {
+    for (const route of ["/empresa/", "/credibilidade/", "/en/about/", "/en/credibility/"]) {
+      await page.goto(route);
+      await expect(page.locator(".header-cta")).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\.com\?subject=/);
+      await expect(page.locator(".nav-quote")).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\.com\?subject=/);
+      await expect(page.locator(".footer-contacts a[href^='mailto:geral@comercialhmatiasps.com']").last()).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\.com\?subject=/);
+      await expect(page.locator(".header-cta, .nav-quote, .footer-contacts a").filter({ has: page.locator('a[href^="https://comercialhmatiasps.com/#contacto"]') })).toHaveCount(0);
+      if (route.includes("about")) {
+        await expect(page.locator(".about-hero-actions a[href^='mailto:geral@']")).toHaveCount(1);
+        await expect(page.locator(".about-contact-actions a[href^='mailto:geral@']")).toHaveCount(1);
+      }
+    }
+  });
+
   test("homepage preserves the operational Resend contact form in both languages", async ({ page }) => {
     await page.goto("/");
     const portugueseForm = page.getByRole("link", { name: "Abrir formulário oficial de contacto" });
