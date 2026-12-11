@@ -453,12 +453,21 @@ assert.ok(existsSync(aboutPath), "About page must be generated");
 const aboutHtml = readFileSync(aboutPath, "utf8");
 const aboutText = aboutHtml.replace(/<[^>]*>/g, " ");
 assert.ok(aboutHtml.includes("SOBRE A HMATIAS"), "About page label is missing");
-assert.match(aboutText, /é uma empresa angolana, constituída em 2023/, "About page company introduction is missing");
-assert.match(aboutText, /Identidade e enquadramento/, "About page company profile is missing");
-assert.match(aboutText, /Do pedido à entrega/, "About page work process is missing");
-assert.match(aboutText, /Levantamento da necessidade/, "About page request intake stage is missing");
-assert.match(aboutText, /Condições antes do compromisso/, "About page proposal stage is missing");
-assert.match(aboutText, /Mobilização e acompanhamento/, "About page execution stage is missing");
+assert.match(aboutText, /Ligamos capacidades/, "About page positioning statement is missing");
+assert.match(aboutText, /Uma estrutura empresarial orientada para necessidades reais/, "About page company story is missing");
+assert.match(aboutText, /MISSÃO[\s\S]*?VISÃO/, "About page must explain its mission and vision");
+assert.match(aboutText, /PRINCÍPIOS DE ACTUAÇÃO/, "About page operating principles are missing");
+assert.match(aboutText, /Do primeiro contacto à entrega acompanhada/, "About page working method is missing");
+for (const stage of ["Compreender", "Enquadrar", "Propor", "Executar e acompanhar"]) {
+  assert.ok(aboutText.includes(stage), "About page working method is missing: " + stage);
+}
+assert.match(aboutText, /Uma empresa identificada e contactável/, "About page registered profile is missing");
+for (const fact of ["5001578065", "24.094-23", "12 de Julho de 2023", "Viana"]) {
+  assert.ok(aboutText.includes(fact), "About page company identity is missing: " + fact);
+}
+assert.equal((aboutHtml.match(/class="about-purpose-card(?:\s|")/g) || []).length, 3, "About page must present mission, vision and operating-principle cards");
+assert.equal((aboutHtml.match(/class="about-process-list"/g) || []).length, 1, "About page must present one structured working-method list");
+assert.equal((aboutHtml.match(/class="about-profile-data"/g) || []).length, 1, "About page must present the registered company data block");
 assert.doesNotMatch(aboutHtml, /source-ao-highlight|portfolio|project-gallery/i, "About page must not duplicate homepage platform or project sections");
 const aboutMainHtml = aboutHtml.match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? aboutHtml;
 assert.doesNotMatch(aboutMainHtml, /class="(?:construction-scope-card|facilities-service-card|supply-product-card|business-service-card)/i, "About page main content must not repeat operational service cards");
@@ -643,27 +652,21 @@ assert.ok(englishHomepage.includes('href="/en/business-services/"'), "English ho
 
 const englishAbout = readFileSync(join(outDir, "en", "about", "index.html"), "utf8");
 const englishAboutText = englishAbout.replace(/<[^>]*>/g, " ");
-assert.match(englishAboutText, /Identity and profile/, "English About company profile section is missing");
-assert.match(englishAboutText, /From request to delivery/, "English About working-process section is missing");
-assert.match(englishAboutText, /Legal name/, "English About legal identity is missing");
-assert.match(englishAboutText, /Commercial registration/, "English About commercial registration is missing");
-const englishPurposeStart = englishAbout.indexOf('<div class="purpose-grid"');
-const englishPurposeEnd = englishAbout.indexOf("</div>", englishPurposeStart);
-const englishPurposeGrid = englishPurposeStart >= 0 && englishPurposeEnd > englishPurposeStart
-  ? englishAbout.slice(englishPurposeStart, englishPurposeEnd)
-  : "";
-assert.ok(englishPurposeGrid, "English About working-process cards are missing");
-const expectedEnglishStages = [
-  "Understand the requirement",
-  "Define the work",
-  "Agree terms before commitment",
-  "Mobilise and follow through"
-];
-for (const stage of expectedEnglishStages) {
-  assert.ok(englishPurposeGrid.includes(stage), `English About page is missing the ${stage} stage`);
+assert.match(englishAboutText, /Connecting capabilities/, "English About positioning statement is missing");
+assert.match(englishAboutText, /An operating structure built around real business needs/, "English About company story is missing");
+assert.match(englishAboutText, /MISSION[\s\S]*?VISION/, "English About page must explain its mission and vision");
+assert.match(englishAboutText, /OPERATING PRINCIPLES/, "English About operating principles are missing");
+assert.match(englishAboutText, /From first contact to supported delivery/, "English About working method is missing");
+for (const stage of ["Understand", "Assess", "Propose", "Deliver and follow through"]) {
+  assert.ok(englishAboutText.includes(stage), "English About working method is missing: " + stage);
 }
-assert.equal((englishPurposeGrid.match(/class="purpose-card"/g) || []).length, 4, "English About page must present four working stages");
-assert.doesNotMatch(englishAboutText, /MISSION|VISION|OPERATING PRINCIPLES|Our commitment|THE CEO.s COMMITMENT|Integrity in every relationship/i, "Generic executive copy must not return");
+assert.match(englishAboutText, /A registered and contactable company/, "English About registered profile is missing");
+for (const fact of ["5001578065", "24.094-23", "12 July 2023", "Viana"]) {
+  assert.ok(englishAboutText.includes(fact), "English About company identity is missing: " + fact);
+}
+assert.equal((englishAbout.match(/class="about-purpose-card(?:\s|")/g) || []).length, 3, "English About page must present mission, vision and operating-principle cards");
+assert.equal((englishAbout.match(/class="about-process-list"/g) || []).length, 1, "English About page must present one structured working-method list");
+assert.equal((englishAbout.match(/class="about-profile-data"/g) || []).length, 1, "English About page must present the registered company data block");
 
 for (const [route] of englishRoutes) {
   const content = readFileSync(join(outDir, route, "index.html"), "utf8");
