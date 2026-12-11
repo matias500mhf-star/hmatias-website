@@ -75,6 +75,9 @@ test("commercial service pages expose measurable, service-specific quotation act
   }
 
   const business = await readFile(new URL("../src/pages/business-services/index.astro", import.meta.url), "utf8");
+  const englishBusiness = await readFile(new URL("../src/pages/en/business-services/index.astro", import.meta.url), "utf8");
+  assert.ok(englishBusiness.includes('getBusinessServicesContactHref(true, siteHostname)'),
+    "English Business Services must use the approved production form or safe preview email route");
   assert.ok(business.includes('getBusinessServicesContactHref(false, siteHostname)'),
     "Business Services must report the correct production or preview enquiry method");
   assert.ok(business.includes('data-analytics-service="business_services" data-analytics-method="whatsapp"'),
