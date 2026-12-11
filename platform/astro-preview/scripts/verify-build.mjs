@@ -705,12 +705,16 @@ for (const [route] of englishRoutes) {
 const portugueseAbout = readFileSync(join(outDir, "empresa", "index.html"), "utf8");
 const portugueseArticle = readFileSync(join(outDir, "blog", "como-preparar-um-pedido-de-cotacao", "index.html"), "utf8");
 const englishBlogArticle = readFileSync(join(outDir, "en", "blog", "how-to-prepare-a-comparable-supply-quotation", "index.html"), "utf8");
-assert.match(html, /<a[^>]*class="language-switch"[^>]*href="\/en\/"[^>]*>|<a[^>]*href="\/en\/"[^>]*class="language-switch"[^>]*>/, "Portuguese homepage must switch to the English homepage");
-assert.ok(englishHomepage.includes('class="language-switch" href="/"'), "English homepage must switch to the Portuguese homepage");
-assert.ok(portugueseAbout.includes('class="language-switch" href="/en/about/"'), "Portuguese About page must switch to English About");
-assert.ok(englishAbout.includes('class="language-switch" href="/empresa/"'), "English About page must switch to Portuguese About");
-assert.ok(portugueseArticle.includes('class="language-switch" href="/en/blog/how-to-prepare-a-comparable-supply-quotation/"'), "Portuguese article must switch to its English counterpart");
-assert.ok(englishBlogArticle.includes('class="language-switch" href="/blog/como-preparar-um-pedido-de-cotacao/"'), "English article must switch to its Portuguese counterpart");
+const languageSwitchHref = (pageHtml) => {
+  const anchor = pageHtml.match(/<a\b(?=[^>]*\bclass="language-switch")[^>]*>/)?.[0] ?? "";
+  return anchor.match(/\bhref="([^"]+)"/)?.[1] ?? null;
+};
+assert.equal(languageSwitchHref(html), "/en/", "Portuguese homepage must switch to the English homepage");
+assert.equal(languageSwitchHref(englishHomepage), "/", "English homepage must switch to the Portuguese homepage");
+assert.equal(languageSwitchHref(portugueseAbout), "/en/about/", "Portuguese About page must switch to English About");
+assert.equal(languageSwitchHref(englishAbout), "/empresa/", "English About page must switch to Portuguese About");
+assert.equal(languageSwitchHref(portugueseArticle), "/en/blog/how-to-prepare-a-comparable-supply-quotation/", "Portuguese article must switch to its English counterpart");
+assert.equal(languageSwitchHref(englishBlogArticle), "/blog/como-preparar-um-pedido-de-cotacao/", "English article must switch to its Portuguese counterpart");
 
 const englishHomepagePortfolio = englishHomepage.match(/<section class="portfolio section-pad"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
 assert.match(englishHomepagePortfolio, /VISUAL ARCHIVE · VISIBLE ELEMENTS/, "English homepage gallery must use evidence-safe visual-reference wording");
