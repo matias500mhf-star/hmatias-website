@@ -5,7 +5,7 @@ import SiteHeader from "../../../components/SiteHeader.astro";
 import SiteFooter from "../../../components/SiteFooter.astro";
 import { company, services, getContactHref } from "../../../data/site";
 import projectPhoto from "../../../../../../images/catalogue/pavilhoes-rurais-concluidos.webp";
-const contactHref = getContactHref(true);
+const contactHref = getContactHref(true, Astro.site?.hostname);
 ---
 <BaseLayout title="About HMATIAS | Angolan Services and Procurement Company" description="Meet HMATIAS, an Angolan company established in 2023. Construction and remodelling, facilities and maintenance, supply and procurement, and business services." lang="en">
   <div class="preview-bar"><span><i aria-hidden="true"></i> ABOUT HMATIAS</span><span>COMPANY PROFILE · ANGOLA</span></div>
