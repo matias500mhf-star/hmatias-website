@@ -816,7 +816,7 @@ function collectGeneratedHtml(directory) {
 const generatedPages = collectGeneratedHtml(outDir);
 assert.ok(generatedPages.length >= 61, "The complete 61-page PT/EN route set must be generated before footer auditing");
 if (!productionIndexingEnabled) {
-  const liveContactDestinations = /href="https:\\/\\/comercialhmatiasps\\.com\\/(?:#contacto|en\\.html#contact|servicos-administrativos\\.html#contacto-business|agendamento\\.html)/i;
+  const liveContactDestinations = /href="https:\/\/comercialhmatiasps\.com\/(?:#contacto|en\.html#contact|servicos-administrativos\.html#contacto-business|agendamento\.html)/i;
   for (const pagePath of generatedPages) {
     const pageHtml = readFileSync(pagePath, "utf8");
     assert.doesNotMatch(
