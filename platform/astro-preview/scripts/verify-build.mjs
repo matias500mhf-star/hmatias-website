@@ -705,7 +705,7 @@ for (const [route] of englishRoutes) {
 const portugueseAbout = readFileSync(join(outDir, "empresa", "index.html"), "utf8");
 const portugueseArticle = readFileSync(join(outDir, "blog", "como-preparar-um-pedido-de-cotacao", "index.html"), "utf8");
 const englishBlogArticle = readFileSync(join(outDir, "en", "blog", "how-to-prepare-a-comparable-supply-quotation", "index.html"), "utf8");
-assert.ok(html.includes('class="language-switch" href="/en/"'), "Portuguese homepage must switch to the English homepage");
+assert.match(html, /<a\\b(?=[^>]*\\bclass="language-switch")(?=[^>]*\\bhref="\\/en\\/")[^>]*>/, "Portuguese homepage must switch to the English homepage");
 assert.ok(englishHomepage.includes('class="language-switch" href="/"'), "English homepage must switch to the Portuguese homepage");
 assert.ok(portugueseAbout.includes('class="language-switch" href="/en/about/"'), "Portuguese About page must switch to English About");
 assert.ok(englishAbout.includes('class="language-switch" href="/empresa/"'), "English About page must switch to Portuguese About");
