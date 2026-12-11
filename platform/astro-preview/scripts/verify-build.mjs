@@ -490,6 +490,18 @@ assert.doesNotMatch(credibilityHtml, /Empresa certificada ISO|ISO 9001 certified
 assert.equal((credibilityHtml.match(/class="credibility-principle"/g) || []).length, 4, "Credibility page must present four practical trust blocks");
 assert.ok(!credibilityHtml.includes("HMATIAS – Prestação de Serviços SU, LDA"), "Legacy company name without the registered (SU) form must not return");
 assert.ok(credibilityHtml.includes('href="/empresa/"'), "Credibility page must link back to About");
+if (!productionIndexingEnabled) {
+  for (const [pageName, pageHtml] of [
+    ["Portuguese About", aboutHtml],
+    ["Portuguese Credibility", credibilityHtml],
+    ["English About", englishAbout],
+    ["English Credibility", englishCredibilityHtml],
+  ]) {
+    assert.match(pageHtml, /href="mailto:geral@comercialhmatiasps\.com\?subject=/i, `${pageName} preview must provide an email enquiry route`);
+    assert.doesNotMatch(pageHtml, /href="https:\/\/comercialhmatiasps\.com\/(?:#contacto|en\.html#contact)/i, `${pageName} preview must not send enquiries to the live production form`);
+  }
+}
+
 
 for (const [route, heading, marker] of [
   ["privacidade", /Política de Privacidade/, /Cookies, consentimento e estatísticas/],
