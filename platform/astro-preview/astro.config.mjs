@@ -7,6 +7,7 @@ export default defineConfig({
   output: "static",
   integrations: [react()],
   site: resolveSiteUrl(process.env),
+  prefetch: { prefetchAll: false, defaultStrategy: "hover" },
   trailingSlash: "always",
   redirects: {
     "/areas-de-negocio": "/#servicos",
