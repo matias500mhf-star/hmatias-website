@@ -162,13 +162,12 @@ for (const homepage of homepageRoutes) {
     await expect(page.locator(".footer-explore h2")).toHaveText(homepage.explore);
     await expect(page.locator(".footer-contacts h2")).toHaveText(homepage.contact);
 
-    const quotationHref = homepage.language === "en"
-      ? "https://comercialhmatiasps.com/en.html#contact"
-      : "https://comercialhmatiasps.com/#contacto";
-    const quotationLink = page.locator('.footer-contacts a[href="' + quotationHref + '"]');
+    const quotationLink = page.locator(".footer-contacts a[data-analytics-event='quote_cta_click']");
     await expect(quotationLink).toBeVisible();
-    await expect(quotationLink).toHaveAttribute("target", "_blank");
-    await expect(quotationLink).toHaveAttribute("rel", "noopener noreferrer");
+    await expect(quotationLink).toContainText(homepage.language === "en" ? "Send an email enquiry" : "Enviar pedido por e-mail");
+    await expect(quotationLink).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\\.com\\?subject=/);
+    await expect(quotationLink).not.toHaveAttribute("target");
+    await expect(quotationLink).not.toHaveAttribute("rel", /noopener noreferrer/);
 
     const footerTypography = await page.evaluate(() => ({
       heading: parseFloat(getComputedStyle(document.querySelector(".footer-column h2")!).fontSize),
