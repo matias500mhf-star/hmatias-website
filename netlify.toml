@@ -1,6 +1,6 @@
 [build]
   base = "platform/astro-preview"
-  command = "npm ci && npm run build"
+  command = "npm install --package-lock-only --ignore-scripts --no-audit --no-fund && npm ci --no-audit --no-fund && npm run build"
   publish = "dist"
 
 [build.environment]
