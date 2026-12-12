@@ -46,8 +46,8 @@ const upsert=(table,columns,values,preserve=[])=>{
 };
 
 for(const s of suppliers){
-  upsert('suppliers','id,name,legal_name,location,website,public_status,last_verified_at,categories_json,capabilities_json,phone,whatsapp,email',[
-    esc(s.id),esc(s.name),esc(s.legal_name),esc(s.location),esc(s.website),esc(s.verification_status||'source_checked'),esc(s.last_verified_at),json(s.category||[]),json(s.capabilities||[]),esc(s.phone),esc(s.whatsapp),esc(s.email)
+  upsert('suppliers','id,name,legal_name,location,website,public_status,last_verified_at,categories_json,capabilities_json',[
+    esc(s.id),esc(s.name),esc(s.legal_name),esc(s.location),esc(s.website),esc(s.verification_status||'source_checked'),esc(s.last_verified_at),json(s.category||[]),json(s.capabilities||[])
   ]);
   const sourceUrls=[...(s.source_urls||[])];
   if(s.website && !sourceUrls.includes(s.website)) sourceUrls.unshift(s.website);
