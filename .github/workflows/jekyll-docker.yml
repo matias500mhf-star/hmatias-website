@@ -45,12 +45,12 @@ jobs:
           node --input-type=module <<'NODE' >> "$GITHUB_ENV"
           import { readFileSync } from "node:fs";
           const runtime = readFileSync("source-ao/runtime-config.js", "utf8");
-          const apiBase = runtime.match(/apiBase:\\s*["']([^"']+)["']/)?.[1];
-          const environment = runtime.match(/environment:\\s*["']([^"']+)["']/)?.[1];
-          if (environment !== "production" || !apiBase || !/^https:\\/\\/source-ao-api\\.[a-z0-9.-]+\\.workers\\.dev$/i.test(apiBase) || /staging|preview/i.test(apiBase)) {
+          const apiBase = runtime.match(/apiBase:\s*["']([^"']+)["']/)?.[1];
+          const environment = runtime.match(/environment:\s*["']([^"']+)["']/)?.[1];
+          if (environment !== "production" || !apiBase || !/^https:\/\/source-ao-api\.[a-z0-9.-]+\.workers\.dev$/i.test(apiBase) || /staging|preview/i.test(apiBase)) {
             throw new Error("The production SOURCE AO API base is missing or does not identify the production Worker.");
           }
-          process.stdout.write(`PUBLIC_SOURCE_AO_API_BASE=${apiBase}\\n`);
+          process.stdout.write(`PUBLIC_SOURCE_AO_API_BASE=${apiBase}\n`);
           NODE
           echo "Production SOURCE AO API base validated."
       - name: Install Astro dependencies
