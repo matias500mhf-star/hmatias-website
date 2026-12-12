@@ -93,7 +93,7 @@ test.describe("SOURCE AO — Radar e candidaturas de parceiros", () => {
       await expect(page.locator("#activeCount")).toHaveText("—");
       await expect(page.locator("#highFitCount")).toHaveText("—");
       await expect(page.locator("#urgentCount")).toHaveText("—");
-      await expect(page.locator("#highFitNote")).not.toContainText(/80\\s*\\/\\s*100/);
+      await expect(page.locator("#highFitNote")).not.toContainText(/80\s*\/\s*100/);
       await expect(page.locator("#urgentNote")).not.toContainText(/5 days|5 dias/i);
       await expect(page.locator("#highFitNote")).toContainText(/feed/i);
       await page.locator("#refreshRadar").click();
