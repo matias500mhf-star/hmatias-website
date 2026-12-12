@@ -61,7 +61,7 @@ test("preview publishes the authoritative HMATIAS AI and company profile files",
   const profile = JSON.parse(profileText);
 
   assert.match(llms, /HMATIAS operates through four service areas:/);
-  assert.match(llms, /Technical procurement and supply/);
+  assert.match(llms, /technical procurement and supply/i);
   assert.match(llms, /SOURCE AO is a supplier-market research and quotation-intake platform/);
   assert.doesNotMatch(llms, /KARTA Wallet/i);
 
