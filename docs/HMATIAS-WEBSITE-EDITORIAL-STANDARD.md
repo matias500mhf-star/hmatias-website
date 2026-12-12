@@ -4,10 +4,10 @@
 
 ## 1. Posicionamento institucional
 
-Apresentar a HMATIAS como empresa angolana de prestação de serviços, com quatro áreas de actividade:
+Apresentar a HMATIAS como empresa angolana de prestação de serviços, com quatro áreas de atividade:
 
 1. **Construção civil e remodelação** — obras, infraestruturas, coberturas, pavimentação e acabamentos.
-2. **Manutenção de instalações** — manutenção preventiva e correctiva, conservação, limpeza profissional e apoio operacional.
+2. **Manutenção de instalações** — manutenção preventiva e corretiva, conservação, limpeza profissional e apoio operacional.
 3. **Aquisição e fornecimento** — procurement, consulta a fornecedores e fornecimento de materiais, equipamentos, EPI e consumíveis industriais.
 4. **Serviços empresariais** — apoio administrativo, gestão documental e suporte operacional.
 
@@ -22,7 +22,7 @@ A linguagem deve demonstrar âmbito, requisitos, método, condições e capacida
 | Sourcing | Em português, preferir **pesquisa e consulta a fornecedores**. |
 | RFQ | Na primeira ocorrência, escrever **pedido formal de cotação (RFQ — Request for Quotation)**. |
 | Smart RFQ | Nome próprio da ferramenta de pedido estruturado do SOURCE AO. |
-| EPI | Na primeira ocorrência, escrever **equipamento de protecção individual (EPI)**. |
+| EPI | Na primeira ocorrência, escrever **equipamento de proteção individual (EPI)**. |
 | Facilities | Em português, preferir **manutenção de instalações** ou **gestão de instalações**, conforme o serviço efectivamente prestado. |
 | Business Services | Em português, preferir **serviços empresariais**. |
 | Lead time | Em português, escrever **prazo de fornecimento** ou **prazo de entrega**. |
@@ -48,7 +48,7 @@ Não publicar, salvo quando exista evidência específica:
 - «soluções completas», «soluções à medida», «excelência», «inovação», «qualidade superior» e «parceiro de confiança»;
 - «melhores preços», «entrega imediata», «disponibilidade garantida» ou «stock permanente»;
 - «líder de mercado», «equipa altamente especializada» ou «capacidade nacional» sem prova documental;
-- expressões de placeholder como «estamos a preparar», «em breve», «em actualização» e «conteúdo em desenvolvimento» em páginas comerciais activas;
+- expressões de placeholder como «estamos a preparar», «em breve», «em atualização» e «conteúdo em desenvolvimento» em páginas comerciais activas;
 - termos como *sourcing*, *lead time*, *scope* ou *fulfilment* em texto português quando existe uma alternativa clara.
 
 ## 5. Regras de rigor comercial e Supply
@@ -77,9 +77,9 @@ Quando a informação não está confirmada, indicar **a confirmar**. Não conve
 - Se o registo falhar, informar que o pedido não foi recebido e oferecer WhatsApp/e-mail como envio manual.
 - Não transmitir dados pessoais ou conteúdo dos pedidos para ferramentas de analytics.
 
-## 7. Portfólio, parceiros e projectos
+## 7. Portfólio, parceiros e projetos
 
-- Separar sempre **trabalhos executados** de **projectos em estudo ou desenvolvimento**.
+- Separar sempre **trabalhos executados** de **projetos em estudo ou desenvolvimento**.
 - Só identificar clientes, datas, locais ou valores quando a divulgação estiver autorizada e os dados estiverem confirmados.
 - Distinguir parceiro contratual, fornecedor consultado, referência comercial e potencial parceiro. Um logótipo não prova uma parceria.
 - Fotografias devem corresponder ao trabalho descrito e ter texto alternativo factual.
