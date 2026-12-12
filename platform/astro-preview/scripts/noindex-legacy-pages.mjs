@@ -13,6 +13,13 @@ const protectedCanonicalPages = new Set([
   "/source-ao/privacy.html",
   "/source-ao/terms.html",
 ]);
+const intentionallyPrivatePaths = new Set([
+  "/source-ao/ops.html",
+  "/source-ao/requests.html",
+  "/source-ao/review.html",
+  "/source-ao/supplier-discovery.html",
+  "/source-ao/website-leads.html",
+]);
 
 let updated = 0;
 let skipped = 0;
@@ -20,7 +27,7 @@ let skipped = 0;
 for (const route of manifest.routes || []) {
   const sourceUrl = new URL(route.source_url, siteUrl);
   const sourcePath = decodeURIComponent(sourceUrl.pathname);
-  if (!sourcePath.endsWith(".html") || protectedCanonicalPages.has(sourcePath)) {
+  if (!sourcePath.endsWith(".html") || protectedCanonicalPages.has(sourcePath) || intentionallyPrivatePaths.has(sourcePath)) {
     skipped += 1;
     continue;
   }
