@@ -236,19 +236,9 @@ export async function migrateLegacySupplierContacts(request,env){
          OR NULLIF(TRIM(COALESCE(email,'')),'') IS NOT NULL
     `).all();
 
-    // A new production D1 may not contain the earlier seed rows. Recover the
-    // pinned legacy source inside this Worker, then encrypt contacts before
-    // writing them to private storage.
-    if(!imported.length){
-      const sourceUrl='https://raw.githubusercontent.com/matias500mhf-star/hmatias-website/2de50ecc5d02cce4d5f600ab59813431bda04a18/source-ao/data/suppliers.json';
-      const sourceResponse=await fetch(sourceUrl,{headers:{accept:'application/json'}});
-      if(!sourceResponse.ok)throw new Error('legacy_supplier_source_unavailable');
-      const sourceText=await sourceResponse.text();
-      if(new TextEncoder().encode(sourceText).byteLength>200000)throw new Error('legacy_supplier_source_too_large');
-      const sourceData=JSON.parse(sourceText);
-      if(!Array.isArray(sourceData.suppliers))throw new Error('legacy_supplier_source_invalid');
-      imported=sourceData.suppliers;
-    }
+    // Contacts must arrive only in the explicitly protected migration payload
+    // or from the existing private D1 legacy columns. The Worker never fetches PII
+    // from a public GitHub commit at request time.
 
     const records=new Map();
     for(const row of legacyRows.results||[]){
