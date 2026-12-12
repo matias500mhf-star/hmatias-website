@@ -11,6 +11,16 @@ const taxonomy = [{
   aliases: ["cement", "cimento", "formol", "formaldeído 37%", "CAS 50-00-0"]
 }];
 
+test("Portuguese Supply taxonomy uses operational terms consistently", () => {
+  const master = JSON.parse(readFileSync(new URL("../../data/catalog.json", import.meta.url), "utf8"));
+  const labels = Object.fromEntries(master.taxonomy.map(({ id, name_pt }) => [id, name_pt]));
+
+  assert.equal(labels["hvac-electrical"], "Climatização e material elétrico");
+  assert.equal(labels["cleaning-facilities"], "Limpeza e manutenção de instalações");
+  assert.equal(labels["services-contractors"], "Serviços técnicos e empreiteiros");
+  assert.equal(labels["industrial-supply"], "Fornecimento industrial, EPI e consumíveis");
+});
+
 test("public catalogue is an allowlisted projection and excludes the restricted chemical", () => {
   const master = {
     version: "1.0",
