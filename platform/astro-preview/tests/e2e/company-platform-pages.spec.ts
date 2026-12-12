@@ -215,7 +215,7 @@ test.describe("HMATIAS company and platform pages", () => {
     await expect(page.getByRole("heading", { name: "Uma empresa identificada e contactável." })).toBeVisible();
     const registeredProfile = page.locator(".about-profile-data");
     await expect(registeredProfile).toContainText("HMATIAS - PRESTAÇÃO DE SERVIÇOS, (SU), LDA");
-    for (const fact of ["12 de Julho de 2023", "5001578065", "24.094-23", "Rua A, Casa n.º 31, Bairro 1.º de Maio"]) {
+    for (const fact of ["12 de julho de 2023", "5001578065", "24.094-23", "Rua A, Casa n.º 31, Bairro 1.º de Maio"]) {
       await expect(registeredProfile).toContainText(fact);
     }
     const institutionalContact = registeredProfile.locator('a[href^="mailto:"]');
