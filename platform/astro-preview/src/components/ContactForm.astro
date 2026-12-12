@@ -158,6 +158,7 @@ const privacyHref = isEnglish ? "/en/privacy/" : "/privacidade/";
   if (serviceField && selectedService) serviceField.value = selectedService;
 
   const detailsField = form.querySelector("#hm-contact-details");
+  const defaultDetailsPlaceholder = detailsField?.placeholder || "";
   const requestPrompts = {
     appointment: isEnglish
       ? "Describe the service required, preferred date and time window, location and any relevant details."
@@ -190,8 +191,8 @@ const privacyHref = isEnglish ? "/en/privacy/" : "/privacidade/";
       detailsField.placeholder = isEnglish
         ? "Add delivery, application and commercial context. Use the technical fields above for item specifications and quantity."
         : "Indique condições de entrega, aplicação e enquadramento do pedido. Utilize os campos técnicos acima para a especificação e quantidade.";
-    } else if (detailsField && requestPrompt) {
-      detailsField.placeholder = requestPrompt;
+    } else if (detailsField) {
+      detailsField.placeholder = requestPrompt || defaultDetailsPlaceholder;
     }
   };
   serviceField?.addEventListener("change", syncSupplyFields);
