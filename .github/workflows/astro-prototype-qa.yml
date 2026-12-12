@@ -26,6 +26,7 @@ on:
       - "source-ao/rfq-model.js"
       - "platform/astro-preview/scripts/generate-public-catalog.mjs"
       - ".github/workflows/astro-prototype-qa.yml"
+      - ".github/workflows/jekyll-docker.yml"
       - ".github/workflows/source-ao-staging-deploy.yml"
   # Re-run this workflow after updating the dedicated Pages-only token in source-ao-staging.
   workflow_dispatch:
@@ -72,6 +73,11 @@ jobs:
 
       - name: Verify generated website
         run: npm run verify
+
+      - name: Validate production deployment workflow and legacy compatibility script
+        run: |
+          node --check scripts/noindex-legacy-pages.mjs
+          ruby -e 'require "yaml"; YAML.load_file("../../.github/workflows/jekyll-docker.yml")'
 
       - name: Verify Source AO RFQ contract and persistence
         run: |
