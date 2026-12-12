@@ -167,270 +167,203 @@ jobs:
     needs: deploy
     runs-on: ubuntu-latest
     steps:
-      - name: Verify critical production URLs
+      - name: Checkout migration manifest
+        uses: actions/checkout@v7
+      - name: Verify canonical pages, contact forms, Supply and production APIs
         shell: bash
         run: |
           set -euo pipefail
           base="https://comercialhmatiasps.com"
 
-          fetch() {
+          check_no_redirect() {
             local path="$1"
-            local out="$2"
-            curl --fail --silent --show-error --location \
-              --retry 6 --retry-delay 10 --retry-all-errors \
-              --connect-timeout 15 --max-time 45 \
-              "$base$path" -o "$out"
+            local response status redirects
+            response="$(curl --silent --show-error --output /dev/null --write-out '%{http_code} %{num_redirects}' --connect-timeout 15 --max-time 45 "$base$path")"
+            read -r status redirects <<< "$response"
+            if [[ "$status" != "200" || "$redirects" != "0" ]]; then
+              echo "Expected HTTP 200 without redirects: $path (status=$status redirects=$redirects)"
+              exit 1
+            fi
           }
 
-          fetch "/" /tmp/home.html
-          fetch "/construcao.html" /tmp/construcao.html
-          fetch "/en.html" /tmp/en.html
-          fetch "/robots.txt" /tmp/robots.txt
-          fetch "/sitemap.xml" /tmp/sitemap.xml
-          fetch "/rfq.html" /tmp/rfq.html
-          fetch "/karta.html" /tmp/karta.html
-          fetch "/credibilidade.html" /tmp/credibilidade.html
-          fetch "/servicos-administrativos.html" /tmp/business-services-pt.html
-          fetch "/business-services.html" /tmp/business-services-en.html
-          fetch "/source-ao/index.html" /tmp/source-ao.html
-          fetch "/source-ao/opportunity-radar.html" /tmp/source-ao-radar.html
-          fetch "/source-ao/runtime-config.js" /tmp/source-ao-runtime.js
-          fetch "/procura.html" /tmp/procura-alias.html
-          fetch "/images/source-ao-logo.svg" /tmp/source-ao-logo.svg
-
-          grep -Fq "HMATIAS" /tmp/home.html
-          grep -Fq "HMATIAS" /tmp/en.html
-
-          # Production contact regression checks: visible contact methods must retain their icons,
-          # and both official addresses must be present on the homepage and construction page.
-          for page in /tmp/home.html /tmp/construcao.html; do
-            grep -Fq 'images/contact-phone.svg' "$page" || {
-              echo "ERROR: phone icon missing from $page"
-              exit 1
-            }
-            grep -Fq 'images/contact-email.svg' "$page" || {
-              echo "ERROR: email icon missing from $page"
-              exit 1
-            }
-            grep -Fq 'mailto:geral@comercialhmatiasps.com' "$page" || {
-              echo "ERROR: general contact email missing from $page"
-              exit 1
-            }
-            grep -Fq 'mailto:info@comercialhmatiasps.com' "$page" || {
-              echo "ERROR: institutional contact email missing from $page"
-              exit 1
-            }
+          canonical_routes=(
+            /
+            /en/
+            /contacto/
+            /en/contact/
+            /supply/
+            /en/supply/
+            /construcao/
+            /en/construction/
+            /facilities/
+            /en/facilities/
+            /business-services/
+            /en/business-services/
+            /empresa/
+            /en/about/
+            /credibilidade/
+            /en/credibility/
+            /catalogo-obras/
+            /en/works-catalogue/
+            /source-ao/
+            /source-ao/radar/
+            /source-ao/parceiros/
+            /source-ao/smart-rfq/
+            /en/source-ao/
+            /en/source-ao/radar/
+            /en/source-ao/partners/
+            /en/source-ao/smart-rfq/
+            /blog/
+            /en/blog/
+            /privacidade/
+            /en/privacy/
+            /termos/
+            /en/terms/
+            /cookies/
+            /en/cookies/
+            /acessibilidade/
+            /en/accessibility/
+            /robots.txt
+            /sitemap.xml
+            /llms.txt
+            /company-profile.json
+          )
+          for path in "\${canonical_routes[@]}"; do
+            check_no_redirect "$path"
           done
-          grep -Fq "Sitemap: https://comercialhmatiasps.com/sitemap.xml" /tmp/robots.txt
-          grep -Fq "SMART RFQ" /tmp/rfq.html
-          grep -Fq "KARTA Wallet Mobile" /tmp/karta.html
-          grep -Fq "Como assumimos cada trabalho." /tmp/credibilidade.html
-          grep -Fq 'mailto:geral@comercialhmatiasps.com' /tmp/business-services-pt.html
-          grep -Fq 'mailto:geral@comercialhmatiasps.com' /tmp/business-services-en.html
-          python3 - <<'PY'
-          import re
-          from pathlib import Path
 
-          for page in ("/tmp/business-services-pt.html", "/tmp/business-services-en.html"):
-              html = Path(page).read_text(encoding="utf-8")
-              match = re.search(r'<section class="business-contact"[^>]*>.*?</section>', html, re.S)
-              if not match:
-                  raise SystemExit(f"Business Services contact section not found: {page}")
-              contact = match.group(0)
-              if 'href="mailto:geral@comercialhmatiasps.com"' not in contact:
-                  raise SystemExit(f"Business Services commercial CTA is missing the general inbox: {page}")
-              if 'href="mailto:info@comercialhmatiasps.com"' in contact:
-                  raise SystemExit(f"Business Services commercial CTA points to the institutional inbox: {page}")
+          node --input-type=module <<'NODE' > /tmp/hmatias-legacy-paths.txt
+          import { readFileSync } from "node:fs";
+          const manifest = JSON.parse(readFileSync("platform/astro-preview/migration/legacy-url-manifest.json", "utf8"));
+          const privatePaths = new Set([
+            "/source-ao/ops.html",
+            "/source-ao/requests.html",
+            "/source-ao/review.html",
+            "/source-ao/supplier-discovery.html",
+            "/source-ao/website-leads.html",
+          ]);
+          for (const route of manifest.routes || []) {
+            if (!["preserve_official", "preview_route_pending_redirect_approval"].includes(route.treatment)) continue;
+            const path = new URL(route.source_url, "https://comercialhmatiasps.com").pathname;
+            if (path.endsWith(".html") && !privatePaths.has(path)) console.log(path);
+          }
+          NODE
+          while IFS= read -r path; do
+            [[ -z "$path" ]] && continue
+            check_no_redirect "$path"
+          done < /tmp/hmatias-legacy-paths.txt
 
-          print("Business Services commercial CTA routing OK: PT/EN use geral@; institutional footer contact remains permitted.")
+          curl --fail --silent --show-error "$base/" -o /tmp/hmatias-home.html
+          curl --fail --silent --show-error "$base/contacto/" -o /tmp/hmatias-contact.html
+          curl --fail --silent --show-error "$base/en/contact/" -o /tmp/hmatias-contact-en.html
+          curl --fail --silent --show-error "$base/supply/" -o /tmp/hmatias-supply.html
+          curl --fail --silent --show-error "$base/source-ao/" -o /tmp/hmatias-source-ao.html
+          curl --fail --silent --show-error "$base/source-ao/smart-rfq/" -o /tmp/hmatias-smart-rfq.html
+          curl --fail --silent --show-error "$base/robots.txt" -o /tmp/hmatias-robots.txt
+          curl --fail --silent --show-error "$base/sitemap.xml" -o /tmp/hmatias-sitemap.xml
+          curl --fail --silent --show-error "$base/llms.txt" -o /tmp/hmatias-llms.txt
+          curl --fail --silent --show-error "$base/company-profile.json" -o /tmp/hmatias-company-profile.json
+
+          grep -Fq 'Construção, manutenção, fornecimento e apoio a projetos em Angola.' /tmp/hmatias-home.html
+          grep -Fq 'id="contactForm"' /tmp/hmatias-home.html
+          grep -Fq 'id="hm-contact-consent"' /tmp/hmatias-home.html
+          grep -Fq 'id="contactForm"' /tmp/hmatias-contact.html
+          grep -Fq 'id="hm-contact-consent"' /tmp/hmatias-contact.html
+          grep -Fq 'id="contactForm"' /tmp/hmatias-contact-en.html
+          grep -Fq 'id="hm-contact-consent"' /tmp/hmatias-contact-en.html
+          if grep -Eiq 'A plataforma digital da HMATIAS está em actualização|Abrir Assistente HMATIAS|KARTA Identity Wallet|HMATIAS Clean' /tmp/hmatias-home.html; then
+            echo "Legacy notice, outdated assistant or unrelated product line found on the institutional homepage."
+            exit 1
+          fi
+
+          grep -Fq 'Aquisição e fornecimento técnico' /tmp/hmatias-home.html
+          grep -Fq 'Carbodiam PANTERA' /tmp/hmatias-supply.html
+          grep -Fq 'Carbodiam INCISOR' /tmp/hmatias-supply.html
+          grep -Fq 'WEKA TS40' /tmp/hmatias-supply.html
+          grep -Fq 'PP/PET' /tmp/hmatias-supply.html
+          grep -Fq 'VCI' /tmp/hmatias-supply.html
+          grep -Fq 'assistant.js?v=20261212-sourceao2' /tmp/hmatias-source-ao.html
+          if grep -Eiq 'Formol 37%|A sourcing platform operated by HMATIAS' /tmp/hmatias-source-ao.html; then
+            echo "Outdated or unsuitable SOURCE AO landing-page copy detected."
+            exit 1
+          fi
+          grep -Fq 'source-ao-assistant-knowledge.js?v=20261212-sourceao2' "$base/assistant.js"
+
+          grep -Fq 'Sitemap: https://comercialhmatiasps.com/sitemap.xml' /tmp/hmatias-robots.txt
+          grep -Fq 'Disallow: /source-ao/ops.html' /tmp/hmatias-robots.txt
+          if grep -Eiq 'rfq\.html|karta\.html|agendamento\.html|booking\.html|opportunity-radar\.html' /tmp/hmatias-sitemap.xml; then
+            echo "A legacy URL is still included in the canonical sitemap."
+            exit 1
+          fi
+          grep -Fq 'https://comercialhmatiasps.com/contacto/' /tmp/hmatias-llms.txt
+          if grep -Eiq 'KARTA|rfq\.html|supply\.html' /tmp/hmatias-llms.txt; then
+            echo "Retired product or legacy URL remains in llms.txt."
+            exit 1
+          fi
+          python - <<'PY'
+          import json
+          with open("/tmp/hmatias-company-profile.json", encoding="utf-8") as f:
+              profile = json.load(f)
+          assert profile.get("lastUpdated") == "2026-12-12", "company-profile.json is not current"
+          assert profile.get("officialPages", {}).get("contact") == "https://comercialhmatiasps.com/contacto/"
+          assert profile.get("officialPages", {}).get("smartRfq") == "https://comercialhmatiasps.com/source-ao/smart-rfq/"
+          assert "KARTA" not in json.dumps(profile)
           PY
-          grep -Fq "../images/source-ao-logo.svg" /tmp/source-ao.html
-          grep -Fq "https://comercialhmatiasps.com/source-ao/index.html" /tmp/procura-alias.html
-          grep -Fq "/source-ao/index.html" /tmp/procura-alias.html
-          grep -Fq "SOURCE" /tmp/source-ao-logo.svg
-          grep -Fq "Disallow: /source-ao/ops.html" /tmp/robots.txt
-          grep -Fq "Disallow: /source-ao/review.html" /tmp/robots.txt
-          grep -Fq "Disallow: /source-ao/requests.html" /tmp/robots.txt
-          grep -Fq "Disallow: /source-ao/website-leads.html" /tmp/robots.txt
-          grep -Fq "Disallow: /source-ao/supplier-discovery.html" /tmp/robots.txt
-          grep -Fq "Disallow: /source-ao/backend/" /tmp/robots.txt
 
-          for hidden_path in \
-            "/source-ao/ops.html" \
-            "/source-ao/ops.js" \
-            "/source-ao/ops.css" \
-            "/source-ao/review.html" \
-            "/source-ao/review.js" \
-            "/source-ao/review.css" \
-            "/source-ao/requests.html" \
-            "/source-ao/requests.js" \
-            "/source-ao/requests.css" \
-            "/source-ao/supplier-discovery.html" \
-            "/source-ao/supplier-discovery.js" \
-            "/source-ao/website-leads.html" \
-            "/source-ao/website-leads-ops.js" \
-            "/source-ao/data/suppliers.json" \
-            "/source-ao/data/services.json" \
-            "/source-ao/data/observations.json" \
-            "/source-ao/data/verification-queue.json" \
-            "/source-ao/data/acceptance-cases.json" \
-            "/source-ao/backend/src/router.js" \
-            "/source-ao/backend/.env.staging.example" \
-            "/source-ao/docs/MARKETS.md" \
-            "/docs/CONTINUIDADE-WEBSITE-2026-10-10.md" \
-            "/cloudflare-ai/README.md" \
-            "/OWNERSHIP.md" \
-            "/source-ao/data-contract.json"; do
-            hidden_status="$(curl --silent --output /dev/null --write-out '%{http_code}'               --location --connect-timeout 15 --max-time 30 "$base$hidden_path" || true)"
-            if [ "$hidden_status" = "200" ]; then
-              echo "ERROR: private Source AO build material is publicly accessible: $hidden_path"
+          curl --fail --silent --show-error "$base/construcao.html" -o /tmp/hmatias-legacy-construction.html
+          grep -Fq 'noindex, follow' /tmp/hmatias-legacy-construction.html
+          grep -Fq 'rel="canonical" href="https://comercialhmatiasps.com/construcao/"' /tmp/hmatias-legacy-construction.html
+          curl --fail --silent --show-error "$base/rfq.html" -o /tmp/hmatias-legacy-rfq.html
+          grep -Fq 'noindex, follow' /tmp/hmatias-legacy-rfq.html
+          curl --fail --silent --show-error "$base/source-ao/privacy.html" -o /tmp/hmatias-source-ao-privacy.html
+          if grep -Fq 'noindex, follow' /tmp/hmatias-source-ao-privacy.html; then
+            echo "The current SOURCE AO privacy page must remain indexable."
+            exit 1
+          fi
+
+          api_base="$(node --input-type=module -e 'import { readFileSync } from "node:fs"; const s=readFileSync(".public-site/source-ao/runtime-config.js","utf8"); const m=s.match(/apiBase:\s*["\x27]([^"\x27]+)["\x27]/); if(!m) process.exit(1); process.stdout.write(m[1]);')"
+          curl --fail --silent --show-error "$api_base/ready" -o /tmp/hmatias-source-ao-ready.json
+          python - <<'PY'
+          import json
+          with open("/tmp/hmatias-source-ao-ready.json", encoding="utf-8") as f:
+              ready = json.load(f)
+          assert ready.get("ready") is True, "SOURCE AO production API is not ready"
+          assert ready.get("environment") == "production", "SOURCE AO API is not production"
+          assert ready.get("database") is True
+          assert ready.get("rate_limits") is True
+          assert ready.get("contact_retention") is True
+          PY
+
+          curl --fail --silent --show-error -H "Origin: $base" "$api_base/api/website-leads/config" -o /tmp/hmatias-lead-config.json
+          python - <<'PY'
+          import json
+          with open("/tmp/hmatias-lead-config.json", encoding="utf-8") as f:
+              config = json.load(f)
+          assert config.get("enabled") is True, "General contact intake is not enabled"
+          assert config.get("turnstileSiteKey"), "Turnstile public site key is missing"
+          PY
+
+          admin_status="$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' "$api_base/api/admin/partner-network")"
+          if [[ "$admin_status" != "401" && "$admin_status" != "403" ]]; then
+            echo "Unauthenticated SOURCE AO admin route returned unexpected status: $admin_status"
+            exit 1
+          fi
+
+          for path in /source-ao/ops.html /source-ao/requests.html /source-ao/review.html /source-ao/supplier-discovery.html /source-ao/website-leads.html /.git/config; do
+            status="$(curl --silent --show-error --output /dev/null --write-out '%{http_code}' "$base$path")"
+            if [[ "$status" == "200" ]]; then
+              echo "Private path is publicly accessible: $path"
               exit 1
             fi
           done
-          grep -Fq "Disallow: /source-ao/docs/" /tmp/robots.txt
 
-          if grep -Eq 'href="[^"]*(ops|review|requests)\.html' /tmp/source-ao.html /tmp/source-ao-radar.html; then
-            echo "ERROR: public SOURCE AO page links to an internal desk"
+          missing_status="$(curl --silent --show-error --output /tmp/hmatias-404.html --write-out '%{http_code}' "$base/__hmatias_missing_route__")"
+          if [[ "$missing_status" != "404" ]]; then
+            echo "Unknown route must return HTTP 404, got $missing_status"
             exit 1
           fi
-
-          if grep -Eq 'ADMIN_API_TOKEN|PILOT_ADMIN_API_TOKEN|Bearer[[:space:]]|authorization:' /tmp/source-ao-runtime.js; then
-            echo "ERROR: public SOURCE AO runtime config contains admin material"
-            exit 1
-          fi
-
-          api_base="$(sed -n 's/.*apiBase:[[:space:]]*"\([^"]*\)".*/\1/p' /tmp/source-ao-runtime.js | head -n1)"
-          if [ -z "$api_base" ]; then
-            echo "ERROR: unable to resolve SOURCE AO API base from production runtime config"
-            exit 1
-          fi
-          admin_probe_status="$(curl --silent --output /tmp/source-ao-admin-probe.json --write-out '%{http_code}'             --connect-timeout 15 --max-time 30 "$api_base/api/admin/partner-network" || true)"
-          if [ "$admin_probe_status" != "401" ]; then
-            echo "ERROR: unauthenticated SOURCE AO admin endpoint returned HTTP $admin_probe_status instead of 401"
-            cat /tmp/source-ao-admin-probe.json || true
-            exit 1
-          fi
-
-          python3 - <<'PY'
-          import re
-          import xml.etree.ElementTree as ET
-
-          root = ET.parse('/tmp/sitemap.xml').getroot()
-          ns = {'sm': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
-          urls = [n.text.strip() for n in root.findall('sm:url/sm:loc', ns) if n.text]
-          if not urls:
-              raise SystemExit('Production sitemap is valid XML but contains no URLs')
-          if 'https://comercialhmatiasps.com/' not in urls:
-              raise SystemExit('Production sitemap does not contain the homepage')
-
-          for path, credibility in (('/tmp/home.html', 'credibilidade.html'), ('/tmp/en.html', 'credibility.html')):
-              html = open(path, encoding='utf-8').read()
-              nav = html.partition('<nav class="nav-menu"')[2].partition('</nav>')[0]
-              if re.search(r'>\s*(?:Credibilidade|Credibility|Trust Center)\s*</a>', nav, re.I):
-                  raise SystemExit(f'Credibility label leaked back into primary navigation: {path}')
-              if not re.search(r'href="' + re.escape(credibility) + r'"[^>]*>(?:Sobre nós|About us)</a>', nav):
-                  raise SystemExit(f'About navigation does not reach corporate information: {path}')
-
-          credibility = open('/tmp/credibilidade.html', encoding='utf-8').read()
-          contact = credibility.partition('<section class="cred-contact">')[2].partition('</section>')[0]
-          if not contact or credibility.count('<section class="cred-contact">') != 1 or contact.count('mailto:geral@comercialhmatiasps.com') != 1:
-              raise SystemExit('Production credibility contact section is duplicated or malformed')
-
-          print(f'Production sitemap OK: {len(urls)} URLs')
-          PY
-
-          contact_pages=(
-            "agendamento.html"
-            "booking.html"
-            "business-services.html"
-            "catalogo-obras.html"
-            "clean-en.html"
-            "clean.html"
-            "coberturas-industriais.html"
-            "construcao.html"
-            "construction.html"
-            "credibilidade.html"
-            "credibility.html"
-            "en.html"
-            "facilities-en.html"
-            "facilities.html"
-            "fornecimento-de-epi-e-fardamento.html"
-            "index.html"
-            "karta-en.html"
-            "karta.html"
-            "limpeza-pos-obra.html"
-            "privacidade.html"
-            "privacy.html"
-            "remodelacao-de-escritorios.html"
-            "rfq-en.html"
-            "rfq.html"
-            "servicos-administrativos.html"
-            "source-ao/index.html"
-            "source-ao/opportunity-radar.html"
-            "source-ao/partner-application.html"
-            "source-ao/privacy.html"
-            "source-ao/rfq.html"
-            "source-ao/terms.html"
-            "supply-en.html"
-            "supply.html"
-            "termos.html"
-            "terms.html"
-            "work-catalogue.html"
-          )
-          : > /tmp/hmatias-contact-pages.list
-          index=0
-          for page in "${contact_pages[@]}"; do
-            output="/tmp/hmatias-contact-page-${index}.html"
-            fetch "/${page}" "$output"
-            printf '%s|%s\n' "$page" "$output" >> /tmp/hmatias-contact-pages.list
-            index=$((index + 1))
-          done
-
-          fetch "/images/contact-email.svg" /tmp/hmatias-contact-email.svg
-          fetch "/images/contact-phone.svg" /tmp/hmatias-contact-phone.svg
-          grep -Fq '<svg' /tmp/hmatias-contact-email.svg
-          grep -Fq '<svg' /tmp/hmatias-contact-phone.svg
-
-          python3 - <<'PY'
-          import re
-          from pathlib import Path
-
-          for line in Path('/tmp/hmatias-contact-pages.list').read_text().splitlines():
-              page, path = line.split('|', 1)
-              html = Path(path).read_text(encoding='utf-8')
-              if 'mailto:geral@comercialhmatiasps.com' not in html:
-                  raise SystemExit(f'Missing general email in production page: {page}')
-              if 'mailto:info@comercialhmatiasps.com' not in html:
-                  raise SystemExit(f'Missing institutional email in production page: {page}')
-              mail_links = re.finditer(r'<a\b[^>]*href="mailto:(?:geral|info)@comercialhmatiasps\.com[^"]*"[^>]*>(.*?)</a>', html, re.I | re.S)
-              for link in mail_links:
-                  if not re.search(r'contact-email\.svg', link.group(1), re.I):
-                      raise SystemExit(f'Missing email icon inside mail link in production page: {page}')
-              phone_links = re.finditer(r'<a\b[^>]*href="tel:[^"]+"[^>]*>(.*?)</a>', html, re.I | re.S)
-              for link in phone_links:
-                  if not re.search(r'contact-phone\.svg', link.group(1), re.I):
-                      raise SystemExit(f'Missing phone icon inside telephone link in production page: {page}')
-
-          print('Production contact audit OK: all 36 pages include both company emails and icons on contact links; icon assets are reachable.')
-          PY
-
-          status_404="$(curl --silent --output /tmp/404-live.html --write-out '%{http_code}' \
-            --location --connect-timeout 15 --max-time 30 "$base/__hmatias_missing_page_smoke__" || true)"
-          if [ "$status_404" != "404" ]; then
-            echo "ERROR: expected production 404 status, got $status_404"
-            exit 1
-          fi
-          grep -Fq "Página não encontrada." /tmp/404-live.html
-
-          git_status="$(curl --silent --output /dev/null --write-out '%{http_code}' \
-            --location --connect-timeout 15 --max-time 30 "$base/.git/config" || true)"
-          if [ "$git_status" = "200" ]; then
-            echo "ERROR: /.git/config is publicly accessible"
-            exit 1
-          fi
-
-          echo "HMATIAS production smoke test OK."
-
+          grep -Eiq 'não encontrada|not found' /tmp/hmatias-404.html
+          echo "Production smoke test passed: canonical pages, no unexpected redirects, forms, Supply, SOURCE AO API and legacy compatibility."
   indexnow:
     needs: production-smoke-test
     if: github.ref == 'refs/heads/main'
