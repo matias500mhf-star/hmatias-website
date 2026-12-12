@@ -69,47 +69,47 @@ jobs:
           rm -rf "$out"
           mkdir -p "$out"
           cp -a platform/astro-preview/dist/. "$out/"
-          rsync -a --ignore-existing ./ "$out"/ \\
-            --exclude '.git/' \\
-            --exclude '.github/' \\
-            --exclude '.public-site/' \\
-            --exclude 'platform/' \\
-            --exclude 'node_modules/' \\
-            --exclude '.source-ao-production-release' \\
-            --exclude 'SECURITY.md' \\
-            --exclude 'OWNERSHIP.md' \\
-            --exclude 'README.md' \\
-            --exclude 'docs/' \\
-            --exclude 'cloudflare-ai/' \\
-            --exclude '_config.yml' \\
-            --exclude '.gitignore' \\
-            --exclude '.env*' \\
-            --exclude 'firebase.json' \\
-            --exclude '.firebaserc' \\
-            --exclude 'assistant-knowledge.js' \\
-            --exclude 'package.json' \\
-            --exclude 'package-lock.json' \\
-            --exclude 'vite.config.js' \\
-            --exclude 'wrangler.jsonc' \\
-            --exclude 'source-ao/backend/' \\
-            --exclude 'lead-intake/' \\
-            --exclude 'source-ao/data/' \\
-            --exclude 'source-ao/docs/' \\
-            --exclude 'source-ao/schemas/' \\
-            --exclude 'source-ao/data-contract.json' \\
-            --exclude 'source-ao/validate-data.mjs' \\
-            --exclude 'source-ao/ops.html' \\
-            --exclude 'source-ao/ops.js' \\
-            --exclude 'source-ao/ops.css' \\
-            --exclude 'source-ao/review.html' \\
-            --exclude 'source-ao/review.js' \\
-            --exclude 'source-ao/review.css' \\
-            --exclude 'source-ao/requests.html' \\
-            --exclude 'source-ao/requests.js' \\
-            --exclude 'source-ao/requests.css' \\
-            --exclude 'source-ao/supplier-discovery.html' \\
-            --exclude 'source-ao/supplier-discovery.js' \\
-            --exclude 'source-ao/website-leads.html' \\
+          rsync -a --ignore-existing ./ "$out"/ \
+            --exclude '.git/' \
+            --exclude '.github/' \
+            --exclude '.public-site/' \
+            --exclude 'platform/' \
+            --exclude 'node_modules/' \
+            --exclude '.source-ao-production-release' \
+            --exclude 'SECURITY.md' \
+            --exclude 'OWNERSHIP.md' \
+            --exclude 'README.md' \
+            --exclude 'docs/' \
+            --exclude 'cloudflare-ai/' \
+            --exclude '_config.yml' \
+            --exclude '.gitignore' \
+            --exclude '.env*' \
+            --exclude 'firebase.json' \
+            --exclude '.firebaserc' \
+            --exclude 'assistant-knowledge.js' \
+            --exclude 'package.json' \
+            --exclude 'package-lock.json' \
+            --exclude 'vite.config.js' \
+            --exclude 'wrangler.jsonc' \
+            --exclude 'source-ao/backend/' \
+            --exclude 'lead-intake/' \
+            --exclude 'source-ao/data/' \
+            --exclude 'source-ao/docs/' \
+            --exclude 'source-ao/schemas/' \
+            --exclude 'source-ao/data-contract.json' \
+            --exclude 'source-ao/validate-data.mjs' \
+            --exclude 'source-ao/ops.html' \
+            --exclude 'source-ao/ops.js' \
+            --exclude 'source-ao/ops.css' \
+            --exclude 'source-ao/review.html' \
+            --exclude 'source-ao/review.js' \
+            --exclude 'source-ao/review.css' \
+            --exclude 'source-ao/requests.html' \
+            --exclude 'source-ao/requests.js' \
+            --exclude 'source-ao/requests.css' \
+            --exclude 'source-ao/supplier-discovery.html' \
+            --exclude 'source-ao/supplier-discovery.js' \
+            --exclude 'source-ao/website-leads.html' \
             --exclude 'source-ao/website-leads-ops.js'
           node source-ao/backend/scripts/public-data.mjs "$out/source-ao/data"
           node platform/astro-preview/scripts/noindex-legacy-pages.mjs "$out"
@@ -228,7 +228,7 @@ jobs:
             /llms.txt
             /company-profile.json
           )
-          for path in "\${canonical_routes[@]}"; do
+          for path in "${canonical_routes[@]}"; do
             check_no_redirect "$path"
           done
 
@@ -287,7 +287,8 @@ jobs:
             echo "Outdated or unsuitable SOURCE AO landing-page copy detected."
             exit 1
           fi
-          grep -Fq 'source-ao-assistant-knowledge.js?v=20261212-sourceao2' "$base/assistant.js"
+          curl --fail --silent --show-error "$base/assistant.js" -o /tmp/hmatias-assistant.js
+          grep -Fq 'source-ao-assistant-knowledge.js?v=20261212-sourceao2' /tmp/hmatias-assistant.js
 
           grep -Fq 'Sitemap: https://comercialhmatiasps.com/sitemap.xml' /tmp/hmatias-robots.txt
           grep -Fq 'Disallow: /source-ao/ops.html' /tmp/hmatias-robots.txt
@@ -321,7 +322,8 @@ jobs:
             exit 1
           fi
 
-          api_base="$(node --input-type=module -e 'import { readFileSync } from "node:fs"; const s=readFileSync(".public-site/source-ao/runtime-config.js","utf8"); const m=s.match(/apiBase:\s*["\x27]([^"\x27]+)["\x27]/); if(!m) process.exit(1); process.stdout.write(m[1]);')"
+          curl --fail --silent --show-error "$base/source-ao/runtime-config.js" -o /tmp/hmatias-runtime-config.js
+          api_base="$(node --input-type=module -e 'import { readFileSync } from "node:fs"; const s=readFileSync("/tmp/hmatias-runtime-config.js","utf8"); const m=s.match(/apiBase:\s*["\x27]([^"\x27]+)["\x27]/); if(!m) process.exit(1); process.stdout.write(m[1]);')"
           curl --fail --silent --show-error "$api_base/ready" -o /tmp/hmatias-source-ao-ready.json
           python - <<'PY'
           import json
