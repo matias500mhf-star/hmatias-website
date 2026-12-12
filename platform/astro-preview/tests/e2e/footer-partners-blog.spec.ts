@@ -71,6 +71,10 @@ for (const homepage of homepageRoutes) {
     await expect(workSection).toContainText(homepage.language === "en" ? "Construction in detail" : "Construção em detalhe");
     await expect(page.locator(".hero-image-wrap img")).toHaveAttribute("alt", /construction|obra/i);
     await expect(page.locator(".supply-home-points > div")).toHaveCount(4);
+    const commercialCommitments = page.locator(".home-delivery-grid article");
+    await expect(commercialCommitments).toHaveCount(3);
+    await expect(commercialCommitments).toContainText(homepage.language === "en" ? "Price and commercial terms" : "Preço e condições comerciais");
+    await expect(commercialCommitments).toContainText(homepage.language === "en" ? "Execution and acceptance" : "Execução e receção");
     await expect(page.locator(".supply-home-points")).toContainText(homepage.language === "en" ? "Construction materials" : "Materiais de construção");
     await expect(page.locator(".supply-home-points")).toContainText(homepage.language === "en" ? "Pipes and metal profiles" : "Tubos e perfis metálicos");
     const contactForm = page.locator("#contactForm");
