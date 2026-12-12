@@ -83,7 +83,7 @@ assert.match(html, /Todos os direitos reservados/, "Footer legal copyright line 
 assert.match(html, /Voltar ao topo/, "Footer back-to-top link is missing");
 const mainNavHtml = html.match(/<nav class="main-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
 assert.ok(mainNavHtml, "Primary navigation is missing");
-const expectedPrimaryContactLabel = productionIndexingEnabled ? "Solicitar orçamento" : "Enviar e-mail à HMATIAS";
+const expectedPrimaryContactLabel = "Solicitar proposta comercial";
 for (const label of ["Início", "Sobre nós", "Áreas de negócio", "Projetos", "SOURCE AO", "Blog", expectedPrimaryContactLabel]) {
   assert.ok(mainNavHtml.includes(label), "Portuguese primary navigation is missing: " + label);
 }
@@ -168,7 +168,7 @@ assert.match(footerHtml ?? "", /footer-source-link/, "SOURCE AO must remain acce
 const englishHomeHtml = readFileSync(join(outDir, "en", "index.html"), "utf8");
 const englishNavHtml = englishHomeHtml.match(/<nav class="main-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
 assert.ok(englishNavHtml, "English primary navigation is missing");
-const expectedEnglishContactLabel = productionIndexingEnabled ? "Request a quote" : "Email HMATIAS";
+const expectedEnglishContactLabel = "Request a commercial quotation";
 for (const label of ["Home", "About us", "Business areas", "Projects", "SOURCE AO", "Blog", expectedEnglishContactLabel]) {
   assert.ok(englishNavHtml.includes(label), "English primary navigation is missing: " + label);
 }
