@@ -273,6 +273,12 @@ test.describe("HMATIAS Supply catalogue search", () => {
     await expect(product.locator(".supply-product-spec")).toContainText("Furo: 25.4 mm.");
     const quotation = new URL(await product.locator("a.supply-product-cta").getAttribute("href") || "", "https://preview.example");
     expect(quotation.searchParams.get("specification")).toContain("Furo: 25.4 mm.");
+    await Promise.all([
+      page.waitForURL(url => url.pathname === "/source-ao/smart-rfq/"),
+      product.locator("a.supply-product-cta").click()
+    ]);
+    await expect(page.locator(".rfq-item .item-specification").first()).toContainText("Furo: 25.4 mm.");
+    await expect(page.locator(".rfq-item .item-description").first()).toHaveValue(/15454/);
   });
 
 });
