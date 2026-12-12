@@ -126,7 +126,7 @@ for (const homepage of homepageRoutes) {
     const sourceTargets = await nav.locator(".nav-item").nth(3).locator(".nav-submenu a").evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).getAttribute("href")));
     expect(sourceTargets).toEqual(expectedSourceTargets);
     const quoteLink = nav.locator(".nav-quote");
-    await expect(quoteLink).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\.com\?subject=/);
+    await expect(quoteLink).toHaveAttribute("href", homepage.language === "en" ? "/en/contact/" : "/contacto/");
     await expect(quoteLink).not.toHaveAttribute("target");
     await expect(quoteLink).not.toHaveAttribute("rel", /noopener noreferrer/);
 
