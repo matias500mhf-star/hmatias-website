@@ -28,6 +28,20 @@ const productionIndexingEnabled = process.env.PUBLIC_INDEXING_ENABLED === "true"
 const expectedRobotsPattern = productionIndexingEnabled
   ? /name="robots" content="index, follow"/
   : /name="robots" content="noindex, nofollow"/;
+if (process.env.PUBLIC_INDEXING_ENABLED === "true") {
+  assert.ok(productionIndexingEnabled, "An indexable build must use the official HTTPS production hostname");
+  const productionApiBase = String(process.env.PUBLIC_SOURCE_AO_API_BASE ?? "").trim();
+  assert.ok(productionApiBase, "Production builds must configure PUBLIC_SOURCE_AO_API_BASE");
+  const parsedProductionApi = new URL(productionApiBase);
+  assert.equal(parsedProductionApi.protocol, "https:", "Production SOURCE AO API must use HTTPS");
+  assert.ok(!parsedProductionApi.hostname.toLowerCase().includes("staging"), "Production SOURCE AO API must never target staging");
+  for (const route of ["source-ao/smart-rfq/index.html", "en/source-ao/smart-rfq/index.html"]) {
+    const smartRfqHtml = readFileSync(join(outDir, route), "utf8");
+    assert.ok(!smartRfqHtml.includes("source-rfq-stage-note"), "Production Smart RFQ must not show the isolated-preview notice: " + route);
+    assert.ok(smartRfqHtml.includes(parsedProductionApi.origin), "Production Smart RFQ must be configured with the production API: " + route);
+    assert.ok(smartRfqHtml.includes('environment: "production"'), "Production Smart RFQ runtime must be marked as production: " + route);
+  }
+}
 assert.match(html, /<html lang="pt-AO"/, "Portuguese Angola document language must be present");
 assert.match(html, expectedRobotsPattern, productionIndexingEnabled ? "Official production build must be indexable" : "Preview must not be indexed");
 const robotsTxtPath = join(outDir, "robots.txt");
