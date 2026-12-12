@@ -92,6 +92,22 @@ test.describe("HMATIAS company and platform pages", () => {
       .toHaveAttribute("href", "/privacidade/");
   });
 
+  test("contact form preselects construction, facilities and supply requests in both languages", async ({ page }) => {
+    const cases = [
+      { route: "/contacto/?service=construction&request=project", service: "Construção civil e remodelação", placeholder: /Descreva a obra/ },
+      { route: "/contacto/?service=facilities&request=maintenance", service: "Manutenção de instalações", placeholder: /Descreva a instalação/ },
+      { route: "/contacto/?service=supply&request=supply", service: "Aquisição e fornecimento técnico", placeholder: /Indique fabricante ou referência/ },
+      { route: "/en/contact/?service=construction&request=project", service: "Civil construction and remodelling", placeholder: /Describe the work/ },
+      { route: "/en/contact/?service=facilities&request=maintenance", service: "Facilities maintenance", placeholder: /Describe the facility/ },
+      { route: "/en/contact/?service=supply&request=supply", service: "Technical procurement and supply", placeholder: /Provide the manufacturer or reference/ },
+    ];
+    for (const item of cases) {
+      await page.goto(item.route);
+      await expect(page.locator("#hm-contact-service")).toHaveValue(item.service);
+      await expect(page.locator("#hm-contact-details")).toHaveAttribute("placeholder", item.placeholder);
+    }
+  });
+
   test("Business Services routes commercial and appointment requests through the shared form", async ({ page }) => {
     await page.goto("/business-services/");
     const ptContact = page.locator(".business-hero .button");
