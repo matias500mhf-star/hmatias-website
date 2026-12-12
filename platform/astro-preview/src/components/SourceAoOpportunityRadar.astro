@@ -43,18 +43,18 @@ const termsUrl = english ? "/en/source-ao/terms.html" : "/source-ao/terms.html";
       <div class="shell">
         <div class="op-hero-top">
           <div class="op-hero-copy">
-            <p class="op-eyebrow" data-i18n="eyebrow">SOURCE AO · INTELLIGENCE RADAR</p>
+            <p class="op-eyebrow" data-i18n="eyebrow">SOURCE AO · RADAR DE OPORTUNIDADES</p>
             <h1 data-i18n="title">{english ? "Do not just see opportunities." : "Não veja apenas oportunidades."}<br /><span>{english ? "Know which ones deserve action." : "Entenda quais merecem ação."}</span></h1>
             <p data-i18n="lead">O Radar cruza prazo, fonte, setor, localização e compatibilidade comercial para transformar anúncios dispersos em prioridades de negócio verificáveis.</p>
           </div>
-          <div class="op-engine-badge" aria-label="Source Intelligence Core">
+          <div class="op-engine-badge" aria-label={english ? "Commercial opportunity review" : "Análise comercial de oportunidades"}>
             <span class="op-engine-icon">S</span>
-            <div><small>SOURCE INTELLIGENCE</small><strong>CORE v1</strong><em data-i18n="engineState">Motor ativo</em></div>
+            <div><small>SOURCE AO</small><strong>{english ? "OPPORTUNITY REVIEW" : "ANÁLISE DE OPORTUNIDADES"}</strong><em data-i18n="engineState">{english ? "Commercial triage" : "Triagem comercial"}</em></div>
           </div>
         </div>
         <div class="op-stat-grid" aria-label={english ? "Radar summary" : "Resumo do radar"}>
           <article><small data-i18n="statActive">Oportunidades ativas</small><strong id="activeCount">—</strong><span data-i18n="statActiveNote">com prazo válido</span></article>
-          <article><small data-i18n="statHighFit">Fit elevado</small><strong id="highFitCount">—</strong><span data-i18n="statHighFitNote">score ≥ 80</span></article>
+          <article><small data-i18n="statHighFit">Fit elevado</small><strong id="highFitCount">—</strong><span data-i18n="statHighFitNote">compatibilidade ≥80/100</span></article>
           <article><small data-i18n="statUrgent">Ação urgente</small><strong id="urgentCount">—</strong><span data-i18n="statUrgentNote">≤ 5 dias</span></article>
           <article><small data-i18n="statMarkets">Mercado</small><strong id="marketCount">AO</strong><span data-i18n="statMarketsNote">Angola</span></article>
         </div>
@@ -64,7 +64,7 @@ const termsUrl = english ? "/en/source-ao/terms.html" : "/source-ao/terms.html";
     <section class="op-control shell">
       <div class="op-control-copy">
         <p class="op-eyebrow dark" data-i18n="currentEyebrow">PRIORIDADE COMERCIAL</p>
-        <h2 data-i18n="currentTitle">Opportunity Intelligence</h2>
+        <h2 data-i18n="currentTitle">Oportunidades para analisar</h2>
         <p data-i18n="currentLead">Ordenado pelo prazo, pela adequação à HMATIAS e pela confiança na fonte. A participação exige análise dos documentos do procedimento.</p>
       </div>
       <div class="op-filter-stack">
@@ -88,7 +88,7 @@ const termsUrl = english ? "/en/source-ao/terms.html" : "/source-ao/terms.html";
           <small data-i18n="formatLabel">FORMATO</small>
           <div class="op-filters op-format-filters" aria-label={english ? "Filter by opportunity type" : "Filtros por formato"}>
             <button class="active" data-format="all" data-i18n="formatAll">Todos</button>
-            <button data-format="rfq">RFQ</button>
+            <button data-format="rfq" data-i18n="formatRfq">Pedido de cotação</button>
             <button data-format="tender" data-i18n="filterTender">Concurso</button>
           </div>
         </div>
@@ -125,7 +125,7 @@ const termsUrl = english ? "/en/source-ao/terms.html" : "/source-ao/terms.html";
       <span></span>
       <a class="service-by service-by-link" href={homeUrl}><span data-i18n="serviceBy">Um serviço da HMATIAS</span> ↗</a>
     </div>
-    <div class="source-radar-footer-links"><a id="radarRfqLink" href={rfqUrl}>{english ? "Submit a sourcing request" : "Submeter pedido de sourcing"}</a><a id="radarPartnerLink" href={english ? "/en/source-ao/partners/" : "/source-ao/parceiros/"}>{english ? "Partner application" : "Candidatura de parceiros"}</a><a href={privacyUrl}>{english ? "Privacy" : "Privacidade"}</a><a href={termsUrl}>{english ? "Terms" : "Termos"}</a><a href="mailto:geral@comercialhmatiasps.com">geral@comercialhmatiasps.com</a></div>
+    <div class="source-radar-footer-links"><a id="radarRfqLink" href={rfqUrl}>{english ? "Submit a supply request" : "Submeter pedido de fornecimento"}</a><a id="radarPartnerLink" href={english ? "/en/source-ao/partners/" : "/source-ao/parceiros/"}>{english ? "Partner application" : "Candidatura de parceiros"}</a><a href={privacyUrl}>{english ? "Privacy" : "Privacidade"}</a><a href={termsUrl}>{english ? "Terms" : "Termos"}</a><a href="mailto:geral@comercialhmatiasps.com">geral@comercialhmatiasps.com</a></div>
   </footer>
 </div>
 
