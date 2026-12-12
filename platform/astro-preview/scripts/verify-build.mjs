@@ -294,6 +294,12 @@ assert.match(supplyHtml, /Até 20 artigos por pedido/, "Portuguese Supply must d
 assert.doesNotMatch(supplyHtml, /supply-request-checklist|Reúna os dados antes de pedir cotação|data-checklist-item=/, "Portuguese Supply must not rely on the local-only checklist");
 assert.match(supplyHtml, /supplySearchInput/, "Supply page must provide product and reference search");
 assert.match(supplyHtml, /supplyCatalogData/, "Supply page must embed the public SOURCE AO catalogue index");
+const supplyIndexMatch = supplyHtml.match(/<script type="application\\/json" id="supplyCatalogData">([\\s\\S]*?)<\\/script>/);
+assert.ok(supplyIndexMatch, "Portuguese Supply catalogue index must be valid embedded JSON");
+const supplyIndex = JSON.parse(supplyIndexMatch[1]);
+assert.equal(supplyIndex.length, 127, "Portuguese Supply must publish only the 127 specific catalogue references");
+const excludedSupplyFamilyIds = ["item-construction-general", "item-pipes-profiles", "item-electrical-materials", "item-hvac", "item-tools-equipment", "item-pvc-polymer", "item-industrial-supply", "item-industrial-maintenance-consumables"];
+assert.ok(supplyIndex.every((item) => !excludedSupplyFamilyIds.includes(item.id)), "Generic family placeholders must not appear as public Supply catalogue products");
 assert.match(supplyHtml, /item-carbodiam-pantera-115/, "Supply page must expose real diamond-tool references");
 assert.match(supplyHtml, /supply-filter-rail/, "Supply page must provide category filters");
 assert.match(supplyHtml, /supply-product-cta/, "Portuguese Supply cards must provide a product-level quotation CTA");
@@ -328,6 +334,11 @@ assert.doesNotMatch(englishSupplyHtml, /supply-request-checklist|Gather the deta
 assert.match(englishSupplyHtml, /HMATIAS does not advertise owned stock/i, "English Supply page must avoid implying owned stock");
 assert.match(englishSupplyHtml, /supplySearchInput/, "English Supply page must provide product and reference search");
 assert.match(englishSupplyHtml, /supplyCatalogData/, "English Supply page must embed the public SOURCE AO catalogue index");
+const englishSupplyIndexMatch = englishSupplyHtml.match(/<script type="application\\/json" id="supplyCatalogData">([\\s\\S]*?)<\\/script>/);
+assert.ok(englishSupplyIndexMatch, "English Supply catalogue index must be valid embedded JSON");
+const englishSupplyIndex = JSON.parse(englishSupplyIndexMatch[1]);
+assert.equal(englishSupplyIndex.length, 127, "English Supply must publish only the 127 specific catalogue references");
+assert.ok(englishSupplyIndex.every((item) => !excludedSupplyFamilyIds.includes(item.id)), "English Supply must not publish generic family placeholders");
 assert.match(englishSupplyHtml, /item-carbodiam-pantera-115/, "English Supply page must expose real diamond-tool references");
 assert.match(englishSupplyHtml, /https:\/\/synvor-industrial\.com\/assets\/hero-disco-[^"]+\.jpg/, "English Supply page must use the official SYNVOR diamond-disc reference photo");
 assert.match(englishSupplyHtml, /REFERENCE IMAGE · PROFILES AND SUPPLY LOGISTICS/, "English Supply hero must identify the metal-profile logistics reference image");
@@ -364,8 +375,8 @@ for (const [label, pageHtml] of [
   assert.match(pageHtml, /hm-contact-details/, label + " must collect a structured request description");
   assert.doesNotMatch(pageHtml, /http-equiv=["']refresh["']/i, label + " must not redirect the visitor through a meta refresh");
 }
-assert.match(html, /href="\\/contacto\\/"/, "Portuguese homepage navigation must lead to the dedicated contact page");
-assert.match(englishHomepageHtml, /href="\\/en\\/contact\\/"/, "English homepage navigation must lead to the dedicated contact page");
+assert.ok(html.includes('href="/contacto/"'), "Portuguese homepage navigation must lead to the dedicated contact page");
+assert.ok(englishHomepageHtml.includes('href="/en/contact/"'), "English homepage navigation must lead to the dedicated contact page");
 const privacyPtHtml = readFileSync(join(outDir, "privacidade", "index.html"), "utf8");
 const privacyEnHtml = readFileSync(join(outDir, "en", "privacy", "index.html"), "utf8");
 assert.doesNotMatch(privacyPtHtml, /Nota sobre esta pré-visualização|protótipo Astro em avaliação/i, "Portuguese privacy copy must not expose preview-only notices");
