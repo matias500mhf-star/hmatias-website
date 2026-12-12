@@ -2,12 +2,10 @@
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
-import planAUrl from "../../../../../assets/estaleiro/implantacao-alternativa-a.svg?url";
-import planBUrl from "../../../../../assets/estaleiro/implantacao-alternativa-b.svg?url";
 ---
 <BaseLayout
   title="Estaleiro Integrado HMATIAS | Projeto em Desenvolvimento"
-  description="Estudo preliminar do Estaleiro Integrado HMATIAS, em Viana–Capalanga: alternativas de implantação para armazenamento, distribuição e apoio operacional."
+  description="Estudo preliminar do Estaleiro Integrado HMATIAS, em Viana–Capalanga, num terreno de 1.200 m² (40 × 30 m), para armazenamento, distribuição e apoio operacional."
 >
   <div class="preview-bar"><span><i aria-hidden="true"></i> PROJETOS HMATIAS</span><span>ESTUDO PRELIMINAR · EM DESENVOLVIMENTO</span></div>
   <SiteHeader />
@@ -18,72 +16,42 @@ import planBUrl from "../../../../../assets/estaleiro/implantacao-alternativa-b.
         <h1 id="yard-hero-heading">Estaleiro Integrado HMATIAS</h1>
         <p class="yard-lead">A HMATIAS está a desenvolver uma nova base para armazenamento de materiais, distribuição, atendimento e apoio às operações comerciais e às obras da empresa.</p>
         <dl class="yard-facts">
-          <div><dt>Área do terreno</dt><dd>378,53 m²</dd></div>
-          <div><dt>Dimensões do lote</dt><dd>15,141 × 25 m</dd></div>
-          <div><dt>Alternativas de configuração</dt><dd>2</dd></div>
+          <div><dt>Área do terreno</dt><dd>1.200 m²</dd></div>
+          <div><dt>Dimensões do lote</dt><dd>40 × 30 m</dd></div>
+          <div><dt>Estado da implantação</dt><dd>Em revisão</dd></div>
         </dl>
       </div>
       <aside class="yard-purpose-panel" aria-label="Finalidade prevista do projeto">
         <span>FINALIDADE PREVISTA</span>
         <ul>
-          <li>Armazenamento e gestão de stock de materiais</li>
+          <li>Armazenamento e gestão de existências de materiais</li>
           <li>Distribuição e operações de carga</li>
           <li>Apoio administrativo e atendimento</li>
         </ul>
       </aside>
     </section>
 
-    <section class="yard-section yard-plans" aria-labelledby="yard-plans-heading">
+    <section class="yard-section yard-program" aria-labelledby="yard-program-heading">
       <div class="yard-section-heading">
-        <p class="section-kicker">CONCEITO DO PROJETO</p>
-        <h2 id="yard-plans-heading">Plantas de implantação dimensionadas.</h2>
-        <p>As duas alternativas são estudos conceptuais vectoriais, elaborados a partir das dimensões de referência do terreno. Incluem cotas principais, identificação dos espaços e quadros de áreas.</p>
+        <p class="section-kicker">PROGRAMA FUNCIONAL EM ESTUDO</p>
+        <h2 id="yard-program-heading">Áreas previstas para a base operacional.</h2>
+        <p>O programa preliminar considera armazenamento, receção e expedição de materiais, circulação de viaturas e apoio administrativo. A implantação e as áreas construídas serão definidas após levantamento topográfico e validação técnica do lote de 1.200 m².</p>
       </div>
-      <div class="yard-plan-grid">
-        <article class="yard-plan-card">
-          <div class="yard-plan-card-head">
-            <span>ALTERNATIVA A</span>
-            <h3>Armazém compacto com cobertura lateral</h3>
-            <p>Armazém de 96 m², cobertura lateral e espaços independentes para atendimento e apoio técnico.</p>
-          </div>
-          <a class="yard-plan-image" href={planAUrl} target="_blank" rel="noopener noreferrer" aria-label="Abrir planta da Alternativa A em tamanho integral">
-            <img src={planAUrl} width="1680" height="1188" alt="Planta conceptual da Alternativa A, com armazém de 8 por 12 metros, cobertura lateral, escritório e apoio técnico." loading="lazy" decoding="async" />
-          </a>
-          <a class="yard-plan-open" href={planAUrl} target="_blank" rel="noopener noreferrer">Consultar planta integral <span aria-hidden="true">↗</span></a>
-        </article>
-        <article class="yard-plan-card">
-          <div class="yard-plan-card-head">
-            <span>ALTERNATIVA B</span>
-            <h3>Armazém ampliado com acesso lateral</h3>
-            <p>Armazém de 140 m², corredor lateral de acesso e pátio frontal para manobras e operações de carga.</p>
-          </div>
-          <a class="yard-plan-image" href={planBUrl} target="_blank" rel="noopener noreferrer" aria-label="Abrir planta da Alternativa B em tamanho integral">
-            <img src={planBUrl} width="1680" height="1188" alt="Planta conceptual da Alternativa B, com armazém de 10 por 14 metros, escritório, corredor lateral e pátio frontal." loading="lazy" decoding="async" />
-          </a>
-          <a class="yard-plan-open" href={planBUrl} target="_blank" rel="noopener noreferrer">Consultar planta integral <span aria-hidden="true">↗</span></a>
-        </article>
+      <div class="yard-operation-grid">
+        <article><span>01</span><h3>Armazenamento e controlo</h3><p>Receção, arrumação por categoria e registo de entradas e saídas de materiais.</p></article>
+        <article><span>02</span><h3>Carga e distribuição</h3><p>Acessos, descarga, manobras e expedição de materiais, dimensionados para o terreno.</p></article>
+        <article><span>03</span><h3>Atendimento e apoio</h3><p>Área administrativa para atendimento, documentação e coordenação das operações.</p></article>
       </div>
     </section>
 
-    <section class="yard-section yard-operations" aria-labelledby="yard-operations-heading">
-      <div class="yard-section-heading">
-        <p class="section-kicker">FINALIDADE OPERACIONAL</p>
-        <h2 id="yard-operations-heading">Funções previstas para o estaleiro.</h2>
-        <p>O futuro estaleiro deverá funcionar como base de apoio à atividade comercial, logística e operacional da HMATIAS.</p>
-      </div>
-      <div class="yard-operation-grid">
-        <article><span>01</span><h3>Armazenamento de materiais</h3><p>Áreas destinadas à receção, arrumação e expedição de materiais, com organização por categorias.</p></article>
-        <article><span>02</span><h3>Distribuição e operações</h3><p>Percursos e áreas de apoio destinados à movimentação e distribuição de materiais.</p></article>
-        <article><span>03</span><h3>Apoio administrativo</h3><p>Espaço para atendimento, registo de entradas e saídas e coordenação das operações.</p></article>
-      </div>
-    </section>
+
 
     <section class="yard-disclaimer-section" aria-labelledby="yard-status-heading">
       <div class="yard-disclaimer">
         <p class="section-kicker">ESTADO ATUAL DO PROJETO</p>
         <h2 id="yard-status-heading">Estudo preliminar de implantação.</h2>
-        <p>O projeto encontra-se na fase de estudo preliminar. As plantas são estudos conceptuais dimensionados e não substituem os projetos de arquitetura e especialidades, o licenciamento ou as peças necessárias à execução da obra.</p>
-        <p>Antes da construção, a opção selecionada deverá ser desenvolvida com base num levantamento topográfico, na confirmação dos limites e afastamentos legais e nos projetos de arquitetura, estruturas, drenagem, segurança contra incêndios e instalações técnicas.</p>
+        <p>O projeto encontra-se em estudo preliminar para um terreno de 1.200 m², com 40 × 30 m. A implantação, as áreas construídas e os acessos permanecem em revisão; não são apresentados desenhos anteriores como plantas definitivas de execução.</p>
+        <p>Antes da construção, será necessário realizar o levantamento topográfico, confirmar os limites e afastamentos legais e desenvolver os projetos de arquitetura, estruturas, drenagem, segurança contra incêndios e instalações técnicas.</p>
       </div>
     </section>
 
@@ -113,19 +81,10 @@ import planBUrl from "../../../../../assets/estaleiro/implantacao-alternativa-b.
 .yard-purpose-panel ul{display:grid;gap:16px;margin:23px 0 0;padding:0;list-style:none}
 .yard-purpose-panel li{padding-top:14px;border-top:1px solid #ffffff2b;color:#f1f6fb;font-size:12px;line-height:1.65}
 .yard-section{padding:clamp(58px,7.5vw,96px) var(--hm-gutter)}
-.yard-plans{background:var(--hm-light)}
+.yard-program{background:var(--hm-light)}
 .yard-section-heading{max-width:780px}
 .yard-section-heading h2{margin:18px 0 0;color:var(--hm-ink);font-size:clamp(32px,4.5vw,55px);font-weight:520;line-height:1.08;letter-spacing:-.055em}
 .yard-section-heading>p:last-child{max-width:680px;margin:17px 0 0;color:var(--hm-muted);font-size:13px;line-height:1.85}
-.yard-plan-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px}
-.yard-plan-card{min-width:0;padding:22px;background:#fff;border:1px solid var(--hm-line)}
-.yard-plan-card-head>span{color:var(--hm-blue);font-size:9px;font-weight:750;letter-spacing:.14em}
-.yard-plan-card h3{margin:14px 0 0;color:var(--hm-ink);font-size:20px;font-weight:600;line-height:1.25}
-.yard-plan-card-head p{min-height:44px;margin:10px 0 18px;color:var(--hm-muted);font-size:11px;line-height:1.75}
-.yard-plan-image{display:block;padding:10px;background:#f1f5f8;border:1px solid var(--hm-line)}
-.yard-plan-image img{display:block;width:100%;height:auto;aspect-ratio:1680/1188;object-fit:contain}
-.yard-plan-open{display:inline-flex;gap:8px;align-items:center;margin-top:14px;color:var(--hm-blue);font-size:11px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
-.yard-operations{background:var(--hm-paper)}
 .yard-operation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
 .yard-operation-grid article{min-height:185px;padding:24px;border:1px solid var(--hm-line);background:#fff}
 .yard-operation-grid article>span{color:var(--hm-blue);font-family:var(--hm-mono);font-size:12px}
@@ -139,6 +98,6 @@ import planBUrl from "../../../../../assets/estaleiro/implantacao-alternativa-b.
 .yard-contact>div{max-width:700px}
 .yard-contact h2{margin:12px 0 0;color:var(--hm-navy);font-size:clamp(28px,4vw,43px);font-weight:520;line-height:1.1;letter-spacing:-.05em}
 .yard-contact p:not(.section-kicker){margin:13px 0 0;color:#34536d;font-size:12px;line-height:1.8}
-@media(max-width:900px){.yard-hero{grid-template-columns:1fr}.yard-purpose-panel{max-width:580px}.yard-plan-grid{grid-template-columns:1fr}.yard-plan-card-head p{min-height:0}.yard-operation-grid{grid-template-columns:1fr}}
+@media(max-width:900px){.yard-hero{grid-template-columns:1fr}.yard-purpose-panel{max-width:580px}.yard-operation-grid{grid-template-columns:1fr}}
 @media(max-width:600px){.yard-hero h1{font-size:clamp(39px,11vw,58px)}.yard-facts{grid-template-columns:1fr;gap:13px}.yard-facts>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:12px}.yard-facts dd{margin:0;text-align:right}.yard-plan-card{padding:13px}.yard-contact{align-items:flex-start;flex-direction:column}.yard-contact .button{width:100%;justify-content:center}}
 </style>
