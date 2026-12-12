@@ -56,7 +56,7 @@ Um documento genérico não substitui a identificação do produto proposto. Reg
 | Referência | Mesmo perfil ou especificação equivalente validada | Código ou modelo não identificado |
 | Dimensão | Secção, espessura e comprimento | Unidade ou medida incompleta |
 | Quantidade | Mesma quantidade e unidade | Embalagem ou conversão por confirmar |
-| Acabamento | Mesmo revestimento ou alternativa aceite | Protecção superficial não indicada |
+| Acabamento | Mesmo revestimento ou alternativa aceite | Proteção superficial não indicada |
 | Logística | Mesmo destino e condição de entrega | Transporte ou descarga por cotar |
 | Prazo | Data ou janela de entrega | Prazo apenas indicativo |
 | Documentação | Documentos associados ao artigo | Ficha ou certificado em falta |
