@@ -3,7 +3,7 @@ import { Image, Picture } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
-import { getContactHref, isPublicProductionBuild } from "../../data/site";
+import { company, getContactHref, isPublicProductionBuild } from "../../data/site";
 
 const contactHref = getContactHref(false, Astro.site?.hostname);
 const isProductionBuild = isPublicProductionBuild(Astro.site?.hostname);
