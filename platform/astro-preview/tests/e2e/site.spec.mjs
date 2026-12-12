@@ -8,7 +8,7 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     const response = await page.goto("/");
     expect(response?.status()).toBe(200);
     await expect(page).toHaveTitle(/HMATIAS/);
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Construção civil, manutenção e procurement");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Construção civil, manutenção e fornecimento técnico");
     await expect(page.locator("#main-nav")).toBeAttached();
     await expect(page.locator(".contact-details a[href^='https://wa.me/']")).toBeVisible();
     await expect(page.getByText("geral@comercialhmatiasps.com").first()).toBeAttached();
