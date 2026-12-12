@@ -64,7 +64,7 @@ test.describe("HMATIAS general contact intake", () => {
     await expect(portugueseCta).toHaveAttribute("href", "/contacto/");
     await expect(portugueseCta).not.toHaveAttribute("target", "_blank");
     await portugueseCta.click();
-    await expect(page).toHaveURL(/\\/contacto\\/$/);
+    await expect(page).toHaveURL(/\/contacto\/$/);
     await expect(page.locator("#contactForm")).toBeVisible();
 
     await page.goto("/en/supply/");
@@ -72,7 +72,7 @@ test.describe("HMATIAS general contact intake", () => {
     await expect(englishCta).toHaveAttribute("href", "/en/contact/");
     await expect(englishCta).not.toHaveAttribute("target", "_blank");
     await englishCta.click();
-    await expect(page).toHaveURL(/\\/en\\/contact\\/$/);
+    await expect(page).toHaveURL(/\/en\/contact\/$/);
     await expect(page.locator("#contactForm")).toBeVisible();
   });
 
