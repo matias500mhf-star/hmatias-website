@@ -12,55 +12,68 @@ import { company } from "../data/site";
 ---
 
 <BaseLayout
-  title="HMATIAS — Construção, Manutenção e Fornecimento em Angola"
-  description="Construção, manutenção, fornecimento de materiais e apoio administrativo para empresas e clientes particulares em Angola."
+  title="HMATIAS — Construção, Manutenção e Procurement em Angola"
+  description="Construção civil, remodelação, manutenção de instalações e procurement de materiais e equipamentos para empresas e instituições em Angola."
 >
   <SiteHeader />
   <main>
     <section class="hero" id="inicio" aria-labelledby="pages-index-section-1-heading">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span> SERVIÇOS EM ANGOLA</p>
-        <h1 id="pages-index-section-1-heading">Construção, manutenção e fornecimento<br /><em>para empresas e particulares.</em></h1>
-        <p class="hero-lead">Construção e remodelação, manutenção de instalações, fornecimento de materiais e apoio administrativo. Antes de avançar, confirmamos o âmbito, o prazo e as condições.</p>
+        <p class="eyebrow"><span class="eyebrow-line"></span> HMATIAS · CONSTRUÇÃO · FACILITIES · PROCUREMENT</p>
+        <h1 id="pages-index-section-1-heading">Construção civil, manutenção e procurement<br /><em>com âmbito e condições definidos.</em></h1>
+        <p class="hero-lead">Executamos trabalhos de construção e remodelação, asseguramos a manutenção de instalações e coordenamos o fornecimento de materiais e equipamentos. Cada proposta identifica o âmbito, as especificações, as quantidades, o prazo e as condições comerciais.</p>
         <div class="hero-actions">
-          <a class="button button-light" href="#contacto">Solicitar orçamento <span aria-hidden="true">↓</span></a>
-          <a class="text-link text-link-light" href={company.whatsappUri} target="_blank" rel="noopener noreferrer">Falar pelo WhatsApp <span aria-hidden="true">↗</span></a>
+          <a class="button button-light" href="#contacto">Solicitar proposta comercial <span aria-hidden="true">↓</span></a>
+          <a class="text-link text-link-light" href="#servicos">Consultar áreas de serviço <span aria-hidden="true">↘</span></a>
         </div>
         <div class="hero-meta">
-          <span>HMATIAS · LUANDA, ANGOLA</span>
-          <span>SERVIÇOS PARA EMPRESAS E PARTICULARES</span>
+          <span>HMATIAS · VIANA, LUANDA · ANGOLA</span>
+          <span>OBRAS · MANUTENÇÃO · AQUISIÇÃO E FORNECIMENTO</span>
         </div>
       </div>
       <div class="hero-image-wrap">
         <Picture
           src={heroPhoto}
-          alt="Interior em construção com paredes de bloco, tubagens e caixas técnicas visíveis"
+          alt="Frente de obra com alvenaria, tubagens e caixas de instalações técnicas embutidas"
           widths={[640, 960, 1120]}
           sizes="(max-width: 900px) 100vw, 50vw"
           formats={["avif", "webp"]} fallbackFormat="jpg"
           quality={90}
           loading="eager"
           fetchpriority="high" decoding="async" />
-        <div class="image-index"><span>01</span><span>ALVENARIA · INSTALAÇÕES TÉCNICAS VISÍVEIS</span></div>
+        <div class="image-index"><span>01</span><span>CONSTRUÇÃO CIVIL · INSTALAÇÕES TÉCNICAS</span></div>
       </div>
-      <div class="hero-side-note">CONSTRUÇÃO · MANUTENÇÃO · FORNECIMENTO</div>
+      <div class="hero-side-note">CONSTRUÇÃO CIVIL · MANUTENÇÃO · PROCUREMENT</div>
     </section>
 
     <ServiceSection />
+    <section class="home-delivery-model section-pad" aria-labelledby="home-delivery-heading">
+      <div class="home-delivery-intro">
+        <p class="section-kicker">MÉTODO DE TRABALHO</p>
+        <h2 id="home-delivery-heading">Da especificação<br /><em>à entrega.</em></h2>
+        <p>Organizamos cada intervenção a partir dos requisitos técnicos e comerciais do cliente. O âmbito, os recursos, o prazo e as responsabilidades são definidos antes da execução ou da adjudicação do fornecimento.</p>
+      </div>
+      <div class="home-delivery-grid">
+        <article><span>01 / LEVANTAMENTO</span><h3>Definição da necessidade</h3><p>Identificação do local, âmbito, quantidades, especificações técnicas e prazo pretendido.</p></article>
+        <article><span>02 / AVALIAÇÃO</span><h3>Análise técnica e comercial</h3><p>Verificação dos requisitos, compatibilidade, alternativas, custos e condições de execução ou fornecimento.</p></article>
+        <article><span>03 / PROPOSTA</span><h3>Condições para aprovação</h3><p>Apresentação do âmbito, preço, prazo, exclusões e condições comerciais aplicáveis ao pedido.</p></article>
+        <article><span>04 / COORDENAÇÃO</span><h3>Execução e entrega</h3><p>Coordenação dos recursos, intervenientes, fornecimentos e pontos de controlo acordados.</p></article>
+      </div>
+    </section>
     <ProjectGallery />
 
     <section class="supply-home-highlight section-pad" aria-labelledby="supply-home-heading">
       <div class="supply-home-copy">
-        <p class="section-kicker">FORNECIMENTO SOB CONSULTA</p>
-        <h2 id="supply-home-heading">Precisa de materiais<br /><em>para o seu projeto?</em></h2>
-        <p>Indique o material, a especificação, a quantidade, o local de entrega e o prazo pretendido. Confirmamos preço e disponibilidade antes de apresentar a proposta.</p>
-        <a class="button button-dark" href="/supply/">Pedir cotação de materiais <span aria-hidden="true">↗</span></a>
+        <p class="section-kicker">HMATIAS SUPPLY & PROCUREMENT</p>
+        <h2 id="supply-home-heading">Aquisição técnica<br /><em>e fornecimento coordenado.</em></h2>
+        <p>Consultamos o mercado para materiais de construção, perfis e chapas metálicas, equipamentos, EPI e consumíveis industriais. A proposta discrimina referências, quantidades, origem, prazo e condições de entrega; preço e disponibilidade são confirmados antes da adjudicação.</p>
+        <a class="button button-dark" href="/supply/">Consultar capacidade de fornecimento <span aria-hidden="true">↗</span></a>
       </div>
       <div class="supply-home-points" aria-label="Famílias de materiais e equipamentos">
-        <div><span>01</span><p><strong>Materiais de construção</strong><small>Cimento, blocos, argamassas e tintas por especificação.</small></p></div>
-        <div><span>02</span><p><strong>Tubos e perfis metálicos</strong><small>Material, diâmetro, espessura e acabamento.</small></p></div>
-        <div><span>03</span><p><strong>Materiais eléctricos e climatização</strong><small>Cabos, disjuntores, iluminação e ar condicionado.</small></p></div>
-        <div><span>04</span><p><strong>Ferramentas diamantadas e EPI</strong><small>Corte, perfuração, desbaste e protecção individual.</small></p></div>
+        <div><span>01</span><p><strong>Materiais de construção</strong><small>Aço, cimento, argamassas, chapas e acabamentos segundo especificação.</small></p></div>
+        <div><span>02</span><p><strong>Tubagens e perfis metálicos</strong><small>Material, secção, diâmetro, espessura e comprimento.</small></p></div>
+        <div><span>03</span><p><strong>Climatização e material eléctrico</strong><small>Capacidade, potência, tensão e compatibilidade dos componentes.</small></p></div>
+        <div><span>04</span><p><strong>Ferramentas diamantadas e EPI</strong><small>Discos, coroas, acessórios e equipamento de protecção individual.</small></p></div>
       </div>
     </section>
 
@@ -69,6 +82,15 @@ import { company } from "../data/site";
   </main>
   <SiteFooter />
 <style>
+.home-delivery-model{display:grid;grid-template-columns:minmax(240px,.82fr) minmax(0,1.18fr);gap:clamp(34px,6vw,88px);align-items:start;background:var(--hm-paper)}
+.home-delivery-intro h2{margin:18px 0 22px;font-family:var(--hm-serif);font-size:clamp(36px,4.8vw,60px);font-weight:450;line-height:1.04;letter-spacing:-.045em}
+.home-delivery-intro h2 em{font-weight:400;color:var(--hm-blue-accessible)}
+.home-delivery-intro>p:last-child{max-width:470px;color:var(--hm-muted);font-size:13px;line-height:1.85}
+.home-delivery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--hm-line);border-left:1px solid var(--hm-line)}
+.home-delivery-grid article{min-height:190px;padding:22px;border-right:1px solid var(--hm-line);border-bottom:1px solid var(--hm-line)}
+.home-delivery-grid article>span{color:var(--hm-blue-accessible);font-size:9px;font-weight:700;letter-spacing:.12em}
+.home-delivery-grid h3{margin:17px 0 9px;font-size:16px;font-weight:650;letter-spacing:-.025em}
+.home-delivery-grid article>p{margin:0;color:var(--hm-muted);font-size:11px;line-height:1.75}
 .supply-home-highlight{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:clamp(32px,7vw,100px);align-items:center;background:var(--hm-light)}
 .supply-home-copy h2{margin:18px 0 20px;font-family:var(--hm-serif);font-size:clamp(34px,5vw,62px);font-weight:450;line-height:1.04;letter-spacing:-.045em}
 .supply-home-copy h2 em{font-weight:400}
@@ -80,6 +102,6 @@ import { company } from "../data/site";
 .supply-home-points p{display:grid;gap:5px;margin:0}
 .supply-home-points strong{color:var(--hm-ink);font-size:13px;font-weight:650}
 .supply-home-points small{color:var(--hm-muted);font-size:11px;line-height:1.65}
-@media(max-width:760px){.supply-home-highlight{grid-template-columns:1fr;gap:26px}}
+@media(max-width:760px){.home-delivery-model{grid-template-columns:1fr;gap:26px}.home-delivery-grid article{min-height:0;padding:18px}.supply-home-highlight{grid-template-columns:1fr;gap:26px}}
 </style>
 </BaseLayout>
