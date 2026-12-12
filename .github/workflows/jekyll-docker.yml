@@ -324,7 +324,7 @@ jobs:
 
           curl --fail --silent --show-error "$base/source-ao/runtime-config.js" -o /tmp/hmatias-runtime-config.js
           api_base="$(node --input-type=module -e 'import { readFileSync } from "node:fs"; const s=readFileSync("/tmp/hmatias-runtime-config.js","utf8"); const m=s.match(/apiBase:\s*["\x27]([^"\x27]+)["\x27]/); if(!m) process.exit(1); process.stdout.write(m[1]);')"
-          grep -Fq 'environment: "production"' /tmp/hmatias-smart-rfq.html
+          grep -Eq 'environment[[:space:]]*=[[:space:]]*"production"' /tmp/hmatias-smart-rfq.html
           grep -Fq "$api_base" /tmp/hmatias-smart-rfq.html
           if grep -Eiq 'API de staging|Staging API|Preview environment|Ambiente de pré-visualização' /tmp/hmatias-smart-rfq.html; then
             echo "The production Smart RFQ page is still exposing preview-only messaging."
