@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { sanitizePublicText, sanitizePublicArray, sanitizePublicId } from "../../../source-ao/data/public-catalog-privacy.mjs";
+import { specificationForPt } from "../src/data/supply-specifications.mjs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
@@ -91,10 +92,13 @@ export function buildPublicCatalog(master) {
       throw new Error("Catalogue item " + item.id + " has invalid subcategory.");
     }
 
-    // Allowlist projection: any newly added field requires explicit review above.
-    items.push(Object.fromEntries(
+    // Allowlist projection: any newly added source field requires explicit review above.
+    // The Portuguese technical brief is generated from reviewed catalogue fields, not copied from supplier prose.
+    const publicItem = Object.fromEntries(
       ALLOWED_ITEM_KEYS.filter((key) => Object.hasOwn(item, key)).map((key) => [key, key === "id" ? sanitizePublicId(item[key]) : Array.isArray(item[key]) ? sanitizePublicArray(item[key]) : typeof item[key] === "string" ? sanitizePublicText(item[key]) : item[key]])
-    ));
+    );
+    publicItem.specification_pt = sanitizePublicText(specificationForPt(item));
+    items.push(publicItem);
   }
 
   const taxonomy = master.taxonomy.map((entry, index) => {
