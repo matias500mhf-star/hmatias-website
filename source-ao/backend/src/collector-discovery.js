@@ -138,9 +138,6 @@ async function upsertDiscoveredCandidate(env,run,supplier,sourceUrl,evidenceText
     source_url:sourceUrl,
     source_type:'supplier_website',
     location:supplier.location,
-    phone:supplier.phone||null,
-    whatsapp:supplier.whatsapp||null,
-    email:supplier.email||null,
     website:supplier.website||null,
     matched_variant:run.query,
     evidence_text:evidenceText
@@ -150,20 +147,17 @@ async function upsertDiscoveredCandidate(env,run,supplier,sourceUrl,evidenceText
   await env.SOURCE_AO_DB.prepare(`
     INSERT INTO search_candidates(
       id,search_run_id,supplier_name,normalized_supplier_name,source_url,source_type,location,
-      phone,whatsapp,email,website,matched_variant,evidence_text,relevance_score
-    ) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+      website,matched_variant,evidence_text,relevance_score
+    ) VALUES(?,?,?,?,?,?,?,?,?,?,?)
     ON CONFLICT(search_run_id,source_url,normalized_supplier_name)
     DO UPDATE SET
-      phone=coalesce(excluded.phone,search_candidates.phone),
-      whatsapp=coalesce(excluded.whatsapp,search_candidates.whatsapp),
-      email=coalesce(excluded.email,search_candidates.email),
+      phone=NULL,whatsapp=NULL,email=NULL,
       website=coalesce(excluded.website,search_candidates.website),
       evidence_text=excluded.evidence_text,
       relevance_score=max(search_candidates.relevance_score,excluded.relevance_score)
   `).bind(
     id,run.id,candidate.supplier_name,candidate.normalized_supplier_name,candidate.source_url,candidate.source_type,
-    candidate.location,candidate.phone,candidate.whatsapp,candidate.email,candidate.website,
-    candidate.matched_variant,candidate.evidence_text,score
+    candidate.location,candidate.website,candidate.matched_variant,candidate.evidence_text,score
   ).run();
 }
 
