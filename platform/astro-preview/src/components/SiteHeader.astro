@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 import logo from "../../../../logo-hmatias.png";
 import { getLanguageSwitchPath } from "../data/locales";
-import { getContactHref, getContactRel, getContactTarget, isPublicProductionBuild } from "../data/site";
+import { getContactHref, getContactRel, getContactTarget } from "../data/site";
 const pathname = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const isEnglish = pathname.startsWith("/en/");
 const languageHref = getLanguageSwitchPath(pathname, isEnglish);
@@ -10,11 +10,10 @@ const homeUrl = isEnglish ? "/en/" : "/";
 const servicesHref = isEnglish ? "/en/#services" : "/#servicos";
 const projectsHref = isEnglish ? "/en/#projects" : "/#projetos";
 const siteHostname = Astro.site?.hostname;
-const isProductionBuild = isPublicProductionBuild(siteHostname);
 const contactHref = getContactHref(isEnglish, siteHostname);
 const contactTarget = getContactTarget(siteHostname);
 const contactRel = getContactRel(siteHostname);
-const contactLabel = isProductionBuild ? (isEnglish ? "Request a quote" : "Solicitar orçamento") : (isEnglish ? "Email HMATIAS" : "Enviar e-mail à HMATIAS");
+const contactLabel = isEnglish ? "Request a commercial quotation" : "Solicitar proposta comercial";
 ---
 <a class="skip-link" href="#main-content">{isEnglish ? "Skip to main content" : "Saltar para o conteúdo principal"}</a>
 <header class="site-header" data-language={isEnglish ? "en" : "pt"}>
