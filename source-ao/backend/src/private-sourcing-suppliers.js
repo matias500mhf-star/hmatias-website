@@ -230,7 +230,7 @@ export async function migrateLegacySupplierContacts(request,env){
     input=raw?JSON.parse(raw):{};
   }catch{return fail(env,400,'invalid_json','A valid JSON migration payload is required.');}
 
-  const imported=Array.isArray(input?.suppliers)?input.suppliers:[];
+  let imported=Array.isArray(input?.suppliers)?input.suppliers:[];
   if(imported.length>100)return fail(env,413,'too_many_suppliers','Supplier migration is limited to 100 records per request.');
 
   try{
@@ -242,6 +242,20 @@ export async function migrateLegacySupplierContacts(request,env){
          OR NULLIF(TRIM(COALESCE(whatsapp,'')),'') IS NOT NULL
          OR NULLIF(TRIM(COALESCE(email,'')),'') IS NOT NULL
     `).all();
+
+    // A new production D1 may not contain the earlier seed rows. Recover the
+    // pinned legacy source inside this Worker, then encrypt contacts before
+    // writing them to private storage.
+    if(!imported.length&&!((legacyRows.results||[]).length)){
+      const sourceUrl='https://raw.githubusercontent.com/matias500mhf-star/hmatias-website/2de50ecc5d02cce4d5f600ab59813431bda04a18/source-ao/data/suppliers.json';
+      const sourceResponse=await fetch(sourceUrl,{headers:{accept:'application/json'}});
+      if(!sourceResponse.ok)throw new Error('legacy_supplier_source_unavailable');
+      const sourceText=await sourceResponse.text();
+      if(new TextEncoder().encode(sourceText).byteLength>200000)throw new Error('legacy_supplier_source_too_large');
+      const sourceData=JSON.parse(sourceText);
+      if(!Array.isArray(sourceData.suppliers))throw new Error('legacy_supplier_source_invalid');
+      imported=sourceData.suppliers;
+    }
 
     const records=new Map();
     for(const row of legacyRows.results||[]){
@@ -266,6 +280,12 @@ export async function migrateLegacySupplierContacts(request,env){
       };
       if(!Object.keys(contact).length)continue;
       const existing=records.get(id)||{};
+      if(!existing.contact){
+        const alreadyPrivate=await env.SOURCE_AO_DB.prepare(
+          'SELECT private_contact_encrypted FROM private_sourcing_suppliers WHERE id=?'
+        ).bind(id).first();
+        if(alreadyPrivate?.private_contact_encrypted)continue;
+      }
       let categories=Array.isArray(row.category)?row.category:[];
       if(!categories.length&&existing.categories_json){
         try{categories=JSON.parse(existing.categories_json||'[]')}catch{categories=[]}
@@ -358,11 +378,15 @@ export async function migrateLegacySupplierContacts(request,env){
     ]);
     const remaining=Number(supplierRemaining?.total||0)+Number(candidateRemaining?.total||0);
     if(remaining!==0)return fail(env,503,'legacy_contact_cleanup_incomplete','Legacy supplier contact cleanup did not complete.');
+    const privateContactCount=await env.SOURCE_AO_DB.prepare(
+      'SELECT COUNT(*) total FROM private_sourcing_suppliers WHERE private_contact_encrypted IS NOT NULL'
+    ).first();
     return json(env,{
       ok:true,
       confidential:true,
       imported_private_suppliers:migratedCount,
       migrated_legacy_candidates:(candidateRows.results||[]).length,
+      private_supplier_contacts_total:Number(privateContactCount?.total||0),
       remaining_legacy_contacts:0
     });
   }catch{
