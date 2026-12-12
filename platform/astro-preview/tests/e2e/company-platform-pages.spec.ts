@@ -399,6 +399,33 @@ test.describe("HMATIAS company and platform pages", () => {
     await expect(page.locator('a[href="/en/ppe-workwear/"]')).toBeVisible();
   });
 
+  test("institutional brochure discloses MPME status and ISO implementation accurately in both languages", async ({ page }) => {
+    const routes = [
+      {
+        path: "/brochura-institucional/",
+        language: "pt-AO",
+        certificate: /Certificado n\.º 3451\/2026, emitido em 16 de Novembro de 2026/i,
+        quality: /Implementação do Sistema de Gestão da Qualidade em curso\. A certificação ainda não foi emitida/i
+      },
+      {
+        path: "/en/company-brochure/",
+        language: "en",
+        certificate: /Certificate No\. 3451\/2026, issued on 16 November 2026/i,
+        quality: /Quality Management System implementation is in progress\. Certification has not been issued/i
+      }
+    ] as const;
+
+    for (const route of routes) {
+      await page.goto(route.path);
+      await expect(page.locator("html")).toHaveAttribute("lang", route.language);
+      await expect(page.locator(".brochure-sheet")).toHaveCount(4);
+      const disclosures = page.locator(".brochure-note");
+      await expect(disclosures).toHaveCount(2);
+      await expect(disclosures.nth(0)).toContainText(route.certificate);
+      await expect(disclosures.nth(1)).toContainText(route.quality);
+    }
+  });
+
   test("Facilities visual evidence is equivalent in Portuguese and English and links to the full archive", async ({ page }) => {
     const routes = [
       {
