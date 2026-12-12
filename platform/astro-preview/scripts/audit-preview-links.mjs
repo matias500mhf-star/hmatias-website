@@ -16,7 +16,6 @@ function walk(dir) {
 }
 walk(dist);
 const failures = [];
-const observedOfficialDestinations = new Set();
 let checked = 0;
 for (const file of htmlFiles) {
   const html = readFileSync(file, "utf8");
@@ -31,7 +30,6 @@ for (const file of htmlFiles) {
     let target;
     try { target = new URL(href, base); } catch { failures.push({ route, href, reason: "invalid URL" }); continue; }
     if (["comercialhmatiasps.com", "www.comercialhmatiasps.com"].includes(target.hostname.toLowerCase())) {
-      observedOfficialDestinations.add(target.href);
       failures.push({ route, href, reason: "internal link points back to the production domain; use the local route" });
       continue;
     }
