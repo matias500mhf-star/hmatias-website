@@ -17,14 +17,14 @@
 
   if (!allowedPaths.has(path) || document.querySelector(".source-ao-assistant")) return;
 
-  const english = (document.documentElement.lang || "").toLowerCase().startsWith("en") || path.startsWith("/en/");
+  let english = (document.documentElement.lang || "").toLowerCase().startsWith("en") || path.startsWith("/en/");
   const API = "https://api.comercialhmatiasps.com/api/ai";
   const KB_SRC = "/source-ao-assistant-knowledge.js?v=20261206-sourceao1";
   window.SOURCE_AO_ASSISTANT_VERSION = "20261206-sourceao1";
   const WHATSAPP = "https://wa.me/244948806673";
   let knowledgePromise = null;
 
-  const copy = english ? {
+  const copyFor = isEnglish => isEnglish ? {
     label: "SOURCE AO Assistant",
     subtitle: "Sourcing, evidence and quotation guidance.",
     close: "Close assistant",
@@ -51,6 +51,7 @@
     outsideScope: "O meu âmbito é sourcing e procurement no SOURCE AO. Para os restantes serviços HMATIAS, utilize o website institucional ou contacte a equipa comercial.",
     links: [["Smart RFQ", "/source-ao/smart-rfq/"], ["Radar de Oportunidades", "/source-ao/radar/"], ["WhatsApp", WHATSAPP]]
   };
+  let copy = copyFor(english);
 
   const getKnowledge = () => window.SOURCE_AO_KNOWLEDGE || null;
 
@@ -243,6 +244,50 @@
     document.body.appendChild(root);
     return root;
   }
+
+
+  function refreshWidgetCopy(root) {
+    root.setAttribute("aria-label", copy.label);
+    root.querySelector("strong").textContent = copy.label;
+    root.querySelector("small").textContent = copy.subtitle;
+    root.querySelector(".source-ao-assistant-close").setAttribute("aria-label", copy.close);
+    const input = root.querySelector("input");
+    input.placeholder = copy.placeholder;
+    input.setAttribute("aria-label", copy.message);
+    root.querySelector("form button").textContent = copy.send;
+    const toggle = root.querySelector(".source-ao-assistant-toggle");
+    toggle.textContent = copy.toggle;
+    toggle.setAttribute("aria-label", copy.toggle);
+
+    const messages = root.querySelector(".source-ao-assistant-messages");
+    if (messages?.children.length === 1) {
+      const greeting = messages.querySelector(".source-ao-assistant-msg.assistant");
+      if (greeting) greeting.textContent = copy.hello;
+    }
+
+    const linkContainer = root.querySelector(".source-ao-assistant-links");
+    linkContainer.replaceChildren();
+    copy.links.forEach(([label, href]) => {
+      const link = document.createElement("a");
+      link.textContent = label;
+      link.href = href;
+      if (href.startsWith("https://")) {
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+      }
+      linkContainer.appendChild(link);
+    });
+  }
+
+  const languageObserver = new MutationObserver(() => {
+    const nextEnglish = (document.documentElement.lang || "").toLowerCase().startsWith("en");
+    if (nextEnglish === english) return;
+    english = nextEnglish;
+    copy = copyFor(english);
+    const root = document.querySelector(".source-ao-assistant");
+    if (root) refreshWidgetCopy(root);
+  });
+  languageObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 
   function init() {
     const root = buildWidget();
