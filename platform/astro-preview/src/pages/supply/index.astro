@@ -60,6 +60,33 @@ const featuredIds = [
   "item-packaging-strapping",
   "item-vci-corrosion-protection"
 ];
+const productVisuals: Record<string, { imageUrl: string; imageAlt: string; imageFit: "contain" | "cover" }> = {
+  "item-diamond-tools": {
+    imageUrl: diamondPhotoUrl,
+    imageAlt: "Discos diamantados Carbodiam para corte de materiais de construção",
+    imageFit: "contain"
+  },
+  "item-disc-family-carbodiam-pantera": {
+    imageUrl: panteraPhotoUrl,
+    imageAlt: "Disco diamantado Carbodiam PANTERA — gama de diâmetros e versões para corte",
+    imageFit: "contain"
+  },
+  "item-disc-family-carbodiam-incisor": {
+    imageUrl: incisorPhotoUrl,
+    imageAlt: "Disco diamantado Carbodiam INCISOR — gama de diâmetros e versões para corte",
+    imageFit: "contain"
+  },
+  "item-pipes-profiles": {
+    imageUrl: "/images/catalogue/perfis-metalicos-estrutura.webp",
+    imageAlt: "Perfis metálicos organizados junto a uma frente de construção",
+    imageFit: "cover"
+  }
+};
+
+const featuredProducts = featuredIds.map((id) => publicCatalogueItems.find((item) => item.id === id)).filter((item): item is SupplyProduct => item !== undefined);
+const initialProducts = featuredProducts.slice(0, 6);
+
+const categoryNames = Object.fromEntries(categories.map((category) => [category.id, category.name_pt]));
 const searchIndex = publicCatalogueItems.map((item) => ({
   id: item.id,
   name: item.name,
