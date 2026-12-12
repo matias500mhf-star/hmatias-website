@@ -240,12 +240,22 @@ test.describe("HMATIAS company and platform pages", () => {
   });
 
 
-  test("Credibilidade PT apresenta certificação de forma discreta e qualidade em implementação", async ({ page }) => {
+  test("Credibilidade PT apresenta evidência empresarial, dossier e qualidade em implementação", async ({ page }) => {
     await page.goto("/credibilidade/");
     await expect(page.locator(".identity-certifications")).toContainText("3451/2026");
     await expect(page.locator(".identity-certifications")).toContainText("em curso");
     await expect(page.locator(".credibility-mpme")).toHaveCount(0);
     await expect(page.locator(".credibility-limits-text p")).toHaveCount(3);
+
+    await expect(page.locator(".credibility-hero-actions")).toBeVisible();
+    await expect(page.getByRole("link", { name: /Solicitar dossier institucional/ })).toHaveAttribute("href", /^mailto:/);
+    const evidenceCards = page.locator(".credibility-proof-strip article");
+    await expect(evidenceCards).toHaveCount(4);
+    await expect(evidenceCards.nth(0)).toContainText("NIF e registo comercial");
+    await expect(evidenceCards.nth(1)).toContainText("3451/2026");
+    await expect(evidenceCards.nth(2)).toContainText("certificação ainda não emitida");
+    await expect(evidenceCards.nth(3)).toContainText("requisitos de cada comprador");
+
     await page.setViewportSize({ width: 390, height: 844 });
     const overflow = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
     expect(overflow.scroll).toBeLessThanOrEqual(overflow.client + 1);
