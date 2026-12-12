@@ -40,9 +40,9 @@ const termsUrl = english ? "/en/source-ao/terms.html" : "/source-ao/terms.html";
   </main>
   <footer class="rfq-footer"><span>SOURCE AO · HMATIAS</span><a id="sourceAoSupplyLink" href={english ? "/en/supply/" : "/supply/"} data-en="Supply">Supply</a><a id="sourceAoPrivacyLink" href={english ? "/en/source-ao/privacy.html" : "/source-ao/privacy.html"} data-en="Privacy">Privacidade</a><a id="sourceAoTermsLink" href={english ? "/en/source-ao/terms.html" : "/source-ao/terms.html"} data-en="Terms">Termos</a><div class="sitewide-contact-details" style="display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;justify-content:center;padding:10px 0"><a href="mailto:geral@comercialhmatiasps.com" style="display:inline-flex;align-items:center;gap:0">geral@comercialhmatiasps.com</a><a href="mailto:info@comercialhmatiasps.com" style="display:inline-flex;align-items:center;gap:0">info@comercialhmatiasps.com · Informação institucional</a></div></footer>
 
-<script is:inline define:vars={{ apiBase }}>
+<script is:inline define:vars={{ apiBase, environment }}>
   window.SOURCE_AO_RUNTIME = Object.freeze({
-    environment: "preview",
+    environment: typeof environment === "string" ? environment : "preview",
     apiBase: typeof apiBase === "string" ? apiBase : "",
     catalogUrl: "/api/source-ao/catalog.json"
   });
