@@ -43,6 +43,10 @@ function extractEditorialText(html) {
 const legacySpellings = [
   ["projecto / projectos", /\bprojectos?\b/giu],
   ["actualização / actualizar", /\bactual(?:ização|izar|izado|izada|mente)\b/giu],
+  ["actual / actuais", /\b(?:actual|actuais)\b/giu],
+  ["afectar / afecta", /\bafect(?:ar|a|am|ado|ada|ados|adas)\b/giu],
+  ["activação / desactivação", /\b(?:activação|desactiv(?:ação|ado|ada|ar))\b/giu],
+  ["inspecção", /\binspecção\b/giu],
   ["perspectiva / perspectivas", /\bperspectivas?\b/giu],
   ["protecção", /\bprotecção\b/giu],
   ["acção / acções", /\bacç(?:ão|ões)\b/giu],
