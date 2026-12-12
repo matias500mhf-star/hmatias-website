@@ -25,21 +25,47 @@ type SupplyProduct = {
 type SupplyCategory = { id: string; name_pt: string; name_en: string };
 type PublicSupplyCatalog = { items: SupplyProduct[]; taxonomy: SupplyCategory[] };
 const catalogue = publicCatalog as PublicSupplyCatalog;
-
-
+const hiddenFamilyIds = new Set([
+  "item-construction-general",
+  "item-pipes-profiles",
+  "item-eletrical-materials",
+  "item-hvac",
+  "item-tools-equipment",
+  "item-pvc-polymer",
+  "item-industrial-supply",
+  "item-industrial-maintenance-consumables"
+]);
+const publicCatalogueItems = catalogue.items.filter((item) => !hiddenFamilyIds.has(item.id));
+const categoryLabelsPt: Record<string, string> = {
+  construction: "Materiais de construção",
+  "hvac-eletrical": "Climatização e material elétrico",
+  "tools-equipment": "Ferramentas e equipamentos",
+  "cleaning-facilities": "Limpeza e manutenção de instalações",
+  "services-contractors": "Serviços técnicos e empreiteiros",
+  "industrial-supply": "Fornecimento industrial",
+  "diamond-tools": "Ferramentas diamantadas"
+};
 const categories = catalogue.taxonomy.map((category) => ({
   ...category,
-  count: catalogue.items.filter((item) => item.category === category.id).length
+  name_pt: categoryLabelsPt[category.id] || category.name_pt,
+  count: publicCatalogueItems.filter((item) => item.category === category.id).length
 })).filter((category) => category.count > 0);
-const featuredIds = ["item-disc-family-carbodiam-pantera", "item-disc-family-carbodiam-incisor", "item-pipes-profiles", "item-diamond-tools"];
+const featuredIds = [
+  "item-disc-family-carbodiam-pantera",
+  "item-disc-family-carbodiam-incisor",
+  "item-diamond-tools",
+  "item-weka-ts40",
+  "item-packaging-strapping",
+  "item-vci-corrosion-protection"
+];
 const specificationPt: Record<string, string> = {
-  "item-carbodiam-pantera-115": "Referência publicada do fabricante: Carbodiam PANTERA DIA 115 mm, ref. 9193. Os dados técnicos publicados indicam Ø115 mm, normalmente utilizado em rebarbadora. A ficha desta versão não especifica o diâmetro do furo. Confirmar material e aplicação, compatibilidade da máquina, interface de fixação, operação a húmido ou a seco, quantidade, disponibilidade e entrega antes da cotação.",
-  "item-disc-family-carbodiam-pantera": "A gama publicada inclui a família Carbodiam PANTERA, com diâmetros entre Ø115 e Ø400 mm e 11 versões de fábrica. A referência representa uma família de modelos, não um único artigo. Antes da cotação, confirmar o diâmetro, o furo ou interface, a aplicação, a máquina e a referência exacta. A ficha não pressupõe stock nem preço disponíveis.",
-  "item-disc-family-carbodiam-incisor": "A gama publicada inclui a família Carbodiam INCISOR, com diâmetros entre Ø125 e Ø400 mm e 9 versões de fábrica. A referência representa uma família de modelos, não um único artigo. Antes da cotação, confirmar o diâmetro, o furo ou interface, a aplicação, a máquina e a referência exacta. A ficha não pressupõe stock nem preço disponíveis.",
-  "item-pipes-profiles": "Família geral de tubos e perfis metálicos. Confirmar tipo de perfil, material, secção ou diâmetro, espessura, comprimento, acabamento e disponibilidade antes da cotação.",
-  "item-diamond-tools": "Gama de ferramentas diamantadas para corte, perfuração com coroa, desbaste e polimento. Inclui referências Carbodiam e SAMEDIA para aplicações em betão, asfalto, pedra natural e cerâmica. Indicar material, aplicação, diâmetro, máquina, furo ou ligação, operação a húmido ou a seco e quantidade. A referência exacta, disponibilidade, preço e prazo de entrega para Angola carecem de confirmação comercial.",
-  "item-construction-general": "Família geral de materiais de construção. A marca, as medidas, as características técnicas e a disponibilidade em stock devem ser confirmadas antes da cotação.",
-  "item-electrical-materials": "Família geral de materiais eléctricos. A referência exacta, características técnicas e disponibilidade em stock devem ser confirmadas antes da cotação."
+  "item-carbodiam-pantera-115": "Referência publicada do fabricante: Carbodiam PANTERA DIA 115 mm, ref. 9193. Os dados técnicos indicam Ø115 mm, normalmente utilizado em rebarbadora. A ficha desta versão não especifica o diâmetro do furo. Confirmar o material a cortar, a aplicação, a compatibilidade da máquina e a interface de fixação antes da cotação.",
+  "item-disc-family-carbodiam-pantera": "A gama do fabricante inclui a família Carbodiam PANTERA, com diâmetros entre Ø115 e Ø400 mm e 11 versões. Trata-se de uma família de modelos, não de uma referência única. Confirmar diâmetro, furo ou interface, material a cortar, máquina compatível e código exato do fabricante. A inclusão no catálogo não confirma stock ou preço.",
+  "item-disc-family-carbodiam-incisor": "A gama do fabricante inclui a família Carbodiam INCISOR, com diâmetros entre Ø125 e Ø400 mm e 9 versões. Trata-se de uma família de modelos, não de uma referência única. Confirmar diâmetro, furo ou interface, material a cortar, máquina compatível e código exato do fabricante. A inclusão no catálogo não confirma stock ou preço.",
+  "item-diamond-tools": "Gama de ferramentas diamantadas para corte, perfuração com coroa, desbaste e polimento, com referências Carbodiam e SAMEDIA para betão, asfalto, pedra natural e cerâmica. Indique material, aplicação, diâmetro, máquina, ligação, operação a seco ou a húmido e quantidade. A referência exata e as condições de fornecimento para Angola são confirmadas antes da proposta.",
+  "item-weka-ts40": "Serra diamantada manual WEKA TS40 para corte de betão e alvenaria. A ficha técnica publicada indica profundidade até 165 mm e potências de 3 700 W (230 V) ou 6 500 W (400 V), com refrigeração a água. Confirmar alimentação elétrica disponível, configuração, acessórios e disco compatível antes da cotação.",
+  "item-packaging-strapping": "Cintas de embalagem em PP ou PET, conforme a aplicação. A cotação exige material, largura, espessura, cor, comprimento do rolo, resistência requerida, compatibilidade com a máquina de cintar e quantidade.",
+  "item-vci-corrosion-protection": "Soluções VCI para proteção temporária de peças metálicas e equipamentos durante o armazenamento ou transporte. Confirmar formato do produto, material a proteger, ambiente de exposição, período de proteção, embalagem e método de aplicação."
 };
 const productVisuals: Record<string, { imageUrl: string; imageAlt: string; imageFit: "contain" | "cover" }> = {
   "item-diamond-tools": {
@@ -64,9 +90,9 @@ const productVisuals: Record<string, { imageUrl: string; imageAlt: string; image
   }
 };
 
-const featuredProducts = featuredIds.map((id) => catalogue.items.find((item) => item.id === id)).filter((item): item is SupplyProduct => item !== undefined);
-const initialProducts = [...featuredProducts, ...catalogue.items.filter((item) => !featuredIds.includes(item.id))].slice(0, 6);
-const searchIndex = catalogue.items.map((item) => ({
+const featuredProducts = featuredIds.map((id) => publicCatalogueItems.find((item) => item.id === id)).filter((item): item is SupplyProduct => item !== undefined);
+const initialProducts = featuredProducts.slice(0, 6);
+const searchIndex = publicCatalogueItems.map((item) => ({
   id: item.id,
   name: item.name,
   name_pt: item.name_pt || item.name,
@@ -96,25 +122,25 @@ const quoteUrl = (item: SupplyProduct) => {
 const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Olá, HMATIAS. Pretendo solicitar uma cotação de fornecimento. Seguem a referência, quantidade, destino e prazo pretendido:");
 ---
 <BaseLayout
-  title="Procurement e Fornecimento Técnico em Angola | HMATIAS"
-  description="Consulta ao mercado e fornecimento de materiais, equipamentos, EPI e consumíveis industriais em Angola. Propostas estruturadas por especificação, quantidade, destino e prazo."
+  title="Aquisição e Fornecimento Técnico em Angola | HMATIAS"
+  description="Consulta ao mercado fornecedor e fornecimento de materiais, equipamentos, ferramentas, EPI e consumíveis industriais em Angola. Pedidos avaliados por referência, especificação, quantidade, destino e prazo."
 >
   <SiteHeader />
   <main class="supply-premium" data-language="pt" data-rfq-path="/source-ao/smart-rfq/" data-whatsapp-base={company.whatsappUri}>
     <section class="supply-premium-hero" aria-labelledby="supply-main-heading">
       <div class="supply-premium-hero-copy">
         <nav class="supply-breadcrumb" aria-label="Navegação estrutural"><a href="/">Início</a><span>/</span><span>Fornecimento</span></nav>
-        <p class="supply-eyebrow"><span></span> HMATIAS · PROCUREMENT E FORNECIMENTO</p>
-        <h1 id="supply-main-heading">Procurement e fornecimento técnico para obras, instalações e operações.</h1>
-        <p class="supply-hero-lead">Na HMATIAS, procurement é o processo de aquisição e contratação de fornecimentos: definimos o requisito, consultamos fornecedores, comparamos propostas e coordenamos a entrega de materiais de construção, componentes, equipamentos, equipamento de protecção individual (EPI) e consumíveis industriais.</p>
+        <p class="supply-eyebrow"><span></span> HMATIAS · AQUISIÇÃO E FORNECIMENTO TÉCNICO</p>
+        <h1 id="supply-main-heading">Aquisição e fornecimento técnico para obras, instalações e operações empresariais.</h1>
+        <p class="supply-hero-lead">A aquisição e o fornecimento técnico começam pela definição do requisito. Consultamos fornecedores em Angola e em mercados externos, comparamos propostas e coordenamos a entrega de materiais de construção, componentes, equipamentos, equipamento de proteção individual (EPI) e consumíveis industriais.</p>
         <form class="supply-search" id="supplySearchForm" role="search" data-analytics-form="supply_catalogue_search">
           <label class="visually-hidden" for="supplySearchInput">Pesquisar por referência, fabricante ou aplicação técnica</label>
           <span aria-hidden="true">⌕</span>
           <input id="supplySearchInput" type="search" autocomplete="off" placeholder="Referência, fabricante, designação ou aplicação técnica" />
           <button type="submit">Pesquisar</button>
         </form>
-        <p class="supply-request-criteria">Para uma cotação comparável, indique referência ou descrição técnica, norma ou classe aplicável, dimensões, quantidade e unidade, local de entrega e data necessária.</p>
-        <div class="supply-hero-actions"><a class="supply-hero-quote" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href="/source-ao/smart-rfq/?from=supply">Submeter pedido de cotação ↗</a></div>
+        <p class="supply-request-criteria">Para preparar uma proposta comparável, indique a referência do fabricante ou a descrição técnica, a norma ou classe aplicável, as dimensões, a quantidade e unidade, o local de entrega e a data necessária.</p>
+        <div class="supply-hero-actions"><a class="supply-hero-quote" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href="/source-ao/smart-rfq/?from=supply">Enviar pedido de cotação ↗</a></div>
         <p class="supply-commercial-note">FORNECIMENTO MEDIANTE CONSULTA · A HMATIAS não anuncia stock próprio. A disponibilidade, origem, preço, validade da proposta, transporte e prazo de fornecimento são confirmados junto do fornecedor e apresentados antes da adjudicação. A documentação aplicável é identificada na proposta.</p>
       </div>
       <figure class="supply-premium-hero-image">
@@ -126,14 +152,14 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Olá
 
     <section class="supply-capabilities-section" aria-labelledby="supply-capabilities-heading">
       <div class="supply-capabilities-heading">
-        <div><p class="supply-kicker">MÉTODO DE PROCUREMENT</p><h2 id="supply-capabilities-heading">Do requisito técnico à entrega coordenada.</h2></div>
+        <div><p class="supply-kicker">MÉTODO DE AQUISIÇÃO E FORNECIMENTO</p><h2 id="supply-capabilities-heading">Da especificação técnica à entrega coordenada.</h2></div>
         <p>Estruturamos cada consulta para que o cliente avalie a conformidade técnica, o custo total e as condições de fornecimento antes de aprovar a proposta.</p>
       </div>
       <div class="supply-capability-grid">
         <article class="supply-capability-card"><span class="supply-capability-number">01 / REQUISITO</span><h3>Definição da necessidade</h3><p>Registo da referência, norma, material, dimensão, unidade, quantidade, aplicação, local de entrega e data necessária. Fichas técnicas e desenhos são associados ao pedido quando disponibilizados.</p></article>
-        <article class="supply-capability-card"><span class="supply-capability-number">02 / MERCADO</span><h3>Consulta a fornecedores</h3><p>Identificação e consulta de fornecedores em Angola e em mercados externos, solicitando preço, origem, disponibilidade, validade da proposta e condições de entrega.</p></article>
-        <article class="supply-capability-card"><span class="supply-capability-number">03 / AVALIAÇÃO</span><h3>Análise técnico-comercial</h3><p>Comparação da conformidade técnica, alternativas equivalentes, preço unitário e custo total posto no destino, IVA, condições de pagamento, prazo, transporte, garantia e documentação apresentada.</p></article>
-        <article class="supply-capability-card"><span class="supply-capability-number">04 / EXECUÇÃO</span><h3>Proposta e coordenação</h3><p>Apresentação de proposta discriminada, com preço unitário e total, IVA, transporte, prazo, validade, condições de pagamento e exclusões aplicáveis. Após aceitação, coordenação da encomenda, expedição e entrega segundo as condições acordadas.</p></article>
+        <article class="supply-capability-card"><span class="supply-capability-number">02 / MERCADO</span><h3>Consulta a fornecedores</h3><p>Identificação de fornecedores em Angola e em mercados externos. Solicitamos preço, origem, disponibilidade, validade da proposta, documentação e condições de entrega.</p></article>
+        <article class="supply-capability-card"><span class="supply-capability-number">03 / AVALIAÇÃO</span><h3>Avaliação técnico-comercial</h3><p>Verificação da conformidade da especificação e das alternativas propostas. Comparamos preço unitário e custo total no destino, IVA, condições de pagamento, prazo, transporte, garantia e documentação.</p></article>
+        <article class="supply-capability-card"><span class="supply-capability-number">04 / EXECUÇÃO</span><h3>Proposta e coordenação da entrega</h3><p>Apresentação de proposta discriminada, com preço unitário e total, IVA, transporte, prazo, validade, condições de pagamento e exclusões aplicáveis. Após aceitação, coordenamos a encomenda, a expedição e a entrega nos termos acordados.</p></article>
       </div>
       <div class="supply-capabilities-actions"><p><strong>Necessidade fora do catálogo?</strong> Envie a especificação ou uma lista de materiais.</p><a class="supply-request-primary" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href="/source-ao/smart-rfq/?from=supply">Descrever a necessidade no pedido de cotação ↗</a></div>
     </section>
@@ -164,10 +190,10 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Olá
           <span class="supply-tile-arrow">↗</span>
         </a>
         <a class="supply-category-tile supply-category-tile-text" href="#catalogo" data-supply-search="EPI segurança profissional">
-          <span class="supply-tile-index">05 / PROTECÇÃO</span><span class="supply-tile-label"><b>Equipamento de protecção individual (EPI) e fardamento</b><small>Classe de protecção · normas · tamanhos · vestuário profissional</small></span><span class="supply-tile-arrow">↗</span>
+          <span class="supply-tile-index">05 / PROTEÇÃO</span><span class="supply-tile-label"><b>Equipamento de proteção individual (EPI) e vestuário profissional</b><small>Classe de proteção · normas aplicáveis · tamanhos · vestuário profissional</small></span><span class="supply-tile-arrow">↗</span>
         </a>
         <a class="supply-category-tile supply-category-tile-text" href="#catalogo" data-supply-search="climatização ar condicionado">
-          <span class="supply-tile-index">06 / CLIMATIZAÇÃO</span><span class="supply-tile-label"><b>Climatização e material eléctrico</b><small>Capacidade · potência · tensão · compatibilidade</small></span><span class="supply-tile-arrow">↗</span>
+          <span class="supply-tile-index">06 / CLIMATIZAÇÃO</span><span class="supply-tile-label"><b>Climatização e material elétrico</b><small>Capacidade · potência · tensão · compatibilidade</small></span><span class="supply-tile-arrow">↗</span>
         </a>
         <a class="supply-category-tile supply-category-tile-text" href="#catalogo" data-supply-search="fornecimento industrial">
           <span class="supply-tile-index">07 / INDÚSTRIA</span><span class="supply-tile-label"><b>Fornecimento industrial</b><small>Consumíveis · equipamentos · materiais de apoio</small></span><span class="supply-tile-arrow">↗</span>
@@ -186,11 +212,11 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Olá
         <label class="supply-quick-rfq-field" for="quick-rfq-category">Área de fornecimento
           <select id="quick-rfq-category" name="category" required>
             <option value="construction">Materiais de construção e estruturas</option>
-            <option value="industrial-supply">Fornecimento industrial e equipamento de protecção individual (EPI)</option>
+            <option value="industrial-supply">Fornecimento industrial e equipamento de proteção individual (EPI)</option>
             <option value="tools-equipment">Ferramentas e equipamentos</option>
             <option value="diamond-tools">Ferramentas diamantadas</option>
-            <option value="hvac-electrical">Climatização e electricidade</option>
-            <option value="cleaning-facilities">Limpeza e facilities</option>
+            <option value="hvac-eletrical">Climatização e material elétrico</option>
+            <option value="cleaning-facilities">Limpeza e manutenção de instalações</option>
             <option value="services-contractors">Serviços técnicos e empreiteiros</option>
             <option value="measurement-instruments">Instrumentos de medição</option>
             <option value="other">Outra necessidade</option>
@@ -226,8 +252,8 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Olá
 
     <section class="supply-catalogue-section" id="catalogo" aria-labelledby="supply-catalogue-heading">
       <div class="supply-section-heading supply-catalogue-heading">
-        <div><p class="supply-kicker">CATÁLOGO TÉCNICO DE REFERÊNCIAS</p><h2 id="supply-catalogue-heading">Referências e famílias para consulta e cotação.</h2><p class="supply-catalogue-explainer">O índice reúne referências de fabricante e famílias de produto. A inclusão de um artigo não significa existência em stock nem preço confirmado; a especificação exacta e a disponibilidade são validadas em cada consulta.</p></div>
-        <div class="supply-catalogue-count"><strong>{catalogue.items.length}</strong><span>entradas de catálogo</span></div>
+        <div><p class="supply-kicker">CATÁLOGO DE REFERÊNCIAS TÉCNICAS</p><h2 id="supply-catalogue-heading">Referências de fabricante e famílias de fornecimento.</h2><p class="supply-catalogue-explainer">O catálogo reúne referências de fabricante e famílias de fornecimento. A presença de um artigo não confirma stock, preço ou prazo. A referência exata, a especificação e as condições de fornecimento são validadas em cada consulta.</p></div>
+        <div class="supply-catalogue-count"><strong>{publicCatalogueItems.length}</strong><span>entradas de catálogo</span></div>
       </div>
 
       <div class="supply-quote-cart" id="supplyQuoteCart" hidden>
@@ -247,7 +273,7 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Olá
       <div class="supply-catalogue-layout">
         <aside class="supply-filter-rail" aria-label="Filtrar por categoria">
           <p>FILTRAR POR FAMÍLIA</p>
-          <button type="button" class="is-active" data-category-filter="all" aria-pressed="true">Todas as famílias <span>{catalogue.items.length}</span></button>
+          <button type="button" class="is-active" data-category-filter="all" aria-pressed="true">Todas as famílias <span>{publicCatalogueItems.length}</span></button>
           {categories.map((category) => <button type="button" data-category-filter={category.id} aria-pressed="false">{category.name_pt}<span>{category.count}</span></button>)}
           <div class="supply-filter-note"><b>Artigo não listado?</b><span>Indique descrição técnica, quantidade/unidade, local de entrega e prazo.</span><a href="/source-ao/smart-rfq/">Preparar cotação ↗</a></div>
         </aside>
@@ -293,7 +319,7 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Olá
           <div class="supply-document-info"><div><span>PDF · PORTUGUÊS · 2026</span><h3>Ferramentas diamantadas</h3></div><a data-analytics-event="catalogue_open" data-analytics-catalogue="diamond_tools" href="/catalogos/hmatias-ferramentas-diamantadas-2026.pdf" target="_blank" rel="noopener noreferrer">Consultar PDF ↗</a></div>
         </article>
         <article class="supply-document-card">
-          <div class="supply-document-cover supply-document-cover-pdf"><span class="supply-pdf-mark">PDF</span><span>CATÁLOGO DO PARCEIRO ADY-FERRAZ</span><b>EPI<br/> & FARDAMENTO</b><small>PROTECÇÃO · SEGURANÇA · VESTUÁRIO</small></div>
+          <div class="supply-document-cover supply-document-cover-pdf"><span class="supply-pdf-mark">PDF</span><span>CATÁLOGO DO PARCEIRO ADY-FERRAZ</span><b>EPI<br/> & FARDAMENTO</b><small>PROTEÇÃO · SEGURANÇA · VESTUÁRIO</small></div>
           <div class="supply-document-info"><div><span>PDF · EPI</span><h3>EPI e fardamento</h3><a class="supply-document-route" href="/fornecimento-de-epi-e-fardamento/">Ver categorias e requisitos ↗</a></div><a data-analytics-event="catalogue_open" data-analytics-catalogue="ppe_workwear" href="/catalogos/ady-ferraz-catalogo-epi.pdf" target="_blank" rel="noopener noreferrer">Consultar PDF ↗</a></div>
         </article>
       </div>
