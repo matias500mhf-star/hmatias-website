@@ -1,6 +1,6 @@
 ---
 title: "Localised metal roof replacement: intervention criteria"
-description: "A HMATIAS portfolio record documents localised sheet replacement with mechanical fastening and integration with the existing roof system."
+description: "A practical guide to assessing localised metal roof sheet replacement, from survey and specification to delivery and acceptance."
 pubDate: 2026-11-13
 category: "Construction and Maintenance"
 author: "HMATIAS Technical Team"
@@ -14,9 +14,9 @@ language: "en"
 draft: false
 ---
 
-The HMATIAS visual portfolio records a localised metal roof sheet replacement, using mechanical fastening and integration with the existing roof. The public record does not identify the client, location, intervention area, dates, cost or full material specification.
+Localised roof sheet replacement starts with a survey to confirm the cause of the problem, the affected area and the condition of the existing structure. A photograph alone does not confirm whether work was carried out, by whom or to which specification.
 
-This article uses that documented work to explain the points that should be defined for an intervention of this type. It does not add measurements or results that are not present in the record.
+This guide lists the points to define before requesting or approving the work. The scope, materials and acceptance criteria depend on the survey and approved specification.
 
 ## 1. A survey must separate symptoms from causes
 
@@ -48,8 +48,8 @@ On receipt, compare quantity, profile, thickness, length and sheet condition wit
 
 During execution, check alignment, overlaps, fasteners, flashings and integration with the existing roof. Acceptance should follow the scope criteria and applicable technical recommendations.
 
-## What the public record supports
+## Before approving the work
 
-The portfolio documents a localised replacement of roof sheets, with mechanical fastening and integration with the existing roof. It does not support claims about the area, duration, contract value, client or exact location. HMATIAS keeps such details unpublished where they are not authorised or documented.
+Record the survey, specification, included and excluded items, schedule and acceptance criteria. Work and results should only be communicated when the corresponding records and permissions are in place.
 
-**Transparency note:** the cover photograph is illustrative, credited to Mugabi Owen/Unsplash, and does not depict the intervention or form part of HMATIAS' visual record. The intervention record referenced in this article is separate from the image; no contract data or client identity is added.
+**Transparency note:** the cover photograph is illustrative, credited to Mugabi Owen/Unsplash, and does not depict an HMATIAS project or intervention.

@@ -1,6 +1,6 @@
 ---
 title: "Substituição localizada de cobertura metálica: critérios de intervenção"
-description: "Um registo do portefólio HMATIAS documenta a substituição localizada de chapas com fixação mecânica e integração na cobertura existente."
+description: "Guia para avaliar uma substituição localizada de cobertura metálica, desde a vistoria e especificação até à recepção e aceitação."
 pubDate: 2026-11-13
 category: "Obras e manutenção"
 author: "Equipa Técnica HMATIAS"
@@ -14,9 +14,9 @@ language: "pt-AO"
 draft: false
 ---
 
-O arquivo visual da HMATIAS regista uma intervenção de substituição localizada de chapas de cobertura metálica, com fixação mecânica e integração com a cobertura existente. O registo público não identifica cliente, localização, área intervencionada, datas, custo ou especificação completa do material.
+A substituição localizada de chapas de cobertura começa por uma vistoria que confirme a causa do problema, a área afectada e a condição da estrutura existente. Uma fotografia, por si só, não confirma que a intervenção foi realizada, por quem ou sob que especificação.
 
-Este artigo parte desse trabalho documentado para explicar os pontos que devem ser definidos numa intervenção deste tipo. Não acrescenta medições nem resultados que não constem do registo.
+Este guia reúne os pontos a definir antes de solicitar ou aprovar o trabalho. A extensão da intervenção, os materiais e os critérios de aceitação dependem da vistoria e do âmbito aprovado.
 
 ## 1. A vistoria deve separar sintomas de causas
 
@@ -48,8 +48,8 @@ Na recepção, confronte quantidade, perfil, espessura, comprimento e estado das
 
 Durante a execução, verifique alinhamento, sobreposições, fixações, remates e integração com a cobertura existente. A aceitação deve seguir os critérios definidos no escopo e as recomendações técnicas aplicáveis.
 
-## O que o registo público permite afirmar
+## Antes de aprovar a intervenção
 
-O portefólio documenta uma substituição localizada de chapas de cobertura, com fixação mecânica e integração na cobertura existente. Não permite afirmar a área, o prazo, o valor contratual, o cliente ou a localização exacta. A HMATIAS mantém esses dados fora da publicação quando não estão autorizados ou documentados.
+Registe a vistoria, a especificação, os trabalhos incluídos e excluídos, o prazo e os critérios de aceitação. A execução e os resultados só devem ser comunicados quando existirem registos e autorização correspondentes.
 
-**Nota de transparência:** a fotografia de capa é ilustrativa, tem crédito de Mugabi Owen/Unsplash e não representa a intervenção descrita nem integra o registo visual HMATIAS. O registo da intervenção referido no artigo é distinto da imagem; este artigo não acrescenta dados contratuais nem identifica o cliente.
+**Nota de transparência:** a fotografia de capa é ilustrativa, tem crédito de Mugabi Owen/Unsplash e não representa uma obra ou intervenção da HMATIAS.

@@ -18,15 +18,15 @@ export const services: Service[] = [
   },
   {
     number: "02",
-    title: "Facilities e manutenção",
-    description: "Manutenção de instalações · Limpeza · Apoio operacional",
+    title: "Manutenção de instalações",
+    description: "Manutenção · Limpeza · Apoio operacional",
     href: "/facilities/",
     icon: "maintenance"
   },
   {
     number: "03",
-    title: "Fornecimento e procurement",
-    description: "Consulta ao mercado · Materiais · Consumíveis · Equipamentos",
+    title: "Fornecimento de materiais",
+    description: "Materiais · Consumíveis · Equipamentos, conforme especificação",
     href: "/supply/",
     icon: "supply"
   },
