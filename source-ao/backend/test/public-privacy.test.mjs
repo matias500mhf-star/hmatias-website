@@ -28,16 +28,22 @@ function fixture(t){
   const db=new DatabaseSync(':memory:');t.after(()=>db.close());
   db.exec(`
     CREATE TABLE items(id TEXT,name TEXT,category TEXT,specification TEXT,unit TEXT,search_text TEXT,name_pt TEXT,keywords_json TEXT NOT NULL DEFAULT '[]',public_visible INTEGER NOT NULL DEFAULT 0,management_mode TEXT NOT NULL DEFAULT 'seed');
-    CREATE TABLE suppliers(id TEXT,name TEXT,location TEXT,website TEXT,public_status TEXT,last_verified_at TEXT,categories_json TEXT,capabilities_json TEXT,phone TEXT,whatsapp TEXT,email TEXT);
+    CREATE TABLE suppliers(id TEXT,name TEXT,legal_name TEXT,location TEXT,website TEXT,public_status TEXT,last_verified_at TEXT,categories_json TEXT,capabilities_json TEXT,phone TEXT,whatsapp TEXT,email TEXT);
     CREATE TABLE observations(id TEXT,item_id TEXT,supplier_id TEXT,approved_at TEXT,verification_status TEXT,quantity_reported REAL,price_reported REAL,currency TEXT,location TEXT,verified_at TEXT,expires_at TEXT,source_type TEXT);
     CREATE TABLE service_providers(id TEXT,name TEXT,service_category TEXT,specialties_json TEXT,location TEXT,website TEXT,verification_status TEXT,last_verified_at TEXT,search_text TEXT);
-    CREATE TABLE private_sourcing_suppliers(id TEXT PRIMARY KEY,private_contact_encrypted TEXT,contact_hint TEXT);
+    CREATE TABLE private_sourcing_suppliers(
+      id TEXT PRIMARY KEY,name TEXT,country_code TEXT,market_channel TEXT,supplier_role TEXT,location TEXT,website TEXT,
+      capabilities_json TEXT,brands_json TEXT,quality_status TEXT,quality_evidence_json TEXT,availability_status TEXT,
+      private_contact_encrypted TEXT,contact_hint TEXT,internal_notes TEXT,last_verified_at TEXT,created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+      updated_at TEXT DEFAULT CURRENT_TIMESTAMP
+    );
+    CREATE TABLE search_candidates(id TEXT PRIMARY KEY,phone TEXT,whatsapp TEXT,email TEXT,private_contact_encrypted TEXT);
   `);
   const now=new Date().toISOString(),future=new Date(Date.now()+3600000).toISOString();
   db.prepare('INSERT INTO items(id,name,category,specification,unit,search_text,public_visible) VALUES (?,?,?,?,?,?,?)').run('item-packaging-strapping','PP strapping','industrial-supply','9 mm','roll','cinta pp 9mm',1);
   db.prepare('INSERT INTO items(id,name,category,specification,unit,search_text,public_visible) VALUES (?,?,?,?,?,?,?)').run('item-unknown','PP strapping 12 mm','industrial-supply','12 mm','roll','cinta pp 12mm',1);
   db.prepare('INSERT INTO items(id,name,category,specification,unit,search_text,public_visible) VALUES (?,?,?,?,?,?,?)').run('item-private','Disco diamantado 115 mm — rascunho','diamond-tools','115 mm','un','disco diamantado 115mm synvor',0);
-  for(const id of ['private-supplier-1','private-supplier-2']) db.prepare('INSERT INTO suppliers VALUES (?,?,?,?,?,?,?,?,?,?,?)').run(id,secretName,'Luanda',secretUrl,'source_checked',now,'["industrial-supply"]','["polypropylene packaging"]','123456789','123456789',secretEmail);
+  for(const id of ['private-supplier-1','private-supplier-2']) db.prepare('INSERT INTO suppliers(id,name,legal_name,location,website,public_status,last_verified_at,categories_json,capabilities_json,phone,whatsapp,email) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)').run(id,secretName,null,'Luanda',secretUrl,'source_checked',now,'["industrial-supply"]','["polypropylene packaging"]','123456789','123456789',secretEmail);
   db.prepare('INSERT INTO observations VALUES (?,?,?,?,?,?,?,?,?,?,?,?)').run('private-observation','item-packaging-strapping','private-supplier-1',now,'in_stock_confirmed',15,123456789,'AOA','Luanda',now,future,'direct_supplier_confirmation');
   for(const id of ['private-service-1','private-service-2']) db.prepare('INSERT INTO service_providers VALUES (?,?,?,?,?,?,?,?,?)').run(id,secretName,'hvac','["AVAC"]','Luanda',secretUrl,'supplier_confirmed',now,'manutencao avac');
   return {
@@ -106,6 +112,37 @@ test('public procurement remains anonymous even with an admin header; the protec
   assert.equal(data.mission.exact_matches[0].supplier.email,secretEmail);
   assert.equal(data.mission.exact_matches[0].price.amount,123456789);
   assert.equal(data.mission.supplier_candidates[0].name,secretName);
+});
+
+test('admin migration encrypts legacy contacts and clears supplier plaintext columns',async t=>{
+  const env=fixture(t);
+  const response=await router.fetch(new Request('https://source.example/api/admin/sourcing-suppliers/migrate-legacy-contacts',{
+    method:'POST',
+    headers:{authorization:'Bearer '+env.ADMIN_API_TOKEN,'content-type':'application/json'},
+    body:JSON.stringify({suppliers:[{
+      id:'private-supplier-3',name:'Imported supplier',location:'Luanda',
+      phone:'244900000003',whatsapp:'244900000003',email:'imported@example.invalid',
+      capabilities:['industrial packaging']
+    }]})
+  }),env);
+  assert.equal(response.status,200);
+  const result=await response.json();
+  assert.equal(result.ok,true);
+  assert.equal(result.remaining_legacy_contacts,0);
+  assert.equal(result.imported_private_suppliers,3);
+  const legacy=env.__testDb.prepare('SELECT phone,whatsapp,email FROM suppliers WHERE id=?').get('private-supplier-1');
+  assert.deepEqual(legacy,{phone:null,whatsapp:null,email:null});
+  const privateContact=await router.fetch(new Request('https://source.example/api/admin/sourcing-suppliers/private-supplier-1/contact',{
+    headers:{authorization:'Bearer '+env.ADMIN_API_TOKEN}
+  }),env);
+  assert.equal(privateContact.status,200);
+  const contact=(await privateContact.json()).supplier.contact;
+  assert.equal(contact.email,secretEmail);
+  assert.equal(contact.phone,'123456789');
+  const publicResponse=await router.fetch(new Request('https://source.example/api/search?q=cinta%20PP%209mm'),env);
+  assertPublic(await publicResponse.json());
+  const unauthorized=await router.fetch(new Request('https://source.example/api/admin/sourcing-suppliers/migrate-legacy-contacts',{method:'POST'}),env);
+  assert.equal(unauthorized.status,401);
 });
 
 test('public static build and offline search require only catalogue, opportunity and verification policy data',async t=>{
