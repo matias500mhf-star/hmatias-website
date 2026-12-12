@@ -32,13 +32,13 @@ O âmbito deve indicar o que está incluído e o que fica fora da intervenção.
 
 ## 3. Especifique as chapas e fixações
 
-A especificação deve identificar material, perfil, espessura, revestimento, comprimento, largura útil, acabamento e cor quando relevante. Para fixações, indique tipo, comprimento, protecção contra corrosão, anilha e vedante compatíveis.
+A especificação deve identificar material, perfil, espessura, revestimento, comprimento, largura útil, acabamento e cor quando relevante. Para fixações, indique tipo, comprimento, proteção contra corrosão, anilha e vedante compatíveis.
 
 A escolha deve considerar a estrutura existente e as recomendações do fabricante. Não se deve substituir uma referência por outra apenas porque a aparência é semelhante.
 
 ## 4. Planeie acesso e segurança
 
-Avalie trabalho em altura, acessos, protecção colectiva, pontos de ancoragem, circulação de pessoas e condições meteorológicas. Defina a sequência de isolamento da área e as condições para interromper a actividade.
+Avalie trabalho em altura, acessos, proteção coletiva, pontos de ancoragem, circulação de pessoas e condições meteorológicas. Defina a sequência de isolamento da área e as condições para interromper a atividade.
 
 O plano de execução deve identificar responsabilidades, meios de acesso e verificação antes de iniciar a desmontagem.
 
