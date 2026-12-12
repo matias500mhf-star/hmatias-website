@@ -92,6 +92,37 @@ test.describe("HMATIAS company and platform pages", () => {
       .toHaveAttribute("href", "/privacidade/");
   });
 
+  test("construction and facilities service pages route to the shared contact form", async ({ page }) => {
+    const cases = [
+      { route: "/construcao/", href: "/contacto/?service=construction&request=project", label: "Pedir avaliação comercial" },
+      { route: "/facilities/", href: "/contacto/?service=facilities&request=maintenance", label: "Pedir avaliação de manutenção" },
+      { route: "/en/construction/", href: "/en/contact/?service=construction&request=project", label: "Request a commercial assessment" },
+      { route: "/en/facilities/", href: "/en/contact/?service=facilities&request=maintenance", label: "Request a maintenance assessment" },
+    ];
+    for (const item of cases) {
+      await page.goto(item.route);
+      const link = page.getByRole("link", { name: item.label });
+      await expect(link).toHaveAttribute("href", item.href);
+    }
+  });
+
+  test("specialist service pages route to the shared contact form", async ({ page }) => {
+    const cases = [
+      { route: "/coberturas-industriais/", href: "/contacto/?service=construction&request=project" },
+      { route: "/limpeza-pos-obra/", href: "/contacto/?service=facilities&request=maintenance" },
+      { route: "/fornecimento-de-epi-e-fardamento/", href: "/contacto/?service=supply&request=supply" },
+      { route: "/remodelacao-de-escritorios/", href: "/contacto/?service=construction&request=project" },
+      { route: "/en/industrial-roofing/", href: "/en/contact/?service=construction&request=project" },
+      { route: "/en/post-construction-cleaning/", href: "/en/contact/?service=facilities&request=maintenance" },
+      { route: "/en/ppe-workwear/", href: "/en/contact/?service=supply&request=supply" },
+      { route: "/en/office-remodelling/", href: "/en/contact/?service=construction&request=project" },
+    ];
+    for (const item of cases) {
+      await page.goto(item.route);
+      await expect(page.getByRole("link", { name: /Preencher formulário de contacto|Use the contact form/ })).toHaveAttribute("href", item.href);
+    }
+  });
+
   test("contact form preselects construction, facilities and supply requests in both languages", async ({ page }) => {
     const cases = [
       { route: "/contacto/?service=construction&request=project", service: "Construção civil e remodelação", placeholder: /Descreva a obra/ },
