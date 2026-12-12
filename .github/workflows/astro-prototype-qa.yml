@@ -43,7 +43,7 @@ jobs:
     timeout-minutes: 45
     # Use the stable Cloudflare Pages branch-preview hostname for canonical/hreflang checks.
     env:
-      ASTRO_PREVIEW_SITE_URL: https://pr-316.hmatias-pr316-preview.pages.dev
+      ASTRO_PREVIEW_SITE_URL: https://pr-327.hmatias-pr316-preview.pages.dev
       PUBLIC_INDEXING_ENABLED: "false"
       PUBLIC_ANALYTICS_ENABLED: "false"
     defaults:
@@ -138,7 +138,7 @@ jobs:
       CLOUDFLARE_PAGES_API_TOKEN: ${{ secrets.CLOUDFLARE_PAGES_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: 080c9eefe0c4dd70619fa213756e69ca
       CF_PAGES_PROJECT: hmatias-pr316-preview
-      CF_PAGES_BRANCH: pr-316
+      CF_PAGES_BRANCH: pr-327
     steps:
       - name: Check Cloudflare credentials
         id: credentials
@@ -215,4 +215,4 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_PAGES_API_TOKEN }}
           accountId: 080c9eefe0c4dd70619fa213756e69ca
-          command: pages deploy ./cloudflare-pages-dist --project-name=hmatias-pr316-preview --branch=pr-316
+          command: pages deploy ./cloudflare-pages-dist --project-name=hmatias-pr316-preview --branch=pr-327
