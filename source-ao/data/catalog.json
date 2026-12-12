@@ -4064,7 +4064,7 @@
     {
       "id": "hvac-electrical",
       "name_en": "HVAC & electrical",
-      "name_pt": "Climatização e elétrica",
+      "name_pt": "Climatização e material elétrico",
       "aliases": [
         "air conditioner",
         "ar condicionado",
@@ -4113,7 +4113,7 @@
     {
       "id": "cleaning-facilities",
       "name_en": "Cleaning & facilities",
-      "name_pt": "Limpeza e facilities",
+      "name_pt": "Limpeza e manutenção de instalações",
       "aliases": [
         "cleaning",
         "limpeza",
@@ -4130,7 +4130,7 @@
     {
       "id": "services-contractors",
       "name_en": "Services & contractors",
-      "name_pt": "Serviços e empreiteiros",
+      "name_pt": "Serviços técnicos e empreiteiros",
       "aliases": [
         "service",
         "serviço",
@@ -4150,7 +4150,7 @@
     {
       "id": "industrial-supply",
       "name_en": "Industrial supply",
-      "name_pt": "Fornecimento industrial",
+      "name_pt": "Fornecimento industrial, EPI e consumíveis",
       "aliases": [
         "industrial",
         "valve",
