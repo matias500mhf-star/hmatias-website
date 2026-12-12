@@ -58,11 +58,11 @@ for (const homepage of homepageRoutes) {
     await expect(page.locator("#partner-section-heading")).toContainText(homepage.language === "en" ? "Suppliers and specialist" : "Fornecedores e colaboradores");
     await expect(page.locator(".partner-section")).not.toContainText(/AfriNex Technologies|NEXORA/i);
     const hero = page.locator(".hero");
-    await expect(hero.locator("h1")).toContainText(homepage.language === "en" ? "Civil construction, maintenance and procurement" : "Construção civil, manutenção e procurement");
+    await expect(hero.locator("h1")).toContainText(homepage.language === "en" ? "Civil construction, maintenance and procurement" : "Construção civil, manutenção e fornecimento técnico");
     const heroExplore = hero.locator(".hero-actions .button");
-    await expect(heroExplore).toContainText(homepage.language === "en" ? "Request a commercial proposal" : "Solicitar proposta comercial");
+    await expect(heroExplore).toContainText(homepage.language === "en" ? "Request a commercial assessment" : "Pedir avaliação comercial");
     await expect(heroExplore).toHaveAttribute("href", homepage.language === "en" ? "#contact" : "#contacto");
-    await expect(hero.locator(".hero-actions .text-link")).toContainText(homepage.language === "en" ? "Review our service areas" : "Consultar áreas de serviço");
+    await expect(hero.locator(".hero-actions .text-link")).toContainText(homepage.language === "en" ? "Review our service areas" : "Ver áreas de serviço");
     await expect(hero.locator(".hero-actions .text-link")).toHaveAttribute("href", homepage.language === "en" ? "#services" : "#servicos");
     const serviceSection = page.locator(homepage.language === "en" ? "#services" : "#servicos");
     const workSection = page.locator(homepage.language === "en" ? "#projects" : "#projetos");
