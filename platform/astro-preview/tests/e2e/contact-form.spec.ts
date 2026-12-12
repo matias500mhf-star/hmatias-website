@@ -77,5 +77,51 @@ test.describe("HMATIAS general contact intake", () => {
     await expect(page.locator("#contactForm")).toBeVisible();
     await expect(page.locator(".header-cta")).toHaveAttribute("href", "#contact");
   });
+  test("homepage reveals structured supply fields only for technical supply requests", async ({ page }) => {
+    const languages = [
+      {
+        route: "/",
+        service: "Aquisição e fornecimento técnico",
+        otherService: "Construção civil e remodelação"
+      },
+      {
+        route: "/en/",
+        service: "Technical procurement and supply",
+        otherService: "Civil construction and remodelling"
+      }
+    ];
+
+    for (const entry of languages) {
+      await page.goto(entry.route);
+      const form = page.locator("#contactForm");
+      const supplyFields = form.locator("[data-hm-supply-fields]");
+      const item = form.locator("#hm-contact-supply-item");
+      const quantity = form.locator("#hm-contact-supply-quantity");
+      const unit = form.locator("#hm-contact-supply-unit");
+      const specification = form.locator("#hm-contact-supply-specification");
+
+      await expect(supplyFields).toBeHidden();
+      await expect(item).toBeDisabled();
+
+      await form.locator("#hm-contact-service").selectOption({ label: entry.service });
+      await expect(supplyFields).toBeVisible();
+      await expect(item).toBeRequired();
+      await expect(quantity).toBeRequired();
+      await expect(unit).toBeRequired();
+      await expect(specification).toBeRequired();
+      await expect(item).toBeEnabled();
+
+      await item.fill("Perfil tubular de aço");
+      await form.locator("#hm-contact-supply-reference").fill("S235JR · 40 × 40 mm");
+      await quantity.fill("120");
+      await unit.selectOption("unidade");
+      await specification.fill("Aço estrutural S235JR, secção 40 × 40 mm.");
+
+      await form.locator("#hm-contact-service").selectOption({ label: entry.otherService });
+      await expect(supplyFields).toBeHidden();
+      await expect(item).toBeDisabled();
+    }
+  });
+
 
 });
