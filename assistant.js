@@ -20,7 +20,7 @@
   let english = (document.documentElement.lang || "").toLowerCase().startsWith("en") || path.startsWith("/en/");
   const API = "https://api.comercialhmatiasps.com/api/ai";
   const KB_SRC = "/source-ao-assistant-knowledge.js?v=20261212-sourceao2";
-  window.SOURCE_AO_ASSISTANT_VERSION = "20261206-sourceao1";
+  window.SOURCE_AO_ASSISTANT_VERSION = "20261212-sourceao2";
   const WHATSAPP = "https://wa.me/244948806673";
   let knowledgePromise = null;
 
@@ -39,7 +39,7 @@
     links: [["Smart RFQ", "/en/source-ao/smart-rfq/"], ["Opportunity Radar", "/en/source-ao/radar/"], ["WhatsApp", WHATSAPP]]
   } : {
     label: "Assistente SOURCE AO",
-    subtitle: "Sourcing, evidência e orientação para cotações.",
+    subtitle: "Pesquisa de fornecedores, evidências e orientação para pedidos de cotação.",
     close: "Fechar assistente",
     message: "Mensagem",
     placeholder: "Pergunte sobre uma necessidade de fornecimento…",
@@ -115,7 +115,7 @@
     if (/\b(stock|disponibilidade|available|availability|preco|price|cost|custo|prazo|lead time|entrega|delivery)\b/.test(text)) {
       return en
         ? "A public reference or supplier match does not confirm current stock, price or delivery. SOURCE AO separates the evidence states: discovered, source checked, supplier confirmed and in-stock confirmed. A commercial proposal requires current confirmation. You can submit the exact specification through the Smart RFQ."
-        : "Uma referência pública ou correspondência de fornecedor não confirma stock, preço ou entrega actuais. O SOURCE AO distingue os estados de evidência: descoberto, fonte verificada, fornecedor confirmado e stock confirmado. Uma proposta comercial exige confirmação actual. Pode enviar a especificação exacta pelo Smart RFQ.";
+        : "Uma referência pública ou correspondência de fornecedor não confirma disponibilidade, preço ou prazo de entrega atuais. O SOURCE AO distingue os estados de evidência: referência identificada, fonte verificada, fornecedor confirmado e disponibilidade confirmada. Uma proposta comercial exige confirmação atual. Pode enviar a especificação exata pelo Smart RFQ.";
     }
     if (/\b(rfq|cotacao|cotacao|orcamento|quote|quotation|pedido de compra|purchase request)\b/.test(text)) {
       return en
@@ -125,7 +125,7 @@
     if (/\b(radar|oportunidade|oportunidades|opportunity|opportunities|concurso|tender|rfp)\b/.test(text)) {
       return en
         ? "The SOURCE AO Opportunity Radar presents public opportunities that have passed the applicable publication review. Check the source, deadline and current status on the opportunity page. Open: " + pages.radar
-        : "O Radar de Oportunidades SOURCE AO apresenta oportunidades públicas que passaram pela revisão aplicável à publicação. Verifique a fonte, o prazo e o estado actual na página da oportunidade. Abrir: " + pages.radar;
+        : "O Radar de Oportunidades SOURCE AO apresenta oportunidades públicas que passaram pela revisão aplicável à publicação. Verifique a fonte, o prazo e o estado atual na página da oportunidade. Abrir: " + pages.radar;
     }
     if (/\b(quero ser fornecedor|quero ser parceiro|candidatura a parceiro|candidatura de fornecedor|tornar-me parceiro|become a supplier|become a partner|partner application|register as a supplier)\b/.test(text)) {
       return en
@@ -139,7 +139,7 @@
         : String(source.positioningPt || "") + " " + String(source.searchTruthPt || "") + " " + String(source.commercialFlowPt || "");
       return en
         ? "SOURCE AO structures buying requirements, identifies public market references, supports supplier verification and prepares requests for commercial review. Angola is the main market; regional sourcing may include Namibia and South Africa."
-        : "O SOURCE AO estrutura necessidades de compra, identifica referências públicas, apoia a verificação de fornecedores e prepara pedidos para avaliação comercial. Angola é o mercado principal; o sourcing regional pode incluir Namíbia e África do Sul.";
+        : "O SOURCE AO estrutura necessidades de compra, identifica referências públicas, apoia a verificação de fornecedores e prepara pedidos para avaliação comercial. Angola é o mercado principal; a pesquisa regional de fornecedores pode abranger a Namíbia e a África do Sul.";
     }
     if (/\b(construcao|construction|facilities|manutencao|maintenance|limpeza|cleaning|business services|servicos empresariais|karta|wallet|obras|projects in development)\b/.test(text)) {
       return copy.outsideScope;
