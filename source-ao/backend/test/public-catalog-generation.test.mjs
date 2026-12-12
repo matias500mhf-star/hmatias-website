@@ -43,8 +43,9 @@ test("public catalogue is an allowlisted projection and excludes the restricted 
   const output = buildPublicCatalog(master);
   assert.equal(output.items.length, 1);
   assert.equal(output.items[0].id, "item-public");
+  assert.match(output.items[0].specification_pt, /classe ou norma aplicável|quantidade/i);
   assert.deepEqual(Object.keys(output.items[0]), [
-    "id", "name", "aliases", "category", "subcategory", "specification", "keywords", "name_pt"
+    "id", "name", "aliases", "category", "subcategory", "specification", "keywords", "name_pt", "specification_pt"
   ]);
   assert.deepEqual(output.taxonomy, [{...taxonomy[0], aliases:["cement", "cimento"]}]);
   assert.match(output.public_rule, /Supplier identities, sourcing channels, prices, stock, availability and internal commercial data are not included/i);
@@ -70,6 +71,9 @@ test("public catalogue removes supplier identities and sourcing details from pub
   const output = JSON.stringify(buildPublicCatalog(master));
   assert.equal(/SYNVOR|ADY-FERRAZ|ADY FERRAZ|D Wood|Evolution Safety|Miliart|Kent Offshore|Fransga|MATEANA|Premier Yangue|Vizers Consultores|NovaEra Tech Solutions|Telewise/i.test(output), false);
   assert.match(output, /Carbodiam/);
+  const publicDiamond = JSON.parse(output).items[0];
+  assert.match(publicDiamond.specification_pt, /material a trabalhar|diâmetro/i);
+  assert.equal(/SYNVOR|ADY-FERRAZ|ADY FERRAZ|D Wood|Evolution Safety|Miliart|Kent Offshore|Fransga|MATEANA|Premier Yangue|Vizers Consultores|NovaEra Tech Solutions|Telewise/i.test(publicDiamond.specification_pt), false);
   assert.match(output, /The product range includes/);
 });
 
