@@ -50,5 +50,12 @@ test.describe("HMATIAS general contact intake", () => {
     await cta.click();
     await expect(page).toHaveURL(/\/contacto\/\?service=business/);
     await expect(page.locator("#hm-contact-service")).toHaveValue("Serviços empresariais");
+
+    await page.goto("/en/business-services/");
+    const englishCta = page.getByRole("link", { name: "Request an assessment" });
+    await expect(englishCta).toHaveAttribute("href", "/en/contact/?service=business");
+    await englishCta.click();
+    await expect(page).toHaveURL(/\\/en\\/contact\\/\\?service=business/);
+    await expect(page.locator("#hm-contact-service")).toHaveValue("Business support services");
   });
 });
