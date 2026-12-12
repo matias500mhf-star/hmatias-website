@@ -121,7 +121,7 @@ async function getRun(env,runId){
 }
 
 async function getSupplier(env,supplierId){
-  return env.SOURCE_AO_DB.prepare('SELECT * FROM suppliers WHERE id=?').bind(supplierId).first();
+  return env.SOURCE_AO_DB.prepare('SELECT s.id,s.name,s.location,s.website,s.categories_json,s.capabilities_json,p.private_contact_encrypted FROM suppliers s LEFT JOIN private_sourcing_suppliers p ON p.id=s.id WHERE s.id=?').bind(supplierId).first();
 }
 
 async function refreshCandidateCount(env,runId){
@@ -139,6 +139,7 @@ async function upsertDiscoveredCandidate(env,run,supplier,sourceUrl,evidenceText
     source_type:'supplier_website',
     location:supplier.location,
     website:supplier.website||null,
+    private_contact_encrypted:supplier.private_contact_encrypted||null,
     matched_variant:run.query,
     evidence_text:evidenceText
   };
@@ -147,17 +148,18 @@ async function upsertDiscoveredCandidate(env,run,supplier,sourceUrl,evidenceText
   await env.SOURCE_AO_DB.prepare(`
     INSERT INTO search_candidates(
       id,search_run_id,supplier_name,normalized_supplier_name,source_url,source_type,location,
-      website,matched_variant,evidence_text,relevance_score
-    ) VALUES(?,?,?,?,?,?,?,?,?,?,?)
+      website,matched_variant,evidence_text,relevance_score,private_contact_encrypted
+    ) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)
     ON CONFLICT(search_run_id,source_url,normalized_supplier_name)
     DO UPDATE SET
       phone=NULL,whatsapp=NULL,email=NULL,
+      private_contact_encrypted=COALESCE(excluded.private_contact_encrypted,search_candidates.private_contact_encrypted),
       website=coalesce(excluded.website,search_candidates.website),
       evidence_text=excluded.evidence_text,
       relevance_score=max(search_candidates.relevance_score,excluded.relevance_score)
   `).bind(
     id,run.id,candidate.supplier_name,candidate.normalized_supplier_name,candidate.source_url,candidate.source_type,
-    candidate.location,candidate.website,candidate.matched_variant,candidate.evidence_text,score
+    candidate.location,candidate.website,candidate.matched_variant,candidate.evidence_text,score,candidate.private_contact_encrypted
   ).run();
 }
 
