@@ -60,7 +60,7 @@
       "treatment": "preview_route_pending_redirect_approval",
       "in_legacy_sitemap": true,
       "preserve_until_approved": true,
-      "notes": "Página Supply recriada em PT; manter disclosure de sourcing sob consulta."
+      "notes": "Página Supply recriada com catálogo técnico e pedidos por especificação. Disponibilidade, origem, preço, prazo e logística são confirmados por pedido; manter a URL oficial até revisão de Search Console, backlinks e aprovação."
     },
     {
       "source_url": "/supply-en.html",
@@ -68,7 +68,7 @@
       "treatment": "preview_route_pending_redirect_approval",
       "in_legacy_sitemap": true,
       "preserve_until_approved": true,
-      "notes": "Página Supply recriada em EN; manter disclosure de sourcing sob consulta."
+      "notes": "English Supply page rebuilt with technical catalogue and specification-led requests. Availability, origin, price, delivery time and logistics are confirmed per request; retain the official URL until Search Console, backlinks and migration approval are reviewed."
     },
     {
       "source_url": "/rfq.html",
@@ -140,7 +140,7 @@
       "treatment": "preview_route_pending_redirect_approval",
       "in_legacy_sitemap": true,
       "preserve_until_approved": true,
-      "notes": "A página KARTA foi retirada do website institucional e a rota de preview encaminha para SOURCE AO. Manter o URL oficial legado até rever Search Console, backlinks e aprovar expressamente a migração."
+      "notes": "Página KARTA retirada da navegação institucional. A URL antiga permanece em compatibilidade noindex, com canonical para SOURCE AO; eventual 301 depende da revisão de Search Console, backlinks e aprovação."
     },
     {
       "source_url": "/karta-en.html",
@@ -148,7 +148,7 @@
       "treatment": "preview_route_pending_redirect_approval",
       "in_legacy_sitemap": true,
       "preserve_until_approved": true,
-      "notes": "A página KARTA em inglês foi retirada do website institucional e a rota de preview encaminha para SOURCE AO. Manter o URL oficial legado até rever Search Console, backlinks e aprovar expressamente a migração."
+      "notes": "KARTA page removed from institutional navigation. The legacy URL remains as a noindex compatibility page with canonical to SOURCE AO; any 301 depends on Search Console, backlink review and approval."
     },
     {
       "source_url": "/servicos-administrativos.html",
@@ -156,7 +156,7 @@
       "treatment": "preview_route_with_official_intake",
       "in_legacy_sitemap": true,
       "preserve_until_approved": true,
-      "notes": "Conteúdo Business Services recriado; formulário de pedido continua no publisher oficial."
+      "notes": "Conteúdo Business Services recriado; a nova página inclui formulário local de contacto com serviço pré-selecionado. O publisher oficial mantém a URL antiga até revisão de Search Console, backlinks e aprovação."
     },
     {
       "source_url": "/business-services.html",
@@ -164,7 +164,7 @@
       "treatment": "preview_route_with_official_intake",
       "in_legacy_sitemap": true,
       "preserve_until_approved": true,
-      "notes": "Conteúdo Business Services EN recriado; intake continua no publisher oficial."
+      "notes": "Business Services content rebuilt; the new page includes a local contact form with the service preselected. The official publisher retains the legacy URL until Search Console, backlink review and approval."
     },
     {
       "source_url": "/agendamento.html",
@@ -276,7 +276,7 @@
       "treatment": "preview_route_pending_project_status_validation",
       "in_legacy_sitemap": true,
       "preserve_until_approved": true,
-      "notes": "Projeto recriado no preview com estudo preliminar, duas plantas e ressalvas técnicas; a URL oficial mantém-se sem redirect até aprovação da migração."
+      "notes": "Projeto atualizado para o terreno de 1.200 m² (40 × 30 m). A implantação e as áreas construídas estão em revisão; não são apresentadas plantas antigas como desenhos definitivos."
     },
     {
       "source_url": "/integrated-yard.html",
@@ -284,7 +284,7 @@
       "treatment": "preview_route_pending_project_status_validation",
       "in_legacy_sitemap": true,
       "preserve_until_approved": true,
-      "notes": "Projeto recriado no preview com estudo preliminar, duas plantas e ressalvas técnicas; a URL oficial mantém-se sem redirect até aprovação da migração."
+      "notes": "Project updated to the 1,200 m² (40 × 30 m) site. Layout and built areas remain under review; previous plans are not presented as final construction drawings."
     },
     {
       "source_url": "/hmatias-clean.html",
@@ -348,7 +348,7 @@
       "treatment": "preserve_official",
       "in_legacy_sitemap": false,
       "preserve_until_approved": true,
-      "notes": "Candidatura de parceiros ligada a partir do website oficial e marcada noindex; o formulário Astro existe, mas permanece desactivado sem API de staging. Preservar a rota oficial até validar a migração 0027, CORS, consentimento e submissão no staging."
+      "notes": "Candidatura de parceiros ligada a partir do website oficial e marcada noindex; o formulário Astro existe, mas permanece desativado sem API de staging. Preservar a rota oficial até validar a migração 0027, CORS, consentimento e submissão no staging."
     },
     {
       "source_url": "/404.html",
