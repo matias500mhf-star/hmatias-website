@@ -8,6 +8,7 @@ import vm from 'node:vm';
 import router from '../src/router.js';
 import core from '../src/index.js';
 import {copyPublicData,PUBLIC_DATA_FILES} from '../scripts/public-data.mjs';
+import {encryptPrivateText} from '../src/sourcing.js';
 
 const secretName='PRIVATE_SUPPLIER_SENTINEL';
 const secretUrl='https://private-supplier.example';
@@ -30,6 +31,7 @@ function fixture(t){
     CREATE TABLE suppliers(id TEXT,name TEXT,location TEXT,website TEXT,public_status TEXT,last_verified_at TEXT,categories_json TEXT,capabilities_json TEXT,phone TEXT,whatsapp TEXT,email TEXT);
     CREATE TABLE observations(id TEXT,item_id TEXT,supplier_id TEXT,approved_at TEXT,verification_status TEXT,quantity_reported REAL,price_reported REAL,currency TEXT,location TEXT,verified_at TEXT,expires_at TEXT,source_type TEXT);
     CREATE TABLE service_providers(id TEXT,name TEXT,service_category TEXT,specialties_json TEXT,location TEXT,website TEXT,verification_status TEXT,last_verified_at TEXT,search_text TEXT);
+    CREATE TABLE private_sourcing_suppliers(id TEXT PRIMARY KEY,private_contact_encrypted TEXT,contact_hint TEXT);
   `);
   const now=new Date().toISOString(),future=new Date(Date.now()+3600000).toISOString();
   db.prepare('INSERT INTO items(id,name,category,specification,unit,search_text,public_visible) VALUES (?,?,?,?,?,?,?)').run('item-packaging-strapping','PP strapping','industrial-supply','9 mm','roll','cinta pp 9mm',1);
@@ -39,16 +41,19 @@ function fixture(t){
   db.prepare('INSERT INTO observations VALUES (?,?,?,?,?,?,?,?,?,?,?,?)').run('private-observation','item-packaging-strapping','private-supplier-1',now,'in_stock_confirmed',15,123456789,'AOA','Luanda',now,future,'direct_supplier_confirmation');
   for(const id of ['private-service-1','private-service-2']) db.prepare('INSERT INTO service_providers VALUES (?,?,?,?,?,?,?,?,?)').run(id,secretName,'hvac','["AVAC"]','Luanda',secretUrl,'supplier_confirmed',now,'manutencao avac');
   return {
-    SOURCE_AO_ENV:'test',ADMIN_API_TOKEN:'test-admin-token',
+    SOURCE_AO_ENV:'test',ADMIN_API_TOKEN:'test-admin-token',PII_ENCRYPTION_KEY:'test-only-pii-key',
     SOURCE_AO_DB:{
       prepare(sql){
         const stmt=db.prepare(sql);
         return {bind(...args){
-          return {all:async()=>({results:stmt.all(...args)}),first:async()=>stmt.get(...args)};
+          return {all:async()=>({results:stmt.all(...args)}),first:async()=>stmt.get(...args),run:async()=>stmt.run(...args)};
         }};
-      }
+      },
+      async batch(statements){for(const statement of statements)await statement.run();return [];}
     }
   };
+  env.__testDb=db;
+  return env;
 }
 
 test('current and legacy search routes conceal supplier identity and cost, preserving availability and dates',async t=>{
@@ -80,8 +85,11 @@ test('unconfirmed products do not disclose a supplier shortlist; service matches
   assert.equal(services.results[0].category,'hvac');assert.equal(services.results[0].status,'source_checked');
 });
 
-test('public procurement remains anonymous even with an admin header; the protected route retains operational detail',async t=>{
-  const env=fixture(t);const query='?q=cinta%20PP%209mm&location=Luanda&quantity=2';
+test('public procurement remains anonymous even with an admin header; the protected route decrypts contacts only for admins',async t=>{
+  const env=fixture(t);
+  const encrypted=await encryptPrivateText(JSON.stringify({email:secretEmail,phone:'123456789',whatsapp:'123456789'}),env.PII_ENCRYPTION_KEY);
+  env.__testDb.prepare('INSERT INTO private_sourcing_suppliers(id,private_contact_encrypted,contact_hint) VALUES (?,?,?)')
+    .run('private-supplier-1',encrypted,'private contact');const query='?q=cinta%20PP%209mm&location=Luanda&quantity=2';
   for(const headers of [{},{authorization:'Bearer '+env.ADMIN_API_TOKEN}]){
     const response=await router.fetch(new Request('https://source.example/api/procurement-mission'+query,{headers}),env);
     assert.equal(response.status,200);const data=await response.json();assertPublic(data);
