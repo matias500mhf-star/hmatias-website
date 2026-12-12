@@ -52,6 +52,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           ref: ${{ github.sha }}
+          fetch-depth: 0
           persist-credentials: false
 
       - name: Setup Node 22
@@ -156,16 +157,6 @@ jobs:
       - name: Apply D1 migrations
         run: npx wrangler d1 migrations apply source-ao-staging --remote --config wrangler.staging.runtime.jsonc
 
-      - name: Seed curated Source AO search index
-        shell: bash
-        run: |
-          set -euo pipefail
-          seed_file="$RUNNER_TEMP/source-ao-curated-seed.sql"
-          node scripts/export-seed-sql.mjs > "$seed_file"
-          test -s "$seed_file"
-          npx wrangler d1 execute source-ao-staging --remote --file="$seed_file" --config wrangler.staging.runtime.jsonc
-          rm -f "$seed_file"
-
       - name: Prove private D1 export path
         shell: bash
         run: |
@@ -214,6 +205,47 @@ jobs:
           set -euo pipefail
           npx wrangler deploy --config wrangler.staging.runtime.jsonc
           echo "SOURCE_AO_VALIDATION_DEPLOYED=true" >> "$GITHUB_ENV"
+
+      - name: Encrypt and migrate legacy supplier contacts before seeding
+        shell: bash
+        env:
+          SOURCE_AO_LEGACY_SUPPLIER_REF: 2de50ecc5d02cce4d5f600ab59813431bda04a18
+        run: |
+          set -euo pipefail
+          legacy_file="$RUNNER_TEMP/source-ao-private-supplier-contacts.json"
+          response_file="$RUNNER_TEMP/source-ao-private-supplier-migration-response.json"
+          node scripts/export-private-supplier-contacts.mjs "$SOURCE_AO_LEGACY_SUPPLIER_REF" "$legacy_file"
+          code="$(curl -sS --max-time 30 -o "$response_file" -w '%{http_code}' \
+            -X POST \
+            -H "accept: application/json" \
+            -H "content-type: application/json" \
+            -H "authorization: Bearer $SOURCE_AO_PILOT_TOKEN" \
+            --data-binary "@$legacy_file" \
+            "$SOURCE_AO_API_BASE/api/admin/sourcing-suppliers/migrate-legacy-contacts" || true)"
+          if [ "$code" != "200" ]; then
+            echo "::error title=Private supplier migration failed::The encrypted supplier migration returned HTTP $code."
+            rm -f "$legacy_file" "$response_file"
+            exit 1
+          fi
+          node --input-type=module - "$response_file" <<'NODE'
+          import {readFileSync} from 'node:fs';
+          const result=JSON.parse(readFileSync(process.argv[2],'utf8'));
+          if(result?.ok!==true||result?.confidential!==true||Number(result.remaining_legacy_contacts)!==0){
+            throw new Error('Private supplier contact migration did not confirm a clean result.');
+          }
+          console.log('Private supplier contacts encrypted and legacy plaintext columns cleared. Imported private suppliers: '+Number(result.imported_private_suppliers||0)+'.');
+          NODE
+          rm -f "$legacy_file" "$response_file"
+
+      - name: Seed curated Source AO search index without private contacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          seed_file="$RUNNER_TEMP/source-ao-curated-seed.sql"
+          node scripts/export-seed-sql.mjs > "$seed_file"
+          test -s "$seed_file"
+          npx wrangler d1 execute source-ao-staging --remote --file="$seed_file" --config wrangler.staging.runtime.jsonc
+          rm -f "$seed_file"
 
       - name: Smoke test deployed staging API
         run: npm run smoke:staging
