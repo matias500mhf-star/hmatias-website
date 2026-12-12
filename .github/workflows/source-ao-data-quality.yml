@@ -108,6 +108,11 @@ jobs:
           grep -q 'runtime-config.js' source-ao/ops.html
           grep -q "let adminToken=''" source-ao/ops.js
           grep -q 'confirmation_url:discardedConfirmationUrl' source-ao/ops.js
+          grep -Fq "api('/api/admin/sourcing-suppliers')" source-ao/ops.js
+          grep -Fq "encodeURIComponent(id)+'/contact'" source-ao/ops.js
+          grep -q 'revealSupplierContact' source-ao/ops.html
+          grep -q 'supplierContactDetails' source-ao/ops.js
+          ! grep -Fq 'data/suppliers.json' source-ao/ops.js
           ! grep -Eq 'localStorage\.(setItem|getItem)\([^)]*adminToken|sessionStorage\.(setItem|getItem)\([^)]*adminToken' source-ao/ops.js
       - name: Validate Review Desk approval gate
         shell: bash
