@@ -1,5 +1,6 @@
 import {buildSmartSearchPlan} from './smart-search.js';
 import {effectiveObservationStatus,normalizeSearch,isAdmin} from './index.js';
+import {decryptPrivateText} from './sourcing.js';
 
 function headers(env){
   return {
@@ -32,7 +33,7 @@ export function scoreSupplierCandidate(plan,supplier){
   let hits=0;
   for(const token of intentTokens) if(supplierTokens.has(token)) hits++;
   const categoryMatch=parseJson(supplier.categories_json,[]).includes(plan.interpretation.category);
-  const contactBonus=(supplier.whatsapp||supplier.phone||supplier.email)?3:0;
+  const contactBonus=supplier.private_contact_encrypted?3:0;
   return (categoryMatch?10:0)+Math.min(hits*4,40)+contactBonus;
 }
 
@@ -72,33 +73,34 @@ export function buildRfq(plan,{neededBy='',quantity=null}={}){
   return {pt,en};
 }
 
-function mapObservation(row,now=Date.now()){
+async function privateContact(row,env,includePrivateContacts){
+  if(!includePrivateContacts||!row.private_contact_encrypted)return {};
+  if(!env.PII_ENCRYPTION_KEY)throw new Error('private_supplier_contact_unavailable');
+  try{
+    const parsed=JSON.parse(await decryptPrivateText(row.private_contact_encrypted,env.PII_ENCRYPTION_KEY));
+    return {
+      phone:typeof parsed.phone==='string'?parsed.phone:null,
+      whatsapp:typeof parsed.whatsapp==='string'?parsed.whatsapp:null,
+      email:typeof parsed.email==='string'?parsed.email:null
+    };
+  }catch{
+    throw new Error('private_supplier_contact_unavailable');
+  }
+}
+
+async function mapObservation(row,env,{includePrivateContacts=false,now=Date.now()}={}){
   const status=effectiveObservationStatus(row,now);
+  const contact=await privateContact(row,env,includePrivateContacts);
   return {
-    item:{
-      id:row.item_id,
-      name:row.item_name,
-      specification:row.item_specification
-    },
-    supplier:{
-      id:row.supplier_id,
-      name:row.supplier_name,
-      location:row.supplier_location,
-      website:row.supplier_website,
-      phone:row.supplier_phone||null,
-      whatsapp:row.supplier_whatsapp||null,
-      email:row.supplier_email||null
-    },
-    status,
-    source_type:row.source_type,
-    verified_at:row.verified_at,
-    expires_at:row.expires_at,
+    item:{id:row.item_id,name:row.item_name,specification:row.item_specification},
+    supplier:{id:row.supplier_id,name:row.supplier_name,location:row.supplier_location,website:row.supplier_website,...contact},
+    status,source_type:row.source_type,verified_at:row.verified_at,expires_at:row.expires_at,
     quantity_reported:row.quantity_reported??null,
     price:row.price_reported==null?null:{amount:row.price_reported,currency:row.currency}
   };
 }
 
-export async function buildProcurementMission(env,{query,location='Luanda',neededBy='',quantity=null}={}){
+export async function buildProcurementMission(env,{query,location='Luanda',neededBy='',quantity=null,includePrivateContacts=false}={}){
   const plan=buildSmartSearchPlan({query,location,neededBy,quantity});
   if(plan.interpretation.requires_manual_compliance_review){
     return {
@@ -136,18 +138,19 @@ export async function buildProcurementMission(env,{query,location='Luanda',neede
     const rows=await env.SOURCE_AO_DB.prepare(`
       SELECT i.id item_id,i.name item_name,i.specification item_specification,
              s.id supplier_id,s.name supplier_name,s.location supplier_location,s.website supplier_website,
-             s.phone supplier_phone,s.whatsapp supplier_whatsapp,s.email supplier_email,
+             p.private_contact_encrypted,
              o.verification_status,o.quantity_reported,o.price_reported,o.currency,o.verified_at,o.expires_at,o.source_type
       FROM observations o
       JOIN items i ON i.id=o.item_id
       JOIN suppliers s ON s.id=o.supplier_id
+      LEFT JOIN private_sourcing_suppliers p ON p.id=s.id
       WHERE o.item_id=?
         AND o.approved_at IS NOT NULL
         AND (?='angola' OR lower(coalesce(o.location,s.location,'')) LIKE ?)
       ORDER BY o.verified_at DESC
       LIMIT 8
     `).bind(plan.interpretation.item_id,normalizedLocation,locationLike).all();
-    exact.push(...(rows.results||[]).map(row=>mapObservation(row)));
+    exact.push(...await Promise.all((rows.results||[]).map(row=>mapObservation(row,env,{includePrivateContacts}))));
   }
 
   const exactSupplierIds=new Set(exact.map(row=>row.supplier.id));
@@ -156,11 +159,13 @@ export async function buildProcurementMission(env,{query,location='Luanda',neede
 
   if(plan.interpretation.category&&plan.interpretation.category!=='general'){
     const rows=await env.SOURCE_AO_DB.prepare(`
-      SELECT id,name,location,website,public_status,last_verified_at,categories_json,capabilities_json,phone,whatsapp,email
-      FROM suppliers
-      WHERE categories_json LIKE ?
-        AND (?='angola' OR lower(location) LIKE ?)
-      ORDER BY last_verified_at DESC
+      SELECT s.id,s.name,s.location,s.website,s.public_status,s.last_verified_at,s.categories_json,s.capabilities_json,
+             p.private_contact_encrypted
+      FROM suppliers s
+      LEFT JOIN private_sourcing_suppliers p ON p.id=s.id
+      WHERE s.categories_json LIKE ?
+        AND (?='angola' OR lower(s.location) LIKE ?)
+      ORDER BY s.last_verified_at DESC
       LIMIT 40
     `).bind(categoryLike,normalizedLocation,locationLike).all();
 
@@ -168,14 +173,8 @@ export async function buildProcurementMission(env,{query,location='Luanda',neede
       if(exactSupplierIds.has(supplier.id)) continue;
       const score=scoreSupplierCandidate(plan,supplier);
       if(score<10) continue;
-      candidates.push({
-        id:supplier.id,
-        name:supplier.name,
-        location:supplier.location,
-        website:supplier.website,
-        phone:supplier.phone||null,
-        whatsapp:supplier.whatsapp||null,
-        email:supplier.email||null,
+      const contact=await privateContact(supplier,env,includePrivateContacts);
+      candidates.push({id:supplier.id,name:supplier.name,location:supplier.location,website:supplier.website,...contact,
         capabilities:parseJson(supplier.capabilities_json,[]),
         status:'supplier_candidate',
         exact_product_confirmed:false,
@@ -266,7 +265,7 @@ export async function procurementMission(request,env,{privateView=false}={}){
     return fail(env,400,'invalid_quantity','Quantity must be a positive number.');
   }
   try{
-    const mission=await buildProcurementMission(env,{query,location,neededBy,quantity});
+    const mission=await buildProcurementMission(env,{query,location,neededBy,quantity,includePrivateContacts:privateView});
     return json(env,{ok:true,engine:'source-ao-procurement-mission-v1',mission:privateView?mission:publicProcurementMission(mission)});
   }catch(error){
     const code=error instanceof Error?error.message:'mission_failed';
