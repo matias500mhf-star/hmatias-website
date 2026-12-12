@@ -73,7 +73,7 @@
       currentLead:'The list considers deadlines, relevance to HMATIAS and source confidence. Participation depends on reviewing the procedure documents and qualification requirements.',
       marketLabel:'MARKET',areaLabel:'AREA',formatLabel:'FORMAT',marketAll:'All',
       searchLabel:'SEARCH',searchPlaceholder:'E.g. plumbing, painting, maintenance…',
-      filterAll:'All',areaConstruction:'Construction',areaFacilities:'Manutenção de instalações',areaPlumbing:'Plumbing',areaElectrical:'Electrical / HVAC',areaSupply:'Supply',areaSubcontracting:'Subcontracting',
+      filterAll:'All',areaConstruction:'Construction',areaFacilities:'Facilities',areaPlumbing:'Plumbing',areaElectrical:'Electrical / HVAC',areaSupply:'Supply',areaSubcontracting:'Subcontracting',
       formatAll:'All',formatRfq:'Quote request',filterTender:'Tender',
       nextAction:'NEXT ACTION',actionPrepare:'Review requirements and prepare bid',actionSupply:'Confirm cost and supplier',actionPartner:'Validate capacity and partner',actionVerify:'Open source and validate eligibility',actionMonitor:'Monitor and reconfirm',
       workspaceTitle:'Opportunity review queue',
@@ -256,7 +256,7 @@
 
   function areaLabelValue(value){
     const pt={construction:'Construção',facilities:'Manutenção de instalações',plumbing:'Canalização / Hidráulica','electrical-hvac':'Elétrica / HVAC',supply:'Fornecimento',subcontracting:'Subcontratação'};
-    const en={construction:'Construction',facilities:'Manutenção de instalações',plumbing:'Plumbing / Hydraulic','electrical-hvac':'Electrical / HVAC',supply:'Supply',subcontracting:'Subcontracting'};
+    const en={construction:'Construction',facilities:'Facilities',plumbing:'Plumbing / Hydraulic','electrical-hvac':'Electrical / HVAC',supply:'Supply',subcontracting:'Subcontracting'};
     return (lang==='pt'?pt:en)[value]||value;
   }
 
