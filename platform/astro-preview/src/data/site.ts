@@ -19,14 +19,14 @@ export const services: Service[] = [
   {
     number: "02",
     title: "Manutenção técnica de instalações",
-    description: "Manutenção preventiva e correctiva · Conservação · Limpeza profissional",
+    description: "Manutenção preventiva e corretiva · Conservação · Limpeza profissional",
     href: "/facilities/",
     icon: "maintenance"
   },
   {
     number: "03",
-    title: "Aquisição e fornecimento",
-    description: "Materiais de construção · Equipamentos · Equipamento de protecção individual (EPI) · Consumíveis industriais",
+    title: "Aquisição e fornecimento técnico",
+    description: "Materiais de construção · Equipamentos · Equipamento de proteção individual (EPI) · Consumíveis industriais",
     href: "/supply/",
     icon: "supply"
   },
