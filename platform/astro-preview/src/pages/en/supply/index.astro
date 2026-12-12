@@ -25,17 +25,36 @@ type SupplyProduct = {
 type SupplyCategory = { id: string; name_pt: string; name_en: string };
 type PublicSupplyCatalog = { items: SupplyProduct[]; taxonomy: SupplyCategory[] };
 const catalogue = publicCatalog as PublicSupplyCatalog;
-
-
+const hiddenFamilyIds = new Set([
+  "item-construction-general",
+  "item-pipes-profiles",
+  "item-electrical-materials",
+  "item-hvac",
+  "item-tools-equipment",
+  "item-pvc-polymer",
+  "item-industrial-supply",
+  "item-industrial-maintenance-consumables"
+]);
+const publicCatalogueItems = catalogue.items.filter((item) => !hiddenFamilyIds.has(item.id));
 const categories = catalogue.taxonomy.map((category) => ({
   ...category,
-  count: catalogue.items.filter((item) => item.category === category.id).length
+  count: publicCatalogueItems.filter((item) => item.category === category.id).length
 })).filter((category) => category.count > 0);
-const featuredIds = ["item-disc-family-carbodiam-pantera", "item-disc-family-carbodiam-incisor", "item-pipes-profiles", "item-diamond-tools"];
+const featuredIds = [
+  "item-disc-family-carbodiam-pantera",
+  "item-disc-family-carbodiam-incisor",
+  "item-diamond-tools",
+  "item-weka-ts40",
+  "item-packaging-strapping",
+  "item-vci-corrosion-protection"
+];
 const specificationEn: Record<string, string> = {
-  "item-pipes-profiles": "Pipes and metal profiles. Specify material or grade, section or diameter, wall thickness, length, finish and quantity. Availability and delivery terms are confirmed against the exact requested specification.",
-  "item-construction-general": "Construction materials for building and refurbishment works. Specify the material type, applicable standard or technical grade, dimensions, finish, quantity and delivery location. Exact references, availability and price are confirmed for each request.",
-  "item-electrical-materials": "Electrical materials and installation components. Specify the equipment or component, voltage or current rating, applicable installation standard, technical reference, quantity and delivery point. Compatibility and availability require confirmation."
+  "item-disc-family-carbodiam-pantera": "The manufacturer range includes the Carbodiam PANTERA family, with diameters from Ø115 to Ø400 mm and 11 factory versions. This is a product family, not a single SKU. Confirm diameter, bore or interface, material to be cut, compatible machine and exact manufacturer code. Catalogue inclusion does not confirm stock or price.",
+  "item-disc-family-carbodiam-incisor": "The manufacturer range includes the Carbodiam INCISOR family, with diameters from Ø125 to Ø400 mm and 9 factory versions. This is a product family, not a single SKU. Confirm diameter, bore or interface, material to be cut, compatible machine and exact manufacturer code. Catalogue inclusion does not confirm stock or price.",
+  "item-diamond-tools": "Diamond tooling for cutting, core drilling, grinding and polishing, including Carbodiam and SAMEDIA references for concrete, asphalt, natural stone and ceramic. Specify substrate, application, diameter, machine, connection, wet or dry operation and quantity. Exact references and supply terms for Angola are confirmed before a proposal is issued.",
+  "item-weka-ts40": "WEKA TS40 handheld diamond saw for cutting concrete and masonry. Published technical data indicates a cutting depth of up to 165 mm and power options of 3,700 W (230 V) or 6,500 W (400 V), with water cooling. Confirm available site power, configuration, accessories and compatible blade before quotation.",
+  "item-packaging-strapping": "PP or PET packaging strapping, depending on the application. A quotation requires material, width, thickness, colour, roll length, required load strength, strapping-machine compatibility and quantity.",
+  "item-vci-corrosion-protection": "VCI corrosion-protection products for metal parts and equipment during storage or transport. Confirm product format, substrate compatibility, exposure environment, protection period, packaging and application method."
 };
 const productVisuals: Record<string, { imageUrl: string; imageAlt: string; imageFit: "contain" | "cover" }> = {
   "item-diamond-tools": {
@@ -60,9 +79,9 @@ const productVisuals: Record<string, { imageUrl: string; imageAlt: string; image
   }
 };
 
-const featuredProducts = featuredIds.map((id) => catalogue.items.find((item) => item.id === id)).filter((item): item is SupplyProduct => item !== undefined);
-const initialProducts = [...featuredProducts, ...catalogue.items.filter((item) => !featuredIds.includes(item.id))].slice(0, 6);
-const searchIndex = catalogue.items.map((item) => ({
+const featuredProducts = featuredIds.map((id) => publicCatalogueItems.find((item) => item.id === id)).filter((item): item is SupplyProduct => item !== undefined);
+const initialProducts = featuredProducts.slice(0, 6);
+const searchIndex = publicCatalogueItems.map((item) => ({
   id: item.id, name: item.name, name_pt: item.name_pt || item.name, category: item.category,
   subcategory: item.subcategory, specification: specificationEn[item.id] || item.specification, aliases: item.aliases || [], keywords: item.keywords || [],
   ...(productVisuals[item.id] || {})
@@ -210,7 +229,7 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Hell
     </section>
 
     <section class="supply-catalogue-section" id="catalogue" aria-labelledby="supply-catalogue-heading">
-      <div class="supply-section-heading supply-catalogue-heading"><div><p class="supply-kicker">TECHNICAL REFERENCE CATALOGUE</p><h2 id="supply-catalogue-heading">Manufacturer references and supply families for quotation.</h2><p class="supply-catalogue-explainer">The index contains manufacturer references and product families. Inclusion does not indicate stock or a confirmed price; exact specifications and availability are checked for each enquiry.</p></div><div class="supply-catalogue-count"><strong>{catalogue.items.length}</strong><span>catalogue entries</span></div></div>
+      <div class="supply-section-heading supply-catalogue-heading"><div><p class="supply-kicker">TECHNICAL REFERENCE CATALOGUE</p><h2 id="supply-catalogue-heading">Manufacturer references and supply families for quotation.</h2><p class="supply-catalogue-explainer">The index contains manufacturer references and product families. Inclusion does not indicate stock or a confirmed price; exact specifications and availability are checked for each enquiry.</p></div><div class="supply-catalogue-count"><strong>{publicCatalogueItems.length}</strong><span>catalogue entries</span></div></div>
 
       <div class="supply-quote-cart" id="supplyQuoteCart" hidden>
         <div class="supply-quote-cart-copy">
@@ -229,7 +248,7 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Hell
       <div class="supply-catalogue-layout">
         <aside class="supply-filter-rail" aria-label="Filter by category">
           <p>FILTER BY FAMILY</p>
-          <button type="button" class="is-active" data-category-filter="all" aria-pressed="true">All families <span>{catalogue.items.length}</span></button>
+          <button type="button" class="is-active" data-category-filter="all" aria-pressed="true">All families <span>{publicCatalogueItems.length}</span></button>
           {categories.map((category) => <button type="button" data-category-filter={category.id} aria-pressed="false">{category.name_en}<span>{category.count}</span></button>)}
           <div class="supply-filter-note"><b>Item not listed?</b><span>Include the technical description, quantity/unit, delivery location and required date.</span><a href="/en/source-ao/smart-rfq/">Prepare a quotation ↗</a></div>
         </aside>
