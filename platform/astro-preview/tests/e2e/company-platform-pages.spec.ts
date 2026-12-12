@@ -269,7 +269,7 @@ test.describe("HMATIAS company and platform pages", () => {
     const processCards = page.locator(".about-process-list article");
     await expect(processCards).toHaveCount(4);
     await expect(processCards).toContainText([
-      "Understand",
+      "Describe",
       "Check availability",
       "Send a quotation",
       "Complete the work or delivery",
