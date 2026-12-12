@@ -246,7 +246,7 @@ export async function migrateLegacySupplierContacts(request,env){
     // A new production D1 may not contain the earlier seed rows. Recover the
     // pinned legacy source inside this Worker, then encrypt contacts before
     // writing them to private storage.
-    if(!imported.length&&!((legacyRows.results||[]).length)){
+    if(!imported.length){
       const sourceUrl='https://raw.githubusercontent.com/matias500mhf-star/hmatias-website/2de50ecc5d02cce4d5f600ab59813431bda04a18/source-ao/data/suppliers.json';
       const sourceResponse=await fetch(sourceUrl,{headers:{accept:'application/json'}});
       if(!sourceResponse.ok)throw new Error('legacy_supplier_source_unavailable');
@@ -280,12 +280,11 @@ export async function migrateLegacySupplierContacts(request,env){
       };
       if(!Object.keys(contact).length)continue;
       const existing=records.get(id)||{};
-      if(!existing.contact){
-        const alreadyPrivate=await env.SOURCE_AO_DB.prepare(
-          'SELECT private_contact_encrypted FROM private_sourcing_suppliers WHERE id=?'
-        ).bind(id).first();
-        if(alreadyPrivate?.private_contact_encrypted)continue;
-      }
+      if(existing.contact)continue;
+      const alreadyPrivate=await env.SOURCE_AO_DB.prepare(
+        'SELECT private_contact_encrypted FROM private_sourcing_suppliers WHERE id=?'
+      ).bind(id).first();
+      if(alreadyPrivate?.private_contact_encrypted)continue;
       let categories=Array.isArray(row.category)?row.category:[];
       if(!categories.length&&existing.categories_json){
         try{categories=JSON.parse(existing.categories_json||'[]')}catch{categories=[]}
