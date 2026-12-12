@@ -383,14 +383,14 @@ assert.doesNotMatch(privacyPtHtml, /Nota sobre esta pré-visualização|protóti
 assert.doesNotMatch(privacyEnHtml, /Preview notice|Astro prototype under review/i, "English privacy copy must not expose preview-only notices");
 const llmsText = readFileSync(join(outDir, "llms.txt"), "utf8");
 assert.match(llmsText, /HMATIAS — Official Company Information/, "The deployed llms.txt must identify the current company profile");
-assert.match(llmsText, /https:\/\/comercialhmatiasps\\.com\/contacto\//, "The deployed llms.txt must use the canonical Portuguese contact route");
-assert.match(llmsText, /https:\/\/comercialhmatiasps\\.com\/source-ao\/smart-rfq\//, "The deployed llms.txt must use the canonical Smart RFQ route");
-assert.doesNotMatch(llmsText, /(?:rfq|supply|facilities|construction|credibilidade|contacto)\\.html|karta/i, "The deployed llms.txt must not advertise retired HTML routes or KARTA");
+assert.match(llmsText, /https:\/\/comercialhmatiasps\.com\/contacto\//, "The deployed llms.txt must use the canonical Portuguese contact route");
+assert.match(llmsText, /https:\/\/comercialhmatiasps\.com\/source-ao\/smart-rfq\//, "The deployed llms.txt must use the canonical Smart RFQ route");
+assert.doesNotMatch(llmsText, /(?:rfq|supply|facilities|construction|credibilidade|contacto)\.html|karta/i, "The deployed llms.txt must not advertise retired HTML routes or KARTA");
 const machineProfile = JSON.parse(readFileSync(join(outDir, "company-profile.json"), "utf8"));
 assert.equal(machineProfile.lastUpdated, "2026-12-12", "The machine-readable HMATIAS profile must be current");
 assert.equal(machineProfile.officialPages.contact, "https://comercialhmatiasps.com/contacto/", "The machine-readable profile must point to the canonical contact route");
 assert.equal(machineProfile.officialPages.smartRfq, "https://comercialhmatiasps.com/source-ao/smart-rfq/", "The machine-readable profile must point to the canonical Smart RFQ route");
-assert.doesNotMatch(JSON.stringify(machineProfile), /KARTA|karta|rfq\\.html|supply\\.html/i, "The machine-readable profile must not advertise retired products or legacy URLs");
+assert.doesNotMatch(JSON.stringify(machineProfile), /KARTA|karta|rfq\.html|supply\.html/i, "The machine-readable profile must not advertise retired products or legacy URLs");
 const sourceAoLandingHtml = readFileSync(join(outDir, "source-ao", "index.html"), "utf8");
 assert.match(sourceAoLandingHtml, /assistant\.js\?v=20261212-sourceao2/, "SOURCE AO pages must load the refreshed public assistant");
 assert.doesNotMatch(html, /assistant\.js|Abrir Assistente HMATIAS|KARTA Identity Wallet|HMATIAS Clean/i, "The institutional homepage must not load the outdated general assistant or unrelated product lines");
