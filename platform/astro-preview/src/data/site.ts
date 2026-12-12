@@ -72,8 +72,8 @@ export const company = {
   worksCatalogueUrl: "/catalogo-obras/",
   supplyUrl: "/supply/",
   businessServicesUrl: "/business-services/",
-  businessServicesContactUrl: "https://comercialhmatiasps.com/servicos-administrativos.html#contacto-business",
-  businessServicesBookingUrl: "https://comercialhmatiasps.com/agendamento.html",
+  businessServicesContactUrl: "/contacto/?service=business",
+  businessServicesBookingUrl: "/contacto/?service=business&request=appointment",
   contactFormUrl: "/contacto/",
   contactFormEnUrl: "/en/contact/"
 } as const;
