@@ -399,6 +399,37 @@ test.describe("HMATIAS company and platform pages", () => {
     await expect(page.locator('a[href="/en/ppe-workwear/"]')).toBeVisible();
   });
 
+  test("Facilities visual evidence is equivalent in Portuguese and English and links to the full archive", async ({ page }) => {
+    const routes = [
+      {
+        path: "/facilities/",
+        language: "pt-AO",
+        titles: ["Intervenção em cobertura metálica", "Circulação e acabamento interior", "Instalações técnicas embutidas"],
+        archiveHref: "/catalogo-obras/#obras",
+        archiveName: /Consultar o catálogo de obras e intervenções/
+      },
+      {
+        path: "/en/facilities/",
+        language: "en",
+        titles: ["Profiled roof sheets", "Circulation and interior finishes", "Embedded service points"],
+        archiveHref: "/en/works-catalogue/#works",
+        archiveName: /View the works and interventions catalogue/
+      }
+    ] as const;
+
+    for (const route of routes) {
+      await page.goto(route.path);
+      await expect(page.locator("html")).toHaveAttribute("lang", route.language);
+      const cards = page.locator(".facilities-work-card");
+      await expect(cards).toHaveCount(3);
+      for (const title of route.titles) {
+        await expect(cards.filter({ hasText: title })).toBeVisible();
+      }
+      const archiveLink = page.getByRole("link", { name: route.archiveName });
+      await expect(archiveLink).toHaveAttribute("href", route.archiveHref);
+    }
+  });
+
   test("company and platform pages do not introduce horizontal overflow", async ({ page }) => {
     for (const route of [
       "/business-services/", "/en/business-services/",
