@@ -3,7 +3,7 @@ import { Image, Picture } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
-import { company, getContactHref, getContactRel, getContactTarget, isPublicProductionBuild } from "../../data/site";
+import { company, getContactHref } from "../../data/site";
 import roofMaintenance from "../../../../../images/catalogue/cobertura-metalica-substituicao.webp";
 import metalHall from "../../../../../images/catalogue/galpao-estrutura-metalica.webp";
 import ruralPavilions from "../../../../../images/catalogue/pavilhoes-rurais-concluidos.webp";
@@ -36,10 +36,7 @@ const works = [
   {category:"Construção · Instalações",title:"Infraestruturas técnicas em fase de obra",description:"Interior de uma edificação em construção, com paredes em bloco, tubagens e caixas técnicas visíveis.",image:embeddedServices,alt:"Interior em construção com alvenaria, tubagens e caixas técnicas"}
 ];
 const siteHostname = Astro.site?.hostname;
-const isProductionBuild = isPublicProductionBuild(siteHostname);
 const contactHref = getContactHref(false, siteHostname);
-const contactTarget = getContactTarget(siteHostname);
-const contactRel = getContactRel(siteHostname);
 ---
 <BaseLayout title="Referências Visuais de Construção e Fornecimento | HMATIAS" description="Referências visuais de construção, materiais e fases de execução. A associação a obras, clientes ou locais só é publicada após confirmação e autorização.">
   <div class="preview-bar"><span><i aria-hidden="true"></i> REFERÊNCIAS VISUAIS</span><span>Construção · Materiais · Execução</span></div>
@@ -51,7 +48,7 @@ const contactRel = getContactRel(siteHostname);
         <h1 id="pages-catalogo-obras-index-section-1-heading">Construção e fornecimento<br /><em>em Angola.</em></h1>
         <p>Fotografias de elementos construtivos, fases de execução e materiais. As legendas descrevem o que é visível; a associação de uma imagem a uma obra, cliente ou localização só é publicada quando confirmada e autorizada.</p>
         <div class="hero-actions">
-          <a class="button button-light" href={contactHref} target={contactTarget} rel={contactRel}>{isProductionBuild ? "Solicitar avaliação" : "Enviar pedido por e-mail"} <span aria-hidden="true">↗</span></a>
+          <a class="button button-light" href={contactHref}>Solicitar avaliação técnica <span aria-hidden="true">↗</span></a>
           <a class="text-link text-link-light" href={company.constructionUrl}>Construção &amp; Infraestrutura <span aria-hidden="true">↗</span></a>
         </div>
       </div>
