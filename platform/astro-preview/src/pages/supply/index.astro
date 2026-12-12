@@ -102,7 +102,7 @@ const categoryRequirementsPt: Record<string, string> = {
   "cleaning-facilities": "Para cotação, indique instalação ou área, superfície ou equipamento, produto ou intervenção, frequência, consumos estimados e local.",
   "services-contractors": "Para avaliação, descreva os trabalhos, quantidades, local, condições de acesso, materiais incluídos e prazo pretendido.",
   "industrial-supply": "Para cotação, indique aplicação, material, referência, norma ou classe, embalagem ou unidade, quantidade, condições de armazenamento e local de entrega.",
-  "diamond-tools": "Para cotação, indique material a trabalhar, operação (corte, perfuração ou desbaste), diâmetro, furo ou ligação, máquina compatível, operação a seco ou húmida e quantidade."
+  "diamond-tools": "Para cotação, indique material a trabalhar, operação (corte, perfuração ou desbaste), diâmetro, furo ou ligação, máquina compatível, método de corte ou perfuração, a seco ou com refrigeração a água, e quantidade."
 };
 const specificationForPt = (item: SupplyProduct): string => {
   const explicit = specificationPt[item.id];
@@ -118,7 +118,7 @@ const specificationForPt = (item: SupplyProduct): string => {
       reference ? "Referência do fabricante: " + reference + "." : "",
       diameter ? "Diâmetro: Ø" + diameter + " mm." : "",
       bore ? "Furo: " + bore + " mm." : "Diâmetro do furo ou ligação: confirmar na ficha técnica do fabricante.",
-      "Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou húmida, quantidade, disponibilidade e prazo de fornecimento."
+      "Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     ].filter(Boolean).join(" ");
   }
 
@@ -168,7 +168,7 @@ const specificationForPt = (item: SupplyProduct): string => {
     return [
       diameter ? "Gama de diâmetros: " + diameter + "." : "",
       grit ? grit.charAt(0).toUpperCase() + grit.slice(1) + "." : "",
-      "Confirmar máquina e suporte compatíveis, material do pavimento, granulometria, sequência de trabalho e utilização a seco ou húmida."
+      "Confirmar máquina e suporte compatíveis, material do pavimento, granulometria, sequência de trabalho e utilização a seco ou com refrigeração a água."
     ].filter(Boolean).join(" ");
   }
 
@@ -212,7 +212,7 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Olá
         <nav class="supply-breadcrumb" aria-label="Navegação estrutural"><a href="/">Início</a><span>/</span><span>Fornecimento</span></nav>
         <p class="supply-eyebrow"><span></span> HMATIAS · AQUISIÇÃO E FORNECIMENTO TÉCNICO</p>
         <h1 id="supply-main-heading">Aquisição e fornecimento técnico para obras, instalações e operações empresariais.</h1>
-        <p class="supply-hero-lead">A aquisição e o fornecimento técnico começam pela definição do requisito. Consultamos fornecedores em Angola e em mercados externos, comparamos propostas e coordenamos a entrega de materiais de construção, componentes, equipamentos, equipamento de proteção individual (EPI) e consumíveis industriais.</p>
+        <p class="supply-hero-lead">A aquisição e o fornecimento técnico começam pela definição do requisito. Consultamos fornecedores em Angola e no estrangeiro, comparamos propostas e coordenamos a entrega de materiais de construção, componentes, equipamentos, equipamento de proteção individual (EPI) e consumíveis industriais.</p>
         <form class="supply-search" id="supplySearchForm" role="search" data-analytics-form="supply_catalogue_search">
           <label class="visually-hidden" for="supplySearchInput">Pesquisar por referência, fabricante ou aplicação técnica</label>
           <span aria-hidden="true">⌕</span>
@@ -221,7 +221,7 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Olá
         </form>
         <p class="supply-request-criteria">Para preparar uma proposta comparável, indique a referência do fabricante ou a descrição técnica, a norma ou classe aplicável, as dimensões, a quantidade e unidade, o local de entrega e a data necessária.</p>
         <div class="supply-hero-actions"><a class="supply-hero-quote" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href="/source-ao/smart-rfq/?from=supply">Enviar pedido de cotação ↗</a><a class="supply-request-secondary" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="website_form" href="/contacto/?service=supply&request=supply">Enviar consulta comercial</a></div>
-        <p class="supply-commercial-note">FORNECIMENTO MEDIANTE CONSULTA · A HMATIAS não anuncia stock próprio. A disponibilidade, origem, preço, validade da proposta, transporte e prazo de fornecimento são confirmados junto do fornecedor e apresentados antes da adjudicação. A documentação aplicável é identificada na proposta.</p>
+        <p class="supply-commercial-note">FORNECIMENTO MEDIANTE CONSULTA · A HMATIAS não declara existências próprias em armazém. A disponibilidade, origem, preço, validade da proposta, transporte e prazo de fornecimento são confirmados junto do fornecedor e apresentados antes da adjudicação. A documentação aplicável é identificada na proposta.</p>
       </div>
       <figure class="supply-premium-hero-image">
         <Picture src={logisticsPhoto} alt="Perfis metálicos acondicionados para transporte e fornecimento — imagem de referência" widths={[720,960,1200,1440]} sizes="(max-width:760px) 100vw, 50vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={88} loading="eager" decoding="async"/>
@@ -238,7 +238,7 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Olá
       <div class="supply-capability-grid">
         <article class="supply-capability-card"><span class="supply-capability-number">01 / REQUISITO</span><h3>Definição da necessidade</h3><p>Registo da referência, norma, material, dimensão, unidade, quantidade, aplicação, local de entrega e data necessária. Fichas técnicas e desenhos são associados ao pedido quando disponibilizados.</p></article>
         <article class="supply-capability-card"><span class="supply-capability-number">02 / MERCADO</span><h3>Consulta a fornecedores</h3><p>Identificação de fornecedores em Angola e em mercados externos. Solicitamos preço, origem, disponibilidade, validade da proposta, documentação e condições de entrega.</p></article>
-        <article class="supply-capability-card"><span class="supply-capability-number">03 / AVALIAÇÃO</span><h3>Avaliação técnico-comercial</h3><p>Verificação da conformidade da especificação e das alternativas propostas. Comparamos preço unitário e custo total no destino, IVA, condições de pagamento, prazo, transporte, garantia e documentação.</p></article>
+        <article class="supply-capability-card"><span class="supply-capability-number">03 / AVALIAÇÃO</span><h3>Avaliação técnico-comercial</h3><p>Verificação da conformidade da especificação e das alternativas propostas. Comparamos preço unitário e custo total no local de entrega, incluindo IVA, transporte e encargos aplicáveis, bem como prazo, condições de pagamento, garantia e documentação.</p></article>
         <article class="supply-capability-card"><span class="supply-capability-number">04 / EXECUÇÃO</span><h3>Proposta e coordenação da entrega</h3><p>Apresentação de proposta discriminada, com preço unitário e total, IVA, transporte, prazo, validade, condições de pagamento e exclusões aplicáveis. Após aceitação, coordenamos a encomenda, a expedição e a entrega nos termos acordados.</p></article>
       </div>
       <div class="supply-capabilities-actions"><p><strong>Necessidade fora do catálogo?</strong> Envie a especificação ou uma lista de materiais.</p><a class="supply-request-primary" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href="/source-ao/smart-rfq/?from=supply">Descrever a necessidade no pedido de cotação ↗</a></div>
