@@ -547,10 +547,10 @@ assert.match(englishPrivacyHtml, /encrypted private profile/i, "English privacy 
 const worksCataloguePath = join(outDir, "catalogo-obras", "index.html");
 assert.ok(existsSync(worksCataloguePath), "Works catalogue page must be generated");
 const worksCatalogueHtml = readFileSync(worksCataloguePath, "utf8");
-assert.match(worksCatalogueHtml, /Obras, intervenções/, "Works catalogue heading is missing");
-assert.match(worksCatalogueHtml, /Fornecimentos/, "Catalogue must include supply references in its scope");
-assert.match(worksCatalogueHtml, /divulgação é adequada ou autorizada/i, "Catalogue must preserve its client and location disclosure");
-assert.match(worksCatalogueHtml, /faturas/, "Catalogue disclaimer must use current Portuguese orthography");
+assert.match(worksCatalogueHtml, /Construção e fornecimento/, "Works catalogue heading is missing");
+assert.match(worksCatalogueHtml, /Fornecimento e mobilização/, "Catalogue must include supply references in its scope");
+assert.match(worksCatalogueHtml, /associação de uma imagem a uma obra, cliente ou localização só é publicada quando confirmada e autorizada/i, "Catalogue must preserve image association and disclosure controls");
+assert.match(worksCatalogueHtml, /auto de medição ou certificado técnico/, "Catalogue disclaimer must distinguish photos from technical records");
 assert.match(worksCatalogueHtml, /Apresente o seu projeto/, "Catalogue CTA must use current Portuguese orthography");
 const poultryProjectPt = worksCatalogueHtml.split('id="terceira-nave-avicultura"')[1]?.split("</section>")[0] ?? "";
 assert.ok(poultryProjectPt, "Third poultry house project entry must be present in Portuguese");
@@ -608,7 +608,7 @@ for (const route of ["construcao", "facilities", "coberturas-industriais", "limp
 // English routes must exist as independently translated pages, not as Portuguese pages with a changed label.
 const englishRoutes = [
   ["en", /Construction, maintenance and supply/, /Construction, Facilities, Supply and Business Services/],
-  ["en/about", /Connecting capabilities\./, /An operating structure built around real business needs\./],
+  ["en/about", /Before quoting, we confirm what the work includes/, /Each proposal sets out the service, resources, timing and commercial terms/],
   ["en/credibility", /HMATIAS CREDIBILITY/, /COMPANY IDENTIFICATION/],
   ["en/construction", /Construction and/, /Metal-frame building/],
   ["en/industrial-roofing", /Industrial roofing:/, /Execution subject to assessment/],
@@ -619,7 +619,7 @@ const englishRoutes = [
   ["en/clean", /HMATIAS Clean/, /Prepare a multi-item request/],
   ["en/supply", /Materials and equipment to build, maintain and operate\./, /Price, availability, origin, lead time, documents and logistics are confirmed for each request/i],
   ["en/business-services", /Administrative,/, /Professional CV structuring/],
-  ["en/works-catalogue", /Works, interventions/, /Pavilions with metal roofing/],
+  ["en/works-catalogue", /Construction and materials/, /Pavilions with metal roofing/],
   ["en/blog", /Practical Guides/, /FEATURED/],
   ["en/blog/how-to-prepare-a-comparable-supply-quotation", /How to prepare a quotation request/, /quantity and unit/i],
   ["en/source-ao/smart-rfq", /<h1[^>]*data-en="What materials or services do you need quoted\?"/, /Isolated preview: online registration/],
