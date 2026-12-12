@@ -79,6 +79,7 @@ const nonPortugueseCommercialTerms = [
   ["sourcing", /\bsourcing\b/giu],
   ["Facilities", /\bFacilities\b/giu],
   ["Business Services", /\bBusiness Services\b/giu],
+  ["stock", /\bstock\b/giu],
   ["Supply & Procurement", /\bSupply\s*&\s*Procurement\b/giu],
 ];
  
