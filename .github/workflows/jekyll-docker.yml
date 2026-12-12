@@ -61,6 +61,12 @@ jobs:
           PUBLIC_INDEXING_ENABLED: "true"
           PUBLIC_ANALYTICS_ENABLED: "true"
         run: npm run build --prefix platform/astro-preview
+      - name: Verify production build, editorial copy and migration readiness
+        env:
+          ASTRO_SITE_URL: https://comercialhmatiasps.com
+          PUBLIC_INDEXING_ENABLED: "true"
+          PUBLIC_ANALYTICS_ENABLED: "true"
+        run: npm run verify --prefix platform/astro-preview
       - name: Assemble the public site and preserve legacy routes
         shell: bash
         run: |
