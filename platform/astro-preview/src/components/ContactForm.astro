@@ -94,6 +94,17 @@ const privacyHref = isEnglish ? "/en/privacy/" : "/privacidade/";
   panel.dataset.contactFallbackBound = "true";
 
   const clean = (value) => String(value || "").trim();
+  const params = new URLSearchParams(window.location.search);
+  const serviceField = form.querySelector("#hm-contact-service");
+  if (params.get("service") === "business" && serviceField) {
+    serviceField.value = (document.documentElement.lang || "").startsWith("en") ? "Business support services" : "Serviços empresariais";
+  }
+  if (params.get("request") === "appointment") {
+    const detailsField = form.querySelector("#hm-contact-details");
+    if (detailsField) detailsField.placeholder = (document.documentElement.lang || "").startsWith("en")
+      ? "Describe the service required, preferred date and time window, location and any relevant details."
+      : "Indique o serviço pretendido, a data e o período preferidos, a localização e outros elementos relevantes.";
+  }
   const removeActions = () => form.querySelector("[data-hm-contact-fallback-actions]")?.remove();
 
   form.addEventListener("submit", (event) => {
