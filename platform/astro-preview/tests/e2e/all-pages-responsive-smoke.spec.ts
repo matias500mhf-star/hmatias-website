@@ -93,6 +93,9 @@ for (const route of generatedRoutes) {
           /\bactivad[oa]s?\b/i,
           /\bactiva\b/i,
           /\bprotecções\b/i,
+          /\bFacilities\b/i,
+          /\bBusiness Services\b/i,
+          /\bAI\b/i,
         ];
         for (const pattern of forbiddenPortuguese) {
           if (pattern.test(inspection.bodyText)) issues.push("termo a normalizar " + pattern + " em " + viewport.name);
