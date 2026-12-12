@@ -2,14 +2,14 @@
 export const MAX_ITEMS = 20;
 export const UNITS = ['un','caixa','rolo','par','kit','m','m²','m³','kg','L','serviço'];
 export const CATEGORY_LABELS = {
-  construction: ['Construção & interiores','Construction & interiors'],
-  'hvac-electrical': ['Climatização & eletricidade','HVAC & electrical'],
-  'tools-equipment': ['Ferramentas & equipamentos','Tools & equipment'],
-  'cleaning-facilities': ['Limpeza & facilities','Cleaning & facilities'],
-  'services-contractors': ['Serviços & empreiteiros','Services & contractors'],
-  'industrial-supply': ['Indústria, EPI & consumíveis','Industrial, PPE & consumables'],
+  construction: ['Construção civil e materiais','Construction materials'],
+  'hvac-electrical': ['Climatização e material elétrico','HVAC and electrical materials'],
+  'tools-equipment': ['Ferramentas e equipamentos','Tools and equipment'],
+  'cleaning-facilities': ['Limpeza e manutenção de instalações','Cleaning and facilities maintenance'],
+  'services-contractors': ['Serviços técnicos e empreiteiros','Technical services and contractors'],
+  'industrial-supply': ['Fornecimento industrial, EPI e consumíveis','Industrial supply, PPE and consumables'],
   'diamond-tools': ['Ferramentas diamantadas','Diamond tools'],
-  'measurement-instruments': ['Instrumentos de medição','Measurement instruments'],
+  'measurement-instruments': ['Instrumentos de medição','Measuring instruments'],
   other: ['Outra necessidade','Other requirement']
 };
 export const categoryLabel = (id, en=false) => CATEGORY_LABELS[id]?.[en?1:0] || id;
