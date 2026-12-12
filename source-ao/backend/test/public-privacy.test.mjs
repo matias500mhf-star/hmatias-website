@@ -46,7 +46,7 @@ function fixture(t){
   for(const id of ['private-supplier-1','private-supplier-2']) db.prepare('INSERT INTO suppliers(id,name,legal_name,location,website,public_status,last_verified_at,categories_json,capabilities_json,phone,whatsapp,email) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)').run(id,secretName,null,'Luanda',secretUrl,'source_checked',now,'["industrial-supply"]','["polypropylene packaging"]','123456789','123456789',secretEmail);
   db.prepare('INSERT INTO observations VALUES (?,?,?,?,?,?,?,?,?,?,?,?)').run('private-observation','item-packaging-strapping','private-supplier-1',now,'in_stock_confirmed',15,123456789,'AOA','Luanda',now,future,'direct_supplier_confirmation');
   for(const id of ['private-service-1','private-service-2']) db.prepare('INSERT INTO service_providers VALUES (?,?,?,?,?,?,?,?,?)').run(id,secretName,'hvac','["AVAC"]','Luanda',secretUrl,'supplier_confirmed',now,'manutencao avac');
-  return {
+  const env={
     SOURCE_AO_ENV:'test',ADMIN_API_TOKEN:'test-admin-token',PII_ENCRYPTION_KEY:'test-only-pii-key',
     SOURCE_AO_DB:{
       prepare(sql){
