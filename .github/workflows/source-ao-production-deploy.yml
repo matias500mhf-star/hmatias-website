@@ -249,6 +249,31 @@ jobs:
           NODE
           rm -f "$RUNNER_TEMP/source-ao-ready.json" "$RUNNER_TEMP/source-ao-search.json"
 
+      - name: Encrypt and migrate existing production supplier contacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          response_file="$RUNNER_TEMP/source-ao-private-supplier-migration-response.json"
+          code="$(curl -sS --max-time 30 -o "$response_file" -w '%{http_code}' \
+            -X POST \
+            -H "accept: application/json" \
+            -H "authorization: Bearer $SOURCE_AO_ADMIN_API_TOKEN" \
+            "$SOURCE_AO_PRODUCTION_API_BASE/api/admin/sourcing-suppliers/migrate-legacy-contacts" || true)"
+          if [ "$code" != "200" ]; then
+            echo "::error title=Private supplier migration failed::The encrypted supplier migration returned HTTP $code."
+            rm -f "$response_file"
+            exit 1
+          fi
+          node --input-type=module - "$response_file" <<'NODE'
+          import {readFileSync} from 'node:fs';
+          const result=JSON.parse(readFileSync(process.argv[2],'utf8'));
+          if(result?.ok!==true||result?.confidential!==true||Number(result.remaining_legacy_contacts)!==0){
+            throw new Error('Private supplier contact migration did not confirm a clean result.');
+          }
+          console.log('Existing production supplier contacts encrypted; legacy plaintext column count: 0.');
+          NODE
+          rm -f "$response_file"
+
       - name: Diagnose Gemini integration with safe status only
         shell: bash
         run: |
