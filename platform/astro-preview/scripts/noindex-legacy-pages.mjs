@@ -1,0 +1,64 @@
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { dirname, resolve } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const scriptDir = dirname(fileURLToPath(import.meta.url));
+const manifestPath = resolve(scriptDir, "../migration/legacy-url-manifest.json");
+const outputRoot = resolve(process.argv[2] || resolve(scriptDir, "../dist"));
+const siteUrl = "https://comercialhmatiasps.com";
+const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
+const protectedCanonicalPages = new Set([
+  "/index.html",
+  "/source-ao/index.html",
+  "/source-ao/privacy.html",
+  "/source-ao/terms.html",
+]);
+
+let updated = 0;
+let skipped = 0;
+
+for (const route of manifest.routes || []) {
+  const sourceUrl = new URL(route.source_url, siteUrl);
+  const sourcePath = decodeURIComponent(sourceUrl.pathname);
+  if (!sourcePath.endsWith(".html") || protectedCanonicalPages.has(sourcePath)) {
+    skipped += 1;
+    continue;
+  }
+
+  const targetPath = route.preview_target
+    ? new URL(route.preview_target, siteUrl).pathname
+    : null;
+  if (targetPath && (targetPath === sourcePath || targetPath === sourcePath.replace(/index\.html$/i, ""))) {
+    skipped += 1;
+    continue;
+  }
+
+  const filePath = resolve(outputRoot, sourcePath.replace(/^\/+/, ""));
+  if (!existsSync(filePath)) {
+    if (route.treatment === "preview_route_pending_redirect_approval" || route.treatment === "preserve_official") {
+      throw new Error("A legacy compatibility route marked for preservation is missing from the production artifact: " + sourcePath);
+    }
+    skipped += 1;
+    continue;
+  }
+
+  let html = readFileSync(filePath, "utf8");
+  if (!/<head\b[^>]*>/i.test(html) || !/<\/head>/i.test(html)) {
+    throw new Error("Legacy HTML page has no complete head element: " + sourcePath);
+  }
+
+  html = html.replace(/<meta\s+name=["']robots["'][^>]*>/gi, "");
+  if (targetPath) {
+    html = html.replace(/<link\s+rel=["']canonical["'][^>]*>/gi, "");
+  }
+
+  const canonical = targetPath
+    ? `<link rel="canonical" href="${new URL(targetPath, siteUrl).toString()}" />`
+    : "";
+  const metadata = `<meta name="robots" content="noindex, follow" />${canonical}`;
+  html = html.replace(/<\/head>/i, `${metadata}</head>`);
+  writeFileSync(filePath, html, "utf8");
+  updated += 1;
+}
+
+console.log(`Legacy compatibility pages prepared: ${updated} noindex pages; ${skipped} canonical or unavailable entries skipped. No redirects were created.`);
