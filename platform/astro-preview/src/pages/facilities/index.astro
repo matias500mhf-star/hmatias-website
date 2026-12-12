@@ -11,10 +11,12 @@ const facilitiesWhatsapp = company.whatsappUri + "?text=" + encodeURIComponent(
 
 import heroPhoto from "../../../../../images/catalogue/caixilharia-vidro-fumado.webp";
 import roofMaintenance from "../../../../../images/catalogue/cobertura-metalica-substituicao.webp";
+import interiorStair from "../../../../../images/catalogue/facilities-interior-stair-finishing.webp";
 import embeddedServices from "../../../../../images/catalogue/instalacoes-embutidas-construcao.webp";
 
 const evidence = [
   { category: "COBERTURAS · MANUTENÇÃO", title: "Intervenção em cobertura metálica", description: "Chapas perfiladas novas junto a chapas existentes numa cobertura em intervenção.", image: roofMaintenance, alt: "Chapas perfiladas novas junto a chapas existentes numa cobertura em intervenção" },
+  { category: "INTERIORES · ACABAMENTOS", title: "Circulação e acabamento interior", description: "Escada em betão e pavimento revestido, registados durante uma fase de acabamento interior.", image: interiorStair, alt: "Escada em betão e pavimento revestido numa área interior durante trabalhos de acabamento" },
   { category: "INSTALAÇÕES · CONSTRUÇÃO", title: "Instalações técnicas embutidas", description: "Pontos técnicos e tubagens integrados numa fase de construção interior.", image: embeddedServices, alt: "Pontos de instalação técnica e tubagens embutidas numa parede em construção" },
 ];
 ---
@@ -119,7 +121,7 @@ const evidence = [
           <div class="section-kicker">03 / ELEMENTOS DE REFERÊNCIA</div>
           <h2 id="pages-facilities-index-section-4-heading">Manutenção e acabamento<br /><em>nas instalações.</em></h2>
         </div>
-        <p>O arquivo fotográfico apresenta duas referências visuais verificadas: uma intervenção em cobertura metálica e pontos de instalação técnica. As legendas limitam-se aos elementos visíveis.</p>
+        <p>O arquivo fotográfico apresenta três referências visuais: uma cobertura metálica em intervenção, elementos de acabamento interior e pontos de instalação técnica. As legendas limitam-se ao que é observável nas imagens.</p>
       </div>
 
       <div class="construction-work-grid facilities-work-grid">
@@ -143,6 +145,7 @@ const evidence = [
         ))}
       </div>
       <div class="portfolio-note"><span>ARQUIVO FOTOGRÁFICO · MANUTENÇÃO E INTERIORES</span><span>ANGOLA</span></div>
+      <p class="facilities-record-link"><a class="underlined-link" href="/catalogo-obras/#obras">Consultar o catálogo de obras e intervenções <span aria-hidden="true">↗</span></a></p>
     </section>
 
 
@@ -174,3 +177,8 @@ const evidence = [
   <SiteFooter />
   <div class="preview-disclaimer">Protótipo tecnológico independente. Não substitui nem modifica o website oficial da HMATIAS.</div>
 </BaseLayout>
+
+<style>
+  .facilities-record-link { margin: 22px 0 0; }
+  .facilities-record-link a { font-size: 11px; }
+</style>
