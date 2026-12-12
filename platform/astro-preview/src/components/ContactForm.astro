@@ -67,17 +67,17 @@ const privacyHref = isEnglish ? "/en/privacy/" : "/privacidade/";
             <span>{isEnglish ? "Unit *" : "Unidade *"}</span>
             <select id="hm-contact-supply-unit" name="supply_unit" required disabled>
               <option value="">{isEnglish ? "Select a unit" : "Seleccione a unidade"}</option>
-              <option value="unidade">{isEnglish ? "Unit" : "Unidade"}</option>
-              <option value="conjunto">{isEnglish ? "Set" : "Conjunto"}</option>
-              <option value="caixa">{isEnglish ? "Box" : "Caixa"}</option>
-              <option value="metro">{isEnglish ? "Metre" : "Metro"}</option>
-              <option value="m²">m²</option>
+              <option value="unit">{isEnglish ? "Unit" : "Unidade"}</option>
+              <option value="set">{isEnglish ? "Set" : "Conjunto"}</option>
+              <option value="box">{isEnglish ? "Box" : "Caixa"}</option>
+              <option value="metre">{isEnglish ? "Metre" : "Metro"}</option>
+              <option value="m2">m²</option>
               <option value="kg">kg</option>
-              <option value="tonelada">{isEnglish ? "Tonne" : "Tonelada"}</option>
-              <option value="litro">{isEnglish ? "Litre" : "Litro"}</option>
-              <option value="rolo">{isEnglish ? "Roll" : "Rolo"}</option>
-              <option value="embalagem">{isEnglish ? "Pack" : "Embalagem"}</option>
-              <option value="outro">{isEnglish ? "Other" : "Outra"}</option>
+              <option value="tonne">{isEnglish ? "Tonne" : "Tonelada"}</option>
+              <option value="litre">{isEnglish ? "Litre" : "Litro"}</option>
+              <option value="roll">{isEnglish ? "Roll" : "Rolo"}</option>
+              <option value="pack">{isEnglish ? "Pack" : "Embalagem"}</option>
+              <option value="other">{isEnglish ? "Other" : "Outra"}</option>
             </select>
           </label>
           <label for="hm-contact-supply-date">
@@ -204,6 +204,26 @@ const privacyHref = isEnglish ? "/en/privacy/" : "/privacidade/";
     event.preventDefault();
     if (!form.reportValidity()) return;
     const data = new FormData(form);
+    const unitValue = clean(data.get("supply_unit"));
+    const unitLabels = {
+      unit: isEnglish ? "unit" : "unidade",
+      set: isEnglish ? "set" : "conjunto",
+      box: isEnglish ? "box" : "caixa",
+      metre: isEnglish ? "metre" : "metro",
+      m2: "m²",
+      kg: "kg",
+      tonne: isEnglish ? "tonne" : "tonelada",
+      litre: isEnglish ? "litre" : "litro",
+      roll: isEnglish ? "roll" : "rolo",
+      pack: isEnglish ? "pack" : "embalagem",
+      other: isEnglish ? "other" : "outra"
+    };
+    const alternativeValue = clean(data.get("supply_alternative"));
+    const alternativeLabels = {
+      yes: isEnglish ? "Yes" : "Sim",
+      no: isEnglish ? "No — exact reference required" : "Não — exige referência exacta",
+      approval: isEnglish ? "Subject to technical approval" : "Sujeito a aprovação técnica"
+    };
     const payload = {
       name: clean(data.get("nome")),
       company: clean(data.get("empresa")),
@@ -216,9 +236,9 @@ const privacyHref = isEnglish ? "/en/privacy/" : "/privacidade/";
         ...(serviceField?.selectedOptions?.[0]?.dataset.serviceKey === "supply" ? [
           (isEnglish ? "Product / material / equipment: " : "Produto / material / equipamento: ") + clean(data.get("supply_item")),
           (isEnglish ? "Manufacturer / reference: " : "Fabricante / referência: ") + clean(data.get("supply_reference")),
-          (isEnglish ? "Quantity: " : "Quantidade: ") + [clean(data.get("supply_quantity")), clean(data.get("supply_unit"))].filter(Boolean).join(" "),
+          (isEnglish ? "Quantity: " : "Quantidade: ") + [clean(data.get("supply_quantity")), unitLabels[unitValue] || unitValue].filter(Boolean).join(" "),
           (isEnglish ? "Required delivery date: " : "Prazo pretendido para entrega: ") + clean(data.get("supply_target_date")),
-          (isEnglish ? "Equivalent alternative: " : "Alternativa equivalente: ") + clean(data.get("supply_alternative")),
+          (isEnglish ? "Equivalent alternative: " : "Alternativa equivalente: ") + (alternativeLabels[alternativeValue] || alternativeValue),
           (isEnglish ? "Technical specifications / standard: " : "Especificações técnicas / norma: ") + clean(data.get("supply_specification"))
         ].filter((value) => !value.endsWith(": ")) : [])
       ].filter(Boolean).join("\n\n")
