@@ -195,7 +195,7 @@ const quoteUrl = (item: SupplyProduct) => {
     item: item.id,
     category: item.category,
     request: item.name_pt || item.name,
-    specification: specificationPt[item.id] || ""
+    specification: specificationForPt(item)
   });
   return "/source-ao/smart-rfq/?" + params.toString();
 };
