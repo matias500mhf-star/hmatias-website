@@ -381,7 +381,8 @@ export async function migrateLegacySupplierContacts(request,env){
       private_supplier_contacts_total:Number(privateContactCount?.total||0),
       remaining_legacy_contacts:0
     });
-  }catch{
+  }catch(error){
+    console.error('[Source AO] Private supplier migration failed:',error instanceof Error?error.message:'unknown_error');
     return fail(env,503,'legacy_contact_migration_failed','Legacy supplier contact migration could not be completed safely.');
   }
 }
