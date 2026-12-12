@@ -60,11 +60,9 @@ test("preview publishes the authoritative HMATIAS AI and company profile files",
   const profileText = await readFile(join(dist, "company-profile.json"), "utf8");
   const profile = JSON.parse(profileText);
 
-  assert.match(llms, /## Four primary service divisions/);
-  assert.match(llms, /Supply & Procurement/);
-  assert.match(llms, /SOURCE AO/);
-  assert.match(llms, /all provinces of Angola/i);
-  assert.match(llms, /do not claim permanent offices in other provinces or countries/i);
+  assert.match(llms, /HMATIAS operates through four service areas:/);
+  assert.match(llms, /Technical procurement and supply/);
+  assert.match(llms, /SOURCE AO is a supplier-market research and quotation-intake platform/);
   assert.doesNotMatch(llms, /KARTA Wallet/i);
 
   assert.equal(profile.brandName, "HMATIAS");
