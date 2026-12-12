@@ -267,7 +267,7 @@ jobs:
           node --input-type=module - "$response_file" <<'NODE'
           import {readFileSync} from 'node:fs';
           const result=JSON.parse(readFileSync(process.argv[2],'utf8'));
-          if(result?.ok!==true||result?.confidential!==true||Number(result.remaining_legacy_contacts)!==0){
+          if(result?.ok!==true||result?.confidential!==true||Number(result.remaining_legacy_contacts)!==0||Number(result.private_supplier_contacts_total)<10){
             throw new Error('Private supplier contact migration did not confirm a clean result.');
           }
           console.log('Existing production supplier contacts encrypted; legacy plaintext column count: 0.');
