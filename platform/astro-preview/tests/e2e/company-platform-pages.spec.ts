@@ -129,7 +129,7 @@ test.describe("HMATIAS company and platform pages", () => {
   test("company page presents the new institutional profile, working method and registered identity", async ({ page }) => {
     await page.goto("/empresa/");
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-AO");
-    await expect(page.locator(".about-hero h1")).toContainText(/Construção, manutenção e fornecimento/);
+    await expect(page.locator(".about-hero h1")).toContainText(/Construção civil, manutenção de instalações/);
     await expect(page.locator(".about-lead").first()).toContainText(/A HMATIAS presta serviços de construção e remodelação/i);
     await expect(page.getByRole("heading", { name: "Antes de cotar, confirmamos o que será feito." })).toBeVisible();
     await expect(page.getByRole("heading", { name: "O que confirmamos antes de avançar." })).toBeVisible();
@@ -182,18 +182,18 @@ test.describe("HMATIAS company and platform pages", () => {
     ]);
     const serviceTitles = await serviceRows.locator("strong").allTextContents();
     expect(serviceTitles).toEqual([
-      "Construction and remodelling",
-      "Facilities and maintenance",
-      "Materials and equipment supply",
-      "Business Services",
+      "Civil construction and remodelling",
+      "Facilities maintenance",
+      "Procurement and supply",
+      "Business support services",
     ]);
   });
 
   test("English About page presents the institutional profile, working method and registered identity", async ({ page }) => {
     await page.goto("/en/about/");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
-    await expect(page.locator(".about-hero h1")).toContainText(/Construction, maintenance and materials supply/);
-    await expect(page.locator(".about-lead").first()).toContainText(/HMATIAS provides construction, maintenance, materials supply and business support/i);
+    await expect(page.locator(".about-hero h1")).toContainText(/Civil construction, facilities maintenance and procurement/);
+    await expect(page.locator(".about-lead").first()).toContainText(/HMATIAS is an Angolan service company delivering civil construction and remodelling/i);
     await expect(page.getByRole("heading", { name: "Before quoting, we confirm what the work includes." })).toBeVisible();
     await expect(page.getByRole("heading", { name: "What we confirm before proceeding." })).toBeVisible();
     await expect(page.locator(".about-purpose-card")).toHaveCount(3);
