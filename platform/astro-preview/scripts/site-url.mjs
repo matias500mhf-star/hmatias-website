@@ -1,4 +1,18 @@
 export function resolveSiteUrl(env = process.env) {
+  // Vercel preview deployments must use their own hostname even when a shared
+  // ASTRO_SITE_URL points to the public production domain.
+  const vercelEnvironment = String(env.VERCEL_ENV ?? "").trim().toLowerCase();
+  const vercelDeploymentHost = String(env.VERCEL_URL ?? "").trim();
+  if (vercelEnvironment && vercelEnvironment !== "production" && vercelDeploymentHost) {
+    const previewUrl = new URL(/^[a-z][a-z\\d+.-]*:\\/\\//i.test(vercelDeploymentHost)
+      ? vercelDeploymentHost
+      : `https://${vercelDeploymentHost}`);
+    if (previewUrl.protocol !== "https:") {
+      throw new Error("Vercel deployment URLs must use HTTPS.");
+    }
+    return previewUrl.origin;
+  }
+
   const explicitSiteUrl = String(env.ASTRO_SITE_URL ?? env.ASTRO_PREVIEW_SITE_URL ?? "").trim();
   if (explicitSiteUrl) {
     const explicitUrl = new URL(explicitSiteUrl);
