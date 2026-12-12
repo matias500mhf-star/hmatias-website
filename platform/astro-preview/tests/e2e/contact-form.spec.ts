@@ -114,7 +114,7 @@ test.describe("HMATIAS general contact intake", () => {
       await item.fill("Perfil tubular de aço");
       await form.locator("#hm-contact-supply-reference").fill("S235JR · 40 × 40 mm");
       await quantity.fill("120");
-      await unit.selectOption("unidade");
+      await unit.selectOption("unit");
       await specification.fill("Aço estrutural S235JR, secção 40 × 40 mm.");
 
       await form.locator("#hm-contact-service").selectOption({ label: entry.otherService });
