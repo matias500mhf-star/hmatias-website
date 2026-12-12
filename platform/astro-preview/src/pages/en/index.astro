@@ -12,56 +12,69 @@ import { company } from "../../data/site";
 ---
 
 <BaseLayout
-  title="HMATIAS | Construction and Materials Supply in Angola"
-  description="Construction, facilities maintenance, materials supply and business support in Angola."
+  title="HMATIAS | Civil Construction, Facilities and Procurement in Angola"
+  description="Civil construction, remodelling, facilities maintenance and procurement of materials and equipment for businesses and institutions in Angola."
   lang="en"
 >
   <SiteHeader />
   <main>
     <section class="hero" id="inicio" aria-labelledby="pages-en-index-section-1-heading">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="eyebrow-line"></span> CONSTRUCTION · MAINTENANCE · MATERIALS SUPPLY</p>
-        <h1 id="pages-en-index-section-1-heading">Construction, maintenance and supply<br /><em>for businesses and private clients.</em></h1>
-        <p class="hero-lead">Construction and remodelling, facilities maintenance, materials supply and administrative support. Send the service, location and requested date; scope and terms are confirmed before work begins.</p>
+        <p class="eyebrow"><span class="eyebrow-line"></span> HMATIAS · CONSTRUCTION · FACILITIES · PROCUREMENT</p>
+        <h1 id="pages-en-index-section-1-heading">Civil construction, maintenance and procurement<br /><em>with defined scope and commercial terms.</em></h1>
+        <p class="hero-lead">We deliver construction and remodelling works, maintain facilities and coordinate the supply of materials and equipment. Each proposal sets out the scope, technical requirements, quantities, programme and commercial terms.</p>
         <div class="hero-actions">
-          <a class="button button-light" href="#services">Explore business areas <span aria-hidden="true">↓</span></a>
-          <a class="text-link text-link-light" href={company.whatsappUri} target="_blank" rel="noopener noreferrer">Contact our team <span aria-hidden="true">↗</span></a>
+          <a class="button button-light" href="#contact">Request a commercial proposal <span aria-hidden="true">↓</span></a>
+          <a class="text-link text-link-light" href="#services">Review our service areas <span aria-hidden="true">↘</span></a>
         </div>
         <div class="hero-meta">
-          <span>HMATIAS · LUANDA, ANGOLA</span>
-          <span>SERVICES IN ANGOLA</span>
+          <span>HMATIAS · VIANA, LUANDA · ANGOLA</span>
+          <span>CONSTRUCTION · MAINTENANCE · PROCUREMENT AND SUPPLY</span>
         </div>
       </div>
       <div class="hero-image-wrap">
         <Picture
           src={heroPhoto}
-          alt="Building interior under construction, with visible block walls, pipes and technical boxes"
+          alt="Construction area showing masonry, pipework and embedded building services"
           widths={[640, 960, 1120]}
           sizes="(max-width: 900px) 100vw, 50vw"
           formats={["avif", "webp"]} fallbackFormat="jpg"
           quality={90}
           loading="eager"
           fetchpriority="high" decoding="async" />
-        <div class="image-index"><span>01</span><span>MASONRY · VISIBLE TECHNICAL INSTALLATIONS</span></div>
+        <div class="image-index"><span>01</span><span>CIVIL WORKS · BUILDING SERVICES</span></div>
       </div>
-      <div class="hero-side-note">CONSTRUCTION · MAINTENANCE · SUPPLY</div>
+      <div class="hero-side-note">CIVIL CONSTRUCTION · MAINTENANCE · PROCUREMENT</div>
     </section>
 
     <ServiceSection />
+    <section class="home-delivery-model section-pad" aria-labelledby="home-delivery-heading">
+      <div class="home-delivery-intro">
+        <p class="section-kicker">DELIVERY METHOD</p>
+        <h2 id="home-delivery-heading">From technical brief<br /><em>to delivery.</em></h2>
+        <p>Every assignment starts with the client's technical and commercial requirements. Scope, resources, programme and responsibilities are defined before work starts or a supply order is approved.</p>
+      </div>
+      <div class="home-delivery-grid">
+        <article><span>01 / ASSESSMENT</span><h3>Define the requirement</h3><p>Identify the site, scope, quantities, technical specification and required date.</p></article>
+        <article><span>02 / REVIEW</span><h3>Technical and commercial assessment</h3><p>Review requirements, compatibility, alternatives, cost and delivery conditions.</p></article>
+        <article><span>03 / PROPOSAL</span><h3>Terms for approval</h3><p>Set out the scope, price, programme, exclusions and commercial conditions.</p></article>
+        <article><span>04 / COORDINATION</span><h3>Execution and delivery</h3><p>Coordinate resources, suppliers, work stages and agreed delivery checks.</p></article>
+      </div>
+    </section>
     <ProjectGallery />
 
     <section class="supply-home-highlight section-pad" aria-labelledby="supply-home-heading">
       <div class="supply-home-copy">
-        <p class="section-kicker">MATERIALS BY ENQUIRY</p>
-        <h2 id="supply-home-heading">Need materials<br /><em>for your project?</em></h2>
-        <p>Send the material specification, quantity, delivery location and requested date. Price and availability are confirmed before a quotation is prepared.</p>
-        <a class="button button-dark" href="/en/supply/">Request a materials quotation <span aria-hidden="true">↗</span></a>
+        <p class="section-kicker">HMATIAS SUPPLY & PROCUREMENT</p>
+        <h2 id="supply-home-heading">Technical procurement<br /><em>and coordinated supply.</em></h2>
+        <p>We consult the market for construction materials, metal profiles and sheets, equipment, PPE and industrial consumables. Each proposal identifies references, quantities, origin, lead time and delivery terms; price and availability are confirmed before order approval.</p>
+        <a class="button button-dark" href="/en/supply/">Review our supply capability <span aria-hidden="true">↗</span></a>
       </div>
       <div class="supply-home-points" aria-label="Materials and equipment categories">
-        <div><span>01</span><p><strong>Construction materials</strong><small>Cement, blocks, mortar and paint by specification.</small></p></div>
-        <div><span>02</span><p><strong>Pipes and metal profiles</strong><small>Material, diameter, thickness and finish.</small></p></div>
-        <div><span>03</span><p><strong>Electrical supplies and air conditioning</strong><small>Cables, breakers, lighting and air-conditioning units.</small></p></div>
-        <div><span>04</span><p><strong>Diamond tools and PPE</strong><small>Cutting, drilling, grinding and personal protection.</small></p></div>
+        <div><span>01</span><p><strong>Construction materials</strong><small>Steel, cement, mortar, roofing sheets and finishes to specification.</small></p></div>
+        <div><span>02</span><p><strong>Pipes and metal profiles</strong><small>Material, section, diameter, thickness and length.</small></p></div>
+        <div><span>03</span><p><strong>Air conditioning and electrical components</strong><small>Capacity, power, voltage and component compatibility.</small></p></div>
+        <div><span>04</span><p><strong>Diamond tools and PPE</strong><small>Discs, core bits, accessories and personal protective equipment.</small></p></div>
       </div>
     </section>
 
@@ -70,6 +83,15 @@ import { company } from "../../data/site";
   </main>
   <SiteFooter />
 <style>
+.home-delivery-model{display:grid;grid-template-columns:minmax(240px,.82fr) minmax(0,1.18fr);gap:clamp(34px,6vw,88px);align-items:start;background:var(--hm-paper)}
+.home-delivery-intro h2{margin:18px 0 22px;font-family:var(--hm-serif);font-size:clamp(36px,4.8vw,60px);font-weight:450;line-height:1.04;letter-spacing:-.045em}
+.home-delivery-intro h2 em{font-weight:400;color:var(--hm-blue-accessible)}
+.home-delivery-intro>p:last-child{max-width:470px;color:var(--hm-muted);font-size:13px;line-height:1.85}
+.home-delivery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--hm-line);border-left:1px solid var(--hm-line)}
+.home-delivery-grid article{min-height:190px;padding:22px;border-right:1px solid var(--hm-line);border-bottom:1px solid var(--hm-line)}
+.home-delivery-grid article>span{color:var(--hm-blue-accessible);font-size:9px;font-weight:700;letter-spacing:.12em}
+.home-delivery-grid h3{margin:17px 0 9px;font-size:16px;font-weight:650;letter-spacing:-.025em}
+.home-delivery-grid article>p{margin:0;color:var(--hm-muted);font-size:11px;line-height:1.75}
 .supply-home-highlight{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:clamp(32px,7vw,100px);align-items:center;background:var(--hm-light)}
 .supply-home-copy h2{margin:18px 0 20px;font-family:var(--hm-serif);font-size:clamp(34px,5vw,62px);font-weight:450;line-height:1.04;letter-spacing:-.045em}
 .supply-home-copy h2 em{font-weight:400}
@@ -81,6 +103,6 @@ import { company } from "../../data/site";
 .supply-home-points p{display:grid;gap:5px;margin:0}
 .supply-home-points strong{color:var(--hm-ink);font-size:13px;font-weight:650}
 .supply-home-points small{color:var(--hm-muted);font-size:11px;line-height:1.65}
-@media(max-width:760px){.supply-home-highlight{grid-template-columns:1fr;gap:26px}}
+@media(max-width:760px){.home-delivery-model{grid-template-columns:1fr;gap:26px}.home-delivery-grid article{min-height:0;padding:18px}.supply-home-highlight{grid-template-columns:1fr;gap:26px}}
 </style>
 </BaseLayout>
