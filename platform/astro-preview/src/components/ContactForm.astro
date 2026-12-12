@@ -9,10 +9,10 @@ const privacyHref = isEnglish ? "/en/privacy/" : "/privacidade/";
 <div class="hm-contact-panel" data-hm-contact-panel data-preview={isPreview ? "true" : "false"} data-whatsapp={company.whatsappUri} data-email={company.commercialEmail}>
   <div class="hm-contact-panel-heading">
     <p class="hm-contact-kicker">{isEnglish ? "COMMERCIAL ENQUIRY" : "PEDIDO COMERCIAL"}</p>
-    <h3>{isEnglish ? "Tell us what you need." : "Descreva o que pretende contratar."}</h3>
+    <h3>{isEnglish ? "Submit a commercial request." : "Submeta o seu pedido comercial."}</h3>
     <p>{isEnglish
-      ? "Provide the information required to assess the request. Do not include passwords, banking details or identity documents."
-      : "Indique os elementos necessários para avaliarmos o pedido. Não envie palavras-passe, dados bancários ou documentos de identificação."}</p>
+      ? "Identify the service area, location and required date. For supply requests, include the product, quantity, unit and technical specification. Do not include passwords, banking details or identity documents."
+      : "Indique a área de serviço, a localização e o prazo pretendido. Nos pedidos de fornecimento, identifique o produto, a quantidade, a unidade e a especificação técnica. Não inclua palavras-passe, dados bancários ou documentos de identificação."}</p>
   </div>
 
   <form id="contactForm" class="hm-contact-form" method="post" novalidate data-analytics-form="general_quote">
@@ -121,7 +121,7 @@ const privacyHref = isEnglish ? "/en/privacy/" : "/privacidade/";
       <button type="submit" disabled>{isEnglish ? "Prepare request" : "Preparar pedido"} <span aria-hidden="true">↗</span></button>
       <p>{isEnglish
         ? "A registration reference is shown only after the system confirms storage. Registration is not a quotation, stock confirmation or order acceptance."
-        : "A referência só é apresentada após confirmação do registo. O registo não constitui cotação, confirmação de stock ou aceitação de encomenda."}</p>
+        : "A referência só é apresentada após confirmação do registo. O registo não constitui cotação, confirmação de disponibilidade ou aceitação de encomenda."}</p>
     </div>
     <p class="hm-contact-fallback-status" data-hmatias-fallback-status role="status" aria-live="polite" hidden></p>
   </form>
