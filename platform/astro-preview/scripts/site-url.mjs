@@ -4,7 +4,7 @@ export function resolveSiteUrl(env = process.env) {
   const vercelEnvironment = String(env.VERCEL_ENV ?? "").trim().toLowerCase();
   const vercelDeploymentHost = String(env.VERCEL_URL ?? "").trim();
   if (vercelEnvironment && vercelEnvironment !== "production" && vercelDeploymentHost) {
-    const previewUrl = new URL(/^[a-z][a-z\\d+.-]*:\\/\\//i.test(vercelDeploymentHost)
+    const previewUrl = new URL(vercelDeploymentHost.startsWith("https://")
       ? vercelDeploymentHost
       : `https://${vercelDeploymentHost}`);
     if (previewUrl.protocol !== "https:") {
