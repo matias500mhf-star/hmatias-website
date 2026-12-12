@@ -11,11 +11,23 @@ if(!outputPath){
   process.exit(2);
 }
 
-const raw=execFileSync('git',['show',`${sourceRef}:source-ao/data/suppliers.json`],{
-  encoding:'utf8',
-  maxBuffer:2*1024*1024,
-  stdio:['ignore','pipe','pipe']
-});
+let raw;
+try{
+  raw=execFileSync('git',['show',`${sourceRef}:source-ao/data/suppliers.json`],{
+    encoding:'utf8',
+    maxBuffer:2*1024*1024,
+    stdio:['ignore','pipe','pipe']
+  });
+}catch{
+  execFileSync('git',['fetch','--no-tags','--depth=1','origin',sourceRef],{
+    stdio:['ignore','ignore','pipe']
+  });
+  raw=execFileSync('git',['show',`${sourceRef}:source-ao/data/suppliers.json`],{
+    encoding:'utf8',
+    maxBuffer:2*1024*1024,
+    stdio:['ignore','pipe','pipe']
+  });
+}
 const parsed=JSON.parse(raw);
 if(!Array.isArray(parsed.suppliers))throw new Error('Legacy supplier source has an invalid shape.');
 
