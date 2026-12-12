@@ -32,80 +32,129 @@ jobs:
         uses: actions/checkout@v7
       - name: Configure Pages
         uses: actions/configure-pages@v6
-      - name: Build public-only site artifact
+      - name: Set up Node.js for Astro production build
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: platform/astro-preview/.node-version
+          cache: npm
+          cache-dependency-path: platform/astro-preview/package-lock.json
+      - name: Resolve and validate production SOURCE AO API
+        shell: bash
+        run: |
+          set -euo pipefail
+          node --input-type=module <<'NODE' >> "$GITHUB_ENV"
+          import { readFileSync } from "node:fs";
+          const runtime = readFileSync("source-ao/runtime-config.js", "utf8");
+          const apiBase = runtime.match(/apiBase:\\s*["']([^"']+)["']/)?.[1];
+          const environment = runtime.match(/environment:\\s*["']([^"']+)["']/)?.[1];
+          if (environment !== "production" || !apiBase || !/^https:\\/\\/source-ao-api\\.[a-z0-9.-]+\\.workers\\.dev$/i.test(apiBase) || /staging|preview/i.test(apiBase)) {
+            throw new Error("The production SOURCE AO API base is missing or does not identify the production Worker.");
+          }
+          process.stdout.write(`PUBLIC_SOURCE_AO_API_BASE=${apiBase}\\n`);
+          NODE
+          echo "Production SOURCE AO API base validated."
+      - name: Install Astro dependencies
+        run: npm ci --prefix platform/astro-preview
+      - name: Build the HMATIAS Astro production site
+        env:
+          ASTRO_SITE_URL: https://comercialhmatiasps.com
+          PUBLIC_INDEXING_ENABLED: "true"
+          PUBLIC_ANALYTICS_ENABLED: "true"
+        run: npm run build --prefix platform/astro-preview
+      - name: Assemble the public site and preserve legacy routes
         shell: bash
         run: |
           set -euo pipefail
           out=".public-site"
           rm -rf "$out"
           mkdir -p "$out"
-          rsync -a ./ "$out"/ \
-            --exclude '.git/' \
-            --exclude '.github/' \
-            --exclude '.public-site/' \
-            --exclude '.source-ao-production-release' \
-            --exclude 'SECURITY.md' \
-            --exclude 'OWNERSHIP.md' \
-            --exclude 'docs/' \
-            --exclude 'cloudflare-ai/' \
-            --exclude '_config.yml' \
-            --exclude '.gitignore' \
-            --exclude 'package.json' \
-            --exclude 'package-lock.json' \
-            --exclude 'vite.config.js' \
-            --exclude 'wrangler.jsonc' \
-            --exclude 'source-ao/backend/' \
-            --exclude 'lead-intake/' \
-            --exclude 'source-ao/data/' \
-            --exclude 'source-ao/docs/' \
-            --exclude 'source-ao/schemas/' \
-            --exclude 'source-ao/data-contract.json' \
-            --exclude 'source-ao/validate-data.mjs' \
-            --exclude 'source-ao/ops.html' \
-            --exclude 'source-ao/ops.js' \
-            --exclude 'source-ao/ops.css' \
-            --exclude 'source-ao/review.html' \
-            --exclude 'source-ao/review.js' \
-            --exclude 'source-ao/review.css' \
-            --exclude 'source-ao/requests.html' \
-            --exclude 'source-ao/requests.js' \
-            --exclude 'source-ao/requests.css' \
-            --exclude 'source-ao/supplier-discovery.html' \
-            --exclude 'source-ao/supplier-discovery.js' \
-            --exclude 'source-ao/website-leads.html' \
+          cp -a platform/astro-preview/dist/. "$out/"
+          rsync -a --ignore-existing ./ "$out"/ \\
+            --exclude '.git/' \\
+            --exclude '.github/' \\
+            --exclude '.public-site/' \\
+            --exclude 'platform/' \\
+            --exclude 'node_modules/' \\
+            --exclude '.source-ao-production-release' \\
+            --exclude 'SECURITY.md' \\
+            --exclude 'OWNERSHIP.md' \\
+            --exclude 'README.md' \\
+            --exclude 'docs/' \\
+            --exclude 'cloudflare-ai/' \\
+            --exclude '_config.yml' \\
+            --exclude '.gitignore' \\
+            --exclude '.env*' \\
+            --exclude 'firebase.json' \\
+            --exclude '.firebaserc' \\
+            --exclude 'assistant-knowledge.js' \\
+            --exclude 'package.json' \\
+            --exclude 'package-lock.json' \\
+            --exclude 'vite.config.js' \\
+            --exclude 'wrangler.jsonc' \\
+            --exclude 'source-ao/backend/' \\
+            --exclude 'lead-intake/' \\
+            --exclude 'source-ao/data/' \\
+            --exclude 'source-ao/docs/' \\
+            --exclude 'source-ao/schemas/' \\
+            --exclude 'source-ao/data-contract.json' \\
+            --exclude 'source-ao/validate-data.mjs' \\
+            --exclude 'source-ao/ops.html' \\
+            --exclude 'source-ao/ops.js' \\
+            --exclude 'source-ao/ops.css' \\
+            --exclude 'source-ao/review.html' \\
+            --exclude 'source-ao/review.js' \\
+            --exclude 'source-ao/review.css' \\
+            --exclude 'source-ao/requests.html' \\
+            --exclude 'source-ao/requests.js' \\
+            --exclude 'source-ao/requests.css' \\
+            --exclude 'source-ao/supplier-discovery.html' \\
+            --exclude 'source-ao/supplier-discovery.js' \\
+            --exclude 'source-ao/website-leads.html' \\
             --exclude 'source-ao/website-leads-ops.js'
           node source-ao/backend/scripts/public-data.mjs "$out/source-ao/data"
+          node platform/astro-preview/scripts/noindex-legacy-pages.mjs "$out"
+          test -f "$out/index.html"
+          test -f "$out/en/index.html"
+          test -f "$out/contacto/index.html"
+          test -f "$out/en/contact/index.html"
+          test -f "$out/supply/index.html"
+          test -f "$out/en/supply/index.html"
+          test -f "$out/source-ao/index.html"
+          test -f "$out/source-ao/smart-rfq/index.html"
+          test -f "$out/en/source-ao/smart-rfq/index.html"
+          test -f "$out/llms.txt"
+          test -f "$out/company-profile.json"
+          test -f "$out/source-ao/runtime-config.js"
           test -f "$out/source-ao/data/catalog.json"
+          test -f "$out/rfq.html"
+          test -f "$out/rfq-en.html"
+          test -f "$out/agendamento.html"
+          test -f "$out/booking.html"
+          test -f "$out/source-ao/rfq.html"
+          test -f "$out/source-ao/opportunity-radar.html"
+          test -f "$out/source-ao/partner-application.html"
           test ! -e "$out/source-ao/data/suppliers.json"
           test ! -e "$out/source-ao/data/services.json"
           test ! -e "$out/source-ao/data/observations.json"
           test ! -e "$out/source-ao/data/verification-queue.json"
-          test -f "$out/index.html"
-          test -f "$out/source-ao/index.html"
           test ! -e "$out/source-ao/backend"
           test ! -e "$out/lead-intake"
           test ! -e "$out/source-ao/docs"
           test ! -e "$out/source-ao/ops.html"
-          test ! -e "$out/source-ao/ops.js"
-          test ! -e "$out/source-ao/ops.css"
           test ! -e "$out/source-ao/review.html"
-          test ! -e "$out/source-ao/review.js"
-          test ! -e "$out/source-ao/review.css"
           test ! -e "$out/source-ao/requests.html"
-          test ! -e "$out/source-ao/requests.js"
-          test ! -e "$out/source-ao/requests.css"
           test ! -e "$out/source-ao/supplier-discovery.html"
-          test ! -e "$out/source-ao/supplier-discovery.js"
           test ! -e "$out/source-ao/website-leads.html"
-          test ! -e "$out/source-ao/website-leads-ops.js"
+          test ! -e "$out/assistant-knowledge.js"
           test ! -e "$out/docs"
           test ! -e "$out/cloudflare-ai"
           test ! -e "$out/OWNERSHIP.md"
           test ! -e "$out/package.json"
           test ! -e "$out/wrangler.jsonc"
           test ! -e "$out/.github"
-          echo "Public-only deployment artifact prepared."
-
+          test ! -e "$out/platform"
+          test ! -e "$out/README.md"
+          echo "Astro production artifact assembled; legacy routes remain accessible without redirects."
       - name: Upload static site
         uses: actions/upload-pages-artifact@v5
         with:
