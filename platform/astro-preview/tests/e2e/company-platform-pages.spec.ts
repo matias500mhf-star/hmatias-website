@@ -248,7 +248,9 @@ test.describe("HMATIAS company and platform pages", () => {
     await expect(page.locator(".credibility-limits-text p")).toHaveCount(3);
 
     await expect(page.locator(".credibility-hero-actions")).toBeVisible();
-    await expect(page.getByRole("link", { name: /Solicitar dossier institucional/ })).toHaveAttribute("href", /^mailto:/);
+    const dossierLink = page.locator(".credibility-hero-actions").getByRole("link", { name: "Solicitar dossier institucional", exact: true });
+    await expect(dossierLink).toHaveCount(1);
+    await expect(dossierLink).toHaveAttribute("href", /^mailto:/);
     const evidenceCards = page.locator(".credibility-proof-strip article");
     await expect(evidenceCards).toHaveCount(4);
     await expect(evidenceCards.nth(0)).toContainText("NIF e registo comercial");
