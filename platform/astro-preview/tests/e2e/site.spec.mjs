@@ -81,11 +81,11 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.getByRole("link", { name: "Voltar ao topo" })).toHaveAttribute("href", "/#inicio");
   });
 
-  test("página de Facilities apresenta serviços e referências visuais", async ({ page }) => {
+  test("página de manutenção de instalações apresenta serviços e referências visuais", async ({ page }) => {
     const response = await page.goto("/facilities/");
     expect(response?.status()).toBe(200);
-    await expect(page).toHaveTitle(/Facilities e Manutenção/);
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Facilities e");
+    await expect(page).toHaveTitle(/Manutenção de Instalações/);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Manutenção de instalações");
     await expect(page.getByRole("heading", { name: "Manutenção de instalações" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Limpeza e conservação" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Apoio operacional", exact: true })).toBeVisible();
