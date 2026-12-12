@@ -4,9 +4,6 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
 import { company, getContactHref, isPublicProductionBuild } from "../../data/site";
-
-const contactHref = getContactHref(false, Astro.site?.hostname);
-const isProductionBuild = isPublicProductionBuild(Astro.site?.hostname);
 import roofMaintenance from "../../../../../images/catalogue/cobertura-metalica-substituicao.webp";
 import metalHall from "../../../../../images/catalogue/galpao-estrutura-metalica.webp";
 import ruralPavilions from "../../../../../images/catalogue/pavilhoes-rurais-concluidos.webp";
@@ -40,6 +37,7 @@ const works = [
 ];
 const siteHostname = Astro.site?.hostname;
 const contactHref = getContactHref(false, siteHostname);
+const isProductionBuild = isPublicProductionBuild(siteHostname);
 ---
 <BaseLayout title="Referências Visuais de Construção e Fornecimento | HMATIAS" description="Referências visuais de construção, materiais e fases de execução. A associação a obras, clientes ou locais só é publicada após confirmação e autorização.">
   <div class="preview-bar"><span><i aria-hidden="true"></i> REFERÊNCIAS VISUAIS</span><span>Construção · Materiais · Execução</span></div>
