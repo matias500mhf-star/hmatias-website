@@ -137,7 +137,9 @@ test('admin migration encrypts legacy contacts and clears supplier plaintext col
   assert.equal(result.remaining_legacy_contacts,0);
   assert.equal(result.imported_private_suppliers,3);
   const legacy=env.__testDb.prepare('SELECT phone,whatsapp,email FROM suppliers WHERE id=?').get('private-supplier-1');
-  assert.deepEqual(legacy,{phone:null,whatsapp:null,email:null});
+  assert.equal(legacy.phone,null);
+  assert.equal(legacy.whatsapp,null);
+  assert.equal(legacy.email,null);
   const privateContact=await router.fetch(new Request('https://source.example/api/admin/sourcing-suppliers/private-supplier-1/contact',{
     headers:{authorization:'Bearer '+env.ADMIN_API_TOKEN}
   }),env);
