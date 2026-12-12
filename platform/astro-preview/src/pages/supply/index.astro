@@ -96,26 +96,26 @@ const quoteUrl = (item: SupplyProduct) => {
 const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Olá, HMATIAS. Pretendo solicitar uma cotação de fornecimento. Seguem a referência, quantidade, destino e prazo pretendido:");
 ---
 <BaseLayout
-  title="Fornecimento de Materiais em Angola | HMATIAS"
-  description="Peça uma cotação de materiais e equipamentos em Angola. Envie especificação, quantidade, local de entrega e prazo. Preço e disponibilidade são confirmados para cada pedido."
+  title="Procurement e Fornecimento Técnico em Angola | HMATIAS"
+  description="Consulta ao mercado e fornecimento de materiais, equipamentos, EPI e consumíveis industriais em Angola. Propostas estruturadas por especificação, quantidade, destino e prazo."
 >
   <SiteHeader />
   <main class="supply-premium" data-language="pt" data-rfq-path="/source-ao/smart-rfq/" data-whatsapp-base={company.whatsappUri}>
     <section class="supply-premium-hero" aria-labelledby="supply-main-heading">
       <div class="supply-premium-hero-copy">
         <nav class="supply-breadcrumb" aria-label="Navegação estrutural"><a href="/">Início</a><span>/</span><span>Fornecimento</span></nav>
-        <p class="supply-eyebrow"><span></span> HMATIAS · FORNECIMENTO</p>
-        <h1 id="supply-main-heading">Materiais e equipamentos para construir, manter e operar.</h1>
-        <p class="supply-hero-lead">A HMATIAS pesquisa fornecedores e prepara propostas segundo a referência, especificação, quantidade, destino e prazo pretendido.</p>
+        <p class="supply-eyebrow"><span></span> HMATIAS · PROCUREMENT E FORNECIMENTO</p>
+        <h1 id="supply-main-heading">Procurement e fornecimento técnico para obras, instalações e operações.</h1>
+        <p class="supply-hero-lead">Consultamos fornecedores para materiais de construção, componentes, equipamentos, EPI e consumíveis industriais. Cada pedido é analisado pela referência, especificação, quantidade, destino e prazo pretendido.</p>
         <form class="supply-search" id="supplySearchForm" role="search" data-analytics-form="supply_catalogue_search">
-          <label class="visually-hidden" for="supplySearchInput">Pesquisar produto, marca ou referência</label>
+          <label class="visually-hidden" for="supplySearchInput">Pesquisar por referência, fabricante ou aplicação técnica</label>
           <span aria-hidden="true">⌕</span>
-          <input id="supplySearchInput" type="search" autocomplete="off" placeholder="Produto, marca, aplicação ou referência" />
+          <input id="supplySearchInput" type="search" autocomplete="off" placeholder="Referência, fabricante, designação ou aplicação técnica" />
           <button type="submit">Pesquisar</button>
         </form>
-        <p class="supply-request-criteria">Para uma proposta comparável, inclua referência ou descrição técnica, especificação, quantidade e unidade, local de entrega e prazo pretendido.</p>
-        <div class="supply-hero-actions"><a class="supply-hero-quote" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href="/source-ao/smart-rfq/?from=supply">Preparar pedido de cotação ↗</a></div>
-        <p class="supply-commercial-note">FORNECIMENTO SOB CONSULTA · A HMATIAS não mantém stock próprio. Preço, disponibilidade, origem, prazo e logística são confirmados para cada pedido. Documentos aplicáveis são identificados na proposta.</p>
+        <p class="supply-request-criteria">Para uma cotação comparável, indique referência ou descrição técnica, norma ou classe aplicável, dimensões, quantidade e unidade, local de entrega e data necessária.</p>
+        <div class="supply-hero-actions"><a class="supply-hero-quote" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href="/source-ao/smart-rfq/?from=supply">Submeter pedido de cotação ↗</a></div>
+        <p class="supply-commercial-note">FORNECIMENTO MEDIANTE CONSULTA · A HMATIAS não anuncia stock próprio. A disponibilidade, origem, preço, validade da proposta, transporte e prazo de fornecimento são confirmados junto do fornecedor e apresentados antes da adjudicação. A documentação aplicável é identificada na proposta.</p>
       </div>
       <figure class="supply-premium-hero-image">
         <Picture src={logisticsPhoto} alt="Perfis metálicos acondicionados para transporte e fornecimento — imagem de referência" widths={[720,960,1200,1440]} sizes="(max-width:760px) 100vw, 50vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={88} loading="eager" decoding="async"/>
@@ -126,21 +126,21 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Olá
 
     <section class="supply-capabilities-section" aria-labelledby="supply-capabilities-heading">
       <div class="supply-capabilities-heading">
-        <div><p class="supply-kicker">CAPACIDADE DE FORNECIMENTO</p><h2 id="supply-capabilities-heading">Como a HMATIAS prepara cada cotação.</h2></div>
-        <p>Consultamos fornecedores, confirmamos a especificação e apresentamos as condições de preço e entrega para aprovação.</p>
+        <div><p class="supply-kicker">MÉTODO DE PROCUREMENT</p><h2 id="supply-capabilities-heading">Do requisito técnico à entrega coordenada.</h2></div>
+        <p>Estruturamos cada consulta para que o cliente avalie a conformidade técnica, o custo total e as condições de fornecimento antes de aprovar a proposta.</p>
       </div>
       <div class="supply-capability-grid">
-        <article class="supply-capability-card"><span class="supply-capability-number">01 / FORNECEDORES</span><h3>Pesquisa nacional e regional</h3><p>Identificação e consulta de fornecedores em Angola e em mercados regionais, de acordo com a especificação, quantidade e viabilidade do pedido.</p></article>
-        <article class="supply-capability-card"><span class="supply-capability-number">02 / COTAÇÃO</span><h3>Consulta e comparação</h3><p>Recolha e análise de propostas, alternativas técnicas, condições de pagamento, origem e prazos, sempre sujeitos a confirmação documental.</p></article>
-        <article class="supply-capability-card"><span class="supply-capability-number">03 / ESPECIFICAÇÃO</span><h3>Enquadramento técnico</h3><p>Conferência de referências, dimensões, normas, compatibilidade e documentação aplicável antes da apresentação da proposta.</p></article>
-        <article class="supply-capability-card"><span class="supply-capability-number">04 / ENTREGA</span><h3>Coordenação do fornecimento</h3><p>Articulação das quantidades, destino, transporte e requisitos de entrega para cada operação, conforme as condições acordadas.</p></article>
+        <article class="supply-capability-card"><span class="supply-capability-number">01 / REQUISITO</span><h3>Definição da necessidade</h3><p>Registo da referência, norma, material, dimensão, unidade, quantidade, aplicação, local de entrega e data necessária. Fichas técnicas e desenhos são associados ao pedido quando disponibilizados.</p></article>
+        <article class="supply-capability-card"><span class="supply-capability-number">02 / MERCADO</span><h3>Consulta a fornecedores</h3><p>Identificação e consulta de fornecedores em Angola e em mercados externos, solicitando preço, origem, disponibilidade, validade da proposta e condições de entrega.</p></article>
+        <article class="supply-capability-card"><span class="supply-capability-number">03 / AVALIAÇÃO</span><h3>Análise técnico-comercial</h3><p>Comparação da especificação, alternativas equivalentes, preço, impostos, condições de pagamento, prazo, transporte e documentação apresentada.</p></article>
+        <article class="supply-capability-card"><span class="supply-capability-number">04 / EXECUÇÃO</span><h3>Proposta e coordenação</h3><p>Apresentação de proposta discriminada para aprovação. Após aceitação, coordenação da encomenda, expedição e entrega segundo as condições acordadas.</p></article>
       </div>
       <div class="supply-capabilities-actions"><p><strong>Necessidade fora do catálogo?</strong> Envie a especificação ou uma lista de materiais.</p><a class="supply-request-primary" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href="/source-ao/smart-rfq/?from=supply">Descrever a necessidade no pedido de cotação ↗</a></div>
     </section>
 
     <section class="supply-category-section" aria-labelledby="supply-categories-heading">
       <div class="supply-section-heading">
-        <div><p class="supply-kicker">FAMÍLIAS DE FORNECIMENTO</p><h2 id="supply-categories-heading">Materiais, equipamentos e soluções para empresas</h2></div>
+        <div><p class="supply-kicker">FAMÍLIAS DE FORNECIMENTO</p><h2 id="supply-categories-heading">Materiais, componentes e equipamentos por especificação</h2></div>
       </div>
       <div class="supply-category-tiles">
         <a class="supply-category-tile supply-category-tile-photo" href="#catalogo" data-category-shortcut="diamond-tools">
@@ -155,19 +155,19 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Olá
         </a>
         <a class="supply-category-tile supply-category-tile-photo" href={familyQuoteUrl("construction", "Chapas metálicas perfiladas para cobertura")}>
           <Picture src={sheetsPhoto} alt="Chapas metálicas perfiladas empilhadas para aplicação em cobertura" widths={[480,720,960,1120]} sizes="(max-width:700px) 100vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={90} loading="lazy" decoding="async"/>
-          <span class="supply-tile-label"><b>Chapas metálicas perfiladas</b><small>Perfil · espessura · comprimento · acabamento</small><small>Preparar pedido técnico</small></span>
+          <span class="supply-tile-label"><b>Chapas perfiladas para cobertura</b><small>Perfil · espessura · revestimento · comprimento</small><small>Preparar pedido técnico</small></span>
           <span class="supply-tile-arrow">↗</span>
         </a>
         <a class="supply-category-tile supply-category-tile-photo" href="#catalogo" data-supply-search="estrutura metálica perfis">
           <Picture src={logisticsPhoto} alt="Perfis metálicos transportados em viatura para mobilização numa obra" widths={[480,720,960,1120]} sizes="(max-width:700px) 100vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={90} loading="lazy" decoding="async"/>
-          <span class="supply-tile-label"><b>Estruturas e logística</b><small>Perfis metálicos · mobilização · transporte</small></span>
+          <span class="supply-tile-label"><b>Perfis metálicos e logística</b><small>Perfis · componentes · acondicionamento e transporte</small></span>
           <span class="supply-tile-arrow">↗</span>
         </a>
         <a class="supply-category-tile supply-category-tile-text" href="#catalogo" data-supply-search="EPI segurança profissional">
           <span class="supply-tile-index">05 / PROTECÇÃO</span><span class="supply-tile-label"><b>EPI e fardamento</b><small>Protecção individual · uniformes · segurança profissional</small></span><span class="supply-tile-arrow">↗</span>
         </a>
         <a class="supply-category-tile supply-category-tile-text" href="#catalogo" data-supply-search="climatização ar condicionado">
-          <span class="supply-tile-index">06 / AVAC</span><span class="supply-tile-label"><b>Climatização e electricidade</b><small>Ar condicionado · componentes · materiais eléctricos</small></span><span class="supply-tile-arrow">↗</span>
+          <span class="supply-tile-index">06 / CLIMATIZAÇÃO</span><span class="supply-tile-label"><b>Climatização e material eléctrico</b><small>Capacidade · potência · tensão · compatibilidade</small></span><span class="supply-tile-arrow">↗</span>
         </a>
         <a class="supply-category-tile supply-category-tile-text" href="#catalogo" data-supply-search="fornecimento industrial">
           <span class="supply-tile-index">07 / INDÚSTRIA</span><span class="supply-tile-label"><b>Fornecimento industrial</b><small>Consumíveis · equipamentos · materiais de apoio</small></span><span class="supply-tile-arrow">↗</span>
@@ -178,9 +178,9 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Olá
 
     <section class="supply-quick-rfq-section" aria-labelledby="supply-quick-rfq-heading">
       <div class="supply-quick-rfq-copy">
-        <p class="supply-kicker">PEDIDO RÁPIDO DE COTAÇÃO</p>
-        <h2 id="supply-quick-rfq-heading">Já tem a referência e a quantidade?</h2>
-        <p>Indique o material, a quantidade e o local de entrega. O pedido segue para o Smart RFQ, onde poderá completar a especificação e o prazo pretendido.</p>
+        <p class="supply-kicker">PEDIDO DE COTAÇÃO (RFQ)</p>
+        <h2 id="supply-quick-rfq-heading">Já dispõe da referência e da quantidade?</h2>
+        <p>Indique a família, a referência, a quantidade, a unidade e o local de entrega. O Smart RFQ permite completar a especificação técnica, o prazo e os dados de contacto.</p>
       </div>
       <form id="quickRfqForm" class="supply-quick-rfq-form" data-quick-rfq-form>
         <label class="supply-quick-rfq-field" for="quick-rfq-category">Área de fornecimento
@@ -220,13 +220,13 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Olá
           <button class="supply-quick-rfq-submit" type="submit">Continuar no Smart RFQ ↗</button>
           <button class="supply-quick-rfq-whatsapp" type="button" data-quick-rfq-whatsapp>Preparar pedido no WhatsApp ↗</button>
         </div>
-        <p class="supply-quick-rfq-note">A informação é preparada para revisão. Não é submetida nem guardada automaticamente nesta página.</p>
+        <p class="supply-quick-rfq-note">Este formulário prepara a passagem para o Smart RFQ. O pedido só fica registado após submissão e emissão de uma referência pela plataforma.</p>
       </form>
     </section>
 
     <section class="supply-catalogue-section" id="catalogo" aria-labelledby="supply-catalogue-heading">
       <div class="supply-section-heading supply-catalogue-heading">
-        <div><p class="supply-kicker">CATÁLOGO DE FORNECIMENTO</p><h2 id="supply-catalogue-heading">Encontre a referência ou família de que precisa.</h2><p class="supply-catalogue-explainer">O índice reúne artigos e famílias de fornecimento. As medidas, normas e referências exactas são confirmadas no pedido.</p></div>
+        <div><p class="supply-kicker">CATÁLOGO TÉCNICO DE REFERÊNCIAS</p><h2 id="supply-catalogue-heading">Referências e famílias para consulta e cotação.</h2><p class="supply-catalogue-explainer">O índice reúne referências de fabricante e famílias de produto. A inclusão de um artigo não significa existência em stock nem preço confirmado; a especificação exacta e a disponibilidade são validadas em cada consulta.</p></div>
         <div class="supply-catalogue-count"><strong>{catalogue.items.length}</strong><span>entradas de catálogo</span></div>
       </div>
 
@@ -234,7 +234,7 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Olá
         <div class="supply-quote-cart-copy">
           <p class="supply-kicker">LISTA DE COTAÇÃO</p>
           <strong id="supplyQuoteCartCount" role="status" aria-live="polite">0 artigos selecionados</strong>
-          <p>Selecione referências no catálogo. No SOURCE AO indica a quantidade, unidade, especificação e prazo de cada artigo.</p>
+          <p>Selecione referências no catálogo. No SOURCE AO, indique a quantidade, unidade, especificação e prazo de cada artigo.</p>
           <ul id="supplyQuoteCartItems"></ul>
         </div>
         <div class="supply-quote-cart-actions">
@@ -285,7 +285,7 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Olá
 
     <section class="supply-documents-section" aria-labelledby="supply-documents-heading">
       <div class="supply-section-heading">
-        <div><p class="supply-kicker">CATÁLOGOS TÉCNICOS</p><h2 id="supply-documents-heading">Documentos para identificar artigos</h2></div>
+        <div><p class="supply-kicker">CATÁLOGOS E DOCUMENTOS TÉCNICOS</p><h2 id="supply-documents-heading">Documentos de referência para especificação</h2></div>
       </div>
       <div class="supply-document-grid">
         <article class="supply-document-card">
@@ -293,14 +293,14 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Olá
           <div class="supply-document-info"><div><span>PDF · PORTUGUÊS · 2026</span><h3>Ferramentas diamantadas</h3></div><a data-analytics-event="catalogue_open" data-analytics-catalogue="diamond_tools" href="/catalogos/hmatias-ferramentas-diamantadas-2026.pdf" target="_blank" rel="noopener noreferrer">Consultar PDF ↗</a></div>
         </article>
         <article class="supply-document-card">
-          <div class="supply-document-cover supply-document-cover-pdf"><span class="supply-pdf-mark">PDF</span><span>CATÁLOGO DE PARCEIRO</span><b>EPI<br/> & FARDAMENTO</b><small>PROTECÇÃO · SEGURANÇA · VESTUÁRIO</small></div>
+          <div class="supply-document-cover supply-document-cover-pdf"><span class="supply-pdf-mark">PDF</span><span>CATÁLOGO DO PARCEIRO ADY-FERRAZ</span><b>EPI<br/> & FARDAMENTO</b><small>PROTECÇÃO · SEGURANÇA · VESTUÁRIO</small></div>
           <div class="supply-document-info"><div><span>PDF · EPI</span><h3>EPI e fardamento</h3><a class="supply-document-route" href="/fornecimento-de-epi-e-fardamento/">Ver categorias e requisitos ↗</a></div><a data-analytics-event="catalogue_open" data-analytics-catalogue="ppe_workwear" href="/catalogos/ady-ferraz-catalogo-epi.pdf" target="_blank" rel="noopener noreferrer">Consultar PDF ↗</a></div>
         </article>
       </div>
     </section>
 
     <section class="supply-request-strip">
-      <div><p class="supply-kicker">PEDIDO DE COTAÇÃO</p><h2>Vários artigos? Envie uma lista única.</h2><p>Selecione até 20 referências numa lista única. No Smart RFQ completa a quantidade, unidade, especificação técnica, destino, prazo e contacto de cada pedido.</p></div>
+      <div><p class="supply-kicker">PEDIDO DE COTAÇÃO</p><h2>Pedido com várias referências? Consolide os artigos numa lista.</h2><p>Selecione até 20 referências numa lista única. No Smart RFQ, complete a quantidade, unidade, especificação técnica, destino, prazo e contacto de cada pedido.</p></div>
       <div><a class="supply-request-primary" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href="/source-ao/smart-rfq/?from=supply">Preparar pedido de cotação ↗</a><a class="supply-request-secondary" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="whatsapp" href={whatsappSupply} target="_blank" rel="noopener noreferrer">Falar com a HMATIAS pelo WhatsApp</a></div>
     </section>
   </main>
