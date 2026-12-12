@@ -92,15 +92,20 @@ test.describe("HMATIAS company and platform pages", () => {
       .toHaveAttribute("href", "/privacidade/");
   });
 
-  test("English Business Services keeps enquiry links inside the isolated preview", async ({ page }) => {
+  test("Business Services routes commercial and appointment requests through the shared form", async ({ page }) => {
+    await page.goto("/business-services/");
+    const ptContact = page.locator(".business-hero .button");
+    await expect(ptContact).toContainText("Solicitar proposta comercial");
+    await expect(ptContact).toHaveAttribute("href", "/contacto/?service=business");
+    await expect(page.locator(".business-booking-link")).toHaveAttribute("href", "/contacto/?service=business&request=appointment");
+
     await page.goto("/en/business-services/");
-    const contact = page.locator(".business-hero .button");
-    await expect(contact).toContainText("Send an email enquiry");
-    await expect(contact).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\.com\?subject=/);
-    await expect(contact).not.toHaveAttribute("target");
-    await expect(page.getByRole("link", { name: "Email Business Services" })).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\.com\?subject=/);
-    await expect(page.getByRole("link", { name: "Request an email response" })).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\.com\?subject=/);
-  });
+    const enContact = page.locator(".business-hero .button");
+    await expect(enContact).toContainText("Request a commercial proposal");
+    await expect(enContact).toHaveAttribute("href", "/en/contact/?service=business");
+    await expect(page.locator(".business-booking-link")).toHaveAttribute("href", "/en/contact/?service=business&request=appointment");
+    await expect(page.getByRole("link", { name: "Contact by email" })).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\\.com\\?subject=/);
+  });;
 
   test("works catalogue preserves the Luanda project, twelve archive records and image descriptions", async ({ page }) => {
     await page.goto("/catalogo-obras/");
