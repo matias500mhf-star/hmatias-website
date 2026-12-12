@@ -475,7 +475,7 @@ assert.ok(existsSync(aboutPath), "About page must be generated");
 const aboutHtml = readFileSync(aboutPath, "utf8");
 const aboutText = aboutHtml.replace(/<[^>]*>/g, " ");
 assert.ok(aboutHtml.includes("SOBRE A HMATIAS"), "About page label is missing");
-assert.match(aboutText, /Ligamos capacidades/, "About page positioning statement is missing");
+assert.match(aboutText, /Antes de cotar, confirmamos o que será feito/, "About page must state how requests are assessed");
 assert.match(aboutText, /Uma estrutura empresarial orientada para necessidades reais/, "About page company story is missing");
 assert.match(aboutText, /MISSÃO[\s\S]*?VISÃO/, "About page must explain its mission and vision");
 assert.match(aboutText, /PRINCÍPIOS DE ACTUAÇÃO/, "About page operating principles are missing");
@@ -674,7 +674,7 @@ assert.ok(englishHomepage.includes('href="/en/business-services/"'), "English ho
 
 const englishAbout = readFileSync(join(outDir, "en", "about", "index.html"), "utf8");
 const englishAboutText = englishAbout.replace(/<[^>]*>/g, " ");
-assert.match(englishAboutText, /Connecting capabilities/, "English About positioning statement is missing");
+assert.match(englishAboutText, /Before quoting, we confirm what the work includes/, "English About page must state how requests are assessed");
 assert.match(englishAboutText, /An operating structure built around real business needs/, "English About company story is missing");
 assert.match(englishAboutText, /MISSION[\s\S]*?VISION/, "English About page must explain its mission and vision");
 assert.match(englishAboutText, /OPERATING PRINCIPLES/, "English About operating principles are missing");
