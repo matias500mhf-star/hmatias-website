@@ -10,11 +10,13 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page).toHaveTitle(/HMATIAS/);
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Construção, manutenção e fornecimento");
     await expect(page.locator("#main-nav")).toBeAttached();
-    await expect(page.getByRole("link", { name: /Contactar a equipa/ })).toBeVisible();
+    await expect(page.getByRole("link", { name: /Falar pelo WhatsApp/ })).toBeVisible();
+    await expect(page.getByRole("link", { name: /Falar pelo WhatsApp/ })).toHaveAttribute("href", /^https:\/\/wa\.me\//);
     await expect(page.getByText("geral@comercialhmatiasps.com").first()).toBeAttached();
     await expect(page.locator("#servicos .service-row")).toHaveCount(4);
     await expect(page.locator("#projetos")).toContainText("Construção em detalhe");
-    await expect(page.locator("#projetos")).toContainText("REFERÊNCIAS VISUAIS · ELEMENTOS VISÍVEIS");
+    await expect(page.locator("#projetos")).toContainText("REFERÊNCIAS VISUAIS");
+    await expect(page.locator("#projetos")).toContainText("As legendas descrevem o que é visível.");
     await expect(page.locator("#projetos")).not.toContainText("Luanda, Angola");
     await expect(page.locator("#projetos .project-card img")).toHaveCount(6);
     await expect(page.locator(".hero-image-wrap img")).toHaveAttribute("alt", /interior/i);
@@ -296,7 +298,7 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
       }
       if (route === "/source-ao/smart-rfq/") {
         await expect(page.locator("#rfqForm")).toBeVisible();
-        await expect(page.getByRole("heading", { name: "O que precisa de encontrar?" })).toBeVisible();
+        await expect(page.getByRole("heading", { name: "Que materiais ou serviços pretende cotar?" })).toBeVisible();
         await expect(page.locator("#rfqNext")).toBeVisible();
         await expect(page.locator("#rfqSubmit")).toBeHidden();
         await expect(page.locator(".rfq-item")).toHaveCount(1);

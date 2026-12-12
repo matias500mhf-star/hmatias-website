@@ -60,11 +60,11 @@ for (const homepage of homepageRoutes) {
     const hero = page.locator(".hero");
     await expect(hero.locator("h1")).toContainText(homepage.language === "en" ? "Construction, maintenance and supply" : "Construção, manutenção e fornecimento");
     const heroExplore = hero.locator(".hero-actions .button");
-    await expect(heroExplore).toContainText(homepage.language === "en" ? "Explore business areas" : "Explorar áreas de negócio");
-    await expect(heroExplore).toHaveAttribute("href", homepage.language === "en" ? "#services" : "#servicos");
-    await expect(hero.locator(".hero-actions .text-link")).toContainText(homepage.language === "en" ? "Contact our team" : "Contactar a equipa");
+    await expect(heroExplore).toContainText(homepage.language === "en" ? "Explore business areas" : "Solicitar orçamento");
+    await expect(heroExplore).toHaveAttribute("href", homepage.language === "en" ? "#services" : "#contacto");
+    await expect(hero.locator(".hero-actions .text-link")).toContainText(homepage.language === "en" ? "Contact our team" : "Falar pelo WhatsApp");
     await expect(hero.locator(".hero-actions .text-link")).toHaveAttribute("href", /^https:\/\/wa\.me\//);
-    const serviceSection = page.locator(homepage.language === "en" ? "#services" : "#servicos");
+    const serviceSection = page.locator(homepage.language === "en" ? "#services" : "#contacto");
     const workSection = page.locator(homepage.language === "en" ? "#projects" : "#projetos");
     await expect(serviceSection.locator(".service-row")).toHaveCount(4);
     await expect(workSection.locator(".project-card img")).toHaveCount(6);

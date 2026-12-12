@@ -7,7 +7,7 @@ test.describe("SOURCE AO Smart RFQ", () => {
     await page.goto("/source-ao/smart-rfq/");
 
     await expect(page).toHaveTitle(/SOURCE AO/);
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("O que precisa de encontrar?");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Que materiais ou serviços pretende cotar?");
     await expect(page.locator("#rfqForm")).toBeVisible();
     await expect(page.locator(".source-rfq-stage-note")).toContainText("Pré-visualização isolada");
     await expect(page.locator(".rfq-item")).toHaveCount(1);
@@ -52,7 +52,7 @@ test.describe("SOURCE AO Smart RFQ", () => {
     await page.goto("/en/source-ao/smart-rfq/");
 
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("What do you need to source?");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("What materials or services do you need quoted?");
     await expect(page.locator("#rfqForm")).toBeVisible();
     await expect(page.locator("#sourceAoPreviewHomeLink")).toHaveAttribute("href", "/en/source-ao/");
     await expect(page.locator("#sourceAoSupplyLink")).toHaveAttribute("href", "/en/supply/");
@@ -66,14 +66,14 @@ test.describe("SOURCE AO Smart RFQ", () => {
 
     await page.locator("#rfqLanguage").click();
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-AO");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("O que precisa de encontrar?");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Que materiais ou serviços pretende cotar?");
     await expect(page.locator(".item-description").first()).toHaveValue("Monthly maintenance of an office building");
     await expect(page.locator("#sourceAoPreviewHomeLink")).toHaveAttribute("href", "/source-ao/");
     await expect(page.locator("#sourceAoSupplyLink")).toHaveAttribute("href", "/supply/");
 
     await page.locator("#rfqLanguage").click();
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
-    await expect(page.getByRole("heading", { level: 1 })).toHaveText("What do you need to source?");
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("What materials or services do you need quoted?");
     await expect(page.locator(".item-description").first()).toHaveValue("Monthly maintenance of an office building");
     await expect(page.locator("#sourceAoPreviewHomeLink")).toHaveAttribute("href", "/en/source-ao/");
     await expect(page.locator("#rfqPrivacyNoticeLink")).toHaveAttribute("href", "/en/source-ao/privacy.html");

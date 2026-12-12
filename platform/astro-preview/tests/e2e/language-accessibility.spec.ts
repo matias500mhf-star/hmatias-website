@@ -7,11 +7,11 @@ test.describe("Bilingual brand and language accessibility", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(page.locator(".brand img")).toHaveAttribute(
       "alt",
-      "HMATIAS — Construction, Facilities, Supply and Business Services",
+      "HMATIAS — Construction, maintenance and materials supply",
     );
     await expect(page.locator(".footer-logo img")).toHaveAttribute(
       "alt",
-      "HMATIAS — Construction, Facilities, Supply and Business Services",
+      "HMATIAS — Construction, maintenance and materials supply",
     );
 
     const languageSwitch = page.locator(".language-switch");
@@ -21,7 +21,7 @@ test.describe("Bilingual brand and language accessibility", () => {
 
     await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute(
       "content",
-      "HMATIAS — Construction, Facilities, Supply and Business Services",
+      "HMATIAS — Construction, maintenance and materials supply",
     );
 
     const legalIdentity = page.locator(".footer-legal-id");
@@ -37,11 +37,11 @@ test.describe("Bilingual brand and language accessibility", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-AO");
     await expect(page.locator(".brand img")).toHaveAttribute(
       "alt",
-      "HMATIAS — Prestação de Serviços",
+      "HMATIAS — Construção, manutenção e fornecimento de materiais",
     );
     await expect(page.locator(".footer-logo img")).toHaveAttribute(
       "alt",
-      "HMATIAS — Prestação de Serviços",
+      "HMATIAS — Construção, manutenção e fornecimento de materiais",
     );
 
     const languageSwitch = page.locator(".language-switch");
@@ -169,11 +169,11 @@ test("all English routes expose matching language, brand descriptions and recipr
     } else {
       await expect(page.locator(".brand img"), englishRoute).toHaveAttribute(
         "alt",
-        "HMATIAS — Construction, Facilities, Supply and Business Services",
+        "HMATIAS — Construction, maintenance and materials supply",
       );
       await expect(page.locator(".footer-logo img"), englishRoute).toHaveAttribute(
         "alt",
-        "HMATIAS — Construction, Facilities, Supply and Business Services",
+        "HMATIAS — Construction, maintenance and materials supply",
       );
       await expect(page.locator(".language-switch"), englishRoute).toHaveAttribute("href", portugueseRoute);
       await expect(page.locator(".language-switch"), englishRoute).toHaveAttribute("lang", "pt-AO");
