@@ -10,7 +10,7 @@ const oppositeUrl = english ? "/source-ao/parceiros/" : "/en/source-ao/partners/
 const privacyUrl = english ? "/en/source-ao/privacy.html" : "/source-ao/privacy.html";
 const capabilities = [
   ["construction", "Construção / obras civis", "Construction / civil works"],
-  ["facilities", "Facilities / manutenção", "Facilities / maintenance"],
+  ["facilities", "Manutenção de instalações", "Facilities / maintenance"],
   ["plumbing", "Canalização / hidráulica", "Plumbing / hydraulics"],
   ["electrical", "Eletricidade", "Electrical"],
   ["hvac", "Climatização / HVAC", "HVAC / air conditioning"],
@@ -29,7 +29,7 @@ const capabilities = [
     <a href={homeUrl}>SOURCE AO</a>
     <span>{english ? "PRIVATE PARTNER INTAKE · PREVIEW" : "CANDIDATURA PRIVADA DE PARCEIROS · PRÉ-VISUALIZAÇÃO"}</span>
   </div>
-  {!apiBase && <p class="partner-stage-note" role="status">{english ? "Isolated preview: submission is disabled until a staging API is configured. No application is sent to the production database." : "Pré-visualização isolada: a submissão fica desactivada até existir uma API de staging configurada. Nenhuma candidatura é enviada para a base de dados de produção."}</p>}
+  {!apiBase && <p class="partner-stage-note" role="status">{english ? "Isolated preview: submission is disabled until a staging API is configured. No application is sent to the production database." : "Pré-visualização isolada: a submissão fica desativada até existir uma API de staging configurada. Nenhuma candidatura é enviada para a base de dados de produção."}</p>}
   {apiBase && <p class="partner-stage-note" role="status">{english ? "Staging environment: submitted applications are stored privately for HMATIAS review. This is not an approval or a commercial commitment." : "Ambiente de staging: as candidaturas são guardadas de forma privada para avaliação da HMATIAS. O registo não representa aprovação nem compromisso comercial."}</p>}
 
   <header class="top">
@@ -48,7 +48,7 @@ const capabilities = [
         <span>01 · {english ? "Company identity" : "Identificação empresarial"}</span>
         <span>02 · {english ? "Verifiable capacity" : "Capacidade comprovável"}</span>
         <span>03 · {english ? "HMATIAS review" : "Revisão HMATIAS"}</span>
-        <span>04 · {english ? "Activation after approval" : "Activação após aprovação"}</span>
+        <span>04 · {english ? "Activation after approval" : "Ativação após aprovação"}</span>
       </div>
     </section>
 
@@ -86,7 +86,7 @@ const capabilities = [
         <div class="section-head">
           <p class="eyebrow dark">{english ? "CAPACITY" : "CAPACIDADE"}</p>
           <h2>{english ? "What can your company deliver?" : "O que a empresa consegue executar ou fornecer?"}</h2>
-          <p>{english ? "Select only capabilities that you can support with commercial or technical evidence." : "Selecione apenas actividades que consegue comprovar comercial ou tecnicamente."}</p>
+          <p>{english ? "Select only capabilities that you can support with commercial or technical evidence." : "Selecione apenas atividades que consegue comprovar comercial ou tecnicamente."}</p>
         </div>
         <div class="checks" id="capabilities" aria-label={english ? "Company capabilities" : "Capacidades da empresa"}>
           {capabilities.map(([value, pt, en]) => <label><input type="checkbox" value={value} /> {english ? en : pt}</label>)}
