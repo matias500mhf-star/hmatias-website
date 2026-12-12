@@ -181,13 +181,13 @@ jobs:
           set -euo pipefail
           base="https://comercialhmatiasps.com"
 
-          check_no_redirect() {
+          check_http_200_without_server_redirect() {
             local path="$1"
             local response status redirects
             response="$(curl --silent --show-error --output /dev/null --write-out '%{http_code} %{num_redirects}' --connect-timeout 15 --max-time 45 "$base$path")"
             read -r status redirects <<< "$response"
             if [[ "$status" != "200" || "$redirects" != "0" ]]; then
-              echo "Expected HTTP 200 without redirects: $path (status=$status redirects=$redirects)"
+              echo "Expected HTTP 200 without a server-side redirect: $path (status=$status redirects=$redirects)"
               exit 1
             fi
           }
@@ -235,7 +235,7 @@ jobs:
             /company-profile.json
           )
           for path in "${canonical_routes[@]}"; do
-            check_no_redirect "$path"
+            check_http_200_without_server_redirect "$path"
           done
 
           node --input-type=module <<'NODE' > /tmp/hmatias-legacy-paths.txt
@@ -256,7 +256,7 @@ jobs:
           NODE
           while IFS= read -r path; do
             [[ -z "$path" ]] && continue
-            check_no_redirect "$path"
+            check_http_200_without_server_redirect "$path"
           done < /tmp/hmatias-legacy-paths.txt
 
           curl --fail --silent --show-error "$base/" -o /tmp/hmatias-home.html
@@ -320,6 +320,8 @@ jobs:
           curl --fail --silent --show-error "$base/construcao.html" -o /tmp/hmatias-legacy-construction.html
           grep -Fq 'noindex, follow' /tmp/hmatias-legacy-construction.html
           grep -Fq 'rel="canonical" href="https://comercialhmatiasps.com/construcao/"' /tmp/hmatias-legacy-construction.html
+          grep -Fq 'http-equiv="refresh"' /tmp/hmatias-legacy-construction.html
+          grep -Fq '/construcao/' /tmp/hmatias-legacy-construction.html
           curl --fail --silent --show-error "$base/rfq.html" -o /tmp/hmatias-legacy-rfq.html
           grep -Fq 'noindex, follow' /tmp/hmatias-legacy-rfq.html
           curl --fail --silent --show-error "$base/source-ao/privacy.html" -o /tmp/hmatias-source-ao-privacy.html
@@ -378,7 +380,7 @@ jobs:
             exit 1
           fi
           grep -Eiq 'não encontrada|not found' /tmp/hmatias-404.html
-          echo "Production smoke test passed: canonical pages, no unexpected redirects, forms, Supply, SOURCE AO API and legacy compatibility."
+          echo "Production smoke test passed: canonical routes have no server-side redirects; legacy compatibility routes and their approved one-hop mappings are available."
   indexnow:
     needs: production-smoke-test
     if: github.ref == 'refs/heads/main'
