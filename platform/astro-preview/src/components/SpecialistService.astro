@@ -18,7 +18,7 @@ const content = {
       conditionTitle: "Execução sujeita a avaliação",
       condition: "Materiais, acessos, segurança, mobilização, quantidades e prazo são verificados antes da proposta e da confirmação do serviço.",
       scopeTitle: "O que pode ser avaliado",
-      scopeLead: "O âmbito final depende da inspecção, das condições de acesso e da necessidade técnica identificada.",
+      scopeLead: "O âmbito final depende da inspeção, das condições de acesso e da necessidade técnica identificada.",
       scope: [
         ["Inspecção visual e levantamento", "Registo das condições observáveis, identificação preliminar de infiltrações, danos aparentes e informação necessária para preparar a proposta."],
         ["Reparação localizada", "Avaliação de chapas, remates, fixações e outros elementos da cobertura que possam exigir intervenção, conforme o diagnóstico e os materiais adequados."],
@@ -63,8 +63,8 @@ const content = {
   },
   "post-construction-cleaning": {
     pt: {
-      parent: "Facilities e Manutenção", parentHref: "/facilities/", area: "facilities",
-      eyebrow: "HMATIAS FACILITIES",
+      parent: "Manutenção de instalações", parentHref: "/facilities/", area: "facilities",
+      eyebrow: "HMATIAS · MANUTENÇÃO DE INSTALAÇÕES",
       title: "Limpeza pós-obra para espaços empresariais.",
       description: "Após uma obra ou remodelação, a remoção de poeiras e resíduos de acabamento é uma etapa importante antes da utilização do espaço. A HMATIAS recebe pedidos de limpeza pós-obra para escritórios, lojas e outras instalações empresariais, com âmbito definido de acordo com a área, o estado do local e as condições de acesso.",
       conditionTitle: "Escopo confirmado antes da execução",
@@ -115,16 +115,16 @@ const content = {
   },
   "ppe-workwear": {
     pt: {
-      parent: "Supply e Procurement", parentHref: "/supply/", area: "supply",
-      eyebrow: "HMATIAS · SUPPLY & PROCUREMENT",
-      title: "Fornecimento de EPI e fardamento para empresas.",
-      description: "A HMATIAS recebe pedidos empresariais de equipamentos de protecção individual e fardamento, com análise das especificações, quantidades, condições de entrega e prazo pretendido antes da apresentação de proposta.",
+      parent: "Aquisição e fornecimento", parentHref: "/supply/", area: "supply",
+      eyebrow: "HMATIAS · AQUISIÇÃO E FORNECIMENTO",
+      title: "Fornecimento de equipamento de proteção individual (EPI) e fardamento para empresas.",
+      description: "A HMATIAS recebe pedidos empresariais de equipamento de proteção individual e fardamento, com análise das especificações, quantidades, condições de entrega e prazo pretendido antes da apresentação de proposta.",
       conditionTitle: "Fornecimento sujeito a confirmação",
       condition: "Marca, modelo, normas exigidas, tamanhos, disponibilidade, transporte e prazo são verificados para cada pedido. A solicitação não confirma stock nem preço.",
       scopeTitle: "O que deve constar do pedido",
       scopeLead: "Uma especificação clara reduz ambiguidades na cotação e na comparação de alternativas.",
       scope: [
-        ["Equipamento de protecção individual", "Indique o tipo de equipamento, aplicação, marca ou referência, norma exigida e características técnicas relevantes."],
+        ["Equipamento de proteção individual", "Indique o tipo de equipamento, aplicação, marca ou referência, norma exigida e características técnicas relevantes."],
         ["Fardamento profissional", "Identifique o tipo de vestuário, composição ou material, tamanhos, cores e requisitos de personalização, quando aplicável."],
         ["Quantidades e entrega", "Indique quantidades por referência ou tamanho, local de entrega e prazo pretendido."]
       ],
@@ -227,6 +227,9 @@ const whatsappText = en
 const whatsappUrl = "https://wa.me/244948806673?text=" + encodeURIComponent(whatsappText);
 const rfqCategory = item.area === "construction" ? "construction" : item.area === "facilities" ? "cleaning-facilities" : "industrial-supply";
 const rfqUrl = smartRfq + "?category=" + encodeURIComponent(rfqCategory) + "&request=" + encodeURIComponent(item.title);
+const contactServiceKey = service === "ppe-workwear" ? "supply" : service === "post-construction-cleaning" ? "facilities" : "construction";
+const contactRequestKey = service === "ppe-workwear" ? "supply" : service === "post-construction-cleaning" ? "maintenance" : "project";
+const contactUrl = (en ? "/en/contact/" : "/contacto/") + "?service=" + contactServiceKey + "&request=" + contactRequestKey;
 const title = item.title + " | HMATIAS";
 ---
 <BaseLayout title={title} description={item.description} lang={lang}>
@@ -282,12 +285,12 @@ const title = item.title + " | HMATIAS";
       <div><p class="section-kicker">03 / {en ? "NEXT STEP" : "PRÓXIMO PASSO"}</p><h2>{item.ctaTitle}</h2><p>{item.ctaText}</p></div>
       <div class="specialist-cta-actions">
         <a class="button button-dark" href={rfqUrl}>{en ? "Prepare request" : "Preparar pedido"} ↗</a>
+        <a href={contactUrl}>{en ? "Use the contact form" : "Preencher formulário de contacto"} ↗</a>
         <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">{en ? "WhatsApp" : "WhatsApp"} ↗</a>
       </div>
     </section>
   </main>
   <SiteFooter />
-  <div class="preview-disclaimer">{en ? "Independent technology preview. The request brief is prepared in the browser and is not an automatic quotation or order." : "Pré-visualização tecnológica independente. O pedido é preparado no navegador e não constitui cotação ou encomenda automática."}</div>
   <style>
     .specialist-page{background:var(--hm-paper);color:var(--hm-ink)}
     .specialist-hero{padding:clamp(54px,7vw,90px) var(--hm-gutter);background:var(--hm-navy);color:#fff}
