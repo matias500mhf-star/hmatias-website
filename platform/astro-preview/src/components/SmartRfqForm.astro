@@ -18,8 +18,8 @@ const isEn = lang === "en";
       </p>
       <div class="rfq-badges" aria-label={isEn ? "Available service areas" : "Áreas de serviço"}>
         <span>{isEn ? "Construction & Remodelling" : "Construção & Remodelação"}</span>
-        <span>{isEn ? "Facilities & Maintenance" : "Facilities & Manutenção"}</span>
-        <span>{isEn ? "Supply & Procurement" : "Supply & Procurement"}</span>
+        <span>{isEn ? "Facilities & Maintenance" : "Manutenção de instalações"}</span>
+        <span>{isEn ? "Supply & Procurement" : "Aquisição e fornecimento técnico"}</span>
       </div>
     </div>
     <aside class="rfq-hero-note">
@@ -27,7 +27,7 @@ const isEn = lang === "en";
       <strong>{isEn ? "This is a request brief, not an automatic quotation." : "Este é um briefing, não uma cotação automática."}</strong>
       <p>{isEn
         ? "The tool does not calculate prices, confirm stock or guarantee delivery dates. Nothing is sent until you choose email or WhatsApp."
-        : "A ferramenta não calcula preços, não confirma stock nem garante prazos. Nada é enviado até escolher e-mail ou WhatsApp."}</p>
+        : "A ferramenta não calcula preços, não confirma disponibilidade nem datas de entrega. Nada é enviado até escolher e-mail ou WhatsApp."}</p>
       <p>{isEn
         ? "Do not enter passwords, banking details or identity document numbers."
         : "Não introduza palavras-passe, dados bancários ou números de documentos de identificação."}</p>
@@ -90,8 +90,8 @@ const isEn = lang === "en";
                 <select id="rfqService" name="service" required>
                   <option value="">{isEn ? "Select an area" : "Selecione uma área"}</option>
                   <option value="construction">{isEn ? "Construction & Remodelling" : "Construção & Remodelação"}</option>
-                  <option value="facilities">{isEn ? "Facilities & Maintenance" : "Facilities & Manutenção"}</option>
-                  <option value="supply">{isEn ? "Supply & Procurement" : "Supply & Procurement"}</option>
+                  <option value="facilities">{isEn ? "Facilities & Maintenance" : "Manutenção de instalações"}</option>
+                  <option value="supply">{isEn ? "Supply & Procurement" : "Aquisição e fornecimento técnico"}</option>
                 </select>
               </div>
               <div class="rfq-field full">
@@ -136,7 +136,7 @@ const isEn = lang === "en";
           </fieldset>
 
           <fieldset class="rfq-section rfq-context" data-service="facilities">
-            <legend>{isEn ? "Facilities & Maintenance" : "Facilities & Manutenção"}</legend>
+            <legend>{isEn ? "Facilities & Maintenance" : "Manutenção de instalações"}</legend>
             <div class="rfq-grid">
               <div class="rfq-field">
                 <label for="facilityType">{isEn ? "Type of facility *" : "Tipo de instalação *"}</label>
@@ -176,7 +176,7 @@ const isEn = lang === "en";
           </fieldset>
 
           <fieldset class="rfq-section rfq-context" data-service="supply">
-            <legend>{isEn ? "Supply & Procurement" : "Supply & Procurement"}</legend>
+            <legend>{isEn ? "Supply & Procurement" : "Aquisição e fornecimento técnico"}</legend>
             <div class="rfq-grid">
               <div class="rfq-field full">
                 <label for="supplyItem">{isEn ? "Product / material / equipment *" : "Produto / material / equipamento *"}</label>
@@ -248,17 +248,17 @@ const isEn = lang === "en";
         <p id="rfqCopyStatus" class="rfq-copy-status" role="status" aria-live="polite"></p>
         <p class="rfq-disclaimer">{isEn
           ? "The reference is generated in your browser only. It is not a quotation, order or contract number. Prices, stock, timing and delivery conditions are confirmed by HMATIAS."
-          : "A referência é gerada apenas no navegador. Não é um número de proposta, encomenda ou contrato. Preços, stock, prazos e condições de entrega são confirmados pela HMATIAS."}</p>
+          : "A referência é gerada apenas no navegador. Não é um número de proposta, encomenda ou contrato. Preços, disponibilidade, prazos e condições de entrega são confirmados pela HMATIAS."}</p>
       </aside>
     </div>
   </section>
 
   <aside class="rfq-bottom-note">
-    <p class="section-kicker">{isEn ? "BUSINESS SERVICES" : "BUSINESS SERVICES"}</p>
+    <p class="section-kicker">{isEn ? "BUSINESS SERVICES" : "SERVIÇOS EMPRESARIAIS"}</p>
     <p>{isEn
       ? "For administrative or document support, use the dedicated Business Services page."
-      : "Para apoio administrativo ou documental, utilize a página própria de Business Services."}
-      <a href={isEn ? "/en/business-services/" : "/business-services/"}>{isEn ? "View Business Services" : "Consultar Business Services"} ↗</a>
+      : "Para apoio administrativo ou documental, consulte a página de Serviços empresariais."}
+      <a href={isEn ? "/en/business-services/" : "/business-services/"}>{isEn ? "View Business Services" : "Consultar serviços empresariais"} ↗</a>
     </p>
   </aside>
 </main>
