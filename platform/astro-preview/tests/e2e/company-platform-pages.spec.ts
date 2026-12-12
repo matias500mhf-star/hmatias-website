@@ -27,27 +27,27 @@ test.describe("HMATIAS company and platform pages", () => {
   test("isolated preview enquiry CTAs never redirect to the live production website", async ({ page }) => {
     for (const route of ["/empresa/", "/credibilidade/", "/en/about/", "/en/credibility/"]) {
       await page.goto(route);
-      await expect(page.locator(".header-cta")).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\.com\?subject=/);
-      await expect(page.locator(".nav-quote")).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\.com\?subject=/);
-      await expect(page.locator(".footer-contacts a[href^='mailto:geral@comercialhmatiasps.com']").last()).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\.com\?subject=/);
+      const contactPath = route.startsWith("/en/") ? "/en/contact/" : "/contacto/";
+      await expect(page.locator(".header-cta")).toHaveAttribute("href", contactPath);
+      await expect(page.locator(".nav-quote")).toHaveAttribute("href", contactPath);
+      await expect(page.locator(".footer-contacts a[href^='mailto:geral@comercialhmatiasps.com']").last()).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\.com$/);
       await expect(page.locator('.header-cta[href^="https://comercialhmatiasps.com"], .nav-quote[href^="https://comercialhmatiasps.com"], .footer-contacts a[href^="https://comercialhmatiasps.com"]')).toHaveCount(0);
       if (route === "/empresa/" || route === "/en/about/") {
-        await expect(page.locator(".about-hero-actions a[href^='mailto:geral@']")).toHaveCount(1);
-        await expect(page.locator(".about-contact-actions a[href^='mailto:geral@']")).toHaveCount(1);
+        await expect(page.locator(".about-hero-actions a[href='/contacto/']")).toHaveCount(1);
+        await expect(page.locator(".about-contact-actions a[href='/contacto/']")).toHaveCount(1);
       }
     }
   });
 
   test("homepage keeps enquiry CTAs inside the isolated preview in both languages", async ({ page }) => {
     await page.goto("/");
-    const portugueseForm = page.locator(".contact-actions").getByRole("link", { name: "Enviar pedido por e-mail" });
-    await expect(portugueseForm).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\.com\?subject=/);
-    await expect(portugueseForm).not.toHaveAttribute("target");
+    await page.goto("/");
+    await expect(page.locator("#contactForm")).toBeVisible();
+    await expect(page.locator(".header-cta")).toHaveAttribute("href", "/contacto/");
 
     await page.goto("/en/");
-    const englishForm = page.locator(".contact-actions").getByRole("link", { name: "Send an email enquiry" });
-    await expect(englishForm).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\.com\?subject=/);
-    await expect(englishForm).not.toHaveAttribute("target");
+    await expect(page.locator("#contactForm")).toBeVisible();
+    await expect(page.locator(".header-cta")).toHaveAttribute("href", "/en/contact/");
   });
 
   test("homepage preserves the approved four-area service sequence and routes Business Services internally", async ({ page }) => {
@@ -58,9 +58,9 @@ test.describe("HMATIAS company and platform pages", () => {
     expect(serviceHrefs).toEqual(["/construcao/", "/facilities/", "/supply/", "/business-services/"]);
     const serviceTitles = await serviceRows.locator("strong").allTextContents();
     expect(serviceTitles).toEqual([
-      "Construção e remodelação",
-      "Manutenção de instalações",
-      "Fornecimento de materiais",
+      "Construção civil e remodelação",
+      "Manutenção técnica de instalações",
+      "Aquisição e fornecimento",
       "Serviços empresariais",
     ]);
     const businessLink = page.locator('.service-row[href="/business-services/"]');
