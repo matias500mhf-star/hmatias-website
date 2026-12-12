@@ -1022,9 +1022,9 @@ for (const pagePath of generatedPages) {
   // commercial form handoff on this system page.
   if (relativePagePath !== "404.html") {
     const expectedContactPath = isEnglishPage ? "/en/contact/" : "/contacto/";
-    const contactLink = [...pageFooter.matchAll(/<a\\b[^>]*>/g)]
+    const contactLink = [...pageFooter.matchAll(/<a\b[^>]*>/g)]
       .map((match) => match[0])
-      .find((anchor) => (anchor.match(/\\bhref="([^"]+)"/)?.[1] ?? "") === expectedContactPath);
+      .find((anchor) => (anchor.match(/\bhref="([^"]+)"/)?.[1] ?? "") === expectedContactPath);
     assert.ok(contactLink, "Commercial contact CTA must lead to the dedicated contact page: " + relativePagePath);
     assert.doesNotMatch(contactLink, /target="_blank"/, "Internal contact navigation must stay in the same tab: " + relativePagePath);
   }
@@ -1038,7 +1038,7 @@ for (const [route, language] of [["contacto", "pt-AO"], ["en/contact", "en"]]) {
   assert.match(contactHtml, new RegExp('<html lang="' + language + '"'), "Contact route language must match: /" + route + "/");
   assert.match(contactHtml, /id="contactForm"/, "Contact route must contain the commercial form: /" + route + "/");
   assert.match(contactHtml, /name="privacy_consent"/, "Contact route must include explicit privacy consent: /" + route + "/");
-  assert.match(contactHtml, /website-lead-client\\.js/, "Contact route must load the protected lead-intake client: /" + route + "/");
+  assert.match(contactHtml, /website-lead-client\.js/, "Contact route must load the protected lead-intake client: /" + route + "/");
 }
 const homepageHtml = readFileSync(join(outDir, "index.html"), "utf8");
 assert.match(homepageHtml, /id="contactForm"/, "Homepage must expose the commercial contact form");
