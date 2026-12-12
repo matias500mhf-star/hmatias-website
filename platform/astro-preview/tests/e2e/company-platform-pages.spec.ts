@@ -105,6 +105,14 @@ test.describe("HMATIAS company and platform pages", () => {
     await expect(enContact).toHaveAttribute("href", "/en/contact/?service=business");
     await expect(page.locator(".business-booking-link")).toHaveAttribute("href", "/en/contact/?service=business&request=appointment");
     await expect(page.getByRole("link", { name: "Contact by email" })).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\\.com\\?subject=/);
+
+    await page.goto("/contacto/?service=business&request=appointment");
+    await expect(page.locator("#hm-contact-service")).toHaveValue("Serviços empresariais");
+    await expect(page.locator("#hm-contact-details")).toHaveAttribute("placeholder", /data e o período preferidos/);
+
+    await page.goto("/en/contact/?service=business&request=appointment");
+    await expect(page.locator("#hm-contact-service")).toHaveValue("Business support services");
+    await expect(page.locator("#hm-contact-details")).toHaveAttribute("placeholder", /preferred date and time window/);
   });;
 
   test("works catalogue preserves the Luanda project, twelve archive records and image descriptions", async ({ page }) => {
