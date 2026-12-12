@@ -84,8 +84,8 @@ test("commercial service pages expose measurable, service-specific quotation act
     "Business Services must expose a measurable WhatsApp action");
   assert.ok(business.includes('data-analytics-service="business_services" data-analytics-method="email"'),
     "Business Services must expose a measurable email action");
-  assert.ok(business.includes('data-analytics-method={isProductionBuild ? "booking" : "email"}'),
-    "Booking CTA must report its real production or preview destination");
+  assert.ok(business.includes('data-analytics-method="website_form" href={bookingHref}'),
+    "Business Services assessment CTA must be tracked as the website enquiry form used in preview and production");
 });
 
 test("Supply catalogue search and public catalogues expose privacy-safe measurement hooks", async () => {
