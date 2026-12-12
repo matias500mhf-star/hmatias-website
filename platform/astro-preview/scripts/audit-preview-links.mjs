@@ -2,15 +2,10 @@ import assert from "node:assert/strict";
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
-import { resolveSiteUrl } from "./site-url.mjs";
 
 const root = resolve(join(fileURLToPath(new URL(".", import.meta.url)), ".."));
 const dist = join(root, "dist");
 assert.ok(existsSync(dist), "Build output missing. Run npm run build first.");
-const configuredSite = new URL(resolveSiteUrl(process.env));
-const productionIndexingEnabled = process.env.PUBLIC_INDEXING_ENABLED === "true"
-  && configuredSite.protocol === "https:"
-  && configuredSite.hostname === "comercialhmatiasps.com";
 const htmlFiles = [];
 function walk(dir) {
   for (const entry of readdirSync(dir, { withFileTypes: true })) {
@@ -21,16 +16,6 @@ function walk(dir) {
 }
 walk(dist);
 const failures = [];
-const approvedOperationalContactForms = new Set(productionIndexingEnabled ? [
-  "https://comercialhmatiasps.com/#contacto",
-  "https://comercialhmatiasps.com/en.html#contact",
-] : []);
-const approvedBusinessServiceHandoffs = new Set(productionIndexingEnabled ? [
-  "https://comercialhmatiasps.com/servicos-administrativos.html#contacto-business",
-  "https://comercialhmatiasps.com/agendamento.html",
-] : []);
-const approvedContactFormsUsed = new Set();
-const approvedBusinessHandoffsUsed = new Set();
 const observedOfficialDestinations = new Set();
 let checked = 0;
 for (const file of htmlFiles) {
@@ -47,17 +32,8 @@ for (const file of htmlFiles) {
     try { target = new URL(href, base); } catch { failures.push({ route, href, reason: "invalid URL" }); continue; }
     if (["comercialhmatiasps.com", "www.comercialhmatiasps.com"].includes(target.hostname.toLowerCase())) {
       observedOfficialDestinations.add(target.href);
-      if (approvedOperationalContactForms.has(target.href)) {
-        approvedContactFormsUsed.add(target.href);
-        checked++;
-        continue;
-      }
-      if (approvedBusinessServiceHandoffs.has(target.href)) {
-        approvedBusinessHandoffsUsed.add(target.href);
-        checked++;
-        continue;
-      }
-      failures.push({ route, href, reason: "unapproved legacy official website destination" }); continue;
+      failures.push({ route, href, reason: "internal link points back to the production domain; use the local route" });
+      continue;
     }
     if (target.origin !== "https://preview.invalid") continue;
     const pathname = decodeURIComponent(target.pathname);
@@ -67,11 +43,9 @@ for (const file of htmlFiles) {
     checked++;
   }
 }
-assert.deepEqual([...approvedContactFormsUsed].sort(), [...approvedOperationalContactForms].sort(), "Both language versions must retain the two approved Resend contact-form destinations; observed official destinations: " + JSON.stringify([...observedOfficialDestinations]));
-assert.deepEqual([...approvedBusinessHandoffsUsed].sort(), [...approvedBusinessServiceHandoffs].sort(), "Business Services must preserve exactly the approved official request and booking handoffs; observed official destinations: " + JSON.stringify([...observedOfficialDestinations]));
 if (failures.length) {
   console.error("Preview link audit FAILED:");
   for (const item of failures.slice(0, 100)) console.error("- " + item.route + " -> " + item.href + ": " + item.reason);
   assert.fail(failures.length + " broken/legacy links across " + htmlFiles.length + " pages");
 }
-console.log("Preview link audit PASS: " + checked + " local/approved operational links checked across " + htmlFiles.length + " pages; " + (productionIndexingEnabled ? "only the two Resend contact forms and two exact Business Services request/booking handoffs may reach the official website." : "preview contains no live operational form or Business Services handoff to the official website."));
+console.log("Site link audit PASS: " + checked + " local links checked across " + htmlFiles.length + " pages; contact and Business Services handoffs stay on canonical local routes.");
