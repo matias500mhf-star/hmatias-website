@@ -52,4 +52,4 @@ Durante a execução, verifique alinhamento, sobreposições, fixações, remate
 
 O portefólio documenta uma substituição localizada de chapas de cobertura, com fixação mecânica e integração na cobertura existente. Não permite afirmar a área, o prazo, o valor contratual, o cliente ou a localização exacta. A HMATIAS mantém esses dados fora da publicação quando não estão autorizados ou documentados.
 
-**Nota de transparência:** a fotografia corresponde ao registo visual da intervenção no portefólio HMATIAS; este artigo não acrescenta dados contratuais nem identifica o cliente.
+**Nota de transparência:** a fotografia de capa é ilustrativa, tem crédito de Mugabi Owen/Unsplash e não representa a intervenção descrita nem integra o registo visual HMATIAS. O registo da intervenção referido no artigo é distinto da imagem; este artigo não acrescenta dados contratuais nem identifica o cliente.
