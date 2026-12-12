@@ -212,31 +212,88 @@ function supplierCountry(location=''){
   return 'AO';
 }
 
+function supplierCountry(location=''){
+  const text=String(location).toLowerCase();
+  if(/namibia/.test(text))return 'NA';
+  if(/south\\s+africa|africa do sul/.test(text))return 'ZA';
+  return 'AO';
+}
+
 export async function migrateLegacySupplierContacts(request,env){
   if(!isAdmin(request,env))return fail(env,401,'unauthorized','Admin authorization required.');
   if(!env.PII_ENCRYPTION_KEY)return fail(env,503,'privacy_key_unavailable','Secure supplier storage is not configured.');
+
+  let input={};
   try{
-    const result=await env.SOURCE_AO_DB.prepare(`
-      SELECT id,name,legal_name,location,website,public_status,last_verified_at,
-             categories_json,capabilities_json,phone,whatsapp,email
+    const raw=await request.text();
+    if(new TextEncoder().encode(raw).byteLength>200000)return fail(env,413,'payload_too_large','Supplier migration payload exceeds 200 KB.');
+    input=raw?JSON.parse(raw):{};
+  }catch{return fail(env,400,'invalid_json','A valid JSON migration payload is required.');}
+
+  const imported=Array.isArray(input?.suppliers)?input.suppliers:[];
+  if(imported.length>100)return fail(env,413,'too_many_suppliers','Supplier migration is limited to 100 records per request.');
+
+  try{
+    const legacyRows=await env.SOURCE_AO_DB.prepare(`
+      SELECT id,name,location,website,public_status,last_verified_at,categories_json,capabilities_json,
+             phone,whatsapp,email
       FROM suppliers
       WHERE NULLIF(TRIM(COALESCE(phone,'')),'') IS NOT NULL
          OR NULLIF(TRIM(COALESCE(whatsapp,'')),'') IS NOT NULL
          OR NULLIF(TRIM(COALESCE(email,'')),'') IS NOT NULL
     `).all();
-    const rows=result.results||[];
-    const statements=[];
-    for(const row of rows){
+
+    const records=new Map();
+    for(const row of legacyRows.results||[]){
+      records.set(row.id,{
+        ...row,
+        contact:{
+          ...(row.phone?{phone:String(row.phone)}:{}),
+          ...(row.whatsapp?{whatsapp:String(row.whatsapp)}:{}),
+          ...(row.email?{email:String(row.email)}:{})
+        }
+      });
+    }
+
+    for(const row of imported){
+      const id=clean(row?.id,120);
+      const name=clean(row?.name,220);
+      if(!id||!name)continue;
       const contact={
-        ...(row.phone?{phone:String(row.phone)}:{}),
-        ...(row.whatsapp?{whatsapp:String(row.whatsapp)}:{}),
-        ...(row.email?{email:String(row.email)}:{})
+        ...(clean(row.phone,80)?{phone:clean(row.phone,80)}:{}),
+        ...(clean(row.whatsapp,80)?{whatsapp:clean(row.whatsapp,80)}:{}),
+        ...(clean(row.email,180)?{email:clean(row.email,180)}:{})
       };
+      if(!Object.keys(contact).length)continue;
+      const existing=records.get(id)||{};
+      let categories=Array.isArray(row.category)?row.category:[];
+      if(!categories.length&&existing.categories_json){
+        try{categories=JSON.parse(existing.categories_json||'[]')}catch{categories=[]}
+      }
+      const capabilities=Array.isArray(row.capabilities)?row.capabilities:[];
+      records.set(id,{
+        ...existing,
+        id,name,
+        location:clean(row.location,180)||existing.location||'Angola',
+        website:safeUrl(row.website)||existing.website||null,
+        public_status:clean(row.verification_status,40)||existing.public_status||'source_checked',
+        last_verified_at:clean(row.last_verified_at,80)||existing.last_verified_at||null,
+        categories_json:JSON.stringify(array(categories,50)),
+        capabilities_json:JSON.stringify(array(capabilities,50)),
+        contact
+      });
+    }
+
+    const statements=[];
+    let migratedCount=0;
+    for(const row of records.values()){
+      const contact=row.contact||{};
       const encrypted=await encryptPrivateText(JSON.stringify(contact),env.PII_ENCRYPTION_KEY);
-      let capabilities=[];
-      try{capabilities=JSON.parse(row.capabilities_json||'[]')}catch{capabilities=[]}
-      const country=supplierCountry(row.location);
+      const location=row.location||'Angola';
+      const country=supplierCountry(location);
       const quality=QUALITY.has(row.public_status)?row.public_status:'source_checked';
+      const capabilities=(()=>{try{return JSON.parse(row.capabilities_json||'[]')}catch{return []}})();
+      const brands=[];
       statements.push(env.SOURCE_AO_DB.prepare(`
         INSERT INTO private_sourcing_suppliers(
           id,name,country_code,market_channel,supplier_role,location,website,capabilities_json,brands_json,
@@ -244,47 +301,68 @@ export async function migrateLegacySupplierContacts(request,env){
           internal_notes,last_verified_at
         ) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
         ON CONFLICT(id) DO UPDATE SET
-          name=excluded.name,
-          country_code=excluded.country_code,
-          market_channel=excluded.market_channel,
-          supplier_role=excluded.supplier_role,
-          location=excluded.location,
-          website=excluded.website,
+          name=excluded.name,country_code=excluded.country_code,market_channel=excluded.market_channel,
+          supplier_role=excluded.supplier_role,location=excluded.location,website=excluded.website,
           capabilities_json=excluded.capabilities_json,
-          quality_status=excluded.quality_status,
-          private_contact_encrypted=COALESCE(private_sourcing_suppliers.private_contact_encrypted,excluded.private_contact_encrypted),
-          contact_hint=COALESCE(private_sourcing_suppliers.contact_hint,excluded.contact_hint),
+          private_contact_encrypted=excluded.private_contact_encrypted,
+          contact_hint=excluded.contact_hint,
           last_verified_at=COALESCE(excluded.last_verified_at,private_sourcing_suppliers.last_verified_at),
           updated_at=CURRENT_TIMESTAMP
       `).bind(
-        row.id,row.name,country,country==='AO'?'formal':'regional','supplier',row.location||null,
-        safeUrl(row.website),JSON.stringify(array(capabilities,50)),'[]',quality,'[]','unknown',
-        encrypted,contactHint(contact),null,row.last_verified_at||null
+        row.id,row.name,country,country==='AO'?'formal':'regional','supplier',location,
+        safeUrl(row.website),JSON.stringify(array(capabilities,50)),JSON.stringify(brands),
+        quality,'[]','unknown',encrypted,contactHint(contact),null,row.last_verified_at||null
       ));
+      migratedCount++;
     }
-    if(rows.length){
-      statements.push(env.SOURCE_AO_DB.prepare(`
-        UPDATE suppliers SET phone=NULL,whatsapp=NULL,email=NULL
-        WHERE NULLIF(TRIM(COALESCE(phone,'')),'') IS NOT NULL
-           OR NULLIF(TRIM(COALESCE(whatsapp,'')),'') IS NOT NULL
-           OR NULLIF(TRIM(COALESCE(email,'')),'') IS NOT NULL
-      `));
-      await env.SOURCE_AO_DB.batch(statements);
-    }
-    const remaining=await env.SOURCE_AO_DB.prepare(`
-      SELECT COUNT(*) total FROM suppliers
+
+    const candidateRows=await env.SOURCE_AO_DB.prepare(`
+      SELECT id,phone,whatsapp,email FROM search_candidates
       WHERE NULLIF(TRIM(COALESCE(phone,'')),'') IS NOT NULL
          OR NULLIF(TRIM(COALESCE(whatsapp,'')),'') IS NOT NULL
          OR NULLIF(TRIM(COALESCE(email,'')),'') IS NOT NULL
-    `).first();
-    if(Number(remaining?.total||0)!==0){
-      return fail(env,503,'legacy_contact_cleanup_incomplete','Legacy supplier contact cleanup did not complete.');
+    `).all();
+    for(const row of candidateRows.results||[]){
+      const contact={
+        ...(row.phone?{phone:String(row.phone)}:{}),
+        ...(row.whatsapp?{whatsapp:String(row.whatsapp)}:{}),
+        ...(row.email?{email:String(row.email)}:{})
+      };
+      const encrypted=await encryptPrivateText(JSON.stringify(contact),env.PII_ENCRYPTION_KEY);
+      statements.push(env.SOURCE_AO_DB.prepare(`
+        UPDATE search_candidates SET private_contact_encrypted=?,
+          phone=NULL,whatsapp=NULL,email=NULL WHERE id=?
+      `).bind(encrypted,row.id));
     }
+
+    // Legacy supplier rows are cleared only after every contact has been encrypted successfully.
+    statements.push(env.SOURCE_AO_DB.prepare(`
+      UPDATE suppliers SET phone=NULL,whatsapp=NULL,email=NULL
+      WHERE phone IS NOT NULL OR whatsapp IS NOT NULL OR email IS NOT NULL
+    `));
+    if(statements.length)await env.SOURCE_AO_DB.batch(statements);
+
+    const [supplierRemaining,candidateRemaining]=await Promise.all([
+      env.SOURCE_AO_DB.prepare(`
+        SELECT COUNT(*) total FROM suppliers
+        WHERE NULLIF(TRIM(COALESCE(phone,'')),'') IS NOT NULL
+           OR NULLIF(TRIM(COALESCE(whatsapp,'')),'') IS NOT NULL
+           OR NULLIF(TRIM(COALESCE(email,'')),'') IS NOT NULL
+      `).first(),
+      env.SOURCE_AO_DB.prepare(`
+        SELECT COUNT(*) total FROM search_candidates
+        WHERE NULLIF(TRIM(COALESCE(phone,'')),'') IS NOT NULL
+           OR NULLIF(TRIM(COALESCE(whatsapp,'')),'') IS NOT NULL
+           OR NULLIF(TRIM(COALESCE(email,'')),'') IS NOT NULL
+      `).first()
+    ]);
+    const remaining=Number(supplierRemaining?.total||0)+Number(candidateRemaining?.total||0);
+    if(remaining!==0)return fail(env,503,'legacy_contact_cleanup_incomplete','Legacy supplier contact cleanup did not complete.');
     return json(env,{
       ok:true,
       confidential:true,
-      migrated_count:rows.length,
-      cleared_count:rows.length,
+      imported_private_suppliers:migratedCount,
+      migrated_legacy_candidates:(candidateRows.results||[]).length,
       remaining_legacy_contacts:0
     });
   }catch{
