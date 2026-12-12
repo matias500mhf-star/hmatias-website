@@ -41,12 +41,12 @@ const pageService = (() => {
   const path = Astro.url.pathname.replace(/\/+$/, "/");
   const serviceMap: Record<string, { name: string; serviceType: string[] }> = {
     "/supply/": {
-      name: isEnglish ? "Supply & Procurement" : "Supply e Procurement",
-      serviceType: ["Procurement", "Supplier sourcing", "Business supply"],
+      name: isEnglish ? "Materials supply" : "Fornecimento de materiais",
+      serviceType: isEnglish ? ["Materials supply", "Supplier research", "Construction materials"] : ["Fornecimento de materiais", "Pesquisa de fornecedores", "Materiais de construção"],
     },
     "/en/supply/": {
-      name: "Supply & Procurement",
-      serviceType: ["Procurement", "Supplier sourcing", "Business supply"],
+      name: "Materials and equipment supply",
+      serviceType: ["Materials supply", "Supplier research", "Construction materials"],
     },
     "/construcao/": {
       name: "Construção e Infraestrutura",
@@ -57,11 +57,11 @@ const pageService = (() => {
       serviceType: ["Civil construction", "Remodelling", "Infrastructure"],
     },
     "/facilities/": {
-      name: "Facilities e Manutenção",
-      serviceType: ["Facilities management", "Manutenção de instalações", "Apoio operacional"],
+      name: "Manutenção de instalações",
+      serviceType: ["Manutenção de instalações", "Limpeza", "Apoio operacional"],
     },
     "/en/facilities/": {
-      name: "Facilities & Maintenance",
+      name: "Facilities maintenance",
       serviceType: ["Facilities management", "Building maintenance", "Operational support"],
     },
     "/business-services/": {
@@ -133,8 +133,8 @@ const graph: Record<string, unknown>[] = [
     ],
     sameAs: [company.instagramUrl],
     description: isEnglish
-      ? "Angolan company based in Viana, Luanda, providing construction, facilities and maintenance, supply and procurement, and business services for projects in Angola."
-      : "Empresa angolana sediada em Viana, Luanda, com actividade em construção, facilities e manutenção, supply e procurement, e serviços empresariais para projectos em Angola.",
+      ? "Angolan company in Viana, Luanda. Construction, facilities maintenance, materials supply and business support."
+      : "Empresa angolana em Viana, Luanda. Construção, manutenção, fornecimento de materiais e apoio administrativo.",
   },
   {
     "@type": "WebSite",

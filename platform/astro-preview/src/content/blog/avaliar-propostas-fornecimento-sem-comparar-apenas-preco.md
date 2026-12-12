@@ -2,7 +2,7 @@
 title: "Como avaliar propostas de fornecimento para além do preço"
 description: "Um método para comparar conformidade técnica, custo total, prazo, documentação e risco antes de escolher uma proposta de fornecimento."
 pubDate: 2026-11-13
-category: "Procurement e fornecimento"
+category: "Fornecimento e compras"
 author: "Equipa Editorial HMATIAS"
 coverImage: "https://images.unsplash.com/photo-1748347084012-075796185d56?auto=format&fit=crop&w=1440&q=80"
 coverAlt: "Técnico a inspecionar equipamento industrial numa instalação de produção."

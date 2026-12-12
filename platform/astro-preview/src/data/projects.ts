@@ -30,14 +30,14 @@ export const projects: Project[] = [
     alt: "Equipamento de movimentação de terras num terreno natural"
   },
   {
-    category: "Facilities · Manutenção",
+    category: "Coberturas · Manutenção",
     title: "Chapas de cobertura perfilada",
     description: "Chapas perfiladas novas junto a chapas existentes numa cobertura em intervenção.",
     image: cobertura,
     alt: "Chapas perfiladas novas junto a chapas existentes numa cobertura em intervenção"
   },
   {
-    category: "Construção rural",
+    category: "Estruturas cobertas",
     title: "Pavilhões com cobertura metálica",
     description: "Dois pavilhões alongados com cobertura metálica e laterais parcialmente abertas.",
     image: pavilhoes,
@@ -52,9 +52,9 @@ export const projects: Project[] = [
   },
   {
     category: "Estruturas de betão",
-    title: "Reservatório compartimentado",
+    title: "Estrutura de betão compartimentada",
     description: "Estrutura compartimentada em betão, apresentada durante a fase de construção.",
     image: waterTank,
-    alt: "Estrutura compartimentada em betão com divisórias internas"
+    alt: "Estrutura de betão com vários compartimentos internos visíveis"
   }
 ];

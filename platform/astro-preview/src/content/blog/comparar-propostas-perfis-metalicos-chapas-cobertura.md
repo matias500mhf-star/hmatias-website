@@ -2,7 +2,7 @@
 title: "Como comparar propostas de perfis metálicos e chapas de cobertura"
 description: "Critérios para comparar perfis e chapas de cobertura em pedidos de fornecimento: dimensões, espessura, acabamento, unidade, transporte e documentação."
 pubDate: 2026-11-13
-category: "Procurement e fornecimento"
+category: "Fornecimento e compras"
 author: "Equipa Comercial HMATIAS"
 coverImage: "https://images.unsplash.com/photo-1671022442106-c787685d9fed?auto=format&fit=crop&w=1440&q=80"
 coverAlt: "Vigas e perfis metálicos empilhados num armazém industrial."
@@ -14,9 +14,9 @@ language: "pt-AO"
 draft: false
 ---
 
-O arquivo visual da HMATIAS regista perfis metálicos preparados para montagem estrutural e chapas metálicas perfiladas destinadas a sistemas de cobertura. São categorias reais do portefólio; para comparar propostas, a designação genérica do material não é suficiente.
+Ao pedir propostas de perfis metálicos e chapas de cobertura, indique secção, comprimento, espessura, acabamento, quantidade e unidade de venda. Sem estes dados, não é possível confirmar se os preços são comparáveis.
 
-Este guia reúne os campos que devem ser confirmados antes de comparar preços. Não apresenta cotações, fornecedores ou transacções específicas.
+Este guia reúne os campos que devem ser confirmados antes de comparar preços. Não apresenta cotações, fornecedores ou transações específicas.
 
 ## 1. Perfis metálicos: compare a mesma secção
 
@@ -26,10 +26,10 @@ Uma proposta de perfis deve identificar, conforme o produto:
 - Altura, largura e espessura;
 - Comprimento por peça e tolerâncias relevantes;
 - Qualidade ou classe do aço, quando especificada;
-- Revestimento ou protecção superficial;
+- Revestimento ou proteção superficial;
 - Quantidade e unidade de fornecimento.
 
-Preço por peça, por metro e por quilograma não são bases directamente comparáveis. Normalize a unidade e confirme se o comprimento e a secção são iguais.
+Preço por peça, por metro e por quilograma não são bases diretamente comparáveis. Normalize a unidade e confirme se o comprimento e a secção são iguais.
 
 ## 2. Chapas de cobertura: confirme perfil e dimensão útil
 
@@ -63,7 +63,7 @@ Um documento genérico não substitui a identificação do produto proposto. Reg
 
 ## 6. Não confunda pesquisa com confirmação
 
-Uma referência encontrada no catálogo ou numa pesquisa de sourcing não confirma, por si só, fornecedor, stock, preço ou prazo. A HMATIAS separa a identificação de uma possível opção da confirmação comercial necessária antes de apresentar uma proposta.
+A pesquisa pode identificar opções, mas não confirma fornecedor, existência do produto, preço ou prazo. Esses dados só entram na proposta depois de validação comercial.
 
 Se existir uma alternativa técnica, a equivalência deve ser analisada antes de a colocar lado a lado com a especificação original.
 
@@ -71,4 +71,4 @@ Se existir uma alternativa técnica, a equivalência deve ser analisada antes de
 
 Para perfis ou chapas, envie referência ou desenho, dimensões, espessura, quantidade, unidade, destino e data pretendida. Indique também se aceita alternativas equivalentes. O SOURCE AO Smart RFQ permite organizar estes dados num pedido estruturado.
 
-**Nota de transparência:** a fotografia de capa é ilustrativa, creditada a Corey Willett/Unsplash, e não faz parte do arquivo visual HMATIAS nem documenta um fornecimento ou uma obra da empresa. Este artigo não divulga preços, fornecedores, propostas recebidas ou dados de clientes.
+**Nota:** a fotografia de capa é ilustrativa, creditada a Corey Willett/Unsplash, e não documenta um fornecimento ou uma obra da HMATIAS. Este artigo não divulga preços, fornecedores, propostas recebidas ou dados de clientes.

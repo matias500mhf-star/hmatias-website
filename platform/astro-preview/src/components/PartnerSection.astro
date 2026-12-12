@@ -10,15 +10,15 @@ const isEnglish = Astro.url.pathname.startsWith("/en/");
 <section class="partner-section" id={isEnglish ? "partners" : "parceiros"} aria-labelledby="partner-section-heading">
   <div class="partner-section-head">
     <div>
-      <p class="section-kicker">{isEnglish ? "COMMERCIAL AND TECHNICAL NETWORK" : "REDE COMERCIAL E TÉCNICA"}</p>
+      <p class="section-kicker">{isEnglish ? "REFERENCED COMPANIES" : "EMPRESAS REFERENCIADAS"}</p>
       <h2 id="partner-section-heading">{isEnglish ? <>Suppliers and specialist<br /><em>collaborators.</em></> : <>Fornecedores e colaboradores<br /><em>especializados.</em></>}</h2>
       <p>{isEnglish
-        ? "A network of suppliers and specialist organisations supporting HMATIAS operations. Participation, scope and availability are confirmed for each request."
-        : "Uma rede de fornecedores e entidades especializadas que apoia as operações da HMATIAS. A participação, o âmbito e a disponibilidade são confirmados para cada pedido."}</p>
+        ? "The logos below are commercial references. Their inclusion does not confirm a partnership, representation, availability or price; each condition is confirmed for the specific request."
+        : "Os logótipos abaixo são referências comerciais. A sua presença não confirma parceria, representação, disponibilidade ou preço; cada condição é confirmada para o pedido em causa."}</p>
     </div>
   </div>
 
-  <div class="partner-logos" aria-label={isEnglish ? "Commercial and technical network" : "Rede comercial e técnica"}>
+  <div class="partner-logos" aria-label={isEnglish ? "Referenced companies" : "Empresas referenciadas"}>
     <a class="partner-logo partner-logo-miliart" href="https://www.miliart-angola.com/" target="_blank" rel="noopener noreferrer" aria-label={isEnglish ? "Miliart official website" : "Website oficial da Miliart"}>
       <img src={miliartLogo.src} alt="Miliart" width="320" height="142" loading="lazy" decoding="async" />
     </a>

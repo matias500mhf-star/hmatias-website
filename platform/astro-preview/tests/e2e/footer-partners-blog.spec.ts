@@ -12,19 +12,19 @@ const articlePairs = [
   {
     pt: "/blog/como-preparar-um-pedido-de-cotacao/",
     en: "/en/blog/how-to-prepare-a-comparable-supply-quotation/",
-    categoryPt: "Procurement e fornecimento",
+    categoryPt: "Fornecimento e compras",
     categoryEn: "Procurement and Supply",
   },
   {
     pt: "/blog/avaliar-propostas-fornecimento-sem-comparar-apenas-preco/",
     en: "/en/blog/evaluating-supply-proposals-beyond-price/",
-    categoryPt: "Procurement e fornecimento",
+    categoryPt: "Fornecimento e compras",
     categoryEn: "Procurement and Supply",
   },
   {
     pt: "/blog/comparar-propostas-perfis-metalicos-chapas-cobertura/",
     en: "/en/blog/comparing-metal-profiles-and-roofing-sheets/",
-    categoryPt: "Procurement e fornecimento",
+    categoryPt: "Fornecimento e compras",
     categoryEn: "Procurement and Supply",
   },
   {
@@ -42,7 +42,7 @@ const articlePairs = [
   {
     pt: "/blog/recepcao-e-conferencia-de-fornecimentos/",
     en: "/en/blog/receiving-and-inspecting-supply-deliveries/",
-    categoryPt: "Procurement e fornecimento",
+    categoryPt: "Fornecimento e compras",
     categoryEn: "Procurement and Supply",
   },
 ] as const;
@@ -54,7 +54,7 @@ for (const homepage of homepageRoutes) {
     await expect(page.locator("html")).toHaveAttribute("lang", homepage.language);
     await expect(page.locator(".partner-section")).toBeVisible();
     await expect(page.locator(".ecosystem-block, .ecosystem-card, .ecosystem-grid")).toHaveCount(0);
-    await expect(page.locator(".partner-section")).toContainText(homepage.language === "en" ? "COMMERCIAL AND TECHNICAL NETWORK" : "REDE COMERCIAL E TÉCNICA");
+    await expect(page.locator(".partner-section")).toContainText(homepage.language === "en" ? "REFERENCED COMPANIES" : "EMPRESAS REFERENCIADAS");
     await expect(page.locator("#partner-section-heading")).toContainText(homepage.language === "en" ? "Suppliers and specialist" : "Fornecedores e colaboradores");
     await expect(page.locator(".partner-section")).not.toContainText(/AfriNex Technologies|NEXORA/i);
     const hero = page.locator(".hero");
@@ -265,14 +265,14 @@ for (const homepage of homepageRoutes) {
 
     const operations = page.locator(".footer-operations");
     await expect(operations.getByRole("link", { name: /Construction|Construção/ })).toBeVisible();
-    await expect(operations.getByRole("link", { name: /Facilities/ })).toBeVisible();
-    const supplyLabel = homepage.language === "en" ? "Supply" : "Fornecimento e procurement";
+    await expect(operations.getByRole("link", { name: /Facilities|Manutenção de instalações/ })).toBeVisible();
+    const supplyLabel = homepage.language === "en" ? "Supply" : "Fornecimento de materiais";
     const supplyLink = operations.getByRole("link", { name: supplyLabel, exact: true });
     await expect(supplyLink).toBeVisible();
     await expect(supplyLink).toHaveAttribute("href", homepage.language === "en" ? "/en/supply/" : "/supply/");
     const businessLabel = homepage.language === "en" ? "Business Services" : "Serviços empresariais";
     await expect(operations.getByRole("link", { name: businessLabel, exact: true })).toBeVisible();
-    await expect(operations.locator(".footer-subnav").getByRole("link", { name: /Works catalogue|Catálogo de Obras/ }))
+    await expect(operations.locator(".footer-subnav").getByRole("link", { name: /Visual references|Referências visuais/ }))
       .toHaveAttribute("href", homepage.language === "en" ? "/en/works-catalogue/" : "/catalogo-obras/");
     await expect(operations.locator(".footer-subnav").getByRole("link", { name: /Projects in development|Projetos em desenvolvimento/ }))
       .toHaveAttribute("href", homepage.language === "en" ? "/en/integrated-yard/" : "/estaleiro/");

@@ -2,7 +2,7 @@
 title: "Como preparar um pedido de cotação que permita uma proposta comparável"
 description: "Um guia prático sobre especificações, quantidades, destino, prazo e documentação para preparar pedidos de cotação de fornecimento mais claros."
 pubDate: 2026-11-11
-category: "Procurement e fornecimento"
+category: "Fornecimento e compras"
 author: "Equipa Comercial HMATIAS"
 coverImage: "https://images.unsplash.com/photo-1721937127582-ed331de95a04?auto=format&fit=crop&w=1440&q=80"
 coverAlt: "Interior de armazém com caixas e paletes organizadas em corredores de armazenamento."
@@ -64,7 +64,7 @@ Uma proposta mais barata pode não representar o menor custo final quando inclui
 
 ## Como a HMATIAS trata um pedido de fornecimento
 
-A HMATIAS trabalha sob consulta e não apresenta stock próprio como disponibilidade garantida. Depois de receber o pedido, analisa as especificações, consulta fornecedores e procura confirmar preço, disponibilidade, origem, prazo e condições logísticas. Só depois dessa verificação pode estruturar uma proposta para apreciação do cliente.
+A HMATIAS trabalha sob consulta e não mantém um catálogo público de disponibilidade. Depois de receber o pedido, verifica especificações, preço, existência do produto, origem, prazo e condições de entrega junto de fornecedores. Após essa validação, pode apresentar uma proposta ao cliente.
 
 Pedidos incompletos não precisam de ser abandonados: a equipa pode solicitar os dados em falta antes de avançar. O importante é distinguir os elementos confirmados das estimativas e preferências.
 

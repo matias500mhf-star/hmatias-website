@@ -24,15 +24,15 @@ import luandaMasonry from "../../../../../images/catalogue/obra-privada-luanda-d
 const works = [
   {category:"Coberturas · Manutenção",title:"Intervenção em cobertura metálica",description:"Registo de chapas perfiladas novas colocadas junto às chapas existentes, documentando uma fase de substituição localizada.",image:roofMaintenance,alt:"Chapas metálicas perfiladas novas e existentes numa cobertura em intervenção"},
   {category:"Estruturas Metálicas",title:"Galpão com estrutura metálica",description:"Estrutura metálica e cobertura em execução, com fechamentos em chapa e alvenaria de apoio visíveis no registo.",image:metalHall,alt:"Galpão com estrutura metálica, cobertura e fechamentos em chapa"},
-  {category:"Construção Rural · Infraestrutura",title:"Pavilhões com cobertura metálica",description:"Vista exterior de dois pavilhões alongados, com cobertura metálica e laterais parcialmente abertas para ventilação.",image:ruralPavilions,alt:"Dois pavilhões rurais com cobertura metálica vermelha e laterais ventiladas"},
+  {category:"Estruturas cobertas",title:"Pavilhões com cobertura metálica",description:"Vista exterior de dois pavilhões alongados, com cobertura metálica e laterais parcialmente abertas.",image:ruralPavilions,alt:"Dois pavilhões alongados com cobertura metálica e laterais parcialmente abertas"},
   {category:"Terraplanagem",title:"Movimentação e preparação de terreno",description:"Equipamento de movimentação de terras numa área de solo natural, com marcas de circulação e acumulação de material escavado.",image:sitePreparation,alt:"Equipamento de movimentação de terras em terreno de solo vermelho"},
   {category:"Alvenaria · Execução",title:"Alvenaria e execução de vãos",description:"Paredes em blocos de betão com vãos de acesso e elementos de betão aparente na composição da edificação.",image:masonry,alt:"Paredes em blocos de betão com vãos e elementos de betão aparente"},
-  {category:"Obras Hidráulicas · Betão",title:"Reservatório em betão com divisórias",description:"Estrutura em betão com compartimentos internos visíveis e superfícies interiores revestidas.",image:waterTank,alt:"Reservatório em betão com vários compartimentos internos"},
+  {category:"Estruturas de betão",title:"Estrutura de betão compartimentada",description:"Estrutura em betão com vários compartimentos internos visíveis.",image:waterTank,alt:"Estrutura de betão com compartimentos internos visíveis"},
   {category:"Obras Complementares",title:"Anexo com cobertura apoiada em estrutura metálica",description:"Área coberta junto a uma edificação existente, com estrutura metálica aparente e cobertura em telha cerâmica.",image:coveredAnnex,alt:"Anexo coberto junto a uma edificação com estrutura metálica e telha cerâmica"},
   {category:"Caixilharia · Fechamentos",title:"Caixilharia de alumínio e vidro fumado",description:"Conjunto de vãos com perfis de alumínio, painéis de vidro fumado e porta central de correr.",image:aluminiumGlass,alt:"Vãos com caixilharia de alumínio e painéis de vidro fumado"},
-  {group:"supply",category:"Supply · Estruturas",title:"Perfis metálicos",description:"Perfis metálicos organizados junto a uma frente de alvenaria. O registo documenta o material armazenado em obra, não o seu dimensionamento.",image:metalProfiles,alt:"Perfis metálicos organizados junto a uma parede de alvenaria"},
-  {group:"supply",category:"Supply · Coberturas",title:"Chapas perfiladas para cobertura",description:"Chapas metálicas perfiladas organizadas em pilhas, apresentadas como referência visual de material para cobertura.",image:roofSheets,alt:"Chapas metálicas perfiladas organizadas em pilhas"},
-  {group:"supply",category:"Logística · Estruturas",title:"Transporte de elementos metálicos",description:"Elementos metálicos transportados numa viatura de carga, documentando uma operação de logística de materiais.",image:logistics,alt:"Viatura de carga com elementos metálicos para transporte"},
+  {group:"supply",category:"Fornecimento · Estruturas",title:"Perfis metálicos",description:"A imagem mostra perfis metálicos junto a uma frente de alvenaria; não confirma secção, dimensões ou aplicação final.",image:metalProfiles,alt:"Perfis metálicos organizados junto a uma parede de alvenaria"},
+  {group:"supply",category:"Fornecimento · Coberturas",title:"Chapas perfiladas para cobertura",description:"Chapas metálicas perfiladas organizadas em pilhas, apresentadas como referência visual de material para cobertura.",image:roofSheets,alt:"Chapas metálicas perfiladas organizadas em pilhas"},
+  {group:"supply",category:"Logística · Estruturas",title:"Transporte de elementos metálicos",description:"Elementos metálicos sobre uma viatura de carga, apresentados como referência de transporte.",image:logistics,alt:"Viatura de carga com elementos metálicos para transporte"},
   {category:"Construção · Instalações",title:"Infraestruturas técnicas em fase de obra",description:"Interior de uma edificação em construção, com paredes em bloco, tubagens e caixas técnicas visíveis.",image:embeddedServices,alt:"Interior em construção com alvenaria, tubagens e caixas técnicas"}
 ];
 const siteHostname = Astro.site?.hostname;
@@ -41,15 +41,15 @@ const contactHref = getContactHref(false, siteHostname);
 const contactTarget = getContactTarget(siteHostname);
 const contactRel = getContactRel(siteHostname);
 ---
-<BaseLayout title="Catálogo de Obras, Intervenções e Fornecimentos | HMATIAS" description="Catálogo visual HMATIAS com fotografias de elementos de construção, fases de execução, materiais e referências de fornecimento em Angola. As legendas descrevem o que é visível; a associação a uma obra ou cliente é apresentada apenas quando confirmada e autorizada.">
-  <div class="preview-bar"><span><i aria-hidden="true"></i> ARQUIVO VISUAL HMATIAS</span><span>Obras · Intervenções · Fornecimentos</span></div>
+<BaseLayout title="Referências Visuais de Construção e Fornecimento | HMATIAS" description="Referências visuais de construção, materiais e fases de execução. A associação a obras, clientes ou locais só é publicada após confirmação e autorização.">
+  <div class="preview-bar"><span><i aria-hidden="true"></i> REFERÊNCIAS VISUAIS</span><span>Construção · Materiais · Execução</span></div>
   <SiteHeader />
   <main class="works-catalogue">
     <section class="works-catalogue-hero" aria-labelledby="pages-catalogo-obras-index-section-1-heading">
       <div class="works-catalogue-hero-inner">
-        <p class="eyebrow"><span class="eyebrow-line"></span> ARQUIVO VISUAL HMATIAS</p>
-        <h1 id="pages-catalogo-obras-index-section-1-heading">Obras, intervenções<br /><em>e fornecimentos.</em></h1>
-        <p>Seleção de fotografias de elementos construtivos, fases de execução e referências de fornecimento. O catálogo descreve o que cada imagem permite observar; a associação a obras, clientes e localizações é apresentada apenas quando confirmada e autorizada.</p>
+        <p class="eyebrow"><span class="eyebrow-line"></span> REFERÊNCIAS VISUAIS</p>
+        <h1 id="pages-catalogo-obras-index-section-1-heading">Construção e fornecimento<br /><em>em Angola.</em></h1>
+        <p>Fotografias de elementos construtivos, fases de execução e materiais. As legendas descrevem o que é visível; a associação de uma imagem a uma obra, cliente ou localização só é publicada quando confirmada e autorizada.</p>
         <div class="hero-actions">
           <a class="button button-light" href={contactHref} target={contactTarget} rel={contactRel}>{isProductionBuild ? "Solicitar avaliação" : "Enviar pedido por e-mail"} <span aria-hidden="true">↗</span></a>
           <a class="text-link text-link-light" href={company.constructionUrl}>Construção &amp; Infraestrutura <span aria-hidden="true">↗</span></a>
@@ -99,8 +99,8 @@ const contactRel = getContactRel(siteHostname);
 
     <section class="works-catalogue-body section-pad" id="obras" aria-labelledby="pages-catalogo-obras-index-section-2-heading">
       <div class="section-heading">
-        <div><div class="section-kicker">03 / REGISTOS DE EXECUÇÃO</div><h2 id="pages-catalogo-obras-index-section-2-heading">Obras e intervenções<br /><em>documentadas em fotografia.</em></h2></div>
-        <p>Registos de estruturas, preparação de terrenos, alvenaria, coberturas, reservatórios e trabalhos complementares. Cada legenda descreve apenas o que a imagem permite observar.</p>
+        <div><div class="section-kicker">03 / REFERÊNCIAS VISUAIS</div><h2 id="pages-catalogo-obras-index-section-2-heading">Elementos construtivos<br /><em>e fases de execução.</em></h2></div>
+        <p>Fotografias de estruturas, preparação de terreno, alvenaria, coberturas e outros elementos visíveis. Cada legenda descreve apenas o que aparece na imagem.</p>
       </div>
       <div class="works-catalogue-grid">
         {works.filter((work) => work.group !== "supply").map((work,index) => (
@@ -112,7 +112,7 @@ const contactRel = getContactRel(siteHostname);
       </div>
     </section>
     <section class="works-catalogue-supply section-pad" id="fornecimentos" aria-labelledby="works-catalogue-supply-heading">
-      <div class="section-heading"><div><div class="section-kicker">04 / MATERIAIS E LOGÍSTICA</div><h2 id="works-catalogue-supply-heading">Fornecimento e mobilização<br /><em>de materiais.</em></h2></div><p>Registos visuais de materiais e transporte. As imagens não representam confirmação de stock ou disponibilidade actual.</p></div>
+      <div class="section-heading"><div><div class="section-kicker">04 / MATERIAIS E LOGÍSTICA</div><h2 id="works-catalogue-supply-heading">Fornecimento e mobilização<br /><em>de materiais.</em></h2></div><p>Registos visuais de materiais e transporte. As fotografias não confirmam preço, prazo ou disponibilidade dos materiais.</p></div>
       <div class="works-catalogue-grid works-catalogue-supply-grid">
         {works.filter((work) => work.group === "supply").map((work,index) => (
           <article class="works-catalogue-card">
@@ -121,7 +121,7 @@ const contactRel = getContactRel(siteHostname);
           </article>
         ))}
       </div>
-      <p class="works-catalogue-note">Este catálogo é um arquivo visual comercial. Não substitui contratos, autos de medição, faturas ou outros documentos de comprovação. A HMATIAS identifica clientes, datas e localizações apenas quando essa divulgação é adequada ou autorizada.</p>
+      <p class="works-catalogue-note">Estas imagens mostram elementos construtivos, fases de execução e materiais. Não comprovam, por si só, autoria, conclusão ou disponibilidade de materiais, nem confirmam um fornecimento. A associação a uma obra só é publicada quando confirmada e autorizada.</p>
     </section>
     <section class="works-catalogue-cta" aria-labelledby="pages-catalogo-obras-index-section-3-heading">
       <div><p class="section-kicker">TEM UMA OBRA OU INTERVENÇÃO?</p><h2 id="pages-catalogo-obras-index-section-3-heading">Apresente o seu projeto<br /><em>à HMATIAS.</em></h2><p>Envie localização, fotografias, medidas aproximadas e uma descrição breve para estruturarmos o próximo passo.</p></div>

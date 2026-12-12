@@ -2,7 +2,7 @@
 title: "Receção de materiais: como conferir um fornecimento antes da aceitação"
 description: "Uma checklist para confirmar quantidades, especificações, estado, documentação e divergências na receção de materiais e equipamentos."
 pubDate: 2026-11-13
-category: "Procurement e fornecimento"
+category: "Fornecimento e compras"
 author: "Equipa Editorial HMATIAS"
 coverImage: "https://images.unsplash.com/photo-1779517226273-bcf843b759b9?auto=format&fit=crop&w=1440&q=80"
 coverAlt: "Empilhador a carregar paletes de mercadoria para um camião."

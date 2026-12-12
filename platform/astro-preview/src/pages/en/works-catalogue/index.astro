@@ -23,27 +23,27 @@ import luandaMasonry from "../../../../../../images/catalogue/obra-privada-luand
 const works = [
   {category:"Roofing · Maintenance",title:"Metal roof intervention",description:"Record of new profiled sheets positioned alongside existing sheets, documenting a localised replacement phase.",image:roofMaintenance,alt:"New and existing profiled metal sheets on a roof under intervention"},
   {category:"Metal Structures",title:"Metal-frame building",description:"Metal structure and roof under execution, with visible sheet cladding and supporting masonry.",image:metalHall,alt:"Building with metal frame, roof covering and sheet cladding"},
-  {category:"Rural Construction · Infrastructure",title:"Pavilions with metal roofing",description:"Exterior view of two elongated pavilions with metal roofing and partially open sides for ventilation.",image:ruralPavilions,alt:"Two rural pavilions with red metal roofing and ventilated sides"},
+  {category:"Covered structures",title:"Pavilions with metal roofing",description:"Exterior view of two elongated pavilions with metal roofing and partially open sides.",image:ruralPavilions,alt:"Two elongated pavilions with metal roofing and partially open sides"},
   {category:"Earthworks",title:"Ground preparation and earthmoving",description:"Earthmoving equipment on natural ground, with visible tyre tracks and excavated material.",image:sitePreparation,alt:"Earthmoving equipment on red soil at a construction site"},
   {category:"Masonry · Construction",title:"Masonry and wall openings",description:"Concrete block walls with access openings and visible concrete elements within the building composition.",image:masonry,alt:"Concrete block walls with openings and visible concrete elements"},
-  {category:"Hydraulic Works · Concrete",title:"Concrete reservoir with partitions",description:"Concrete structure with visible internal compartments and finished interior surfaces.",image:waterTank,alt:"Concrete reservoir with several internal compartments"},
+  {category:"Concrete structures",title:"Compartmented concrete structure",description:"Concrete structure with several visible internal compartments.",image:waterTank,alt:"Concrete structure with visible internal compartments"},
   {category:"Ancillary Works",title:"Annex with metal-supported roof",description:"Covered area beside an existing building, with an exposed metal structure and ceramic roof tiles.",image:coveredAnnex,alt:"Covered annex beside an existing building with metal structure and ceramic roof tiles"},
   {category:"Aluminium Frames · Glazing",title:"Aluminium frames and tinted glass",description:"A set of openings with aluminium profiles, tinted glass panels and a central sliding door.",image:aluminiumGlass,alt:"Openings fitted with aluminium frames and tinted glass panels"},
-  {group:"supply",category:"Supply · Structures",title:"Metal profiles",description:"Metal profiles organised beside a masonry front. The photograph records the material stored on site, not its dimensions or specification.",image:metalProfiles,alt:"Metal profiles organised beside a masonry wall"},
+  {group:"supply",category:"Supply · Structures",title:"Metal profiles",description:"The photograph shows metal profiles beside masonry; it does not confirm their section, dimensions or final application.",image:metalProfiles,alt:"Metal profiles organised beside a masonry wall"},
   {group:"supply",category:"Supply · Roofing",title:"Profiled roofing sheets",description:"Profiled metal sheets organised in stacks as a visual reference for roofing material.",image:roofSheets,alt:"Profiled metal roofing sheets organised in stacks"},
-  {group:"supply",category:"Logistics · Structures",title:"Transport of metal elements",description:"Metal elements loaded on a cargo vehicle, documenting a materials-logistics operation.",image:logistics,alt:"Cargo vehicle carrying metal elements for transport"},
+  {group:"supply",category:"Logistics · Structures",title:"Transport of metal elements",description:"Metal elements on a cargo vehicle, shown as a transport reference.",image:logistics,alt:"Cargo vehicle carrying metal elements for transport"},
   {category:"Construction · Installations",title:"Technical services during construction",description:"Interior of a building under construction, with block walls, pipework and service boxes visible.",image:embeddedServices,alt:"Building interior under construction with masonry, pipework and service boxes"}
 ];
 ---
-<BaseLayout title="HMATIAS Works, Interventions and Supply Catalogue" description="HMATIAS visual catalogue of construction elements, execution stages, materials and supply references in Angola. Captions describe visible content; association with a specific project or client is shown only when confirmed and authorised." lang="en">
-  <div class="preview-bar"><span><i aria-hidden="true"></i> HMATIAS VISUAL ARCHIVE</span><span>WORKS · INTERVENTIONS · SUPPLY</span></div>
+<BaseLayout title="HMATIAS Construction and Materials References" description="Visual references for construction and materials. Project and client details require confirmation." lang="en">
+  <div class="preview-bar"><span><i aria-hidden="true"></i> VISUAL REFERENCES</span><span>CONSTRUCTION · MATERIALS · EXECUTION</span></div>
   <SiteHeader />
   <main class="works-catalogue">
     <section class="works-catalogue-hero" aria-labelledby="pages-en-works-catalogue-index-section-1-heading">
       <div class="works-catalogue-hero-inner">
-        <p class="eyebrow"><span class="eyebrow-line"></span> HMATIAS VISUAL ARCHIVE</p>
-        <h1 id="pages-en-works-catalogue-index-section-1-heading">Works, interventions<br /><em>and supply.</em></h1>
-        <p>A selection of photographs showing construction elements, execution stages and supply references. The catalogue describes what each image makes visible; association with projects, clients and locations is shown only when confirmed and authorised.</p>
+        <p class="eyebrow"><span class="eyebrow-line"></span> VISUAL REFERENCES</p>
+        <h1 id="pages-en-works-catalogue-index-section-1-heading">Construction and materials<br /><em>visual references.</em></h1>
+        <p>Photographs showing construction elements, execution stages and materials. Captions describe what is visible; association with a project, client or location is published only when confirmed and authorised.</p>
         <div class="hero-actions"><a class="button button-light" href="/en/#contact">Request an assessment <span aria-hidden="true">↗</span></a><a class="text-link text-link-light" href="/en/construction/">Construction and Infrastructure <span aria-hidden="true">↗</span></a></div>
       </div>
     </section>
@@ -90,8 +90,8 @@ const works = [
 
     <section class="works-catalogue-body section-pad" id="works" aria-labelledby="pages-en-works-catalogue-index-section-2-heading">
       <div class="section-heading">
-        <div><div class="section-kicker">03 / EXECUTION RECORDS</div><h2 id="pages-en-works-catalogue-index-section-2-heading">Photographic records of<br /><em>works and interventions.</em></h2></div>
-        <p>Records of structures, site preparation, masonry, roofing, reservoirs and ancillary works. Each caption describes only what can be observed in the photograph.</p>
+        <div><div class="section-kicker">03 / VISUAL REFERENCES</div><h2 id="pages-en-works-catalogue-index-section-2-heading">Construction elements<br /><em>and execution stages.</em></h2></div>
+        <p>Photographs of structures, site preparation, masonry, roofing and other visible elements. Captions describe only what can be seen.</p>
       </div>
       <div class="works-catalogue-grid">
         {works.filter((work) => work.group !== "supply").map((work,index) => (
@@ -113,7 +113,7 @@ const works = [
           </article>
         ))}
       </div>
-      <p class="works-catalogue-note">This catalogue is a commercial visual archive. It does not replace contracts, measurement records, invoices or other proof documents. HMATIAS identifies clients, dates and locations only where disclosure is appropriate or authorised.</p>
+      <p class="works-catalogue-note">These photographs show construction elements, execution stages and materials. They do not, by themselves, prove authorship, completion, stock or supply. Association with a project is published only when confirmed and authorised.</p>
     </section>
     <section class="works-catalogue-cta" aria-labelledby="pages-en-works-catalogue-index-section-3-heading">
       <div><p class="section-kicker">PLANNING A PROJECT OR INTERVENTION?</p><h2 id="pages-en-works-catalogue-index-section-3-heading">Present your project<br /><em>to HMATIAS.</em></h2><p>Send the location, photographs, approximate measurements and a brief description so we can assess the next step.</p></div>

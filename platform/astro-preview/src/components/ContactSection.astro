@@ -15,11 +15,11 @@ const supplyRequestUrl = isEnglish ? company.sourceAoRfqEnUrl : company.sourceAo
   <div class="contact-grid">
     <div class="contact-copy">
       <h2 id="components-contactsection-section-1-heading">
-        {isEnglish ? <>Let's discuss<br /><em>your project.</em></> : <>Vamos falar<br /><em>do seu projecto.</em></>}
+        {isEnglish ? <>Send us<br /><em>the request details.</em></> : <>Envie<br /><em>os dados do pedido.</em></>}
       </h2>
       <p>{isEnglish
-        ? "Share the service required, the location and what you need to achieve. The HMATIAS team can review the enquiry and outline the next steps."
-        : "Partilhe o serviço, a localização e o que pretende realizar. A equipa HMATIAS poderá analisar o pedido e indicar os próximos passos."}</p>
+        ? "Tell us the service, province, municipality and requested date. For materials, include the specification and quantity."
+        : "Indique o serviço, a província, o município e o prazo pretendido. Para materiais, inclua a especificação e a quantidade."}</p>
       <div class="contact-details">
         <a href={company.telephoneUri}>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7" /></svg>
@@ -43,16 +43,13 @@ const supplyRequestUrl = isEnglish ? company.sourceAoRfqEnUrl : company.sourceAo
       <a class="contact-action" data-analytics-event="quote_cta_click" data-analytics-service="general" data-analytics-method="whatsapp" href={company.whatsappUri} target="_blank" rel="noopener noreferrer">
         <span>{isEnglish ? "Commercial WhatsApp" : "WhatsApp comercial"}</span><b aria-hidden="true">↗</b>
       </a>
-      <a class="contact-action" data-analytics-event="quote_cta_click" data-analytics-service="general" data-analytics-method="email" href={`mailto:${company.commercialEmail}?subject=${encodeURIComponent(isEnglish ? "Service enquiry - HMATIAS" : "Pedido de informação - HMATIAS")}`}>
-        <span>{isEnglish ? "Send an email" : "Enviar e-mail"}</span><b aria-hidden="true">↗</b>
-      </a>
       <a class="contact-action" data-analytics-event="quote_cta_click" data-analytics-service="general" data-analytics-method={isProductionBuild ? "official_form" : "email"} href={officialContactFormUrl} target={contactTarget} rel={contactRel}>
         <span>{isProductionBuild ? (isEnglish ? "Open official contact form" : "Abrir formulário oficial de contacto") : (isEnglish ? "Send an email enquiry" : "Enviar pedido por e-mail")}</span><b aria-hidden="true">↗</b>
       </a>
       <a class="contact-action" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href={supplyRequestUrl}>
         <span>{isEnglish ? "Request materials and equipment (Smart RFQ)" : "Solicitar materiais e equipamentos (Smart RFQ)"}</span><b aria-hidden="true">↗</b>
       </a>
-      <div class="contact-small">{company.name}<br />{isEnglish ? "Construction · Facilities · Supply · Business Services" : "Construção · Facilities · Supply · Business Services"}</div>
+      <div class="contact-small">{company.name}<br />{isEnglish ? "Construction · Facilities · Materials supply · Business services" : "Construção · Manutenção de instalações · Fornecimento · Serviços empresariais"}</div>
     </div>
   </div>
 </section>

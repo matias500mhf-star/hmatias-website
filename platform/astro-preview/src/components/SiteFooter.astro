@@ -36,11 +36,11 @@ const links = isEnglish
   <div class="footer-main">
     <div class="footer-column footer-identity">
       <a class="footer-logo" href={homeUrl + "#inicio"} aria-label={isEnglish ? "HMATIAS — back to home" : "HMATIAS — voltar ao início"}>
-        <Image src={logo} alt={isEnglish ? "HMATIAS — Construction, Facilities, Supply and Business Services" : "HMATIAS — Prestação de Serviços"} widths={[96, 128]} sizes="64px" format="webp" quality={82} />
+        <Image src={logo} alt={isEnglish ? "HMATIAS — Construction, maintenance and materials supply" : "HMATIAS — Construção, manutenção e fornecimento de materiais"} widths={[96, 128]} sizes="64px" format="webp" quality={82} />
       </a>
       <p class="footer-company">{company.legalName}</p>
       <p class="footer-summary">{isEnglish
-        ? "Construction, Facilities, Supply and Business Services for companies and projects in Angola."
+        ? "Construction, maintenance, materials supply and business support for organisations in Angola."
         : "Construção, manutenção de instalações, fornecimento e serviços empresariais para empresas e projetos em Angola."}</p>
     </div>
 
@@ -55,11 +55,11 @@ const links = isEnglish
       <h2>{isEnglish ? "Areas and services" : "Áreas e serviços"}</h2>
       <a class="footer-area-link" href={links.construction}>{isEnglish ? "Construction and remodelling" : "Construção e remodelação"}</a>
       <div class="footer-subnav" aria-label={isEnglish ? "Construction resources" : "Recursos de construção"}>
-        <a data-analytics-event="catalogue_open" data-analytics-catalogue="works" href={links.works}>{isEnglish ? "Works catalogue" : "Catálogo de Obras"}</a>
+        <a data-analytics-event="catalogue_open" data-analytics-catalogue="works" href={links.works}>{isEnglish ? "Visual references" : "Referências visuais"}</a>
         <a href={links.projects}>{isEnglish ? "Projects in development" : "Projetos em desenvolvimento"}</a>
       </div>
-      <a class="footer-area-link" href={links.facilities}>{isEnglish ? "Facilities and maintenance" : "Facilities e manutenção"}</a>
-      <a class="footer-area-link" href={links.supply}>{isEnglish ? "Supply" : "Fornecimento e procurement"}</a>
+      <a class="footer-area-link" href={links.facilities}>{isEnglish ? "Facilities and maintenance" : "Manutenção de instalações"}</a>
+      <a class="footer-area-link" href={links.supply}>{isEnglish ? "Supply" : "Fornecimento de materiais"}</a>
       <a class="footer-area-link" href={links.business}>{isEnglish ? "Business Services" : "Serviços empresariais"}</a>
     </nav>
 

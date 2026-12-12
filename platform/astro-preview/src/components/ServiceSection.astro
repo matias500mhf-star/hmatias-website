@@ -6,7 +6,7 @@ const serviceItems = isEnglish
   ? [
       { number: "01", title: "Construction and remodelling", description: "Buildings · Infrastructure · Paving · Finishes", href: "/en/construction/", icon: "building" },
       { number: "02", title: "Facilities and maintenance", description: "Building maintenance · Cleaning · Operational support", href: "/en/facilities/", icon: "maintenance" },
-      { number: "03", title: "Supply and procurement", description: "Sourcing · Materials · Consumables · Equipment", href: "/en/supply/", icon: "supply" },
+      { number: "03", title: "Materials and equipment supply", description: "Construction materials · Tools · Equipment · PPE", href: "/en/supply/", icon: "supply" },
       { number: "04", title: "Business Services", description: "Administrative support · Documentation · Business services", href: "/en/business-services/", icon: "business" }
     ]
   : services;
@@ -17,12 +17,12 @@ const serviceItems = isEnglish
     <div>
       <div class="section-kicker">{isEnglish ? "01 / WHAT WE DO" : "01 / O QUE FAZEMOS"}</div>
       <h2 id="components-servicesection-section-1-heading">
-        {isEnglish ? <>Services built<br /><em>around real requirements.</em></> : <>Serviços orientados<br /><em>para necessidades reais.</em></>}
+        {isEnglish ? <>Our service<br /><em>areas.</em></> : <>Áreas de<br /><em>serviço.</em></>}
       </h2>
     </div>
     <p>{isEnglish
-      ? "Four business areas, one point of contact to assess the requirement and define a suitable scope."
-      : "Quatro áreas de negócio. Um ponto de contacto para analisar cada pedido e definir o âmbito adequado."}</p>
+      ? "Choose a service to review its scope and send an enquiry."
+      : "Escolha uma área para consultar o serviço e enviar o seu pedido."}</p>
   </div>
 
   <div class="service-list">
