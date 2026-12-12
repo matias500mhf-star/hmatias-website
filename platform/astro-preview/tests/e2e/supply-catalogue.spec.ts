@@ -244,5 +244,33 @@ test.describe("HMATIAS Supply catalogue search", () => {
       await expect(page.locator("#supplyProductGrid article").first()).toBeVisible();
     });
   }
+  test("Portuguese HVAC category uses the canonical catalogue identifier", async ({ page }) => {
+    await page.goto("/supply/");
+    const category = page.locator('[data-category-filter="hvac-electrical"]');
+    await expect(category).toBeVisible();
+    await expect(category).toContainText("Climatização e material elétrico");
+    await page.locator("#quick-rfq-category").selectOption("hvac-electrical");
+    await page.locator("#quick-rfq-item").fill("Unidade de ar condicionado 24.000 BTU");
+    await page.locator("#quick-rfq-quantity").fill("4");
+    await page.locator("#quick-rfq-unit").selectOption("un");
+    await page.locator("#quick-rfq-location").fill("Viana, Luanda");
+    await Promise.all([
+      page.waitForURL(url => url.pathname === "/source-ao/smart-rfq/"),
+      page.locator("[data-quick-rfq-form] button[type=submit]").click()
+    ]);
+    const destination = new URL(page.url());
+    expect(destination.searchParams.get("category")).toBe("hvac-electrical");
+    await expect(page.locator(".rfq-item .item-category").first()).toHaveValue("hvac-electrical");
+  });
+
+  test("Portuguese Supply shows technical data parsed from exact manufacturer references", async ({ page }) => {
+    await page.goto("/supply/");
+    await page.locator("#supplySearchInput").fill("15454");
+    const product = page.locator("#supplyProductGrid article").filter({ hasText: "15454" }).first();
+    await expect(product).toBeVisible();
+    await expect(product.locator(".supply-product-spec")).toContainText("Referência do fabricante: 15454.");
+    await expect(product.locator(".supply-product-spec")).toContainText("Diâmetro: Ø350 mm.");
+    await expect(product.locator(".supply-product-spec")).toContainText("Furo: 25.4 mm.");
+  });
 
 });
