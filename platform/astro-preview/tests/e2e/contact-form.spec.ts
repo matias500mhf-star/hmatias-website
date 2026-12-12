@@ -1,0 +1,54 @@
+import { expect, test } from "@playwright/test";
+
+const contactRoutes = [
+  { route: "/", language: "pt", service: "Aquisição e fornecimento técnico", previewMessage: "Ambiente de pré-visualização" },
+  { route: "/contacto/", language: "pt", service: "Aquisição e fornecimento técnico", previewMessage: "Ambiente de pré-visualização" },
+  { route: "/en/", language: "en", service: "Technical procurement and supply", previewMessage: "Preview environment" },
+  { route: "/en/contact/", language: "en", service: "Technical procurement and supply", previewMessage: "Preview environment" },
+];
+
+test.describe("HMATIAS general contact intake", () => {
+  for (const entry of contactRoutes) {
+    test(entry.route + " exposes a complete, preview-safe contact form", async ({ page }) => {
+      const intakeRequests: string[] = [];
+      page.on("request", (request) => {
+        if (request.url().includes("/api/website-leads")) intakeRequests.push(request.method() + " " + request.url());
+      });
+
+      await page.goto(entry.route);
+      const form = page.locator("#contactForm");
+      await expect(form).toBeVisible();
+      await expect(form.locator("#hm-contact-name")).toBeVisible();
+      await expect(form.locator("#hm-contact-phone")).toBeVisible();
+      await expect(form.locator("#hm-contact-service")).toBeVisible();
+      await expect(form.locator("#hm-contact-location")).toBeVisible();
+      await expect(form.locator("#hm-contact-details")).toBeVisible();
+      await expect(form.locator("#hm-contact-consent")).toHaveCount(1);
+      await expect(form.locator("#hm-contact-consent")).toBeRequired();
+      await expect(form.locator('button[type="submit"]')).toBeEnabled();
+
+      await form.locator("#hm-contact-name").fill("Teste Auditoria");
+      await form.locator("#hm-contact-company").fill("Empresa de Teste");
+      await form.locator("#hm-contact-email").fill("teste@example.com");
+      await form.locator("#hm-contact-phone").fill("+244900000000");
+      await form.locator("#hm-contact-service").selectOption({ label: entry.service });
+      await form.locator("#hm-contact-location").fill("Viana, Luanda");
+      await form.locator("#hm-contact-details").fill("Teste técnico — não enviar. Validar formulário e percurso de contacto.");
+      await form.locator("#hm-contact-consent").check();
+      await form.locator('button[type="submit"]').click();
+
+      await expect(form.locator("[data-hmatias-fallback-status]")).toBeVisible();
+      await expect(form.locator("[data-hmatias-fallback-status]")).toContainText(entry.previewMessage);
+      expect(intakeRequests, "Preview builds must never call the production lead API").toEqual([]);
+    });
+  }
+
+  test("Business Services CTA preselects the correct service on the contact page", async ({ page }) => {
+    await page.goto("/business-services/");
+    const cta = page.getByRole("link", { name: "Solicitar atendimento" });
+    await expect(cta).toHaveAttribute("href", "/contacto/?service=business");
+    await cta.click();
+    await expect(page).toHaveURL(/\/contacto\/\?service=business/);
+    await expect(page.locator("#hm-contact-service")).toHaveValue("Serviços empresariais");
+  });
+});
