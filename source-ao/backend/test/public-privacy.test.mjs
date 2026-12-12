@@ -51,9 +51,15 @@ function fixture(t){
     SOURCE_AO_DB:{
       prepare(sql){
         const stmt=db.prepare(sql);
-        return {bind(...args){
-          return {all:async()=>({results:stmt.all(...args)}),first:async()=>stmt.get(...args),run:async()=>stmt.run(...args)};
-        }};
+        const run=async(...args)=>stmt.run(...args);
+        const all=async(...args)=>({results:stmt.all(...args)});
+        const first=async(...args)=>stmt.get(...args);
+        return {
+          all:()=>all(),
+          first:()=>first(),
+          run:()=>run(),
+          bind(...args){return {all:()=>all(...args),first:()=>first(...args),run:()=>run(...args)};}
+        };
       },
       async batch(statements){for(const statement of statements)await statement.run();return [];}
     }
