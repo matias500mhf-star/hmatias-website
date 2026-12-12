@@ -34,7 +34,8 @@ import {createPartnerApplication,listPartnerApplications,getPartnerApplication,r
 import {
   listPrivateSourcingSuppliers,
   upsertPrivateSourcingSupplier,
-  getPrivateSourcingSupplierContact
+  getPrivateSourcingSupplierContact,
+  migrateLegacySupplierContacts
 } from './private-sourcing-suppliers.js';
 import {getCommercialCase,upsertCostOption,updateCommercialCase,getProposalDraft} from './commercial-case.js';
 import {getFulfillmentCase,updateFulfillmentCase} from './fulfillment.js';
@@ -239,7 +240,9 @@ export default {
             }else{
               const partnerApplication=url.pathname.match(/^\/api\/admin\/partner-applications\/([^/]+)$/);
               const partnerApplicationReview=url.pathname.match(/^\/api\/admin\/partner-applications\/([^/]+)\/review$/);
-              if(partnerApplication && request.method==='GET'){
+              if(url.pathname==='/api/admin/sourcing-suppliers/migrate-legacy-contacts' && request.method==='POST'){
+                response=await migrateLegacySupplierContacts(request,env);
+              }else if(partnerApplication && request.method==='GET'){
                 response=await getPartnerApplication(request,env,partnerApplication[1]);
               }else if(partnerApplicationReview && request.method==='POST'){
                 response=await reviewPartnerApplication(request,env,partnerApplicationReview[1]);
