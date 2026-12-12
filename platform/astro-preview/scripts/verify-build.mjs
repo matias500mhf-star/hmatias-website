@@ -1021,24 +1021,31 @@ for (const pagePath of generatedPages) {
   // its shared footer structure/navigation checks, but do not require the
   // commercial form handoff on this system page.
   if (relativePagePath !== "404.html") {
-    const contactLink = [...pageFooter.matchAll(/<a\b[^>]*>/g)]
+    const expectedContactPath = isEnglishPage ? "/en/contact/" : "/contacto/";
+    const contactLink = [...pageFooter.matchAll(/<a\\b[^>]*>/g)]
       .map((match) => match[0])
-      .find((anchor) => {
-        const href = anchor.match(/\bhref="([^"]+)"/)?.[1] ?? "";
-        return productionIndexingEnabled
-          ? href === (isEnglishPage ? "https://comercialhmatiasps.com/en.html#contact" : "https://comercialhmatiasps.com/#contacto")
-          : /^mailto:geral@comercialhmatiasps\.com\?subject=/i.test(href);
-      });
-    assert.ok(contactLink, productionIndexingEnabled
-      ? "Quotation CTA must preserve the approved official form handoff: " + relativePagePath
-      : "Preview CTA must use the approved email fallback, not the live production form: " + relativePagePath);
-    if (productionIndexingEnabled) {
-      assert.match(contactLink, /target="_blank"/, "Official form must open in a new tab: " + relativePagePath);
-      assert.match(contactLink, /rel="noopener noreferrer"/, "Official form handoff must be isolated from the preview tab: " + relativePagePath);
-    }
+      .find((anchor) => (anchor.match(/\\bhref="([^"]+)"/)?.[1] ?? "") === expectedContactPath);
+    assert.ok(contactLink, "Commercial contact CTA must lead to the dedicated contact page: " + relativePagePath);
+    assert.doesNotMatch(contactLink, /target="_blank"/, "Internal contact navigation must stay in the same tab: " + relativePagePath);
   }
 }
 console.log("Shared footer structure and language verified on all " + generatedPages.length + " generated HTML pages.");
+
+for (const [route, language] of [["contacto", "pt-AO"], ["en/contact", "en"]]) {
+  const contactHtmlPath = join(outDir, route, "index.html");
+  assert.ok(existsSync(contactHtmlPath), "Dedicated contact route must be generated: /" + route + "/");
+  const contactHtml = readFileSync(contactHtmlPath, "utf8");
+  assert.match(contactHtml, new RegExp('<html lang="' + language + '"'), "Contact route language must match: /" + route + "/");
+  assert.match(contactHtml, /id="contactForm"/, "Contact route must contain the commercial form: /" + route + "/");
+  assert.match(contactHtml, /name="privacy_consent"/, "Contact route must include explicit privacy consent: /" + route + "/");
+  assert.match(contactHtml, /website-lead-client\\.js/, "Contact route must load the protected lead-intake client: /" + route + "/");
+}
+const homepageHtml = readFileSync(join(outDir, "index.html"), "utf8");
+assert.match(homepageHtml, /id="contactForm"/, "Homepage must expose the commercial contact form");
+assert.match(homepageHtml, /name="privacy_consent"/, "Homepage form must request explicit privacy consent");
+for (const asset of ["website-lead-client.js", "website-lead-intake.js"]) {
+  assert.ok(existsSync(join(outDir, asset)), "Secure website lead asset must be emitted: " + asset);
+}
 
 const specialistRoutes = [
   ["coberturas-industriais", /Coberturas industriais: avaliação, reparação e manutenção/, "construction"],
