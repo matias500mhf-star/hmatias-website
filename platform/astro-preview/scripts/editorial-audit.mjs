@@ -21,7 +21,11 @@ function collectFiles(directory, extensions) {
 function extractEditorialText(html) {
   const attributes = [...html.matchAll(/\b(?:alt|title|aria-label)=["']([^"']+)["']/gi)].map((match) => match[1]);
   const titles = [...html.matchAll(/<title\b[^>]*>([\s\S]*?)<\/title>/gi)].map((match) => match[1]);
-  const descriptions = [...html.matchAll(/<meta\b[^>]*content=["']([^"']*)["'][^>]*(?:name|property)=["'](?:description|og:title|og:description|twitter:title|twitter:description)["'][^>]*>/gi)].map((match) => match[1]);
+  const descriptions = [...html.matchAll(/<meta\b[^>]*>/gi)].flatMap(([tag]) => {
+    const name = tag.match(/\b(?:name|property)=["']([^"']+)["']/i)?.[1]?.toLowerCase();
+    const content = tag.match(/\bcontent=["']([^"']*)["']/i)?.[1];
+    return content && ["description", "og:title", "og:description", "twitter:title", "twitter:description"].includes(name) ? [content] : [];
+  });
   const visible = html
     .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
     .replace(/<style\b[\s\S]*?<\/style>/gi, " ")
@@ -78,6 +82,10 @@ for (const filePath of htmlFiles) {
   if (!language.toLowerCase().startsWith("pt")) continue;
   portuguesePages += 1;
   const corpus = extractEditorialText(html);
+
+  if (/\bKARTA\b/i.test(corpus)) {
+    findings.push({ file: filePath.slice(outputRoot.length + 1), term: "retired KARTA product", context: "KARTA must not appear in current institutional pages." });
+  }
 
   for (const [label, pattern] of [...legacySpellings, ...nonPortugueseCommercialTerms]) {
     pattern.lastIndex = 0;
