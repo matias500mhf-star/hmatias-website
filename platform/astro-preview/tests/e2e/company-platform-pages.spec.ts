@@ -92,6 +92,16 @@ test.describe("HMATIAS company and platform pages", () => {
       .toHaveAttribute("href", "/privacidade/");
   });
 
+  test("Supply keeps Smart RFQ as the primary route and offers a general contact form", async ({ page }) => {
+    await page.goto("/supply/");
+    await expect(page.getByRole("link", { name: "Enviar pedido de cotação" })).toHaveAttribute("href", "/source-ao/smart-rfq/?from=supply");
+    await expect(page.getByRole("link", { name: "Enviar consulta comercial" })).toHaveAttribute("href", "/contacto/?service=supply&request=supply");
+
+    await page.goto("/en/supply/");
+    await expect(page.getByRole("link", { name: "Prepare a quotation request" })).toHaveAttribute("href", "/en/source-ao/smart-rfq/?from=supply");
+    await expect(page.getByRole("link", { name: "Send a commercial enquiry" })).toHaveAttribute("href", "/en/contact/?service=supply&request=supply");
+  });
+
   test("construction and facilities service pages route to the shared contact form", async ({ page }) => {
     const cases = [
       { route: "/construcao/", href: "/contacto/?service=construction&request=project", label: "Pedir avaliação comercial" },
