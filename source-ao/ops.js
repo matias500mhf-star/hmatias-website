@@ -111,20 +111,32 @@
   }
 
   async function loadSuppliers(){
-    try{
-      const res=await fetch('data/suppliers.json',{cache:'no-store'});
-      if(!res.ok) throw new Error(String(res.status));
-      const data=await res.json();
-      suppliers=data.suppliers||[];
-    }catch(err){
-      console.warn('[Source AO Ops] supplier load failed',err);
-      suppliers=[];
-    }
     const select=$('#supplierSelect');
-    suppliers.forEach(s=>{
-      const o=document.createElement('option');o.value=s.id;o.textContent=`${s.name} — ${s.location}`;select.appendChild(o);
-    });
-    $('#supplierCount').textContent=`${suppliers.length} supplier${suppliers.length===1?'':'s'}`;
+    select.replaceChildren(new Option('Select a private supplier',''));
+    suppliers=[];
+    if(!adminToken||!apiBase()){
+      $('#supplierCount').textContent='Admin access required';
+      return;
+    }
+    try{
+      const data=await api('/api/admin/sourcing-suppliers');
+      suppliers=Array.isArray(data.suppliers)?data.suppliers:[];
+      suppliers.forEach(s=>{
+        const option=document.createElement('option');
+        option.value=s.id;
+        option.textContent=`${s.name} — ${s.location||'Location to confirm'}`;
+        select.appendChild(option);
+      });
+      $('#supplierCount').textContent=suppliers.length+' private supplier'+(suppliers.length===1?'':'s');
+    }catch(error){
+      suppliers=[];
+      $('#supplierCount').textContent='Private supplier list unavailable';
+      if(error.status===401){
+        adminToken='';
+        setInternalAccess(false);
+        setApiStatus('Token rejected','error');
+      }
+    }
   }
 
   function buildMessage(d){
@@ -759,7 +771,7 @@
     }
     setInternalAccess(true);
     setApiStatus('Connected · private operations loaded','connected');
-    await Promise.all([loadPartnerNetwork(),loadOpportunityPursuits(),loadIntakeAlerts(),loadAdminCatalog()]);
+    await Promise.all([loadPartnerNetwork(),loadOpportunityPursuits(),loadIntakeAlerts(),loadAdminCatalog(),loadSuppliers()]);
   });
 
   $('#refreshIntakeAlerts').addEventListener('click',()=>loadIntakeAlerts());
@@ -869,5 +881,5 @@
   });
 
   window.addEventListener('pagehide',()=>{adminToken='';currentConfirmationUrl='';});
-  document.addEventListener('DOMContentLoaded',async()=>{configureSessionUi();await loadSuppliers();renderQueue();});
+  document.addEventListener('DOMContentLoaded',()=>{configureSessionUi();renderQueue();});
 })();
