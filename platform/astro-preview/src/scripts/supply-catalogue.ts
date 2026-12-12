@@ -23,12 +23,12 @@ if (root) {
         remove: "Remove",
         selected: "items selected",
         maxReached: "The request list is limited to 20 items.",
-        resultsSingular: "catalogue entry found",
-        resultsPlural: "catalogue entries found",
+        resultsSingular: "reference found",
+        resultsPlural: "references found",
         featured: "featured first",
         more: "Show",
         moreTail: "more entries",
-        noMore: "No more catalogue entries"
+        noMore: "No more references"
       }
     : {
         request: "Pedir cotação ↗",
@@ -37,12 +37,12 @@ if (root) {
         remove: "Remover",
         selected: "artigos selecionados",
         maxReached: "A lista de cotação permite até 20 artigos.",
-        resultsSingular: "entrada de catálogo encontrada",
-        resultsPlural: "entradas de catálogo encontradas",
+        resultsSingular: "referência encontrada",
+        resultsPlural: "referências encontradas",
         featured: "em destaque",
         more: "Mostrar mais",
-        moreTail: "entradas",
-        noMore: "Não existem mais entradas de catálogo"
+        moreTail: "referências",
+        noMore: "Não existem mais referências de catálogo"
       };
 
   const searchInput = document.querySelector<HTMLInputElement>("#supplySearchInput");
@@ -80,7 +80,14 @@ if (root) {
   let activeCategory = "all";
   let visibleLimit = 6;
 
-  const featuredIds = ["item-disc-family-carbodiam-pantera", "item-disc-family-carbodiam-incisor", "item-pipes-profiles", "item-diamond-tools"];
+  const featuredIds = [
+    "item-disc-family-carbodiam-pantera",
+    "item-disc-family-carbodiam-incisor",
+    "item-diamond-tools",
+    "item-weka-ts40",
+    "item-packaging-strapping",
+    "item-vci-corrosion-protection"
+  ];
 
   function normalizeSearchText(value: string): string {
     return value
@@ -114,6 +121,7 @@ if (root) {
       item: item.id,
       category: item.category,
       request: english ? item.name : (item.name_pt || item.name),
+      specification: item.specification || "",
     });
     return rfqPath + "?" + params.toString();
   }
@@ -202,7 +210,7 @@ if (root) {
 
     resultsCount.textContent = hasQuery || activeCategory !== "all"
       ? filtered.length + " " + (filtered.length === 1 ? copy.resultsSingular : copy.resultsPlural)
-      : visibleItems.length + " de " + allResults.length + " entradas · " + copy.featured;
+      : visibleItems.length + " de " + allResults.length + " referências · " + copy.featured;
 
     emptyResults.hidden = allResults.length > 0;
     productGrid.hidden = allResults.length === 0;
