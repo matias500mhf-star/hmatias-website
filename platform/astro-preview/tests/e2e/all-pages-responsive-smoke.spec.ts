@@ -83,6 +83,16 @@ for (const route of generatedRoutes) {
           /\bsourcing\b/i,
           /\bactual\b/i,
           /\binteracções\b/i,
+          /\befectu(?:ado|ada|ar|ou|ando)\b/i,
+          /\brecepção\b/i,
+          /\boptimiza[cç][aã]o\b/i,
+          /\bexact[oa]s?\b/i,
+          /\bselecção\b/i,
+          /\binteracção\b/i,
+          /\bactualizad[oa]s?\b/i,
+          /\bactivad[oa]s?\b/i,
+          /\bactiva\b/i,
+          /\bprotecções\b/i,
         ];
         for (const pattern of forbiddenPortuguese) {
           if (pattern.test(inspection.bodyText)) issues.push("termo a normalizar " + pattern + " em " + viewport.name);
