@@ -89,6 +89,4 @@ export const getBusinessServicesContactHref = (isEnglish: boolean, _siteHostname
   isEnglish ? "/en/contact/?service=business" : "/contacto/?service=business";
 
 export const getBusinessServicesBookingHref = (isEnglish: boolean, _siteHostname?: string) =>
-  isEnglish
-    ? "/en/contact/?service=business&request=appointment"
-    : "/contacto/?service=business&request=appointment";
+  isEnglish ? "/en/contact/?service=business" : "/contacto/?service=business";
