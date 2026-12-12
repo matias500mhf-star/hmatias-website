@@ -26,7 +26,7 @@ export const services: Service[] = [
   {
     number: "03",
     title: "Aquisição e fornecimento",
-    description: "Materiais de construção · Equipamentos · EPI · Consumíveis industriais",
+    description: "Materiais de construção · Equipamentos · Equipamento de protecção individual (EPI) · Consumíveis industriais",
     href: "/supply/",
     icon: "supply"
   },
