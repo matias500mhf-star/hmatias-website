@@ -214,6 +214,7 @@ jobs:
           set -euo pipefail
           legacy_file="$RUNNER_TEMP/source-ao-private-supplier-contacts.json"
           response_file="$RUNNER_TEMP/source-ao-private-supplier-migration-response.json"
+          trap 'rm -f "$legacy_file" "$response_file"' EXIT
           node scripts/export-private-supplier-contacts.mjs "$SOURCE_AO_LEGACY_SUPPLIER_REF" "$legacy_file"
           code="$(curl -sS --max-time 30 -o "$response_file" -w '%{http_code}' \
             -X POST \
