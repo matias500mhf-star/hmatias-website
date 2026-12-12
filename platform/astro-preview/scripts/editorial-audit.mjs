@@ -79,13 +79,12 @@ let portuguesePages = 0;
 for (const filePath of htmlFiles) {
   const html = readFileSync(filePath, "utf8");
   const language = html.match(/<html\b[^>]*\blang=["']([^"']+)["']/i)?.[1] || "";
-  if (!language.toLowerCase().startsWith("pt")) continue;
-  portuguesePages += 1;
   const corpus = extractEditorialText(html);
-
   if (/\bKARTA\b/i.test(corpus)) {
     findings.push({ file: filePath.slice(outputRoot.length + 1), term: "retired KARTA product", context: "KARTA must not appear in current institutional pages." });
   }
+  if (!language.toLowerCase().startsWith("pt")) continue;
+  portuguesePages += 1;
 
   for (const [label, pattern] of [...legacySpellings, ...nonPortugueseCommercialTerms]) {
     pattern.lastIndex = 0;
