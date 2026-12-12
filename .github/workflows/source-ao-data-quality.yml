@@ -330,8 +330,15 @@ jobs:
           grep -q 'Record active staging Worker versions' .github/workflows/source-ao-staging-deploy.yml
           grep -q 'Rehearse staging rollback and restore reviewed release' .github/workflows/source-ao-staging-deploy.yml
           grep -q 'ROLLBACK_REHEARSAL=PASS' .github/workflows/source-ao-staging-deploy.yml
-      - name: Validate backend package manifest
+      - name: Validate backend package manifest and private contact boundaries
         run: |
           node -e "JSON.parse(require('fs').readFileSync('source-ao/backend/package.json','utf8')); console.log('package manifest PASS')"
+          node --check source-ao/backend/scripts/export-private-supplier-contacts.mjs
+          node --check source-ao/backend/src/private-sourcing-suppliers.js
+          node --check source-ao/backend/src/procurement-mission.js
+          node --check source-ao/backend/src/collector.js
+          node --check source-ao/backend/src/collector-discovery.js
+          ! grep -Eq 'phone,whatsapp,email|esc\(s\.phone\)|esc\(s\.whatsapp\)|esc\(s\.email\)' source-ao/backend/scripts/export-seed-sql.mjs
+          ! grep -Eq '"(phone|whatsapp|email|private_contact|internal_notes)"[[:space:]]*:' source-ao/data/suppliers.json
       - name: Run backend trust tests
         run: node --test source-ao/backend/test/*.test.mjs
