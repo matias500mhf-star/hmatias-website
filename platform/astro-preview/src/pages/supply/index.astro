@@ -118,9 +118,9 @@ const specificationForPt = (item: SupplyProduct): string => {
   const explicit = specificationPt[item.id];
   if (explicit) return explicit;
   const label = item.name_pt || item.name;
-  if (item.category === "diamond-tools" && /Carbodiam/i.test(label) && /\\bRef\\.?\\s*[A-Za-z0-9./-]+/i.test(label)) {
-    const diameter = label.match(/Ø\\s*(\\d+(?:[.,]\\d+)?)\\s*mm/i)?.[1];
-    const bore = label.match(/\\bH\\s*(\\d+(?:[.,]\\d+)?)\\b/i)?.[1];
+  if (item.category === "diamond-tools" && /Carbodiam/i.test(label) && /\bRef\.?\s*[A-Za-z0-9./-]+/i.test(label)) {
+    const diameter = label.match(/Ø\s*(\d+(?:[.,]\d+)?)\s*mm/i)?.[1];
+    const bore = label.match(/\bH\s*(\d+(?:[.,]\d+)?)\b/i)?.[1];
     const reference = referenceOf(item);
     return [
       reference ? "Referência do fabricante: " + reference + "." : "",
