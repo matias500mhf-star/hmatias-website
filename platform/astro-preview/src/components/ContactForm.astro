@@ -1,0 +1,192 @@
+---
+import { company, isPublicProductionBuild } from "../data/site";
+
+const isEnglish = Astro.url.pathname.startsWith("/en/");
+const isPreview = !isPublicProductionBuild(Astro.site?.hostname);
+const privacyHref = isEnglish ? "/en/privacy/" : "/privacidade/";
+---
+
+<div class="hm-contact-panel" data-hm-contact-panel data-preview={isPreview ? "true" : "false"} data-whatsapp={company.whatsappUri} data-email={company.commercialEmail}>
+  <div class="hm-contact-panel-heading">
+    <p class="hm-contact-kicker">{isEnglish ? "COMMERCIAL ENQUIRY" : "PEDIDO COMERCIAL"}</p>
+    <h3>{isEnglish ? "Tell us what you need." : "Descreva o que pretende contratar."}</h3>
+    <p>{isEnglish
+      ? "Provide the information required to assess the request. Do not include passwords, banking details or identity documents."
+      : "Indique os elementos necessários para avaliarmos o pedido. Não envie palavras-passe, dados bancários ou documentos de identificação."}</p>
+  </div>
+
+  <form id="contactForm" class="hm-contact-form" method="post" novalidate data-analytics-form="general_quote">
+    <div class="hm-contact-fields">
+      <label for="hm-contact-name">
+        <span>{isEnglish ? "Name *" : "Nome *"}</span>
+        <input id="hm-contact-name" name="nome" type="text" autocomplete="name" maxlength="120" placeholder={isEnglish ? "Your full name" : "Nome e apelido"} required />
+      </label>
+      <label for="hm-contact-company">
+        <span>{isEnglish ? "Company" : "Empresa"}</span>
+        <input id="hm-contact-company" name="empresa" type="text" autocomplete="organization" maxlength="160" placeholder={isEnglish ? "Company or institution" : "Empresa ou instituição"} />
+      </label>
+      <label for="hm-contact-email">
+        <span>{isEnglish ? "Business e-mail" : "E-mail profissional"}</span>
+        <input id="hm-contact-email" name="email" type="email" autocomplete="email" maxlength="180" placeholder={isEnglish ? "name@company.com" : "nome@empresa.com"} />
+      </label>
+      <label for="hm-contact-phone">
+        <span>{isEnglish ? "Phone / WhatsApp *" : "Telefone / WhatsApp *"}</span>
+        <input id="hm-contact-phone" name="telefone" type="tel" autocomplete="tel" maxlength="60" placeholder="+244 ..." required />
+      </label>
+      <label for="hm-contact-service">
+        <span>{isEnglish ? "Required service *" : "Área de serviço *"}</span>
+        <select id="hm-contact-service" name="servico" required>
+          <option value="">{isEnglish ? "Select a service" : "Seleccione uma área"}</option>
+          <option value={isEnglish ? "Civil construction and remodelling" : "Construção civil e remodelação"}>{isEnglish ? "Civil construction and remodelling" : "Construção civil e remodelação"}</option>
+          <option value={isEnglish ? "Facilities maintenance" : "Manutenção de instalações"}>{isEnglish ? "Facilities maintenance" : "Manutenção de instalações"}</option>
+          <option value={isEnglish ? "Procurement and materials supply" : "Aquisição e fornecimento de materiais"}>{isEnglish ? "Procurement and materials supply" : "Aquisição e fornecimento de materiais"}</option>
+          <option value={isEnglish ? "Business support services" : "Serviços empresariais"}>{isEnglish ? "Business support services" : "Serviços empresariais"}</option>
+          <option value={isEnglish ? "Other commercial enquiry" : "Outro assunto comercial"}>{isEnglish ? "Other commercial enquiry" : "Outro assunto comercial"}</option>
+        </select>
+      </label>
+      <label for="hm-contact-location">
+        <span>{isEnglish ? "Project / delivery location *" : "Local da obra / entrega *"}</span>
+        <input id="hm-contact-location" name="location" type="text" autocomplete="address-level2" maxlength="160" placeholder={isEnglish ? "Municipality, province" : "Município, província"} required />
+      </label>
+      <label class="hm-contact-full" for="hm-contact-details">
+        <span>{isEnglish ? "Request details *" : "Descrição do pedido *"}</span>
+        <textarea id="hm-contact-details" name="mensagem" rows="5" maxlength="2400" placeholder={isEnglish
+          ? "Describe the work or supply required, technical references, quantities, delivery conditions and required date."
+          : "Descreva a intervenção ou o fornecimento, referências técnicas, quantidades, condições de entrega e prazo pretendido."} required></textarea>
+      </label>
+    </div>
+
+    <label class="hm-contact-consent" for="hm-contact-consent">
+      <input id="hm-contact-consent" type="checkbox" name="privacy_consent" required />
+      <span>{isEnglish
+        ? "I authorise HMATIAS to record this request and contact me under the "
+        : "Autorizo a HMATIAS a registar este pedido e a contactar-me nos termos da "}
+        <a href={privacyHref}>{isEnglish ? "Privacy Policy" : "Política de Privacidade"}</a>.
+        {isEnglish ? " *" : " *"}
+      </span>
+    </label>
+
+    <div class="hm-contact-submit-row">
+      <button type="submit" disabled>{isEnglish ? "Prepare request" : "Preparar pedido"} <span aria-hidden="true">↗</span></button>
+      <p>{isEnglish
+        ? "A registration reference is shown only after the system confirms storage. Registration is not a quotation, stock confirmation or order acceptance."
+        : "A referência só é apresentada após confirmação do registo. O registo não constitui cotação, confirmação de stock ou aceitação de encomenda."}</p>
+    </div>
+    <p class="hm-contact-fallback-status" data-hmatias-fallback-status role="status" aria-live="polite" hidden></p>
+  </form>
+
+  <noscript>
+    <p class="hm-contact-noscript">{isEnglish ? "JavaScript is required to submit this form. Contact HMATIAS directly:" : "É necessário activar JavaScript para utilizar este formulário. Contacte directamente a HMATIAS:"}
+      <a href={"mailto:" + company.commercialEmail}>{company.commercialEmail}</a>
+      · <a href={company.whatsappUri} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+    </p>
+  </noscript>
+</div>
+
+<script is:inline>
+(() => {
+  const panel = document.querySelector("[data-hm-contact-panel]");
+  if (!panel || panel.dataset.contactFallbackBound === "true") return;
+  const form = panel.querySelector("#contactForm");
+  const submit = form?.querySelector('button[type="submit"]');
+  const status = form?.querySelector("[data-hmatias-fallback-status]");
+  if (!form || !submit || !status) return;
+  panel.dataset.contactFallbackBound = "true";
+
+  const clean = (value) => String(value || "").trim();
+  const removeActions = () => form.querySelector("[data-hm-contact-fallback-actions]")?.remove();
+
+  form.addEventListener("submit", (event) => {
+    if (form.dataset.hmatiasWebsiteIntake === "true") return;
+    event.preventDefault();
+    if (!form.reportValidity()) return;
+    const data = new FormData(form);
+    const payload = {
+      name: clean(data.get("nome")),
+      company: clean(data.get("empresa")),
+      email: clean(data.get("email")),
+      phone: clean(data.get("telefone")),
+      service: clean(data.get("servico")),
+      location: clean(data.get("location")),
+      details: clean(data.get("mensagem"))
+    };
+    const en = (document.documentElement.lang || "").toLowerCase().startsWith("en");
+    const message = [
+      "HMATIAS — " + (en ? "COMMERCIAL ENQUIRY" : "PEDIDO COMERCIAL"),
+      "Name / Nome: " + payload.name,
+      payload.company && "Company / Empresa: " + payload.company,
+      "E-mail: " + payload.email,
+      "Phone / Telefone: " + payload.phone,
+      "Service / Serviço: " + payload.service,
+      "Location / Local: " + payload.location,
+      "",
+      payload.details
+    ].filter(Boolean).join("\n");
+
+    removeActions();
+    status.hidden = false;
+    if (panel.dataset.preview === "true") {
+      status.textContent = en
+        ? "Preview environment: this request has not been sent or stored. Do not submit real customer information here."
+        : "Ambiente de pré-visualização: este pedido não foi enviado nem registado. Não introduza dados reais de clientes nesta versão.";
+      return;
+    }
+
+    status.textContent = en
+      ? "Automatic registration could not be confirmed. The request has not been registered. Choose WhatsApp or e-mail to send it."
+      : "Não foi possível confirmar o registo automático. O pedido ainda não foi registado. Escolha WhatsApp ou e-mail para o enviar.";
+
+    const actions = document.createElement("div");
+    actions.dataset.hmContactFallbackActions = "true";
+    actions.className = "hm-contact-fallback-actions";
+    const whatsapp = document.createElement("a");
+    whatsapp.href = panel.dataset.whatsapp + "?text=" + encodeURIComponent(message.slice(0, 3400));
+    whatsapp.target = "_blank";
+    whatsapp.rel = "noopener noreferrer";
+    whatsapp.textContent = en ? "Send via WhatsApp" : "Enviar pelo WhatsApp";
+    const email = document.createElement("a");
+    email.href = "mailto:" + panel.dataset.email + "?subject=" + encodeURIComponent(en ? "HMATIAS commercial enquiry" : "Pedido comercial HMATIAS") + "&body=" + encodeURIComponent(message.slice(0, 3400));
+    email.textContent = en ? "Send by e-mail" : "Enviar por e-mail";
+    actions.append(whatsapp, email);
+    status.insertAdjacentElement("afterend", actions);
+  });
+
+  submit.disabled = false;
+  const loader = document.createElement("script");
+  loader.src = "/website-lead-client.js?v=20261212-contact1";
+  loader.defer = true;
+  loader.dataset.hmatiasWebsiteLeads = "true";
+  document.head.appendChild(loader);
+})();
+</script>
+
+<style>
+.hm-contact-panel{min-width:0;padding:clamp(22px,3vw,34px);border:1px solid var(--hm-line);background:#fff}
+.hm-contact-panel-heading{margin-bottom:22px}
+.hm-contact-kicker{margin:0 0 11px;color:var(--hm-blue-accessible);font-size:9px;font-weight:750;letter-spacing:.15em}
+.hm-contact-panel-heading h3{margin:0 0 10px;color:var(--hm-ink);font-size:clamp(21px,2.3vw,28px);font-weight:600;letter-spacing:-.04em}
+.hm-contact-panel-heading>p:last-child{max-width:58ch;margin:0;color:var(--hm-muted);font-size:11px;line-height:1.75}
+.hm-contact-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 14px}
+.hm-contact-fields label{min-width:0;display:flex;flex-direction:column;gap:7px}
+.hm-contact-fields label>span{color:var(--hm-ink);font-size:10px;font-weight:650}
+.hm-contact-fields input,.hm-contact-fields select,.hm-contact-fields textarea{width:100%;min-width:0;min-height:46px;padding:11px 12px;border:1px solid var(--hm-line);border-radius:0;background:#fff;color:var(--hm-ink);font:400 12px/1.5 var(--hm-sans);outline:none}
+.hm-contact-fields textarea{min-height:126px;resize:vertical}
+.hm-contact-fields input:focus,.hm-contact-fields select:focus,.hm-contact-fields textarea:focus{border-color:var(--hm-blue);box-shadow:0 0 0 3px #0b5d9a18}
+.hm-contact-fields input::placeholder,.hm-contact-fields textarea::placeholder{color:#7b8792;opacity:1}
+.hm-contact-full{grid-column:1/-1}
+.hm-contact-consent{display:flex;align-items:flex-start;gap:10px;margin:17px 0;color:var(--hm-muted);font-size:10px;line-height:1.7}
+.hm-contact-consent input{width:16px;height:16px;flex:0 0 16px;margin:2px 0 0;accent-color:var(--hm-blue)}
+.hm-contact-consent a{text-decoration:underline;text-underline-offset:3px}
+.hm-contact-submit-row{display:grid;grid-template-columns:minmax(150px,.7fr) minmax(0,1.3fr);align-items:center;gap:16px}
+.hm-contact-submit-row button{min-height:50px;padding:0 17px;display:flex;align-items:center;justify-content:space-between;gap:15px;border:0;background:var(--hm-navy);color:#fff;font:650 11px/1.3 var(--hm-sans);cursor:pointer}
+.hm-contact-submit-row button:disabled{opacity:.55;cursor:not-allowed}
+.hm-contact-submit-row button span{color:#c5a15b;font-size:16px}
+.hm-contact-submit-row>p{margin:0;color:var(--hm-muted);font-size:9px;line-height:1.65}
+.hm-contact-fallback-status{margin:16px 0 0;padding:12px 14px;border-left:3px solid var(--hm-blue);background:var(--hm-light);color:var(--hm-ink);font-size:11px;line-height:1.7}
+.hm-contact-fallback-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.hm-contact-fallback-actions a{display:inline-flex;min-height:40px;align-items:center;padding:0 14px;border:1px solid var(--hm-line);color:var(--hm-navy);font-size:10px;font-weight:700}
+.hm-contact-fallback-actions a:hover{border-color:var(--hm-blue);background:var(--hm-sky-soft)}
+.hm-contact-noscript{margin:18px 0 0;color:var(--hm-muted);font-size:11px;line-height:1.7}
+.hm-contact-noscript a{text-decoration:underline}
+@media(max-width:620px){.hm-contact-panel{padding:20px}.hm-contact-fields{grid-template-columns:1fr}.hm-contact-full{grid-column:auto}.hm-contact-submit-row{grid-template-columns:1fr}.hm-contact-submit-row>p{max-width:58ch}}
+</style>
