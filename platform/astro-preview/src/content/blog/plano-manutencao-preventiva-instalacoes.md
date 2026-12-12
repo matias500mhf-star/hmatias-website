@@ -20,7 +20,7 @@ Um plano útil liga cada activo a uma rotina, a uma evidência de execução e a
 
 ## 1. Construa o inventário dos activos
 
-Registe identificação, localização, fabricante, modelo, número de série quando disponível, data de instalação, documentação técnica e responsável interno. Inclua sistemas eléctricos, climatização, bombagem, protecção contra incêndio, cobertura, drenagem e outros equipamentos relevantes para a operação.
+Registe identificação, localização, fabricante, modelo, número de série quando disponível, data de instalação, documentação técnica e responsável interno. Inclua sistemas eléctricos, climatização, bombagem, proteção contra incêndio, cobertura, drenagem e outros equipamentos relevantes para a operação.
 
 Não atribua uma idade ou condição técnica sem evidência. Quando um dado é desconhecido, assinale-o para levantamento.
 
