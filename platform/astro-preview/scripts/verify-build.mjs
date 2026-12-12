@@ -1188,6 +1188,11 @@ for (const pagePath of generatedPages) {
     const pageHtml = readFileSync(pagePath, "utf8");
     assert.doesNotMatch(
       pageHtml,
+      /PROTÓTIPO TECNOLÓGICO ASTRO|Independent technology preview|Protótipo tecnológico independente|preview-disclaimer/i,
+      "Development-only notices must not appear in public page content: " + relativePagePath,
+    );
+    assert.doesNotMatch(
+      pageHtml,
       genericImageHostPattern,
       "Generic editorial imagery is reserved for the Blog: " + relativePagePath,
     );
