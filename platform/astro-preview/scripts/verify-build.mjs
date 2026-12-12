@@ -54,7 +54,7 @@ if (productionIndexingEnabled) {
 assert.match(html, /property="og:title"/, "Open Graph title is missing");
 assert.match(html, /property="og:description"/, "Open Graph description is missing");
 assert.match(html, /name="twitter:card" content="summary_large_image"/, "Twitter card metadata is missing");
-assert.match(html, /Construção, manutenção e fornecimento/, "Homepage hero must identify the main commercial service areas");
+assert.match(html, /Construção civil, manutenção e fornecimento técnico/, "Homepage H1 must identify HMATIAS core services in precise Portuguese");
 assert.match(html, /<body class="site-preview"(?:\s|>)/, "Non-production builds must keep the preview environment marker");
 const sharedStyles = readFileSync(join(repoRoot, "platform/astro-preview/src/styles/global.css"), "utf8");
 assert.match(sharedStyles, /body\.site-production \.preview-bar,[\s\S]*?body\.site-production \.preview-disclaimer\s*\{[^}]*display:\s*none/, "Preview labels must be hidden in production builds");
@@ -280,8 +280,8 @@ assert.equal(facilitiesImgWithAltCount, facilitiesImgCount, "Every Facilities pa
 const supplyPath = join(outDir, "supply", "index.html");
 assert.ok(existsSync(supplyPath), "Supply page must be generated");
 const supplyHtml = readFileSync(supplyPath, "utf8");
-assert.match(supplyHtml, /Materiais e equipamentos para construir, manter e operar\./, "Portuguese Supply H1 must state the operational outcome");
-assert.match(supplyHtml, /Encontre a referência ou família de que precisa\./, "Portuguese Supply page must explain that customers can find a product or supply family");
+assert.match(supplyHtml, /Aquisição e fornecimento técnico para obras, instalações e operações empresariais\./, "Portuguese Supply H1 must state the technical purchasing and delivery scope");
+assert.match(supplyHtml, /Referências de fabricante e famílias de fornecimento\./, "Portuguese Supply page must distinguish manufacturer references from supply families");
 assert.equal((supplyHtml.match(/class="supply-quick-rfq-form"/g) || []).length, 1, "Portuguese Supply must expose one quick quotation form alongside the catalogue workflow");
 assert.match(supplyHtml, /id="quick-rfq-category"/, "Portuguese Supply quick quotation must capture the supply category");
 assert.match(supplyHtml, /id="quick-rfq-item"/, "Portuguese Supply quick quotation must capture the product or reference");
@@ -302,19 +302,19 @@ assert.match(supplyHtml, /IMAGEM DE REFERÊNCIA · PERFIS E LOGÍSTICA DE FORNEC
 assert.match(supplyHtml, /fotografia oficial de referência fornecida pela SYNVOR Industrial/i, "Supply diamond-tool product imagery must retain its manufacturer-source credit");
 assert.doesNotMatch(supplyHtml, /supply-source-bridge|supply-process-section/, "Supply page must omit the generic bridge and process block");
 assert.equal((supplyHtml.match(/class="supply-product-spec"/g) || []).length, 6, "Portuguese Supply must render six concise, localised product specifications");
-assert.match(supplyHtml, /A gama publicada inclui a família Carbodiam PANTERA/, "Portuguese Supply must describe the PANTERA family accurately");
-assert.match(supplyHtml, /A gama publicada inclui a família Carbodiam INCISOR/, "Portuguese Supply must describe the INCISOR family accurately");
-assert.match(supplyHtml, /A referência exacta, disponibilidade, preço e prazo de entrega para Angola carecem de confirmação comercial/, "Portuguese Supply must preserve quotation and availability caveats");
-assert.doesNotMatch(supplyHtml, /General product family|Exact brand, measure and stock require confirmation/i, "Portuguese Supply must not expose untranslated generic catalogue copy");
+assert.match(supplyHtml, /A gama do fabricante inclui a família Carbodiam PANTERA/, "Portuguese Supply must describe the PANTERA family accurately");
+assert.match(supplyHtml, /A gama do fabricante inclui a família Carbodiam INCISOR/, "Portuguese Supply must describe the INCISOR family accurately");
+assert.match(supplyHtml, /A referência exata e as condições de fornecimento para Angola são confirmadas antes da proposta/, "Portuguese Supply must preserve quotation and availability caveats");
+assert.doesNotMatch(supplyHtml, /General product family|Exact brand, measure and stock require confirmation|item-construction-general|item-pipes-profiles|item-electrical-materials|item-hvac|item-tools-equipment|item-pvc-polymer|item-industrial-supply|item-industrial-maintenance-consumables/i, "Portuguese Supply must not expose generic placeholder families as catalogue products");
 assert.ok(supplyHtml.includes("/source-ao/smart-rfq/"), "Supply page must link to SOURCE AO Smart RFQ");
-assert.match(supplyHtml, /A HMATIAS não mantém stock próprio/i, "Portuguese Supply page must disclose on-demand supply without own stock");
+assert.match(supplyHtml, /A HMATIAS não anuncia stock próprio/i, "Portuguese Supply page must avoid implying owned stock");
 const supplyImgCount = supplyHtml.split("<img").length - 1;
 const supplyImgWithAltCount = (supplyHtml.match(/<img[^>]*alt=/g) || []).length;
 assert.equal(supplyImgWithAltCount, supplyImgCount, "Every Supply page image must have an alt attribute");
 const englishSupplyPath = join(outDir, "en", "supply", "index.html");
 assert.ok(existsSync(englishSupplyPath), "English Supply page must be generated");
 const englishSupplyHtml = readFileSync(englishSupplyPath, "utf8");
-assert.match(englishSupplyHtml, /Find the product or supply family you need\./, "English Supply page must explain that customers can find a product or supply family");
+assert.match(englishSupplyHtml, /Manufacturer references and supply families for quotation\./, "English Supply page must distinguish manufacturer references from supply families");
 assert.equal((englishSupplyHtml.match(/class="supply-quick-rfq-form"/g) || []).length, 1, "English Supply must expose one quick quotation form alongside the catalogue workflow");
 assert.match(englishSupplyHtml, /id="quick-rfq-category"/, "English Supply quick quotation must capture the supply category");
 assert.match(englishSupplyHtml, /id="quick-rfq-item"/, "English Supply quick quotation must capture the product or reference");
@@ -325,7 +325,7 @@ assert.match(englishSupplyHtml, /id="supplyQuoteCart"/, "English Supply must ren
 assert.match(englishSupplyHtml, /data-supply-add-item=/, "English Supply catalogue products must be addable to the quotation list");
 assert.match(englishSupplyHtml, /Up to 20 items per request/, "English Supply must disclose the multi-item request limit");
 assert.doesNotMatch(englishSupplyHtml, /supply-request-checklist|Gather the details before requesting a quote|data-checklist-item=/, "English Supply must not rely on the local-only checklist");
-assert.match(englishSupplyHtml, /HMATIAS does not hold its own stock/i, "English Supply page must disclose on-demand supply without own stock");
+assert.match(englishSupplyHtml, /HMATIAS does not advertise owned stock/i, "English Supply page must avoid implying owned stock");
 assert.match(englishSupplyHtml, /supplySearchInput/, "English Supply page must provide product and reference search");
 assert.match(englishSupplyHtml, /supplyCatalogData/, "English Supply page must embed the public SOURCE AO catalogue index");
 assert.match(englishSupplyHtml, /item-carbodiam-pantera-115/, "English Supply page must expose real diamond-tool references");
@@ -336,14 +336,40 @@ assert.match(englishSupplyHtml, /supply-filter-rail/, "English Supply page must 
 assert.match(englishSupplyHtml, /supply-product-cta/, "English Supply cards must provide a product-level quotation CTA");
 assert.doesNotMatch(englishSupplyHtml, /supply-source-bridge|supply-process-section/, "English Supply page must omit the generic bridge and process block");
 assert.equal((englishSupplyHtml.match(/class="supply-product-spec"/g) || []).length, 6, "English Supply must render six concise product specifications");
-assert.match(englishSupplyHtml, /The published product range includes Carbodiam PANTERA/, "English Supply must describe the PANTERA family accurately");
-assert.match(englishSupplyHtml, /The published product range includes Carbodiam INCISOR/, "English Supply must describe the INCISOR family accurately");
-assert.doesNotMatch(englishSupplyHtml, /General product family|Exact brand, measure and stock require confirmation/i, "English Supply must not publish generic placeholder specifications");
+assert.match(englishSupplyHtml, /The manufacturer range includes the Carbodiam PANTERA family/, "English Supply must describe the PANTERA family accurately");
+assert.match(englishSupplyHtml, /The manufacturer range includes the Carbodiam INCISOR family/, "English Supply must describe the INCISOR family accurately");
+assert.doesNotMatch(englishSupplyHtml, /General product family|Exact brand, measure and stock require confirmation|item-construction-general|item-pipes-profiles|item-electrical-materials|item-hvac|item-tools-equipment|item-pvc-polymer|item-industrial-supply|item-industrial-maintenance-consumables/i, "English Supply must not publish generic placeholder families");
 const englishSupplyImgCount = englishSupplyHtml.split("<img").length - 1;
 const englishSupplyImgWithAltCount = (englishSupplyHtml.match(/<img[^>]*alt=/g) || []).length;
 assert.equal(englishSupplyImgWithAltCount, englishSupplyImgCount, "Every English Supply page image must have an alt attribute");
 
 
+
+
+const contactPtPath = join(outDir, "contacto", "index.html");
+assert.ok(existsSync(contactPtPath), "Portuguese commercial contact page must be generated");
+const contactPtHtml = readFileSync(contactPtPath, "utf8");
+const contactEnPath = join(outDir, "en", "contact", "index.html");
+assert.ok(existsSync(contactEnPath), "English commercial contact page must be generated");
+const contactEnHtml = readFileSync(contactEnPath, "utf8");
+const englishHomepageHtml = readFileSync(join(outDir, "en", "index.html"), "utf8");
+for (const [label, pageHtml] of [
+  ["Portuguese homepage", html],
+  ["Portuguese contact page", contactPtHtml],
+  ["English homepage", englishHomepageHtml],
+  ["English contact page", contactEnHtml],
+]) {
+  assert.match(pageHtml, /id="contactForm"/, label + " must render the general contact form");
+  assert.match(pageHtml, /hm-contact-consent/, label + " must include explicit privacy consent");
+  assert.match(pageHtml, /hm-contact-details/, label + " must collect a structured request description");
+  assert.doesNotMatch(pageHtml, /http-equiv=["']refresh["']/i, label + " must not redirect the visitor through a meta refresh");
+}
+assert.match(html, /href="\\/contacto\\/"/, "Portuguese homepage navigation must lead to the dedicated contact page");
+assert.match(englishHomepageHtml, /href="\\/en\\/contact\\/"/, "English homepage navigation must lead to the dedicated contact page");
+const privacyPtHtml = readFileSync(join(outDir, "privacidade", "index.html"), "utf8");
+const privacyEnHtml = readFileSync(join(outDir, "en", "privacy", "index.html"), "utf8");
+assert.doesNotMatch(privacyPtHtml, /Nota sobre esta pré-visualização|protótipo Astro em avaliação/i, "Portuguese privacy copy must not expose preview-only notices");
+assert.doesNotMatch(privacyEnHtml, /Preview notice|Astro prototype under review/i, "English privacy copy must not expose preview-only notices");
 
 const smartRfqPath = join(outDir, "source-ao", "smart-rfq", "index.html");
 assert.ok(existsSync(smartRfqPath), "SOURCE AO Smart RFQ page must be generated");
