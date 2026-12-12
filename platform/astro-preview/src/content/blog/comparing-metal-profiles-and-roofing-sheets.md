@@ -71,4 +71,4 @@ Where a technical alternative is proposed, equivalence should be assessed before
 
 For profiles or sheets, provide a reference or drawing, dimensions, thickness, quantity, unit, destination and required date. Also state whether equivalent alternatives may be considered. The SOURCE AO Smart RFQ can organise these details in a structured request.
 
-**Transparency note:** the photographs belong to the HMATIAS visual portfolio. This article does not disclose prices, suppliers, received quotations or customer information.
+**Transparency note:** the cover photograph is illustrative, credited to Corey Willett/Unsplash, and is not part of the HMATIAS visual archive or evidence of a company supply or project. This article does not disclose prices, suppliers, received quotations or customer information.
