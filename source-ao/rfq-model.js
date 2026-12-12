@@ -2,7 +2,7 @@
 export const MAX_ITEMS = 20;
 export const UNITS = ['un','caixa','rolo','par','kit','m','m²','m³','kg','L','serviço'];
 export const CATEGORY_LABELS = {
-  construction: ['Construção civil e materiais','Construction materials'],
+  construction: ['Materiais de construção','Construction materials'],
   'hvac-electrical': ['Climatização e material elétrico','HVAC and electrical materials'],
   'tools-equipment': ['Ferramentas e equipamentos','Tools and equipment'],
   'cleaning-facilities': ['Limpeza e manutenção de instalações','Cleaning and facilities maintenance'],
