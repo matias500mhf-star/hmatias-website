@@ -73,7 +73,7 @@ export const company = {
   supplyUrl: "/supply/",
   businessServicesUrl: "/business-services/",
   businessServicesContactUrl: "/contacto/?service=business",
-  businessServicesBookingUrl: "/contacto/?service=business&request=appointment",
+  businessServicesBookingUrl: "/contacto/?service=business",
   contactFormUrl: "/contacto/",
   contactFormEnUrl: "/en/contact/"
 } as const;
