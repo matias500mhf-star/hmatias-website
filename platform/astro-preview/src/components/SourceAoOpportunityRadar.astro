@@ -53,9 +53,9 @@ const termsUrl = english ? "/en/source-ao/terms.html" : "/source-ao/terms.html";
           </div>
         </div>
         <div class="op-stat-grid" aria-label={english ? "Radar summary" : "Resumo do radar"}>
-          <article><small data-i18n="statActive">Oportunidades ativas</small><strong id="activeCount">—</strong><span data-i18n="statActiveNote">com prazo válido</span></article>
-          <article><small data-i18n="statHighFit">Fit elevado</small><strong id="highFitCount">—</strong><span data-i18n="statHighFitNote">compatibilidade ≥80/100</span></article>
-          <article><small data-i18n="statUrgent">Ação urgente</small><strong id="urgentCount">—</strong><span data-i18n="statUrgentNote">≤ 5 dias</span></article>
+          <article><small data-i18n="statActive">Oportunidades ativas</small><strong id="activeCount">—</strong><span id="statActiveNote" data-i18n="statActiveNote">com prazo válido</span></article>
+          <article><small id="highFitLabel" data-i18n="statHighFit">Fit elevado</small><strong id="highFitCount">—</strong><span id="highFitNote" data-i18n="statHighFitNote">compatibilidade ≥80/100</span></article>
+          <article><small id="urgentLabel" data-i18n="statUrgent">Ação urgente</small><strong id="urgentCount">—</strong><span id="urgentNote" data-i18n="statUrgentNote">≤ 5 dias</span></article>
           <article><small data-i18n="statMarkets">Mercado</small><strong id="marketCount">AO</strong><span data-i18n="statMarketsNote">Angola</span></article>
         </div>
       </div>
