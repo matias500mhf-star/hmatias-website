@@ -382,14 +382,14 @@ const privacyEnHtml = readFileSync(join(outDir, "en", "privacy", "index.html"), 
 assert.doesNotMatch(privacyPtHtml, /Nota sobre esta pré-visualização|protótipo Astro em avaliação/i, "Portuguese privacy copy must not expose preview-only notices");
 assert.doesNotMatch(privacyEnHtml, /Preview notice|Astro prototype under review/i, "English privacy copy must not expose preview-only notices");
 const sourceAoLandingHtml = readFileSync(join(outDir, "source-ao", "index.html"), "utf8");
-assert.match(sourceAoLandingHtml, /assistant\\.js\\?v=20261212-sourceao2/, "SOURCE AO pages must load the refreshed public assistant");
-assert.doesNotMatch(html, /assistant\\.js|Abrir Assistente HMATIAS|KARTA Identity Wallet|HMATIAS Clean/i, "The institutional homepage must not load the outdated general assistant or unrelated product lines");
+assert.match(sourceAoLandingHtml, /assistant\.js\\?v=20261212-sourceao2/, "SOURCE AO pages must load the refreshed public assistant");
+assert.doesNotMatch(html, /assistant\.js|Abrir Assistente HMATIAS|KARTA Identity Wallet|HMATIAS Clean/i, "The institutional homepage must not load the outdated general assistant or unrelated product lines");
 assert.doesNotMatch(sourceAoLandingHtml, /Formol 37%/i, "The public SOURCE AO landing page must not use a hazardous chemical as a sample search");
 for (const asset of ["assistant.css", "assistant-api-bridge.js", "assistant.js", "source-ao-assistant-knowledge.js"]) {
   assert.ok(existsSync(join(outDir, asset)), "SOURCE AO assistant asset must be available: " + asset);
 }
 const assistantBundle = readFileSync(join(outDir, "assistant.js"), "utf8");
-assert.match(assistantBundle, /source-ao-assistant-knowledge\\.js\\?v=20261212-sourceao2/, "SOURCE AO assistant must load the refreshed knowledge bundle");
+assert.match(assistantBundle, /source-ao-assistant-knowledge\.js\\?v=20261212-sourceao2/, "SOURCE AO assistant must load the refreshed knowledge bundle");
 
 const smartRfqPath = join(outDir, "source-ao", "smart-rfq", "index.html");
 assert.ok(existsSync(smartRfqPath), "SOURCE AO Smart RFQ page must be generated");
