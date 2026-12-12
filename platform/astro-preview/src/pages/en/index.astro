@@ -51,14 +51,13 @@ import { company } from "../../data/site";
     <section class="home-delivery-model section-pad" aria-labelledby="home-delivery-heading">
       <div class="home-delivery-intro">
         <p class="section-kicker">DELIVERY METHOD</p>
-        <h2 id="home-delivery-heading">From technical brief<br /><em>to delivery.</em></h2>
-        <p>Every assignment starts with the client's technical and commercial requirements. Scope, resources, programme and responsibilities are defined before work starts or a supply order is approved.</p>
+        <h2 id="home-delivery-heading">Defined scope.<br /><em>Clear terms.</em></h2>
+        <p>Before issuing a proposal, we confirm the site, technical requirements, quantities and resources required. The commercial proposal states the included work or items, delivery or execution dates and applicable terms.</p>
       </div>
       <div class="home-delivery-grid">
-        <article><span>01 / ASSESSMENT</span><h3>Define the requirement</h3><p>Identify the site, scope, quantities, technical specification and required date.</p></article>
-        <article><span>02 / REVIEW</span><h3>Technical and commercial assessment</h3><p>Review requirements, compatibility, alternatives, cost and delivery conditions.</p></article>
-        <article><span>03 / PROPOSAL</span><h3>Terms for approval</h3><p>Set out the scope, price, programme, exclusions and commercial conditions.</p></article>
-        <article><span>04 / COORDINATION</span><h3>Execution and delivery</h3><p>Coordinate resources, suppliers, work stages and agreed delivery checks.</p></article>
+        <article><span>01 / SCOPE</span><h3>Work and quantities</h3><p>Site, measurements, references, drawings, quantities, units, materials and access conditions.</p></article>
+        <article><span>02 / QUOTATION</span><h3>Price and commercial terms</h3><p>Unit and total price, VAT, transport, programme, quotation validity, payment terms and exclusions.</p></article>
+        <article><span>03 / DELIVERY</span><h3>Execution and acceptance</h3><p>Responsible parties, work sequence, deliverables, control points and acceptance criteria.</p></article>
       </div>
     </section>
     <ProjectGallery />
@@ -87,7 +86,7 @@ import { company } from "../../data/site";
 .home-delivery-intro h2{margin:18px 0 22px;font-family:var(--hm-serif);font-size:clamp(36px,4.8vw,60px);font-weight:450;line-height:1.04;letter-spacing:-.045em}
 .home-delivery-intro h2 em{font-weight:400;color:var(--hm-blue-accessible)}
 .home-delivery-intro>p:last-child{max-width:470px;color:var(--hm-muted);font-size:13px;line-height:1.85}
-.home-delivery-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--hm-line);border-left:1px solid var(--hm-line)}
+.home-delivery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--hm-line);border-left:1px solid var(--hm-line)}
 .home-delivery-grid article{min-height:190px;padding:22px;border-right:1px solid var(--hm-line);border-bottom:1px solid var(--hm-line)}
 .home-delivery-grid article>span{color:var(--hm-blue-accessible);font-size:9px;font-weight:700;letter-spacing:.12em}
 .home-delivery-grid h3{margin:17px 0 9px;font-size:16px;font-weight:650;letter-spacing:-.025em}
@@ -103,6 +102,6 @@ import { company } from "../../data/site";
 .supply-home-points p{display:grid;gap:5px;margin:0}
 .supply-home-points strong{color:var(--hm-ink);font-size:13px;font-weight:650}
 .supply-home-points small{color:var(--hm-muted);font-size:11px;line-height:1.65}
-@media(max-width:760px){.home-delivery-model{grid-template-columns:1fr;gap:26px}.home-delivery-grid article{min-height:0;padding:18px}.supply-home-highlight{grid-template-columns:1fr;gap:26px}}
+@media(max-width:760px){.home-delivery-model{grid-template-columns:1fr;gap:26px}.home-delivery-grid{grid-template-columns:1fr}.home-delivery-grid article{min-height:0;padding:18px}.supply-home-highlight{grid-template-columns:1fr;gap:26px}}
 </style>
 </BaseLayout>
