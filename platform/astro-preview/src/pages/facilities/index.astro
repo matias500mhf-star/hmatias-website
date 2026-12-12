@@ -179,6 +179,9 @@ const evidence = [
 </BaseLayout>
 
 <style>
+  .facilities-work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 22px; }
   .facilities-record-link { margin: 22px 0 0; }
   .facilities-record-link a { font-size: 11px; }
+  @media (max-width: 1000px) { .facilities-work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 650px) { .facilities-work-grid { grid-template-columns: 1fr; } }
 </style>
