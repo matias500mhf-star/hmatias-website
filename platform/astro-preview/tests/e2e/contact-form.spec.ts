@@ -58,4 +58,22 @@ test.describe("HMATIAS general contact intake", () => {
     await expect(page).toHaveURL(/\/en\/contact\/\?service=business/);
     await expect(page.locator("#hm-contact-service")).toHaveValue("Business support services");
   });
+  test("header quotation CTA opens the local contact page in the same tab", async ({ page }) => {
+    await page.goto("/supply/");
+    const portugueseCta = page.locator(".header-cta");
+    await expect(portugueseCta).toHaveAttribute("href", "/contacto/");
+    await expect(portugueseCta).not.toHaveAttribute("target", "_blank");
+    await portugueseCta.click();
+    await expect(page).toHaveURL(/\\/contacto\\/$/);
+    await expect(page.locator("#contactForm")).toBeVisible();
+
+    await page.goto("/en/supply/");
+    const englishCta = page.locator(".header-cta");
+    await expect(englishCta).toHaveAttribute("href", "/en/contact/");
+    await expect(englishCta).not.toHaveAttribute("target", "_blank");
+    await englishCta.click();
+    await expect(page).toHaveURL(/\\/en\\/contact\\/$/);
+    await expect(page.locator("#contactForm")).toBeVisible();
+  });
+
 });
