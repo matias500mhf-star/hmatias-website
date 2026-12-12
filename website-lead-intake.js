@@ -40,7 +40,7 @@
     return {source:code('utm_source',60),medium:code('utm_medium',60),
       campaign:code('utm_campaign',80),landing_path,referrer_host};
   }
-  function detail(form,config,fd){
+  function detail(config,fd){
     const get=key=>String(fd.get(key)||'').trim();
     const baseDetails=get(config.details);
     if(config.kind==='contact'&&get('supply_item')){
@@ -187,7 +187,7 @@
         email:get(config.email),service:config.kind==='clean'?'HMATIAS Clean':
           get(config.service)||text('Contacto comercial','Business enquiry'),
         location:get(config.location),
-        details:detail(form,config,fd)
+        details:detail(config,fd)
       };
       if(config.kind==='appointment')payload.preferred_date=get(config.date);
       submit.disabled=true;
@@ -221,7 +221,7 @@
         );
         const fd=new FormData(form),get=key=>key?String(fd.get(key)||'').trim():'';
         const body=['HMATIAS · '+config.kind,get(config.name),
-          get(config.service),get(config.location),detail(form,config,fd),
+          get(config.service),get(config.location),detail(config,fd),
           'Telefone: '+get(config.phone),'Email: '+get(config.email)].filter(Boolean).join('\n');
         let fallback=status.parentElement.querySelector('[data-website-lead-fallback]');
         if(!fallback){
