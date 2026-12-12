@@ -3,8 +3,8 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
-const manifestPath = resolve(scriptDir, "../migration/legacy-url-manifest.json");
 const outputRoot = resolve(process.argv[2] || resolve(scriptDir, "../dist"));
+const manifestPath = resolve(process.argv[3] || resolve(scriptDir, "../migration/legacy-url-manifest.json"));
 const siteUrl = "https://comercialhmatiasps.com";
 const manifest = JSON.parse(readFileSync(manifestPath, "utf8"));
 const protectedCanonicalPages = new Set([
