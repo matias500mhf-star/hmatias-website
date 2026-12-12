@@ -66,6 +66,7 @@ test.describe("HMATIAS general contact intake", () => {
     await portugueseCta.click();
     await expect(page).toHaveURL(/\/contacto\/$/);
     await expect(page.locator("#contactForm")).toBeVisible();
+    await expect(page.locator(".header-cta")).toHaveAttribute("href", "#contacto");
 
     await page.goto("/en/supply/");
     const englishCta = page.locator(".header-cta");
@@ -74,6 +75,7 @@ test.describe("HMATIAS general contact intake", () => {
     await englishCta.click();
     await expect(page).toHaveURL(/\/en\/contact\/$/);
     await expect(page.locator("#contactForm")).toBeVisible();
+    await expect(page.locator(".header-cta")).toHaveAttribute("href", "#contact");
   });
 
 });
