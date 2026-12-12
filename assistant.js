@@ -19,7 +19,7 @@
 
   let english = (document.documentElement.lang || "").toLowerCase().startsWith("en") || path.startsWith("/en/");
   const API = "https://api.comercialhmatiasps.com/api/ai";
-  const KB_SRC = "/source-ao-assistant-knowledge.js?v=20261206-sourceao1";
+  const KB_SRC = "/source-ao-assistant-knowledge.js?v=20261212-sourceao2";
   window.SOURCE_AO_ASSISTANT_VERSION = "20261206-sourceao1";
   const WHATSAPP = "https://wa.me/244948806673";
   let knowledgePromise = null;
@@ -48,7 +48,7 @@
     hello: "Olá. Sou o assistente público do SOURCE AO. Posso ajudar a estruturar uma necessidade de compra, explicar estados de evidência, orientar na pesquisa e no Radar e preparar um Smart RFQ. Disponibilidade, preço e entrega exigem sempre confirmação comercial.",
     wait: "A analisar a sua pergunta…",
     unavailable: "O assistente está temporariamente indisponível. Pode continuar pelo Smart RFQ ou contactar a equipa comercial HMATIAS.",
-    outsideScope: "O meu âmbito é sourcing e procurement no SOURCE AO. Para os restantes serviços HMATIAS, utilize o website institucional ou contacte a equipa comercial.",
+    outsideScope: "O meu âmbito é a consulta ao mercado fornecedor e os pedidos de cotação no SOURCE AO. Para os restantes serviços HMATIAS, utilize o website institucional ou contacte a equipa comercial.",
     links: [["Smart RFQ", "/source-ao/smart-rfq/"], ["Radar de Oportunidades", "/source-ao/radar/"], ["WhatsApp", WHATSAPP]]
   };
   let copy = copyFor(english);
