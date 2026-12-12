@@ -29,7 +29,7 @@ if (isProductionBuild && !sourceAoApiBase) {
     <span data-pt="PEDIDO DE COTAÇÃO · HMATIAS" data-en="QUOTATION REQUEST · HMATIAS">PEDIDO DE COTAÇÃO · HMATIAS</span>
   </div>
   {!sourceAoApiBase && <p class="source-rfq-stage-note" role="status" data-pt="Pré-visualização isolada: o registo online só será activado quando a API de staging estiver configurada. Esta página não envia pedidos para a base de dados de produção." data-en="Isolated preview: online registration will only be enabled when the staging API is configured. This page does not submit requests to the production database.">Pré-visualização isolada: o registo online só será activado quando a API de staging estiver configurada. Esta página não envia pedidos para a base de dados de produção.</p>}
-  <SourceAoRfqForm apiBase={sourceAoApiBase} />
+  <SourceAoRfqForm apiBase={sourceAoApiBase} environment={isProductionBuild ? "production" : "preview"} />
   <SourceAoAssistant />
 </BaseLayout>
 <style>
