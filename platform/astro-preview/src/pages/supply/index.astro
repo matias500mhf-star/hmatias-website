@@ -28,7 +28,7 @@ const catalogue = publicCatalog as PublicSupplyCatalog;
 const hiddenFamilyIds = new Set([
   "item-construction-general",
   "item-pipes-profiles",
-  "item-eletrical-materials",
+  "item-electrical-materials",
   "item-hvac",
   "item-tools-equipment",
   "item-pvc-polymer",
@@ -38,7 +38,7 @@ const hiddenFamilyIds = new Set([
 const publicCatalogueItems = catalogue.items.filter((item) => !hiddenFamilyIds.has(item.id));
 const categoryLabelsPt: Record<string, string> = {
   construction: "Materiais de construção",
-  "hvac-eletrical": "Climatização e material elétrico",
+  "hvac-electrical": "Climatização e material elétrico",
   "tools-equipment": "Ferramentas e equipamentos",
   "cleaning-facilities": "Limpeza e manutenção de instalações",
   "services-contractors": "Serviços técnicos e empreiteiros",
@@ -98,13 +98,39 @@ const searchIndex = publicCatalogueItems.map((item) => ({
   name_pt: item.name_pt || item.name,
   category: item.category,
   subcategory: item.subcategory,
-  specification: specificationPt[item.id] || "",
+  specification: specificationForPt(item),
   aliases: item.aliases || [],
   keywords: item.keywords || [],
   ...(productVisuals[item.id] || {})
 }));
 const categoryNames = Object.fromEntries(categories.map((category) => [category.id, category.name_pt]));
 const referenceOf = (item: SupplyProduct) => item.name_pt?.match(/Ref\.?\s*([A-Za-z0-9./-]+)/i)?.[1] || "";
+const categoryRequirementsPt: Record<string, string> = {
+  construction: "Para cotação, indique material, classe ou norma aplicável, dimensões, acabamento, quantidade, unidade, local de entrega e prazo.",
+  "hvac-electrical": "Para cotação, indique tipo de equipamento, capacidade, potência, tensão e frequência, marca e modelo, acessórios e compatibilidade da instalação.",
+  "tools-equipment": "Para cotação, indique operação, material de trabalho, capacidade, potência, alimentação elétrica, acessórios e modelo do equipamento.",
+  "cleaning-facilities": "Para cotação, indique instalação ou área, superfície ou equipamento, produto ou intervenção, frequência, consumos estimados e local.",
+  "services-contractors": "Para avaliação, descreva os trabalhos, quantidades, local, condições de acesso, materiais incluídos e prazo pretendido.",
+  "industrial-supply": "Para cotação, indique aplicação, material, referência, norma ou classe, embalagem ou unidade, quantidade, condições de armazenamento e local de entrega.",
+  "diamond-tools": "Para cotação, indique material a trabalhar, operação (corte, perfuração ou desbaste), diâmetro, furo ou ligação, máquina compatível, operação a seco ou húmida e quantidade."
+};
+const specificationForPt = (item: SupplyProduct): string => {
+  const explicit = specificationPt[item.id];
+  if (explicit) return explicit;
+  const label = item.name_pt || item.name;
+  if (item.category === "diamond-tools" && /Carbodiam/i.test(label) && /\\bRef\\.?\\s*[A-Za-z0-9./-]+/i.test(label)) {
+    const diameter = label.match(/Ø\\s*(\\d+(?:[.,]\\d+)?)\\s*mm/i)?.[1];
+    const bore = label.match(/\\bH\\s*(\\d+(?:[.,]\\d+)?)\\b/i)?.[1];
+    const reference = referenceOf(item);
+    return [
+      reference ? "Referência do fabricante: " + reference + "." : "",
+      diameter ? "Diâmetro: Ø" + diameter + " mm." : "",
+      bore ? "Furo: " + bore + " mm." : "Diâmetro do furo ou ligação: confirmar na ficha técnica do fabricante.",
+      "Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou húmida, quantidade, disponibilidade e prazo de fornecimento."
+    ].filter(Boolean).join(" ");
+  }
+  return categoryRequirementsPt[item.category] || "Indique a referência, especificação técnica, quantidade, unidade, local de entrega e prazo pretendido. A disponibilidade e as condições comerciais são confirmadas antes da proposta.";
+};
 const familyQuoteUrl = (category: string, request: string) => {
   const params = new URLSearchParams({ from: "supply", category, request });
   return "/source-ao/smart-rfq/?" + params.toString();
@@ -215,7 +241,7 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Olá
             <option value="industrial-supply">Fornecimento industrial e equipamento de proteção individual (EPI)</option>
             <option value="tools-equipment">Ferramentas e equipamentos</option>
             <option value="diamond-tools">Ferramentas diamantadas</option>
-            <option value="hvac-eletrical">Climatização e material elétrico</option>
+            <option value="hvac-electrical">Climatização e material elétrico</option>
             <option value="cleaning-facilities">Limpeza e manutenção de instalações</option>
             <option value="services-contractors">Serviços técnicos e empreiteiros</option>
             <option value="measurement-instruments">Instrumentos de medição</option>
@@ -287,7 +313,7 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Olá
                   <div class="supply-product-info">
                     <p class="supply-product-category">{categoryNames[item.category] || item.category}</p>
                     <h3>{item.name_pt || item.name}</h3>
-                    {specificationPt[item.id] && <p class="supply-product-spec">{specificationPt[item.id]}</p>}
+                    {specificationForPt(item) && <p class="supply-product-spec">{specificationForPt(item)}</p>}
                     {referenceOf(item) && <span class="supply-product-reference">REF. {referenceOf(item)}</span>}
                     <div class="supply-product-actions">
                     <a class="supply-product-cta" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href={quoteUrl(item)}>Pedir cotação <span>↗</span></a>
