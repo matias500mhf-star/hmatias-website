@@ -96,15 +96,15 @@ const quoteUrl = (item: SupplyProduct) => {
 const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Olá, HMATIAS. Pretendo solicitar uma cotação de fornecimento. Seguem a referência, quantidade, destino e prazo pretendido:");
 ---
 <BaseLayout
-  title="Procurement e Fornecimento Empresarial em Angola | HMATIAS"
-  description="Procurement e sourcing empresarial em Angola: pesquisa de fornecedores, materiais, equipamentos e fornecimento sob consulta. Solicite uma cotação à HMATIAS."
+  title="Fornecimento de Materiais em Angola | HMATIAS"
+  description="Peça uma cotação de materiais e equipamentos em Angola. Envie especificação, quantidade, local de entrega e prazo. Preço e disponibilidade são confirmados para cada pedido."
 >
   <SiteHeader />
   <main class="supply-premium" data-language="pt" data-rfq-path="/source-ao/smart-rfq/" data-whatsapp-base={company.whatsappUri}>
     <section class="supply-premium-hero" aria-labelledby="supply-main-heading">
       <div class="supply-premium-hero-copy">
-        <nav class="supply-breadcrumb" aria-label="Navegação estrutural"><a href="/">Início</a><span>/</span><span>Supply</span></nav>
-        <p class="supply-eyebrow"><span></span> HMATIAS SUPPLY · PROCUREMENT</p>
+        <nav class="supply-breadcrumb" aria-label="Navegação estrutural"><a href="/">Início</a><span>/</span><span>Fornecimento</span></nav>
+        <p class="supply-eyebrow"><span></span> HMATIAS · FORNECIMENTO</p>
         <h1 id="supply-main-heading">Materiais e equipamentos para construir, manter e operar.</h1>
         <p class="supply-hero-lead">A HMATIAS pesquisa fornecedores e prepara propostas segundo a referência, especificação, quantidade, destino e prazo pretendido.</p>
         <form class="supply-search" id="supplySearchForm" role="search" data-analytics-form="supply_catalogue_search">
@@ -126,16 +126,16 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Olá
 
     <section class="supply-capabilities-section" aria-labelledby="supply-capabilities-heading">
       <div class="supply-capabilities-heading">
-        <div><p class="supply-kicker">CAPACIDADE DE FORNECIMENTO</p><h2 id="supply-capabilities-heading">Mais do que encontrar um produto: estruturar a compra.</h2></div>
-        <p>A HMATIAS acompanha a consulta desde a identificação da necessidade até à confirmação das condições comerciais e de entrega.</p>
+        <div><p class="supply-kicker">CAPACIDADE DE FORNECIMENTO</p><h2 id="supply-capabilities-heading">Como a HMATIAS prepara cada cotação.</h2></div>
+        <p>Consultamos fornecedores, confirmamos a especificação e apresentamos as condições de preço e entrega para aprovação.</p>
       </div>
       <div class="supply-capability-grid">
-        <article class="supply-capability-card"><span class="supply-capability-number">01 / SOURCING</span><h3>Pesquisa nacional e regional</h3><p>Identificação e consulta de fornecedores em Angola e em mercados regionais, de acordo com a especificação, quantidade e viabilidade do pedido.</p></article>
-        <article class="supply-capability-card"><span class="supply-capability-number">02 / PROCUREMENT</span><h3>Consulta e comparação</h3><p>Recolha e análise de propostas, alternativas técnicas, condições de pagamento, origem e prazos, sempre sujeitos a confirmação documental.</p></article>
-        <article class="supply-capability-card"><span class="supply-capability-number">03 / VALIDAÇÃO</span><h3>Enquadramento técnico</h3><p>Conferência de referências, dimensões, normas, compatibilidade e documentação aplicável antes da apresentação da proposta.</p></article>
+        <article class="supply-capability-card"><span class="supply-capability-number">01 / FORNECEDORES</span><h3>Pesquisa nacional e regional</h3><p>Identificação e consulta de fornecedores em Angola e em mercados regionais, de acordo com a especificação, quantidade e viabilidade do pedido.</p></article>
+        <article class="supply-capability-card"><span class="supply-capability-number">02 / COTAÇÃO</span><h3>Consulta e comparação</h3><p>Recolha e análise de propostas, alternativas técnicas, condições de pagamento, origem e prazos, sempre sujeitos a confirmação documental.</p></article>
+        <article class="supply-capability-card"><span class="supply-capability-number">03 / ESPECIFICAÇÃO</span><h3>Enquadramento técnico</h3><p>Conferência de referências, dimensões, normas, compatibilidade e documentação aplicável antes da apresentação da proposta.</p></article>
         <article class="supply-capability-card"><span class="supply-capability-number">04 / ENTREGA</span><h3>Coordenação do fornecimento</h3><p>Articulação das quantidades, destino, transporte e requisitos de entrega para cada operação, conforme as condições acordadas.</p></article>
       </div>
-      <div class="supply-capabilities-actions"><p><strong>Necessidade fora do catálogo?</strong> Envie a especificação ou uma lista de materiais.</p><a class="supply-request-primary" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href="/source-ao/smart-rfq/?from=supply">Descrever a necessidade no Smart RFQ ↗</a></div>
+      <div class="supply-capabilities-actions"><p><strong>Necessidade fora do catálogo?</strong> Envie a especificação ou uma lista de materiais.</p><a class="supply-request-primary" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href="/source-ao/smart-rfq/?from=supply">Descrever a necessidade no pedido de cotação ↗</a></div>
     </section>
 
     <section class="supply-category-section" aria-labelledby="supply-categories-heading">

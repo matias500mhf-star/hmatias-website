@@ -60,7 +60,7 @@ test.describe("HMATIAS company and platform pages", () => {
     expect(serviceTitles).toEqual([
       "Construção e remodelação",
       "Facilities e manutenção",
-      "Fornecimento e procurement",
+      "Fornecimento de materiais",
       "Serviços empresariais",
     ]);
     const businessLink = page.locator('.service-row[href="/business-services/"]');
@@ -124,13 +124,13 @@ test.describe("HMATIAS company and platform pages", () => {
   test("company page presents the new institutional profile, working method and registered identity", async ({ page }) => {
     await page.goto("/empresa/");
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-AO");
-    await expect(page.locator(".about-hero h1")).toContainText(/Ligamos capacidades/);
+    await expect(page.locator(".about-hero h1")).toContainText(/Construção, manutenção e fornecimento/);
     await expect(page.locator(".about-lead").first()).toContainText(/empresa angolana de prestação de serviços/);
-    await expect(page.getByRole("heading", { name: "Uma estrutura empresarial orientada para necessidades reais." })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Antes de cotar, confirmamos o que será feito." })).toBeVisible();
     await expect(page.getByRole("heading", { name: "O que orienta a nossa actividade." })).toBeVisible();
     await expect(page.locator(".about-purpose-card")).toHaveCount(3);
-    await expect(page.locator(".about-purpose-dark")).toContainText("MISSÃO");
-    await expect(page.locator(".about-purpose-card").nth(1)).toContainText("VISÃO");
+    await expect(page.locator(".about-purpose-dark")).toContainText("ÂMBITO");
+    await expect(page.locator(".about-purpose-card").nth(1)).toContainText("RECURSOS E PRAZO");
     await expect(page.locator(".about-values-card li")).toHaveCount(4);
 
     const processCards = page.locator(".about-process-list article");
@@ -179,7 +179,7 @@ test.describe("HMATIAS company and platform pages", () => {
     expect(serviceTitles).toEqual([
       "Construction and remodelling",
       "Facilities and maintenance",
-      "Supply and procurement",
+      "Materials supply",
       "Business Services",
     ]);
   });
@@ -187,13 +187,13 @@ test.describe("HMATIAS company and platform pages", () => {
   test("English About page presents the institutional profile, working method and registered identity", async ({ page }) => {
     await page.goto("/en/about/");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
-    await expect(page.locator(".about-hero h1")).toContainText(/Connecting capabilities/);
+    await expect(page.locator(".about-hero h1")).toContainText(/Construction, maintenance and materials supply/);
     await expect(page.locator(".about-lead").first()).toContainText(/Angolan services company/);
-    await expect(page.getByRole("heading", { name: "An operating structure built around real business needs." })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Before quoting, we confirm what the work includes." })).toBeVisible();
     await expect(page.getByRole("heading", { name: "What guides our work." })).toBeVisible();
     await expect(page.locator(".about-purpose-card")).toHaveCount(3);
-    await expect(page.locator(".about-purpose-dark")).toContainText("MISSION");
-    await expect(page.locator(".about-purpose-card").nth(1)).toContainText("VISION");
+    await expect(page.locator(".about-purpose-dark")).toContainText("SCOPE");
+    await expect(page.locator(".about-purpose-card").nth(1)).toContainText("RESOURCES AND TIMING");
     await expect(page.locator(".about-values-card li")).toHaveCount(4);
 
     const processCards = page.locator(".about-process-list article");

@@ -16,12 +16,12 @@ try {
 ---
 <BaseLayout
   title="Quotation Request / RFQ · SOURCE AO"
-  description="Submit a multi-item sourcing request with specifications, quantities, destination and timing. HMATIAS verifies supply options before preparing a proposal."
+  description="Request a quotation for one or more materials or services, with specifications, quantities, delivery location and timing. HMATIAS checks supply options and terms before preparing a proposal."
   lang="en"
 >
   <div class="source-rfq-preview-bar">
     <a id="sourceAoPreviewHomeLink" href="/en/source-ao/" aria-label="Back to SOURCE AO">SOURCE AO</a>
-    <span>SOURCING REQUEST · HMATIAS</span>
+    <span>QUOTATION REQUEST · HMATIAS</span>
   </div>
   {!sourceAoApiBase && <p class="source-rfq-stage-note" role="status">Isolated preview: online registration will only be enabled when the staging API is configured. This page does not submit requests to the production database.</p>}
   <SourceAoRfqForm apiBase={sourceAoApiBase} lang="en" />
