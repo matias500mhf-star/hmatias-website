@@ -39,7 +39,7 @@ const privacyHref = isEnglish ? "/en/privacy/" : "/privacidade/";
           <option value="">{isEnglish ? "Select a service" : "Selecione uma área"}</option>
           <option value={isEnglish ? "Civil construction and remodelling" : "Construção civil e remodelação"}>{isEnglish ? "Civil construction and remodelling" : "Construção civil e remodelação"}</option>
           <option value={isEnglish ? "Facilities maintenance" : "Manutenção de instalações"}>{isEnglish ? "Facilities maintenance" : "Manutenção de instalações"}</option>
-          <option value={isEnglish ? "Technical procurement and supply" : "Aquisição e fornecimento técnico"}>{isEnglish ? "Technical procurement and supply" : "Aquisição e fornecimento técnico"}</option>
+          <option data-service-key="supply" value={isEnglish ? "Technical procurement and supply" : "Aquisição e fornecimento técnico"}>{isEnglish ? "Technical procurement and supply" : "Aquisição e fornecimento técnico"}</option>
           <option value={isEnglish ? "Business support services" : "Serviços empresariais"}>{isEnglish ? "Business support services" : "Serviços empresariais"}</option>
           <option value={isEnglish ? "Other commercial enquiry" : "Outro assunto comercial"}>{isEnglish ? "Other commercial enquiry" : "Outro assunto comercial"}</option>
         </select>
@@ -48,6 +48,57 @@ const privacyHref = isEnglish ? "/en/privacy/" : "/privacidade/";
         <span>{isEnglish ? "Project / delivery location *" : "Local da obra / entrega *"}</span>
         <input id="hm-contact-location" name="location" type="text" autocomplete="address-level2" maxlength="160" placeholder={isEnglish ? "Municipality, province" : "Município, província"} required />
       </label>
+      <fieldset class="hm-contact-supply-fields hm-contact-full" data-hm-supply-fields hidden>
+        <legend>{isEnglish ? "Supply specification" : "Especificação do fornecimento"}</legend>
+        <div class="hm-contact-fields hm-contact-supply-grid">
+          <label class="hm-contact-full" for="hm-contact-supply-item">
+            <span>{isEnglish ? "Product / material / equipment *" : "Produto / material / equipamento *"}</span>
+            <input id="hm-contact-supply-item" name="supply_item" type="text" maxlength="220" placeholder={isEnglish ? "Product name or technical designation" : "Designação do produto ou material"} required disabled />
+          </label>
+          <label for="hm-contact-supply-reference">
+            <span>{isEnglish ? "Manufacturer / reference" : "Fabricante / referência"}</span>
+            <input id="hm-contact-supply-reference" name="supply_reference" type="text" maxlength="160" placeholder={isEnglish ? "Brand, model or reference" : "Marca, modelo ou referência"} disabled />
+          </label>
+          <label for="hm-contact-supply-quantity">
+            <span>{isEnglish ? "Quantity *" : "Quantidade *"}</span>
+            <input id="hm-contact-supply-quantity" name="supply_quantity" type="number" min="0.01" step="any" inputmode="decimal" placeholder={isEnglish ? "Required quantity" : "Quantidade pretendida"} required disabled />
+          </label>
+          <label for="hm-contact-supply-unit">
+            <span>{isEnglish ? "Unit *" : "Unidade *"}</span>
+            <select id="hm-contact-supply-unit" name="supply_unit" required disabled>
+              <option value="">{isEnglish ? "Select a unit" : "Seleccione a unidade"}</option>
+              <option value="unidade">{isEnglish ? "Unit" : "Unidade"}</option>
+              <option value="conjunto">{isEnglish ? "Set" : "Conjunto"}</option>
+              <option value="caixa">{isEnglish ? "Box" : "Caixa"}</option>
+              <option value="metro">{isEnglish ? "Metre" : "Metro"}</option>
+              <option value="m²">m²</option>
+              <option value="kg">kg</option>
+              <option value="tonelada">{isEnglish ? "Tonne" : "Tonelada"}</option>
+              <option value="litro">{isEnglish ? "Litre" : "Litro"}</option>
+              <option value="rolo">{isEnglish ? "Roll" : "Rolo"}</option>
+              <option value="embalagem">{isEnglish ? "Pack" : "Embalagem"}</option>
+              <option value="outro">{isEnglish ? "Other" : "Outra"}</option>
+            </select>
+          </label>
+          <label for="hm-contact-supply-date">
+            <span>{isEnglish ? "Required delivery date" : "Prazo pretendido para entrega"}</span>
+            <input id="hm-contact-supply-date" name="supply_target_date" type="date" disabled />
+          </label>
+          <label for="hm-contact-supply-alternative">
+            <span>{isEnglish ? "Equivalent alternative acceptable?" : "Aceita alternativa equivalente?"}</span>
+            <select id="hm-contact-supply-alternative" name="supply_alternative" disabled>
+              <option value="">{isEnglish ? "Select an option" : "Seleccione uma opção"}</option>
+              <option value="yes">{isEnglish ? "Yes" : "Sim"}</option>
+              <option value="no">{isEnglish ? "No — exact reference required" : "Não — exige referência exacta"}</option>
+              <option value="approval">{isEnglish ? "Subject to technical approval" : "Sujeito a aprovação técnica"}</option>
+            </select>
+          </label>
+          <label class="hm-contact-full" for="hm-contact-supply-specification">
+            <span>{isEnglish ? "Technical specifications / applicable standard *" : "Especificações técnicas / norma aplicável *"}</span>
+            <textarea id="hm-contact-supply-specification" name="supply_specification" rows="3" maxlength="1800" placeholder={isEnglish ? "Dimensions, material grade, performance, standard, application or compatibility requirements." : "Dimensões, classe do material, desempenho, norma, aplicação ou requisitos de compatibilidade."} required disabled></textarea>
+          </label>
+        </div>
+      </fieldset>
       <label class="hm-contact-full" for="hm-contact-details">
         <span>{isEnglish ? "Request details *" : "Descrição do pedido *"}</span>
         <textarea id="hm-contact-details" name="mensagem" rows="5" maxlength="2400" placeholder={isEnglish
@@ -121,11 +172,30 @@ const privacyHref = isEnglish ? "/en/privacy/" : "/privacidade/";
       ? "Describe the facility, systems or equipment involved, required intervention, frequency, location, access conditions and preferred timing."
       : "Descreva a instalação, os sistemas ou equipamentos abrangidos, a intervenção necessária, a frequência, a localização, as condições de acesso e o prazo pretendido.",
     supply: isEnglish
-      ? "Provide the manufacturer or reference, technical specification, applicable standard, quantity and unit, delivery location, required date and available technical documents."
-      : "Indique fabricante ou referência, especificação técnica, norma aplicável, quantidade e unidade, local de entrega, prazo pretendido e documentação técnica disponível.",
+      ? "Add context about the application, delivery conditions, access restrictions or any other requirement not covered by the supply fields above."
+      : "Acrescente o contexto da aplicação, condições de entrega, restrições de acesso ou outros requisitos não abrangidos pelos campos de fornecimento acima.",
   };
   const requestPrompt = requestPrompts[params.get("request") || ""];
   if (detailsField && requestPrompt) detailsField.placeholder = requestPrompt;
+
+  const supplyFields = form.querySelector("[data-hm-supply-fields]");
+  const supplyControls = supplyFields?.querySelectorAll("input, select, textarea");
+  const syncSupplyFields = () => {
+    const isSupply = serviceField?.selectedOptions?.[0]?.dataset.serviceKey === "supply";
+    if (supplyFields) {
+      supplyFields.hidden = !isSupply;
+      supplyControls?.forEach((control) => { control.disabled = !isSupply; });
+    }
+    if (detailsField && isSupply) {
+      detailsField.placeholder = isEnglish
+        ? "Add delivery, application and commercial context. Use the technical fields above for item specifications and quantity."
+        : "Indique condições de entrega, aplicação e enquadramento do pedido. Utilize os campos técnicos acima para a especificação e quantidade.";
+    } else if (detailsField && requestPrompt) {
+      detailsField.placeholder = requestPrompt;
+    }
+  };
+  serviceField?.addEventListener("change", syncSupplyFields);
+  syncSupplyFields();
   const removeActions = () => form.querySelector("[data-hm-contact-fallback-actions]")?.remove();
 
   form.addEventListener("submit", (event) => {
@@ -140,7 +210,17 @@ const privacyHref = isEnglish ? "/en/privacy/" : "/privacidade/";
       phone: clean(data.get("telefone")),
       service: clean(data.get("servico")),
       location: clean(data.get("location")),
-      details: clean(data.get("mensagem"))
+      details: [
+        clean(data.get("mensagem")),
+        ...(serviceField?.selectedOptions?.[0]?.dataset.serviceKey === "supply" ? [
+          (isEnglish ? "Product / material / equipment: " : "Produto / material / equipamento: ") + clean(data.get("supply_item")),
+          (isEnglish ? "Manufacturer / reference: " : "Fabricante / referência: ") + clean(data.get("supply_reference")),
+          (isEnglish ? "Quantity: " : "Quantidade: ") + [clean(data.get("supply_quantity")), clean(data.get("supply_unit"))].filter(Boolean).join(" "),
+          (isEnglish ? "Required delivery date: " : "Prazo pretendido para entrega: ") + clean(data.get("supply_target_date")),
+          (isEnglish ? "Equivalent alternative: " : "Alternativa equivalente: ") + clean(data.get("supply_alternative")),
+          (isEnglish ? "Technical specifications / standard: " : "Especificações técnicas / norma: ") + clean(data.get("supply_specification"))
+        ].filter((value) => !value.endsWith(": ")).join("\\n")) : []
+      ].filter(Boolean).join("\\n\\n")
     };
     const en = (document.documentElement.lang || "").toLowerCase().startsWith("en");
     const message = [
@@ -203,6 +283,10 @@ const privacyHref = isEnglish ? "/en/privacy/" : "/privacidade/";
 .hm-contact-fields label>span{color:var(--hm-ink);font-size:10px;font-weight:650}
 .hm-contact-fields input,.hm-contact-fields select,.hm-contact-fields textarea{width:100%;min-width:0;min-height:46px;padding:11px 12px;border:1px solid var(--hm-line);border-radius:0;background:#fff;color:var(--hm-ink);font:400 12px/1.5 var(--hm-sans);outline:none}
 .hm-contact-fields textarea{min-height:126px;resize:vertical}
+.hm-contact-supply-fields{min-width:0;margin:0;padding:15px;border:1px solid var(--hm-line);background:var(--hm-light)}
+.hm-contact-supply-fields legend{padding:0 8px;color:var(--hm-blue-accessible);font-size:9px;font-weight:750;letter-spacing:.1em;text-transform:uppercase}
+.hm-contact-supply-grid{margin:0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.hm-contact-supply-grid .hm-contact-full{grid-column:1/-1}
 .hm-contact-fields input:focus,.hm-contact-fields select:focus,.hm-contact-fields textarea:focus{border-color:var(--hm-blue);box-shadow:0 0 0 3px #0b5d9a18}
 .hm-contact-fields input::placeholder,.hm-contact-fields textarea::placeholder{color:#7b8792;opacity:1}
 .hm-contact-full{grid-column:1/-1}
@@ -220,5 +304,5 @@ const privacyHref = isEnglish ? "/en/privacy/" : "/privacidade/";
 .hm-contact-fallback-actions a:hover{border-color:var(--hm-blue);background:var(--hm-sky-soft)}
 .hm-contact-noscript{margin:18px 0 0;color:var(--hm-muted);font-size:11px;line-height:1.7}
 .hm-contact-noscript a{text-decoration:underline}
-@media(max-width:620px){.hm-contact-panel{padding:20px}.hm-contact-fields{grid-template-columns:1fr}.hm-contact-full{grid-column:auto}.hm-contact-submit-row{grid-template-columns:1fr}.hm-contact-submit-row>p{max-width:58ch}}
+@media(max-width:620px){.hm-contact-panel{padding:20px}.hm-contact-fields{grid-template-columns:1fr}.hm-contact-full{grid-column:auto}.hm-contact-supply-grid .hm-contact-full{grid-column:auto}.hm-contact-submit-row{grid-template-columns:1fr}.hm-contact-submit-row>p{max-width:58ch}}
 </style>
