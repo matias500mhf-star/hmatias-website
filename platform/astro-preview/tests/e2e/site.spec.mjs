@@ -1,17 +1,16 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
-const routes = ["/", "/blog/", "/acessibilidade/", "/construcao/", "/facilities/", "/supply/", "/source-ao/smart-rfq/", "/termos/", "/privacidade/", "/cookies/", "/empresa/", "/business-services/", "/catalogo-obras/", "/estaleiro/"];
+const routes = ["/", "/contacto/", "/en/contact/", "/blog/", "/acessibilidade/", "/construcao/", "/facilities/", "/supply/", "/source-ao/smart-rfq/", "/termos/", "/privacidade/", "/cookies/", "/empresa/", "/business-services/", "/catalogo-obras/", "/estaleiro/"];
 
 test.describe("HMATIAS — navegação e conteúdo", () => {
   test("homepage apresenta identidade, proposta e contactos", async ({ page }) => {
     const response = await page.goto("/");
     expect(response?.status()).toBe(200);
     await expect(page).toHaveTitle(/HMATIAS/);
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Construção, manutenção e fornecimento");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Construção civil, manutenção e procurement");
     await expect(page.locator("#main-nav")).toBeAttached();
-    await expect(page.getByRole("link", { name: /Falar pelo WhatsApp/ })).toBeVisible();
-    await expect(page.getByRole("link", { name: /Falar pelo WhatsApp/ })).toHaveAttribute("href", /^https:\/\/wa\.me\//);
+    await expect(page.locator(".contact-details a[href^='https://wa.me/']")).toBeVisible();
     await expect(page.getByText("geral@comercialhmatiasps.com").first()).toBeAttached();
     await expect(page.locator("#servicos .service-row")).toHaveCount(4);
     await expect(page.locator("#projetos")).toContainText("Construção em detalhe");
@@ -19,10 +18,52 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.locator("#projetos")).toContainText("As legendas descrevem o que é visível.");
     await expect(page.locator("#projetos")).not.toContainText("Luanda, Angola");
     await expect(page.locator("#projetos .project-card img")).toHaveCount(6);
-    await expect(page.locator(".hero-image-wrap img")).toHaveAttribute("alt", /interior/i);
+    await expect(page.locator(".hero-image-wrap img")).toHaveAttribute("alt", /obra|construção/i);
     await expect(page.locator(".supply-home-points > div")).toHaveCount(4);
     await expect(page.locator(".intro, .statement")).toHaveCount(0);
   });
+  test("formulário comercial está disponível na homepage e nas páginas de contacto PT/EN", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.locator("#contactForm")).toBeVisible();
+    await expect(page.locator("#contactForm [name='nome']")).toBeVisible();
+    await expect(page.locator("#contactForm [name='telefone']")).toHaveAttribute("required", "");
+    await expect(page.locator("#contactForm [name='privacy_consent']")).toBeVisible();
+    await expect(page.locator(".header-cta")).toHaveAttribute("href", "/contacto/");
+
+    await page.goto("/contacto/");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Contacto");
+    await expect(page.locator("#contactForm")).toBeVisible();
+
+    await page.goto("/en/contact/");
+    await expect(page.locator("html")).toHaveAttribute("lang", "en");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Contact");
+    await expect(page.locator("#contactForm")).toBeVisible();
+  });
+
+  test("fallback do formulário em pré-visualização não envia nem expõe dados na URL", async ({ page }) => {
+    const posts = [];
+    await page.route("https://source-ao-api.matias500-mhf.workers.dev/api/website-leads/config", route =>
+      route.fulfill({ status: 403, contentType: "application/json", body: JSON.stringify({ ok: false, enabled: false }) })
+    );
+    page.on("request", request => {
+      if (request.method() === "POST") posts.push(request.url());
+    });
+
+    await page.goto("/");
+    await page.locator("#hm-contact-name").fill("Teste de auditoria");
+    await page.locator("#hm-contact-company").fill("Empresa de teste");
+    await page.locator("#hm-contact-phone").fill("+244900000000");
+    await page.locator("#hm-contact-service").selectOption({ label: "Construção civil e remodelação" });
+    await page.locator("#hm-contact-location").fill("Viana, Luanda");
+    await page.locator("#hm-contact-details").fill("Pedido fictício para validação do formulário. Não enviar.");
+    await page.locator("#hm-contact-consent").check();
+    await page.getByRole("button", { name: /Preparar pedido/ }).click();
+
+    await expect(page.locator("[data-hmatias-fallback-status]")).toContainText("Ambiente de pré-visualização");
+    expect(posts).toEqual([]);
+    await expect(page).toHaveURL(/\/$/);
+  });
+
   test("página de construção apresenta serviços e referências visuais", async ({ page }) => {
     const response = await page.goto("/construcao/");
     expect(response?.status()).toBe(200);
@@ -77,14 +118,14 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
   test("página Supply apresenta categorias reais, condições comerciais e pedidos estruturados", async ({ page }) => {
     const response = await page.goto("/supply/");
     expect(response?.status()).toBe(200);
-    await expect(page).toHaveTitle(/Fornecimento de Materiais em Angola \| HMATIAS/);
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Materiais e equipamentos para construir, manter e operar");
+    await expect(page).toHaveTitle(/Procurement e Fornecimento Técnico em Angola/);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Procurement e fornecimento técnico para obras");
     await expect(page.locator(".supply-category-tile")).toHaveCount(7);
-    for (const label of ["Ferramentas diamantadas", "Tubos e perfis metálicos", "Chapas metálicas perfiladas", "Estruturas e logística", "EPI e fardamento", "Climatização e electricidade", "Fornecimento industrial"]) {
+    for (const label of ["Ferramentas diamantadas", "Tubos e perfis metálicos", "Chapas perfiladas para cobertura", "Perfis metálicos e logística", "EPI e fardamento", "Climatização e material eléctrico", "Fornecimento industrial"]) {
       await expect(page.locator(".supply-category-tile").filter({ hasText: label })).toBeVisible();
     }
-    await expect(page.locator(".supply-commercial-note")).toContainText("não mantém stock próprio");
-    await expect(page.locator(".supply-commercial-note")).toContainText("Preço, disponibilidade, origem, prazo e logística são confirmados");
+    await expect(page.locator(".supply-commercial-note")).toContainText("não anuncia stock próprio");
+    await expect(page.locator(".supply-commercial-note")).toContainText("A disponibilidade, origem, preço");
     await expect(page.locator(".supply-source-bridge, .supply-process-section")).toHaveCount(0);
     await expect(page.locator(".supply-product-visual")).toHaveCount(4);
     await expect(page.locator(".supply-product-visual img")).toHaveCount(4);
@@ -99,7 +140,7 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.locator(".supply-hero-quote")).toHaveAttribute("href", "/source-ao/smart-rfq/?from=supply");
     await expect(page.locator(".supply-request-strip .supply-request-primary")).toHaveAttribute("href", "/source-ao/smart-rfq/?from=supply");
     await expect(page.locator(".supply-product-cta").first()).toHaveAttribute("href", /from=supply&item=/);
-    const roofingTile = page.locator(".supply-category-tile").filter({ hasText: "Chapas metálicas perfiladas" });
+    const roofingTile = page.locator(".supply-category-tile").filter({ hasText: "Chapas perfiladas para cobertura" });
     const roofingRequest = new URL(await roofingTile.getAttribute("href"), page.url());
     expect(roofingRequest.pathname).toBe("/source-ao/smart-rfq/");
     expect(roofingRequest.searchParams.get("from")).toBe("supply");
