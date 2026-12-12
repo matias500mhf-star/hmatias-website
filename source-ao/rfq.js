@@ -103,7 +103,14 @@ function addItem(initial={}){
   category.addEventListener('change',()=>{products();summary();});
   row.querySelector('.item-product').addEventListener('change',event=>{
     const product=catalog.items.find(item=>item.id===event.target.value);
-    if(product)row.querySelector('.item-description').value=itemLabel(product,en);
+    if(product){
+      row.querySelector('.item-description').value=itemLabel(product,en);
+      const productSpecification=en?product.specification:product.specification_pt;
+      const specificationField=row.querySelector('.item-specification');
+      if(!specificationField.value.trim()&&typeof productSpecification==='string'){
+        specificationField.value=productSpecification.slice(0,600);
+      }
+    }
     summary();
   });
   const product=catalog.items.find(item=>item.id===initial.catalog_item_id);
@@ -368,6 +375,11 @@ if(catalogLoaded){
       selected.value=matched.id;
       const description=row.querySelector('.item-description');
       if(!description.value.trim())description.value=itemLabel(matched,en);
+      const specificationField=row.querySelector('.item-specification');
+      const productSpecification=en?matched.specification:matched.specification_pt;
+      if(!specificationField.value.trim()&&typeof productSpecification==='string'){
+        specificationField.value=productSpecification.slice(0,600);
+      }
     }else if(requestedId){
       row.querySelector('.item-description').value=copy('Referência não encontrada no catálogo público. Descreva o artigo para prosseguir.','Reference not found in the public catalogue. Describe the item to continue.');
     }
