@@ -25,8 +25,12 @@
     if(refresh)refresh.disabled=!unlocked;
     const catalogRefresh=$('#refreshCatalog');
     const catalogCreate=$('#createCatalogItem');
+    const supplierSelect=$('#supplierSelect');
+    const revealSupplierContact=$('#revealSupplierContact');
     if(catalogRefresh)catalogRefresh.disabled=!unlocked;
     if(catalogCreate)catalogCreate.disabled=!unlocked;
+    if(supplierSelect)supplierSelect.disabled=!unlocked||!apiBase();
+    if(revealSupplierContact)revealSupplierContact.disabled=!unlocked||!supplierSelect?.value;
     if(!unlocked){
       const status=$('#intakeAlertsStatus');
       if(status)status.textContent='Inicie sessão administrativa para consultar os pedidos pendentes de notificação.';
@@ -115,7 +119,12 @@
     select.replaceChildren(new Option('Select a private supplier',''));
     suppliers=[];
     if(!adminToken||!apiBase()){
+      select.disabled=true;
+      $('#revealSupplierContact').disabled=true;
       $('#supplierCount').textContent='Admin access required';
+      $('#supplierContactDetails').replaceChildren();
+      $('#supplierContactDetails').hidden=true;
+      $('#supplierContactStatus').textContent='Private contact is hidden until an administrator signs in.';
       return;
     }
     try{
@@ -124,13 +133,20 @@
       suppliers.forEach(s=>{
         const option=document.createElement('option');
         option.value=s.id;
-        option.textContent=`${s.name} — ${s.location||'Location to confirm'}`;
+        option.textContent=(s.name||'Unnamed supplier')+' — '+(s.location||'Location to confirm');
         select.appendChild(option);
       });
+      select.disabled=false;
+      $('#revealSupplierContact').disabled=true;
       $('#supplierCount').textContent=suppliers.length+' private supplier'+(suppliers.length===1?'':'s');
+      $('#supplierContactStatus').textContent='Select a supplier, then reveal its contact only when needed.';
     }catch(error){
       suppliers=[];
+      select.disabled=true;
+      $('#revealSupplierContact').disabled=true;
       $('#supplierCount').textContent='Private supplier list unavailable';
+      $('#supplierContactDetails').replaceChildren();
+      $('#supplierContactDetails').hidden=true;
       if(error.status===401){
         adminToken='';
         setInternalAccess(false);
@@ -772,6 +788,68 @@
     setInternalAccess(true);
     setApiStatus('Connected · private operations loaded','connected');
     await Promise.all([loadPartnerNetwork(),loadOpportunityPursuits(),loadIntakeAlerts(),loadAdminCatalog(),loadSuppliers()]);
+  });
+
+  $('#supplierSelect').addEventListener('change',()=>{
+    const selected=$('#supplierSelect').value;
+    $('#revealSupplierContact').disabled=!adminToken||!selected;
+    $('#supplierContactDetails').replaceChildren();
+    $('#supplierContactDetails').hidden=true;
+    $('#supplierContactStatus').textContent=selected
+      ?'Contact hidden. Use “Reveal private contact” only when required.'
+      :'Select a supplier to access its private contact.';
+  });
+
+  $('#revealSupplierContact').addEventListener('click',async()=>{
+    const id=$('#supplierSelect').value;
+    if(!id||!adminToken)return;
+    const button=$('#revealSupplierContact');
+    const status=$('#supplierContactStatus');
+    const panel=$('#supplierContactDetails');
+    button.disabled=true;
+    button.textContent='Loading contact…';
+    status.textContent='Retrieving private contact through the authenticated API…';
+    panel.replaceChildren();
+    panel.hidden=true;
+    try{
+      const result=await api('/api/admin/sourcing-suppliers/'+encodeURIComponent(id)+'/contact');
+      if(result?.ok!==true||result?.confidential!==true||!result?.supplier){
+        throw new Error('private_contact_response_invalid');
+      }
+      const contact=result.supplier.contact||{};
+      const fields=[
+        ['Phone',contact.phone],
+        ['WhatsApp',contact.whatsapp],
+        ['Email',contact.email]
+      ].filter(([,value])=>typeof value==='string'&&value.trim());
+      if(!fields.length){
+        status.textContent='No direct phone, WhatsApp or email is stored for this supplier.';
+      }else{
+        fields.forEach(([label,value])=>{
+          const line=document.createElement('p');
+          const strong=document.createElement('strong');
+          strong.textContent=label+': ';
+          line.append(strong,document.createTextNode(value));
+          panel.appendChild(line);
+        });
+        panel.hidden=false;
+        status.textContent='Private contact revealed for this administrator session.';
+      }
+    }catch(error){
+      status.textContent=error.status===401
+        ?'Administrator session expired. Sign in again to reveal private contacts.'
+        :'Private contact could not be retrieved. No contact details were displayed.';
+      if(error.status===401){
+        adminToken='';
+        setInternalAccess(false);
+        setApiStatus('Token rejected','error');
+        panel.replaceChildren();
+        panel.hidden=true;
+      }
+    }finally{
+      button.textContent='Reveal private contact';
+      button.disabled=!adminToken||!$('#supplierSelect').value;
+    }
   });
 
   $('#refreshIntakeAlerts').addEventListener('click',()=>loadIntakeAlerts());
