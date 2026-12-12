@@ -369,6 +369,7 @@ if(catalogLoaded){
     const matched=requestedId?catalog.items.find(item=>item.id===requestedId&&!PUBLIC_EXCLUDED_CATALOG_ITEMS.has(item.id)):null;
     const category=row.querySelector('.item-category');
     const selected=row.querySelector('.item-product');
+    if(!matched)category.dispatchEvent(new Event('change'));
     if(matched){
       if(category.value!==matched.category)category.value=matched.category;
       category.dispatchEvent(new Event('change'));
