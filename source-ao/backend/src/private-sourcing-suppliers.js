@@ -208,7 +208,7 @@ export async function upsertPrivateSourcingSupplier(request,env){
 function supplierCountry(location=''){
   const text=String(location).toLowerCase();
   if(/namibia/.test(text))return 'NA';
-  if(/south\\s+africa|africa do sul/.test(text))return 'ZA';
+  if(/south\s+africa|africa do sul/.test(text))return 'ZA';
   return 'AO';
 }
 
@@ -306,7 +306,7 @@ export async function migrateLegacySupplierContacts(request,env){
           name=excluded.name,country_code=excluded.country_code,market_channel=excluded.market_channel,
           supplier_role=excluded.supplier_role,location=excluded.location,website=excluded.website,
           capabilities_json=excluded.capabilities_json,
-          private_contact_encrypted=excluded.private_contact_encrypted,
+          private_contact_encrypted=COALESCE(private_sourcing_suppliers.private_contact_encrypted,excluded.private_contact_encrypted),
           contact_hint=excluded.contact_hint,
           last_verified_at=COALESCE(excluded.last_verified_at,private_sourcing_suppliers.last_verified_at),
           updated_at=CURRENT_TIMESTAMP
