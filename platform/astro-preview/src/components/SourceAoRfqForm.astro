@@ -7,7 +7,7 @@ interface Props {
   environment?: "preview" | "production";
 }
 
-const { apiBase = "", lang = "pt-AO" } = Astro.props;
+const { apiBase = "", lang = "pt-AO", environment = "preview" } = Astro.props;
 const english = lang === "en";
 const privacyUrl = english ? "/en/source-ao/privacy.html" : "/source-ao/privacy.html";
 const termsUrl = english ? "/en/source-ao/terms.html" : "/source-ao/terms.html";
