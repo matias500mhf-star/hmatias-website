@@ -118,10 +118,10 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
   test("página Supply apresenta categorias reais, condições comerciais e pedidos estruturados", async ({ page }) => {
     const response = await page.goto("/supply/");
     expect(response?.status()).toBe(200);
-    await expect(page).toHaveTitle(/Procurement e Fornecimento Técnico em Angola/);
+    await expect(page).toHaveTitle(/Aquisição e Fornecimento Técnico em Angola/);
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Procurement e fornecimento técnico para obras");
     await expect(page.locator(".supply-category-tile")).toHaveCount(7);
-    for (const label of ["Ferramentas diamantadas", "Tubos e perfis metálicos", "Chapas perfiladas para cobertura", "Perfis metálicos e logística", "EPI e fardamento", "Climatização e material eléctrico", "Fornecimento industrial"]) {
+    for (const label of ["Ferramentas diamantadas", "Tubos e perfis metálicos", "Chapas perfiladas para cobertura", "Perfis metálicos e logística", "Equipamento de proteção individual (EPI) e vestuário profissional", "Climatização e material elétrico", "Fornecimento industrial"]) {
       await expect(page.locator(".supply-category-tile").filter({ hasText: label })).toBeVisible();
     }
     await expect(page.locator(".supply-commercial-note")).toContainText("não anuncia stock próprio");
