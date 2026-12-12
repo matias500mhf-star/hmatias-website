@@ -13,6 +13,18 @@ test("uses the explicit Astro site URL before deployment-specific defaults", () 
   );
 });
 
+test("Vercel preview host overrides a shared production ASTRO_SITE_URL", () => {
+  assert.equal(
+    resolveSiteUrl({
+      ASTRO_SITE_URL: "https://comercialhmatiasps.com",
+      VERCEL_ENV: "preview",
+      VERCEL_PROJECT_PRODUCTION_URL: "comercialhmatiasps.com",
+      VERCEL_URL: "hmatias-astro-preview-abc123.vercel.app",
+    }),
+    "https://hmatias-astro-preview-abc123.vercel.app",
+  );
+});
+
 test("uses the Vercel deployment hostname for preview canonicals", () => {
   assert.equal(
     resolveSiteUrl({ VERCEL_URL: "hmatias-astro-preview-abc123.vercel.app" }),
