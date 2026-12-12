@@ -420,7 +420,7 @@ test.describe("HMATIAS company and platform pages", () => {
     for (const route of routes) {
       await page.goto(route.path);
       await expect(page.locator("html")).toHaveAttribute("lang", route.language);
-      const cards = page.locator(".facilities-work-card");
+      const cards = page.locator(".construction-work-grid .construction-work-card");
       await expect(cards).toHaveCount(3);
       for (const title of route.titles) {
         await expect(cards.filter({ hasText: title })).toBeVisible();
