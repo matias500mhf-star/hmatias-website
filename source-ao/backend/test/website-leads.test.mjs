@@ -5,6 +5,7 @@ import {
   listWebsiteLeads,websiteDeliveryReady,deliverWebsiteLeadAlerts
 } from '../src/website-leads.js';
 import {rateLimitPolicy} from '../src/security.js';
+import {encryptPrivateText} from '../src/sourcing.js';
 import {websiteLeadDesk} from '../src/website-lead-desk.js';
 
 const body={
@@ -130,6 +131,63 @@ test('preserves idempotent submissions and stores only ciphertext',async()=>{
   assert.equal(conflict.status,409);
 });
 
+
+
+test('sends a stored website lead notification through Resend and marks it accepted only after provider success',async()=>{
+  const key='test-only-website-lead-encryption-key';
+  const details={
+    name:'Cliente Teste',company:'Empresa Teste',phone:'+244900000000',
+    email:'teste@example.invalid',location:'Viana, Luanda',
+    details:'Pedido de avaliação técnica.',preferred:'',
+    attribution:{source:'',medium:'',campaign:'',landing_path:'/',referrer_host:''}
+  };
+  const row={
+    id:'wl_550e8400-e29b-41d4-a716-446655440000',
+    reference:'HM-20261212-AB12CD34',kind:'contact',service:'Construção civil',
+    encrypted_payload:await encryptPrivateText(JSON.stringify(details),key),alert_attempts:0
+  };
+  const state={alertState:'pending',attempts:0,acceptedAt:null};
+  const db={prepare(sql){
+    let args=[];
+    return {
+      bind(...values){args=values;return this;},
+      async all(){
+        if(sql.includes("FROM website_leads WHERE alert_state='pending'"))
+          return {results:state.alertState==='pending'?[row]:[]};
+        return {results:[]};
+      },
+      async run(){
+        if(sql.includes("SET alert_state='accepted'")){
+          state.alertState='accepted';state.acceptedAt=args[0];
+        }else if(sql.includes("SET alert_attempts=?")){
+          state.attempts=args[0];state.nextAttempt=args[1];
+        }
+        return {success:true,meta:{changes:1}};
+      }
+    };
+  }};
+  const env={
+    SOURCE_AO_DB:db,PII_ENCRYPTION_KEY:key,RESEND_API_KEY:'test-resend-key',
+    SOURCE_AO_ALERT_FROM:'website@comercialhmatiasps.com',
+    SOURCE_AO_ALERT_TO:'geral@comercialhmatiasps.com'
+  };
+  const sent=[];
+  const fetchFn=async(url,init)=>{
+    sent.push({url,init,body:JSON.parse(init.body)});
+    return new Response(JSON.stringify({id:'resend-test-message'}),{status:200});
+  };
+  const now=new Date('2026-12-12T10:00:00.000Z');
+  const result=await deliverWebsiteLeadAlerts(env,{limit:1,now,fetchFn});
+  assert.deepEqual(result,{configured:true,processed:1,accepted:1,failed:0});
+  assert.equal(sent.length,1);
+  assert.equal(sent[0].url,'https://api.resend.com/emails');
+  assert.deepEqual(sent[0].body.to,['geral@comercialhmatiasps.com']);
+  assert.match(sent[0].body.subject,/HM-20261212-AB12CD34/);
+  assert.match(sent[0].body.text,/Cliente Teste/);
+  assert.match(sent[0].body.text,/Pedido de avaliação técnica/);
+  assert.equal(state.alertState,'accepted');
+  assert.equal(state.acceptedAt,now.toISOString());
+});
 
 test('internal review shell exposes no private data or credentials',async()=>{
   const response=websiteLeadDesk();
