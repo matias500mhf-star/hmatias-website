@@ -72,6 +72,8 @@ test.describe("SOURCE AO Smart RFQ", () => {
     await expect(page.locator(".source-ao-assistant-toggle")).toHaveText("Perguntar ao SOURCE AO");
     await page.locator(".source-ao-assistant-toggle").click();
     await expect(page.locator(".source-ao-assistant-msg.assistant").first()).toContainText("Olá. Sou o assistente público do SOURCE AO.");
+    await page.locator(".source-ao-assistant-toggle").click();
+    await expect(page.locator(".source-ao-assistant")).not.toHaveClass(/is-open/);
     await expect(page.locator(".item-description").first()).toHaveValue("Monthly maintenance of an office building");
     await expect(page.locator("#sourceAoPreviewHomeLink")).toHaveAttribute("href", "/source-ao/");
     await expect(page.locator("#sourceAoSupplyLink")).toHaveAttribute("href", "/supply/");
