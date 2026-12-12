@@ -118,10 +118,10 @@ test.describe("HMATIAS company and platform pages", () => {
     await expect(page.locator(".works-catalogue-case-note").filter({ hasText: /confidencialidade do cliente/i })).toContainText("confidencialidade do cliente");
     await expect(page.locator("#terceira-nave-avicultura img[alt]")).toHaveCount(1);
     await expect(page.locator("#terceira-nave-avicultura figcaption")).toContainText(/Implantação e cofragem/i);
-    const enquiryLinks = page.locator(".works-catalogue-hero a[href], .works-catalogue-cta a[href]").filter({ hasText: "Enviar pedido por e-mail" });
+    const enquiryLinks = page.locator(".works-catalogue-hero a[href], .works-catalogue-cta a[href]").filter({ hasText: "Solicitar avaliação técnica" });
     await expect(enquiryLinks).toHaveCount(2);
     for (const link of [enquiryLinks.nth(0), enquiryLinks.nth(1)]) {
-      await expect(link).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\.com\?subject=/);
+      await expect(link).toHaveAttribute("href", "/contacto/");
       await expect(link).not.toHaveAttribute("target");
     }
   });
