@@ -19,8 +19,8 @@ const { title, description, lang = "pt-AO", ogType = "website", ogImage, ogImage
 const isEnglish = lang === "en";
 const ogLocale = isEnglish ? "en_US" : "pt_AO";
 const brandImageAlt = isEnglish
-  ? "HMATIAS — Construction, Facilities, Supply and Business Services"
-  : "HMATIAS — Prestação de Serviços";
+  ? "HMATIAS — Construction, maintenance and materials supply"
+  : "HMATIAS — Construção, manutenção e fornecimento de materiais";
 const siteUrl = Astro.site ?? new URL("https://hmatias-astro-preview.onrender.com");
 const ogImageUrl = ogImage ? new URL(ogImage, siteUrl).toString() : "https://comercialhmatiasps.com/og-hmatias.jpg";
 const indexingEnabled = import.meta.env.PUBLIC_INDEXING_ENABLED === "true"
