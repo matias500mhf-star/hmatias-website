@@ -75,6 +75,19 @@ const nonPortugueseCommercialTerms = [
   ["Business Services", /\bBusiness Services\b/giu],
   ["Supply & Procurement", /\bSupply\s*&\s*Procurement\b/giu],
 ];
+ 
+const genericCommercialClaims = [
+  ["soluções completas", /\bsoluções completas\b/giu],
+  ["soluções à medida", /\bsoluções à medida\b/giu],
+  ["excelência", /\bexcelência\b/giu],
+  ["qualidade superior", /\bqualidade superior\b/giu],
+  ["parceiro de confiança", /\bparceiro de confiança\b/giu],
+  ["líder de mercado", /\blíder de mercado\b/giu],
+  ["melhores preços", /\bmelhores preços\b/giu],
+  ["entrega imediata", /\bentrega imediata\b/giu],
+  ["stock permanente", /\bstock permanente\b/giu],
+];
+
 
 const htmlFiles = collectFiles(outputRoot, [".html"]);
 const findings = [];
@@ -90,7 +103,7 @@ for (const filePath of htmlFiles) {
   if (!language.toLowerCase().startsWith("pt")) continue;
   portuguesePages += 1;
 
-  for (const [label, pattern] of [...legacySpellings, ...nonPortugueseCommercialTerms]) {
+  for (const [label, pattern] of [...legacySpellings, ...nonPortugueseCommercialTerms, ...genericCommercialClaims]) {
     pattern.lastIndex = 0;
     const matches = [...corpus.matchAll(pattern)].slice(0, 3);
     for (const match of matches) {
