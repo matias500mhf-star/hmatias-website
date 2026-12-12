@@ -48,6 +48,21 @@ test.describe("SOURCE AO Smart RFQ", () => {
     await expect(page.locator("#rfqResult")).toBeHidden();
   });
 
+
+  test("Portuguese catalogue selection pre-fills the published technical specification", async ({ page }) => {
+    await page.goto("/source-ao/smart-rfq/");
+    await expect(page.locator("#rfqForm")).toBeVisible();
+
+    const category = page.locator(".item-category").first();
+    const product = page.locator(".item-product").first();
+    await category.selectOption("diamond-tools");
+    await expect(product.locator('option[value="item-carbodiam-pantera-115"]')).toHaveCount(1);
+    await product.selectOption("item-carbodiam-pantera-115");
+
+    await expect(page.locator(".item-description").first()).toHaveValue(/Carbodiam PANTERA DIA 115 mm/);
+    await expect(page.locator(".item-specification").first()).toHaveValue(/Referência publicada do fabricante: Carbodiam PANTERA DIA 115 mm, ref\. 9193/);
+  });
+
   test("English form toggles language without losing the request or using Portuguese routes", async ({ page }) => {
     await page.goto("/en/source-ao/smart-rfq/");
 
