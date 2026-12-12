@@ -414,6 +414,9 @@ for (const asset of ["assistant.css", "assistant-api-bridge.js", "assistant.js",
 }
 const assistantBundle = readFileSync(join(outDir, "assistant.js"), "utf8");
 assert.match(assistantBundle, /source-ao-assistant-knowledge\.js\?v=20261212-sourceao2/, "SOURCE AO assistant must load the refreshed knowledge bundle");
+const leadIntakeBundle = readFileSync(join(outDir, "website-lead-intake.js"), "utf8");
+assert.match(leadIntakeBundle, /officialHosts=\\['comercialhmatiasps\\.com','www\\.comercialhmatiasps\\.com'\\]/, "Website lead intake must be restricted to the official HMATIAS hosts");
+assert.match(leadIntakeBundle, /document\\.body\\?\\.classList\\.contains\\('site-preview'\\)/, "Preview builds must never activate production lead capture");
 
 const smartRfqPath = join(outDir, "source-ao", "smart-rfq", "index.html");
 assert.ok(existsSync(smartRfqPath), "SOURCE AO Smart RFQ page must be generated");
