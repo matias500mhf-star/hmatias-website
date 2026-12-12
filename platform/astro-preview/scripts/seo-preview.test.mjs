@@ -81,8 +81,8 @@ test("preview company profile publishes verified MPME and quality status", async
   const llms = await readFile(join(dist, "llms.txt"), "utf8");
   const profile = JSON.parse(await readFile(join(dist, "company-profile.json"), "utf8"));
   assert.match(llms, /MPME microenterprise certificate: 3451\/2026/i);
-  assert.match(llms, /ISO 9001:2015.*certification has not been issued/i);
-  assert.match(llms, /Do not present HMATIAS as already registered or approved by a named buyer/i);
+  assert.match(llms, /ISO 9001:2015 quality-management system: implementation in progress; HMATIAS does not claim to hold ISO 9001 certification/i);
+  assert.match(llms, /Do not infer exclusive representation, undisclosed partnerships, live stock, fixed prices, guaranteed lead times or certifications not explicitly listed here/i);
   assert.equal(profile.founded, "2023-07-12");
   assert.equal(profile.address.street, "Rua A, Casa n.º 31, Bairro 1.º de Maio");
   assert.equal(profile.credentials.mpme.certificateNumber, "3451/2026");
