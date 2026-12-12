@@ -6,7 +6,7 @@ import SiteFooter from "../../components/SiteFooter.astro";
 import { company } from "../../data/site";
 
 const facilitiesWhatsapp = company.whatsappUri + "?text=" + encodeURIComponent(
-  "Olá, HMATIAS. Pretendo solicitar uma avaliação de facilities ou manutenção. Tipo e localização da instalação, áreas abrangidas, serviço necessário, frequência pretendida, horário e fotografias disponíveis:"
+  "Olá, HMATIAS. Pretendo solicitar uma avaliação de manutenção de instalações. Indico o tipo e a localização do edifício, as áreas abrangidas, os serviços necessários, a frequência, o horário e as fotografias disponíveis:"
 );
 
 import heroPhoto from "../../../../../images/catalogue/caixilharia-vidro-fumado.webp";
@@ -21,23 +21,19 @@ const evidence = [
 ];
 ---
 <BaseLayout
-  title="Facilities e Manutenção | HMATIAS — Angola"
-  description="Facilities e manutenção de instalações em Angola: manutenção preventiva e corretiva, limpeza profissional, conservação de coberturas e apoio operacional."
+  title="Manutenção de Instalações | HMATIAS — Angola"
+  description="Manutenção preventiva e corretiva de instalações em Angola, limpeza profissional, conservação de coberturas e apoio operacional."
 >
-  <div class="preview-bar">
-    <span><i aria-hidden="true"></i> PROTÓTIPO TECNOLÓGICO ASTRO</span>
-    <span>Facilities e Manutenção · HMATIAS</span>
-  </div>
   <SiteHeader />
 
   <main class="facilities-page">
     <section class="construction-hero" id="inicio" aria-labelledby="pages-facilities-index-section-1-heading">
       <div class="construction-hero-copy">
         <nav class="construction-breadcrumb" aria-label="Navegação estrutural">
-          <a href="/">Início</a><span aria-hidden="true">/</span><span>Facilities e Manutenção</span>
+          <a href="/">Início</a><span aria-hidden="true">/</span><span>Manutenção de instalações</span>
         </nav>
-        <p class="eyebrow"><span class="eyebrow-line"></span> FACILITIES · MANUTENÇÃO DE INSTALAÇÕES</p>
-        <h1 id="pages-facilities-index-section-1-heading">Facilities e<br /><em>manutenção.</em></h1>
+        <p class="eyebrow"><span class="eyebrow-line"></span> MANUTENÇÃO DE INSTALAÇÕES · APOIO OPERACIONAL</p>
+        <h1 id="pages-facilities-index-section-1-heading">Manutenção de<br /><em>instalações.</em></h1>
         <p class="hero-lead">Manutenção, conservação e apoio operacional para instalações empresariais e institucionais.</p>
         <div class="hero-actions">
           <a class="button button-light" href="#pedido">Solicitar avaliação <span aria-hidden="true">↓</span></a>
@@ -68,7 +64,7 @@ const evidence = [
       <div class="construction-intro-content">
         <h2 id="pages-facilities-index-section-2-heading">Instalações cuidadas.<br /><em>Serviços com escopo definido.</em></h2>
         <div class="construction-intro-copy">
-          <p>A HMATIAS presta serviços de facilities e manutenção a empresas e instituições. A área integra manutenção de instalações, limpeza profissional, conservação de coberturas e apoio operacional.</p>
+          <p>A HMATIAS presta serviços de manutenção de instalações a empresas e instituições. A intervenção pode incluir manutenção preventiva e corretiva, limpeza profissional, conservação de coberturas e apoio operacional.</p>
           <p>Frequência, áreas, recursos, materiais e responsabilidades são definidos antes do início de cada serviço.</p>
           <a class="underlined-link" href="#intervencoes">Consultar referências visuais <span aria-hidden="true">↘</span></a>
         </div>
