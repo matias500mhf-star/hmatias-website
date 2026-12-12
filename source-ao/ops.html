@@ -50,6 +50,11 @@
         <div class="ops-card-head"><div><small>01</small><h2>Create verification request</h2></div><span id="supplierCount">0 suppliers</span></div>
         <form id="verifyForm" class="ops-form">
           <label>Supplier<select id="supplierSelect" required><option value="">Select supplier</option></select></label>
+          <div class="ops-actions compact">
+            <button class="btn btn-outline btn-small" id="revealSupplierContact" type="button" disabled>Reveal private contact</button>
+            <span class="ops-note" id="supplierContactStatus" aria-live="polite">Private contact is hidden until requested.</span>
+          </div>
+          <div class="ops-note" id="supplierContactDetails" aria-live="polite" hidden></div>
           <label>Item or service<input id="verifyItem" type="text" placeholder="e.g. PVC pipe 110 mm" required></label>
           <label>Specification<input id="verifySpec" type="text" placeholder="Exact size, model, grade or service scope"></label>
           <div class="ops-two"><label>Quantity<input id="verifyQty" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 20"></label><label>Unit<input id="verifyUnit" type="text" placeholder="units / m / kg / L"></label></div>
