@@ -27,6 +27,7 @@
       lead:'O Radar organiza anúncios públicos por prazo, setor, localização e compatibilidade com o perfil da HMATIAS. Abra a fonte e confirme os requisitos antes de avançar.',
       engineState:'Triagem comercial',
       statActive:'Oportunidades ativas',statActiveNote:'com prazo válido',
+      statPendingFeed:'Feed de oportunidades ainda não ligado.',statPendingCompatibility:'Compatibilidade',statPendingDeadline:'Prazo de análise',statPendingCalculation:'Calculado após ligação e validação do feed de oportunidades.',
       statHighFit:'Alta compatibilidade',statHighFitNote:'compatibilidade ≥80/100',
       statUrgent:'Ação urgente',statUrgentNote:'≤ 5 dias',
       statMarkets:'Mercado',statMarketsNote:'Angola',
@@ -64,6 +65,7 @@
       lead:'The Radar organises public notices by deadline, sector, location and relevance to HMATIAS. Open the source and confirm requirements before taking action.',
       engineState:'Commercial triage',
       statActive:'Active opportunities',statActiveNote:'valid deadline',
+      statPendingFeed:'Opportunity feed is not connected yet.',statPendingCompatibility:'Compatibility',statPendingDeadline:'Deadline review',statPendingCalculation:'Calculated after the opportunity feed is connected and validated.',
       statHighFit:'High compatibility',statHighFitNote:'compatibility ≥80/100',
       statUrgent:'Urgent action',statUrgentNote:'≤ 5 days',
       statMarkets:'Market',statMarketsNote:'Angola',
@@ -336,11 +338,27 @@
   }
 
   function updateStats(){
-    const active=opportunities.filter(isActive);
-    $('#activeCount').textContent=active.length;
-    $('#highFitCount').textContent=active.filter(o=>(Number(o.fit_score)||0)>=80).length;
-    $('#urgentCount').textContent=active.filter(o=>{const d=daysLeft(o.deadline);return d>=0&&d<=5;}).length;
+    const isLive=syncState==='live';
+    const active=isLive?opportunities.filter(isActive):[];
+    $('#activeCount').textContent=isLive?active.length:'—';
+    $('#highFitCount').textContent=isLive?active.filter(o=>(Number(o.fit_score)||0)>=80).length:'—';
+    $('#urgentCount').textContent=isLive?active.filter(o=>{const d=daysLeft(o.deadline);return d>=0&&d<=5;}).length:'—';
     $('#marketCount').textContent='AO';
+
+    if(!isLive){
+      $('#statActiveNote').textContent=t('statPendingFeed');
+      $('#highFitLabel').textContent=t('statPendingCompatibility');
+      $('#highFitNote').textContent=t('statPendingCalculation');
+      $('#urgentLabel').textContent=t('statPendingDeadline');
+      $('#urgentNote').textContent=t('statPendingCalculation');
+      return;
+    }
+
+    $('#statActiveNote').textContent=t('statActiveNote');
+    $('#highFitLabel').textContent=t('statHighFit');
+    $('#highFitNote').textContent=t('statHighFitNote');
+    $('#urgentLabel').textContent=t('statUrgent');
+    $('#urgentNote').textContent=t('statUrgentNote');
   }
 
   function applyLanguage(){
