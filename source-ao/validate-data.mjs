@@ -32,6 +32,9 @@ const sourceTypes=new Map(registry.source_types.map(x=>[x.id,x]));
 const queueStatuses=new Set(verificationQueue.statuses||[]);
 
 for(const s of suppliers.suppliers){
+  for(const field of ['phone','whatsapp','email','contact','private_contact','contact_name','internal_notes']){
+    if(Object.hasOwn(s,field)) errors.push(`supplier ${s.id}: private contact field ${field} must be stored outside repository data`);
+  }
   required(s,['id','name','location','source_urls','verification_status','last_verified_at'],`supplier ${s.id}`);
   if(!Array.isArray(s.source_urls)||!s.source_urls.length) errors.push(`supplier ${s.id}: at least one source URL required`);
   for(const url of s.source_urls||[]) if(!validUrl(url)) errors.push(`supplier ${s.id}: invalid source URL ${url}`);
