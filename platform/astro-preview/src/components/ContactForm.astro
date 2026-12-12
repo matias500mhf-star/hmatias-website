@@ -95,20 +95,37 @@ const privacyHref = isEnglish ? "/en/privacy/" : "/privacidade/";
 
   const clean = (value) => String(value || "").trim();
   const params = new URLSearchParams(window.location.search);
+  const isEnglish = (document.documentElement.lang || "").startsWith("en");
   const serviceField = form.querySelector("#hm-contact-service");
-  if (params.get("service") === "business" && serviceField) {
-    serviceField.value = (document.documentElement.lang || "").startsWith("en") ? "Business support services" : "Serviços empresariais";
-  }
+  const servicePresets = {
+    construction: isEnglish ? "Civil construction and remodelling" : "Construção civil e remodelação",
+    facilities: isEnglish ? "Facilities maintenance" : "Manutenção de instalações",
+    supply: isEnglish ? "Technical procurement and supply" : "Aquisição e fornecimento técnico",
+    business: isEnglish ? "Business support services" : "Serviços empresariais",
+  };
+  const selectedService = servicePresets[params.get("service") || ""];
+  if (serviceField && selectedService) serviceField.value = selectedService;
+
   const detailsField = form.querySelector("#hm-contact-details");
-  if (params.get("request") === "appointment" && detailsField) {
-    detailsField.placeholder = (document.documentElement.lang || "").startsWith("en")
+  const requestPrompts = {
+    appointment: isEnglish
       ? "Describe the service required, preferred date and time window, location and any relevant details."
-      : "Indique o serviço pretendido, a data e o período preferidos, a localização e outros elementos relevantes.";
-  } else if (params.get("request") === "dossier" && detailsField) {
-    detailsField.placeholder = (document.documentElement.lang || "").startsWith("en")
+      : "Indique o serviço pretendido, a data e o período preferidos, a localização e outros elementos relevantes.",
+    dossier: isEnglish
       ? "State the organisation, purpose of the institutional dossier and any qualification documents required."
-      : "Indique a entidade, a finalidade do dossier institucional e os documentos de qualificação pretendidos.";
-  }
+      : "Indique a entidade, a finalidade do dossier institucional e os documentos de qualificação pretendidos.",
+    project: isEnglish
+      ? "Describe the work, site location, approximate area or dimensions, available drawings or specifications, required date and site constraints."
+      : "Descreva a obra, a localização, a área ou dimensões aproximadas, os desenhos ou especificações disponíveis, o prazo pretendido e as condições do local.",
+    maintenance: isEnglish
+      ? "Describe the facility, systems or equipment involved, required intervention, frequency, location, access conditions and preferred timing."
+      : "Descreva a instalação, os sistemas ou equipamentos abrangidos, a intervenção necessária, a frequência, a localização, as condições de acesso e o prazo pretendido.",
+    supply: isEnglish
+      ? "Provide the manufacturer or reference, technical specification, applicable standard, quantity and unit, delivery location, required date and available technical documents."
+      : "Indique fabricante ou referência, especificação técnica, norma aplicável, quantidade e unidade, local de entrega, prazo pretendido e documentação técnica disponível.",
+  };
+  const requestPrompt = requestPrompts[params.get("request") || ""];
+  if (detailsField && requestPrompt) detailsField.placeholder = requestPrompt;
   const removeActions = () => form.querySelector("[data-hm-contact-fallback-actions]")?.remove();
 
   form.addEventListener("submit", (event) => {
