@@ -125,7 +125,7 @@ assert.equal(
 );
 assert.ok(!publicSourceAoCatalog.items.some((item) => item.id === "item-formaldehyde"),
   "Restricted chemical item must remain excluded from the public catalogue");
-const publicCatalogueItemKeys = new Set(["id", "name", "aliases", "category", "subcategory", "specification", "keywords", "name_pt"]);
+const publicCatalogueItemKeys = new Set(["id", "name", "aliases", "category", "subcategory", "specification", "keywords", "name_pt", "specification_pt"]);
 for (const item of publicSourceAoCatalog.items) {
   for (const key of Object.keys(item)) {
     assert.ok(publicCatalogueItemKeys.has(key), `Unapproved field ${key} in static public catalogue item ${item.id}`);
