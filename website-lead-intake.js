@@ -43,6 +43,22 @@
   function detail(form,config,fd){
     const get=key=>String(fd.get(key)||'').trim();
     const baseDetails=get(config.details);
+    if(config.kind==='contact'&&get('supply_item')){
+      const alternative=get('supply_alternative');
+      const alternativeLabel=alternative==='yes'?text('Sim','Yes'):
+        alternative==='no'?text('Não — referência exacta','No — exact reference'):
+        alternative==='approval'?text('Sujeito a aprovação técnica','Subject to technical approval'):'';
+      return [
+        baseDetails,
+        text('DADOS DO FORNECIMENTO','SUPPLY DETAILS'),
+        text('Produto / material / equipamento: ','Product / material / equipment: ')+get('supply_item'),
+        get('supply_reference')&&text('Fabricante / referência: ','Manufacturer / reference: ')+get('supply_reference'),
+        get('supply_quantity')&&text('Quantidade: ','Quantity: ')+[get('supply_quantity'),get('supply_unit')].filter(Boolean).join(' '),
+        get('supply_target_date')&&text('Prazo pretendido para entrega: ','Required delivery date: ')+get('supply_target_date'),
+        alternativeLabel&&text('Alternativa equivalente: ','Equivalent alternative: ')+alternativeLabel,
+        get('supply_specification')&&text('Especificações técnicas / norma: ','Technical specifications / standard: ')+get('supply_specification')
+      ].filter(Boolean).join('\\n').slice(0,2400);
+    }
     if(config.kind==='clean'){
       let items=[];
       try{
