@@ -1,0 +1,85 @@
+---
+import { Picture } from "astro:assets";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import ServiceSection from "../components/ServiceSection.astro";
+import ProjectGallery from "../components/ProjectGallery.astro";
+import PartnerSection from "../components/PartnerSection.astro";
+import ContactSection from "../components/ContactSection.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+import heroPhoto from "../../../../images/catalogue/instalacoes-embutidas-construcao.webp";
+import { company } from "../data/site";
+---
+
+<BaseLayout
+  title="HMATIAS — Construção, Manutenção e Fornecimento em Angola"
+  description="Construção, manutenção, fornecimento de materiais e apoio administrativo para empresas e clientes particulares em Angola."
+>
+  <SiteHeader />
+  <main>
+    <section class="hero" id="inicio" aria-labelledby="pages-index-section-1-heading">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> SERVIÇOS EM ANGOLA</p>
+        <h1 id="pages-index-section-1-heading">Construção, manutenção e fornecimento<br /><em>para empresas e particulares.</em></h1>
+        <p class="hero-lead">Construção e remodelação, manutenção de instalações, fornecimento de materiais e apoio administrativo. Antes de avançar, confirmamos o âmbito, o prazo e as condições.</p>
+        <div class="hero-actions">
+          <a class="button button-light" href="#contacto">Solicitar orçamento <span aria-hidden="true">↓</span></a>
+          <a class="text-link text-link-light" href={company.whatsappUri} target="_blank" rel="noopener noreferrer">Falar pelo WhatsApp <span aria-hidden="true">↗</span></a>
+        </div>
+        <div class="hero-meta">
+          <span>HMATIAS · LUANDA, ANGOLA</span>
+          <span>SERVIÇOS PARA EMPRESAS E PARTICULARES</span>
+        </div>
+      </div>
+      <div class="hero-image-wrap">
+        <Picture
+          src={heroPhoto}
+          alt="Interior em construção com paredes de bloco, tubagens e caixas técnicas visíveis"
+          widths={[640, 960, 1120]}
+          sizes="(max-width: 900px) 100vw, 50vw"
+          formats={["avif", "webp"]} fallbackFormat="jpg"
+          quality={90}
+          loading="eager"
+          fetchpriority="high" decoding="async" />
+        <div class="image-index"><span>01</span><span>ALVENARIA · INSTALAÇÕES TÉCNICAS VISÍVEIS</span></div>
+      </div>
+      <div class="hero-side-note">CONSTRUÇÃO · MANUTENÇÃO · FORNECIMENTO</div>
+    </section>
+
+    <ServiceSection />
+    <ProjectGallery />
+
+    <section class="supply-home-highlight section-pad" aria-labelledby="supply-home-heading">
+      <div class="supply-home-copy">
+        <p class="section-kicker">FORNECIMENTO SOB CONSULTA</p>
+        <h2 id="supply-home-heading">Precisa de materiais<br /><em>para o seu projeto?</em></h2>
+        <p>Indique o material, a especificação, a quantidade, o local de entrega e o prazo pretendido. Confirmamos preço e disponibilidade antes de apresentar a proposta.</p>
+        <a class="button button-dark" href="/supply/">Pedir cotação de materiais <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="supply-home-points" aria-label="Famílias de materiais e equipamentos">
+        <div><span>01</span><p><strong>Materiais de construção</strong><small>Cimento, blocos, argamassas e tintas por especificação.</small></p></div>
+        <div><span>02</span><p><strong>Tubos e perfis metálicos</strong><small>Material, diâmetro, espessura e acabamento.</small></p></div>
+        <div><span>03</span><p><strong>Materiais eléctricos e climatização</strong><small>Cabos, disjuntores, iluminação e ar condicionado.</small></p></div>
+        <div><span>04</span><p><strong>Ferramentas diamantadas e EPI</strong><small>Corte, perfuração, desbaste e protecção individual.</small></p></div>
+      </div>
+    </section>
+
+    <PartnerSection />
+    <ContactSection />
+  </main>
+  <SiteFooter />
+<style>
+.supply-home-highlight{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:clamp(32px,7vw,100px);align-items:center;background:var(--hm-light)}
+.supply-home-copy h2{margin:18px 0 20px;font-family:var(--hm-serif);font-size:clamp(34px,5vw,62px);font-weight:450;line-height:1.04;letter-spacing:-.045em}
+.supply-home-copy h2 em{font-weight:400}
+.supply-home-copy>p:not(.section-kicker){max-width:650px;color:var(--hm-muted);font-size:14px;line-height:1.85}
+.supply-home-copy .button{margin-top:18px}
+.supply-home-points{border-top:1px solid var(--hm-line)}
+.supply-home-points>div{display:grid;grid-template-columns:38px 1fr;gap:14px;padding:17px 0;border-bottom:1px solid var(--hm-line)}
+.supply-home-points>div>span{color:var(--hm-blue);font-family:var(--hm-serif);font-size:18px}
+.supply-home-points p{display:grid;gap:5px;margin:0}
+.supply-home-points strong{color:var(--hm-ink);font-size:13px;font-weight:650}
+.supply-home-points small{color:var(--hm-muted);font-size:11px;line-height:1.65}
+@media(max-width:760px){.supply-home-highlight{grid-template-columns:1fr;gap:26px}}
+</style>
+</BaseLayout>

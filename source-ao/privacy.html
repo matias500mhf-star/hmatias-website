@@ -88,6 +88,15 @@
       </section>
 
       <section>
+        <h2>6-A. Assistente AI público SOURCE AO</h2>
+        <p>O assistente conversacional está disponível apenas em páginas públicas seleccionadas do SOURCE AO, para orientar sobre sourcing, especificações, evidência, Radar e Smart RFQ. A HMATIAS institucional não disponibiliza este assistente como serviço geral e o assistente público não é o SOURCE Copilot interno.</p>
+        <p>Quando envia uma pergunta, são processados o texto da mensagem, um histórico curto da conversa e contexto público da página actual (como título, endereço e texto visível) através do Worker da HMATIAS e do Cloudflare Workers AI, para gerar uma resposta. O assistente não tem acesso directo à base D1, às rotas administrativas, a contactos privados de fornecedores/parceiros, custos de aquisição, margens, documentos internos ou tokens. Qualquer enriquecimento de pesquisa, quando activado num ambiente controlado, limita-se a resultados de pesquisa pública e a campos autorizados; não representa consulta a registos privados.</p>
+        <p>O texto das conversas não é enviado como parâmetro de eventos do Google Analytics 4, e a área de mensagens está marcada para ser ocultada nas gravações de sessão do Microsoft Clarity quando essa ferramenta estiver activa após consentimento. Esta salvaguarda não substitui a minimização de dados. Não introduza palavras-passe, dados bancários, documentos de identificação, dados pessoais desnecessários, contactos privados de terceiros ou requisitos comerciais confidenciais no assistente. Para apresentar uma necessidade de aquisição com dados comerciais, utilize o Smart RFQ e reveja o aviso de consentimento antes de submeter.</p>
+        <p>As respostas são orientação automatizada e não constituem confirmação de preço, stock, fornecedor, prazo, cotação, encomenda ou adjudicação. A confirmação comercial depende da equipa HMATIAS e de evidência actual.</p>
+        <p>O processamento técnico da inferência é efectuado através da infraestrutura Cloudflare. Consulte também a <a href="https://www.cloudflare.com/privacypolicy/" target="_blank" rel="noopener noreferrer">Política de Privacidade da Cloudflare</a>.</p>
+      </section>
+
+      <section>
         <h2>7. Frescura e reconfirmação</h2>
         <p>Confirmações comerciais são associadas a uma data/hora e a uma janela de validade. Depois dessa janela, a informação é marcada para reconfirmação em vez de continuar a ser apresentada como atual.</p>
       </section>

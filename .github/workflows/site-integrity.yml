@@ -9,8 +9,8 @@ jobs:
   integrity:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
       - name: Install pinned CSS build tooling
@@ -51,8 +51,35 @@ jobs:
               robots = robots_path.read_text(encoding='utf-8')
               if 'Sitemap: https://comercialhmatiasps.com/sitemap.xml' not in robots:
                   fail('robots.txt does not advertise the canonical sitemap')
-              if re.search(r'(?im)^\s*Disallow:\s*/\s*$', robots):
-                  fail('robots.txt blocks the entire site')
+              def default_group_blocks_entire_site(robots_text):
+                  groups = []
+                  current_agents = []
+                  current_rules = []
+                  for raw_line in robots_text.splitlines():
+                      line = raw_line.split('#', 1)[0].strip()
+                      if not line or ':' not in line:
+                          continue
+                      directive, value = (part.strip() for part in line.split(':', 1))
+                      directive = directive.lower()
+                      if directive == 'user-agent':
+                          if current_agents and current_rules:
+                              groups.append((current_agents, current_rules))
+                              current_agents = []
+                              current_rules = []
+                          current_agents.append(value.lower())
+                      elif current_agents:
+                          current_rules.append((directive, value))
+                  if current_agents:
+                      groups.append((current_agents, current_rules))
+                  return any(
+                      '*' in agents and any(
+                          name == 'disallow' and value == '/' for name, value in rules
+                      )
+                      for agents, rules in groups
+                  )
+
+              if default_group_blocks_entire_site(robots):
+                  fail('robots.txt blocks the entire site for User-agent: *')
 
           # Parse sitemap and validate canonical URLs + multilingual alternates.
           sitemap_path = ROOT / 'sitemap.xml'
@@ -208,7 +235,7 @@ jobs:
           if whatsapp_refs == 0:
               fail('no WhatsApp routes found in site source')
 
-          # About reaches the corporate content; the separate Credibility label stays in the footer.
+
           for home_name, credibility_name in (('index.html', 'credibilidade.html'), ('en.html', 'credibility.html')):
               home_path = ROOT / home_name
               home = home_path.read_text(encoding='utf-8')
@@ -351,78 +378,83 @@ jobs:
               if 'if (noindex || privateSurface) return;' not in tag_manager_text:
                   fail('Microsoft Clarity must exclude noindex and private operational pages')
 
-          # Keep the website assistant synchronized with the public site.
+          # Keep the public assistant scoped to SOURCE AO and synchronized with its own knowledge bundle.
           assistant_path = ROOT / 'assistant.js'
-          knowledge_path = ROOT / 'assistant-knowledge.js'
+          knowledge_path = ROOT / 'source-ao-assistant-knowledge.js'
+          assistant_text = ''
+          knowledge_text = ''
           if not assistant_path.exists():
               fail('assistant.js is missing')
-          if not knowledge_path.exists():
-              fail('assistant-knowledge.js is missing')
-          if assistant_path.exists() and knowledge_path.exists():
+          else:
               assistant_text = assistant_path.read_text(encoding='utf-8')
+          if not knowledge_path.exists():
+              fail('source-ao-assistant-knowledge.js is missing')
+          else:
               knowledge_text = knowledge_path.read_text(encoding='utf-8')
 
-              assistant_version_match = re.search(r"HMATIAS_ASSISTANT_VERSION=['\"]([^'\"]+)", assistant_text)
-              kb_src_match = re.search(r"KB_SRC=['\"]assistant-knowledge\.js\?v=([^'\"]+)", assistant_text)
-              knowledge_updated_match = re.search(r"updated:\s*['\"](\d{4}-\d{2}-\d{2})['\"]", knowledge_text)
+          assistant_version_match = re.search(r"SOURCE_AO_ASSISTANT_VERSION\s*=\s*['\"]([^'\"]+)", assistant_text)
+          kb_src_match = re.search(r"KB_SRC\s*=\s*['\"]/?source-ao-assistant-knowledge\.js\?v=([^'\"]+)", assistant_text)
+          knowledge_updated_match = re.search(r"updated:\s*['\"](\d{4}-\d{2}-\d{2})['\"]", knowledge_text)
 
-              if not assistant_version_match:
-                  fail('assistant.js does not declare HMATIAS_ASSISTANT_VERSION')
-                  assistant_version = ''
-              else:
-                  assistant_version = assistant_version_match.group(1)
+          if not assistant_version_match:
+              fail('assistant.js does not declare SOURCE_AO_ASSISTANT_VERSION')
+              expected_cache_version = ''
+          else:
+              expected_cache_version = assistant_version_match.group(1)
 
-              expected_cache_version = re.sub(r'^(\d{4})-(\d{2})-(\d{2})-', r'\1\2\3-', assistant_version) if assistant_version else ''
+          if not kb_src_match:
+              fail('assistant.js does not declare a versioned source-ao-assistant-knowledge.js source')
+          elif expected_cache_version and kb_src_match.group(1) != expected_cache_version:
+              fail(
+                  'SOURCE AO assistant/knowledge cache versions differ: '
+                  f"{expected_cache_version} != {kb_src_match.group(1)}"
+              )
 
-              if not kb_src_match:
-                  fail('assistant.js does not declare a versioned assistant-knowledge.js source')
-              elif expected_cache_version and kb_src_match.group(1) != expected_cache_version:
-                  fail(
-                      'assistant/knowledge cache versions differ: '
-                      f"{expected_cache_version} != {kb_src_match.group(1)}"
-                  )
+          required_knowledge = {
+              'SOURCE AO positioning': 'sourceAO: Object.freeze({',
+              'Evidence states': 'coreRulePt:',
+              'Commercial intake limits': 'intakeTruthPt:',
+              'SOURCE AO privacy boundaries': 'privacyPt:',
+          }
+          for label, needle in required_knowledge.items():
+              if needle not in knowledge_text:
+                  fail(f'SOURCE AO assistant knowledge is missing {label}')
 
-              required_knowledge = {
-                  'SOURCE AO': 'sourceAO: {',
-                  'KARTA': 'karta: {',
-                  'Smart RFQ': 'smartRfq: {',
-                  'Projectos em Desenvolvimento': 'developmentYard: {',
-                  'Directório de páginas do site': 'siteDirectory: {',
-              }
-              for label, needle in required_knowledge.items():
-                  if needle not in knowledge_text:
-                      fail(f'assistant knowledge is missing {label}')
+          if not knowledge_updated_match:
+              fail('source-ao-assistant-knowledge.js does not declare an updated YYYY-MM-DD date')
 
-              if sitemap_path.exists() and knowledge_updated_match:
-                  try:
-                      site_tree = ET.parse(sitemap_path)
-                      site_root = site_tree.getroot()
-                      sm = {'sm': 'http://www.sitemaps.org/schemas/sitemap/0.9'}
-                      lastmods = [
-                          (node.text or '').strip()
-                          for node in site_root.findall('sm:url/sm:lastmod', sm)
-                          if (node.text or '').strip()
-                      ]
-                      if lastmods and knowledge_updated_match.group(1) < max(lastmods):
+          required_public_routes = (
+              '/source-ao/',
+              '/en/source-ao/',
+              '/source-ao/radar/',
+              '/en/source-ao/radar/',
+              '/source-ao/smart-rfq/',
+              '/en/source-ao/smart-rfq/',
+          )
+          if 'const allowedPaths = new Set([' not in assistant_text:
+              fail('SOURCE AO assistant public route allowlist is missing')
+          for route in required_public_routes:
+              if f'\"{route}\"' not in assistant_text:
+                  fail(f'SOURCE AO assistant route missing from allowlist: {route}')
+
+          for private_route in (
+              '/source-ao/ops.html',
+              '/source-ao/review.html',
+              '/source-ao/requests.html',
+          ):
+              if f'\"{private_route}\"' in assistant_text:
+                  fail(f'public SOURCE AO assistant must not allow private route: {private_route}')
+
+          if expected_cache_version:
+              for html_path in ROOT.glob('*.html'):
+                  html = html_path.read_text(encoding='utf-8')
+                  for match in re.finditer(r'assistant\.js\?v=([^"\'<>\s]+)', html):
+                      page_cache_version = match.group(1)
+                      if not page_cache_version.startswith(expected_cache_version):
                           fail(
-                              'assistant knowledge is older than the newest sitemap update: '
-                              f"{knowledge_updated_match.group(1)} < {max(lastmods)}"
+                              f'stale SOURCE AO assistant cache version in {html_path}: '
+                              f'{page_cache_version} does not start with {expected_cache_version}'
                           )
-                  except Exception as exc:
-                      fail(f'cannot compare assistant freshness with sitemap: {exc}')
-              elif not knowledge_updated_match:
-                  fail('assistant-knowledge.js does not declare an updated YYYY-MM-DD date')
-
-              if expected_cache_version:
-                  for html_path in ROOT.glob('*.html'):
-                      html = html_path.read_text(encoding='utf-8')
-                      for match in re.finditer(r'assistant\.js\?v=([^"\'<>\s]+)', html):
-                          page_cache_version = match.group(1)
-                          if not page_cache_version.startswith(expected_cache_version):
-                              fail(
-                                  f'stale assistant cache version in {html_path}: '
-                                  f"{page_cache_version} does not start with {expected_cache_version}"
-                              )
 
           # GitHub Pages should have a custom lightweight 404 page.
           not_found = ROOT / '404.html'

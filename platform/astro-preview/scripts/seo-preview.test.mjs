@@ -1,0 +1,92 @@
+import assert from "node:assert/strict";
+import { readdir, readFile } from "node:fs/promises";
+import { join } from "node:path";
+import { fileURLToPath } from "node:url";
+import test from "node:test";
+
+const dist = fileURLToPath(new URL("../dist/", import.meta.url));
+
+async function htmlFiles(directory) {
+  const entries = await readdir(directory, { withFileTypes: true });
+  const files = [];
+  for (const entry of entries) {
+    const path = join(directory, entry.name);
+    if (entry.isDirectory()) files.push(...await htmlFiles(path));
+    else if (entry.isFile() && entry.name.endsWith(".html")) files.push(path);
+  }
+  return files;
+}
+
+test("preview robots blocks crawling and does not advertise a sitemap", async () => {
+  const robots = await readFile(join(dist, "robots.txt"), "utf8");
+  assert.match(robots, /^User-agent: \*\s+Disallow: \/\s*$/);
+  await assert.rejects(readFile(join(dist, "sitemap.xml"), "utf8"), { code: "ENOENT" });
+});
+
+test("Cloudflare Pages preview publishes route-wide noindex and security headers", async () => {
+  const headers = await readFile(join(dist, "_headers"), "utf8");
+  assert.match(headers, /^\/\*\s*$/m, "Cloudflare Pages header rule must cover every preview path");
+  assert.match(headers, /^\s*X-Robots-Tag:\s*noindex,\s*nofollow\s*$/im);
+  assert.match(headers, /^\s*X-Content-Type-Options:\s*nosniff\s*$/im);
+  assert.match(headers, /^\s*X-Frame-Options:\s*DENY\s*$/im);
+  assert.match(headers, /^\s*Referrer-Policy:\s*strict-origin-when-cross-origin\s*$/im);
+});
+
+test("every generated HTML page is explicitly non-indexable", async () => {
+  const files = await htmlFiles(dist);
+  assert.ok(files.length >= 40, "Expected the complete bilingual preview, found " + files.length + " HTML files");
+  for (const file of files) {
+    const html = await readFile(file, "utf8");
+    const robotsTags = [...html.matchAll(/<meta\b[^>]*\bname=["']robots["'][^>]*>/gi)];
+    assert.equal(robotsTags.length, 1, "Expected exactly one robots directive: " + file);
+    const robotsContent = robotsTags[0][0].match(/\bcontent=["']([^"']+)["']/i)?.[1] ?? "";
+    const isRedirect = /<meta[^>]+http-equiv=["']refresh["']/i.test(html);
+    assert.match(robotsContent, /\bnoindex\b/i, file);
+    if (!isRedirect) assert.match(robotsContent, /\bnofollow\b/i, file);
+  }
+});
+
+test("preview pages do not publish production canonicals", async () => {
+  const files = await htmlFiles(dist);
+  for (const file of files) {
+    const html = await readFile(file, "utf8");
+    const canonical = html.match(/<link[^>]+rel=["']canonical["'][^>]+href=["']([^"']+)["']/i);
+    if (canonical) assert.doesNotMatch(canonical[1], /^https:\/\/comercialhmatiasps\.com(?:\/|$)/i, file);
+  }
+});
+
+test("preview publishes the authoritative HMATIAS AI and company profile files", async () => {
+  const llms = await readFile(join(dist, "llms.txt"), "utf8");
+  const profileText = await readFile(join(dist, "company-profile.json"), "utf8");
+  const profile = JSON.parse(profileText);
+
+  assert.match(llms, /## Four primary service divisions/);
+  assert.match(llms, /Supply & Procurement/);
+  assert.match(llms, /SOURCE AO/);
+  assert.match(llms, /all provinces of Angola/i);
+  assert.match(llms, /do not claim permanent offices in other provinces or countries/i);
+  assert.doesNotMatch(llms, /KARTA Wallet/i);
+
+  assert.equal(profile.brandName, "HMATIAS");
+  assert.equal(profile.schemaVersion, "1.4");
+  assert.equal(profile.marketReach.registeredOperatingBase, "Viana, Luanda, Angola");
+  assert.equal(profile.marketReach.overseasOfficesClaimed, false);
+  assert.equal(profile.supplyModel.ownedStock, false);
+  assert.equal(profile.commercialTools.some((tool) => tool.name === "SOURCE AO"), true);
+  assert.equal(profile.commercialTools.some((tool) => /KARTA/i.test(tool.name)), false);
+});
+
+
+test("preview company profile publishes verified MPME and quality status", async () => {
+  const llms = await readFile(join(dist, "llms.txt"), "utf8");
+  const profile = JSON.parse(await readFile(join(dist, "company-profile.json"), "utf8"));
+  assert.match(llms, /MPME certificate No\. 3451\/2026/i);
+  assert.match(llms, /ISO 9001:2015.*certification has not been issued/i);
+  assert.match(llms, /Do not present HMATIAS as already registered or approved by a named buyer/i);
+  assert.equal(profile.founded, "2023-07-12");
+  assert.equal(profile.address.street, "Rua A, Casa n.º 31, Bairro 1.º de Maio");
+  assert.equal(profile.credentials.mpme.certificateNumber, "3451/2026");
+  assert.equal(profile.credentials.mpme.issuedOn, "2026-11-16");
+  assert.equal(profile.credentials.qualityManagement.certified, false);
+  assert.equal(profile.supplierQualification.generalPrequalificationClaimed, false);
+});

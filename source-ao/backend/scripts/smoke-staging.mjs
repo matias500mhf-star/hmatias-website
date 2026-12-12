@@ -29,16 +29,57 @@ for(const row of rows){
   }
 }
 
+const diamondSearch=await get('/api/search?q='+encodeURIComponent('discos diamantados 115 mm')+'&location='+encodeURIComponent('Luanda'));
+const diamondIds=['item-carbodiam-pantera-115','item-carbodiam-pantera-neutre-115','item-carbodiam-crack-chaser-115'];
+const diamondRows=(diamondSearch.results||[]).filter(row=>diamondIds.includes(row.id));
+if(diamondIds.some(id=>!diamondRows.some(row=>row.id===id))) fail('one or more exact Carbodiam 115 mm catalogue references are missing from staging D1');
+if(diamondRows.some(row=>row.category!=='diamond-tools'||row.status!=='discovered')) fail('Portugal catalogue references must remain discovered, not imply stock in Luanda');
+if(diamondRows.some(row=>['supplier','price','quantity_reported','evidence_reference'].some(key=>Object.prototype.hasOwnProperty.call(row,key)))) fail('diamond tools public result exposed private supplier/commercial fields');
+
+const exactSkuChecks=[
+ ['9194','item-carbodiam-sku-pantera-pantera-125-ref-9194'],
+ ['15449','item-carbodiam-sku-neutre-pantera-neutre-125-ref-15449'],
+ ['11603','item-carbodiam-sku-crack-crack-chaser-125-ref-11603'],
+ ['14491','item-carbodiam-sku-acier-acier-300-h20-ref-14491'],
+ ['19722','item-carbodiam-sku-beton-beton-400-ref-19722'],
+ ['13745','item-carbodiam-sku-betonsol-beton-sol-600-1-ref-13745'],
+ ['5182','item-carbodiam-sku-incisor-incisor-125-ref-5182']
+];
+for(const [reference,itemId] of exactSkuChecks){
+  const byReference=await get('/api/search?q='+encodeURIComponent(reference)+'&location='+encodeURIComponent('Portugal'));
+  const result=(byReference.results||[]).find(row=>row.id===itemId);
+  if(!result||!['source_checked','needs_reconfirmation'].includes(result.status)) fail('Carbodiam factory reference '+reference+' missing or has no source-traceable catalogue record in staging D1');
+  if(result.verification?.source_type!=='supplier_official_channel'||!result.verification?.verified_at||!result.verification?.expires_at) fail('Carbodiam factory reference '+reference+' has no dated official-source provenance');
+  const local=await get('/api/search?q='+encodeURIComponent(reference)+'&location='+encodeURIComponent('Luanda'));
+  const localResult=(local.results||[]).find(row=>row.id===itemId);
+  if(!localResult||localResult.status!=='discovered') fail('Portugal catalogue reference '+reference+' incorrectly implies current Luanda stock');
+}
+const proforSearch=await get('/api/search?q='+encodeURIComponent('coroa diamantada PROFOR')+'&location='+encodeURIComponent('Portugal'));
+const proforItem=(proforSearch.results||[]).find(row=>row.id==='item-crown-family-carbodiam-profor');
+if(!proforItem||!['source_checked','needs_reconfirmation'].includes(proforItem.status)||proforItem.verification?.source_type!=='supplier_official_channel'||!proforItem.verification?.verified_at||!proforItem.verification?.expires_at) fail('Carbodiam PROFOR crown family is missing or has no dated official-source provenance in staging D1');
+
+const grindingSearch=await get('/api/search?q='+encodeURIComponent('copos de desbaste diamantados')+'&location='+encodeURIComponent('Luanda'));
+const grindingItem=(grindingSearch.results||[]).find(row=>row.id==='item-synvor-diamond-grinding-cups');
+if(!grindingItem||grindingItem.status!=='discovered') fail('Diamond grinding-cup family is missing or incorrectly marked as locally available');
+
+const wekaSearch=await get('/api/search?q='+encodeURIComponent('WEKA DK17')+'&location='+encodeURIComponent('Portugal'));
+if(!(wekaSearch.results||[]).some(row=>row.id==='item-weka-dk17')) fail('WEKA DK17 model is not searchable in staging D1');
+
+const panteraReference=await get('/api/search?q=9193&location=Portugal');
+const pantera=(panteraReference.results||[]).find(row=>row.id==='item-carbodiam-pantera-115');
+if(!pantera||!['source_checked','needs_reconfirmation'].includes(pantera.status)||pantera.verification?.source_type!=='supplier_official_channel'||!pantera.verification?.verified_at||!pantera.verification?.expires_at) fail('Carbodiam PANTERA factory reference 9193 is not source-traceable');
+if(pantera.status==='in_stock_confirmed') fail('official catalogue entry must not be treated as confirmed stock');
+
 const formolMission=await get('/api/procurement-mission?q='+encodeURIComponent('formol 37% 1L urgente')+'&location='+encodeURIComponent('Luanda'));
 if(formolMission?.mission?.interpretation?.item_id!=='item-formaldehyde') fail('formaldehyde acceptance case was not interpreted correctly');
-if(!(formolMission.mission.exact_matches||[]).length) fail('formaldehyde acceptance case returned no exact source-checked match');
-if((formolMission.mission.exact_matches||[]).some(row=>row.status==='in_stock_confirmed'&&!row.verified_at)) fail('formaldehyde mission exposed untraceable stock confirmation');
+if(formolMission.mission.status!=='manual_compliance_review_required'||formolMission.mission.manual_review?.required!==true||formolMission.mission.manual_review?.supplier_discovery_paused!==true) fail('formaldehyde mission must pause supplier discovery pending manual compliance review');
+if((formolMission.mission.exact_matches||[]).length||(formolMission.mission.product_matches||[]).length||(formolMission.mission.supplier_candidates||[]).length||formolMission.mission.rfq) fail('formaldehyde manual-review mission exposed product matches, suppliers or an RFQ before compliance approval');
 
 const strapMission=await get('/api/procurement-mission?q='+encodeURIComponent('cinta PP 9mm 1 rolo urgente')+'&location='+encodeURIComponent('Luanda'));
 if(strapMission?.mission?.interpretation?.item_id!=='item-packaging-strapping') fail('PP strapping acceptance case was not interpreted correctly');
 if(!(strapMission.mission.requirement?.specifications||[]).includes('9mm')) fail('PP strapping acceptance case lost the 9 mm specification');
-if(!(strapMission.mission.supplier_candidates||[]).length) fail('PP strapping acceptance case returned no Angola supplier candidates');
-if(!(strapMission.mission.supplier_candidates||[]).some(row=>row.whatsapp||row.phone||row.email||row.website)) fail('PP strapping acceptance case returned no contactable supplier candidate');
+if(!strapMission.mission.rfq?.pt||!strapMission.mission.rfq?.en) fail('PP strapping acceptance case did not produce bilingual supplier-request text');
+if(Object.hasOwn(strapMission.mission,'supplier_candidates')||Object.hasOwn(strapMission.mission,'fast_path')||Object.hasOwn(strapMission.mission,'contactable_candidates')) fail('public PP strapping mission exposed private supplier shortlist or contact routing');
 
 const opportunities=await get('/api/opportunities');
 const opps=Array.isArray(opportunities)?opportunities:(opportunities.results||opportunities.opportunities||[]);
@@ -54,7 +95,7 @@ console.log(JSON.stringify({
   ready:true,
   search_results:rows.length,
   formaldehyde_exact_matches:formolMission.mission.exact_matches.length,
-  pp_strapping_candidates:strapMission.mission.supplier_candidates.length,
+  pp_strapping_public_matches:(strapMission.mission.product_matches||[]).length,
   opportunities:opps.length,
   checked_at:new Date().toISOString()
 },null,2));

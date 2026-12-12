@@ -1,0 +1,68 @@
+/*
+ * HMATIAS Institutional Identity Layer
+ * PR #316 / QA branch — controlled premium accents.
+ * Keeps the established navy/blue system; gold is an accent, not a replacement.
+ */
+:root {
+  --hm-gold: #c99a38;
+  --hm-gold-hover: #ddb65d;
+  --hm-gold-deep: #765216;
+  --hm-gold-soft: #f5eedf;
+  --hm-gold-line: rgb(201 154 56 / 42%);
+}
+
+/* Institutional hierarchy: subtle gold markers unify the business divisions. */
+.eyebrow {
+  color: #d8b35e;
+}
+.eyebrow-line {
+  background: var(--hm-gold);
+}
+.section-kicker {
+  color: var(--hm-gold-deep);
+}
+.hero .eyebrow-line {
+  background: var(--hm-gold);
+}
+.hero .hero-meta {
+  border-top-color: rgb(201 154 56 / 32%);
+}
+
+/* Editorial links and numbered service navigation. */
+.underlined-link {
+  border-bottom-color: var(--hm-gold);
+}
+.service-number,
+.image-index span:first-child {
+  color: var(--hm-gold-deep);
+}
+.service-row:hover .service-icon {
+  border-color: var(--hm-gold-line);
+}
+.service-row:hover .service-arrow {
+  border-color: var(--hm-gold);
+}
+
+/* Reusable premium accent utilities for future Astro sections. */
+.hm-accent-rule {
+  width: 34px;
+  height: 2px;
+  background: var(--hm-gold);
+}
+.hm-accent-border {
+  border-inline-start: 3px solid var(--hm-gold);
+}
+.hm-accent-text {
+  color: var(--hm-gold-deep);
+}
+.hm-premium-surface {
+  background: linear-gradient(135deg, #fff 0%, #f8fbfe 72%, var(--hm-gold-soft) 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .service-row,
+  .service-icon,
+  .service-arrow {
+    transition: none;
+  }
+}

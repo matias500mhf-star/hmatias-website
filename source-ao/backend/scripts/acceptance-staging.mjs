@@ -61,8 +61,11 @@ async function runCase({name,query,quantity}){
 
   const state=await request(`/api/admin/collector/runs/${encodeURIComponent(runId)}/discovery`,{admin:true});
   const collector=await request(`/api/admin/collector/runs/${encodeURIComponent(runId)}`,{admin:true});
+  // Supplier shortlist and direct contact channels are private operational data.
+  // The acceptance drill must use the authenticated admin projection, never the public route.
   const mission=await request(
-    '/api/procurement-mission?q='+encodeURIComponent(query)+'&location=Luanda&quantity='+encodeURIComponent(quantity)
+    '/api/admin/procurement-mission?q='+encodeURIComponent(query)+'&location=Luanda&quantity='+encodeURIComponent(quantity),
+    {admin:true}
   );
 
   await request(`/api/admin/collector/runs/${encodeURIComponent(runId)}/finish`,{
@@ -99,14 +102,25 @@ if(pp.contactable_candidates<1){
   throw new Error('PP acceptance: no contactable supplier candidate found');
 }
 
-console.log('REAL 2/2 — formol 37% 1L urgente');
-const formaldehyde=await runCase({
+console.log('REAL 2/2 — formol 37% 1L urgente (manual compliance gate)');
+const formaldehydeMission=await request(
+  '/api/admin/procurement-mission?q='+encodeURIComponent('formol 37% 1L urgente')+'&location=Luanda&quantity=1',
+  {admin:true}
+);
+const formaldehyde= {
   name:'formaldehyde_37_1l',
-  query:'formol 37% 1L urgente',
-  quantity:1
-});
-if(formaldehyde.exact_matches<1){
-  throw new Error('Formaldehyde acceptance: exact source-checked match is missing');
+  mission_status:formaldehydeMission?.mission?.status||null,
+  manual_review:formaldehydeMission?.mission?.manual_review||null,
+  exact_matches:(formaldehydeMission?.mission?.exact_matches||[]).length,
+  supplier_candidates:(formaldehydeMission?.mission?.supplier_candidates||[]).length,
+  rfq_created:Boolean(formaldehydeMission?.mission?.rfq)
+};
+if(formaldehyde.mission_status!=='manual_compliance_review_required'
+  ||formaldehyde.manual_review?.supplier_discovery_paused!==true
+  ||formaldehyde.exact_matches!==0
+  ||formaldehyde.supplier_candidates!==0
+  ||formaldehyde.rfq_created){
+  throw new Error('Formaldehyde acceptance: manual compliance gate did not block supplier discovery and RFQ generation');
 }
 
 console.log(JSON.stringify({

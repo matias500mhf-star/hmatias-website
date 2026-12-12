@@ -7,85 +7,88 @@
   let query='';
   let market='AO';
   let opportunities=[];
-  let lang='pt';
+  let lang=document.documentElement?.lang==='en'?'en':'pt';
   let localById=new Map();
   let syncState='idle';
   let lastSyncAt=null;
+  let backendAutomation=null;
   let refreshing=false;
   const AUTO_REFRESH_MS=5*60*1000;
 
   const copy={
     pt:{
-      live:'Intelligence live',
+      live:'Feed ativo',
       liveUpdating:'A sincronizar',
-      liveFallback:'Dados disponíveis',
+      liveFallback:'Sem ligação',
+      apiNotConfigured:'API de staging não configurada',noLiveData:'O feed público será ligado quando o ambiente de staging estiver configurado.',
       back:'← Source AO',
-      eyebrow:'SOURCE AO · INTELLIGENCE RADAR',
-      title:'Não veja apenas oportunidades.\nEntenda quais merecem ação.',
-      lead:'O Radar cruza prazo, fonte, setor, localização e compatibilidade comercial para transformar anúncios dispersos em prioridades de negócio verificáveis.',
-      engineState:'Motor ativo',
+      eyebrow:'SOURCE AO · RADAR DE OPORTUNIDADES',
+      title:'Encontre oportunidades.\nSaiba quais analisar primeiro.',
+      lead:'O Radar organiza anúncios públicos por prazo, setor, localização e compatibilidade com o perfil da HMATIAS. Abra a fonte e confirme os requisitos antes de avançar.',
+      engineState:'Triagem comercial',
       statActive:'Oportunidades ativas',statActiveNote:'com prazo válido',
-      statHighFit:'Fit elevado',statHighFitNote:'score ≥ 80',
+      statHighFit:'Alta compatibilidade',statHighFitNote:'compatibilidade ≥80/100',
       statUrgent:'Ação urgente',statUrgentNote:'≤ 5 dias',
       statMarkets:'Mercado',statMarketsNote:'Angola',
-      currentEyebrow:'PRIORIDADE COMERCIAL',currentTitle:'Opportunity Intelligence',
-      currentLead:'Ordenado pelo prazo, pela adequação à HMATIAS e pela confiança na fonte. A participação exige análise dos documentos do procedimento.',
+      currentEyebrow:'ANÁLISE COMERCIAL',currentTitle:'Oportunidades para analisar',
+      currentLead:'A lista considera o prazo, a compatibilidade com o perfil da HMATIAS e a confiança na fonte. A participação depende da análise dos documentos e dos requisitos do procedimento.',
       marketLabel:'MERCADO',areaLabel:'ÁREA',formatLabel:'FORMATO',marketAll:'Todos',
       searchLabel:'PESQUISAR',searchPlaceholder:'Ex.: canalização, pintura, manutenção…',
       filterAll:'Todas',areaConstruction:'Construção',areaFacilities:'Facilities',areaPlumbing:'Canalização',areaElectrical:'Elétrica / HVAC',areaSupply:'Fornecimento',areaSubcontracting:'Subcontratação',
-      formatAll:'Todos',filterTender:'Concurso',
+      formatAll:'Todos',formatRfq:'Pedido de cotação',filterTender:'Concurso',
       nextAction:'PRÓXIMA AÇÃO',actionPrepare:'Rever requisitos e preparar candidatura',actionSupply:'Confirmar custo e fornecedor',actionPartner:'Validar capacidade e parceiro',actionVerify:'Abrir fonte e validar elegibilidade',actionMonitor:'Monitorizar e reconfirmar',
-      workspaceTitle:'Fila inteligente de oportunidades',
-      loading:'A carregar inteligência de oportunidades…',empty:'Nenhuma oportunidade ativa neste filtro.',
+      workspaceTitle:'Fila de oportunidades para analisar',
+      loading:'A carregar oportunidades…',empty:'Nenhuma oportunidade ativa neste filtro.',
       refreshNow:'Atualizar agora',refreshing:'A atualizar…',
-      syncing:'A sincronizar oportunidades com a API live…',
-      liveSynced:'Sincronizado com a API live',
-      liveUnavailable:'Ligação live temporariamente indisponível',
+      syncing:'A sincronizar oportunidades com a API…',
+      liveSynced:'Oportunidades sincronizadas com a API',
+      liveUnavailable:'Ligação à API temporariamente indisponível',
       autoRefresh:'Atualização automática a cada 5 min',
-      fallbackNote:'A mostrar os últimos dados disponíveis; nova tentativa automática em até 5 min',
-      sourcesChecked:'fontes verificadas',
-      fit:'Fit',confidence:'Confiança',sourceChecked:'Fonte verificada',deadline:'Prazo',
+      fallbackNote:'A mostrar os dados mais recentes disponíveis; nova tentativa automática dentro de 5 min',
+      sourcesChecked:'fontes consultadas',
+      fit:'Compatibilidade',confidence:'Confiança na fonte',sourceChecked:'Fonte verificada',deadline:'Prazo',
       priorityHigh:'Prioridade alta',priorityMedium:'Avaliar',priorityLow:'Monitorizar',
       openSource:'Abrir fonte →',analyse:'Analisar oportunidade',map:'Ver no Google Maps ↗',
       signalFresh:'Fonte recente',signalAged:'Rever fonte',signalRef:'Referência',signalDeadline:'Prazo confirmado',details:'Detalhes da análise',
       serviceBy:'Um serviço da HMATIAS',
-      disclaimer:'Fit e confiança são sinais de triagem, não garantias de elegibilidade ou adjudicação. Confirme sempre a fonte original, os documentos do procedimento e os requisitos de qualificação.'
+      disclaimer:'Compatibilidade e confiança na fonte são sinais de triagem; não garantem elegibilidade ou adjudicação. Confirme a fonte original, os documentos do procedimento e os requisitos de qualificação.'
     },
     en:{
-      live:'Intelligence live',
+      live:'Live feed',
       liveUpdating:'Syncing',
-      liveFallback:'Available data',
+      liveFallback:'Not connected',
+      apiNotConfigured:'Staging API not configured',noLiveData:'The public feed will be enabled when the staging environment is configured.',
       back:'← Source AO',
-      eyebrow:'SOURCE AO · INTELLIGENCE RADAR',
-      title:'Do not just see opportunities.\nKnow which ones deserve action.',
-      lead:'The Radar combines deadline, source, sector, location and commercial fit to turn scattered notices into verifiable business priorities.',
-      engineState:'Engine active',
+      eyebrow:'SOURCE AO · OPPORTUNITY RADAR',
+      title:'Find opportunities.\nKnow which ones to review first.',
+      lead:'The Radar organises public notices by deadline, sector, location and relevance to HMATIAS. Open the source and confirm requirements before taking action.',
+      engineState:'Commercial triage',
       statActive:'Active opportunities',statActiveNote:'valid deadline',
-      statHighFit:'High fit',statHighFitNote:'score ≥ 80',
+      statHighFit:'High compatibility',statHighFitNote:'compatibility ≥80/100',
       statUrgent:'Urgent action',statUrgentNote:'≤ 5 days',
       statMarkets:'Market',statMarketsNote:'Angola',
-      currentEyebrow:'COMMERCIAL PRIORITY',currentTitle:'Opportunity Intelligence',
-      currentLead:'Sorted by deadline, relevance to HMATIAS and source confidence. Participation requires review of the procurement documents.',
+      currentEyebrow:'COMMERCIAL REVIEW',currentTitle:'Opportunities to review',
+      currentLead:'The list considers deadlines, relevance to HMATIAS and source confidence. Participation depends on reviewing the procedure documents and qualification requirements.',
       marketLabel:'MARKET',areaLabel:'AREA',formatLabel:'FORMAT',marketAll:'All',
       searchLabel:'SEARCH',searchPlaceholder:'E.g. plumbing, painting, maintenance…',
       filterAll:'All',areaConstruction:'Construction',areaFacilities:'Facilities',areaPlumbing:'Plumbing',areaElectrical:'Electrical / HVAC',areaSupply:'Supply',areaSubcontracting:'Subcontracting',
-      formatAll:'All',filterTender:'Tender',
+      formatAll:'All',formatRfq:'Quote request',filterTender:'Tender',
       nextAction:'NEXT ACTION',actionPrepare:'Review requirements and prepare bid',actionSupply:'Confirm cost and supplier',actionPartner:'Validate capacity and partner',actionVerify:'Open source and validate eligibility',actionMonitor:'Monitor and reconfirm',
-      workspaceTitle:'Intelligent opportunity queue',
-      loading:'Loading opportunity intelligence…',empty:'No active opportunity in this filter.',
+      workspaceTitle:'Opportunity review queue',
+      loading:'Loading opportunities…',empty:'No active opportunity in this filter.',
       refreshNow:'Refresh now',refreshing:'Refreshing…',
-      syncing:'Syncing opportunities with the live API…',
-      liveSynced:'Synced with the live API',
-      liveUnavailable:'Live connection temporarily unavailable',
+      syncing:'Syncing opportunities with the API…',
+      liveSynced:'Opportunities synced with the API',
+      liveUnavailable:'API connection temporarily unavailable',
       autoRefresh:'Automatic refresh every 5 min',
       fallbackNote:'Showing the latest available data; automatic retry within 5 min',
-      sourcesChecked:'sources checked',
-      fit:'Fit',confidence:'Confidence',sourceChecked:'Source checked',deadline:'Deadline',
+      sourcesChecked:'sources reviewed',
+      fit:'Compatibility',confidence:'Source confidence',sourceChecked:'Source checked',deadline:'Deadline',
       priorityHigh:'High priority',priorityMedium:'Assess',priorityLow:'Monitor',
       openSource:'Open source →',analyse:'Analyse opportunity',map:'Open in Google Maps ↗',
       signalFresh:'Recent source',signalAged:'Recheck source',signalRef:'Reference',signalDeadline:'Deadline confirmed',details:'Analysis details',
       serviceBy:'A service by HMATIAS',
-      disclaimer:'Fit and confidence are triage signals, not guarantees of eligibility or award. Always verify the original source, procurement documents and qualification requirements.'
+      disclaimer:'Compatibility and source confidence are screening signals; they do not guarantee eligibility or award. Verify the original source, procedure documents and qualification requirements.'
     }
   };
 
@@ -113,7 +116,7 @@
 
     const sourceAt=latestSourceCheckedAt();
     const sourceMeta=sourceAt?t('sourcesChecked')+' '+fmt(sourceAt)+' · '+clock(sourceAt):'';
-    document.body.classList.toggle('op-live-unavailable',syncState==='fallback');
+    document.body.classList.toggle('op-live-unavailable',syncState==='fallback'||syncState==='unconfigured');
     document.body.classList.toggle('op-live-syncing',syncState==='syncing');
 
     if(syncState==='syncing'){
@@ -124,6 +127,10 @@
       status.textContent=t('liveSynced')+(lastSyncAt?' · '+clock(lastSyncAt):'');
       meta.textContent=[t('autoRefresh'),sourceMeta].filter(Boolean).join(' · ');
       if(liveLabel)liveLabel.textContent=t('live');
+    }else if(syncState==='unconfigured'){
+      status.textContent=t('apiNotConfigured');
+      meta.textContent=t('noLiveData');
+      if(liveLabel)liveLabel.textContent=t('liveFallback');
     }else if(syncState==='fallback'){
       status.textContent=t('liveUnavailable');
       meta.textContent=[t('fallbackNote'),sourceMeta].filter(Boolean).join(' · ');
@@ -134,11 +141,30 @@
       if(liveLabel)liveLabel.textContent=t('liveUpdating');
     }
 
+    if(backendAutomation?.ok){
+      const checked=backendAutomation.sources?.last_success_at;
+      const automationLabel=backendAutomation.status==='operational'
+        ?(lang==='pt'?'Automação activa':'Automation active')
+        :(lang==='pt'?'Automação a verificar':'Automation needs attention');
+      const checkedLabel=checked?(lang==='pt'?'última verificação':'last check')+' '+clock(checked):'';
+      meta.textContent=[meta.textContent,automationLabel,checkedLabel].filter(Boolean).join(' · ');
+    }
+
     if(button){
       button.disabled=refreshing;
       button.setAttribute('aria-busy',refreshing?'true':'false');
     }
     if(buttonLabel)buttonLabel.textContent=refreshing?t('refreshing'):t('refreshNow');
+  }
+
+  async function refreshAutomationStatus(){
+    if(!window.SourceAOAPI?.isConfigured?.()||!window.SourceAOAPI?.automationStatus)return;
+    try{
+      backendAutomation=await window.SourceAOAPI.automationStatus();
+    }catch{
+      backendAutomation=null;
+    }
+    updateSyncUI();
   }
 
   async function refreshLiveData(){
@@ -147,7 +173,10 @@
     syncState='syncing';
     updateSyncUI();
     try{
-      if(!window.SourceAOAPI?.isConfigured?.())throw new Error('live_api_not_configured');
+      if(!window.SourceAOAPI?.isConfigured?.()){
+        syncState='unconfigured';
+        return;
+      }
       const payload=await window.SourceAOAPI.opportunities();
       const live=Array.isArray(payload)?payload:(payload?.results||payload?.opportunities||[]);
       if(!Array.isArray(live))throw new Error('invalid_opportunity_payload');
@@ -279,7 +308,30 @@
   }
 
   function requestHref(o){
-    const params=new URLSearchParams({request:o.title||'',ref:o.reference||'',location:o.location||'Angola'});
+    const tags=areaTags(o);
+    const category=o.type==='supply-request'?'industrial-supply'
+      :tags.includes('construction')?'construction'
+      :tags.includes('facilities')?'cleaning-facilities'
+      :tags.includes('supply')?'industrial-supply'
+      :tags.includes('electrical-hvac')?'hvac-electrical'
+      :tags.includes('subcontracting')?'services-contractors':'';
+    const context=[
+      o.reference?'Referência: '+o.reference:'',
+      o.source_url?'Fonte pública: '+o.source_url:'',
+      o.deadline?'Prazo indicado: '+fmt(o.deadline):''
+    ].filter(Boolean).join(' | ');
+    const params=new URLSearchParams({
+      request:(o.title||'').slice(0,200),
+      location:(o.location||'Angola').slice(0,100),
+      specification:context.slice(0,600)
+    });
+    if(category)params.set('category',category);
+    const preview=Boolean(document.querySelector('[data-radar-preview]'));
+    if(preview){
+      const path=lang==='en'?'/en/source-ao/smart-rfq/':'/source-ao/smart-rfq/';
+      return path+'?'+params.toString();
+    }
+    params.set('ref',o.reference||'');
     return 'index.html?'+params.toString()+'#request';
   }
 
@@ -304,6 +356,13 @@
       if(value)node.setAttribute('placeholder',value);
     });
     $('#langToggle').textContent=lang==='pt'?'EN':'PT';
+    $('#langToggle').setAttribute('aria-label',lang==='pt'?'EN — Mudar para inglês':'PT — Switch to Portuguese');
+    const home=lang==='en'?'/en/source-ao/':'/source-ao/';
+    const rfq=lang==='en'?'/en/source-ao/smart-rfq/':'/source-ao/smart-rfq/';
+    const partners=lang==='en'?'/en/source-ao/partners/':'/source-ao/parceiros/';
+    ['#radarHomeLink','#radarBrandLink','#radarBackLink','#radarFooterHomeLink'].forEach(id=>{const node=$(id);if(node)node.href=home;});
+    const rfqLink=$('#radarRfqLink');if(rfqLink)rfqLink.href=rfq;
+    const partnerLink=$('#radarPartnerLink');if(partnerLink)partnerLink.href=partners;
     render();
     updateSyncUI();
   }
@@ -388,15 +447,9 @@
     });
   }
 
-  document.addEventListener('DOMContentLoaded',async()=>{
-    await window.SourceAOData?.init();
-    const local=window.SourceAOData?.activeOpportunities?.()||[];
-    localById=new Map(local.map(row=>[row.id,row]));
-    opportunities=local.filter(row=>inferredCountry(row)==='AO');
-    syncState='syncing';
-    applyLanguage();
-    await refreshLiveData();
-
+  document.addEventListener('DOMContentLoaded',()=>{
+    // Bind controls synchronously: the live feed may take time to initialise.
+    // A missing optional market filter must never prevent the PT/EN control.
     $$('[data-market]').forEach(btn=>btn.addEventListener('click',()=>{
       market=btn.dataset.market;
       $$('[data-market]').forEach(b=>b.classList.toggle('active',b===btn));
@@ -416,16 +469,45 @@
       query=event.target.value.trim();
       render();
     });
-    $('#langToggle')?.addEventListener('click',()=>{lang=lang==='pt'?'en':'pt';applyLanguage();});
+    $('#langToggle')?.addEventListener('click',()=>{
+      lang=lang==='pt'?'en':'pt';
+      applyLanguage();
+    });
     $('#refreshRadar')?.addEventListener('click',()=>refreshLiveData());
 
     setInterval(()=>{
-      if(document.visibilityState==='visible')refreshLiveData();
+      if(document.visibilityState==='visible'){
+        refreshLiveData();
+        refreshAutomationStatus();
+      }
     },AUTO_REFRESH_MS);
 
     document.addEventListener('visibilitychange',()=>{
       if(document.visibilityState!=='visible')return;
-      if(!lastSyncAt||Date.now()-lastSyncAt.getTime()>=AUTO_REFRESH_MS)refreshLiveData();
+      if(!lastSyncAt||Date.now()-lastSyncAt.getTime()>=AUTO_REFRESH_MS){
+        refreshLiveData();
+        refreshAutomationStatus();
+      }
+    });
+
+    syncState='syncing';
+    applyLanguage();
+    render();
+    updateSyncUI();
+
+    (async()=>{
+      await window.SourceAOData?.init();
+      const local=window.SourceAOData?.activeOpportunities?.()||[];
+      localById=new Map(local.map(row=>[row.id,row]));
+      opportunities=local.filter(row=>inferredCountry(row)==='AO');
+      render();
+      await refreshLiveData();
+      await refreshAutomationStatus();
+    })().catch(error=>{
+      console.warn('[Source AO Radar] initialisation failed',error);
+      syncState='fallback';
+      render();
+      updateSyncUI();
     });
   });
 })();

@@ -1,14 +1,14 @@
 name: Source AO Staging Deploy
 
-# This launcher lives on main so GitHub exposes the manual Run workflow action.
-# Only the reviewed Source AO commit is checked out and deployed to staging.
-# Updating the release requires a separate review of this pinned commit.
+# QA-only copy: manually deploy the exact selected QA branch commit to isolated staging.
+# This workflow never deploys production resources and is guarded by an explicit QA confirmation.
+# Production release workflow and its pinned reviewed commit on main remain unchanged.
 
 on:
   workflow_dispatch:
     inputs:
       confirm:
-        description: 'Type DEPLOY-STAGING to continue'
+        description: 'Type DEPLOY-STAGING-QA to deploy this QA commit to isolated staging'
         required: true
         type: string
       run_pilot:
@@ -31,7 +31,7 @@ concurrency:
 
 jobs:
   deploy-staging:
-    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.confirm == 'DEPLOY-STAGING' }}
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/qa-base/hmatias-astro-20261111' && inputs.confirm == 'DEPLOY-STAGING-QA' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 24
     environment: source-ao-staging
@@ -40,7 +40,7 @@ jobs:
         working-directory: source-ao/backend
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID || '080c9eefe0c4dd70619fa213756e69ca' }}
       SOURCE_AO_STAGING_D1_ID: ${{ secrets.SOURCE_AO_STAGING_D1_ID || vars.SOURCE_AO_STAGING_D1_ID }}
       SOURCE_AO_STAGING_PUBLIC_ORIGIN: ${{ vars.SOURCE_AO_STAGING_PUBLIC_ORIGIN || secrets.SOURCE_AO_STAGING_PUBLIC_ORIGIN }}
       SOURCE_AO_API_BASE: ${{ vars.SOURCE_AO_STAGING_API_BASE || secrets.SOURCE_AO_STAGING_API_BASE }}
@@ -49,13 +49,13 @@ jobs:
 
     steps:
       - name: Checkout reviewed Source AO release
-        uses: actions/checkout@v5
+        uses: actions/checkout@v7
         with:
-          ref: 1637a92ea11e792dfb1d3ebd1158c6fc24332e17
+          ref: ${{ github.sha }}
           persist-credentials: false
 
       - name: Setup Node 22
-        uses: actions/setup-node@v5
+        uses: actions/setup-node@v7
         with:
           node-version: '22'
           package-manager-cache: false
@@ -120,34 +120,18 @@ jobs:
           web_file="$RUNNER_TEMP/source-ao-web-deployments.json"
           npx wrangler deployments list --json --config wrangler.staging.runtime.jsonc > "$api_file"
           npx wrangler deployments list --json --name source-ao-web-staging > "$web_file"
-          node --input-type=module - "$api_file" "$web_file" "$GITHUB_ENV" <<'NODE'
-          import {readFileSync,appendFileSync} from 'node:fs';
-
-          function currentVersion(file){
-            const raw=JSON.parse(readFileSync(file,'utf8'));
-            const list=Array.isArray(raw)
-              ? raw
-              : Array.isArray(raw?.deployments)
-                ? raw.deployments
-                : Array.isArray(raw?.result?.deployments)
-                  ? raw.result.deployments
-                  : Array.isArray(raw?.result)
-                    ? raw.result
-                    : [];
-            const current=list[0];
-            const versions=current?.versions||[];
-            const selected=[...versions].sort((a,b)=>Number(b.percentage||0)-Number(a.percentage||0))[0];
-            const id=selected?.version_id||selected?.versionId||null;
-            if(!id) throw new Error('Unable to resolve active Worker version');
-            return id;
-          }
-
-          const api=currentVersion(process.argv[2]);
-          const web=currentVersion(process.argv[3]);
-          appendFileSync(process.argv[4],`SOURCE_AO_BASELINE_API_VERSION=${api}\nSOURCE_AO_BASELINE_WEB_VERSION=${web}\n`);
-          console.log('Recorded active staging API and web Worker versions for rollback rehearsal.');
-          NODE
+          node scripts/select-worker-baseline.mjs "$api_file" "$web_file" "$GITHUB_ENV"
           rm -f "$api_file" "$web_file"
+
+      - name: Verify rollback baseline before changing staging
+        if: ${{ inputs.rehearse_rollback }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "Validating the currently active staging versions before any deployment."
+          npm run smoke:staging
+          npm run smoke:web:staging
+          echo "Recorded rollback baseline passed the full API and frontend privacy smokes."
 
       - name: Verify existing Cloudflare Worker secrets
         # Values stay in Cloudflare. The API readiness test validates them after deploy.
@@ -352,12 +336,40 @@ jobs:
             exit 1
           fi
 
-          echo "Rolling staging API back to recorded baseline."
-          npx wrangler versions deploy "$SOURCE_AO_BASELINE_API_VERSION@100%" --yes             --name source-ao-api-staging             --config wrangler.staging.runtime.jsonc             --message "Source AO staging rollback rehearsal: baseline API"
+          restore_candidate_on_error() {
+            local failure_status=$?
+            trap - ERR
+            set +e
+            echo "::error title=Rollback rehearsal failed::Attempting to restore the reviewed candidate immediately."
+            npx wrangler deploy --config wrangler.staging.runtime.jsonc
+            local api_restore_status=$?
+            npx wrangler deploy --config wrangler.web.staging.runtime.jsonc
+            local web_restore_status=$?
+            local api_smoke_status=1
+            local web_smoke_status=1
+            if [ "$api_restore_status" -eq 0 ]; then
+              npm run smoke:staging
+              api_smoke_status=$?
+            fi
+            if [ "$web_restore_status" -eq 0 ]; then
+              npm run smoke:web:staging
+              web_smoke_status=$?
+            fi
+            if [ "$api_restore_status" -eq 0 ] && [ "$web_restore_status" -eq 0 ] && [ "$api_smoke_status" -eq 0 ] && [ "$web_smoke_status" -eq 0 ]; then
+              echo "Reviewed candidate restored successfully after rollback rehearsal failure."
+            else
+              echo "::error title=Staging recovery incomplete::Candidate restore or its verification failed; staging needs immediate manual recovery." >&2
+            fi
+            exit "$failure_status"
+          }
+          trap restore_candidate_on_error ERR
+
+          echo "Rolling staging API back to the selected latest 100% baseline using Cloudflare's deployments API."
+          node scripts/deploy-worker-version.mjs source-ao-api-staging "$SOURCE_AO_BASELINE_API_VERSION" "Source AO staging rollback rehearsal: verified baseline API"
           npm run smoke:staging
 
-          echo "Rolling staging frontend back to recorded baseline."
-          npx wrangler versions deploy "$SOURCE_AO_BASELINE_WEB_VERSION@100%" --yes             --name source-ao-web-staging             --config wrangler.web.staging.runtime.jsonc             --message "Source AO staging rollback rehearsal: baseline web"
+          echo "Rolling staging frontend back to the selected latest 100% baseline using Cloudflare's deployments API."
+          node scripts/deploy-worker-version.mjs source-ao-web-staging "$SOURCE_AO_BASELINE_WEB_VERSION" "Source AO staging rollback rehearsal: verified baseline web"
           npm run smoke:web:staging
 
           echo "Restoring reviewed Source AO candidate."
@@ -369,7 +381,7 @@ jobs:
           probe_file="$RUNNER_TEMP/source-ao-rollback-token-probe.json"
           rejected=false
           for attempt in $(seq 1 12); do
-            code="$(curl -sS -o "$probe_file" -w '%{http_code}'               -H "accept: application/json"               -H "authorization: Bearer $SOURCE_AO_PILOT_TOKEN"               "$SOURCE_AO_API_BASE/api/admin/sourcing-requests?limit=1" || true)"
+            code="$(curl -sS -o "$probe_file" -w '%{http_code}' -H "accept: application/json" -H "authorization: Bearer $SOURCE_AO_PILOT_TOKEN" "$SOURCE_AO_API_BASE/api/admin/sourcing-requests?limit=1" || true)"
             if [ "$code" = "401" ]; then
               rejected=true
               break
@@ -381,9 +393,10 @@ jobs:
             echo "::error title=Rollback restore security failed::Old staging validation token was not rejected after restoring the reviewed release." >&2
             exit 1
           fi
-          echo "ROLLBACK_REHEARSAL=PASS"
-          echo "Reviewed staging release restored; API/web smokes passed; temporary validation token remains rejected."
 
+          trap - ERR
+          echo "ROLLBACK_REHEARSAL=PASS"
+          echo "Verified latest baseline passed; reviewed staging candidate restored; temporary validation token remains rejected."
       - name: Remove generated sensitive temporary files
         if: ${{ always() }}
         shell: bash

@@ -1,0 +1,55 @@
+---
+import { company, getContactHref, getContactRel, getContactTarget, isPublicProductionBuild } from "../data/site";
+
+const isEnglish = Astro.url.pathname.startsWith("/en/");
+const siteHostname = Astro.site?.hostname;
+const isProductionBuild = isPublicProductionBuild(siteHostname);
+const officialContactFormUrl = getContactHref(isEnglish, siteHostname);
+const contactTarget = getContactTarget(siteHostname);
+const contactRel = getContactRel(siteHostname);
+const supplyRequestUrl = isEnglish ? company.sourceAoRfqEnUrl : company.sourceAoRfqUrl;
+---
+
+<section class="contact section-pad" id={isEnglish ? "contact" : "contacto"} aria-labelledby="components-contactsection-section-1-heading">
+  <div class="section-kicker">{isEnglish ? "04 / CONTACT" : "04 / CONTACTO"}</div>
+  <div class="contact-grid">
+    <div class="contact-copy">
+      <h2 id="components-contactsection-section-1-heading">
+        {isEnglish ? <>Send us<br /><em>the request details.</em></> : <>Envie<br /><em>os dados do pedido.</em></>}
+      </h2>
+      <p>{isEnglish
+        ? "Tell us the service, province, municipality and requested date. For materials, include the specification and quantity."
+        : "Indique o serviço, a província, o município e o prazo pretendido. Para materiais, inclua a especificação e a quantidade."}</p>
+      <div class="contact-details">
+        <a href={company.telephoneUri}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7" /></svg>
+          <span>{company.phone}</span>
+        </a>
+        <a href={`mailto:${company.commercialEmail}`}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+          <span>{company.commercialEmail}</span>
+        </a>
+        <a href={`mailto:${company.institutionalEmail}`}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></svg>
+          <span>{company.institutionalEmail}</span>
+        </a>
+        <span class="contact-address">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></svg>
+          <span>{company.address}</span>
+        </span>
+      </div>
+    </div>
+    <div class="contact-actions">
+      <a class="contact-action" data-analytics-event="quote_cta_click" data-analytics-service="general" data-analytics-method="whatsapp" href={company.whatsappUri} target="_blank" rel="noopener noreferrer">
+        <span>{isEnglish ? "Commercial WhatsApp" : "WhatsApp comercial"}</span><b aria-hidden="true">↗</b>
+      </a>
+      <a class="contact-action" data-analytics-event="quote_cta_click" data-analytics-service="general" data-analytics-method={isProductionBuild ? "official_form" : "email"} href={officialContactFormUrl} target={contactTarget} rel={contactRel}>
+        <span>{isProductionBuild ? (isEnglish ? "Open official contact form" : "Abrir formulário oficial de contacto") : (isEnglish ? "Send an email enquiry" : "Enviar pedido por e-mail")}</span><b aria-hidden="true">↗</b>
+      </a>
+      <a class="contact-action" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href={supplyRequestUrl}>
+        <span>{isEnglish ? "Request materials and equipment (Smart RFQ)" : "Solicitar materiais e equipamentos (Smart RFQ)"}</span><b aria-hidden="true">↗</b>
+      </a>
+      <div class="contact-small">{company.name}<br />{isEnglish ? "Construction · Facilities · Materials supply · Business services" : "Construção · Manutenção de instalações · Fornecimento · Serviços empresariais"}</div>
+    </div>
+  </div>
+</section>

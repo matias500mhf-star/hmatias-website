@@ -1,0 +1,230 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import { company, services } from "../../data/site";
+---
+<BaseLayout
+  title="Qualificação de Fornecedores e Credibilidade Empresarial | HMATIAS"
+  description="Identificação legal, enquadramento MPME, princípios de qualidade e informação para processos de cadastro e qualificação de fornecedores da HMATIAS em Angola."
+>
+  <div class="preview-bar"><span><i aria-hidden="true"></i> INFORMAÇÃO INSTITUCIONAL</span><span>IDENTIFICAÇÃO · TRANSPARÊNCIA · CONTACTO</span></div>
+  <SiteHeader />
+  <main class="credibility-page">
+    <section class="credibility-hero" aria-labelledby="pages-credibilidade-index-section-1-heading">
+      <p class="eyebrow"><span class="eyebrow-line"></span> CREDIBILIDADE HMATIAS</p>
+      <h1 id="pages-credibilidade-index-section-1-heading">Dados legais.<br /><em>Condições comerciais.</em></h1>
+      <p>Esta página reúne a identificação legal da HMATIAS, a evidência empresarial disponível para avaliação inicial, os contactos oficiais e as condições gerais aplicáveis a serviços e fornecimentos.</p>
+      <div class="credibility-hero-actions">
+        <a class="credibility-action-primary" href={"mailto:"+company.commercialEmail+"?subject="+encodeURIComponent("Pedido de dossier institucional")}>Solicitar dossier institucional <span aria-hidden="true">↗</span></a>
+        <a href={company.aboutUrl}>Conhecer a HMATIAS <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+    <section class="credibility-proof-strip hm-scroll-reveal" aria-label="Resumo da evidência empresarial">
+      <article><span>IDENTIFICAÇÃO</span><strong>NIF e registo comercial</strong><p>Dados legais disponíveis para verificação.</p></article>
+      <article><span>CLASSIFICAÇÃO</span><strong>MPME · Microempresa</strong><p>Certificado n.º 3451/2026 emitido em 16/11/2026.</p></article>
+      <article><span>QUALIDADE</span><strong>ISO 9001:2015</strong><p>Sistema em implementação; certificação ainda não emitida.</p></article>
+      <article><span>QUALIFICAÇÃO</span><strong>Avaliação por categoria</strong><p>A documentação complementar depende dos requisitos de cada comprador.</p></article>
+    </section>
+
+    <section class="credibility-identity section-pad" aria-labelledby="pages-credibilidade-index-section-2-heading">
+      <div class="credibility-heading">
+        <p class="section-kicker">01 / IDENTIFICAÇÃO EMPRESARIAL</p>
+        <h2 id="pages-credibilidade-index-section-2-heading">Registo<br /><em>da empresa.</em></h2>
+      </div>
+      <div class="identity-card hm-scroll-reveal">
+        <span class="identity-label">DENOMINAÇÃO SOCIAL</span>
+        <h3>{company.legalName}</h3>
+        <div class="identity-certifications" aria-label="Enquadramento MPME e qualidade">
+          <p><strong>Enquadramento MPME:</strong> Certificado n.º 3451/2026 — classificação Microempresa, emitido em 16/11/2026.</p>
+          <p><strong>Qualidade:</strong> Implementação do Sistema de Gestão da Qualidade com base na ISO 9001:2015 em curso. A certificação ainda não foi emitida.</p>
+          <p><strong>Âmbito documental:</strong> Licenças, habilitações e requisitos aplicáveis são verificados por categoria de serviço ou fornecimento.</p>
+        </div>
+        <dl>
+          <div><dt>Localização</dt><dd>{company.address}</dd></div>
+          <div><dt>NIF</dt><dd>{company.taxNumber}</dd></div>
+          <div><dt>Registo Comercial</dt><dd>{company.commercialRegistration}</dd></div>
+          <div><dt>Telefone</dt><dd><a href={company.telephoneUri}>{company.phone}</a></dd></div>
+          <div><dt>E-mail comercial</dt><dd><a href={"mailto:"+company.commercialEmail}>{company.commercialEmail}</a></dd></div>
+          <div><dt>E-mail institucional</dt><dd><a href={"mailto:"+company.institutionalEmail}>{company.institutionalEmail}</a></dd></div>
+        </dl>
+      </div>
+    </section>
+
+
+
+    <section class="credibility-scope section-pad" aria-labelledby="credibility-scope-heading">
+      <div class="credibility-scope-intro">
+        <p class="section-kicker">02 / CAPACIDADES EMPRESARIAIS</p>
+        <h2 id="credibility-scope-heading">Áreas de actividade para avaliação e contratação.</h2>
+        <p>A HMATIAS apresenta as suas áreas de actuação de forma separada para permitir que cada entidade compradora avalie o enquadramento, os requisitos e a documentação aplicável ao serviço pretendido.</p>
+      </div>
+      <div class="credibility-scope-grid">
+        {services.map((service) => (
+          <a href={service.href} class="credibility-scope-card hm-scroll-reveal">
+            <span>{service.number}</span>
+            <div><h3>{service.title}</h3><p>{service.description}</p></div>
+            <b aria-hidden="true">↗</b>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="credibility-qualification section-pad" id="supplier-qualification" aria-labelledby="pages-credibilidade-supplier-qualification-heading">
+      <div class="credibility-qualification-intro">
+        <p class="section-kicker">03 / PROCUREMENT E CADASTRO</p>
+        <h2 id="pages-credibilidade-supplier-qualification-heading">Uma apresentação clara para processos de qualificação.</h2>
+        <p>A HMATIAS está disponível para ser avaliada como potencial prestador de serviços e fornecedora por departamentos de Procurement, Compras, Engenharia, Manutenção e Operações. O processo é conduzido de acordo com as categorias e os requisitos definidos por cada entidade compradora.</p>
+      </div>
+      <div class="credibility-qualification-process hm-scroll-reveal">
+        <article><span>01</span><h3>Categoria e âmbito</h3><p>Identificação do serviço ou fornecimento pretendido, local, dimensão e requisitos principais.</p></article>
+        <article><span>02</span><h3>Requisitos do comprador</h3><p>Receção dos formulários, requisitos de compliance, especificações e documentação exigida para a categoria.</p></article>
+        <article><span>03</span><h3>Validação documental</h3><p>Conferência da identificação empresarial, documentos aplicáveis, validade e enquadramento técnico-operacional.</p></article>
+        <article><span>04</span><h3>Submissão e acompanhamento</h3><p>Preparação da informação adequada ao processo e acompanhamento dos pedidos de esclarecimento.</p></article>
+      </div>
+      <div class="credibility-qualification-foot">
+        <p>O perfil institucional e a evidência do enquadramento MPME podem ser disponibilizados para avaliação inicial. A documentação complementar depende dos requisitos de cada comprador e da confirmação de validade. Esta apresentação não representa inscrição aprovada, homologação ou pré-qualificação concluída.</p>
+        <div class="credibility-qualification-links">
+          <a class="credibility-qualification-primary" href="mailto:geral@comercialhmatiasps.com?subject=Pedido%20de%20dossier%20institucional%20e%20qualifica%C3%A7%C3%A3o">Solicitar dossier institucional ↗</a>
+          <a href="/brochura-institucional/">Consultar brochura institucional</a>
+          <a href="/catalogo-obras/">Consultar portfólio de trabalhos</a>
+          <a href="https://inapem.gov.ao/" target="_blank" rel="noopener noreferrer">Portal institucional do INAPEM ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="credibility-method section-pad" aria-labelledby="pages-credibilidade-index-section-3-heading">
+      <div class="credibility-heading"><p class="section-kicker">04 / FORMA DE TRABALHO</p><h2 id="pages-credibilidade-index-section-3-heading">Clareza em cada<br /><em>etapa.</em></h2></div>
+      <div class="credibility-principle-grid">
+        <article class="credibility-principle hm-scroll-reveal"><span>01</span><h3>Identidade empresarial</h3><p>A HMATIAS apresenta a sua denominação, identificação fiscal, registo comercial e canais institucionais para facilitar a verificação da empresa.</p></article>
+        <article class="credibility-principle hm-scroll-reveal"><span>02</span><h3>Âmbito definido</h3><p>Necessidades, especificações, localização, entregáveis e responsabilidades são clarificados antes de estruturar uma proposta.</p></article>
+        <article class="credibility-principle hm-scroll-reveal"><span>03</span><h3>Condições confirmadas</h3><p>Preço, disponibilidade, prazo e logística são verificados para cada pedido; informação ainda não confirmada permanece identificada como pendente.</p></article>
+        <article class="credibility-principle hm-scroll-reveal"><span>04</span><h3>Comunicação e acompanhamento</h3><p>Alterações relevantes ao âmbito e às condições são comunicadas, e o acompanhamento respeita o serviço e os entregáveis aceites.</p></article>
+      </div>
+    </section>
+
+    <section class="credibility-limits section-pad" aria-labelledby="pages-credibilidade-index-section-4-heading">
+      <div class="credibility-limits-copy">
+        <p class="section-kicker">05 / TRANSPARÊNCIA COMERCIAL</p>
+        <h2 id="pages-credibilidade-index-section-4-heading">Informação antes<br /><em>de qualquer compromisso.</em></h2>
+      </div>
+      <div class="credibility-limits-text">
+        <p>Na área de Supply e procurement, a HMATIAS trabalha sob consulta e não apresenta disponibilidade como garantida sem confirmação. Stock, origem, preço, prazo e logística são verificados para cada pedido.</p>
+        <p>Na construção, remodelação e manutenção, o âmbito e as condições dependem da avaliação técnica e operacional aplicável ao trabalho solicitado.</p>
+        <p>As propostas devem identificar o serviço ou fornecimento, as condições acordadas e os respetivos limites antes da aceitação.</p>
+      </div>
+    </section>
+
+    <section class="credibility-contact section-pad" aria-labelledby="pages-credibilidade-index-section-6-heading">
+      <div><p class="section-kicker">06 / CONTACTO OFICIAL</p><h2 id="pages-credibilidade-index-section-6-heading">Fale diretamente<br /><em>com a HMATIAS.</em></h2><p>Para confirmar dados, apresentar um pedido ou solicitar informação institucional, utilize os canais oficiais da empresa.</p></div>
+      <div class="credibility-contact-links">
+        <a href={"mailto:"+company.commercialEmail}>E-mail comercial <strong>{company.commercialEmail} ↗</strong></a>
+        <a href={"mailto:"+company.institutionalEmail}>E-mail institucional <strong>{company.institutionalEmail} ↗</strong></a>
+        <a href={company.telephoneUri}>Telefone <strong>{company.phone} ↗</strong></a>
+        <a href={company.whatsappUri} target="_blank" rel="noopener noreferrer">WhatsApp <strong>Contactar ↗</strong></a>
+        <a class="about-return" href={company.aboutUrl}>Conhecer a HMATIAS <strong>Sobre nós ↗</strong></a>
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+</BaseLayout>
+<style>
+.credibility-hero { padding:clamp(70px,9vw,118px) var(--hm-gutter); color:#fff; background:var(--hm-navy); }
+.credibility-hero h1 { margin:22px 0 0; font-size:clamp(44px,6.2vw,82px); line-height:1.01; font-weight:520; letter-spacing:-.065em; }
+.credibility-hero h1 em { color:#b9d8ed; font-family:var(--hm-serif); font-weight:400; }
+.credibility-hero > p:last-of-type { max-width:670px; margin:27px 0 0; color:#dceafa; font-size:14px; line-height:1.85; }
+.credibility-identity { display:grid; grid-template-columns:.75fr 1.25fr; gap:clamp(35px,7vw,95px); background:var(--hm-paper); }
+.credibility-heading h2,.credibility-limits h2,.credibility-contact h2 { margin:22px 0 0; font-size:clamp(35px,4.4vw,58px); line-height:1.08; font-weight:520; letter-spacing:-.06em; }
+.credibility-heading h2 em,.credibility-limits h2 em,.credibility-contact h2 em { color:var(--hm-blue); font-family:var(--hm-serif); font-weight:400; }
+.identity-card { padding:30px; background:var(--hm-light); border:1px solid var(--hm-line); }
+.identity-label { color:var(--hm-blue); font-size:9px; font-weight:700; letter-spacing:.15em; }
+.identity-card h3 { margin:17px 0 14px; font-size:22px; line-height:1.35; font-weight:600; letter-spacing:-.035em; }
+.identity-certifications { display:grid; gap:5px; margin:0 0 22px; padding:12px 14px; border-left:2px solid var(--hm-blue); background:var(--hm-paper); }
+.identity-certifications p { margin:0; color:var(--hm-muted); font-size:10px; line-height:1.65; }
+.identity-certifications strong { color:var(--hm-ink); font-weight:650; }
+.identity-card dl { margin:0; border-top:1px solid var(--hm-line); }
+.identity-card dl div { display:grid; grid-template-columns:minmax(120px,.7fr) minmax(0,1.3fr); gap:20px; padding:13px 0; border-bottom:1px solid var(--hm-line); font-size:11px; }
+.identity-card dt { color:var(--hm-muted); }
+.identity-card dd { margin:0; text-align:right; font-weight:600; overflow-wrap:anywhere; }
+.identity-card dd a { text-decoration:underline; text-decoration-color:#91bfe5; text-underline-offset:3px; }
+
+.credibility-method { display:grid; grid-template-columns:.75fr 1.25fr; gap:clamp(35px,7vw,95px); background:var(--hm-light); }
+.method-list { margin:0; padding:0; list-style:none; border-top:1px solid var(--hm-line); }
+.method-list li { display:grid; grid-template-columns:40px 1fr; gap:18px; padding:23px 0; border-bottom:1px solid var(--hm-line); }
+.method-list li > span { color:var(--hm-blue); font-family:var(--hm-serif); font-size:19px; }
+.method-list h3 { margin:0 0 8px; font-size:14px; }
+.method-list p { margin:0; color:var(--hm-muted); font-size:12px; line-height:1.8; }
+.credibility-limits { display:grid; grid-template-columns:.9fr 1.1fr; gap:clamp(35px,7vw,95px); align-items:center; background:var(--hm-paper); }
+.credibility-limits-text { width:100%; max-width:650px; justify-self:end; align-self:center; }
+.credibility-limits-text p { margin:0 0 17px; color:var(--hm-muted); font-size:13px; line-height:1.9; }
+.credibility-limits-text p:last-child { margin-bottom:0; }
+.credibility-contact { display:grid; grid-template-columns:.9fr 1.1fr; gap:clamp(35px,7vw,95px); background:var(--hm-sky-soft); }
+.credibility-contact > div:first-child > p:last-child { max-width:420px; color:var(--hm-muted); font-size:12px; line-height:1.8; }
+.credibility-contact-links { border-top:1px solid #b9d8ed; }
+.credibility-contact-links > a { display:flex; justify-content:space-between; gap:20px; padding:18px 0; border-bottom:1px solid #b9d8ed; font-size:11px; }
+.credibility-contact-links strong { font-weight:650; text-align:right; overflow-wrap:anywhere; }
+.credibility-contact-links > a:hover { color:var(--hm-blue); }
+
+@media (max-width:520px) {
+  .identity-card { padding:22px 18px; }
+
+  .identity-card dl div { grid-template-columns:1fr; gap:5px; }
+  .identity-card dd { text-align:left; }
+  .credibility-contact-links > a { flex-direction:column; gap:7px; }
+  .credibility-contact-links strong { text-align:left; }
+}
+
+.credibility-qualification{display:grid;gap:28px;background:var(--hm-light)}
+.credibility-qualification-intro{max-width:780px}
+.credibility-qualification-intro h2{max-width:760px;margin:15px 0 16px;color:var(--hm-ink);font-size:clamp(30px,4vw,48px);line-height:1.12;font-weight:520;letter-spacing:-.05em}
+.credibility-qualification-intro>p:last-child{max-width:720px;margin:0;color:var(--hm-muted);font-size:13px;line-height:1.85}
+.credibility-qualification-process{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.credibility-qualification-process article{min-width:0;padding:20px;border:1px solid var(--hm-line);background:var(--hm-paper)}
+.credibility-qualification-process article>span{display:block;margin-bottom:20px;color:var(--hm-blue);font:700 10px var(--hm-mono)}
+.credibility-qualification-process h3{margin:0 0 9px;color:var(--hm-ink);font-size:14px;line-height:1.35}
+.credibility-qualification-process p{margin:0;color:var(--hm-muted);font-size:11px;line-height:1.75}
+.credibility-qualification-foot{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:24px;padding:20px 22px;border-left:3px solid var(--hm-gold);background:var(--hm-paper)}
+.credibility-qualification-foot>p{max-width:690px;margin:0;color:var(--hm-muted);font-size:11px;line-height:1.8}
+.credibility-qualification-links{display:flex;flex-direction:column;align-items:flex-start;gap:10px;min-width:225px}
+.credibility-qualification-links a{color:var(--hm-blue);font-size:11px;font-weight:650;text-decoration:underline;text-decoration-color:#a8c6dd;text-underline-offset:4px}
+.credibility-qualification-links .credibility-qualification-primary{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;background:var(--hm-navy);color:#fff;text-decoration:none}
+.credibility-qualification-links .credibility-qualification-primary:hover{background:var(--hm-blue)}
+@media(max-width:900px){.credibility-qualification-process{grid-template-columns:repeat(2,minmax(0,1fr))}.credibility-qualification-foot{grid-template-columns:1fr}}
+@media(max-width:520px){.credibility-qualification-process{grid-template-columns:1fr}.credibility-qualification-process article{padding:17px}.credibility-qualification-process article>span{margin-bottom:12px}.credibility-qualification-links{min-width:0;width:100%}.credibility-qualification-links .credibility-qualification-primary{width:100%}}
+@media(max-width:760px){
+  .credibility-identity,.credibility-method,.credibility-limits,.credibility-contact{grid-template-columns:minmax(0,1fr);gap:32px}
+  .credibility-identity>*,.credibility-method>*,.credibility-limits>*,.credibility-contact>*{min-width:0}
+  .credibility-limits-text{justify-self:stretch}
+}
+
+.credibility-hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:22px;margin-top:28px}
+.credibility-hero-actions>a{color:#fff;font-size:12px;text-decoration:underline;text-decoration-color:#7896b2;text-underline-offset:5px}
+.credibility-hero-actions .credibility-action-primary{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:46px;padding:0 18px;color:var(--hm-navy);background:#fff;font-weight:700;text-decoration:none}
+.credibility-hero-actions .credibility-action-primary:hover{color:#fff;background:var(--hm-blue)}
+.credibility-proof-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:0 var(--hm-gutter);background:#fff;border-bottom:1px solid var(--hm-line)}
+.credibility-proof-strip article{min-width:0;padding:25px 22px;border-right:1px solid var(--hm-line)}
+.credibility-proof-strip article:first-child{padding-left:0}
+.credibility-proof-strip article:last-child{border-right:0}
+.credibility-proof-strip article>span{display:block;margin-bottom:10px;color:var(--hm-blue);font:700 9px var(--hm-mono);letter-spacing:.12em}
+.credibility-proof-strip strong{display:block;color:var(--hm-ink);font-size:13px;line-height:1.4}
+.credibility-proof-strip p{margin:7px 0 0;color:var(--hm-muted);font-size:10px;line-height:1.65}
+.credibility-scope{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(32px,6vw,78px);background:var(--hm-paper)}
+.credibility-scope-intro h2{margin:15px 0 14px;font-size:clamp(30px,4vw,48px);line-height:1.12;font-weight:520;letter-spacing:-.05em}
+.credibility-scope-intro>p:last-child{margin:0;color:var(--hm-muted);font-size:12px;line-height:1.85}
+.credibility-scope-grid{border-top:1px solid var(--hm-line)}
+.credibility-scope-card{display:grid;grid-template-columns:34px minmax(0,1fr) 20px;gap:14px;align-items:start;padding:20px 0;border-bottom:1px solid var(--hm-line);color:var(--hm-ink);text-decoration:none}
+.credibility-scope-card>span{color:var(--hm-blue);font:700 10px var(--hm-mono)}
+.credibility-scope-card h3{margin:0 0 5px;font-size:14px}
+.credibility-scope-card p{margin:0;color:var(--hm-muted);font-size:11px;line-height:1.7}
+.credibility-scope-card>b{color:var(--hm-blue);font-size:15px}
+.credibility-scope-card:hover h3{color:var(--hm-blue)}
+@media(max-width:900px){.credibility-proof-strip{grid-template-columns:repeat(2,minmax(0,1fr))}.credibility-proof-strip article:nth-child(2){border-right:0}.credibility-proof-strip article:nth-child(3){padding-left:0}.credibility-scope{grid-template-columns:1fr}}
+@media(max-width:520px){.credibility-proof-strip{grid-template-columns:1fr;padding-inline:var(--hm-gutter)}.credibility-proof-strip article,.credibility-proof-strip article:first-child,.credibility-proof-strip article:nth-child(3){padding:17px 0;border-right:0;border-bottom:1px solid var(--hm-line)}.credibility-proof-strip article:last-child{border-bottom:0}.credibility-hero-actions{align-items:flex-start;flex-direction:column;gap:16px}}
+
+.credibility-principle-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-content:start}
+.credibility-principle{min-width:0;padding:clamp(20px,2.6vw,30px);border:1px solid var(--hm-line);background:var(--hm-paper)}
+.credibility-principle>span{display:block;margin-bottom:22px;color:var(--hm-blue);font:700 10px var(--hm-mono)}
+.credibility-principle h3{margin:0 0 9px;color:var(--hm-ink);font-size:14px;line-height:1.4}
+.credibility-principle p{margin:0;color:var(--hm-muted);font-size:11px;line-height:1.8}
+@media(max-width:520px){.credibility-principle-grid{grid-template-columns:1fr}.credibility-principle{padding:19px}.credibility-principle>span{margin-bottom:13px}}
+</style>

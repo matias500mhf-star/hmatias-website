@@ -1,0 +1,218 @@
+---
+import { Picture } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import { company, services, getContactHref } from "../../data/site";
+import projectPhoto from "../../../../../images/catalogue/pavilhoes-rurais-concluidos.webp";
+const contactHref = getContactHref(false, Astro.site?.hostname);
+---
+<BaseLayout
+  title="Sobre a HMATIAS | Empresa Angolana de Serviços e Procurement"
+  description="Conheça a HMATIAS, empresa angolana desde 2023. Construção e remodelação, facilities e manutenção, supply e procurement e serviços empresariais."
+>
+  <div class="preview-bar"><span><i aria-hidden="true"></i> SOBRE A HMATIAS</span><span>PERFIL INSTITUCIONAL · ANGOLA</span></div>
+  <SiteHeader />
+  <main class="about-page">
+    <section class="about-hero" aria-labelledby="about-heading">
+      <div class="about-hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> EMPRESA ANGOLANA · DESDE 2023</p>
+        <h1 id="about-heading">Ligamos capacidades.<br /><em>Concretizamos necessidades.</em></h1>
+        <p class="about-lead">A HMATIAS é uma empresa angolana de prestação de serviços que integra construção e remodelação, facilities e manutenção, supply e procurement e apoio empresarial. Trabalhamos a partir de necessidades concretas, com âmbito definido e condições confirmadas antes de cada compromisso.</p>
+        <div class="about-hero-actions">
+          <a class="about-button about-button-primary" href="/#servicos">Explorar áreas de negócio <span aria-hidden="true">↗</span></a>
+          <a class="about-text-link" href={contactHref}>Falar com a HMATIAS <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <aside class="about-hero-facts" aria-label="Factos institucionais">
+        <div><span>INÍCIO DE ACTIVIDADE</span><strong>2023</strong></div>
+        <div><span>ÁREAS DE NEGÓCIO</span><strong>04</strong></div>
+        <div><span>BASE OPERACIONAL</span><strong>Viana · Luanda</strong></div>
+        <p>Angola · Atendimento em português e inglês</p>
+      </aside>
+    </section>
+
+    <section class="about-story section-pad" aria-labelledby="about-story-heading">
+      <div class="about-section-intro">
+        <p class="section-kicker">01 / QUEM SOMOS</p>
+        <h2 id="about-story-heading">Uma estrutura empresarial orientada para necessidades reais.</h2>
+      </div>
+      <div class="about-story-content">
+        <div class="about-story-copy">
+          <p class="about-story-lead">A HMATIAS nasceu em Angola com uma proposta prática: aproximar organizações das soluções de que precisam para construir, manter, equipar e organizar as suas operações.</p>
+          <p>Em vez de tratar cada necessidade como um pedido isolado, articulamos diferentes áreas de serviço num modelo de trabalho que começa pela compreensão do requisito e termina no acompanhamento do que foi acordado.</p>
+          <p>A nossa base está em Viana, Luanda. Recebemos solicitações de diferentes províncias e de interlocutores internacionais interessados em projectos e fornecimentos em Angola. A capacidade de mobilização, os recursos, a logística e as condições são avaliados caso a caso.</p>
+          <a class="about-inline-link" href="/brochura-institucional/">Consultar a brochura institucional <span aria-hidden="true">↗</span></a>
+        </div>
+        <figure class="about-story-visual">
+          <Picture src={projectPhoto} alt="Registo fotográfico de pavilhões com cobertura metálica no arquivo visual de trabalhos HMATIAS" widths={[480,720,960,1200]} sizes="(max-width:900px) 100vw, 48vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={90} loading="lazy" decoding="async" />
+          <figcaption><span>ARQUIVO VISUAL HMATIAS</span><span>Construção · Estruturas e coberturas</span></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="about-purpose section-pad" aria-labelledby="about-purpose-heading">
+      <div class="about-section-intro">
+        <p class="section-kicker">02 / PROPÓSITO E IDENTIDADE</p>
+        <h2 id="about-purpose-heading">O que orienta a nossa actividade.</h2>
+        <p class="about-section-note">Uma identidade empresarial construída sobre responsabilidade, clareza e capacidade de resposta.</p>
+      </div>
+      <div class="about-purpose-grid">
+        <article class="about-purpose-card about-purpose-dark hm-scroll-reveal">
+          <span>MISSÃO</span>
+          <h3>Transformar necessidades empresariais em soluções executáveis.</h3>
+          <p>Articular serviços e fornecimentos com âmbito definido, comunicação responsável e acompanhamento do trabalho acordado.</p>
+        </article>
+        <article class="about-purpose-card hm-scroll-reveal">
+          <span>VISÃO</span>
+          <h3>Consolidar uma empresa angolana de referência.</h3>
+          <p>Desenvolver uma estrutura reconhecida pela organização, rigor técnico e responsabilidade nas relações comerciais e operacionais.</p>
+        </article>
+        <article class="about-purpose-card about-values-card hm-scroll-reveal">
+          <span>PRINCÍPIOS DE ACTUAÇÃO</span>
+          <ul>
+            <li><strong>Transparência</strong><p>Informação, limites e condições apresentados sem ambiguidades.</p></li>
+            <li><strong>Responsabilidade</strong><p>Compromissos proporcionais aos recursos e ao âmbito confirmado.</p></li>
+            <li><strong>Rigor</strong><p>Requisitos, documentos e entregáveis verificados antes da execução.</p></li>
+            <li><strong>Confidencialidade</strong><p>Tratamento cuidadoso da informação recebida no âmbito dos pedidos.</p></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="about-areas section-pad" aria-labelledby="about-areas-heading">
+      <div class="about-section-intro">
+        <p class="section-kicker">03 / ÁREAS DE NEGÓCIO</p>
+        <h2 id="about-areas-heading">Quatro áreas. Uma abordagem integrada.</h2>
+        <p class="about-section-note">Cada área tem um âmbito próprio. Quando o pedido exige competências complementares, avaliamos a articulação necessária antes de apresentar uma proposta.</p>
+      </div>
+      <div class="about-service-grid">
+        {services.map((service) => (
+          <a class="about-service-card hm-scroll-reveal" href={service.href}>
+            <span class="about-service-number">{service.number}</span>
+            <h3>{service.title}</h3>
+            <p>{service.description}</p>
+            <span class="about-service-link">Conhecer a área <span aria-hidden="true">↗</span></span>
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <section class="about-process section-pad" aria-labelledby="about-process-heading">
+      <div class="about-section-intro">
+        <p class="section-kicker">04 / MÉTODO DE TRABALHO</p>
+        <h2 id="about-process-heading">Do primeiro contacto à entrega acompanhada.</h2>
+      </div>
+      <div class="about-process-list hm-scroll-reveal">
+        <article><span>01</span><div><h3>Compreender</h3><p>Recolhemos a necessidade, localização, quantidades, especificações e prazo pretendido.</p></div></article>
+        <article><span>02</span><div><h3>Enquadrar</h3><p>Avaliamos o âmbito, os requisitos, os recursos, as dependências e os limites da intervenção.</p></div></article>
+        <article><span>03</span><div><h3>Propor</h3><p>Apresentamos preço, prazo, condições comerciais, logística e entregáveis para apreciação.</p></div></article>
+        <article><span>04</span><div><h3>Executar e acompanhar</h3><p>Após aceitação, avançamos segundo as condições acordadas e acompanhamos a entrega.</p></div></article>
+      </div>
+    </section>
+
+    <section class="about-profile section-pad" aria-labelledby="about-profile-heading">
+      <div>
+        <p class="section-kicker">05 / IDENTIDADE EMPRESARIAL</p>
+        <h2 id="about-profile-heading">Uma empresa identificada e contactável.</h2>
+        <p>Os dados legais e os canais institucionais da HMATIAS estão disponíveis para consulta e processos de avaliação empresarial.</p>
+        <a class="about-button about-button-light" href="/credibilidade/">Consultar credibilidade e qualificação <span aria-hidden="true">↗</span></a>
+      </div>
+      <dl class="about-profile-data">
+        <div><dt>Denominação social</dt><dd>{company.legalName}</dd></div>
+        <div><dt>Constituição</dt><dd>12 de Julho de 2023</dd></div>
+        <div><dt>NIF</dt><dd>{company.taxNumber}</dd></div>
+        <div><dt>Registo Comercial</dt><dd>{company.commercialRegistration}</dd></div>
+        <div><dt>Sede</dt><dd>{company.address}</dd></div>
+        <div><dt>Contacto institucional</dt><dd><a href={"mailto:"+company.institutionalEmail}>{company.institutionalEmail}</a></dd></div>
+      </dl>
+    </section>
+
+    <section class="about-contact section-pad" aria-labelledby="about-contact-heading">
+      <div><p class="section-kicker">VAMOS CONVERSAR</p><h2 id="about-contact-heading">Tem um projecto ou uma necessidade empresarial?</h2><p>Partilhe os requisitos essenciais. A nossa equipa fará o enquadramento inicial e indicará os próximos passos.</p></div>
+      <div class="about-contact-actions">
+        <a class="about-button about-button-primary" href={contactHref}>Enviar pedido <span aria-hidden="true">↗</span></a>
+        <a href="/catalogo-obras/">Consultar arquivo de trabalhos</a>
+        <a href="/credibilidade/">Ver informação institucional</a>
+      </div>
+    </section>
+  </main>
+  <SiteFooter />
+  <div class="preview-disclaimer">Protótipo tecnológico independente. Não substitui nem modifica o website oficial da HMATIAS.</div>
+</BaseLayout>
+<style>
+.about-page{background:var(--hm-paper)}
+.about-hero{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(245px,.55fr);gap:clamp(32px,6vw,90px);align-items:end;padding:clamp(70px,9vw,122px) var(--hm-gutter) clamp(58px,7vw,88px);color:#fff;background:var(--hm-navy)}
+.about-hero-copy{max-width:900px}
+.about-hero h1{margin:23px 0 0;font-size:clamp(43px,6.4vw,82px);line-height:1.02;font-weight:520;letter-spacing:-.065em}
+.about-hero h1 em{color:#b9d8ed;font-family:var(--hm-serif);font-weight:400}
+.about-lead{max-width:760px;margin:26px 0 0;color:#e1ebf5;font-size:15px;line-height:1.9}
+.about-hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:24px;margin-top:30px}
+.about-button{display:inline-flex;align-items:center;justify-content:center;gap:18px;min-height:48px;padding:0 19px;font-size:12px;font-weight:700;text-decoration:none;transition:background .2s ease,color .2s ease}
+.about-button-primary{color:var(--hm-navy);background:#fff}
+.about-button-primary:hover{color:#fff;background:var(--hm-blue)}
+.about-text-link{color:#fff;font-size:12px;text-decoration:underline;text-decoration-color:#7896b2;text-underline-offset:5px}
+.about-hero-facts{border-left:1px solid #55718d;padding-left:clamp(22px,3vw,38px)}
+.about-hero-facts>div{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:15px 0;border-bottom:1px solid #405c78}
+.about-hero-facts>div:first-child{border-top:1px solid #405c78}
+.about-hero-facts span{color:#b9cddd;font-size:9px;letter-spacing:.12em}
+.about-hero-facts strong{color:#fff;font-size:18px;font-weight:550;text-align:right}
+.about-hero-facts>p{margin:18px 0 0;color:#b9cddd;font-size:10px;line-height:1.7}
+.about-section-intro{max-width:780px}
+.about-section-intro h2,.about-profile h2,.about-contact h2{max-width:780px;margin:15px 0 0;font-size:clamp(32px,4.5vw,56px);line-height:1.1;font-weight:520;letter-spacing:-.055em}
+.about-section-note{max-width:680px;margin:16px 0 0;color:var(--hm-muted);font-size:13px;line-height:1.85}
+.about-story{background:var(--hm-paper)}
+.about-story-content{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(32px,6vw,82px);align-items:center;margin-top:40px}
+.about-story-copy p{margin:0 0 17px;color:var(--hm-muted);font-size:13px;line-height:1.95}
+.about-story-copy .about-story-lead{color:var(--hm-ink);font-size:19px;line-height:1.65;font-weight:520}
+.about-inline-link{display:inline-flex;gap:10px;margin-top:8px;color:var(--hm-blue);font-size:12px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.about-story-visual{margin:0;min-width:0}
+.about-story-visual img{display:block;width:100%;height:auto;max-height:470px;object-fit:cover}
+.about-story-visual figcaption{display:flex;justify-content:space-between;gap:12px;margin-top:10px;color:var(--hm-muted);font-size:9px;letter-spacing:.05em}
+.about-purpose{display:grid;grid-template-columns:minmax(220px,.65fr) minmax(0,1.35fr);gap:clamp(32px,6vw,80px);background:var(--hm-light)}
+.about-purpose-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.about-purpose-card{padding:clamp(22px,3vw,34px);border:1px solid var(--hm-line);background:var(--hm-paper)}
+.about-purpose-card>span{color:var(--hm-blue);font-size:9px;font-weight:750;letter-spacing:.15em}
+.about-purpose-card h3{margin:22px 0 12px;font-family:var(--hm-serif);font-size:clamp(22px,2.6vw,31px);line-height:1.25;font-weight:400}
+.about-purpose-card>p{margin:0;color:var(--hm-muted);font-size:12px;line-height:1.85}
+.about-purpose-dark{color:#fff;background:var(--hm-navy);border-color:var(--hm-navy)}
+.about-purpose-dark>span{color:#9ecff2}
+.about-purpose-dark h3{color:#fff}
+.about-purpose-dark>p{color:#d5e2ef}
+.about-values-card{grid-column:1/-1}
+.about-values-card ul{margin:17px 0 0;padding:0;list-style:none}
+.about-values-card li{display:grid;grid-template-columns:minmax(125px,.45fr) minmax(0,1.55fr);gap:18px;padding:12px 0;border-top:1px solid var(--hm-line)}
+.about-values-card li strong{font-size:12px}
+.about-values-card li p{margin:0;color:var(--hm-muted);font-size:11px;line-height:1.7}
+.about-areas{background:var(--hm-paper)}
+.about-service-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:38px}
+.about-service-card{display:flex;flex-direction:column;min-height:255px;padding:22px;border:1px solid var(--hm-line);background:#fff;color:var(--hm-ink);text-decoration:none;transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.about-service-card:hover{transform:translateY(-3px);border-color:#91b8d4;box-shadow:0 16px 36px #082d4d12}
+.about-service-number{color:var(--hm-blue);font:700 10px var(--hm-mono)}
+.about-service-card h3{margin:25px 0 12px;font-size:16px;line-height:1.35}
+.about-service-card>p{margin:0;color:var(--hm-muted);font-size:11px;line-height:1.75}
+.about-service-link{display:flex;justify-content:space-between;gap:8px;margin-top:auto;padding-top:22px;color:var(--hm-blue);font-size:10px;font-weight:700}
+.about-process{display:grid;grid-template-columns:minmax(230px,.7fr) minmax(0,1.3fr);gap:clamp(32px,6vw,80px);background:var(--hm-light)}
+.about-process-list{border-top:1px solid var(--hm-line)}
+.about-process-list article{display:grid;grid-template-columns:48px 1fr;gap:20px;padding:21px 0;border-bottom:1px solid var(--hm-line)}
+.about-process-list article>span{color:var(--hm-blue);font:700 11px var(--hm-mono)}
+.about-process-list h3{margin:0 0 7px;font-size:14px}
+.about-process-list p{margin:0;color:var(--hm-muted);font-size:12px;line-height:1.8}
+.about-profile .section-kicker{color:#f0d18a}.about-profile{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,6vw,85px);align-items:start;color:#fff;background:var(--hm-navy)}
+.about-profile h2{margin-top:18px}
+.about-profile>div:first-child>p:not(.section-kicker){max-width:430px;margin:18px 0 25px;color:#d7e4ef;font-size:12px;line-height:1.85}
+.about-button-light{color:var(--hm-navy);background:#fff}
+.about-button-light:hover{color:#fff;background:var(--hm-blue)}
+.about-profile-data{margin:0;border-top:1px solid #526c86}
+.about-profile-data>div{display:grid;grid-template-columns:minmax(130px,.65fr) minmax(0,1.35fr);gap:20px;padding:14px 0;border-bottom:1px solid #526c86}
+.about-profile-data dt{color:#b9cddd;font-size:11px}
+.about-profile-data dd{margin:0;color:#fff;font-size:11px;line-height:1.7;font-weight:600;overflow-wrap:anywhere}
+.about-profile-data a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+.about-contact{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center;background:var(--hm-sky-soft)}
+.about-contact>div:first-child>p:last-child{max-width:650px;margin:16px 0 0;color:var(--hm-muted);font-size:13px;line-height:1.8}
+.about-contact-actions{display:flex;flex-direction:column;align-items:flex-start;gap:13px}
+.about-contact-actions>a:not(.about-button){color:var(--hm-blue);font-size:11px;font-weight:650;text-decoration:underline;text-underline-offset:4px}
+@media(max-width:1000px){.about-service-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.about-purpose{grid-template-columns:1fr}.about-process{grid-template-columns:1fr}}
+@media(max-width:760px){.about-hero{grid-template-columns:1fr;padding-block:52px 44px;gap:34px}.about-hero h1{font-size:clamp(38px,9.5vw,52px)}.about-lead{font-size:13px;line-height:1.8}.about-hero-facts{padding-left:0;border-left:0}.about-story-content{grid-template-columns:1fr;margin-top:25px;gap:24px}.about-story-copy .about-story-lead{font-size:17px}.about-purpose-grid{grid-template-columns:1fr}.about-values-card{grid-column:auto}.about-service-grid{grid-template-columns:1fr 1fr}.about-service-card{min-height:225px;padding:17px}.about-contact{grid-template-columns:1fr}.about-contact-actions{width:100%}.about-contact-actions .about-button{width:100%}.about-profile{grid-template-columns:1fr}.about-profile-data>div{grid-template-columns:1fr;gap:5px}.about-section-intro h2,.about-profile h2,.about-contact h2{font-size:clamp(30px,8vw,42px)}.about-page .section-pad{padding-block:44px}}
+@media(max-width:430px){.about-service-grid{grid-template-columns:1fr}.about-service-card{min-height:0}.about-hero-actions{align-items:flex-start;flex-direction:column;gap:17px}.about-story-visual figcaption{flex-direction:column;gap:4px}}
+</style>

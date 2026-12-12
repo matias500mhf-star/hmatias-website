@@ -1,4 +1,4 @@
-# Pesquisa ChatGPT: páginas públicas permitidas; áreas operacionais privadas excluídas.
+# Public HMATIAS pages are discoverable; operational routes remain excluded.
 User-agent: OAI-SearchBot
 Allow: /
 Disallow: /admin/
@@ -11,9 +11,17 @@ Disallow: /source-ao/website-leads.html
 Disallow: /source-ao/supplier-discovery.html
 Disallow: /source-ao/backend/
 Disallow: /source-ao/docs/
+Disallow: /source-ao/ops/
+Disallow: /source-ao/review/
+Disallow: /source-ao/requests/
+Disallow: /source-ao/confirm/
+Disallow: /source-ao/track/
 
-# Conteúdo público igualmente acessível ao Bing e Google pelo grupo genérico.
-# HMATIAS Website Robots.txt
+# Do not allow GPTBot to crawl the website for model training.
+User-agent: GPTBot
+Disallow: /
+
+# Google, Bing and other general search crawlers.
 User-agent: *
 Allow: /
 Disallow: /admin/
@@ -26,6 +34,11 @@ Disallow: /source-ao/website-leads.html
 Disallow: /source-ao/supplier-discovery.html
 Disallow: /source-ao/backend/
 Disallow: /source-ao/docs/
+Disallow: /source-ao/ops/
+Disallow: /source-ao/review/
+Disallow: /source-ao/requests/
+Disallow: /source-ao/confirm/
+Disallow: /source-ao/track/
 
 # Sitemap
 Sitemap: https://comercialhmatiasps.com/sitemap.xml

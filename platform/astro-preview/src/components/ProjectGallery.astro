@@ -1,0 +1,95 @@
+---
+import { Picture } from "astro:assets";
+import { projects } from "../data/projects";
+import { company } from "../data/site";
+
+const isEnglish = Astro.url.pathname.startsWith("/en/");
+const catalogueUrl = isEnglish ? "/en/works-catalogue/" : company.worksCatalogueUrl;
+const englishCaptions = [
+  {
+    category: "METAL STRUCTURES",
+    title: "Metal structure and supporting masonry",
+    description: "Metal structure, sheet roof covering and supporting masonry visible during an execution stage.",
+    alt: "Metal structure with sheet roof covering and supporting masonry"
+  },
+  {
+    category: "INFRASTRUCTURE",
+    title: "Earthmoving and site preparation",
+    description: "Earthmoving equipment on natural ground, with excavated and levelled material visible.",
+    alt: "Earthmoving equipment on natural ground"
+  },
+  {
+    category: "ROOFING · MAINTENANCE",
+    title: "Profiled roofing sheets",
+    description: "New profiled sheets positioned beside existing sheets on a roof under intervention.",
+    alt: "New profiled roofing sheets beside existing sheets"
+  },
+  {
+    category: "COVERED STRUCTURES",
+    title: "Pavilions with metal roofing",
+    description: "Two elongated pavilions with metal roofing and partially open sides.",
+    alt: "Two elongated pavilions with metal roofing and partially open sides"
+  },
+  {
+    category: "MASONRY AND STRUCTURE",
+    title: "Masonry, openings and structural elements",
+    description: "Masonry walls with openings and visible concrete structural elements during construction.",
+    alt: "Masonry wall with openings and visible concrete structural elements"
+  },
+  {
+    category: "CONCRETE STRUCTURES",
+    title: "Compartmented concrete structure",
+    description: "A compartmented concrete structure shown during the construction phase.",
+    alt: "Compartmented concrete structure with internal divisions"
+  }
+];
+---
+
+<section class="portfolio section-pad" id={isEnglish ? "projects" : "projetos"} aria-labelledby="homepage-work-heading">
+  <div class="portfolio-top">
+    <div>
+      <div class="section-kicker">{isEnglish ? "02 / VISUAL REFERENCES" : "02 / REFERÊNCIAS VISUAIS"}</div>
+      <h2 id="homepage-work-heading">
+        {isEnglish ? <>Construction in detail<br /><em>visible elements and stages.</em></> : <>Construção em detalhe<br /><em>elementos e fases visíveis.</em></>}
+      </h2>
+    </div>
+    <p>{isEnglish
+      ? "These photographs show construction elements and execution stages. Captions describe only what is visible."
+      : "Estas fotografias mostram elementos construtivos e fases de execução. As legendas descrevem o que é visível."}</p>
+  </div>
+
+  <div class="project-grid">
+    {projects.map((project, index) => (
+      <article class="project-card">
+        <figure class="project-photo">
+          <Picture
+            src={project.image}
+            alt={isEnglish ? englishCaptions[index].alt : project.alt}
+            widths={[480, 720, 960, 1120]}
+            sizes="(max-width: 650px) 100vw, 50vw"
+            formats={["avif", "webp"]} fallbackFormat="jpg"
+            quality={88} decoding="async" loading="lazy" />
+        </figure>
+        <div class="project-caption">
+          <span>{isEnglish ? englishCaptions[index].category : project.category}</span>
+          <h3>{isEnglish ? englishCaptions[index].title : project.title}</h3>
+          <p>{isEnglish ? englishCaptions[index].description : project.description}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+
+  <div class="portfolio-note">
+    <span>{isEnglish ? "VISUAL REFERENCES · VISIBLE ELEMENTS" : "REFERÊNCIAS VISUAIS · ELEMENTOS VISÍVEIS"}</span>
+    <span>HMATIAS · ANGOLA</span>
+  </div>
+  <div class="portfolio-catalogue-link">
+    <a data-analytics-event="catalogue_open" data-analytics-catalogue="works" href={catalogueUrl}>
+      {isEnglish ? "View construction and materials references" : "Ver referências de construção e materiais"} <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+  <style>
+    .portfolio-catalogue-link { display:flex; justify-content:flex-end; margin-top:24px; }
+    .portfolio-catalogue-link a { display:inline-flex; align-items:center; gap:18px; padding-bottom:9px; color:var(--hm-blue); border-bottom:1px solid var(--hm-blue); font-size:11px; font-weight:700; }
+  </style>
+</section>
