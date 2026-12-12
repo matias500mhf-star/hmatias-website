@@ -212,13 +212,6 @@ function supplierCountry(location=''){
   return 'AO';
 }
 
-function supplierCountry(location=''){
-  const text=String(location).toLowerCase();
-  if(/namibia/.test(text))return 'NA';
-  if(/south\\s+africa|africa do sul/.test(text))return 'ZA';
-  return 'AO';
-}
-
 export async function migrateLegacySupplierContacts(request,env){
   if(!isAdmin(request,env))return fail(env,401,'unauthorized','Admin authorization required.');
   if(!env.PII_ENCRYPTION_KEY)return fail(env,503,'privacy_key_unavailable','Secure supplier storage is not configured.');
