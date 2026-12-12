@@ -52,4 +52,4 @@ During execution, check alignment, overlaps, fasteners, flashings and integratio
 
 The portfolio documents a localised replacement of roof sheets, with mechanical fastening and integration with the existing roof. It does not support claims about the area, duration, contract value, client or exact location. HMATIAS keeps such details unpublished where they are not authorised or documented.
 
-**Transparency note:** the photograph belongs to the intervention record in the HMATIAS portfolio; this article adds no contract data and does not identify the client.
+**Transparency note:** the cover photograph is illustrative, credited to Mugabi Owen/Unsplash, and does not depict the intervention or form part of HMATIAS' visual record. The intervention record referenced in this article is separate from the image; no contract data or client identity is added.
