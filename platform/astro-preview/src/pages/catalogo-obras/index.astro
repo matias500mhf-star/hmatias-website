@@ -3,7 +3,10 @@ import { Image, Picture } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
-import { company, getContactHref } from "../../data/site";
+import { getContactHref, isPublicProductionBuild } from "../../data/site";
+
+const contactHref = getContactHref(false, Astro.site?.hostname);
+const isProductionBuild = isPublicProductionBuild(Astro.site?.hostname);
 import roofMaintenance from "../../../../../images/catalogue/cobertura-metalica-substituicao.webp";
 import metalHall from "../../../../../images/catalogue/galpao-estrutura-metalica.webp";
 import ruralPavilions from "../../../../../images/catalogue/pavilhoes-rurais-concluidos.webp";
@@ -122,7 +125,7 @@ const contactHref = getContactHref(false, siteHostname);
     </section>
     <section class="works-catalogue-cta" aria-labelledby="pages-catalogo-obras-index-section-3-heading">
       <div><p class="section-kicker">TEM UMA OBRA OU INTERVENÇÃO?</p><h2 id="pages-catalogo-obras-index-section-3-heading">Apresente o seu projeto<br /><em>à HMATIAS.</em></h2><p>Envie localização, fotografias, medidas aproximadas e uma descrição breve para estruturarmos o próximo passo.</p></div>
-      <a class="button button-light" href={contactHref} target={contactTarget} rel={contactRel}>{isProductionBuild ? "Solicitar avaliação" : "Enviar pedido por e-mail"} <span aria-hidden="true">↗</span></a>
+      <a class="button button-light" href={contactHref}>{isProductionBuild ? "Solicitar avaliação" : "Abrir formulário de contacto"} <span aria-hidden="true">↗</span></a>
     </section>
   </main>
   <SiteFooter />
