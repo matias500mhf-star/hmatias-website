@@ -3,6 +3,9 @@
  */
 (()=>{
   'use strict';
+  const hostname=location.hostname.toLowerCase();
+  const officialHosts=['comercialhmatiasps.com','www.comercialhmatiasps.com'];
+  if(location.protocol!=='https:'||!officialHosts.includes(hostname)||document.body?.classList.contains('site-preview'))return;
   const base='https://source-ao-api.matias500-mhf.workers.dev';
   const endpoint=base+'/api/website-leads';
   const en=(document.documentElement.lang||'').toLowerCase().startsWith('en');
