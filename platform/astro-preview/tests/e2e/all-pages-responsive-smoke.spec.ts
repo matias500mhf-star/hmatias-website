@@ -56,6 +56,7 @@ for (const route of generatedRoutes) {
         documentWidth: document.documentElement.scrollWidth,
         viewportWidth: document.documentElement.clientWidth,
         imagesWithoutAlt: [...document.images].filter((image) => !image.hasAttribute("alt")).map((image) => image.getAttribute("src") || "(source não identificada)"),
+        bodyText: document.body.innerText,
       }));
       if (!inspection.title) issues.push("título vazio em " + viewport.name);
       if (inspection.headingCount === 0) issues.push("sem H1 em " + viewport.name);
@@ -63,6 +64,35 @@ for (const route of generatedRoutes) {
       if (inspection.language !== expectedLanguage) issues.push("idioma " + inspection.language + ", esperado " + expectedLanguage);
       if (inspection.documentWidth > inspection.viewportWidth + 1) issues.push("overflow horizontal de " + (inspection.documentWidth - inspection.viewportWidth) + "px em " + viewport.name);
       if (inspection.imagesWithoutAlt.length) issues.push("imagens sem atributo alt em " + viewport.name + ": " + inspection.imagesWithoutAlt.join(", "));
+      if (route !== "/en/" && !route.startsWith("/en/")) {
+        const forbiddenPortuguese = [
+          /\\bactualiza[cç][aã]o\\b/i,
+          /\\bprojectos?\\b/i,
+          /\\bprotecção\\b/i,
+          /\\beléctrico\\b/i,
+          /\\belectricidade\\b/i,
+          /\\bfactura\\b/i,
+          /\\bdirectamente\\b/i,
+          /\\bdirecto\\b/i,
+          /\\bactividade\\b/i,
+          /\\bactuação\\b/i,
+          /\\bperspectiva\\b/i,
+          /\\bSeleccione\\b/i,
+          /\\bescopo\\b/i,
+          /\\bprocurement\\b/i,
+          /\\bsourcing\\b/i,
+          /\\bactual\\b/i,
+          /\\binteracções\\b/i,
+        ];
+        for (const pattern of forbiddenPortuguese) {
+          if (pattern.test(inspection.bodyText)) issues.push("termo a normalizar " + pattern + " em " + viewport.name);
+        }
+      }
+      if (route === "/") {
+        if (/A plataforma digital da HMATIAS está em actualização|Abrir Assistente HMATIAS|KARTA Identity Wallet|HMATIAS Clean/i.test(inspection.bodyText)) {
+          issues.push("conteúdo legado ou widget desatualizado na homepage em " + viewport.name);
+        }
+      }
     }
     if (routeReady) {
       await page.setViewportSize({ width: 1440, height: 1000 });
