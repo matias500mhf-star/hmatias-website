@@ -294,7 +294,7 @@ assert.match(supplyHtml, /Até 20 artigos por pedido/, "Portuguese Supply must d
 assert.doesNotMatch(supplyHtml, /supply-request-checklist|Reúna os dados antes de pedir cotação|data-checklist-item=/, "Portuguese Supply must not rely on the local-only checklist");
 assert.match(supplyHtml, /supplySearchInput/, "Supply page must provide product and reference search");
 assert.match(supplyHtml, /supplyCatalogData/, "Supply page must embed the public SOURCE AO catalogue index");
-const supplyIndexMatch = supplyHtml.match(/<script type="application\\/json" id="supplyCatalogData">([\\s\\S]*?)<\\/script>/);
+const supplyIndexMatch = supplyHtml.match(/<script type="application\/json" id="supplyCatalogData">([\s\S]*?)<\/script>/);
 assert.ok(supplyIndexMatch, "Portuguese Supply catalogue index must be valid embedded JSON");
 const supplyIndex = JSON.parse(supplyIndexMatch[1]);
 assert.equal(supplyIndex.length, 127, "Portuguese Supply must publish only the 127 specific catalogue references");
@@ -334,7 +334,7 @@ assert.doesNotMatch(englishSupplyHtml, /supply-request-checklist|Gather the deta
 assert.match(englishSupplyHtml, /HMATIAS does not advertise owned stock/i, "English Supply page must avoid implying owned stock");
 assert.match(englishSupplyHtml, /supplySearchInput/, "English Supply page must provide product and reference search");
 assert.match(englishSupplyHtml, /supplyCatalogData/, "English Supply page must embed the public SOURCE AO catalogue index");
-const englishSupplyIndexMatch = englishSupplyHtml.match(/<script type="application\\/json" id="supplyCatalogData">([\\s\\S]*?)<\\/script>/);
+const englishSupplyIndexMatch = englishSupplyHtml.match(/<script type="application\/json" id="supplyCatalogData">([\s\S]*?)<\/script>/);
 assert.ok(englishSupplyIndexMatch, "English Supply catalogue index must be valid embedded JSON");
 const englishSupplyIndex = JSON.parse(englishSupplyIndexMatch[1]);
 assert.equal(englishSupplyIndex.length, 127, "English Supply must publish only the 127 specific catalogue references");
