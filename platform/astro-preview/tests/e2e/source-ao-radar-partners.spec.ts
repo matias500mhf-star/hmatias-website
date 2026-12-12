@@ -90,10 +90,18 @@ test.describe("SOURCE AO — Radar e candidaturas de parceiros", () => {
         route.lang === "en" ? "No active opportunity in this filter." : "Nenhuma oportunidade ativa neste filtro."
       );
       await expect(page.locator("#syncStatus")).toContainText(route.unavailable);
+      await expect(page.locator("#activeCount")).toHaveText("—");
+      await expect(page.locator("#highFitCount")).toHaveText("—");
+      await expect(page.locator("#urgentCount")).toHaveText("—");
+      await expect(page.locator("#highFitNote")).not.toContainText(/80\\s*\\/\\s*100/);
+      await expect(page.locator("#urgentNote")).not.toContainText(/5 days|5 dias/i);
+      await expect(page.locator("#highFitNote")).toContainText(/feed/i);
       await page.locator("#refreshRadar").click();
       await expect(page.locator("#syncStatus")).toContainText(route.unavailable);
       await page.locator("#langToggle").click();
       await expect(page.locator("html")).toHaveAttribute("lang", route.lang === "en" ? "pt-AO" : "en");
+      await expect(page.locator("#highFitNote")).toContainText(/feed|feed de oportunidades/i);
+      await expect(page.locator("#urgentCount")).toHaveText("—");
       await expect(page.locator("#radarHomeLink")).toHaveAttribute("href", route.lang === "en" ? "/source-ao/" : "/en/source-ao/");
       await expect(page.locator("#radarRfqLink")).toHaveAttribute("href", route.lang === "en" ? "/source-ao/smart-rfq/" : "/en/source-ao/smart-rfq/");
       await expect(page.locator("#radarPartnerLink")).toHaveAttribute("href", route.lang === "en" ? "/source-ao/parceiros/" : "/en/source-ao/partners/");
