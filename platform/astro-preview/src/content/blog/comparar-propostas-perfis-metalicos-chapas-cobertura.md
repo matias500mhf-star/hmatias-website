@@ -71,4 +71,4 @@ Se existir uma alternativa técnica, a equivalência deve ser analisada antes de
 
 Para perfis ou chapas, envie referência ou desenho, dimensões, espessura, quantidade, unidade, destino e data pretendida. Indique também se aceita alternativas equivalentes. O SOURCE AO Smart RFQ permite organizar estes dados num pedido estruturado.
 
-**Nota de transparência:** as fotografias pertencem ao arquivo visual da HMATIAS. Este artigo não divulga preços, fornecedores, propostas recebidas ou dados de clientes.
+**Nota de transparência:** a fotografia de capa é ilustrativa, creditada a Corey Willett/Unsplash, e não faz parte do arquivo visual HMATIAS nem documenta um fornecimento ou uma obra da empresa. Este artigo não divulga preços, fornecedores, propostas recebidas ou dados de clientes.
