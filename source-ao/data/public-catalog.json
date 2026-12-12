@@ -25,7 +25,8 @@
         "building",
         "civil construction"
       ],
-      "name_pt": "Materiais de construção"
+      "name_pt": "Materiais de construção",
+      "specification_pt": "Para cotação, indique material, classe ou norma aplicável, dimensões, acabamento, quantidade, unidade, local de entrega e prazo."
     },
     {
       "id": "item-pipes-profiles",
@@ -56,7 +57,8 @@
         "pvc",
         "metal"
       ],
-      "name_pt": "Tubos e perfis metálicos"
+      "name_pt": "Tubos e perfis metálicos",
+      "specification_pt": "Para cotação, indique material, classe ou norma aplicável, dimensões, acabamento, quantidade, unidade, local de entrega e prazo."
     },
     {
       "id": "item-electrical-materials",
@@ -81,7 +83,8 @@
         "automation",
         "automação"
       ],
-      "name_pt": "Materiais elétricos"
+      "name_pt": "Materiais elétricos",
+      "specification_pt": "Para cotação, indique tipo de equipamento, capacidade, potência, tensão e frequência, marca e modelo, acessórios e compatibilidade da instalação."
     },
     {
       "id": "item-hvac",
@@ -106,7 +109,8 @@
         "ventilation",
         "climate"
       ],
-      "name_pt": "Climatização e ar condicionado"
+      "name_pt": "Climatização e ar condicionado",
+      "specification_pt": "Para cotação, indique tipo de equipamento, capacidade, potência, tensão e frequência, marca e modelo, acessórios e compatibilidade da instalação."
     },
     {
       "id": "item-tools-equipment",
@@ -132,7 +136,8 @@
         "obra",
         "industrial"
       ],
-      "name_pt": "Ferramentas e equipamentos"
+      "name_pt": "Ferramentas e equipamentos",
+      "specification_pt": "Para cotação, indique operação, material de trabalho, capacidade, potência, alimentação elétrica, acessórios e modelo do equipamento."
     },
     {
       "id": "item-diamond-tools",
@@ -201,7 +206,8 @@
         "desbaste",
         "polimento"
       ],
-      "name_pt": "Ferramentas diamantadas para corte, perfuração e desbaste"
+      "name_pt": "Ferramentas diamantadas para corte, perfuração e desbaste",
+      "specification_pt": "Gama de ferramentas diamantadas para corte, perfuração com coroa, desbaste e polimento, com referências Carbodiam e SAMEDIA para betão, asfalto, pedra natural e cerâmica. Indique material, aplicação, diâmetro, máquina, ligação, corte ou perfuração a seco ou com refrigeração a água e quantidade. A referência exata e as condições de fornecimento para Angola são confirmadas antes da proposta."
     },
     {
       "id": "item-pvc-polymer",
@@ -228,7 +234,8 @@
         "composto",
         "industrial"
       ],
-      "name_pt": "PVC — resina e material polimérico"
+      "name_pt": "PVC — resina e material polimérico",
+      "specification_pt": "Para cotação, indique aplicação, material, referência, norma ou classe, embalagem ou unidade, quantidade, condições de armazenamento e local de entrega."
     },
     {
       "id": "item-industrial-supply",
@@ -258,7 +265,8 @@
         "mining",
         "maintenance"
       ],
-      "name_pt": "Equipamentos e fornecimento industrial"
+      "name_pt": "Equipamentos e fornecimento industrial",
+      "specification_pt": "Para cotação, indique aplicação, material, referência, norma ou classe, embalagem ou unidade, quantidade, condições de armazenamento e local de entrega."
     },
     {
       "id": "item-packaging-strapping",
@@ -289,7 +297,8 @@
         "arqueação",
         "arqueacao"
       ],
-      "name_pt": "Cintas de embalagem"
+      "name_pt": "Cintas de embalagem",
+      "specification_pt": "Cintas de embalagem em PP ou PET, conforme a aplicação. A cotação exige material, largura, espessura, cor, comprimento do rolo, resistência requerida, compatibilidade com a máquina de cintar e quantidade."
     },
     {
       "id": "item-vci-corrosion-protection",
@@ -319,7 +328,8 @@
         "shipping",
         "metal protection"
       ],
-      "name_pt": "Proteção anticorrosiva VCI"
+      "name_pt": "Proteção anticorrosiva VCI",
+      "specification_pt": "Soluções VCI para proteção temporária de peças metálicas e equipamentos durante o armazenamento ou transporte. Confirmar formato do produto, material a proteger, ambiente de exposição, período de proteção, embalagem e método de aplicação."
     },
     {
       "id": "item-industrial-protective-coatings",
@@ -349,7 +359,8 @@
         "tank",
         "industrial maintenance"
       ],
-      "name_pt": "Coatings anticorrosivos e primários"
+      "name_pt": "Coatings anticorrosivos e primários",
+      "specification_pt": "Para cotação, indique aplicação, material, referência, norma ou classe, embalagem ou unidade, quantidade, condições de armazenamento e local de entrega."
     },
     {
       "id": "item-flange-piping-protection",
@@ -376,7 +387,8 @@
         "oil and gas",
         "industrial"
       ],
-      "name_pt": "Proteção de flanges e tubagens"
+      "name_pt": "Proteção de flanges e tubagens",
+      "specification_pt": "Para cotação, indique aplicação, material, referência, norma ou classe, embalagem ou unidade, quantidade, condições de armazenamento e local de entrega."
     },
     {
       "id": "item-hydrotest-corrosion-treatment",
@@ -400,7 +412,8 @@
         "heat exchanger",
         "corrosion inhibitor"
       ],
-      "name_pt": "Tratamento anticorrosivo para hidrotestes"
+      "name_pt": "Tratamento anticorrosivo para hidrotestes",
+      "specification_pt": "Para cotação, indique aplicação, material, referência, norma ou classe, embalagem ou unidade, quantidade, condições de armazenamento e local de entrega."
     },
     {
       "id": "item-rust-preventive-storage",
@@ -426,7 +439,8 @@
         "corrosion",
         "preservation"
       ],
-      "name_pt": "Preservação em armazenamento e transporte"
+      "name_pt": "Preservação em armazenamento e transporte",
+      "specification_pt": "Para cotação, indique aplicação, material, referência, norma ou classe, embalagem ou unidade, quantidade, condições de armazenamento e local de entrega."
     },
     {
       "id": "item-industrial-cleaner-flash-rust",
@@ -450,7 +464,8 @@
         "corrosion",
         "maintenance"
       ],
-      "name_pt": "Limpeza industrial e preparação de superfícies"
+      "name_pt": "Limpeza industrial e preparação de superfícies",
+      "specification_pt": "Para cotação, indique aplicação, material, referência, norma ou classe, embalagem ou unidade, quantidade, condições de armazenamento e local de entrega."
     },
     {
       "id": "item-ppe-workplace-safety",
@@ -486,7 +501,8 @@
         "industrial",
         "facilities"
       ],
-      "name_pt": "EPI e segurança profissional"
+      "name_pt": "EPI e segurança profissional",
+      "specification_pt": "Para cotação, indique aplicação, material, referência, norma ou classe, embalagem ou unidade, quantidade, condições de armazenamento e local de entrega."
     },
     {
       "id": "item-industrial-maintenance-consumables",
@@ -510,7 +526,8 @@
         "facilities",
         "operations"
       ],
-      "name_pt": "Consumíveis industriais e de manutenção"
+      "name_pt": "Consumíveis industriais e de manutenção",
+      "specification_pt": "Para cotação, indique aplicação, material, referência, norma ou classe, embalagem ou unidade, quantidade, condições de armazenamento e local de entrega."
     },
     {
       "id": "item-professional-workwear-uniforms",
@@ -551,7 +568,8 @@
         "hospitality",
         "healthcare"
       ],
-      "name_pt": "Fardamento e uniformes profissionais"
+      "name_pt": "Fardamento e uniformes profissionais",
+      "specification_pt": "Para cotação, indique aplicação, material, referência, norma ou classe, embalagem ou unidade, quantidade, condições de armazenamento e local de entrega."
     },
     {
       "id": "item-furniture-workspaces",
@@ -580,7 +598,8 @@
         "restaurant",
         "interiors"
       ],
-      "name_pt": "Mobiliário e espaços"
+      "name_pt": "Mobiliário e espaços",
+      "specification_pt": "Para cotação, indique material, classe ou norma aplicável, dimensões, acabamento, quantidade, unidade, local de entrega e prazo."
     },
     {
       "id": "item-partition-systems",
@@ -604,7 +623,8 @@
         "interiors",
         "acoustic"
       ],
-      "name_pt": "Sistemas de divisórias"
+      "name_pt": "Sistemas de divisórias",
+      "specification_pt": "Para cotação, indique material, classe ou norma aplicável, dimensões, acabamento, quantidade, unidade, local de entrega e prazo."
     },
     {
       "id": "item-floor-coverings",
@@ -629,7 +649,8 @@
         "office",
         "hospitality"
       ],
-      "name_pt": "Pavimento vinílico e carpete"
+      "name_pt": "Pavimento vinílico e carpete",
+      "specification_pt": "Para cotação, indique material, classe ou norma aplicável, dimensões, acabamento, quantidade, unidade, local de entrega e prazo."
     },
     {
       "id": "item-acoustic-solutions",
@@ -654,7 +675,8 @@
         "office",
         "hospitality"
       ],
-      "name_pt": "Soluções acústicas"
+      "name_pt": "Soluções acústicas",
+      "specification_pt": "Para cotação, indique material, classe ou norma aplicável, dimensões, acabamento, quantidade, unidade, local de entrega e prazo."
     },
     {
       "id": "item-metal-ceilings-technical-floors",
@@ -680,7 +702,8 @@
         "interiors",
         "commercial"
       ],
-      "name_pt": "Tetos metálicos e pavimentos técnicos"
+      "name_pt": "Tetos metálicos e pavimentos técnicos",
+      "specification_pt": "Para cotação, indique material, classe ou norma aplicável, dimensões, acabamento, quantidade, unidade, local de entrega e prazo."
     },
     {
       "id": "item-decorative-surfaces",
@@ -706,7 +729,8 @@
         "interiors",
         "fit-out"
       ],
-      "name_pt": "Superfícies em quartzo, pedra e ultracompactos"
+      "name_pt": "Superfícies em quartzo, pedra e ultracompactos",
+      "specification_pt": "Para cotação, indique material, classe ou norma aplicável, dimensões, acabamento, quantidade, unidade, local de entrega e prazo."
     },
     {
       "id": "item-custom-kitchens-wardrobes",
@@ -732,7 +756,8 @@
         "joinery",
         "interiors"
       ],
-      "name_pt": "Cozinhas e roupeiros por medida"
+      "name_pt": "Cozinhas e roupeiros por medida",
+      "specification_pt": "Para cotação, indique material, classe ou norma aplicável, dimensões, acabamento, quantidade, unidade, local de entrega e prazo."
     },
     {
       "id": "item-blinds-curtains",
@@ -755,7 +780,8 @@
         "cortinados",
         "interiors"
       ],
-      "name_pt": "Estores e cortinados"
+      "name_pt": "Estores e cortinados",
+      "specification_pt": "Para cotação, indique material, classe ou norma aplicável, dimensões, acabamento, quantidade, unidade, local de entrega e prazo."
     },
     {
       "id": "item-smart-home",
@@ -777,7 +803,8 @@
         "integration",
         "residential"
       ],
-      "name_pt": "Soluções Smart Home"
+      "name_pt": "Soluções Smart Home",
+      "specification_pt": "Para cotação, indique tipo de equipamento, capacidade, potência, tensão e frequência, marca e modelo, acessórios e compatibilidade da instalação."
     },
     {
       "id": "item-carbodiam-pantera-115",
@@ -807,7 +834,8 @@
         "diamond cutting disc",
         "disco de corte diamantado"
       ],
-      "name_pt": "Disco diamantado Carbodiam PANTERA Ø115 mm — Ref. 9193"
+      "name_pt": "Disco diamantado Carbodiam PANTERA Ø115 mm — Ref. 9193",
+      "specification_pt": "Referência publicada do fabricante: Carbodiam PANTERA DIA 115 mm, ref. 9193. Os dados técnicos indicam Ø115 mm, normalmente utilizado em rebarbadora. A ficha desta versão não especifica o diâmetro do furo. Confirmar o material a cortar, a aplicação, a compatibilidade da máquina e a interface de fixação antes da cotação."
     },
     {
       "id": "item-carbodiam-pantera-neutre-115",
@@ -837,7 +865,8 @@
         "diamond cutting disc",
         "disco de corte diamantado"
       ],
-      "name_pt": "Disco diamantado Carbodiam PANTERA NEUTRE Ø115 mm — Ref. 15448"
+      "name_pt": "Disco diamantado Carbodiam PANTERA NEUTRE Ø115 mm — Ref. 15448",
+      "specification_pt": "Referência do fabricante: 15448. Diâmetro: Ø115 mm. Diâmetro do furo ou ligação: confirmar na ficha técnica do fabricante. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-crack-chaser-115",
@@ -868,7 +897,8 @@
         "diamond cutting disc",
         "disco de corte diamantado"
       ],
-      "name_pt": "Disco diamantado Carbodiam CRACK CHASER Ø115 mm — Ref. 12000"
+      "name_pt": "Disco diamantado Carbodiam CRACK CHASER Ø115 mm — Ref. 12000",
+      "specification_pt": "Referência do fabricante: 12000. Diâmetro: Ø115 mm. Diâmetro do furo ou ligação: confirmar na ficha técnica do fabricante. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-disc-family-carbodiam-acier",
@@ -897,7 +927,8 @@
         "stone",
         "ceramic"
       ],
-      "name_pt": "Família de discos diamantados Carbodiam ACIER Ø300–400 mm"
+      "name_pt": "Família de discos diamantados Carbodiam ACIER Ø300–400 mm",
+      "specification_pt": "Para cotação, indique material a trabalhar, operação (corte, perfuração ou desbaste), diâmetro, furo ou ligação, máquina compatível, método de corte ou perfuração, a seco ou com refrigeração a água, e quantidade."
     },
     {
       "id": "item-disc-family-carbodiam-beton",
@@ -926,7 +957,8 @@
         "stone",
         "ceramic"
       ],
-      "name_pt": "Família de discos diamantados Carbodiam BETON Ø400–900 mm"
+      "name_pt": "Família de discos diamantados Carbodiam BETON Ø400–900 mm",
+      "specification_pt": "Para cotação, indique material a trabalhar, operação (corte, perfuração ou desbaste), diâmetro, furo ou ligação, máquina compatível, método de corte ou perfuração, a seco ou com refrigeração a água, e quantidade."
     },
     {
       "id": "item-disc-family-carbodiam-beton-sol",
@@ -955,7 +987,8 @@
         "stone",
         "ceramic"
       ],
-      "name_pt": "Família de discos diamantados Carbodiam BETON SOL Ø600 mm"
+      "name_pt": "Família de discos diamantados Carbodiam BETON SOL Ø600 mm",
+      "specification_pt": "Para cotação, indique material a trabalhar, operação (corte, perfuração ou desbaste), diâmetro, furo ou ligação, máquina compatível, método de corte ou perfuração, a seco ou com refrigeração a água, e quantidade."
     },
     {
       "id": "item-disc-family-carbodiam-crack-chaser",
@@ -986,7 +1019,8 @@
         "stone",
         "ceramic"
       ],
-      "name_pt": "Família de discos diamantados Carbodiam CRACK CHASER Ø115–230 mm"
+      "name_pt": "Família de discos diamantados Carbodiam CRACK CHASER Ø115–230 mm",
+      "specification_pt": "Para cotação, indique material a trabalhar, operação (corte, perfuração ou desbaste), diâmetro, furo ou ligação, máquina compatível, método de corte ou perfuração, a seco ou com refrigeração a água, e quantidade."
     },
     {
       "id": "item-disc-family-carbodiam-incisor",
@@ -1015,7 +1049,8 @@
         "stone",
         "ceramic"
       ],
-      "name_pt": "Família de discos diamantados Carbodiam INCISOR Ø125–400 mm"
+      "name_pt": "Família de discos diamantados Carbodiam INCISOR Ø125–400 mm",
+      "specification_pt": "A gama do fabricante inclui a família Carbodiam INCISOR, com diâmetros entre Ø125 e Ø400 mm e 9 versões. Trata-se de uma família de modelos, não de uma referência única. Confirmar diâmetro, furo ou interface, material a cortar, máquina compatível e código exato do fabricante. A inclusão no catálogo não confirma existência em armazém nem preço."
     },
     {
       "id": "item-disc-family-carbodiam-mural",
@@ -1044,7 +1079,8 @@
         "stone",
         "ceramic"
       ],
-      "name_pt": "Família de discos diamantados Carbodiam MURAL Ø400–2200 mm"
+      "name_pt": "Família de discos diamantados Carbodiam MURAL Ø400–2200 mm",
+      "specification_pt": "Para cotação, indique material a trabalhar, operação (corte, perfuração ou desbaste), diâmetro, furo ou ligação, máquina compatível, método de corte ou perfuração, a seco ou com refrigeração a água, e quantidade."
     },
     {
       "id": "item-disc-family-carbodiam-pantera",
@@ -1075,7 +1111,8 @@
         "stone",
         "ceramic"
       ],
-      "name_pt": "Família de discos diamantados Carbodiam PANTERA Ø115–400 mm"
+      "name_pt": "Família de discos diamantados Carbodiam PANTERA Ø115–400 mm",
+      "specification_pt": "A gama do fabricante inclui a família Carbodiam PANTERA, com diâmetros entre Ø115 e Ø400 mm e 11 versões. Trata-se de uma família de modelos, não de uma referência única. Confirmar diâmetro, furo ou interface, material a cortar, máquina compatível e código exato do fabricante. A inclusão no catálogo não confirma existência em armazém nem preço."
     },
     {
       "id": "item-disc-family-carbodiam-pantera-neutre",
@@ -1106,7 +1143,8 @@
         "stone",
         "ceramic"
       ],
-      "name_pt": "Família de discos diamantados Carbodiam PANTERA NEUTRE Ø115–400 mm"
+      "name_pt": "Família de discos diamantados Carbodiam PANTERA NEUTRE Ø115–400 mm",
+      "specification_pt": "Para cotação, indique material a trabalhar, operação (corte, perfuração ou desbaste), diâmetro, furo ou ligação, máquina compatível, método de corte ou perfuração, a seco ou com refrigeração a água, e quantidade."
     },
     {
       "id": "item-crown-family-carbodiam-profor",
@@ -1135,7 +1173,8 @@
         "column",
         "wet"
       ],
-      "name_pt": "Família de coroas diamantadas Carbodiam PROFOR Ø42–700 mm"
+      "name_pt": "Família de coroas diamantadas Carbodiam PROFOR Ø42–700 mm",
+      "specification_pt": "Gama de diâmetros: Ø42–700 mm. 122 versões de fábrica. Aplicação: carotadora de coluna; perfuração húmida. Confirmar ligação da coroa, comprimento útil, material a perfurar, máquina compatível e referência exata antes da cotação."
     },
     {
       "id": "item-crown-family-carbodiam-rocket-line",
@@ -1164,7 +1203,8 @@
         "column",
         "wet"
       ],
-      "name_pt": "Família de coroas diamantadas Carbodiam ROCKET LINE Ø51–526 mm"
+      "name_pt": "Família de coroas diamantadas Carbodiam ROCKET LINE Ø51–526 mm",
+      "specification_pt": "Gama de diâmetros: Ø51–526 mm. 95 versões de fábrica. Aplicação: carotadora de coluna; perfuração húmida. Confirmar ligação da coroa, comprimento útil, material a perfurar, máquina compatível e referência exata antes da cotação."
     },
     {
       "id": "item-crown-family-carbodiam-foret-asphalte",
@@ -1193,7 +1233,8 @@
         "manual or column",
         "confirm per version"
       ],
-      "name_pt": "Família de coroas diamantadas Carbodiam FORET ASPHALTE Ø101–151 mm"
+      "name_pt": "Família de coroas diamantadas Carbodiam FORET ASPHALTE Ø101–151 mm",
+      "specification_pt": "Gama de diâmetros: Ø101–151 mm. 2 versões de fábrica. Aplicação: carotadora manual ou de coluna; processo a confirmar para cada versão. Confirmar ligação da coroa, comprimento útil, material a perfurar, máquina compatível e referência exata antes da cotação."
     },
     {
       "id": "item-crown-family-carbodiam-foret-score",
@@ -1222,7 +1263,8 @@
         "column",
         "wet"
       ],
-      "name_pt": "Família de coroas diamantadas Carbodiam FORET SCORE Ø20–250 mm"
+      "name_pt": "Família de coroas diamantadas Carbodiam FORET SCORE Ø20–250 mm",
+      "specification_pt": "Gama de diâmetros: Ø20–250 mm. 44 versões de fábrica. Aplicação: carotadora de coluna; perfuração húmida. Confirmar ligação da coroa, comprimento útil, material a perfurar, máquina compatível e referência exata antes da cotação."
     },
     {
       "id": "item-crown-family-carbodiam-foret-silicate",
@@ -1251,7 +1293,8 @@
         "column",
         "wet"
       ],
-      "name_pt": "Família de coroas diamantadas Carbodiam FORET SILICATE Ø71–180 mm"
+      "name_pt": "Família de coroas diamantadas Carbodiam FORET SILICATE Ø71–180 mm",
+      "specification_pt": "Gama de diâmetros: Ø71–180 mm. 6 versões de fábrica. Aplicação: carotadora de coluna; perfuração húmida. Confirmar ligação da coroa, comprimento útil, material a perfurar, máquina compatível e referência exata antes da cotação."
     },
     {
       "id": "item-crown-family-carbodiam-profor-c",
@@ -1280,7 +1323,8 @@
         "manual or column",
         "confirm per version"
       ],
-      "name_pt": "Família de coroas diamantadas Carbodiam PROFOR C Ø10–40 mm"
+      "name_pt": "Família de coroas diamantadas Carbodiam PROFOR C Ø10–40 mm",
+      "specification_pt": "Gama de diâmetros: Ø10–40 mm. 28 versões de fábrica. Aplicação: carotadora manual ou de coluna; processo a confirmar para cada versão. Confirmar ligação da coroa, comprimento útil, material a perfurar, máquina compatível e referência exata antes da cotação."
     },
     {
       "id": "item-crown-family-carbodiam-profor-s",
@@ -1309,7 +1353,8 @@
         "manual or column",
         "confirm per version"
       ],
-      "name_pt": "Família de coroas diamantadas Carbodiam PROFOR S Ø28–40 mm"
+      "name_pt": "Família de coroas diamantadas Carbodiam PROFOR S Ø28–40 mm",
+      "specification_pt": "Gama de diâmetros: Ø28–40 mm. 10 versões de fábrica. Aplicação: carotadora manual ou de coluna; processo a confirmar para cada versão. Confirmar ligação da coroa, comprimento útil, material a perfurar, máquina compatível e referência exata antes da cotação."
     },
     {
       "id": "item-crown-family-carbodiam-foret",
@@ -1338,7 +1383,8 @@
         "angle grinder M14",
         "dry"
       ],
-      "name_pt": "Família de coroas diamantadas Carbodiam FORET Ø10–110 mm"
+      "name_pt": "Família de coroas diamantadas Carbodiam FORET Ø10–110 mm",
+      "specification_pt": "Gama de diâmetros: Ø10–110 mm. 24 versões de fábrica. Aplicação: máquina a confirmar; perfuração a seco. Confirmar ligação da coroa, comprimento útil, material a perfurar, máquina compatível e referência exata antes da cotação."
     },
     {
       "id": "item-crown-family-carbodiam-foret-electricien",
@@ -1367,7 +1413,8 @@
         "manual M16",
         "dry"
       ],
-      "name_pt": "Família de coroas diamantadas Carbodiam FORET ELECTRICIEN Ø31–131 mm"
+      "name_pt": "Família de coroas diamantadas Carbodiam FORET ELECTRICIEN Ø31–131 mm",
+      "specification_pt": "Gama de diâmetros: Ø31–131 mm. 38 versões de fábrica. Aplicação: máquina a confirmar; perfuração a seco. Confirmar ligação da coroa, comprimento útil, material a perfurar, máquina compatível e referência exata antes da cotação."
     },
     {
       "id": "item-crown-family-carbodiam-score",
@@ -1396,7 +1443,8 @@
         "column",
         "wet"
       ],
-      "name_pt": "Família de coroas diamantadas Carbodiam SCORE Ø400 mm"
+      "name_pt": "Família de coroas diamantadas Carbodiam SCORE Ø400 mm",
+      "specification_pt": "2 versões de fábrica. Aplicação: carotadora de coluna; perfuração húmida. Confirmar ligação da coroa, comprimento útil, material a perfurar, máquina compatível e referência exata antes da cotação."
     },
     {
       "id": "item-crown-family-carbodiam-foret-continu",
@@ -1425,7 +1473,8 @@
         "manual or column",
         "confirm per version"
       ],
-      "name_pt": "Família de coroas diamantadas Carbodiam FORET CONTINU Ø35–50 mm"
+      "name_pt": "Família de coroas diamantadas Carbodiam FORET CONTINU Ø35–50 mm",
+      "specification_pt": "Gama de diâmetros: Ø35–50 mm. 2 versões de fábrica. Aplicação: carotadora manual ou de coluna; processo a confirmar para cada versão. Confirmar ligação da coroa, comprimento útil, material a perfurar, máquina compatível e referência exata antes da cotação."
     },
     {
       "id": "item-crown-family-samedia-shoxx-dbx",
@@ -1454,7 +1503,8 @@
         "column",
         "wet"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA SHOXX DBX Ø32–400 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA SHOXX DBX Ø32–400 mm",
+      "specification_pt": "Gama de diâmetros: Ø32–400 mm. 39 versões de fábrica. Aplicação: carotadora de coluna; perfuração húmida. Confirmar ligação da coroa, comprimento útil, material a perfurar, máquina compatível e referência exata antes da cotação."
     },
     {
       "id": "item-crown-family-samedia-master-dbk",
@@ -1483,7 +1533,8 @@
         "column",
         "wet"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA MASTER DBK Ø32–400 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA MASTER DBK Ø32–400 mm",
+      "specification_pt": "Gama de diâmetros: Ø32–400 mm. 63 versões de fábrica. Aplicação: carotadora de coluna; perfuração húmida. Confirmar ligação da coroa, comprimento útil, material a perfurar, máquina compatível e referência exata antes da cotação."
     },
     {
       "id": "item-crown-family-samedia-shoxx-dbw",
@@ -1512,7 +1563,8 @@
         "column",
         "wet"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA SHOXX DBW Ø32–600 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA SHOXX DBW Ø32–600 mm",
+      "specification_pt": "Gama de diâmetros: Ø32–600 mm. 30 versões de fábrica. Aplicação: carotadora de coluna; perfuração húmida. Confirmar ligação da coroa, comprimento útil, material a perfurar, máquina compatível e referência exata antes da cotação."
     },
     {
       "id": "item-crown-family-samedia-master-dbk-s",
@@ -1541,7 +1593,8 @@
         "column",
         "wet"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA MASTER DBK-S Ø138–226 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA MASTER DBK-S Ø138–226 mm",
+      "specification_pt": "Gama de diâmetros: Ø138–226 mm. 4 versões de fábrica. Aplicação: carotadora de coluna; perfuração húmida. Confirmar ligação da coroa, comprimento útil, material a perfurar, máquina compatível e referência exata antes da cotação."
     },
     {
       "id": "item-crown-family-samedia-master-dbk-3l",
@@ -1570,7 +1623,8 @@
         "column",
         "wet"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA MASTER DBK-3L Ø108–257 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA MASTER DBK-3L Ø108–257 mm",
+      "specification_pt": "Gama de diâmetros: Ø108–257 mm. 18 versões de fábrica. Aplicação: carotadora de coluna; perfuração húmida. Confirmar ligação da coroa, comprimento útil, material a perfurar, máquina compatível e referência exata antes da cotação."
     },
     {
       "id": "item-crown-family-samedia-master-dbr",
@@ -1599,7 +1653,8 @@
         "manual or column",
         "confirm per version"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA MASTER DBR Ø16–35 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA MASTER DBR Ø16–35 mm",
+      "specification_pt": "Gama de diâmetros: Ø16–35 mm. 11 versões de fábrica. Aplicação: carotadora manual ou de coluna; processo a confirmar para cada versão. Confirmar ligação da coroa, comprimento útil, material a perfurar, máquina compatível e referência exata antes da cotação."
     },
     {
       "id": "item-crown-family-samedia-master-dbh",
@@ -1628,7 +1683,8 @@
         "column",
         "wet"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA MASTER DBH Ø41–200 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA MASTER DBH Ø41–200 mm",
+      "specification_pt": "Gama de diâmetros: Ø41–200 mm. 22 versões de fábrica. Aplicação: carotadora de coluna; perfuração húmida. Confirmar ligação da coroa, comprimento útil, material a perfurar, máquina compatível e referência exata antes da cotação."
     },
     {
       "id": "item-crown-family-samedia-master-dbd",
@@ -1657,7 +1713,8 @@
         "column",
         "wet"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA MASTER DBD Ø52–202 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA MASTER DBD Ø52–202 mm",
+      "specification_pt": "Gama de diâmetros: Ø52–202 mm. 17 versões de fábrica. Aplicação: carotadora de coluna; perfuração húmida. Confirmar ligação da coroa, comprimento útil, material a perfurar, máquina compatível e referência exata antes da cotação."
     },
     {
       "id": "item-crown-family-samedia-master-dbd-ds",
@@ -1686,7 +1743,8 @@
         "manual or column",
         "confirm per version"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA MASTER DBD-DS Ø68–82 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA MASTER DBD-DS Ø68–82 mm",
+      "specification_pt": "Gama de diâmetros: Ø68–82 mm. 2 versões de fábrica. Aplicação: carotadora manual ou de coluna; processo a confirmar para cada versão. Confirmar ligação da coroa, comprimento útil, material a perfurar, máquina compatível e referência exata antes da cotação."
     },
     {
       "id": "item-crown-family-samedia-master-dbs-l",
@@ -1715,7 +1773,8 @@
         "column",
         "wet"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA MASTER DBS-L Ø32–257 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA MASTER DBS-L Ø32–257 mm",
+      "specification_pt": "Gama de diâmetros: Ø32–257 mm. 40 versões de fábrica. Aplicação: carotadora de coluna; perfuração húmida. Confirmar ligação da coroa, comprimento útil, material a perfurar, máquina compatível e referência exata antes da cotação."
     },
     {
       "id": "item-crown-family-samedia-shoxx-dax",
@@ -1744,7 +1803,8 @@
         "manual M16",
         "dry"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA SHOXX DAX Ø68–82 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA SHOXX DAX Ø68–82 mm",
+      "specification_pt": "Gama de diâmetros: Ø68–82 mm. 2 versões de fábrica. Aplicação: máquina a confirmar; perfuração a seco. Confirmar ligação da coroa, comprimento útil, material a perfurar, máquina compatível e referência exata antes da cotação."
     },
     {
       "id": "item-crown-family-samedia-shoxx-dax-l",
@@ -1773,7 +1833,8 @@
         "manual M16",
         "dry"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA SHOXX DAX-L Ø68–82 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA SHOXX DAX-L Ø68–82 mm",
+      "specification_pt": "Gama de diâmetros: Ø68–82 mm. 2 versões de fábrica. Aplicação: máquina a confirmar; perfuração a seco. Confirmar ligação da coroa, comprimento útil, material a perfurar, máquina compatível e referência exata antes da cotação."
     },
     {
       "id": "item-crown-family-samedia-master-dam",
@@ -1802,7 +1863,8 @@
         "manual M16",
         "dry"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA MASTER DAM Ø68–100 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA MASTER DAM Ø68–100 mm",
+      "specification_pt": "Gama de diâmetros: Ø68–100 mm. 3 versões de fábrica. Aplicação: máquina a confirmar; perfuração a seco. Confirmar ligação da coroa, comprimento útil, material a perfurar, máquina compatível e referência exata antes da cotação."
     },
     {
       "id": "item-crown-family-samedia-master-dsm",
@@ -1831,7 +1893,8 @@
         "manual M16",
         "dry"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA MASTER DSM Ø68–100 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA MASTER DSM Ø68–100 mm",
+      "specification_pt": "Gama de diâmetros: Ø68–100 mm. 3 versões de fábrica. Aplicação: máquina a confirmar; perfuração a seco. Confirmar ligação da coroa, comprimento útil, material a perfurar, máquina compatível e referência exata antes da cotação."
     },
     {
       "id": "item-crown-family-samedia-technic-dst",
@@ -1860,7 +1923,8 @@
         "manual M16",
         "dry"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA TECHNIC DST Ø68–82 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA TECHNIC DST Ø68–82 mm",
+      "specification_pt": "Gama de diâmetros: Ø68–82 mm. 2 versões de fábrica. Aplicação: máquina a confirmar; perfuração a seco. Confirmar ligação da coroa, comprimento útil, material a perfurar, máquina compatível e referência exata antes da cotação."
     },
     {
       "id": "item-crown-family-samedia-solid-dse",
@@ -1889,7 +1953,8 @@
         "manual M16",
         "confirm per version"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA SOLID DSE Ø82 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA SOLID DSE Ø82 mm",
+      "specification_pt": "1 versões de fábrica. Aplicação: máquina a confirmar; processo a confirmar para cada versão. Confirmar ligação da coroa, comprimento útil, material a perfurar, máquina compatível e referência exata antes da cotação."
     },
     {
       "id": "item-crown-family-samedia-shoxx-dbv",
@@ -1918,7 +1983,8 @@
         "angle grinder M14",
         "dry"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA SHOXX DBV Ø6–125 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA SHOXX DBV Ø6–125 mm",
+      "specification_pt": "Gama de diâmetros: Ø6–125 mm. 24 versões de fábrica. Aplicação: máquina a confirmar; perfuração a seco. Confirmar ligação da coroa, comprimento útil, material a perfurar, máquina compatível e referência exata antes da cotação."
     },
     {
       "id": "item-crown-family-samedia-technic-dbv-e",
@@ -1947,7 +2013,8 @@
         "angle grinder M14",
         "dry"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA TECHNIC DBV-E Ø6–110 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA TECHNIC DBV-E Ø6–110 mm",
+      "specification_pt": "Gama de diâmetros: Ø6–110 mm. 26 versões de fábrica. Aplicação: máquina a confirmar; perfuração a seco. Confirmar ligação da coroa, comprimento útil, material a perfurar, máquina compatível e referência exata antes da cotação."
     },
     {
       "id": "item-crown-family-samedia-technic-dbv-e-set",
@@ -1976,7 +2043,8 @@
         "manual or column",
         "confirm per version"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA TECHNIC DBV-E-SET Ø20 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA TECHNIC DBV-E-SET Ø20 mm",
+      "specification_pt": "2 versões de fábrica. Aplicação: carotadora manual ou de coluna; processo a confirmar para cada versão. Confirmar ligação da coroa, comprimento útil, material a perfurar, máquina compatível e referência exata antes da cotação."
     },
     {
       "id": "item-crown-family-samedia-shoxx-dbt",
@@ -2005,7 +2073,8 @@
         "manual or column",
         "confirm per version"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA SHOXX DBT Ø10–14 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA SHOXX DBT Ø10–14 mm",
+      "specification_pt": "Gama de diâmetros: Ø10–14 mm. 3 versões de fábrica. Aplicação: carotadora manual ou de coluna; processo a confirmar para cada versão. Confirmar ligação da coroa, comprimento útil, material a perfurar, máquina compatível e referência exata antes da cotação."
     },
     {
       "id": "item-crown-family-samedia-shoxx-dbz",
@@ -2034,7 +2103,8 @@
         "manual or column",
         "confirm per version"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA SHOXX DBZ Ø40 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA SHOXX DBZ Ø40 mm",
+      "specification_pt": "1 versões de fábrica. Aplicação: carotadora manual ou de coluna; processo a confirmar para cada versão. Confirmar ligação da coroa, comprimento útil, material a perfurar, máquina compatível e referência exata antes da cotação."
     },
     {
       "id": "item-crown-family-samedia-technic-dbt-e",
@@ -2063,10 +2133,11 @@
         "manual or column",
         "confirm per version"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA TECHNIC DBT-E Ø10–14 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA TECHNIC DBT-E Ø10–14 mm",
+      "specification_pt": "Gama de diâmetros: Ø10–14 mm. 3 versões de fábrica. Aplicação: carotadora manual ou de coluna; processo a confirmar para cada versão. Confirmar ligação da coroa, comprimento útil, material a perfurar, máquina compatível e referência exata antes da cotação."
     },
     {
-      "id": "item--diamond-grinding-cups",
+      "id": "item-diamond-grinding-cups",
       "name": "Diamond grinding cups Ø100–180 mm",
       "aliases": [
         "copos de desbaste diamantados",
@@ -2090,10 +2161,11 @@
         "single segment",
         "double segment"
       ],
-      "name_pt": "Copos de desbaste diamantados Ø100–180 mm"
+      "name_pt": "Copos de desbaste diamantados Ø100–180 mm",
+      "specification_pt": "Gama de diâmetros: Ø100–180 mm. Confirmar máquina e suporte compatíveis, material do pavimento, granulometria, sequência de trabalho e utilização a seco ou com refrigeração a água."
     },
     {
-      "id": "item--metal-grinding-segments",
+      "id": "item-metal-grinding-segments",
       "name": "Metal floor-grinding segments, grit 16–150",
       "aliases": [
         "segmentos metálicos de desbaste",
@@ -2116,10 +2188,11 @@
         "medium bond",
         "hard bond"
       ],
-      "name_pt": "Segmentos metálicos de desbaste para pavimentos, grão 16–150"
+      "name_pt": "Segmentos metálicos de desbaste para pavimentos, grão 16–150",
+      "specification_pt": "Grão 16–150. Confirmar máquina e suporte compatíveis, material do pavimento, granulometria, sequência de trabalho e utilização a seco ou com refrigeração a água."
     },
     {
-      "id": "item--diamond-polishing-resins",
+      "id": "item-diamond-polishing-resins",
       "name": "Diamond polishing resins, grit 50–3000",
       "aliases": [
         "resinas de polimento",
@@ -2141,7 +2214,8 @@
         "concrete",
         "stone"
       ],
-      "name_pt": "Resinas diamantadas de polimento, grão 50–3000"
+      "name_pt": "Resinas diamantadas de polimento, grão 50–3000",
+      "specification_pt": "Grão 50–3000. Confirmar máquina e suporte compatíveis, material do pavimento, granulometria, sequência de trabalho e utilização a seco ou com refrigeração a água."
     },
     {
       "id": "item-carbodiam-diamond-grinding-plates",
@@ -2162,7 +2236,8 @@
         "concrete",
         "stone"
       ],
-      "name_pt": "Placas diamantadas de desbaste Carbodiam"
+      "name_pt": "Placas diamantadas de desbaste Carbodiam",
+      "specification_pt": "Confirmar máquina e suporte compatíveis, material do pavimento, granulometria, sequência de trabalho e utilização a seco ou com refrigeração a água."
     },
     {
       "id": "item-carbodiam-multicut-400p",
@@ -2185,7 +2260,8 @@
         "1000 mm blade",
         "415 mm cut depth"
       ],
-      "name_pt": "Serra de chão Carbodiam Multicut 400P"
+      "name_pt": "Serra de chão Carbodiam Multicut 400P",
+      "specification_pt": "Dados técnicos publicados: diâmetros: Ø1000 mm; profundidade de corte até 415 mm. Confirmar modelo, alimentação elétrica, suporte, ligação, ferramenta compatível, material a trabalhar e acessórios incluídos antes da cotação."
     },
     {
       "id": "item-carbodiam-fb650-700",
@@ -2207,7 +2283,8 @@
         "stone",
         "masonry"
       ],
-      "name_pt": "Serra de mesa Carbodiam FB650/700"
+      "name_pt": "Serra de mesa Carbodiam FB650/700",
+      "specification_pt": "Dados técnicos publicados: diâmetros: Ø650 mm. Confirmar modelo, alimentação elétrica, suporte, ligação, ferramenta compatível, material a trabalhar e acessórios incluídos antes da cotação."
     },
     {
       "id": "item-weka-ts40",
@@ -2232,7 +2309,8 @@
         "masonry",
         "water cooled"
       ],
-      "name_pt": "Serra diamantada manual WEKA TS40"
+      "name_pt": "Serra diamantada manual WEKA TS40",
+      "specification_pt": "Serra diamantada manual WEKA TS40 para corte de betão e alvenaria. A ficha técnica publicada indica profundidade até 165 mm e potências de 3 700 W (230 V) ou 6 500 W (400 V), com refrigeração a água. Confirmar alimentação elétrica disponível, configuração, acessórios e disco compatível antes da cotação."
     },
     {
       "id": "item-carbodiam-amphibia",
@@ -2256,7 +2334,8 @@
         "dust separation",
         "closed circuit"
       ],
-      "name_pt": "Serra de mesa Carbodiam Amphibia a seco e a húmido"
+      "name_pt": "Serra de mesa Carbodiam Amphibia a seco e a húmido",
+      "specification_pt": "Dados técnicos publicados: diâmetros: Ø350 mm; perfuração a seco e com refrigeração a água. Confirmar modelo, alimentação elétrica, suporte, ligação, ferramenta compatível, material a trabalhar e acessórios incluídos antes da cotação."
     },
     {
       "id": "item-hypergrinder-rtk-280-vs",
@@ -2278,10 +2357,11 @@
         "floor grinding",
         "pavement"
       ],
-      "name_pt": "Máquina de desbaste HG Hyper Grinder RTK 280 VS"
+      "name_pt": "Máquina de desbaste HG Hyper Grinder RTK 280 VS",
+      "specification_pt": "Consultar a ficha técnica da versão pretendida. Confirmar modelo, alimentação elétrica, suporte, ligação, ferramenta compatível, material a trabalhar e acessórios incluídos antes da cotação."
     },
     {
-      "id": "item--industrial-dust-slurry-extraction",
+      "id": "item-industrial-dust-slurry-extraction",
       "name": "Industrial dust, vacuum and slurry extraction equipment",
       "aliases": [
         "aspirador industrial",
@@ -2311,7 +2391,8 @@
         "slurry",
         "industrial cleaning"
       ],
-      "name_pt": "Equipamentos industriais de aspiração de poeiras, líquidos e lamas"
+      "name_pt": "Equipamentos industriais de aspiração de poeiras, líquidos e lamas",
+      "specification_pt": "Consultar a ficha técnica da versão pretendida. Confirmar modelo, alimentação elétrica, suporte, ligação, ferramenta compatível, material a trabalhar e acessórios incluídos antes da cotação."
     },
     {
       "id": "item-weka-dk17",
@@ -2331,7 +2412,8 @@
         "carotagem",
         "2000 W, 3 speeds; Ø20–160 mm on stand and up to Ø200 mm handheld in masonry."
       ],
-      "name_pt": "Carotadora WEKA DK17"
+      "name_pt": "Carotadora WEKA DK17",
+      "specification_pt": "Dados técnicos publicados: potência publicada: 2000 W; 3 velocidades; diâmetros: Ø20–160 mm e Ø200 mm. Confirmar modelo, alimentação elétrica, suporte, ligação, ferramenta compatível, material a trabalhar e acessórios incluídos antes da cotação."
     },
     {
       "id": "item-weka-sr38",
@@ -2351,7 +2433,8 @@
         "carotagem",
         "Wet core drilling, Ø40–400 mm, 3700 W and 18 speeds."
       ],
-      "name_pt": "Carotadora de coluna WEKA SR38"
+      "name_pt": "Carotadora de coluna WEKA SR38",
+      "specification_pt": "Dados técnicos publicados: potência publicada: 3700 W; 18 velocidades; diâmetros: Ø40–400 mm; perfuração ou corte com refrigeração a água. Confirmar modelo, alimentação elétrica, suporte, ligação, ferramenta compatível, material a trabalhar e acessórios incluídos antes da cotação."
     },
     {
       "id": "item-weka-hd16",
@@ -2371,7 +2454,8 @@
         "carotagem",
         "Wet core drilling, Ø20–150 mm, 3700 W and 3 speeds."
       ],
-      "name_pt": "Carotadora de alta frequência WEKA HD16"
+      "name_pt": "Carotadora de alta frequência WEKA HD16",
+      "specification_pt": "Dados técnicos publicados: potência publicada: 3700 W; 3 velocidades; diâmetros: Ø20–150 mm; perfuração ou corte com refrigeração a água. Confirmar modelo, alimentação elétrica, suporte, ligação, ferramenta compatível, material a trabalhar e acessórios incluídos antes da cotação."
     },
     {
       "id": "item-weka-dk09",
@@ -2391,7 +2475,8 @@
         "carotagem",
         "Wet/dry handheld core drilling, Ø30–200 mm, 1800 W and 2 speeds."
       ],
-      "name_pt": "Carotadora manual WEKA DK09"
+      "name_pt": "Carotadora manual WEKA DK09",
+      "specification_pt": "Dados técnicos publicados: potência publicada: 1800 W; 2 velocidades; diâmetros: Ø30–200 mm; perfuração a seco e com refrigeração a água. Confirmar modelo, alimentação elétrica, suporte, ligação, ferramenta compatível, material a trabalhar e acessórios incluídos antes da cotação."
     },
     {
       "id": "item-weka-dk1603",
@@ -2411,7 +2496,8 @@
         "carotagem",
         "Wet core drilling, Ø20–160 mm, 2000 W and 3 speeds."
       ],
-      "name_pt": "Carotadora WEKA DK1603"
+      "name_pt": "Carotadora WEKA DK1603",
+      "specification_pt": "Dados técnicos publicados: potência publicada: 2000 W; 3 velocidades; diâmetros: Ø20–160 mm; perfuração ou corte com refrigeração a água. Confirmar modelo, alimentação elétrica, suporte, ligação, ferramenta compatível, material a trabalhar e acessórios incluídos antes da cotação."
     },
     {
       "id": "item-weka-dk118",
@@ -2431,7 +2517,8 @@
         "carotagem",
         "Dry drilling of large holes in masonry, Ø100–250 mm, 1600 W."
       ],
-      "name_pt": "Carotadora WEKA DK118 para alvenaria a seco"
+      "name_pt": "Carotadora WEKA DK118 para alvenaria a seco",
+      "specification_pt": "Dados técnicos publicados: potência publicada: 1600 W; diâmetros: Ø100–250 mm; operação a seco. Confirmar modelo, alimentação elétrica, suporte, ligação, ferramenta compatível, material a trabalhar e acessórios incluídos antes da cotação."
     },
     {
       "id": "item-weka-dk119",
@@ -2451,7 +2538,8 @@
         "carotagem",
         "Wet drilling in concrete, Ø100–250 mm, 1600 W."
       ],
-      "name_pt": "Carotadora WEKA DK119 para betão a húmido"
+      "name_pt": "Carotadora WEKA DK119 para betão a húmido",
+      "specification_pt": "Dados técnicos publicados: potência publicada: 1600 W; diâmetros: Ø100–250 mm; perfuração ou corte com refrigeração a água. Confirmar modelo, alimentação elétrica, suporte, ligação, ferramenta compatível, material a trabalhar e acessórios incluídos antes da cotação."
     },
     {
       "id": "item-weka-dk32",
@@ -2471,7 +2559,8 @@
         "carotagem",
         "Wet stand drilling, 3200 W, 230 V, 3 speeds, Ø55–350 mm."
       ],
-      "name_pt": "Carotadora de coluna WEKA DK32"
+      "name_pt": "Carotadora de coluna WEKA DK32",
+      "specification_pt": "Dados técnicos publicados: potência publicada: 3200 W; alimentação: 230 V; 3 velocidades; diâmetros: Ø55–350 mm. Confirmar modelo, alimentação elétrica, suporte, ligação, ferramenta compatível, material a trabalhar e acessórios incluídos antes da cotação."
     },
     {
       "id": "item-weka-dk34",
@@ -2491,7 +2580,8 @@
         "carotagem",
         "Wet stand drilling, 3200 W, 230 V, 3 speeds, Ø80–450 mm."
       ],
-      "name_pt": "Carotadora de coluna WEKA DK34 para grandes diâmetros"
+      "name_pt": "Carotadora de coluna WEKA DK34 para grandes diâmetros",
+      "specification_pt": "Dados técnicos publicados: potência publicada: 3200 W; alimentação: 230 V; 3 velocidades; diâmetros: Ø80–450 mm. Confirmar modelo, alimentação elétrica, suporte, ligação, ferramenta compatível, material a trabalhar e acessórios incluídos antes da cotação."
     },
     {
       "id": "item-weka-sr65",
@@ -2511,7 +2601,8 @@
         "carotagem",
         "Water-cooled SR motor, 7500 W, 400 V, 6 speeds, Ø120–500 mm."
       ],
-      "name_pt": "Sistema de carotagem de coluna WEKA SR65"
+      "name_pt": "Sistema de carotagem de coluna WEKA SR65",
+      "specification_pt": "Dados técnicos publicados: potência publicada: 7500 W; alimentação: 400 V; 6 velocidades; diâmetros: Ø120–500 mm; perfuração ou corte com refrigeração a água. Confirmar modelo, alimentação elétrica, suporte, ligação, ferramenta compatível, material a trabalhar e acessórios incluídos antes da cotação."
     },
     {
       "id": "item-weka-sr75",
@@ -2531,7 +2622,8 @@
         "carotagem",
         "Wet large-diameter drilling, 7500 W, 400 V, 15 speeds, Ø150–900 mm."
       ],
-      "name_pt": "Sistema de carotagem de coluna WEKA SR75 para grandes diâmetros"
+      "name_pt": "Sistema de carotagem de coluna WEKA SR75 para grandes diâmetros",
+      "specification_pt": "Dados técnicos publicados: potência publicada: 7500 W; alimentação: 400 V; 15 velocidades; diâmetros: Ø150–900 mm. Confirmar modelo, alimentação elétrica, suporte, ligação, ferramenta compatível, material a trabalhar e acessórios incluídos antes da cotação."
     },
     {
       "id": "item-carbodiam-sku-pantera-pantera-125-ref-9194",
@@ -2562,7 +2654,8 @@
         "PANTERA DIA 125 MM",
         "bore not specified"
       ],
-      "name_pt": "Disco Carbodiam PANTERA Ø125 mm · PANTERA DIA 125 MM · Ref. 9194"
+      "name_pt": "Disco Carbodiam PANTERA Ø125 mm · PANTERA DIA 125 MM · Ref. 9194",
+      "specification_pt": "Referência do fabricante: 9194. Diâmetro: Ø125 mm. Diâmetro do furo ou ligação: confirmar na ficha técnica do fabricante. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-pantera-pantera-150-ref-9195",
@@ -2593,7 +2686,8 @@
         "PANTERA DIA 150 MM",
         "bore not specified"
       ],
-      "name_pt": "Disco Carbodiam PANTERA Ø150 mm · PANTERA DIA 150 MM · Ref. 9195"
+      "name_pt": "Disco Carbodiam PANTERA Ø150 mm · PANTERA DIA 150 MM · Ref. 9195",
+      "specification_pt": "Referência do fabricante: 9195. Diâmetro: Ø150 mm. Diâmetro do furo ou ligação: confirmar na ficha técnica do fabricante. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-pantera-pantera-180-ref-13857",
@@ -2624,7 +2718,8 @@
         "PANTERA DIA 180 MM",
         "bore not specified"
       ],
-      "name_pt": "Disco Carbodiam PANTERA Ø180 mm · PANTERA DIA 180 MM · Ref. 13857"
+      "name_pt": "Disco Carbodiam PANTERA Ø180 mm · PANTERA DIA 180 MM · Ref. 13857",
+      "specification_pt": "Referência do fabricante: 13857. Diâmetro: Ø180 mm. Diâmetro do furo ou ligação: confirmar na ficha técnica do fabricante. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-pantera-pantera-230-ref-8667",
@@ -2655,7 +2750,8 @@
         "PANTERA DIA 230 MM",
         "bore not specified"
       ],
-      "name_pt": "Disco Carbodiam PANTERA Ø230 mm · PANTERA DIA 230 MM · Ref. 8667"
+      "name_pt": "Disco Carbodiam PANTERA Ø230 mm · PANTERA DIA 230 MM · Ref. 8667",
+      "specification_pt": "Referência do fabricante: 8667. Diâmetro: Ø230 mm. Diâmetro do furo ou ligação: confirmar na ficha técnica do fabricante. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-pantera-pantera-300-h20-ref-9197",
@@ -2686,7 +2782,8 @@
         "PANTERA DIA 300 MM - H20",
         "bore 20 mm"
       ],
-      "name_pt": "Disco Carbodiam PANTERA Ø300 mm · PANTERA DIA 300 MM - H20 · Ref. 9197"
+      "name_pt": "Disco Carbodiam PANTERA Ø300 mm · PANTERA DIA 300 MM - H20 · Ref. 9197",
+      "specification_pt": "Referência do fabricante: 9197. Diâmetro: Ø300 mm. Furo: 20 mm. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-pantera-pantera-300-h254-ref-9198",
@@ -2717,7 +2814,8 @@
         "PANTERA DIA 300 MM - H25.4",
         "bore 25.4 mm"
       ],
-      "name_pt": "Disco Carbodiam PANTERA Ø300 mm · PANTERA DIA 300 MM - H25.4 · Ref. 9198"
+      "name_pt": "Disco Carbodiam PANTERA Ø300 mm · PANTERA DIA 300 MM - H25.4 · Ref. 9198",
+      "specification_pt": "Referência do fabricante: 9198. Diâmetro: Ø300 mm. Furo: 25.4 mm. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-pantera-pantera-350-h20-ref-9199",
@@ -2748,7 +2846,8 @@
         "PANTERA DIA 350 MM H20",
         "bore 20 mm"
       ],
-      "name_pt": "Disco Carbodiam PANTERA Ø350 mm · PANTERA DIA 350 MM H20 · Ref. 9199"
+      "name_pt": "Disco Carbodiam PANTERA Ø350 mm · PANTERA DIA 350 MM H20 · Ref. 9199",
+      "specification_pt": "Referência do fabricante: 9199. Diâmetro: Ø350 mm. Furo: 20 mm. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-pantera-pantera-350-h254-ref-9200",
@@ -2779,7 +2878,8 @@
         "PANTERA DIA 350 MM H25.4",
         "bore 25.4 mm"
       ],
-      "name_pt": "Disco Carbodiam PANTERA Ø350 mm · PANTERA DIA 350 MM H25.4 · Ref. 9200"
+      "name_pt": "Disco Carbodiam PANTERA Ø350 mm · PANTERA DIA 350 MM H25.4 · Ref. 9200",
+      "specification_pt": "Referência do fabricante: 9200. Diâmetro: Ø350 mm. Furo: 25.4 mm. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-pantera-pantera-400-h20-ref-9202",
@@ -2810,7 +2910,8 @@
         "PANTERA DIA 400 MM H20",
         "bore 20 mm"
       ],
-      "name_pt": "Disco Carbodiam PANTERA Ø400 mm · PANTERA DIA 400 MM H20 · Ref. 9202"
+      "name_pt": "Disco Carbodiam PANTERA Ø400 mm · PANTERA DIA 400 MM H20 · Ref. 9202",
+      "specification_pt": "Referência do fabricante: 9202. Diâmetro: Ø400 mm. Furo: 20 mm. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-pantera-pantera-400-h254-ref-9201",
@@ -2841,7 +2942,8 @@
         "PANTERA DIA 400 MM H25.4",
         "bore 25.4 mm"
       ],
-      "name_pt": "Disco Carbodiam PANTERA Ø400 mm · PANTERA DIA 400 MM H25.4 · Ref. 9201"
+      "name_pt": "Disco Carbodiam PANTERA Ø400 mm · PANTERA DIA 400 MM H25.4 · Ref. 9201",
+      "specification_pt": "Referência do fabricante: 9201. Diâmetro: Ø400 mm. Furo: 25.4 mm. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-neutre-pantera-neutre-125-ref-15449",
@@ -2872,7 +2974,8 @@
         "PANTERA NEUTRE DIA 125 MM",
         "bore not specified"
       ],
-      "name_pt": "Disco Carbodiam NEUTRE Ø125 mm · PANTERA NEUTRE DIA 125 MM · Ref. 15449"
+      "name_pt": "Disco Carbodiam NEUTRE Ø125 mm · PANTERA NEUTRE DIA 125 MM · Ref. 15449",
+      "specification_pt": "Referência do fabricante: 15449. Diâmetro: Ø125 mm. Diâmetro do furo ou ligação: confirmar na ficha técnica do fabricante. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-neutre-pantera-neutre-125-alt-ref-20435",
@@ -2903,7 +3006,8 @@
         "PANTERA NEUTRE DIA 125 MM",
         "bore not specified"
       ],
-      "name_pt": "Disco Carbodiam NEUTRE Ø125 mm · PANTERA NEUTRE DIA 125 MM · Ref. 20435"
+      "name_pt": "Disco Carbodiam NEUTRE Ø125 mm · PANTERA NEUTRE DIA 125 MM · Ref. 20435",
+      "specification_pt": "Referência do fabricante: 20435. Diâmetro: Ø125 mm. Diâmetro do furo ou ligação: confirmar na ficha técnica do fabricante. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-neutre-pantera-neutre-150-ref-15450",
@@ -2934,7 +3038,8 @@
         "PANTERA NEUTRE DIA 150 MM",
         "bore not specified"
       ],
-      "name_pt": "Disco Carbodiam NEUTRE Ø150 mm · PANTERA NEUTRE DIA 150 MM · Ref. 15450"
+      "name_pt": "Disco Carbodiam NEUTRE Ø150 mm · PANTERA NEUTRE DIA 150 MM · Ref. 15450",
+      "specification_pt": "Referência do fabricante: 15450. Diâmetro: Ø150 mm. Diâmetro do furo ou ligação: confirmar na ficha técnica do fabricante. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-neutre-pantera-neutre-180-ref-15451",
@@ -2965,7 +3070,8 @@
         "PANTERA NEUTRE DIA 180 MM",
         "bore not specified"
       ],
-      "name_pt": "Disco Carbodiam NEUTRE Ø180 mm · PANTERA NEUTRE DIA 180 MM · Ref. 15451"
+      "name_pt": "Disco Carbodiam NEUTRE Ø180 mm · PANTERA NEUTRE DIA 180 MM · Ref. 15451",
+      "specification_pt": "Referência do fabricante: 15451. Diâmetro: Ø180 mm. Diâmetro do furo ou ligação: confirmar na ficha técnica do fabricante. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-neutre-pantera-neutre-230-ref-15452",
@@ -2996,7 +3102,8 @@
         "PANTERA NEUTRE DIA 230 MM",
         "bore not specified"
       ],
-      "name_pt": "Disco Carbodiam NEUTRE Ø230 mm · PANTERA NEUTRE DIA 230 MM · Ref. 15452"
+      "name_pt": "Disco Carbodiam NEUTRE Ø230 mm · PANTERA NEUTRE DIA 230 MM · Ref. 15452",
+      "specification_pt": "Referência do fabricante: 15452. Diâmetro: Ø230 mm. Diâmetro do furo ou ligação: confirmar na ficha técnica do fabricante. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-neutre-pantera-neutre-300-h254-ref-19853",
@@ -3027,7 +3134,8 @@
         "PANTERA NEUTRE DIA 300 MM H25.4",
         "bore 25.4 mm"
       ],
-      "name_pt": "Disco Carbodiam NEUTRE Ø300 mm · PANTERA NEUTRE DIA 300 MM H25.4 · Ref. 19853"
+      "name_pt": "Disco Carbodiam NEUTRE Ø300 mm · PANTERA NEUTRE DIA 300 MM H25.4 · Ref. 19853",
+      "specification_pt": "Referência do fabricante: 19853. Diâmetro: Ø300 mm. Furo: 25.4 mm. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-neutre-pantera-neutre-350-h20-ref-15453",
@@ -3058,7 +3166,8 @@
         "PANTERA NEUTRE DIA 350 MM H20",
         "bore 20 mm"
       ],
-      "name_pt": "Disco Carbodiam NEUTRE Ø350 mm · PANTERA NEUTRE DIA 350 MM H20 · Ref. 15453"
+      "name_pt": "Disco Carbodiam NEUTRE Ø350 mm · PANTERA NEUTRE DIA 350 MM H20 · Ref. 15453",
+      "specification_pt": "Referência do fabricante: 15453. Diâmetro: Ø350 mm. Furo: 20 mm. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-neutre-pantera-neutre-350-h254-ref-15454",
@@ -3089,7 +3198,8 @@
         "PANTERA NEUTRE DIA 350 MM H25.4",
         "bore 25.4 mm"
       ],
-      "name_pt": "Disco Carbodiam NEUTRE Ø350 mm · PANTERA NEUTRE DIA 350 MM H25.4 · Ref. 15454"
+      "name_pt": "Disco Carbodiam NEUTRE Ø350 mm · PANTERA NEUTRE DIA 350 MM H25.4 · Ref. 15454",
+      "specification_pt": "Referência do fabricante: 15454. Diâmetro: Ø350 mm. Furo: 25.4 mm. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-neutre-pantera-neutre-400-h254-ref-15460",
@@ -3120,7 +3230,8 @@
         "PANTERA NEUTRE DIA 400 MM H25.4",
         "bore 25.4 mm"
       ],
-      "name_pt": "Disco Carbodiam NEUTRE Ø400 mm · PANTERA NEUTRE DIA 400 MM H25.4 · Ref. 15460"
+      "name_pt": "Disco Carbodiam NEUTRE Ø400 mm · PANTERA NEUTRE DIA 400 MM H25.4 · Ref. 15460",
+      "specification_pt": "Referência do fabricante: 15460. Diâmetro: Ø400 mm. Furo: 25.4 mm. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-crack-crack-chaser-125-ref-11603",
@@ -3151,7 +3262,8 @@
         "CRACK CHASER DIA125",
         "bore not specified"
       ],
-      "name_pt": "Disco Carbodiam CRACK Ø125 mm · CRACK CHASER DIA125 · Ref. 11603"
+      "name_pt": "Disco Carbodiam CRACK Ø125 mm · CRACK CHASER DIA125 · Ref. 11603",
+      "specification_pt": "Referência do fabricante: 11603. Diâmetro: Ø125 mm. Diâmetro do furo ou ligação: confirmar na ficha técnica do fabricante. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-crack-crack-chaser-150-ref-13408",
@@ -3182,7 +3294,8 @@
         "CRACK CHASER DIA 150",
         "bore not specified"
       ],
-      "name_pt": "Disco Carbodiam CRACK Ø150 mm · CRACK CHASER DIA 150 · Ref. 13408"
+      "name_pt": "Disco Carbodiam CRACK Ø150 mm · CRACK CHASER DIA 150 · Ref. 13408",
+      "specification_pt": "Referência do fabricante: 13408. Diâmetro: Ø150 mm. Diâmetro do furo ou ligação: confirmar na ficha técnica do fabricante. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-crack-crack-chaser-230-ref-13409",
@@ -3213,7 +3326,8 @@
         "CRACK CHASER DIA 230",
         "bore not specified"
       ],
-      "name_pt": "Disco Carbodiam CRACK Ø230 mm · CRACK CHASER DIA 230 · Ref. 13409"
+      "name_pt": "Disco Carbodiam CRACK Ø230 mm · CRACK CHASER DIA 230 · Ref. 13409",
+      "specification_pt": "Referência do fabricante: 13409. Diâmetro: Ø230 mm. Diâmetro do furo ou ligação: confirmar na ficha técnica do fabricante. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-acier-acier-300-h20-ref-14491",
@@ -3244,7 +3358,8 @@
         "DISQUE ACIER DIA 300 H20",
         "bore 20 mm"
       ],
-      "name_pt": "Disco Carbodiam ACIER Ø300 mm · DISQUE ACIER DIA 300 H20 · Ref. 14491"
+      "name_pt": "Disco Carbodiam ACIER Ø300 mm · DISQUE ACIER DIA 300 H20 · Ref. 14491",
+      "specification_pt": "Referência do fabricante: 14491. Diâmetro: Ø300 mm. Furo: 20 mm. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-acier-acier-350-h20-ref-9776",
@@ -3275,7 +3390,8 @@
         "DISQUE ACIER DIA 350H20",
         "bore not specified"
       ],
-      "name_pt": "Disco Carbodiam ACIER Ø350 mm · DISQUE ACIER DIA 350H20 · Ref. 9776"
+      "name_pt": "Disco Carbodiam ACIER Ø350 mm · DISQUE ACIER DIA 350H20 · Ref. 9776",
+      "specification_pt": "Referência do fabricante: 9776. Diâmetro: Ø350 mm. Diâmetro do furo ou ligação: confirmar na ficha técnica do fabricante. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-acier-acier-400-h20-ref-9777",
@@ -3306,7 +3422,8 @@
         "DISQUE ACIER DIA 400 H20",
         "bore 20 mm"
       ],
-      "name_pt": "Disco Carbodiam ACIER Ø400 mm · DISQUE ACIER DIA 400 H20 · Ref. 9777"
+      "name_pt": "Disco Carbodiam ACIER Ø400 mm · DISQUE ACIER DIA 400 H20 · Ref. 9777",
+      "specification_pt": "Referência do fabricante: 9777. Diâmetro: Ø400 mm. Furo: 20 mm. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-beton-beton-400-ref-19722",
@@ -3337,7 +3454,8 @@
         "DISQUE BETON DIA 400H20 - T&P",
         "bore not specified"
       ],
-      "name_pt": "Disco Carbodiam BETON Ø400 mm · DISQUE BETON DIA 400H20 - T&P · Ref. 19722"
+      "name_pt": "Disco Carbodiam BETON Ø400 mm · DISQUE BETON DIA 400H20 - T&P · Ref. 19722",
+      "specification_pt": "Referência do fabricante: 19722. Diâmetro: Ø400 mm. Diâmetro do furo ou ligação: confirmar na ficha técnica do fabricante. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-beton-beton-600-h60-ref-19703",
@@ -3368,7 +3486,8 @@
         "DISQUE BETON DIA 600 SILENCIEUX H60",
         "bore 60 mm"
       ],
-      "name_pt": "Disco Carbodiam BETON Ø600 mm · DISQUE BETON DIA 600 SILENCIEUX H60 · Ref. 19703"
+      "name_pt": "Disco Carbodiam BETON Ø600 mm · DISQUE BETON DIA 600 SILENCIEUX H60 · Ref. 19703",
+      "specification_pt": "Referência do fabricante: 19703. Diâmetro: Ø600 mm. Furo: 60 mm. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-beton-beton-800-h60-ref-14405",
@@ -3399,7 +3518,8 @@
         "DISQUE BETON DIA 800 SILENCIEUX H60",
         "bore 60 mm"
       ],
-      "name_pt": "Disco Carbodiam BETON Ø800 mm · DISQUE BETON DIA 800 SILENCIEUX H60 · Ref. 14405"
+      "name_pt": "Disco Carbodiam BETON Ø800 mm · DISQUE BETON DIA 800 SILENCIEUX H60 · Ref. 14405",
+      "specification_pt": "Referência do fabricante: 14405. Diâmetro: Ø800 mm. Furo: 60 mm. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-beton-beton-800-h60-laser-ref-19793",
@@ -3430,7 +3550,8 @@
         "DISQUE BETON DIA 800 SILENCIEUX H60 - LASER",
         "bore 60 mm"
       ],
-      "name_pt": "Disco Carbodiam BETON Ø800 mm · DISQUE BETON DIA 800 SILENCIEUX H60 - LASER · Ref. 19793"
+      "name_pt": "Disco Carbodiam BETON Ø800 mm · DISQUE BETON DIA 800 SILENCIEUX H60 - LASER · Ref. 19793",
+      "specification_pt": "Referência do fabricante: 19793. Diâmetro: Ø800 mm. Furo: 60 mm. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-beton-beton-900-h60-silencieux-ref-15144",
@@ -3461,7 +3582,8 @@
         "DISQUE BETON DIA 900 SILENCIEUX H60",
         "bore 60 mm"
       ],
-      "name_pt": "Disco Carbodiam BETON Ø900 mm · DISQUE BETON DIA 900 SILENCIEUX H60 · Ref. 15144"
+      "name_pt": "Disco Carbodiam BETON Ø900 mm · DISQUE BETON DIA 900 SILENCIEUX H60 · Ref. 15144",
+      "specification_pt": "Referência do fabricante: 15144. Diâmetro: Ø900 mm. Furo: 60 mm. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-beton-beton-900-h60-ref-15145",
@@ -3492,7 +3614,8 @@
         "DISQUE BETON DIA 900 H60",
         "bore 60 mm"
       ],
-      "name_pt": "Disco Carbodiam BETON Ø900 mm · DISQUE BETON DIA 900 H60 · Ref. 15145"
+      "name_pt": "Disco Carbodiam BETON Ø900 mm · DISQUE BETON DIA 900 H60 · Ref. 15145",
+      "specification_pt": "Referência do fabricante: 15145. Diâmetro: Ø900 mm. Furo: 60 mm. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-betonsol-beton-sol-600-1-ref-13745",
@@ -3523,7 +3646,8 @@
         "DISQUE BETON SOL DIA 600",
         "bore not specified"
       ],
-      "name_pt": "Disco Carbodiam BETONSOL Ø600 mm · DISQUE BETON SOL DIA 600 · Ref. 13745"
+      "name_pt": "Disco Carbodiam BETONSOL Ø600 mm · DISQUE BETON SOL DIA 600 · Ref. 13745",
+      "specification_pt": "Referência do fabricante: 13745. Diâmetro: Ø600 mm. Diâmetro do furo ou ligação: confirmar na ficha técnica do fabricante. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-betonsol-beton-sol-600-2-ref-14270",
@@ -3554,7 +3678,8 @@
         "DISQUE BETON SOL DIA 600",
         "bore not specified"
       ],
-      "name_pt": "Disco Carbodiam BETONSOL Ø600 mm · DISQUE BETON SOL DIA 600 · Ref. 14270"
+      "name_pt": "Disco Carbodiam BETONSOL Ø600 mm · DISQUE BETON SOL DIA 600 · Ref. 14270",
+      "specification_pt": "Referência do fabricante: 14270. Diâmetro: Ø600 mm. Diâmetro do furo ou ligação: confirmar na ficha técnica do fabricante. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-betonsol-beton-sol-600-bm15-ref-14475",
@@ -3585,7 +3710,8 @@
         "DISQUE BETON SOL DIA 600 BM15",
         "bore not specified"
       ],
-      "name_pt": "Disco Carbodiam BETONSOL Ø600 mm · DISQUE BETON SOL DIA 600 BM15 · Ref. 14475"
+      "name_pt": "Disco Carbodiam BETONSOL Ø600 mm · DISQUE BETON SOL DIA 600 BM15 · Ref. 14475",
+      "specification_pt": "Referência do fabricante: 14475. Diâmetro: Ø600 mm. Diâmetro do furo ou ligação: confirmar na ficha técnica do fabricante. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-incisor-incisor-125-ref-5182",
@@ -3616,7 +3742,8 @@
         "INCISOR DIA 125",
         "bore not specified"
       ],
-      "name_pt": "Disco Carbodiam INCISOR Ø125 mm · INCISOR DIA 125 · Ref. 5182"
+      "name_pt": "Disco Carbodiam INCISOR Ø125 mm · INCISOR DIA 125 · Ref. 5182",
+      "specification_pt": "Referência do fabricante: 5182. Diâmetro: Ø125 mm. Diâmetro do furo ou ligação: confirmar na ficha técnica do fabricante. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-incisor-incisor-230-ref-5097",
@@ -3647,7 +3774,8 @@
         "INCISOR DIA 230",
         "bore not specified"
       ],
-      "name_pt": "Disco Carbodiam INCISOR Ø230 mm · INCISOR DIA 230 · Ref. 5097"
+      "name_pt": "Disco Carbodiam INCISOR Ø230 mm · INCISOR DIA 230 · Ref. 5097",
+      "specification_pt": "Referência do fabricante: 5097. Diâmetro: Ø230 mm. Diâmetro do furo ou ligação: confirmar na ficha técnica do fabricante. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-incisor-incisor-300-h20-ref-4237",
@@ -3678,7 +3806,8 @@
         "INCISOR DIA 300 - H20",
         "bore 20 mm"
       ],
-      "name_pt": "Disco Carbodiam INCISOR Ø300 mm · INCISOR DIA 300 - H20 · Ref. 4237"
+      "name_pt": "Disco Carbodiam INCISOR Ø300 mm · INCISOR DIA 300 - H20 · Ref. 4237",
+      "specification_pt": "Referência do fabricante: 4237. Diâmetro: Ø300 mm. Furo: 20 mm. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-incisor-incisor-300-h254-ref-4474",
@@ -3709,7 +3838,8 @@
         "INCISOR DIA 300 - H25.4",
         "bore 25.4 mm"
       ],
-      "name_pt": "Disco Carbodiam INCISOR Ø300 mm · INCISOR DIA 300 - H25.4 · Ref. 4474"
+      "name_pt": "Disco Carbodiam INCISOR Ø300 mm · INCISOR DIA 300 - H25.4 · Ref. 4474",
+      "specification_pt": "Referência do fabricante: 4474. Diâmetro: Ø300 mm. Furo: 25.4 mm. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-incisor-incisor-350-h20-ref-4475",
@@ -3740,7 +3870,8 @@
         "INCISOR DIA 350 - H20",
         "bore 20 mm"
       ],
-      "name_pt": "Disco Carbodiam INCISOR Ø350 mm · INCISOR DIA 350 - H20 · Ref. 4475"
+      "name_pt": "Disco Carbodiam INCISOR Ø350 mm · INCISOR DIA 350 - H20 · Ref. 4475",
+      "specification_pt": "Referência do fabricante: 4475. Diâmetro: Ø350 mm. Furo: 20 mm. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-incisor-incisor-350-h222-ref-5184",
@@ -3771,7 +3902,8 @@
         "INCISOR DIA 350 - H22.2",
         "bore 22.2 mm"
       ],
-      "name_pt": "Disco Carbodiam INCISOR Ø350 mm · INCISOR DIA 350 - H22.2 · Ref. 5184"
+      "name_pt": "Disco Carbodiam INCISOR Ø350 mm · INCISOR DIA 350 - H22.2 · Ref. 5184",
+      "specification_pt": "Referência do fabricante: 5184. Diâmetro: Ø350 mm. Furo: 22.2 mm. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-incisor-incisor-350-h254-ref-4476",
@@ -3802,7 +3934,8 @@
         "INCISOR DIA 350 - H25.4",
         "bore 25.4 mm"
       ],
-      "name_pt": "Disco Carbodiam INCISOR Ø350 mm · INCISOR DIA 350 - H25.4 · Ref. 4476"
+      "name_pt": "Disco Carbodiam INCISOR Ø350 mm · INCISOR DIA 350 - H25.4 · Ref. 4476",
+      "specification_pt": "Referência do fabricante: 4476. Diâmetro: Ø350 mm. Furo: 25.4 mm. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-incisor-incisor-400-h20-ref-5185",
@@ -3833,7 +3966,8 @@
         "INCISOR DIA 400 - H20",
         "bore 20 mm"
       ],
-      "name_pt": "Disco Carbodiam INCISOR Ø400 mm · INCISOR DIA 400 - H20 · Ref. 5185"
+      "name_pt": "Disco Carbodiam INCISOR Ø400 mm · INCISOR DIA 400 - H20 · Ref. 5185",
+      "specification_pt": "Referência do fabricante: 5185. Diâmetro: Ø400 mm. Furo: 20 mm. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     },
     {
       "id": "item-carbodiam-sku-incisor-incisor-400-h254-ref-5176",
@@ -3864,7 +3998,8 @@
         "INCISOR DIA 400 - H25.4",
         "bore 25.4 mm"
       ],
-      "name_pt": "Disco Carbodiam INCISOR Ø400 mm · INCISOR DIA 400 - H25.4 · Ref. 5176"
+      "name_pt": "Disco Carbodiam INCISOR Ø400 mm · INCISOR DIA 400 - H25.4 · Ref. 5176",
+      "specification_pt": "Referência do fabricante: 5176. Diâmetro: Ø400 mm. Furo: 25.4 mm. Antes da cotação, confirmar material e aplicação, máquina compatível, operação a seco ou com refrigeração a água, quantidade, disponibilidade e prazo de fornecimento."
     }
   ],
   "taxonomy": [
@@ -3922,8 +4057,8 @@
     },
     {
       "id": "hvac-electrical",
-      "name_en": "Air conditioning & electrical",
-      "name_pt": "Climatização e material elétrico",
+      "name_en": "HVAC & electrical",
+      "name_pt": "Climatização e elétrica",
       "aliases": [
         "air conditioner",
         "ar condicionado",
@@ -3971,8 +4106,8 @@
     },
     {
       "id": "cleaning-facilities",
-      "name_en": "Cleaning & facilities maintenance",
-      "name_pt": "Limpeza e manutenção de instalações",
+      "name_en": "Cleaning & facilities",
+      "name_pt": "Limpeza e facilities",
       "aliases": [
         "cleaning",
         "limpeza",
@@ -3988,8 +4123,8 @@
     },
     {
       "id": "services-contractors",
-      "name_en": "Technical services & contractors",
-      "name_pt": "Serviços técnicos e empreiteiros",
+      "name_en": "Services & contractors",
+      "name_pt": "Serviços e empreiteiros",
       "aliases": [
         "service",
         "serviço",
