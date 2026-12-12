@@ -204,3 +204,90 @@ export async function upsertPrivateSourcingSupplier(request,env){
   const row=await env.SOURCE_AO_DB.prepare('SELECT * FROM private_sourcing_suppliers WHERE id=?').bind(supplierId).first();
   return json(env,{ok:true,confidential:true,supplier:hydrate(row)},201);
 }
+
+function supplierCountry(location=''){
+  const text=String(location).toLowerCase();
+  if(/namibia/.test(text))return 'NA';
+  if(/south\\s+africa|africa do sul/.test(text))return 'ZA';
+  return 'AO';
+}
+
+export async function migrateLegacySupplierContacts(request,env){
+  if(!isAdmin(request,env))return fail(env,401,'unauthorized','Admin authorization required.');
+  if(!env.PII_ENCRYPTION_KEY)return fail(env,503,'privacy_key_unavailable','Secure supplier storage is not configured.');
+  try{
+    const result=await env.SOURCE_AO_DB.prepare(`
+      SELECT id,name,legal_name,location,website,public_status,last_verified_at,
+             categories_json,capabilities_json,phone,whatsapp,email
+      FROM suppliers
+      WHERE NULLIF(TRIM(COALESCE(phone,'')),'') IS NOT NULL
+         OR NULLIF(TRIM(COALESCE(whatsapp,'')),'') IS NOT NULL
+         OR NULLIF(TRIM(COALESCE(email,'')),'') IS NOT NULL
+    `).all();
+    const rows=result.results||[];
+    const statements=[];
+    for(const row of rows){
+      const contact={
+        ...(row.phone?{phone:String(row.phone)}:{}),
+        ...(row.whatsapp?{whatsapp:String(row.whatsapp)}:{}),
+        ...(row.email?{email:String(row.email)}:{})
+      };
+      const encrypted=await encryptPrivateText(JSON.stringify(contact),env.PII_ENCRYPTION_KEY);
+      let capabilities=[];
+      try{capabilities=JSON.parse(row.capabilities_json||'[]')}catch{capabilities=[]}
+      const country=supplierCountry(row.location);
+      const quality=QUALITY.has(row.public_status)?row.public_status:'source_checked';
+      statements.push(env.SOURCE_AO_DB.prepare(`
+        INSERT INTO private_sourcing_suppliers(
+          id,name,country_code,market_channel,supplier_role,location,website,capabilities_json,brands_json,
+          quality_status,quality_evidence_json,availability_status,private_contact_encrypted,contact_hint,
+          internal_notes,last_verified_at
+        ) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+        ON CONFLICT(id) DO UPDATE SET
+          name=excluded.name,
+          country_code=excluded.country_code,
+          market_channel=excluded.market_channel,
+          supplier_role=excluded.supplier_role,
+          location=excluded.location,
+          website=excluded.website,
+          capabilities_json=excluded.capabilities_json,
+          quality_status=excluded.quality_status,
+          private_contact_encrypted=COALESCE(private_sourcing_suppliers.private_contact_encrypted,excluded.private_contact_encrypted),
+          contact_hint=COALESCE(private_sourcing_suppliers.contact_hint,excluded.contact_hint),
+          last_verified_at=COALESCE(excluded.last_verified_at,private_sourcing_suppliers.last_verified_at),
+          updated_at=CURRENT_TIMESTAMP
+      `).bind(
+        row.id,row.name,country,country==='AO'?'formal':'regional','supplier',row.location||null,
+        safeUrl(row.website),JSON.stringify(array(capabilities,50)),'[]',quality,'[]','unknown',
+        encrypted,contactHint(contact),null,row.last_verified_at||null
+      ));
+    }
+    if(rows.length){
+      statements.push(env.SOURCE_AO_DB.prepare(`
+        UPDATE suppliers SET phone=NULL,whatsapp=NULL,email=NULL
+        WHERE NULLIF(TRIM(COALESCE(phone,'')),'') IS NOT NULL
+           OR NULLIF(TRIM(COALESCE(whatsapp,'')),'') IS NOT NULL
+           OR NULLIF(TRIM(COALESCE(email,'')),'') IS NOT NULL
+      `));
+      await env.SOURCE_AO_DB.batch(statements);
+    }
+    const remaining=await env.SOURCE_AO_DB.prepare(`
+      SELECT COUNT(*) total FROM suppliers
+      WHERE NULLIF(TRIM(COALESCE(phone,'')),'') IS NOT NULL
+         OR NULLIF(TRIM(COALESCE(whatsapp,'')),'') IS NOT NULL
+         OR NULLIF(TRIM(COALESCE(email,'')),'') IS NOT NULL
+    `).first();
+    if(Number(remaining?.total||0)!==0){
+      return fail(env,503,'legacy_contact_cleanup_incomplete','Legacy supplier contact cleanup did not complete.');
+    }
+    return json(env,{
+      ok:true,
+      confidential:true,
+      migrated_count:rows.length,
+      cleared_count:rows.length,
+      remaining_legacy_contacts:0
+    });
+  }catch{
+    return fail(env,503,'legacy_contact_migration_failed','Legacy supplier contact migration could not be completed safely.');
+  }
+}
