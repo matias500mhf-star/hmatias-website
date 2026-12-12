@@ -4,10 +4,10 @@ import { services } from "../data/site";
 const isEnglish = Astro.url.pathname.startsWith("/en/");
 const serviceItems = isEnglish
   ? [
-      { number: "01", title: "Construction and remodelling", description: "Buildings · Infrastructure · Paving · Finishes", href: "/en/construction/", icon: "building" },
-      { number: "02", title: "Facilities and maintenance", description: "Building maintenance · Cleaning · Operational support", href: "/en/facilities/", icon: "maintenance" },
-      { number: "03", title: "Materials and equipment supply", description: "Construction materials · Tools · Equipment · PPE", href: "/en/supply/", icon: "supply" },
-      { number: "04", title: "Business Services", description: "Administrative support · Documentation · Business services", href: "/en/business-services/", icon: "business" }
+      { number: "01", title: "Civil construction and remodelling", description: "Buildings · Infrastructure · Roofing · Paving and finishes", href: "/en/construction/", icon: "building" },
+      { number: "02", title: "Facilities maintenance", description: "Preventive and corrective maintenance · Cleaning · Site support", href: "/en/facilities/", icon: "maintenance" },
+      { number: "03", title: "Procurement and supply", description: "Construction materials · Equipment · PPE · Industrial consumables", href: "/en/supply/", icon: "supply" },
+      { number: "04", title: "Business support services", description: "Administrative support · Document management · Operational assistance", href: "/en/business-services/", icon: "business" }
     ]
   : services;
 ---
@@ -21,8 +21,8 @@ const serviceItems = isEnglish
       </h2>
     </div>
     <p>{isEnglish
-      ? "Choose a service to review its scope and send an enquiry."
-      : "Escolha uma área para consultar o serviço e enviar o seu pedido."}</p>
+      ? "Review each service scope and the information required for a commercial quotation."
+      : "Consulte o âmbito de cada serviço e a informação necessária para preparar uma proposta comercial."}</p>
   </div>
 
   <div class="service-list">
