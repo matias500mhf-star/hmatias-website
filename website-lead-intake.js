@@ -57,7 +57,7 @@
         get('supply_target_date')&&text('Prazo pretendido para entrega: ','Required delivery date: ')+get('supply_target_date'),
         alternativeLabel&&text('Alternativa equivalente: ','Equivalent alternative: ')+alternativeLabel,
         get('supply_specification')&&text('Especificações técnicas / norma: ','Technical specifications / standard: ')+get('supply_specification')
-      ].filter(Boolean).join('\\n').slice(0,2400);
+      ].filter(Boolean).join('\n').slice(0,2400);
     }
     if(config.kind==='clean'){
       let items=[];
