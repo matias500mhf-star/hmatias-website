@@ -46,14 +46,21 @@
     if(config.kind==='contact'&&get('supply_item')){
       const alternative=get('supply_alternative');
       const alternativeLabel=alternative==='yes'?text('Sim','Yes'):
-        alternative==='no'?text('Não — referência exacta','No — exact reference'):
+        alternative==='no'?text('Não — exige referência exacta','No — exact reference required'):
         alternative==='approval'?text('Sujeito a aprovação técnica','Subject to technical approval'):'';
+      const unitLabels={
+        unit:text('unidade','unit'),set:text('conjunto','set'),box:text('caixa','box'),
+        metre:text('metro','metre'),m2:'m²',kg:'kg',tonne:text('tonelada','tonne'),
+        litre:text('litro','litre'),roll:text('rolo','roll'),pack:text('embalagem','pack'),
+        other:text('outra','other')
+      };
+      const supplyUnit=unitLabels[get('supply_unit')]||get('supply_unit');
       return [
         baseDetails,
         text('DADOS DO FORNECIMENTO','SUPPLY DETAILS'),
         text('Produto / material / equipamento: ','Product / material / equipment: ')+get('supply_item'),
         get('supply_reference')&&text('Fabricante / referência: ','Manufacturer / reference: ')+get('supply_reference'),
-        get('supply_quantity')&&text('Quantidade: ','Quantity: ')+[get('supply_quantity'),get('supply_unit')].filter(Boolean).join(' '),
+        get('supply_quantity')&&text('Quantidade: ','Quantity: ')+[get('supply_quantity'),supplyUnit].filter(Boolean).join(' '),
         get('supply_target_date')&&text('Prazo pretendido para entrega: ','Required delivery date: ')+get('supply_target_date'),
         alternativeLabel&&text('Alternativa equivalente: ','Equivalent alternative: ')+alternativeLabel,
         get('supply_specification')&&text('Especificações técnicas / norma: ','Technical specifications / standard: ')+get('supply_specification')
