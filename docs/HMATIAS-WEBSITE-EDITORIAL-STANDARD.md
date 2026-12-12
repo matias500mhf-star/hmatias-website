@@ -33,9 +33,10 @@ A linguagem deve demonstrar âmbito, requisitos, método, condições e capacida
 
 ## 3. Norma linguística
 
-- Português de Angola, com grafia consistente ao longo do website. Adoptar a forma editorial usada nos materiais institucionais da empresa: **projecto, projectos, protecção, eléctrico, actualização, correctivo/correctiva**.
+- Português de Angola, com grafia consistente segundo o Acordo Ortográfico: **projeto, projetos, proteção, elétrico, atualização, corretivo/corretiva, selecione, exato**.
 - Não misturar grafias diferentes na mesma página ou entre páginas equivalentes.
-- Preferir frases directas, verbos concretos e termos comerciais verificáveis.
+- Manter **contacto** como forma institucional corrente da marca.
+- Preferir frases diretas, verbos concretos e termos comerciais verificáveis.
 - Evitar traduções literais do inglês quando existe expressão técnica corrente em português.
 - Em inglês, usar inglês britânico: *remodelling, organisation, quotation, programme, fulfilment*.
 - Datas, unidades, símbolos técnicos e separadores numéricos devem seguir um padrão único.
