@@ -220,7 +220,7 @@ const privacyHref = isEnglish ? "/en/privacy/" : "/privacidade/";
           (isEnglish ? "Required delivery date: " : "Prazo pretendido para entrega: ") + clean(data.get("supply_target_date")),
           (isEnglish ? "Equivalent alternative: " : "Alternativa equivalente: ") + clean(data.get("supply_alternative")),
           (isEnglish ? "Technical specifications / standard: " : "Especificações técnicas / norma: ") + clean(data.get("supply_specification"))
-        ].filter((value) => !value.endsWith(": ")).join("\n")) : []
+        ].filter((value) => !value.endsWith(": ")).join("\n") : [])
       ].filter(Boolean).join("\n\n")
     };
     const en = (document.documentElement.lang || "").toLowerCase().startsWith("en");
