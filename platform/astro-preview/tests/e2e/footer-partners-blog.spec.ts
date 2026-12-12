@@ -167,8 +167,8 @@ for (const homepage of homepageRoutes) {
 
     const quotationLink = page.locator(".footer-contacts a[data-analytics-event='quote_cta_click']");
     await expect(quotationLink).toBeVisible();
-    await expect(quotationLink).toContainText(homepage.language === "en" ? "Send an email enquiry" : "Enviar pedido por e-mail");
-    await expect(quotationLink).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\.com\?subject=/);
+    await expect(quotationLink).toContainText(homepage.language === "en" ? "Request a commercial quotation" : "Solicitar proposta comercial");
+    await expect(quotationLink).toHaveAttribute("href", homepage.language === "en" ? "/en/contact/" : "/contacto/");
     await expect(quotationLink).not.toHaveAttribute("target");
     await expect(quotationLink).not.toHaveAttribute("rel", /noopener noreferrer/);
 
