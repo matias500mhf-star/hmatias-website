@@ -14,7 +14,7 @@ language: "pt-AO"
 draft: false
 ---
 
-A manutenção preventiva começa com informação organizada sobre os activos e as condições de utilização. Sem inventário, histórico e responsáveis, o calendário transforma-se numa lista de tarefas que pode não reflectir o risco real da instalação.
+A manutenção preventiva começa com informação organizada sobre os activos e as condições de utilização. Sem inventário, histórico e responsáveis, o calendário transforma-se numa lista de tarefas que pode não refletir o risco real da instalação.
 
 Um plano útil liga cada activo a uma rotina, a uma evidência de execução e a uma regra de escalonamento quando é detectada uma anomalia.
 
@@ -26,7 +26,7 @@ Não atribua uma idade ou condição técnica sem evidência. Quando um dado é 
 
 ## 2. Classifique a criticidade
 
-Avalie o impacto de uma falha na segurança, continuidade da actividade, conformidade, custo de reparação e disponibilidade de peças. A classificação deve reflectir o uso real da instalação e não apenas o valor de aquisição do equipamento.
+Avalie o impacto de uma falha na segurança, continuidade da atividade, conformidade, custo de reparação e disponibilidade de peças. A classificação deve refletir o uso real da instalação e não apenas o valor de aquisição do equipamento.
 
 Activos críticos podem exigir verificações mais frequentes, redundância, peças de reserva ou um procedimento de resposta específico.
 
@@ -38,7 +38,7 @@ Evite frequências arbitrárias. Uma periodicidade deve ter fundamento e ser rev
 
 ## 4. Organize o calendário e as responsabilidades
 
-Associe cada tarefa a uma data ou janela, responsável, recurso necessário e condição de acesso. Identifique actividades que exigem técnico habilitado, autorização, isolamento de energia ou interrupção de serviço.
+Associe cada tarefa a uma data ou janela, responsável, recurso necessário e condição de acesso. Identifique atividades que exigem técnico habilitado, autorização, isolamento de energia ou interrupção de serviço.
 
 O calendário deve distinguir manutenção planeada, inspeção, reparação corretiva e resposta de emergência.
 
