@@ -130,6 +130,7 @@ test("footer partnership application follows the active language", async ({ page
 test("all English routes expose matching language, brand descriptions and reciprocal Portuguese links", async ({ page }) => {
   const routes = [
     ["/en/", "/"],
+    ["/en/contact/", "/contacto/"],
     ["/en/about/", "/empresa/"],
     ["/en/credibility/", "/credibilidade/"],
     ["/en/construction/", "/construcao/"],
