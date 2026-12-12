@@ -11,29 +11,29 @@ export interface Service {
 export const services: Service[] = [
   {
     number: "01",
-    title: "Construção e remodelação",
-    description: "Obras · Infraestruturas · Pavimentos · Acabamentos",
+    title: "Construção civil e remodelação",
+    description: "Edifícios · Infraestruturas · Coberturas · Pavimentação e acabamentos",
     href: "/construcao/",
     icon: "building"
   },
   {
     number: "02",
-    title: "Manutenção de instalações",
-    description: "Manutenção · Limpeza · Apoio operacional",
+    title: "Manutenção técnica de instalações",
+    description: "Manutenção preventiva e correctiva · Conservação · Limpeza profissional",
     href: "/facilities/",
     icon: "maintenance"
   },
   {
     number: "03",
-    title: "Fornecimento de materiais",
-    description: "Materiais · Consumíveis · Equipamentos, conforme especificação",
+    title: "Aquisição e fornecimento",
+    description: "Materiais de construção · Equipamentos · EPI · Consumíveis industriais",
     href: "/supply/",
     icon: "supply"
   },
   {
     number: "04",
     title: "Serviços empresariais",
-    description: "Apoio administrativo · Documentação · Serviços empresariais",
+    description: "Apoio administrativo · Gestão documental · Suporte operacional",
     href: "/business-services/",
     icon: "business"
   }
@@ -74,22 +74,17 @@ export const company = {
   businessServicesUrl: "/business-services/",
   businessServicesContactUrl: "https://comercialhmatiasps.com/servicos-administrativos.html#contacto-business",
   businessServicesBookingUrl: "https://comercialhmatiasps.com/agendamento.html",
-  contactFormUrl: "https://comercialhmatiasps.com/#contacto",
-  contactFormEnUrl: "https://comercialhmatiasps.com/en.html#contact"
+  contactFormUrl: "/contacto/",
+  contactFormEnUrl: "/en/contact/"
 } as const;
 export const isPublicProductionBuild = (siteHostname?: string) =>
   import.meta.env.PUBLIC_INDEXING_ENABLED === "true" && siteHostname === "comercialhmatiasps.com";
 
-export const getContactHref = (isEnglish: boolean, siteHostname?: string) => {
-  if (isPublicProductionBuild(siteHostname)) {
-    return isEnglish ? company.contactFormEnUrl : company.contactFormUrl;
-  }
-  const subject = isEnglish ? "Service enquiry - HMATIAS" : "Pedido de informação - HMATIAS";
-  return `mailto:${company.commercialEmail}?subject=${encodeURIComponent(subject)}`;
-};
+export const getContactHref = (isEnglish: boolean, _siteHostname?: string) =>
+  isEnglish ? company.contactFormEnUrl : company.contactFormUrl;
 
-export const getContactTarget = (siteHostname?: string) => isPublicProductionBuild(siteHostname) ? "_blank" : undefined;
-export const getContactRel = (siteHostname?: string) => isPublicProductionBuild(siteHostname) ? "noopener noreferrer" : undefined;
+export const getContactTarget = (_siteHostname?: string) => undefined;
+export const getContactRel = (_siteHostname?: string) => undefined;
 export const getBusinessServicesContactHref = (isEnglish: boolean, siteHostname?: string) =>
   isPublicProductionBuild(siteHostname) ? company.businessServicesContactUrl : getContactHref(isEnglish, siteHostname);
 
