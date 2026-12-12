@@ -348,7 +348,7 @@ assert.equal(englishSupplyImgWithAltCount, englishSupplyImgCount, "Every English
 const smartRfqPath = join(outDir, "source-ao", "smart-rfq", "index.html");
 assert.ok(existsSync(smartRfqPath), "SOURCE AO Smart RFQ page must be generated");
 const smartRfqHtml = readFileSync(smartRfqPath, "utf8");
-assert.match(smartRfqHtml, /<h1[^>]*data-en="What do you need to source\?"/, "SOURCE AO RFQ heading must describe the sourcing task");
+assert.match(smartRfqHtml, /<h1[^>]*data-en="What materials or services do you need quoted\?"/, "SOURCE AO RFQ heading must describe the sourcing task");
 for (const id of ["rfqForm", "rfqItems", "addItem", "deliveryFields", "contactFields", "rfqReview", "rfqConsent", "rfqSubmit", "rfqResult", "rfqNext", "rfqBack", "catalogStatus", "rfqLanguage"]) {
   assert.ok(smartRfqHtml.includes('id="' + id + '"'), "SOURCE AO RFQ control is missing: " + id);
 }
@@ -435,7 +435,7 @@ assert.match(sourceRfqScript, /trackingUrl\(result\.request\.status_path\)/, "SO
 
 const englishSmartRfqHtml = readFileSync(join(outDir, "en", "source-ao", "smart-rfq", "index.html"), "utf8");
 assert.match(englishSmartRfqHtml, /<html lang="en"/, "English SOURCE AO RFQ must declare its language");
-assert.match(englishSmartRfqHtml, /data-en="What do you need to source\?"/, "English SOURCE AO RFQ heading is missing");
+assert.match(englishSmartRfqHtml, /data-en="What materials or services do you need quoted\?"/, "English SOURCE AO RFQ heading is missing");
 assert.match(englishSmartRfqHtml, /id="rfqForm"/, "English SOURCE AO RFQ form is missing");
 assert.match(englishSmartRfqHtml, /id="rfqSubmit"/, "English SOURCE AO RFQ submit control is missing");
 assert.doesNotMatch(englishSmartRfqHtml, /comercialhmatiasps\.com\/(?:rfq|rfq-en)\.html/i, "English SOURCE AO RFQ must not redirect to the official legacy form");
@@ -622,7 +622,7 @@ const englishRoutes = [
   ["en/works-catalogue", /Works, interventions/, /Pavilions with metal roofing/],
   ["en/blog", /Practical Guides/, /FEATURED/],
   ["en/blog/how-to-prepare-a-comparable-supply-quotation", /How to prepare a quotation request/, /quantity and unit/i],
-  ["en/source-ao/smart-rfq", /<h1[^>]*data-en="What do you need to source\?"/, /Isolated preview: online registration/],
+  ["en/source-ao/smart-rfq", /<h1[^>]*data-en="What materials or services do you need quoted\?"/, /Isolated preview: online registration/],
   ["en/accessibility", /more accessible to everyone/i, /independent audit/i],
   ["en/privacy", /Privacy Policy/, /Cookiebot/],
   ["en/cookies", /Cookie Policy/, /Cookiebot/],
