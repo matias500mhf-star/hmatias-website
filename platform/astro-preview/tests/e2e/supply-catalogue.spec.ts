@@ -271,6 +271,8 @@ test.describe("HMATIAS Supply catalogue search", () => {
     await expect(product.locator(".supply-product-spec")).toContainText("Referência do fabricante: 15454.");
     await expect(product.locator(".supply-product-spec")).toContainText("Diâmetro: Ø350 mm.");
     await expect(product.locator(".supply-product-spec")).toContainText("Furo: 25.4 mm.");
+    const quotation = new URL(await product.locator("a.supply-product-cta").getAttribute("href") || "", "https://preview.example");
+    expect(quotation.searchParams.get("specification")).toContain("Furo: 25.4 mm.");
   });
 
 });
