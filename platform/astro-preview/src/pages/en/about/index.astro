@@ -7,15 +7,15 @@ import { company, services, getContactHref } from "../../../data/site";
 import projectPhoto from "../../../../../../images/catalogue/pavilhoes-rurais-concluidos.webp";
 const contactHref = getContactHref(true, Astro.site?.hostname);
 ---
-<BaseLayout title="About HMATIAS | Construction and Services in Angola" description="HMATIAS provides construction, maintenance, materials supply and business support from Viana, Luanda." lang="en">
+<BaseLayout title="About HMATIAS | Civil Construction, Facilities and Procurement in Angola" description="Angolan company providing civil construction, facilities maintenance, procurement and business support from Viana, Luanda." lang="en">
   <div class="preview-bar"><span><i aria-hidden="true"></i> ABOUT HMATIAS</span><span>COMPANY PROFILE · ANGOLA</span></div>
   <SiteHeader />
   <main class="about-page">
     <section class="about-hero" aria-labelledby="about-heading">
       <div class="about-hero-copy">
         <p class="eyebrow"><span class="eyebrow-line"></span> ANGOLAN COMPANY · ESTABLISHED 2023</p>
-        <h1 id="about-heading">Construction, maintenance{" "}<br /><em>and materials supply in Angola.</em></h1>
-        <p class="about-lead">HMATIAS provides construction and remodelling, facilities maintenance, materials supply and business support. Based in Viana, Luanda, we assess the scope, resources, location and timing of each request before preparing a proposal.</p>
+        <h1 id="about-heading">Civil construction, facilities maintenance{" "}<br /><em>and procurement in Angola.</em></h1>
+        <p class="about-lead">HMATIAS is an Angolan service company delivering civil construction and remodelling, facilities maintenance, procurement and materials supply, and business support. Based in Viana, Luanda, we assess technical requirements, resources, location and programme before issuing a commercial proposal.</p>
         <div class="about-hero-actions">
           <a class="about-button about-button-primary" href="/en/#services">Explore business areas <span aria-hidden="true">↗</span></a>
           <a class="about-text-link" href={contactHref}>Contact HMATIAS <span aria-hidden="true">↗</span></a>
@@ -36,7 +36,7 @@ const contactHref = getContactHref(true, Astro.site?.hostname);
       </div>
       <div class="about-story-content">
         <div class="about-story-copy">
-          <p class="about-story-lead">HMATIAS began operating in Angola in 2023. Its four service areas are construction and remodelling, facilities maintenance, materials supply and business support.</p>
+          <p class="about-story-lead">HMATIAS began operating in Angola in 2023. Its four service areas are civil construction and remodelling, facilities maintenance, procurement and supply, and business support services.</p>
           <p>Before preparing a quotation, we confirm the service or item, location, available resources and requested timing. Price, payment terms and logistics are presented for the client to review.</p>
           <p>Our base is in Viana, Luanda. Mobilisation to other provinces depends on the resources, transport, timing and terms of each request.</p>
           <a class="about-inline-link" href="/en/company-brochure/">View the company brochure <span aria-hidden="true">↗</span></a>
@@ -87,7 +87,7 @@ const contactHref = getContactHref(true, Astro.site?.hostname);
         {services.map((service) => (
           <a class="about-service-card hm-scroll-reveal" href={service.number === "01" ? "/en/construction/" : service.number === "02" ? "/en/facilities/" : service.number === "03" ? "/en/supply/" : "/en/business-services/"}>
             <span class="about-service-number">{service.number}</span>
-            <h3>{service.number === "01" ? "Construction and remodelling" : service.number === "02" ? "Facilities and maintenance" : service.number === "03" ? "Materials supply" : "Business Services"}</h3>
+            <h3>{service.number === "01" ? "Construction and remodelling" : service.number === "02" ? "Facilities maintenance" : service.number === "03" ? "Procurement and supply" : "Business support services"}</h3>
             <p>{service.number === "01" ? "Construction · Infrastructure · Paving · Finishes" : service.number === "02" ? "Building maintenance · Cleaning · Operational support" : service.number === "03" ? "Market research · Materials · Consumables · Equipment" : "Administrative support · Documentation · Business services"}</p>
             <span class="about-service-link">Explore this area <span aria-hidden="true">↗</span></span>
           </a>
