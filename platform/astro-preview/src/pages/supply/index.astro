@@ -42,7 +42,7 @@ const categoryLabelsPt: Record<string, string> = {
   "tools-equipment": "Ferramentas e equipamentos",
   "cleaning-facilities": "Limpeza e manutenção de instalações",
   "services-contractors": "Serviços técnicos e empreiteiros",
-  "industrial-supply": "Fornecimento industrial",
+  "industrial-supply": "Fornecimento industrial, EPI e consumíveis",
   "diamond-tools": "Ferramentas diamantadas"
 };
 const categories = catalogue.taxonomy.map((category) => ({
@@ -292,7 +292,7 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Olá
         <label class="supply-quick-rfq-field" for="quick-rfq-category">Área de fornecimento
           <select id="quick-rfq-category" name="category" required>
             <option value="construction">Materiais de construção e estruturas</option>
-            <option value="industrial-supply">Fornecimento industrial e equipamento de proteção individual (EPI)</option>
+            <option value="industrial-supply">Fornecimento industrial, equipamento de proteção individual (EPI) e consumíveis</option>
             <option value="tools-equipment">Ferramentas e equipamentos</option>
             <option value="diamond-tools">Ferramentas diamantadas</option>
             <option value="hvac-electrical">Climatização e material elétrico</option>
