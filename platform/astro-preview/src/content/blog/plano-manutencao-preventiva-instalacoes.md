@@ -16,7 +16,7 @@ draft: false
 
 A manutenção preventiva começa com informação organizada sobre os ativos e as condições de utilização. Sem inventário, histórico e responsáveis, o calendário transforma-se numa lista de tarefas que pode não refletir o risco real da instalação.
 
-Um plano útil liga cada activo a uma rotina, a uma evidência de execução e a uma regra de escalonamento quando é detectada uma anomalia.
+Um plano útil liga cada ativo a uma rotina, a uma evidência de execução e a uma regra de escalonamento quando é detectada uma anomalia.
 
 ## 1. Construa o inventário dos ativos
 
@@ -44,7 +44,7 @@ O calendário deve distinguir manutenção planeada, inspeção, reparação cor
 
 ## 5. Registe resultados e anomalias
 
-Cada intervenção deve produzir um registo com data, activo, tarefas realizadas, observações, medições quando aplicável, peças substituídas e responsável. Anomalias devem ter prioridade, responsável pela resolução e prazo de acompanhamento.
+Cada intervenção deve produzir um registo com data, ativo, tarefas realizadas, observações, medições quando aplicável, peças substituídas e responsável. Anomalias devem ter prioridade, responsável pela resolução e prazo de acompanhamento.
 
 Fotografias ajudam a documentar o estado, mas não substituem medições ou ensaios exigidos tecnicamente.
 
