@@ -12,7 +12,7 @@ const apiConfigured = Boolean(apiBase);
   <div class="source-live-search-head">
     <span class="source-search-kicker">{english ? "01 / PUBLIC CATALOGUE SEARCH" : "01 / PESQUISA DE CATÁLOGO"}</span>
     <h2 id="source-live-search-title">{english ? "Search materials, equipment and supply families." : "Pesquise materiais, equipamentos e famílias de fornecimento."}</h2>
-    <p>{english ? "Search the published SOURCE AO catalogue. Availability, stock and prices are only confirmed after commercial verification." : "Pesquise o catálogo publicado do SOURCE AO. Disponibilidade, stock e preços só são confirmados após validação comercial."}</p>
+    <p>{english ? "Search the published SOURCE AO catalogue. Availability, stock and prices are only confirmed after commercial verification." : "Pesquise o catálogo publicado do SOURCE AO. Disponibilidade e preços só são confirmados após validação comercial."}</p>
   </div>
   <form id="sourceAoSearchForm" class="source-live-search-form">
     <label for="sourceAoSearchQuery">{english ? "What are you looking for?" : "O que procura?"}
@@ -32,15 +32,15 @@ const apiConfigured = Boolean(apiBase);
   <p id="sourceAoSearchStatus" class="source-live-search-status" role="status" aria-live="polite">
     {apiConfigured
       ? (environment === "production"
-        ? (english ? "Production catalogue search connected. Only published references are returned; stock, price and delivery still require commercial verification." : "Pesquisa do catálogo ligada à produção. São devolvidas apenas referências publicadas; stock, preço e entrega continuam sujeitos a validação comercial.")
+        ? (english ? "Production catalogue search connected. Only published references are returned; stock, price and delivery still require commercial verification." : "Pesquisa do catálogo ligada à produção. São devolvidas apenas referências publicadas; disponibilidade, preço e entrega continuam sujeitos a validação comercial.")
         : (english ? "Staging API connected. Search uses published catalogue records in an isolated environment; no production records are changed." : "API de staging ligada. A pesquisa utiliza referências publicadas num ambiente isolado; os registos de produção não são alterados."))
-      : (english ? "Static preview catalogue search (not a live D1 search); stock, price and delivery require commercial confirmation." : "Pesquisa no catálogo estático de pré-visualização (não consulta a D1); stock, preço e entrega dependem de confirmação comercial.")}
+      : (english ? "Static preview catalogue search (not a live D1 search); stock, price and delivery require commercial confirmation." : "Pesquisa no catálogo estático de pré-visualização (não consulta a D1); disponibilidade, preço e entrega dependem de confirmação comercial.")}
   </p>
   <div id="sourceAoSearchResults" class="source-live-search-results" aria-live="polite" hidden></div>
   <div id="sourceAoSearchMoreWrap" class="source-live-search-more-wrap" hidden>
     <button id="sourceAoSearchMore" type="button">{english ? "Show more references" : "Ver mais referências"}</button>
   </div>
-  <p class="source-live-search-footnote">{english ? "Search results are references, not a stock or price guarantee." : "Os resultados de pesquisa são referências, não uma garantia de stock ou preço."} <a href={english ? "/en/source-ao/smart-rfq/" : "/source-ao/smart-rfq/"}>{english ? "Submit a quotation request" : "Enviar pedido de cotação"}</a></p>
+  <p class="source-live-search-footnote">{english ? "Search results are references, not a stock or price guarantee." : "Os resultados de pesquisa são referências, não uma garantia de disponibilidade ou preço."} <a href={english ? "/en/source-ao/smart-rfq/" : "/source-ao/smart-rfq/"}>{english ? "Submit a quotation request" : "Enviar pedido de cotação"}</a></p>
 </section>
 <script is:inline define:vars={{ apiBase, lang, environment }}>
   window.SOURCE_AO_RUNTIME = Object.freeze({
