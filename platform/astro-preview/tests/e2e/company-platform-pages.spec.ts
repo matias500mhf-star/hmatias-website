@@ -104,13 +104,15 @@ test.describe("HMATIAS company and platform pages", () => {
     await expect(page.getByRole("link", { name: "Enviar pedido de cotação" })).toHaveAttribute("href", "/source-ao/smart-rfq/?from=supply");
     const ptEnquiryLinks = page.getByRole("link", { name: "Enviar consulta comercial" });
     await expect(ptEnquiryLinks).toHaveCount(2);
-    await expect(ptEnquiryLinks).toHaveAttribute("href", "/contacto/?service=supply&request=supply");
+    await expect(ptEnquiryLinks.nth(0)).toHaveAttribute("href", "/contacto/?service=supply&request=supply");
+    await expect(ptEnquiryLinks.nth(1)).toHaveAttribute("href", "/contacto/?service=supply&request=supply");
 
     await page.goto("/en/supply/");
     await expect(page.getByRole("link", { name: "Prepare a quotation request" })).toHaveAttribute("href", "/en/source-ao/smart-rfq/?from=supply");
     const enEnquiryLinks = page.getByRole("link", { name: "Send a commercial enquiry" });
     await expect(enEnquiryLinks).toHaveCount(2);
-    await expect(enEnquiryLinks).toHaveAttribute("href", "/en/contact/?service=supply&request=supply");
+    await expect(enEnquiryLinks.nth(0)).toHaveAttribute("href", "/en/contact/?service=supply&request=supply");
+    await expect(enEnquiryLinks.nth(1)).toHaveAttribute("href", "/en/contact/?service=supply&request=supply");
   });
 
   test("construction and facilities service pages route to the shared contact form", async ({ page }) => {
