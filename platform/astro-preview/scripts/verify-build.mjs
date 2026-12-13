@@ -307,7 +307,7 @@ assert.doesNotMatch(constructionHtml, /instalacoes-embutidas-construcao/i, "Cons
 const facilitiesPath = join(outDir, "facilities", "index.html");
 assert.ok(existsSync(facilitiesPath), "Facilities page must be generated");
 const facilitiesHtml = readFileSync(facilitiesPath, "utf8");
-assert.match(facilitiesHtml, /Manutenção de<br[^>]*><em[^>]*>instalações\./, "Facilities page H1 must use the approved Portuguese service title");
+assert.match(facilitiesHtml, /Manutenção de<br[^>]*>\s*<em[^>]*>instalações\./, "Facilities page H1 must use the approved Portuguese service title");
 assert.match(facilitiesHtml, /Manutenção de instalações/, "Facilities services are missing");
 assert.match(facilitiesHtml, /Chapas perfiladas novas junto a chapas existentes/, "Facilities roofing intervention visual reference is missing");
 assert.match(facilitiesHtml, /Pedido de serviço/i, "Facilities contact section is missing");
