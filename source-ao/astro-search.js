@@ -4,10 +4,12 @@
   const queryInput=document.getElementById('sourceAoSearchQuery');
   const locationInput=document.getElementById('sourceAoSearchLocation');
   const statusNode=document.getElementById('sourceAoSearchStatus');
+  const categoriesNode=document.getElementById('sourceAoSearchCategories');
   const resultsNode=document.getElementById('sourceAoSearchResults');
-  if(!form||!queryInput||!locationInput||!statusNode||!resultsNode)return;
+  if(!form||!queryInput||!locationInput||!statusNode||!categoriesNode||!resultsNode)return;
 
   const isEn=String(document.documentElement.lang||'').toLowerCase().startsWith('en');
+  const runtime=()=>window.SOURCE_AO_RUNTIME||{};
   const categoryNames={
     construction:isEn?'Construction & interiors':'Construção e interiores',
     'hvac-electrical':isEn?'HVAC & electrical':'Climatização e eletricidade',
@@ -29,6 +31,11 @@
     needs_reconfirmation:isEn?'Needs reconfirmation':'Requer nova confirmação',
     unavailable:isEn?'Unavailable':'Indisponível'
   };
+  const sourceDescription=source=>{
+    if(source==='production-api')return isEn?'Official production catalogue':'Catálogo oficial de produção';
+    if(source==='staging-api')return isEn?'Staging catalogue':'Catálogo de staging';
+    return isEn?'Static preview catalogue':'Catálogo estático de pré-visualização';
+  };
   const safeText=value=>String(value||'').trim();
   const make=(tag,className,text)=>{
     const node=document.createElement(tag);
@@ -37,6 +44,8 @@
     return node;
   };
   let sequence=0;
+  let catalogue=null;
+  let selectedCategory='all';
 
   function quotationUrl(row){
     const destination=new URL(isEn?'/en/source-ao/smart-rfq/':'/source-ao/smart-rfq/',window.location.origin);
@@ -54,11 +63,13 @@
     return destination.pathname+destination.search;
   }
 
-  function render(rows){
+  function renderRows(rows){
     resultsNode.replaceChildren();
     if(!rows.length){
       resultsNode.hidden=false;
-      resultsNode.appendChild(make('p','source-live-search-empty',isEn?'No matching public catalogue references were found. Try another description or submit the exact requirement to HMATIAS.':'Não foram encontradas referências no catálogo público. Experimente outra descrição ou envie a necessidade exacta à HMATIAS.'));
+      resultsNode.appendChild(make('p','source-live-search-empty',isEn
+        ?'No matching public catalogue references were found. Try another family or submit the exact requirement to HMATIAS.'
+        :'Não foram encontradas referências nesta família. Experimente outra família ou envie a necessidade exacta à HMATIAS.'));
       return;
     }
     resultsNode.hidden=false;
@@ -78,29 +89,83 @@
     });
   }
 
+  function updateCategoryButtons(){
+    categoriesNode.querySelectorAll('button[data-category]').forEach(button=>{
+      button.setAttribute('aria-pressed',button.dataset.category===selectedCategory?'true':'false');
+    });
+  }
+
+  function showCategory(category){
+    if(!catalogue)return;
+    selectedCategory=category;
+    updateCategoryButtons();
+    queryInput.value='';
+    const rows=catalogue.items
+      .filter(item=>category==='all'||item.category===category)
+      .map(item=>({
+        type:'item',
+        id:item.id,
+        name:isEn?(item.name||item.name_pt):(item.name_pt||item.name),
+        category:item.category,
+        specification:isEn?(item.specification||''):(item.specification_pt||item.specification||''),
+        unit:item.unit||'',
+        status:'discovered'
+      }));
+    const categoryLabel=category==='all'
+      ?(isEn?'all published supply families':'todas as famílias publicadas')
+      :(catalogue.taxonomy.find(item=>item.id===category)?.[isEn?'name_en':'name_pt']||categoryNames[category]||category);
+    renderRows(rows);
+    statusNode.textContent=isEn
+      ?(rows.length+' public catalogue references · '+categoryLabel+'. Source: '+sourceDescription(catalogue.source)+'. This is not a stock, price or delivery confirmation.')
+      :(rows.length+' referências públicas do catálogo · '+categoryLabel+'. Fonte: '+sourceDescription(catalogue.source)+'. Não constitui confirmação de stock, preço ou entrega.');
+  }
+
+  function renderCategories(data){
+    categoriesNode.replaceChildren();
+    categoriesNode.setAttribute('aria-busy','false');
+    const counts=new Map();
+    data.items.forEach(item=>counts.set(item.category,(counts.get(item.category)||0)+1));
+    const addButton=(id,label,count)=>{
+      const button=make('button','',label);
+      button.type='button';
+      button.dataset.category=id;
+      button.setAttribute('aria-pressed','false');
+      button.appendChild(make('span','',String(count)));
+      categoriesNode.appendChild(button);
+      button.addEventListener('click',()=>showCategory(id));
+    };
+    addButton('all',isEn?'All families':'Todas as famílias',data.items.length);
+    data.taxonomy
+      .filter(category=>(counts.get(category.id)||0)>0)
+      .sort((a,b)=>String(isEn?a.name_en:a.name_pt).localeCompare(String(isEn?b.name_en:b.name_pt),isEn?'en':'pt'))
+      .forEach(category=>addButton(
+        category.id,
+        isEn?(category.name_en||category.name_pt):(category.name_pt||category.name_en),
+        counts.get(category.id)||0
+      ));
+    selectedCategory='all';
+    updateCategoryButtons();
+  }
+
   form.addEventListener('submit',async event=>{
     event.preventDefault();
     const query=safeText(queryInput.value);
     const locationValue=safeText(locationInput.value)||'Luanda';
     if(query.length<2)return;
     const current=++sequence;
+    selectedCategory='all';
+    updateCategoryButtons();
     statusNode.textContent=isEn?'Searching the published catalogue…':'A pesquisar no catálogo publicado…';
     resultsNode.hidden=true;
     try{
       const payload=await window.SourceAOAPI.search(query,locationValue);
       if(current!==sequence)return;
       if(!payload?.ok||!Array.isArray(payload.results))throw new Error('invalid_search_response');
-      render(payload.results);
+      renderRows(payload.results);
       const count=payload.results.length;
-      if(payload.source==='static-preview'){
-        statusNode.textContent=isEn
-          ?`${count} references from the static preview catalogue (not a D1 search). Supplier, stock, prices and delivery require commercial confirmation.`
-          :`${count} referências do catálogo estático de pré-visualização (não consulta a D1). Fornecedor, stock, preço e entrega exigem confirmação comercial.`;
-      }else{
-        statusNode.textContent=isEn
-          ?`${count} public references from the staging API. Supplier, stock and prices require commercial confirmation.`
-          :`${count} referências públicas da API de staging. Fornecedor, stock e preço dependem de confirmação comercial.`;
-      }
+      statusNode.textContent=isEn
+        ?(count+' public references · Source: '+sourceDescription(payload.source)+'. Supplier, stock, price and delivery require commercial confirmation.')
+        :(count+' referências públicas · Fonte: '+sourceDescription(payload.source)+'. Fornecedor, stock, preço e entrega exigem confirmação comercial.');
     }catch{
       if(current!==sequence)return;
       resultsNode.hidden=true;
@@ -109,4 +174,27 @@
         :'A pesquisa do catálogo está temporariamente indisponível. Envie a necessidade exacta através do Smart RFQ.';
     }
   });
+
+  async function initialise(){
+    categoriesNode.setAttribute('aria-busy','true');
+    try{
+      catalogue=await window.SourceAOAPI.catalogue();
+      if(!catalogue?.ok||!Array.isArray(catalogue.items)||!Array.isArray(catalogue.taxonomy)){
+        throw new Error('invalid_public_catalogue');
+      }
+      renderCategories(catalogue);
+      statusNode.textContent=isEn
+        ?(catalogue.items.length+' public references available. Source: '+sourceDescription(catalogue.source)+'. Search by name or browse supply families.')
+        :(catalogue.items.length+' referências públicas disponíveis. Fonte: '+sourceDescription(catalogue.source)+'. Pesquise pelo nome ou consulte as famílias de fornecimento.');
+    }catch{
+      categoriesNode.setAttribute('aria-busy','false');
+      categoriesNode.replaceChildren(make('span','source-live-search-categories-loading',
+        isEn?'Supply categories are temporarily unavailable. Use catalogue search below.':'As famílias de fornecimento estão temporariamente indisponíveis. Utilize a pesquisa abaixo.'));
+      statusNode.textContent=isEn
+        ?'The public catalogue could not be loaded. You can still try a direct search or submit an exact requirement through Smart RFQ.'
+        :'Não foi possível carregar o catálogo público. Pode tentar a pesquisa directa ou enviar a necessidade exacta pelo Smart RFQ.';
+    }
+  }
+
+  initialise();
 })();
