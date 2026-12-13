@@ -1,52 +1,74 @@
-import {execFileSync} from 'node:child_process';
 import {writeFile,chmod} from 'node:fs/promises';
 
-const [sourceRef,outputPath]=process.argv.slice(2);
-if(!/^[0-9a-f]{40}$/i.test(sourceRef||'')){
-  console.error('A pinned 40-character legacy source commit is required.');
-  process.exit(2);
-}
+const [outputPath]=process.argv.slice(2);
 if(!outputPath){
   console.error('A protected temporary output path is required.');
   process.exit(2);
 }
 
-let raw;
+const raw=process.env.SOURCE_AO_PRIVATE_SUPPLIER_CONTACTS_JSON;
+if(!raw){
+  console.error('The production environment secret SOURCE_AO_PRIVATE_SUPPLIER_CONTACTS_JSON is required.');
+  process.exit(2);
+}
+if(Buffer.byteLength(raw,'utf8')>180000){
+  console.error('The private supplier migration secret exceeds the permitted size.');
+  process.exit(2);
+}
+
+let parsed;
+try{parsed=JSON.parse(raw)}catch{
+  console.error('The private supplier migration secret is not valid JSON.');
+  process.exit(2);
+}
+if(!parsed||typeof parsed!=='object'||!Array.isArray(parsed.suppliers)||parsed.suppliers.length>100){
+  console.error('The private supplier migration secret must contain a suppliers array with at most 100 records.');
+  process.exit(2);
+}
+
+const clean=(value,max)=>{
+  const result=String(value??'').trim();
+  if(!result)return null;
+  if(result.length>max)throw new Error('field_too_long');
+  return result;
+};
+
+let suppliers;
 try{
-  raw=execFileSync('git',['show',`${sourceRef}:source-ao/data/suppliers.json`],{
-    encoding:'utf8',
-    maxBuffer:2*1024*1024,
-    stdio:['ignore','pipe','pipe']
+  const ids=new Set();
+  suppliers=parsed.suppliers.map(row=>{
+    const id=clean(row?.id,120);
+    const name=clean(row?.name,220);
+    const phone=clean(row?.phone,80);
+    const whatsapp=clean(row?.whatsapp,80);
+    const email=clean(row?.email,180);
+    if(!id||!name||(!phone&&!whatsapp&&!email))throw new Error('invalid_supplier_record');
+    if(ids.has(id))throw new Error('duplicate_supplier_id');
+    ids.add(id);
+    return {
+      id,
+      name,
+      location:clean(row?.location,180),
+      website:clean(row?.website,600),
+      verification_status:clean(row?.verification_status,40)||'source_checked',
+      last_verified_at:clean(row?.last_verified_at,80),
+      category:Array.isArray(row?.category)?row.category.slice(0,50).map(x=>clean(x,120)).filter(Boolean):[],
+      capabilities:Array.isArray(row?.capabilities)?row.capabilities.slice(0,50).map(x=>clean(x,120)).filter(Boolean):[],
+      phone,
+      whatsapp,
+      email
+    };
   });
 }catch{
-  execFileSync('git',['fetch','--no-tags','--depth=1','origin',sourceRef],{
-    stdio:['ignore','ignore','pipe']
-  });
-  raw=execFileSync('git',['show',`${sourceRef}:source-ao/data/suppliers.json`],{
-    encoding:'utf8',
-    maxBuffer:2*1024*1024,
-    stdio:['ignore','pipe','pipe']
-  });
+  console.error('The private supplier migration secret contains invalid or duplicate supplier records.');
+  process.exit(2);
 }
-const parsed=JSON.parse(raw);
-if(!Array.isArray(parsed.suppliers))throw new Error('Legacy supplier source has an invalid shape.');
 
-const suppliers=parsed.suppliers.map(row=>({
-  id:String(row.id||'').trim(),
-  name:String(row.name||'').trim(),
-  location:String(row.location||'').trim(),
-  website:row.website||null,
-  verification_status:row.verification_status||'source_checked',
-  last_verified_at:row.last_verified_at||null,
-  category:Array.isArray(row.category)?row.category:[],
-  capabilities:Array.isArray(row.capabilities)?row.capabilities:[],
-  phone:row.phone||null,
-  whatsapp:row.whatsapp||null,
-  email:row.email||null
-})).filter(row=>row.id&&row.name&&(row.phone||row.whatsapp||row.email));
-
-if(!suppliers.length)throw new Error('Pinned legacy source contains no contact records.');
-const payload=JSON.stringify({source_commit:sourceRef,suppliers});
+const payload=JSON.stringify({suppliers});
+if(Buffer.byteLength(payload,'utf8')>190000){
+  console.error('The validated private supplier payload exceeds the API size limit.');
+  process.exit(2);
+}
 await writeFile(outputPath,payload,{encoding:'utf8',mode:0o600,flag:'wx'});
 await chmod(outputPath,0o600);
-console.log(`Prepared ${suppliers.length} private supplier records in a protected temporary file.`);
+console.log(`Prepared ${suppliers.length} private supplier records from the protected production environment.`);
