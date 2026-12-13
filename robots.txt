@@ -16,6 +16,8 @@ Disallow: /source-ao/review/
 Disallow: /source-ao/requests/
 Disallow: /source-ao/confirm/
 Disallow: /source-ao/track/
+Disallow: /source-ao/operations/
+Disallow: /en/source-ao/operations/
 
 # Do not allow GPTBot to crawl the website for model training.
 User-agent: GPTBot
@@ -39,6 +41,8 @@ Disallow: /source-ao/review/
 Disallow: /source-ao/requests/
 Disallow: /source-ao/confirm/
 Disallow: /source-ao/track/
+Disallow: /source-ao/operations/
+Disallow: /en/source-ao/operations/
 
 # Sitemap
 Sitemap: https://comercialhmatiasps.com/sitemap.xml
