@@ -483,8 +483,8 @@ for (const [route, language, privacyHref, languageHref] of partnerRoutes) {
 
 const lighthouseConfig = readFileSync(new URL("../lighthouserc.cjs", import.meta.url), "utf8");
 const lighthouseRoutes = [...lighthouseConfig.matchAll(/http:\/\/127\.0\.0\.1:4321([^"]+)/g)].map((match) => match[1]);
-assert.equal(lighthouseRoutes.length, 23, "Lighthouse must audit 23 representative PT/EN routes");
-assert.equal(new Set(lighthouseRoutes).size, 23, "Lighthouse route list must contain 23 unique routes");
+assert.equal(lighthouseRoutes.length, 25, "Lighthouse must audit 25 representative PT/EN routes");
+assert.equal(new Set(lighthouseRoutes).size, 25, "Lighthouse route list must contain 25 unique routes");
 assert.ok(lighthouseRoutes.includes("/") && lighthouseRoutes.includes("/en/"), "Lighthouse must include both homepages");
 for (const route of lighthouseRoutes) {
   const segments = route.split("/").filter(Boolean);
@@ -499,6 +499,8 @@ for (const route of [
 
   "/source-ao/radar/",
   "/en/source-ao/radar/",
+  "/source-ao/operations/",
+  "/en/source-ao/operations/",
   "/source-ao/parceiros/",
   "/en/source-ao/partners/",
 ]) {
@@ -1095,7 +1097,8 @@ for (const pagePath of generatedPages) {
       for (const href of ["/source-ao/requests.html", "/source-ao/ops.html", "/source-ao/review.html", "/source-ao/supplier-discovery.html", "/source-ao/website-leads.html"]) {
         assert.ok(pageHtml.includes('href="' + href + '"'), "Private operations hub is missing module link " + href + ": " + relativePagePath);
       }
-      assert.match(pageHtml, /noindex|noindex/i, "Operations hub must state that search exclusion is not access control: " + relativePagePath);
+      assert.match(pageHtml, /This directory does not grant access|Este directório não concede acesso/, "Operations hub must clarify that it does not grant access: " + relativePagePath);
+      assert.match(pageHtml, /noindex directive reduces search exposure|directiva noindex reduz a exposição/, "Operations hub must explain that noindex is not access control: " + relativePagePath);
       assert.match(pageHtml, /noindex, nofollow, noarchive/, "Operations hub must remain noindex: " + relativePagePath);
       assert.match(pageHtml, /no-referrer/, "Operations hub must suppress referrer data: " + relativePagePath);
     }
