@@ -28,6 +28,7 @@ on:
       - ".github/workflows/astro-prototype-qa.yml"
       - ".github/workflows/jekyll-docker.yml"
       - ".github/workflows/source-ao-staging-deploy.yml"
+      - ".github/workflows/source-ao-production-deploy.yml"
   # Re-run this workflow after updating the dedicated Pages-only token in source-ao-staging.
   workflow_dispatch:
 
@@ -78,6 +79,19 @@ jobs:
         run: |
           node --check scripts/noindex-legacy-pages.mjs
           ruby -e 'require "yaml"; YAML.load_file("../../.github/workflows/jekyll-docker.yml")'
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          import {readFileSync} from 'node:fs';
+          const workflow=readFileSync('../../.github/workflows/source-ao-production-deploy.yml','utf8');
+          assert.match(workflow,/environment:\\s*source-ao-production\\b/,'Production deployment must use its dedicated environment.');
+          assert.doesNotMatch(workflow,/environment:\\s*source-ao-staging\\b/,'Production deployment must not reuse staging secrets.');
+          assert.match(workflow,/github\\.ref == 'refs\\/heads\\/main'/,'Production deployment must run from main only.');
+          assert.match(workflow,/inputs\\.confirm == 'DEPLOY-PRODUCTION'/,'Production deployment requires explicit typed confirmation.');
+          assert.doesNotMatch(workflow,/^  push:/m,'Production deployment must not be triggered by a push marker.');
+          assert.match(workflow,/Require a private repository before production deployment/,'Production deployment must fail closed while repository history is public.');
+          assert.match(workflow,/repository\\.private===true/,'Production deployment must verify repository privacy at runtime.');
+          console.log('Production deployment isolation and privacy gates verified.');
+          NODE
 
       - name: Verify Source AO RFQ contract and persistence
         run: |
