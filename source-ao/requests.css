@@ -180,3 +180,41 @@
 .po-truth-note{margin:12px 0 0;color:#778897;font-size:8px;line-height:1.55}
 @media(max-width:980px){.po-admin-meta{grid-template-columns:1fr 1fr}.po-status-form,.po-compliance-form{grid-template-columns:1fr 1fr}.purchase-order-create-form{grid-template-columns:1fr 1fr}}
 @media(max-width:720px){.purchase-orders-toolbar,.po-admin-head{align-items:flex-start;flex-direction:column}.po-admin-meta,.po-status-form,.po-compliance-form,.purchase-order-create-form{grid-template-columns:1fr}.po-status-form .po-notes-label,.po-compliance-form .po-form-heading,.po-compliance-form .po-reviewer-hint,.po-compliance-form>button,.purchase-order-create-form .po-form-heading,.purchase-order-create-form .po-notes-field,.purchase-order-create-form .po-create-actions{grid-column:auto}.po-status-form>button,.po-compliance-form>button,.po-create-actions .btn,.po-tracking-actions .btn{width:100%}.po-tracking-actions{flex-direction:column}}
+
+/* Accessibility: readable muted text on light operational surfaces. */
+.private-pill,
+.requests-intro>p:not(.eyebrow),
+.desk-head>span,
+.desk-note,
+.metrics-grid small,
+.metrics-grid span,
+.request-meta small,
+.private-contact span,
+.demand-card p,
+.demand-card small,
+.request-message,
+.empty-state p,
+.commercial-trigger small,
+.commercial-summary small,
+.cost-form-actions small,
+.cost-option-top small,
+.proposal-preview-notes,
+.proposal-preview-missing,
+.fulfillment-head p,
+.fulfillment-statusbar span,
+.fulfillment-summary small,
+.fulfillment-message,
+.fulfillment-truth-note,
+.collections-head p,
+.collections-statusbar span,
+.collections-summary small,
+.collections-message,
+.payment-ledger-item small,
+.collections-truth-note,
+.purchase-orders-count,
+.po-reviewer-hint,
+.po-admin-truth-note,
+.purchase-order-message,
+.po-tracking-link p,
+.po-truth-note{color:#526576}
+#apiEndpoint{color:#526576}
