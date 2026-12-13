@@ -767,7 +767,7 @@ for (const route of ["construcao", "facilities", "coberturas-industriais", "limp
 
 // English routes must exist as independently translated pages, not as Portuguese pages with a changed label.
 const englishRoutes = [
-  ["en", /Civil construction, maintenance and procurement/, /Technical procurement/],
+  ["en", /Civil construction, maintenance and procurement/, /Each proposal sets out the work or items, technical requirements, quantities, programme and commercial terms/],
   ["en/about", /Before quoting, we confirm what the work includes/, /Each proposal sets out the service, resources, timing and commercial terms/],
   ["en/credibility", /HMATIAS CREDIBILITY/, /COMPANY IDENTIFICATION/],
   ["en/construction", /Construction and/, /Metal-frame building/],
@@ -776,8 +776,8 @@ const englishRoutes = [
   ["en/ppe-workwear", /Personal protective equipment \(PPE\) and workwear supply for businesses\./, /Supply subject to confirmation/],
   ["en/office-remodelling", /Office and commercial premises remodelling/, /Proposal after site assessment/],
   ["en/facilities", /Facilities and/, /Building maintenance/],
-  ["en/clean", /HMATIAS Clean/, /Prepare a multi-item request/],
-  ["en/supply", /Materials and equipment to build, maintain and operate\./, /Price, availability, origin, lead time, documents and logistics are confirmed for each request/i],
+  ["en/clean", /Cleaning and hygiene products for business supply/, /Identify the item, required quantity, format and delivery location to request a quotation/],
+  ["en/supply", /Technical procurement and supply for projects, facilities and industrial operations/, /Availability, origin, price, quotation validity, transport and lead time are confirmed with the supplier and stated before order approval/i],
   ["en/business-services", /Administrative,/, /Professional CV structuring/],
   ["en/works-catalogue", /Construction and materials/, /Pavilions with metal roofing/],
   ["en/blog", /Practical Guides/, /FEATURED/],
