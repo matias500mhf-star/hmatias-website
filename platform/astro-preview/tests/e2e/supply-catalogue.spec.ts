@@ -164,6 +164,7 @@ test.describe("HMATIAS Supply catalogue search", () => {
 
       await page.locator("#rfqNext").click();
       await page.locator("#rfqLocation").fill("Viana, Luanda");
+      await page.locator("#rfqSector").selectOption("industrial_mro");
       await page.locator("#rfqNext").click();
       await page.locator("#rfqName").fill("Contacto de teste HMATIAS");
       await page.locator("#rfqContact").fill("+244 948 806 673");
@@ -277,7 +278,7 @@ test.describe("HMATIAS Supply catalogue search", () => {
       page.waitForURL(url => url.pathname === "/source-ao/smart-rfq/"),
       product.locator("a.supply-product-cta").click()
     ]);
-    await expect(page.locator(".rfq-item .item-specification").first()).toContainText("Furo: 25.4 mm.");
+    await expect(page.locator(".rfq-item .item-specification").first()).toHaveValue(/Furo: 25\\.4 mm\\./);
     await expect(page.locator(".rfq-item .item-description").first()).toHaveValue(/15454/);
   });
 
