@@ -74,6 +74,26 @@ test.describe("SOURCE AO — Radar e candidaturas de parceiros", () => {
     expect(liveSearchRequests).toBe(0);
   });
 
+  test("keyword search paginates all matching public references instead of truncating at twelve", async ({ page }) => {
+    for (const route of [
+      { path: "/source-ao/", lang: "pt-AO", total: "98 referências" },
+      { path: "/en/source-ao/", lang: "en", total: "98 public references" },
+    ] as const) {
+      await page.goto(route.path);
+      await page.locator("#sourceAoSearchQuery").fill("diamond");
+      await page.locator("#sourceAoSearchForm button[type='submit']").click();
+
+      const results = page.locator("#sourceAoSearchResults");
+      await expect(results.locator("article")).toHaveCount(12);
+      await expect(page.locator("#sourceAoSearchStatus")).toContainText(route.total);
+      const more = page.locator("#sourceAoSearchMore");
+      await expect(more).toBeVisible();
+      await more.click();
+      await expect(results.locator("article")).toHaveCount(24);
+      await expect(more).toBeVisible();
+    }
+  });
+
   test("public catalogue families filter D1-safe references and prefill Smart RFQ", async ({ page }) => {
     for (const route of [
       { path: "/source-ao/", lang: "pt-AO", chip: "Ferramentas diamantadas", status: "Requer verificação", rfq: "/source-ao/smart-rfq/" },
