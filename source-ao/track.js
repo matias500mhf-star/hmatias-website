@@ -3,6 +3,7 @@
   const $=s=>document.querySelector(s);
   const stages=['received','triage','sourcing','verifying','verified','quoted','awarded','purchased','delivered','completed'];
   let requestId='';
+  let purchaseOrderId='';
   let token='';
 
   const apiBase=()=>String(window.SOURCE_AO_RUNTIME?.apiBase||'').replace(/\/$/,'');
@@ -11,11 +12,13 @@
     const hash=new URLSearchParams(location.hash.replace(/^#/,'')||'');
     const query=new URLSearchParams(location.search);
     const id=hash.get('id')||query.get('id')||'';
+    const poId=hash.get('po')||query.get('po')||'';
     const access=hash.get('token')||query.get('token')||'';
-    if(location.search&&id&&access){
-      history.replaceState(null,'',location.pathname+'#id='+encodeURIComponent(id)+'&token='+encodeURIComponent(access));
+    if(location.search&&(id||poId)&&access){
+      const privateKey=id?'id':'po';
+      history.replaceState(null,'',location.pathname+'#'+privateKey+'='+encodeURIComponent(id||poId)+'&token='+encodeURIComponent(access));
     }
-    return {id,access};
+    return {id,poId,access};
   }
 
   function fmtDate(value){
@@ -63,12 +66,45 @@
     $('#requestPanel').hidden=false;
   }
 
+  function renderPurchaseOrder(po){
+    const statuses=['PO_EMITIDA','CONFIRMADA','EM_PREPARACAO','EM_TRANSITO','DESEMBARACO','ENTREGUE'];
+    const labels={
+      PO_EMITIDA:'PO emitida',CONFIRMADA:'Confirmada',EM_PREPARACAO:'Em preparação',
+      EM_TRANSITO:'Em trânsito',DESEMBARACO:'Em desembaraço',ENTREGUE:'Entregue',CANCELADA:'Cancelada'
+    };
+    const compliance={
+      PENDENTE:'Pendente',DIVERGENCIA:'Em divergência',APROVADO:'Aprovado'
+    };
+    $('#poPublicCode').textContent=po.po_code||'—';
+    $('#poStatusTitle').textContent=labels[po.tracking_status]||'Estado da Ordem de Compra';
+    $('#poStatusBadge').textContent=labels[po.tracking_status]||po.tracking_status||'—';
+    $('#poUpdatedAt').textContent='Actualizado '+fmtDate(po.updated_at);
+    $('#poLastUpdate').textContent=fmtDate(po.updated_at);
+    $('#poEstimatedDelivery').textContent=po.estimated_delivery||'A confirmar';
+    $('#poCompliance').textContent=compliance[po.three_way_match_status]||'Pendente';
+    const index=statuses.indexOf(po.tracking_status);
+    document.querySelectorAll('#poTimeline li').forEach((li,i)=>{
+      li.classList.toggle('complete',index>=0&&i<index);
+      li.classList.toggle('current',index>=0&&i===index);
+    });
+    $('#poCancelledNote').hidden=po.tracking_status!=='CANCELADA';
+    $('#loadingState').hidden=true;
+    $('#errorState').hidden=true;
+    $('#requestPanel').hidden=true;
+    $('#poPanel').hidden=false;
+  }
+
   async function load(){
     const link=readLink();
     requestId=link.id;
+    purchaseOrderId=link.poId;
     token=link.access;
-    if(!requestId||!token){
+    if((!requestId&&!purchaseOrderId)||!token){
       showError('Link incompleto.','Use o link privado recebido quando o pedido foi registado.');
+      return;
+    }
+    if(requestId&&purchaseOrderId){
+      showError('Link inválido.','O endereço não pode identificar um RFQ e uma Ordem de Compra ao mesmo tempo.');
       return;
     }
     if(!/^https?:\/\//i.test(apiBase())){
@@ -78,7 +114,10 @@
     const controller=new AbortController();
     const timeout=setTimeout(()=>controller.abort(),8000);
     try{
-      const response=await fetch(apiBase()+'/api/sourcing-requests/'+encodeURIComponent(requestId)+'?token='+encodeURIComponent(token),{
+      const endpoint=purchaseOrderId
+        ?'/api/purchase-orders/'+encodeURIComponent(purchaseOrderId)
+        :'/api/sourcing-requests/'+encodeURIComponent(requestId);
+      const response=await fetch(apiBase()+endpoint+'?token='+encodeURIComponent(token),{
         cache:'no-store',signal:controller.signal,headers:{accept:'application/json'}
       });
       const payload=await response.json().catch(()=>null);
@@ -87,8 +126,13 @@
         if(response.status===404) throw Object.assign(new Error('not_found'),{status:404});
         throw Object.assign(new Error('request_failed'),{status:response.status});
       }
-      if(!payload?.request) throw new Error('invalid_response');
-      render(payload.request);
+      if(purchaseOrderId){
+        if(payload?.ok!==true||!payload.purchase_order)throw new Error('invalid_response');
+        renderPurchaseOrder(payload.purchase_order);
+      }else{
+        if(!payload?.request)throw new Error('invalid_response');
+        render(payload.request);
+      }
     }catch(error){
       if(error.status===403||error.status===401) showError('Link privado inválido.','A chave deste endereço não corresponde ao pedido.');
       else if(error.status===404) showError('Pedido não encontrado.','A referência não existe ou deixou de estar disponível.');
@@ -96,6 +140,6 @@
     }finally{clearTimeout(timeout);}
   }
 
-  window.addEventListener('pagehide',()=>{requestId='';token='';});
+  window.addEventListener('pagehide',()=>{requestId='';purchaseOrderId='';token='';});
   document.addEventListener('DOMContentLoaded',load,{once:true});
 })();
