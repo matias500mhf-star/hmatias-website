@@ -516,7 +516,7 @@ assert.doesNotMatch(englishSmartRfqHtml, /comercialhmatiasps\.com\/(?:rfq|rfq-en
 const businessPath = join(outDir, "business-services", "index.html");
 assert.ok(existsSync(businessPath), "Business Services page must be generated");
 const businessHtml = readFileSync(businessPath, "utf8");
-assert.match(businessHtml, /HMATIAS BUSINESS SERVICES/, "Business Services identity is missing");
+assert.match(businessHtml, /HMATIAS · SERVIÇOS EMPRESARIAIS/, "Portuguese Business Services identity is missing");
 for (const service of ["Expediente Administrativo e Redação Institucional", "Estruturação de CV Profissional", "Gestão e Organização Documental", "Propostas Comerciais e Apoio Empresarial", "Apresentações Empresariais", "Apoio Administrativo Recorrente para PME"]) {
   assert.ok(businessHtml.includes(service), `Business Services offer missing: ${service}`);
 }
@@ -535,6 +535,7 @@ assert.doesNotMatch(businessHtml, /comercialhmatiasps\.com\/(?:rfq|rfq-en)\.html
 const englishBusinessPath = join(outDir, "en", "business-services", "index.html");
 assert.ok(existsSync(englishBusinessPath), "English Business Services page must be generated");
 const englishBusinessHtml = readFileSync(englishBusinessPath, "utf8");
+assert.match(englishBusinessHtml, /HMATIAS BUSINESS SERVICES/, "English Business Services identity is missing");
 const expectedEnglishBusinessContact = productionIndexingEnabled
   ? 'href="https://comercialhmatiasps.com/servicos-administrativos.html#contacto-business"'
   : 'href="mailto:geral@comercialhmatiasps.com?subject=Service%20enquiry%20-%20HMATIAS"';
