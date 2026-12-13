@@ -89,8 +89,12 @@ test.describe("SOURCE AO — Radar e candidaturas de parceiros", () => {
       await expect(categoryButton).toHaveAttribute("aria-pressed", "true");
 
       const results = page.locator("#sourceAoSearchResults");
-      await expect(results.locator("article").first()).toBeVisible();
+      await expect(results.locator("article")).toHaveCount(12);
       await expect(results.locator(".source-search-result-status").first()).toHaveText(route.status);
+      const more = page.locator("#sourceAoSearchMore");
+      await expect(more).toBeVisible();
+      await more.click();
+      await expect(results.locator("article")).toHaveCount(24);
       const href = await results.locator(".source-search-result-action").first().getAttribute("href");
       expect(href).toContain(route.rfq);
       expect(href).toContain("item=");
