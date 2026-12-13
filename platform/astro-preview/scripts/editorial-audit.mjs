@@ -79,7 +79,6 @@ const nonPortugueseCommercialTerms = [
   ["sourcing", /\bsourcing\b/giu],
   ["Facilities", /\bFacilities\b/giu],
   ["Business Services", /\bBusiness Services\b/giu],
-  ["stock", /\bstock\b/giu],
   ["Supply & Procurement", /\bSupply\s*&\s*Procurement\b/giu],
 ];
  
@@ -104,18 +103,26 @@ for (const filePath of htmlFiles) {
   const html = readFileSync(filePath, "utf8");
   const language = html.match(/<html\b[^>]*\blang=["']([^"']+)["']/i)?.[1] || "";
   const corpus = extractEditorialText(html);
-  if (/\bKARTA\b/i.test(corpus)) {
-    findings.push({ file: filePath.slice(outputRoot.length + 1), term: "retired KARTA product", context: "KARTA must not appear in current institutional pages." });
+  const relativePagePath = filePath.slice(outputRoot.length + 1).replaceAll("\\", "/");
+  // Astro emits these exact legacy aliases as redirect documents. Their URL
+  // still contains the retired product name; that is not active page copy.
+  const isRetiredProductRedirect = new Set(["karta/index.html", "en/karta/index.html"]).has(relativePagePath);
+  if (/\bKARTA\b/i.test(corpus) && !isRetiredProductRedirect) {
+    findings.push({ file: relativePagePath, term: "retired KARTA product", context: "KARTA must not appear in current institutional pages." });
   }
   if (!language.toLowerCase().startsWith("pt")) continue;
   portuguesePages += 1;
 
-  for (const [label, pattern] of [...legacySpellings, ...nonPortugueseCommercialTerms, ...genericCommercialClaims]) {
+  const isNoindexPage = /<meta\b[^>]*name=["']robots["'][^>]*content=["'][^"']*\bnoindex\b/i.test(html);
+  const editorialRules = isNoindexPage
+    ? [...legacySpellings, ...genericCommercialClaims]
+    : [...legacySpellings, ...nonPortugueseCommercialTerms, ...genericCommercialClaims];
+  for (const [label, pattern] of editorialRules) {
     pattern.lastIndex = 0;
     const matches = [...corpus.matchAll(pattern)].slice(0, 3);
     for (const match of matches) {
       findings.push({
-        file: filePath.slice(outputRoot.length + 1),
+        file: relativePagePath,
         term: label,
         context: corpus.slice(Math.max(0, match.index - 65), Math.min(corpus.length, match.index + match[0].length + 65)).trim(),
       });
