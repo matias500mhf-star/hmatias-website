@@ -95,7 +95,7 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.locator("#intervencoes")).toContainText(/arquivo fotográfico/i);
     await expect(page.locator("#intervencoes")).not.toContainText(/realizados pela HMATIAS|registos de trabalhos HMATIAS/i);
     const facilitiesWhatsApp = new URL(await page.locator(".construction-request-actions a[href^='https://wa.me/']").getAttribute("href"));
-    expect(facilitiesWhatsApp.searchParams.get("text")?.toLowerCase()).toContain("localização da instalação");
+    expect(facilitiesWhatsApp.searchParams.get("text")?.toLowerCase()).toContain("localização do edifício");
     await expect(page.getByRole("link", { name: "Voltar ao topo" })).toHaveAttribute("href", "/#inicio");
   });
 
@@ -124,7 +124,7 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     for (const label of ["Ferramentas diamantadas", "Tubos e perfis metálicos", "Chapas metálicas perfiladas para cobertura", "Perfis metálicos e logística", "Equipamento de proteção individual (EPI) e vestuário profissional", "Climatização e material elétrico", "Fornecimento industrial"]) {
       await expect(page.locator(".supply-category-tile").filter({ hasText: label })).toBeVisible();
     }
-    await expect(page.locator(".supply-commercial-note")).toContainText("não anuncia stock próprio");
+    await expect(page.locator(".supply-commercial-note")).toContainText("não declara existências próprias em armazém");
     await expect(page.locator(".supply-commercial-note")).toContainText("A disponibilidade, origem, preço");
     await expect(page.locator(".supply-source-bridge, .supply-process-section")).toHaveCount(0);
     await expect(page.locator(".supply-product-visual")).toHaveCount(4);
