@@ -246,7 +246,7 @@ test("the public SOURCE AO catalogue contains reviewed SYNVOR families without p
   }
 
   expect(items.has("item-formaldehyde")).toBe(false);
-  const allowed = new Set(["id", "name", "aliases", "category", "subcategory", "specification", "keywords", "name_pt"]);
+  const allowed = new Set(["id", "name", "aliases", "category", "subcategory", "specification", "specification_pt", "keywords", "name_pt"]);
   for (const item of catalogue.items) {
     for (const key of Object.keys(item)) expect(allowed.has(key), "unapproved public field " + key).toBe(true);
   }
