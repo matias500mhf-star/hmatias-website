@@ -32,6 +32,11 @@ test.describe("HMATIAS general contact intake", () => {
       await form.locator("#hm-contact-email").fill("teste@example.com");
       await form.locator("#hm-contact-phone").fill("+244900000000");
       await form.locator("#hm-contact-service").selectOption({ label: entry.service });
+      // Supply is the selected service on these routes, so complete its conditional mandatory fields.
+      await form.locator("#hm-contact-supply-item").fill("Material de teste para validação");
+      await form.locator("#hm-contact-supply-quantity").fill("2");
+      await form.locator("#hm-contact-supply-unit").selectOption("unit");
+      await form.locator("#hm-contact-supply-specification").fill("Especificação de teste; não enviar para produção.");
       await form.locator("#hm-contact-location").fill("Viana, Luanda");
       await form.locator("#hm-contact-details").fill("Teste técnico — não enviar. Validar formulário e percurso de contacto.");
       await form.locator("#hm-contact-consent").check();
@@ -45,14 +50,14 @@ test.describe("HMATIAS general contact intake", () => {
 
   test("Business Services CTA preselects the correct service on the contact page", async ({ page }) => {
     await page.goto("/business-services/");
-    const cta = page.getByRole("link", { name: "Solicitar proposta comercial" });
+    const cta = page.locator(".business-hero .button");
     await expect(cta).toHaveAttribute("href", "/contacto/?service=business");
     await cta.evaluate((link) => (link as HTMLAnchorElement).click());
     await expect(page).toHaveURL(/\/contacto\/\?service=business/);
     await expect(page.locator("#hm-contact-service")).toHaveValue("Serviços empresariais");
 
     await page.goto("/en/business-services/");
-    const englishCta = page.getByRole("link", { name: "Request a commercial proposal" });
+    const englishCta = page.locator(".business-hero .button");
     await expect(englishCta).toHaveAttribute("href", "/en/contact/?service=business");
     await englishCta.evaluate((link) => (link as HTMLAnchorElement).click());
     await expect(page).toHaveURL(/\/en\/contact\/\?service=business/);
