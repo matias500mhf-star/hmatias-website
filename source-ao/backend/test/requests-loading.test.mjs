@@ -53,7 +53,13 @@ test('authenticated Sourcing Desk renders extended RFQ details and manages priva
   }
   assert.ok(script.includes('NIF: '),'Authorised RFQ view must show the company tax identifier.');
   assert.ok(script.includes('Documentação exigida: '),'Authorised RFQ view must show requested compliance documents.');
-  assert.ok(script.includes('Copiar link'),'Purchase order UI must expose the private tracking link action.');
+  const deskHtml=readFileSync(new URL('../../requests.html',import.meta.url),'utf8');
+  assert.ok(deskHtml.includes('class="btn btn-outline btn-small copy-po-tracking" type="button">Copiar link</button>'),
+    'Purchase order UI must expose the private tracking link action.');
+  assert.ok(script.includes("card.querySelector('.copy-po-tracking').addEventListener('click'"),
+    'The private tracking link copy action must be wired to the button.');
+  assert.ok(script.includes('navigator.clipboard.writeText(input.value)'),
+    'The private tracking URL must be copied from the readonly field.');
   assert.ok(script.includes('reviewerInput.required'),'Compliance editing must require a named reviewer when evidence changes.');
 });
 

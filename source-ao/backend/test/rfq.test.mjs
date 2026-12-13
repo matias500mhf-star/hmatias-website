@@ -429,11 +429,11 @@ test('purchase orders remain linked to sourcing requests and expose only token-p
   }),env);
   assert.equal(invalid.status,400);
 
-  const premature=await router.fetch(admin('/api/admin/sourcing-requests/'+requestId+'/purchase-orders',{
+  const invalidInitialStatus=await router.fetch(admin('/api/admin/sourcing-requests/'+requestId+'/purchase-orders',{
     method:'POST',body:JSON.stringify({currency:'AOA',total_amount:'125000.50',tracking_status:'ENTREGUE'})
   }),env);
-  assert.equal(premature.status,400);
-  assert.equal((await premature.json()).error.code,'invalid_initial_status');
+  assert.equal(invalidInitialStatus.status,400);
+  assert.equal((await invalidInitialStatus.json()).error.code,'invalid_initial_status');
 
   const created=await router.fetch(admin('/api/admin/sourcing-requests/'+requestId+'/purchase-orders',{
     method:'POST',body:JSON.stringify({
