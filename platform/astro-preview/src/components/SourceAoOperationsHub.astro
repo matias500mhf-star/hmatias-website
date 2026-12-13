@@ -1,0 +1,194 @@
+---
+interface Props {
+  lang?: "pt-AO" | "en";
+}
+const { lang = "pt-AO" } = Astro.props;
+const english = lang === "en";
+const tools = english ? [
+  {
+    number: "01",
+    category: "CUSTOMER DEMAND",
+    title: "Sourcing Desk & Commercial Cockpit",
+    description: "Review incoming RFQs, qualify demand, track proposal value, manage execution and monitor invoicing, receipts and realised margin.",
+    href: "/source-ao/requests.html",
+    action: "Open Sourcing Desk"
+  },
+  {
+    number: "02",
+    category: "SUPPLIER CONTROL",
+    title: "Verification Desk",
+    description: "Create traceable supplier checks, manage private supplier records, maintain public catalogue visibility and review the opportunity pipeline.",
+    href: "/source-ao/ops.html",
+    action: "Open Verification Desk"
+  },
+  {
+    number: "03",
+    category: "HUMAN APPROVAL",
+    title: "Human Review Desk",
+    description: "Inspect supplier responses, verify evidence and approve observations before any confirmed status is published to the public catalogue.",
+    href: "/source-ao/review.html",
+    action: "Open Review Desk"
+  },
+  {
+    number: "04",
+    category: "MARKET INTELLIGENCE",
+    title: "Supplier Discovery",
+    description: "Identify potential suppliers from public sources in Angola, Namibia and South Africa. A discovery result is not a quotation, stock confirmation or approval.",
+    href: "/source-ao/supplier-discovery.html",
+    action: "Open Supplier Discovery"
+  },
+  {
+    number: "05",
+    category: "INSTITUTIONAL ENQUIRIES",
+    title: "Website Leads",
+    description: "Review company enquiries and service requests submitted through the HMATIAS institutional website. This queue remains separate from procurement RFQs.",
+    href: "/source-ao/website-leads.html",
+    action: "Open Website Leads"
+  }
+] : [
+  {
+    number: "01",
+    category: "PROCURA DE CLIENTES",
+    title: "Sourcing Desk e Cockpit Comercial",
+    description: "Consultar RFQs recebidos, qualificar necessidades, acompanhar propostas, gerir execução e controlar facturação, recebimentos e margem realizada.",
+    href: "/source-ao/requests.html",
+    action: "Abrir Sourcing Desk"
+  },
+  {
+    number: "02",
+    category: "CONTROLO DE FORNECEDORES",
+    title: "Verification Desk",
+    description: "Criar verificações rastreáveis, gerir registos privados de fornecedores, controlar a publicação do catálogo e acompanhar o pipeline de oportunidades.",
+    href: "/source-ao/ops.html",
+    action: "Abrir Verification Desk"
+  },
+  {
+    number: "03",
+    category: "APROVAÇÃO HUMANA",
+    title: "Human Review Desk",
+    description: "Analisar respostas de fornecedores, verificar evidências e aprovar observações antes de qualquer estado confirmado ser publicado no catálogo público.",
+    href: "/source-ao/review.html",
+    action: "Abrir Review Desk"
+  },
+  {
+    number: "04",
+    category: "INTELIGÊNCIA DE MERCADO",
+    title: "Pesquisa de Fornecedores",
+    description: "Identificar fornecedores potenciais em fontes públicas de Angola, Namíbia e África do Sul. Uma descoberta não constitui cotação, confirmação de stock ou homologação.",
+    href: "/source-ao/supplier-discovery.html",
+    action: "Abrir Pesquisa de Fornecedores"
+  },
+  {
+    number: "05",
+    category: "PEDIDOS INSTITUCIONAIS",
+    title: "Pedidos do Website",
+    description: "Consultar contactos empresariais e solicitações de serviços recebidos pelo website institucional HMATIAS. Esta fila é independente dos RFQs de procurement.",
+    href: "/source-ao/website-leads.html",
+    action: "Abrir Pedidos do Website"
+  }
+];
+const homeHref = english ? "/en/source-ao/" : "/source-ao/";
+const radarHref = english ? "/en/source-ao/radar/" : "/source-ao/radar/";
+const oppositeHref = english ? "/source-ao/operations/" : "/en/source-ao/operations/";
+---
+
+<div class="operations-hub">
+  <div class="hub-topbar">
+    <a href={homeHref} aria-label="SOURCE AO by HMATIAS">SOURCE AO <span>· HMATIAS</span></a>
+    <div>
+      <span>{english ? "PRIVATE OPERATIONS DIRECTORY" : "DIRECTÓRIO DE OPERAÇÕES INTERNAS"}</span>
+      <a class="hub-language" href={oppositeHref} aria-label={english ? "Mudar para português" : "Switch to English"}>{english ? "PT" : "EN"}</a>
+    </div>
+  </div>
+
+  <main class="hub-main">
+    <section class="hub-intro">
+      <p class="hub-eyebrow">{english ? "PROCUREMENT OPERATIONS · HMATIAS" : "OPERAÇÕES DE PROCUREMENT · HMATIAS"}</p>
+      <h1>{english ? "One operating desk.<br/><em>Distinct control points.</em>" : "Um centro de operações.<br/><em>Controlos por função.</em>"}</h1>
+      <p class="hub-lead">{english
+        ? "Use this directory to open the existing SOURCE AO operational tools. Each module remains connected to its own backend workflow and permission checks."
+        : "Utilize este directório para abrir as ferramentas operacionais já existentes no SOURCE AO. Cada módulo mantém o seu próprio fluxo de backend e os respectivos controlos de autorização."}</p>
+      <div class="hub-meta">
+        <span><b>01</b> {english ? "Customer demand" : "Procura de clientes"}</span>
+        <span><b>02</b> {english ? "Supplier verification" : "Verificação de fornecedores"}</span>
+        <span><b>03</b> {english ? "Commercial execution" : "Execução comercial"}</span>
+      </div>
+    </section>
+
+    <section class="hub-tools" aria-label={english ? "Operational tools" : "Ferramentas operacionais"}>
+      {tools.map((tool) => (
+        <article class="hub-tool">
+          <div class="hub-tool-top"><span>{tool.number}</span><small>{tool.category}</small></div>
+          <h2>{tool.title}</h2>
+          <p>{tool.description}</p>
+          <a href={tool.href}>{tool.action} <span aria-hidden="true">↗</span></a>
+        </article>
+      ))}
+    </section>
+
+    <section class="hub-control-note" aria-labelledby="hub-access-heading">
+      <div class="hub-control-mark" aria-hidden="true">!</div>
+      <div>
+        <p class="hub-eyebrow">{english ? "ACCESS AND DATA CONTROL" : "ACESSO E CONTROLO DE DADOS"}</p>
+        <h2 id="hub-access-heading">{english ? "This directory does not grant access." : "Este directório não concede acesso."}</h2>
+        <p>{english
+          ? "Each tool must authenticate directly with the backend. Administrative tokens are entered for the individual session, are not shared between modules and must never be placed in links or saved in browser storage. The noindex directive reduces search exposure; it is not an access-control mechanism."
+          : "Cada ferramenta tem de autenticar directamente junto do backend. As credenciais administrativas são introduzidas na sessão de cada módulo, não são partilhadas entre ferramentas e nunca devem ser colocadas em ligações ou guardadas no armazenamento do navegador. A directiva noindex reduz a exposição em motores de pesquisa; não substitui o controlo de acesso."}</p>
+      </div>
+    </section>
+
+    <section class="hub-radar">
+      <div>
+        <p class="hub-eyebrow">{english ? "PUBLIC MARKET VIEW" : "CONSULTA PÚBLICA DO MERCADO"}</p>
+        <h2>{english ? "Opportunity Radar" : "Radar de Oportunidades"}</h2>
+        <p>{english ? "View opportunities approved for public presentation. Internal review and commercial pursuit remain in the operational tools above." : "Consultar oportunidades aprovadas para apresentação pública. A revisão interna e o acompanhamento comercial permanecem nas ferramentas operacionais acima."}</p>
+      </div>
+      <a href={radarHref}>{english ? "Open public Radar" : "Abrir Radar público"} ↗</a>
+    </section>
+  </main>
+
+  <footer class="hub-footer">
+    <a href={homeHref}>SOURCE AO</a>
+    <span>{english ? "An HMATIAS procurement and supplier-market platform." : "Plataforma de procurement e consulta ao mercado fornecedor da HMATIAS."}</span>
+    <a href="mailto:geral@comercialhmatiasps.com">geral@comercialhmatiasps.com</a>
+  </footer>
+</div>
+
+<style>
+  .operations-hub{min-height:100vh;background:#f4f7fa;color:#10283b}
+  .hub-topbar{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:16px clamp(20px,6vw,88px);background:#061827;color:#fff}
+  .hub-topbar>a{color:#fff;text-decoration:none;font-size:12px;font-weight:800;letter-spacing:.12em}
+  .hub-topbar>a span{color:#9db8ca;font-weight:500}
+  .hub-topbar>div{display:flex;align-items:center;gap:18px;color:#aac1d1;font-size:9px;font-weight:750;letter-spacing:.12em}
+  .hub-language{display:grid;place-items:center;min-width:36px;height:34px;border:1px solid #496175;color:#fff;text-decoration:none}
+  .hub-main{width:min(1160px,calc(100% - 40px));margin:0 auto;padding:68px 0 76px}
+  .hub-intro{max-width:850px;padding-bottom:42px}
+  .hub-eyebrow{margin:0 0 13px;color:#1265a5;font-size:9px;font-weight:800;letter-spacing:.16em}
+  .hub-intro h1{margin:0;font-size:clamp(42px,6vw,72px);line-height:1.02;letter-spacing:-.065em;font-weight:550}
+  .hub-intro h1 em{color:#1265a5;font-family:Georgia,serif;font-weight:400}
+  .hub-lead{max-width:680px;margin:22px 0 0;color:#566b7d;font-size:14px;line-height:1.85}
+  .hub-meta{display:flex;gap:22px;flex-wrap:wrap;margin-top:28px;color:#567085;font-size:10px;font-weight:650}
+  .hub-meta span{display:flex;align-items:center;gap:8px}
+  .hub-meta b{color:#1265a5;font-family:Georgia,serif;font-size:15px}
+  .hub-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+  .hub-tool{display:flex;flex-direction:column;min-height:238px;padding:24px;background:#fff;border:1px solid #d9e2e9}
+  .hub-tool-top{display:flex;align-items:center;justify-content:space-between;gap:14px}
+  .hub-tool-top>span{color:#1265a5;font-family:Georgia,serif;font-size:20px}
+  .hub-tool-top small{color:#718394;font-size:8px;font-weight:800;letter-spacing:.14em;text-align:right}
+  .hub-tool h2{margin:22px 0 8px;font-size:20px;line-height:1.2;letter-spacing:-.035em}
+  .hub-tool p{margin:0 0 24px;color:#5f7180;font-size:11px;line-height:1.8}
+  .hub-tool>a{display:inline-flex;align-items:center;gap:10px;margin-top:auto;color:#1265a5;font-size:10px;font-weight:800;text-decoration:none}
+  .hub-tool>a:hover{text-decoration:underline}
+  .hub-control-note{display:grid;grid-template-columns:38px 1fr;gap:16px;margin-top:18px;padding:24px;background:#e9f0f5;border:1px solid #d1dfe8}
+  .hub-control-mark{display:grid;place-items:center;width:30px;height:30px;border:1px solid #9fb7c8;border-radius:50%;color:#254d6b;font-weight:800}
+  .hub-control-note h2{margin:0 0 8px;font-size:17px;letter-spacing:-.02em}
+  .hub-control-note p:last-child{max-width:900px;margin:0;color:#52697a;font-size:11px;line-height:1.8}
+  .hub-radar{display:flex;align-items:center;justify-content:space-between;gap:28px;margin-top:18px;padding:24px 26px;background:#071f34;color:#fff}
+  .hub-radar .hub-eyebrow{color:#9fc4dc}
+  .hub-radar h2{margin:0 0 6px;font-size:19px}
+  .hub-radar p:last-child{max-width:720px;margin:0;color:#c1d1dd;font-size:11px;line-height:1.7}
+  .hub-radar>a{flex:0 0 auto;color:#fff;font-size:10px;font-weight:800;text-decoration:none}
+  .hub-footer{display:flex;justify-content:space-between;gap:18px;padding:22px clamp(20px,6vw,88px);background:#061827;color:#a9bfcd;font-size:10px;flex-wrap:wrap}
+  .hub-footer a{color:#fff;text-decoration:none;font-weight:700}
+  @media(max-width:700px){.hub-main{padding:44px 0}.hub-tools{grid-template-columns:1fr}.hub-tool{min-height:0}.hub-radar{align-items:flex-start;flex-direction:column}.hub-meta{gap:14px}.hub-topbar>div>span{display:none}}
+</style>
