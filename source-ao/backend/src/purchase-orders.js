@@ -37,7 +37,7 @@ function makeId(){return 'po_'+crypto.randomUUID();}
 function makeToken(){return crypto.randomUUID().replace(/-/g,'')+crypto.randomUUID().replace(/-/g,'');}
 function publicCode(){
   const year=new Date().getUTCFullYear();
-  const suffix=crypto.randomUUID().replace(/-/g,'').slice(0,8).toUpperCase();
+  const suffix=crypto.randomUUID().replace(/-/g,'').slice(0,12).toUpperCase();
   return 'PO-'+year+'-'+suffix;
 }
 function secureEqual(a,b){
