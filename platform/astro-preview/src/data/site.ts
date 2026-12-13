@@ -80,6 +80,58 @@ export const company = {
 export const isPublicProductionBuild = (siteHostname?: string) =>
   import.meta.env.PUBLIC_INDEXING_ENABLED === "true" && siteHostname === "comercialhmatiasps.com";
 
+export type SourceAoRuntimeEnvironment = "preview" | "staging" | "production";
+
+export interface SourceAoRuntimeConfig {
+  apiBase: string;
+  environment: SourceAoRuntimeEnvironment;
+}
+
+/**
+ * Selects the SOURCE AO API for the current build.
+ * Preview builds may only use a HTTPS staging Worker. The official indexed
+ * production build may only use a HTTPS non-staging Worker. A missing or
+ * mismatched production API is a build error rather than a silent fallback.
+ */
+export function resolveSourceAoRuntime(
+  candidateApiBase: string | undefined,
+  siteHostname?: string,
+): SourceAoRuntimeConfig {
+  const productionBuild = isPublicProductionBuild(siteHostname);
+  const raw = String(candidateApiBase ?? "").trim();
+
+  if (!raw) {
+    if (productionBuild) {
+      throw new Error("Production SOURCE AO pages require PUBLIC_SOURCE_AO_API_BASE.");
+    }
+    return { apiBase: "", environment: "preview" };
+  }
+
+  let parsed: URL;
+  try {
+    parsed = new URL(raw);
+  } catch {
+    if (productionBuild) {
+      throw new Error("Production SOURCE AO API base must be a valid HTTPS URL.");
+    }
+    return { apiBase: "", environment: "preview" };
+  }
+
+  const isStagingApi = parsed.hostname.toLowerCase().includes("staging");
+  const environmentMatches = productionBuild ? !isStagingApi : isStagingApi;
+  if (parsed.protocol !== "https:" || !environmentMatches) {
+    if (productionBuild) {
+      throw new Error("Production SOURCE AO pages must use a HTTPS production API, never a staging API.");
+    }
+    return { apiBase: "", environment: "preview" };
+  }
+
+  return {
+    apiBase: parsed.origin,
+    environment: productionBuild ? "production" : "staging",
+  };
+}
+
 export const getContactHref = (isEnglish: boolean, _siteHostname?: string) =>
   isEnglish ? company.contactFormEnUrl : company.contactFormUrl;
 
