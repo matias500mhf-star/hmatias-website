@@ -41,6 +41,22 @@ function desk(){
   };
 }
 
+
+test('authenticated Sourcing Desk renders extended RFQ details and manages private purchase orders',()=>{
+  for(const field of [
+    'rfq.tax_id','rfq.sector','rfq.incoterm','rfq.required_certifications',
+    'initializePurchaseOrderControls','renderPurchaseOrderCard',
+    '/api/admin/sourcing-requests/','/api/admin/purchase-orders/',
+    '.po-eligibility-note','three_way_match_status','tracking_page_path'
+  ]){
+    assert.ok(script.includes(field),'Sourcing Desk must include '+field);
+  }
+  assert.ok(script.includes('NIF: '),'Authorised RFQ view must show the company tax identifier.');
+  assert.ok(script.includes('Documentação exigida: '),'Authorised RFQ view must show requested compliance documents.');
+  assert.ok(script.includes('Copiar link'),'Purchase order UI must expose the private tracking link action.');
+  assert.ok(script.includes('reviewerInput.required'),'Compliance editing must require a named reviewer when evidence changes.');
+});
+
 test('a successful empty response is the only case shown as an empty queue',async()=>{
   const d=desk();await d.connect();
   assert.equal(d.element('#openCount').textContent,'0');
