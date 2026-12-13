@@ -108,7 +108,10 @@ test.describe("HMATIAS company and platform pages", () => {
     await expect(ptEnquiryLinks.nth(1)).toHaveAttribute("href", "/contacto/?service=supply&request=supply");
 
     await page.goto("/en/supply/");
-    await expect(page.getByRole("link", { name: "Prepare a quotation request" })).toHaveAttribute("href", "/en/source-ao/smart-rfq/?from=supply");
+    const enPrimaryRfqLinks = page.locator(".supply-hero-quote, .supply-request-strip .supply-request-primary");
+    await expect(enPrimaryRfqLinks).toHaveCount(2);
+    await expect(enPrimaryRfqLinks.nth(0)).toHaveAttribute("href", "/en/source-ao/smart-rfq/?from=supply");
+    await expect(enPrimaryRfqLinks.nth(1)).toHaveAttribute("href", "/en/source-ao/smart-rfq/?from=supply");
     const enEnquiryLinks = page.getByRole("link", { name: "Send a commercial enquiry" });
     await expect(enEnquiryLinks).toHaveCount(2);
     await expect(enEnquiryLinks.nth(0)).toHaveAttribute("href", "/en/contact/?service=supply&request=supply");
@@ -150,10 +153,10 @@ test.describe("HMATIAS company and platform pages", () => {
     const cases = [
       { route: "/contacto/?service=construction&request=project", service: "Construção civil e remodelação", placeholder: /Descreva a obra/ },
       { route: "/contacto/?service=facilities&request=maintenance", service: "Manutenção de instalações", placeholder: /Descreva a instalação/ },
-      { route: "/contacto/?service=supply&request=supply", service: "Aquisição e fornecimento técnico", placeholder: /Acrescente o contexto da aplicação, condições de entrega/ },
+      { route: "/contacto/?service=supply&request=supply", service: "Aquisição e fornecimento técnico", placeholder: /Indique condições de entrega, aplicação e enquadramento do pedido/ },
       { route: "/en/contact/?service=construction&request=project", service: "Civil construction and remodelling", placeholder: /Describe the work/ },
       { route: "/en/contact/?service=facilities&request=maintenance", service: "Facilities maintenance", placeholder: /Describe the facility/ },
-      { route: "/en/contact/?service=supply&request=supply", service: "Technical procurement and supply", placeholder: /Add context about the application, delivery conditions/ },
+      { route: "/en/contact/?service=supply&request=supply", service: "Technical procurement and supply", placeholder: /Add delivery, application and commercial context/ },
     ];
     for (const item of cases) {
       await page.goto(item.route);
@@ -174,7 +177,7 @@ test.describe("HMATIAS company and platform pages", () => {
     await expect(enContact).toContainText("Request a commercial proposal");
     await expect(enContact).toHaveAttribute("href", "/en/contact/?service=business");
     await expect(page.locator(".business-booking-link")).toHaveAttribute("href", "/en/contact/?service=business&request=appointment");
-    await expect(page.getByRole("link", { name: "Contact by email" })).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\\.com\\?subject=/);
+    await expect(page.getByRole("link", { name: "Contact by email" })).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\.com\?subject=/);
 
     await page.goto("/contacto/?service=business&request=appointment");
     await expect(page.locator("#hm-contact-service")).toHaveValue("Serviços empresariais");
@@ -196,12 +199,16 @@ test.describe("HMATIAS company and platform pages", () => {
     await expect(page.locator(".works-catalogue-case-note").filter({ hasText: /confidencialidade do cliente/i })).toContainText("confidencialidade do cliente");
     await expect(page.locator("#terceira-nave-avicultura img[alt]")).toHaveCount(1);
     await expect(page.locator("#terceira-nave-avicultura figcaption")).toContainText(/Implantação e cofragem/i);
-    const enquiryLinks = page.locator(".works-catalogue-hero a[href], .works-catalogue-cta a[href]").filter({ hasText: "Solicitar avaliação técnica" });
-    await expect(enquiryLinks).toHaveCount(2);
-    for (const link of [enquiryLinks.nth(0), enquiryLinks.nth(1)]) {
-      await expect(link).toHaveAttribute("href", "/contacto/");
-      await expect(link).not.toHaveAttribute("target");
-    }
+    const heroEnquiry = page.locator(".works-catalogue-hero .button");
+    await expect(heroEnquiry).toHaveCount(1);
+    await expect(heroEnquiry).toContainText("Solicitar avaliação técnica");
+    await expect(heroEnquiry).toHaveAttribute("href", "/contacto/");
+    await expect(heroEnquiry).not.toHaveAttribute("target");
+    const finalEnquiry = page.locator(".works-catalogue-cta .button");
+    await expect(finalEnquiry).toHaveCount(1);
+    await expect(finalEnquiry).toContainText("Abrir formulário de contacto");
+    await expect(finalEnquiry).toHaveAttribute("href", "/contacto/");
+    await expect(finalEnquiry).not.toHaveAttribute("target");
   });
 
   test("company page presents the new institutional profile, working method and registered identity", async ({ page }) => {
@@ -346,17 +353,16 @@ test.describe("HMATIAS company and platform pages", () => {
     expect(overflow.scroll).toBeLessThanOrEqual(overflow.client + 1);
   });
 
-  test("Integrated Yard preserves preliminary-study status, alternatives and dimensioned plans", async ({ page }) => {
+  test("Integrated Yard preserves preliminary-study status and does not present unapproved plans as final", async ({ page }) => {
     await page.goto("/estaleiro/");
     await expect(page).toHaveTitle(/Estaleiro Integrado HMATIAS/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Estaleiro Integrado HMATIAS");
     await expect(page.locator(".yard-facts")).toContainText("1.200 m²");
     await expect(page.locator(".yard-facts")).toContainText("40 × 30 m");
-    await expect(page.locator(".yard-plan-card")).toHaveCount(2);
-    await expect(page.locator(".yard-plan-image img[alt]")).toHaveCount(2);
+    await expect(page.locator(".yard-facts")).toContainText("Em revisão");
     await expect(page.getByRole("heading", { name: "Estudo preliminar de implantação." })).toBeVisible();
-    await expect(page.locator(".yard-disclaimer")).toContainText("não substituem os projetos de arquitetura");
-    await expect(page.getByRole("link", { name: "Consultar planta integral" })).toHaveCount(2);
+    await expect(page.locator(".yard-disclaimer")).toContainText("não são apresentados desenhos anteriores como plantas definitivas de execução");
+    await expect(page.locator(".yard-plan-card, .yard-plan-image, a[href*='planta-integral']")).toHaveCount(0);
     await expect(page.locator(".yard-disclaimer")).not.toContainText(/obra concluída|instalação concluída/i);
   });
 
@@ -645,8 +651,8 @@ test.describe("HMATIAS company and platform pages", () => {
         await expect(page.locator(".supply-category-tile").filter({ hasText: label })).toBeVisible();
       }
       await expect(page.locator(".supply-source-bridge, .supply-process-section")).toHaveCount(0);
-      await expect(page.locator(".supply-product-visual")).toHaveCount(4);
-      await expect(page.locator(".supply-product-visual img")).toHaveCount(4);
+      await expect(page.locator(".supply-product-visual")).toHaveCount(3);
+      await expect(page.locator(".supply-product-visual img")).toHaveCount(3);
       const featuredImageAlts = await page.locator(".supply-product-visual img").evaluateAll((images) => images.map((image) => image.getAttribute("alt") || ""));
       expect(featuredImageAlts.every((alt) => alt.trim().length > 0)).toBe(true);
       expect(featuredImageAlts.some((alt) => /Carbodiam PANTERA/i.test(alt))).toBe(true);
