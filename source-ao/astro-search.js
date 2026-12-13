@@ -36,6 +36,9 @@
     if(source==='staging-api')return isEn?'Staging catalogue':'Catálogo de staging';
     return isEn?'Static preview catalogue':'Catálogo estático de pré-visualização';
   };
+  const sourceNotice=source=>source==='static-preview'
+    ?(isEn?'static preview catalogue (not a D1 search)':'catálogo estático de pré-visualização (não consulta a D1)')
+    :sourceDescription(source);
   const safeText=value=>String(value||'').trim();
   const make=(tag,className,text)=>{
     const node=document.createElement(tag);
@@ -116,8 +119,8 @@
       :(catalogue.taxonomy.find(item=>item.id===category)?.[isEn?'name_en':'name_pt']||categoryNames[category]||category);
     renderRows(rows);
     statusNode.textContent=isEn
-      ?(rows.length+' public catalogue references · '+categoryLabel+'. Source: '+sourceDescription(catalogue.source)+'. This is not a stock, price or delivery confirmation.')
-      :(rows.length+' referências públicas do catálogo · '+categoryLabel+'. Fonte: '+sourceDescription(catalogue.source)+'. Não constitui confirmação de stock, preço ou entrega.');
+      ?(rows.length+' public catalogue references · '+categoryLabel+'. Source: '+sourceNotice(catalogue.source)+'. This is not a stock, price or delivery confirmation.')
+      :(rows.length+' referências públicas do catálogo · '+categoryLabel+'. Fonte: '+sourceNotice(catalogue.source)+'. Não constitui confirmação de stock, preço ou entrega.');
   }
 
   function renderCategories(data){
@@ -164,8 +167,8 @@
       renderRows(payload.results);
       const count=payload.results.length;
       statusNode.textContent=isEn
-        ?(count+' public references · Source: '+sourceDescription(payload.source)+'. Supplier, stock, price and delivery require commercial confirmation.')
-        :(count+' referências públicas · Fonte: '+sourceDescription(payload.source)+'. Fornecedor, stock, preço e entrega exigem confirmação comercial.');
+        ?(count+' public references · Source: '+sourceNotice(payload.source)+'. Supplier, stock, price and delivery require commercial confirmation.')
+        :(count+' referências públicas · Fonte: '+sourceNotice(payload.source)+'. Fornecedor, stock, preço e entrega exigem confirmação comercial.');
     }catch{
       if(current!==sequence)return;
       resultsNode.hidden=true;
@@ -184,8 +187,8 @@
       }
       renderCategories(catalogue);
       statusNode.textContent=isEn
-        ?(catalogue.items.length+' public references available. Source: '+sourceDescription(catalogue.source)+'. Search by name or browse supply families.')
-        :(catalogue.items.length+' referências públicas disponíveis. Fonte: '+sourceDescription(catalogue.source)+'. Pesquise pelo nome ou consulte as famílias de fornecimento.');
+        ?(catalogue.items.length+' public references available. Source: '+sourceNotice(catalogue.source)+'. Search by name or browse supply families.')
+        :(catalogue.items.length+' referências públicas disponíveis. Fonte: '+sourceNotice(catalogue.source)+'. Pesquise pelo nome ou consulte as famílias de fornecimento.');
     }catch{
       categoriesNode.setAttribute('aria-busy','false');
       categoriesNode.replaceChildren(make('span','source-live-search-categories-loading',
