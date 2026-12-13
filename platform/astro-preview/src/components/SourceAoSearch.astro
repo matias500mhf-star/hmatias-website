@@ -23,6 +23,12 @@ const apiConfigured = Boolean(apiBase);
     </label>
     <button type="submit">{english ? "Search catalogue" : "Pesquisar catálogo"} <span aria-hidden="true">↗</span></button>
   </form>
+  <div class="source-live-search-categories-wrap">
+    <p class="source-live-search-categories-label">{english ? "BROWSE BY SUPPLY FAMILY" : "CONSULTAR POR FAMÍLIA DE FORNECIMENTO"}</p>
+    <div id="sourceAoSearchCategories" class="source-live-search-categories" role="group" aria-label={english ? "Public catalogue categories" : "Categorias do catálogo público"} aria-busy="true">
+      <span class="source-live-search-categories-loading">{english ? "Loading published categories…" : "A carregar categorias publicadas…"}</span>
+    </div>
+  </div>
   <p id="sourceAoSearchStatus" class="source-live-search-status" role="status" aria-live="polite">
     {apiConfigured
       ? (environment === "production"
@@ -57,6 +63,14 @@ const apiConfigured = Boolean(apiBase);
 .source-live-search-form input:disabled{background:#edf1f4;color:#758594}
 .source-live-search-form button{height:48px;padding:0 20px;border:0;background:#0b2b45;color:#fff;font-size:11px;font-weight:750;cursor:pointer}
 .source-live-search-form button:disabled{background:#9aa8b4;cursor:not-allowed}
+.source-live-search-categories-wrap{margin-top:22px}
+.source-live-search-categories-label{margin:0 0 10px;color:#5d6d7d;font-size:9px;font-weight:750;letter-spacing:.13em}
+.source-live-search-categories{display:flex;flex-wrap:wrap;gap:8px}
+.source-live-search-categories button{min-height:36px;padding:8px 12px;border:1px solid #cbd8e3;background:#fff;color:#26445d;font:inherit;font-size:10px;font-weight:700;cursor:pointer}
+.source-live-search-categories button[aria-pressed="true"]{border-color:#0b2b45;background:#0b2b45;color:#fff}
+.source-live-search-categories button:focus-visible{outline:2px solid #1265a5;outline-offset:3px}
+.source-live-search-categories button span{margin-left:7px;font-size:9px;opacity:.72}
+.source-live-search-categories-loading{color:#718294;font-size:10px}
 .source-live-search-status{margin:14px 0 0;color:#5d6d7d;font-size:10px;line-height:1.7}
 .source-live-search-results{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:22px}
 .source-live-search-results article{display:flex;justify-content:space-between;gap:20px;padding:18px;background:#fff;border:1px solid #d7e0e8}
