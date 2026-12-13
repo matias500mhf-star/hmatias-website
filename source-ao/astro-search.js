@@ -6,7 +6,9 @@
   const statusNode=document.getElementById('sourceAoSearchStatus');
   const categoriesNode=document.getElementById('sourceAoSearchCategories');
   const resultsNode=document.getElementById('sourceAoSearchResults');
-  if(!form||!queryInput||!locationInput||!statusNode||!categoriesNode||!resultsNode)return;
+  const moreWrap=document.getElementById('sourceAoSearchMoreWrap');
+  const moreButton=document.getElementById('sourceAoSearchMore');
+  if(!form||!queryInput||!locationInput||!statusNode||!categoriesNode||!resultsNode||!moreWrap||!moreButton)return;
 
   const isEn=String(document.documentElement.lang||'').toLowerCase().startsWith('en');
   const runtime=()=>window.SOURCE_AO_RUNTIME||{};
@@ -49,6 +51,9 @@
   let sequence=0;
   let catalogue=null;
   let selectedCategory='all';
+  let currentRows=[];
+  let visibleCount=0;
+  const pageSize=12;
 
   function quotationUrl(row){
     const destination=new URL(isEn?'/en/source-ao/smart-rfq/':'/source-ao/smart-rfq/',window.location.origin);
@@ -67,16 +72,24 @@
   }
 
   function renderRows(rows){
+    currentRows=rows;
+    visibleCount=Math.min(pageSize,rows.length);
     resultsNode.replaceChildren();
     if(!rows.length){
       resultsNode.hidden=false;
+      moreWrap.hidden=true;
       resultsNode.appendChild(make('p','source-live-search-empty',isEn
         ?'No matching public catalogue references were found. Try another family or submit the exact requirement to HMATIAS.'
         :'Não foram encontradas referências nesta família. Experimente outra família ou envie a necessidade exacta à HMATIAS.'));
       return;
     }
     resultsNode.hidden=false;
-    rows.slice(0,12).forEach(row=>{
+    renderVisibleRows();
+  }
+
+  function renderVisibleRows(){
+    resultsNode.replaceChildren();
+    currentRows.slice(0,visibleCount).forEach(row=>{
       const card=make('article','source-search-result');
       const copy=make('div','source-search-result-copy');
       const category=categoryNames[row.category]||safeText(row.category)||(isEn?'Supply reference':'Referência de fornecimento');
@@ -90,8 +103,19 @@
       card.append(copy,link);
       resultsNode.appendChild(card);
     });
+    moreWrap.hidden=visibleCount>=currentRows.length;
+    if(!moreWrap.hidden){
+      const remaining=currentRows.length-visibleCount;
+      moreButton.textContent=isEn
+        ?('Show more references ('+remaining+' remaining)')
+        :('Ver mais referências ('+remaining+' restantes)');
+    }
   }
 
+  moreButton.addEventListener('click',()=>{
+    visibleCount=Math.min(currentRows.length,visibleCount+pageSize);
+    renderVisibleRows();
+  });
   function updateCategoryButtons(){
     categoriesNode.querySelectorAll('button[data-category]').forEach(button=>{
       button.setAttribute('aria-pressed',button.dataset.category===selectedCategory?'true':'false');
@@ -160,6 +184,7 @@
     updateCategoryButtons();
     statusNode.textContent=isEn?'Searching the published catalogue…':'A pesquisar no catálogo publicado…';
     resultsNode.hidden=true;
+    moreWrap.hidden=true;
     try{
       const payload=await window.SourceAOAPI.search(query,locationValue);
       if(current!==sequence)return;
@@ -172,6 +197,7 @@
     }catch{
       if(current!==sequence)return;
       resultsNode.hidden=true;
+      moreWrap.hidden=true;
       statusNode.textContent=isEn
         ?'The catalogue search is temporarily unavailable. Submit the exact requirement through Smart RFQ.'
         :'A pesquisa do catálogo está temporariamente indisponível. Envie a necessidade exacta através do Smart RFQ.';
