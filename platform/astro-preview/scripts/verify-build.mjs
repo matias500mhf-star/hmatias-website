@@ -773,7 +773,7 @@ const englishRoutes = [
   ["en/construction", /Construction and/, /Metal-frame building/],
   ["en/industrial-roofing", /Industrial roofing:/, /Execution subject to assessment/],
   ["en/post-construction-cleaning", /Post-construction cleaning/, /Scope agreed before execution/],
-  ["en/ppe-workwear", /PPE and workwear supply/, /Supply subject to confirmation/],
+  ["en/ppe-workwear", /Personal protective equipment \(PPE\) and workwear supply for businesses\./, /Supply subject to confirmation/],
   ["en/office-remodelling", /Office and commercial premises remodelling/, /Proposal after site assessment/],
   ["en/facilities", /Facilities and/, /Building maintenance/],
   ["en/clean", /HMATIAS Clean/, /Prepare a multi-item request/],
