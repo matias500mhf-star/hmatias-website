@@ -205,7 +205,7 @@ assert.match(html, /Instagram/, "Instagram footer link is missing");
 assert.match(html, /REFERÊNCIAS VISUAIS · ELEMENTOS VISÍVEIS/, "Portuguese homepage project gallery must use evidence-safe visual-reference wording");
 assert.doesNotMatch(html, /OBRA REAL HMATIAS|IMAGENS DE TRABALHOS REAIS/, "Portuguese homepage must not attribute unverified archive photos to HMATIAS work");
 
-for (const activity of ["Construção e remodelação", "Manutenção de instalações", "Fornecimento de materiais", "Serviços empresariais"]) {
+for (const activity of ["Construção e remodelação", "Manutenção de instalações", "Aquisição e fornecimento técnico", "Serviços empresariais"]) {
   assert.ok(html.includes(activity), `Activity missing: ${activity}`);
 }
 for (const project of ["Estrutura metálica e alvenaria de apoio", "Movimentação e regularização de terreno", "Chapas de cobertura perfilada", "Pavilhões com cobertura metálica"]) {
