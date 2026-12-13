@@ -93,7 +93,8 @@ jobs:
           assert.match(workflow,/inputs\.confirm == 'DEPLOY-PRODUCTION'/,'Production deployment requires explicit typed confirmation.');
           assert.doesNotMatch(workflow,/^  push:/m,'Production deployment must not be triggered by a push marker.');
           assert.match(workflow,/Require a private repository before production deployment/,'Production deployment must fail closed while repository history is public.');
-          assert.match(workflow,/repository\.private===true/,'Production deployment must verify repository privacy at runtime.');
+          assert.match(workflow,/gh api [^\n]*--jq '\.private'/,'Production deployment must read the repository privacy flag from GitHub.');
+          assert.match(workflow,/if \[ "\$is_private" != "true" \]/,'Production deployment must fail closed when the repository is public.');
           const preflightStart=workflow.indexOf('      - name: Preflight production credentials');
           const preflightEnd=workflow.indexOf('      - name: Install backend tooling',preflightStart);
           assert.ok(preflightStart>=0&&preflightEnd>preflightStart,'Production preflight block must exist.');
