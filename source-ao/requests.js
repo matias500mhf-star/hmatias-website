@@ -838,6 +838,344 @@
     }finally{button.disabled=false;}
   }
 
+  const purchaseOrderStatusLabels={
+    PO_EMITIDA:'PO emitida',
+    CONFIRMADA:'Confirmada',
+    EM_PREPARACAO:'Em preparação',
+    EM_TRANSITO:'Em trânsito',
+    DESEMBARACO:'Em desembaraço',
+    ENTREGUE:'Entregue',
+    CANCELADA:'Cancelada'
+  };
+  const purchaseOrderTransitions={
+    PO_EMITIDA:['PO_EMITIDA','CONFIRMADA','CANCELADA'],
+    CONFIRMADA:['CONFIRMADA','EM_PREPARACAO','CANCELADA'],
+    EM_PREPARACAO:['EM_PREPARACAO','EM_TRANSITO','CANCELADA'],
+    EM_TRANSITO:['EM_TRANSITO','DESEMBARACO','ENTREGUE','CANCELADA'],
+    DESEMBARACO:['DESEMBARACO','EM_TRANSITO','ENTREGUE','CANCELADA'],
+    ENTREGUE:['ENTREGUE'],
+    CANCELADA:['CANCELADA']
+  };
+  const complianceStatusLabels={
+    PENDENTE:'Pendente',
+    DIVERGENCIA:'Em divergência',
+    APROVADO:'Aprovado'
+  };
+  const complianceTransitions={
+    PENDENTE:['PENDENTE','DIVERGENCIA','APROVADO'],
+    DIVERGENCIA:['DIVERGENCIA','PENDENTE','APROVADO'],
+    APROVADO:['APROVADO','DIVERGENCIA']
+  };
+
+  function setPurchaseOrderMessage(card,message,state=''){
+    const el=card.querySelector('.purchase-order-message');
+    el.textContent=message;
+    el.className='purchase-order-message'+(state?' '+state:'');
+  }
+
+  function handlePurchaseOrderAuthError(error){
+    if(error.status===401){
+      adminToken='';
+      setInternalAccess(false);
+      setApiStatus('Token rejected','error');
+      $('#refreshRequests').disabled=true;
+      $('#refreshDemand').disabled=true;
+    }
+  }
+
+  function purchaseOrderMeta(label,value){
+    const wrapper=document.createElement('div');
+    const small=document.createElement('small');
+    small.textContent=label;
+    const strong=document.createElement('strong');
+    strong.textContent=value||'—';
+    wrapper.append(small,strong);
+    return wrapper;
+  }
+
+  function purchaseOrderField(labelText,className,type='text',value='',placeholder=''){
+    const label=document.createElement('label');
+    label.textContent=labelText;
+    const input=document.createElement(type==='textarea'?'textarea':'input');
+    input.className=className;
+    if(type==='textarea'){
+      input.rows=2;
+      input.maxLength=1200;
+    }else{
+      input.type=type;
+      if(type==='text')input.maxLength=200;
+      if(type==='number'){input.min='0';input.step='0.01';}
+    }
+    input.value=value??'';
+    input.placeholder=placeholder;
+    label.append(input);
+    return label;
+  }
+
+  function purchaseOrderSelect(labelText,className,options,selected){
+    const label=document.createElement('label');
+    label.textContent=labelText;
+    const select=document.createElement('select');
+    select.className=className;
+    for(const [value,text] of options)addOption(select,value,text,value===selected);
+    label.append(select);
+    return label;
+  }
+
+  function renderPurchaseOrderCard(card,row,po){
+    const article=document.createElement('article');
+    article.className='po-admin-card';
+    const head=document.createElement('div');
+    head.className='po-admin-head';
+    const headCopy=document.createElement('div');
+    const ref=document.createElement('small');
+    ref.textContent='ORDEM DE COMPRA · '+(po.po_code||po.id);
+    const title=document.createElement('strong');
+    title.textContent=purchaseOrderStatusLabels[po.tracking_status]||po.tracking_status||'—';
+    headCopy.append(ref,title);
+    const badge=document.createElement('span');
+    badge.className='po-admin-status';
+    badge.textContent=purchaseOrderStatusLabels[po.tracking_status]||po.tracking_status||'—';
+    head.append(headCopy,badge);
+    article.append(head);
+
+    const amount=Number(po.total_amount);
+    const amountText=Number.isFinite(amount)
+      ?amount.toLocaleString('pt-AO',{minimumFractionDigits:2,maximumFractionDigits:2})+' '+(po.currency||'AOA')
+      :'—';
+    const meta=document.createElement('div');
+    meta.className='po-admin-meta';
+    meta.append(
+      purchaseOrderMeta('Valor interno',amountText),
+      purchaseOrderMeta('Fornecedor · referência privada',po.supplier_ref||'Não indicada'),
+      purchaseOrderMeta('Entrega estimada',po.estimated_delivery||'A confirmar'),
+      purchaseOrderMeta('3-Way Matching',complianceStatusLabels[po.three_way_match_status]||'Pendente')
+    );
+    article.append(meta);
+
+    const statusForm=document.createElement('form');
+    statusForm.className='po-status-form';
+    statusForm.append(purchaseOrderSelect(
+      'Estado logístico',
+      'po-status-select',
+      (purchaseOrderTransitions[po.tracking_status]||[po.tracking_status]).map(value=>[value,purchaseOrderStatusLabels[value]||value]),
+      po.tracking_status
+    ));
+    statusForm.append(purchaseOrderField('Entrega estimada','po-status-delivery','date',po.estimated_delivery||''));
+    statusForm.append(purchaseOrderField('Notas logísticas internas','po-status-notes','textarea',po.logistics_notes||'','Transporte, expedição e entrega'));
+    const saveStatus=document.createElement('button');
+    saveStatus.type='submit';saveStatus.className='btn btn-primary btn-small';saveStatus.textContent='Guardar estado logístico';
+    statusForm.append(saveStatus);
+    statusForm.addEventListener('submit',async event=>{
+      event.preventDefault();
+      saveStatus.disabled=true;
+      setPurchaseOrderMessage(card,'A actualizar o estado da PO…');
+      try{
+        const payload=await api('/api/admin/purchase-orders/'+encodeURIComponent(po.id)+'/status',{
+          method:'POST',
+          headers:{'content-type':'application/json'},
+          body:JSON.stringify({
+            tracking_status:statusForm.querySelector('.po-status-select').value,
+            estimated_delivery:statusForm.querySelector('.po-status-delivery').value||null,
+            logistics_notes:statusForm.querySelector('.po-status-notes').value.trim()||null
+          })
+        });
+        if(payload?.ok!==true)throw new Error('invalid_purchase_order_update');
+        setPurchaseOrderMessage(card,'Estado logístico actualizado.','success');
+        await loadPurchaseOrders(card,row);
+      }catch(error){
+        handlePurchaseOrderAuthError(error);
+        setPurchaseOrderMessage(card,'Não foi possível actualizar a PO. Confirme a sessão e o percurso permitido.','error');
+      }finally{saveStatus.disabled=false;}
+    });
+    article.append(statusForm);
+
+    const complianceForm=document.createElement('form');
+    complianceForm.className='po-compliance-form';
+    const complianceHeading=document.createElement('div');
+    complianceHeading.className='po-form-heading';
+    complianceHeading.innerHTML='<small>CONFORMIDADE DOCUMENTAL</small><strong>3-Way Matching · PO + guia de entrega + factura</strong>';
+    complianceForm.append(complianceHeading);
+
+    const poDoc=purchaseOrderField('Referência do documento PO','po-compliance-po','text',po.po_document_ref||'','Identificador interno do documento');
+    const deliveryDoc=purchaseOrderField('Referência da guia de entrega','po-compliance-delivery','text',po.delivery_note_document_ref||'','Identificador interno do documento');
+    const invoiceDoc=purchaseOrderField('Referência da factura','po-compliance-invoice','text',po.invoice_document_ref||'','Identificador interno do documento');
+    const certDoc=purchaseOrderField('Referência de certificados','po-compliance-certificates','text',po.certificates_document_ref||'','Opcional');
+    for(const field of [poDoc,deliveryDoc,invoiceDoc,certDoc])complianceForm.append(field);
+    const currentCompliance=po.three_way_match_status||'PENDENTE';
+    const complianceOptions=(complianceTransitions[currentCompliance]||[currentCompliance])
+      .map(value=>[value,complianceStatusLabels[value]||value]);
+    const complianceSelect=purchaseOrderSelect('Decisão da conferência','po-compliance-status',complianceOptions,currentCompliance);
+    const reviewerField=purchaseOrderField('Responsável pela conferência','po-compliance-reviewer','text','','Introduza o nome ao alterar documentos ou decisão');
+    const reviewerInput=reviewerField.querySelector('input');
+    const notesField=purchaseOrderField('Nota de conferência / divergência','po-compliance-notes','textarea',po.verification_notes||'','Descreva a divergência ou observação');
+    const notesInput=notesField.querySelector('textarea');
+    complianceForm.append(complianceSelect,reviewerField,notesField);
+    const evidenceInputs=[
+      poDoc.querySelector('input'),deliveryDoc.querySelector('input'),
+      invoiceDoc.querySelector('input'),certDoc.querySelector('input')
+    ];
+    const originalEvidence=evidenceInputs.map(input=>input.value);
+    const originalNotes=notesInput.value;
+    const statusSelect=complianceSelect.querySelector('select');
+    function syncComplianceRequirements(){
+      const changed=evidenceInputs.some((input,index)=>input.value!==originalEvidence[index])||
+        notesInput.value!==originalNotes||statusSelect.value!==currentCompliance;
+      reviewerInput.required=statusSelect.value!=='PENDENTE'&&changed;
+      notesInput.required=statusSelect.value==='DIVERGENCIA';
+    }
+    for(const input of evidenceInputs)input.addEventListener('input',syncComplianceRequirements);
+    notesInput.addEventListener('input',syncComplianceRequirements);
+    statusSelect.addEventListener('change',syncComplianceRequirements);
+    const reviewerHint=document.createElement('small');
+    reviewerHint.className='po-reviewer-hint';
+    reviewerHint.textContent=po.verified_by?'Última conferência registada por: '+po.verified_by:'A aprovação exige um responsável identificado.';
+    complianceForm.append(reviewerHint);
+    const saveCompliance=document.createElement('button');
+    saveCompliance.type='submit';saveCompliance.className='btn btn-outline btn-small';saveCompliance.textContent='Guardar conferência documental';
+    complianceForm.append(saveCompliance);
+    complianceForm.addEventListener('submit',async event=>{
+      event.preventDefault();
+      syncComplianceRequirements();
+      if(!complianceForm.reportValidity())return;
+      saveCompliance.disabled=true;
+      setPurchaseOrderMessage(card,'A guardar a conferência documental…');
+      try{
+        const payload=await api('/api/admin/purchase-orders/'+encodeURIComponent(po.id)+'/compliance',{
+          method:'POST',
+          headers:{'content-type':'application/json'},
+          body:JSON.stringify({
+            po_document_ref:evidenceInputs[0].value.trim()||null,
+            delivery_note_document_ref:evidenceInputs[1].value.trim()||null,
+            invoice_document_ref:evidenceInputs[2].value.trim()||null,
+            certificates_document_ref:evidenceInputs[3].value.trim()||null,
+            three_way_match_status:statusSelect.value,
+            verified_by:reviewerInput.value.trim()||null,
+            verification_notes:notesInput.value.trim()||null
+          })
+        });
+        if(payload?.ok!==true)throw new Error('invalid_compliance_update');
+        setPurchaseOrderMessage(card,'Conferência documental actualizada.','success');
+        await loadPurchaseOrders(card,row);
+      }catch(error){
+        handlePurchaseOrderAuthError(error);
+        setPurchaseOrderMessage(card,error.message==='invalid_review'
+          ?'Indique um novo responsável e, em caso de divergência, descreva o motivo.'
+          :'Não foi possível guardar a conferência. Confirme os três documentos antes de aprovar.','error');
+      }finally{saveCompliance.disabled=false;}
+    });
+    article.append(complianceForm);
+
+    const internalNote=document.createElement('p');
+    internalNote.className='po-admin-truth-note';
+    internalNote.textContent='Referências documentais e decisão registadas pela equipa. O sistema não confirma a existência ou o conteúdo de ficheiros R2.';
+    article.append(internalNote);
+    return article;
+  }
+
+  function renderPurchaseOrders(card,row,results){
+    const list=card.querySelector('.purchase-orders-list');
+    const count=card.querySelector('.purchase-orders-count');
+    list.replaceChildren();
+    count.textContent=results.length+' PO(s)';
+    if(!results.length){
+      const empty=document.createElement('div');empty.className='empty-state compact';
+      const title=document.createElement('strong');title.textContent='Nenhuma Ordem de Compra registada.';
+      const description=document.createElement('p');description.textContent='A criação de PO fica disponível após a adjudicação do pedido.';
+      empty.append(title,description);list.append(empty);
+    }else{
+      for(const po of results)list.append(renderPurchaseOrderCard(card,row,po));
+    }
+    const eligible=['awarded','purchased'].includes(row.status);
+    card.querySelector('.purchase-order-create-form').hidden=!eligible;
+    const note=card.querySelector('.po-eligibility-note');
+    note.hidden=eligible;
+    note.textContent=eligible
+      ?''
+      :'A criação de uma PO exige adjudicação comercial. Actualize o estado do pedido após a aceitação formal da proposta.';
+  }
+
+  async function loadPurchaseOrders(card,row){
+    const panel=card.querySelector('.purchase-orders-panel');
+    const list=card.querySelector('.purchase-orders-list');
+    panel.hidden=false;
+    list.innerHTML='<div class="empty-state compact"><strong>A consultar Ordens de Compra…</strong></div>';
+    try{
+      const payload=await api('/api/admin/sourcing-requests/'+encodeURIComponent(row.id)+'/purchase-orders');
+      if(payload?.ok!==true||!Array.isArray(payload.results))throw new Error('invalid_purchase_order_list');
+      renderPurchaseOrders(card,row,payload.results);
+    }catch(error){
+      handlePurchaseOrderAuthError(error);
+      list.innerHTML='<div class="empty-state compact" role="alert"><strong>Não foi possível carregar as POs.</strong><p>Confirme a sessão privada e tente novamente.</p></div>';
+    }
+  }
+
+  function showPurchaseOrderTrackingLink(card,path){
+    if(!path)return;
+    let url;
+    try{url=new URL(path,location.origin).toString();}catch{return;}
+    const box=card.querySelector('.po-tracking-link');
+    box.querySelector('.po-tracking-url').value=url;
+    box.querySelector('.open-po-tracking').href=url;
+    box.hidden=false;
+  }
+
+  function initializePurchaseOrderControls(card,row){
+    const open=card.querySelector('.open-purchase-orders');
+    const panel=card.querySelector('.purchase-orders-panel');
+    open.addEventListener('click',async()=>{
+      const shouldOpen=panel.hidden;
+      panel.hidden=!shouldOpen;
+      open.textContent=shouldOpen?'Fechar POs':'Gerir POs';
+      if(shouldOpen)await loadPurchaseOrders(card,row);
+    });
+    card.querySelector('.purchase-order-create-form').addEventListener('submit',async event=>{
+      event.preventDefault();
+      const form=event.currentTarget;
+      if(!['awarded','purchased'].includes(row.status)){
+        setPurchaseOrderMessage(card,'A PO só pode ser emitida após adjudicação formal.','error');return;
+      }
+      const button=form.querySelector('.create-purchase-order');
+      button.disabled=true;
+      setPurchaseOrderMessage(card,'A registar a Ordem de Compra…');
+      try{
+        const result=await api('/api/admin/sourcing-requests/'+encodeURIComponent(row.id)+'/purchase-orders',{
+          method:'POST',
+          headers:{'content-type':'application/json'},
+          body:JSON.stringify({
+            currency:form.querySelector('.po-currency').value,
+            total_amount:form.querySelector('.po-total-amount').value,
+            supplier_ref:form.querySelector('.po-supplier-ref').value.trim()||null,
+            estimated_delivery:form.querySelector('.po-estimated-delivery').value||null,
+            logistics_notes:form.querySelector('.po-logistics-notes').value.trim()||null
+          })
+        });
+        if(result?.ok!==true||!result.purchase_order?.id)throw new Error('purchase_order_not_confirmed');
+        showPurchaseOrderTrackingLink(card,result.purchase_order.tracking_page_path);
+        form.reset();
+        form.querySelector('.po-currency').value='AOA';
+        setPurchaseOrderMessage(card,'PO criada. Copie agora o link privado de acompanhamento.','success');
+        await loadPurchaseOrders(card,row);
+      }catch(error){
+        handlePurchaseOrderAuthError(error);
+        setPurchaseOrderMessage(card,error.message==='request_not_awarded'
+          ?'Adjudique formalmente o pedido antes de emitir uma PO.'
+          :'Não foi possível criar a PO. Confirme a moeda, o valor e a adjudicação.','error');
+      }finally{button.disabled=false;}
+    });
+    card.querySelector('.copy-po-tracking').addEventListener('click',async()=>{
+      const input=card.querySelector('.po-tracking-url');
+      if(!input.value)return;
+      try{
+        await navigator.clipboard.writeText(input.value);
+        setPurchaseOrderMessage(card,'Link privado copiado.','success');
+      }catch{
+        input.focus();input.select();
+        setPurchaseOrderMessage(card,'Copie manualmente o link seleccionado.','error');
+      }
+    });
+  }
+
   function renderRequest(row){
     const card=$('#requestTemplate').content.firstElementChild.cloneNode(true);
     card.dataset.requestId=row.id;
