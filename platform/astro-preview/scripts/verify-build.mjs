@@ -624,14 +624,16 @@ assert.match(businessHtml, /wa\.me\/244948806673/, "Business Services WhatsApp e
 assert.match(businessHtml, /mailto:geral@comercialhmatiasps\.com/, "Business Services email enquiry channel is missing");
 assert.match(businessHtml, /Consultar Política de Privacidade/, "Business Services privacy notice is missing");
 assert.ok(businessHtml.includes('href="/contacto/?service=business"'), "Portuguese Business Services must route enquiries to the prefilled local contact form");
-assert.ok((businessHtml.match(/href="\/contacto\/\?service=business"/g) || []).length >= 2, "Portuguese Business Services must expose both enquiry and booking routes through the prefilled contact form");
+assert.match(businessHtml, /href="\/contacto\/\?service=business(?:&amp;|&)request=appointment"/,
+  "Portuguese Business Services must expose the distinct appointment route through the prefilled contact form");
 assert.doesNotMatch(businessHtml, /comercialhmatiasps\.com\/(?:rfq|rfq-en)\.html/i, "Business Services must not be diverted to either legacy Smart RFQ form");
 const englishBusinessPath = join(outDir, "en", "business-services", "index.html");
 assert.ok(existsSync(englishBusinessPath), "English Business Services page must be generated");
 const englishBusinessHtml = readFileSync(englishBusinessPath, "utf8");
 assert.match(englishBusinessHtml, /HMATIAS BUSINESS SERVICES/, "English Business Services identity is missing");
 assert.ok(englishBusinessHtml.includes('href="/en/contact/?service=business"'), "English Business Services must route enquiries to the prefilled local contact form");
-assert.ok((englishBusinessHtml.match(/href="\/en\/contact\/\?service=business"/g) || []).length >= 2, "English Business Services must expose both enquiry and booking routes through the prefilled contact form");
+assert.match(englishBusinessHtml, /href="\/en\/contact\/\?service=business(?:&amp;|&)request=appointment"/,
+  "English Business Services must expose the distinct appointment route through the prefilled contact form");
 
 
 const aboutPath = join(outDir, "empresa", "index.html");
