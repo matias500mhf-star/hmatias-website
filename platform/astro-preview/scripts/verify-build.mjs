@@ -776,6 +776,8 @@ for (const [route, heading, marker] of englishRoutes) {
   assert.match(content, marker, `English key content is missing: /${route}/`);
   if (route === "en/source-ao/smart-rfq") {
     assert.ok(content.includes('id="rfqLanguage"'), "RFQ language control is missing: /" + route + "/");
+  } else if (route === "en/source-ao/operations") {
+    assert.ok(content.includes('class="hub-language" href="/source-ao/operations/"'), "Operations hub language switch missing: " + route);
   } else {
     assert.ok(content.includes('class="language-switch"'), `Language switch is missing: /${route}/`);
   }
@@ -959,6 +961,11 @@ for (const [ptRoute, enRoute, ptHref, enHref] of languagePairs) {
   } else if (ptRoute === "source-ao") {
     assert.ok(ptHtml.includes('class="source-lang" href="/en/source-ao/"'), "Portuguese SOURCE AO landing page must link to the English landing page");
     assert.ok(enHtml.includes('class="source-lang" href="/source-ao/"'), "English SOURCE AO landing page must link to the Portuguese landing page");
+  } else if (ptRoute === "source-ao/operations") {
+    assert.ok(ptHtml.includes('class="hub-language" href="/en/source-ao/operations/"'), "Portuguese operations hub must link to its English counterpart");
+    assert.ok(enHtml.includes('class="hub-language" href="/source-ao/operations/"'), "English operations hub must link to its Portuguese counterpart");
+    assert.match(ptHtml, /<meta name="robots" content="noindex, nofollow, noarchive"/, "Portuguese operations hub must remain noindex");
+    assert.match(enHtml, /<meta name="robots" content="noindex, nofollow, noarchive"/, "English operations hub must remain noindex");
   } else if (ptRoute === "source-ao/radar") {
     assert.ok(ptHtml.includes('id="langToggle"'), "Portuguese SOURCE AO Radar must expose its interactive language switch");
     assert.ok(enHtml.includes('id="langToggle"'), "English SOURCE AO Radar must expose its interactive language switch");
