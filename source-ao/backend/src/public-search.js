@@ -39,8 +39,11 @@ export async function publicSearch(request,env){
   const url=new URL(request.url);
   const raw=(url.searchParams.get('q')||'').trim();
   const location=(url.searchParams.get('location')||'Luanda').trim();
+  const rawLimit=url.searchParams.get('limit');
+  const limit=rawLimit===null?12:Number(rawLimit);
   if(raw.length<2||raw.length>180) return fail(env,400,'invalid_query','Search query must contain 2 to 180 characters.');
   if(location.length>120) return fail(env,400,'invalid_location','Location is too long.');
+  if(!Number.isSafeInteger(limit)||limit<1||limit>200) return fail(env,400,'invalid_limit','Search limit must be an integer between 1 and 200.');
 
   const q=normalizeSearch(raw);
   const tokens=[...new Set(q.split(/\s+/).filter(Boolean))];
@@ -82,8 +85,8 @@ export async function publicSearch(request,env){
       WHEN 'unavailable' THEN 4
       ELSE 9 END,
       o.verified_at DESC
-    LIMIT 12
-  `).bind(normalizedLocation,locationLike,...searchParams).all();
+    LIMIT ?
+  `).bind(normalizedLocation,locationLike,...searchParams,limit).all();
 
   const serviceRows=await env.SOURCE_AO_DB.prepare(`
     SELECT service_category,MAX(last_verified_at) last_verified_at
