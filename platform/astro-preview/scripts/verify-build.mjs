@@ -506,6 +506,24 @@ assert.ok(previewCatalogEndpoint.includes('public-catalog.json'), 'Astro fallbac
 assert.match(sourceRfqScript, /fetch\(apiBase\(\)\+'\/api\/sourcing-requests'/, "SOURCE AO RFQ must post requests to its configured API");
 assert.match(sourceRfqScript, /result\?\.ok!==true/, "SOURCE AO RFQ must require a confirmed API response");
 assert.match(sourceRfqScript, /trackingUrl\(result\.request\.status_path\)/, "SOURCE AO RFQ must validate and expose the private tracking link");
+const sourceAoTrackScript = readFileSync(new URL("../../../source-ao/track.js", import.meta.url), "utf8");
+assert.match(sourceAoTrackScript, /cache:'no-store'/, "Private tracking must request current status without caching");
+assert.match(sourceAoTrackScript, /location.hash/, "Private tracking must read private access tokens from the URL fragment");
+for (const [route, language, heading] of [
+  ["source-ao/track", "pt-AO", "Acompanhe o pedido sem expor os seus dados."],
+  ["en/source-ao/track", "en", "Track your request without exposing your details."],
+]) {
+  const trackPath = join(outDir, route, "index.html");
+  assert.ok(existsSync(trackPath), "Private SOURCE AO tracking page must be generated: /" + route + "/");
+  const trackHtml = readFileSync(trackPath, "utf8");
+  assert.ok(trackHtml.includes('<html lang="' + language + '"'), "Private tracking language is incorrect: /" + route + "/");
+  assert.ok(trackHtml.includes('content="noindex, nofollow, noarchive"'), "Private tracking must remain noindex: /" + route + "/");
+  assert.ok(trackHtml.includes('name="referrer" content="no-referrer"'), "Private tracking must suppress referrer data: /" + route + "/");
+  assert.ok(trackHtml.includes(heading), "Private tracking heading is missing: /" + route + "/");
+  for (const id of ["loadingState", "errorState", "poPanel", "requestPanel", "publicRef", "poPublicCode", "timeline", "poTimeline"]) {
+    assert.ok(trackHtml.includes('id="' + id + '"'), "Private tracking control " + id + " is missing: /" + route + "/");
+  }
+}
 
 const englishSmartRfqHtml = readFileSync(join(outDir, "en", "source-ao", "smart-rfq", "index.html"), "utf8");
 assert.match(englishSmartRfqHtml, /<html lang="en"/, "English SOURCE AO RFQ must declare its language");
@@ -654,7 +672,7 @@ assert.match(compiledCss, /HMATIAS IBM Plex Mono/, "Local IBM Plex Mono utility 
 assert.ok(existsSync(join(outDir, "fonts", "manrope-latin-variable.woff2")), "Manrope font asset must be copied to the public fonts directory");
 assert.ok(existsSync(join(outDir, "fonts", "ibm-plex-mono-latin-600.woff2")), "IBM Plex Mono font asset must be copied to the public fonts directory");
 
-for (const route of ["construcao", "facilities", "coberturas-industriais", "limpeza-pos-obra", "fornecimento-de-epi-e-fardamento", "remodelacao-de-escritorios", "supply", "business-services", "catalogo-obras", "empresa", "credibilidade", "blog", "blog/como-preparar-um-pedido-de-cotacao", "acessibilidade", "privacidade", "termos", "source-ao/smart-rfq", "source-ao/radar", "source-ao/parceiros"]) {
+for (const route of ["construcao", "facilities", "coberturas-industriais", "limpeza-pos-obra", "fornecimento-de-epi-e-fardamento", "remodelacao-de-escritorios", "supply", "business-services", "catalogo-obras", "empresa", "credibilidade", "blog", "blog/como-preparar-um-pedido-de-cotacao", "acessibilidade", "privacidade", "termos", "source-ao/smart-rfq", "source-ao/radar", "source-ao/parceiros", "source-ao/track"]) {
   const content = readFileSync(join(outDir, route, "index.html"), "utf8");
   const visibleText = content
     .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
@@ -687,6 +705,7 @@ const englishRoutes = [
   ["en/blog", /Practical Guides/, /FEATURED/],
   ["en/blog/how-to-prepare-a-comparable-supply-quotation", /How to prepare a quotation request/, /quantity and unit/i],
   ["en/source-ao/smart-rfq", /<h1[^>]*data-en="What materials or services do you need quoted\?"/, /Isolated preview: online registration/],
+  ["en/source-ao/track", /Track your request without exposing your details\./, /This private link shows the status/],
   ["en/accessibility", /more accessible to everyone/i, /independent audit/i],
   ["en/privacy", /Privacy Policy/, /Cookiebot/],
   ["en/cookies", /Cookie Policy/, /Cookiebot/],
@@ -831,6 +850,7 @@ const languagePairs = [
   ["source-ao", "en/source-ao", "/source-ao/", "/en/source-ao/"],
   ["source-ao/radar", "en/source-ao/radar", "/source-ao/radar/", "/en/source-ao/radar/"],
   ["source-ao/smart-rfq", "en/source-ao/smart-rfq", "/source-ao/smart-rfq/", "/en/source-ao/smart-rfq/"],
+  ["source-ao/track", "en/source-ao/track", "/source-ao/track/", "/en/source-ao/track/"],
   ["source-ao/parceiros", "en/source-ao/partners", "/source-ao/parceiros/", "/en/source-ao/partners/"],
   ["acessibilidade", "en/accessibility", "/acessibilidade/", "/en/accessibility/"],
   ["privacidade", "en/privacy", "/privacidade/", "/en/privacy/"],
@@ -844,7 +864,7 @@ function languageSwitchTarget(pageHtml, route) {
   return match[1];
 }
 
-assert.equal(languagePairs.length, 28, "All 28 Portuguese/English page pairs must be verified");
+assert.equal(languagePairs.length, 29, "All 29 Portuguese/English page pairs must be verified");
 
 for (const [ptRoute, enRoute, ptHref, enHref] of languagePairs) {
   const ptPath = join(outDir, ptRoute, "index.html");
@@ -967,7 +987,8 @@ for (const pagePath of generatedPages) {
   const isSourceAoPartner = relativePagePath === "source-ao/parceiros/index.html" || relativePagePath === "en/source-ao/partners/index.html";
   const isSourceAoRadar = relativePagePath === "source-ao/radar/index.html" || relativePagePath === "en/source-ao/radar/index.html";
   const isSourceAoRfq = relativePagePath === "source-ao/smart-rfq/index.html" || relativePagePath === "en/source-ao/smart-rfq/index.html";
-  if (isSourceAoRadar || isSourceAoRfq) {
+  const isSourceAoTrack = relativePagePath === "source-ao/track/index.html" || relativePagePath === "en/source-ao/track/index.html";
+  if (isSourceAoRadar || isSourceAoRfq || isSourceAoTrack) {
     const sourceFooterMatches = [...pageHtml.matchAll(/<footer\b[^>]*>[\s\S]*?<\/footer>/g)];
     assert.equal(sourceFooterMatches.length, 1, "SOURCE AO application must render exactly one dedicated footer: " + relativePagePath);
     const sourceFooter = sourceFooterMatches[0][0];
@@ -983,7 +1004,7 @@ for (const pagePath of generatedPages) {
       assert.match(sourceFooter, /href="[^"]*(?:privacy|privacidade)[^"]*"/i, "Radar footer must provide a privacy link: " + relativePagePath);
       assert.match(sourceFooter, /href="[^"]*(?:terms|termos)[^"]*"/i, "Radar footer must provide a terms link: " + relativePagePath);
       assert.match(sourceFooter, /href="mailto:geral@comercialhmatiasps\.com"/, "Radar footer must provide a commercial contact route: " + relativePagePath);
-    } else {
+    } else if (isSourceAoRfq) {
       const rfqHeader = pageHtml.match(/<header\b[^>]*class="[^"]*\brfq-header\b[^"]*"[^>]*>[\s\S]*?<\/header>/)?.[0];
       assert.ok(rfqHeader, "Smart RFQ must render its dedicated product header: " + relativePagePath);
       const rfqBackAnchor = (rfqHeader.match(/<a\b[^>]*>/g) || []).find((anchor) => anchor.includes('id="sourceAoBackLink"'));
@@ -994,6 +1015,16 @@ for (const pagePath of generatedPages) {
       assert.match(sourceFooter, /id="sourceAoTermsLink"[^>]*data-en="Terms"/, "Smart RFQ footer must provide a bilingual terms link: " + relativePagePath);
       assert.match(sourceFooter, /href="mailto:geral@comercialhmatiasps\.com"/, "Smart RFQ footer must provide the institutional email: " + relativePagePath);
       assert.match(sourceFooter, /href="mailto:info@comercialhmatiasps\.com"/, "Smart RFQ footer must provide the institutional information email: " + relativePagePath);
+    } else {
+      const trackHeader = pageHtml.match(/<header\b[^>]*class="[^"]*\btrack-header\b[^"]*"[^>]*>[\s\S]*?<\/header>/)?.[0];
+      assert.ok(trackHeader, "Private tracking must render its dedicated header: " + relativePagePath);
+      assert.match(trackHeader, /class="brand"/, "Private tracking must retain the SOURCE AO brand: " + relativePagePath);
+      assert.match(trackHeader, /class="language-switch"/, "Private tracking must provide a language switch: " + relativePagePath);
+      assert.match(pageHtml, /<meta name="robots" content="noindex, nofollow, noarchive"/, "Private tracking must remain noindex: " + relativePagePath);
+      assert.match(pageHtml, /<meta name="referrer" content="no-referrer"/, "Private tracking must suppress referrer data: " + relativePagePath);
+      assert.match(sourceFooter, /privacy|privacidade/i, "Private tracking footer must provide a privacy link: " + relativePagePath);
+      assert.match(sourceFooter, /terms|termos/i, "Private tracking footer must provide a terms link: " + relativePagePath);
+      assert.match(sourceFooter, /href="mailto:geral@comercialhmatiasps\.com"/, "Private tracking footer must provide a commercial contact: " + relativePagePath);
     }
     continue;
   }
