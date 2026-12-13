@@ -1202,6 +1202,7 @@
     }
 
     card.querySelector('.open-commercial-case').addEventListener('click',()=>loadCommercialCase(card,row));
+    initializePurchaseOrderControls(card,row);
 
     card.querySelector('.copy-contact').addEventListener('click',async()=>{
       const value=row.contact||'';
