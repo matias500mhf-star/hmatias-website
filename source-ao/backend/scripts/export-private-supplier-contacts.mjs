@@ -11,7 +11,7 @@ if(!raw){
   console.error('The production environment secret SOURCE_AO_PRIVATE_SUPPLIER_CONTACTS_JSON is required.');
   process.exit(2);
 }
-if(Buffer.byteLength(raw,'utf8')>180000){
+if(Buffer.byteLength(raw,'utf8')>45000){
   console.error('The private supplier migration secret exceeds the permitted size.');
   process.exit(2);
 }
