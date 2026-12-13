@@ -4,7 +4,7 @@ import {DatabaseSync} from 'node:sqlite';
 import {readFileSync,readdirSync} from 'node:fs';
 import catalog from '../../data/catalog.json' with {type:'json'};
 import publicCatalog from '../../data/public-catalog.json' with {type:'json'};
-import {validateRfq,UNITS,CATEGORY_LABELS} from '../../rfq-model.js';
+import {validateRfq,UNITS,CATEGORY_LABELS,SECTOR_LABELS,INCOTERMS,REQUIRED_CERTIFICATIONS} from '../../rfq-model.js';
 import {createSourcingRequest,getSourcingRequest,listSourcingRequests,updateSourcingRequestStatus} from '../src/sourcing.js';
 import core from '../src/index.js';
 import router from '../src/router.js';
@@ -33,7 +33,8 @@ export function testEnvironment(){
 export function rfqFixture(){return {
   rfq_version:1,client_token:'a'.repeat(64),consent:true,website:'',
   items:[{catalog_item_id:'item-ppe-workplace-safety',category:'forged-category',description:'Luvas de proteção',specification:'Tamanho L, EN 388',quantity:25,unit:'par'},{catalog_item_id:'item-vci-corrosion-protection',description:'Proteção VCI',specification:'Ficha técnica necessária',quantity:4,unit:'rolo'}],
-  requester_name:'Cliente de teste',company:'Empresa de teste',buyer_type:'company',requester_contact:'+244 900 000 000',contact_channel:'whatsapp',
+  requester_name:'Cliente de teste',company:'Empresa de teste',tax_id:'5001578065',buyer_type:'company',requester_contact:'+244 900 000 000',contact_channel:'whatsapp',
+  sector:'construction_infrastructure',incoterm:'DDP',required_certifications:['quality_mtr','three_way_matching'],
   location:'Viana, Luanda',needed_by:'',urgency:'urgent',intent:'recurring',alternatives:'discuss',budget:'100000',notes:'Pedido sintético',origin:'catalog',language:'pt'
 };}
 const request=(data)=>new Request('https://api.test/api/sourcing-requests',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)});
@@ -126,6 +127,36 @@ test('RFQ validates catalog identity, strict quantities, contact, consent and da
   assert.equal(validateRfq({...input,items:Array(21).fill(input.items[0])},catalog).code,'invalid_items');
 });
 
+test('RFQ validates NIF, company identity, sector, Incoterm and compliance requirements',()=>{
+  const input=rfqFixture();
+  const result=validateRfq(input,catalog);
+  assert.equal(result.ok,true);
+  assert.equal(result.value.tax_id,'5001578065');
+  assert.equal(result.value.sector,'construction_infrastructure');
+  assert.equal(result.value.incoterm,'DDP');
+  assert.deepEqual(result.value.required_certifications,['quality_mtr','three_way_matching']);
+
+  assert.equal(validateRfq({...input,tax_id:''},catalog).ok,false,'company RFQ must include a tax identifier');
+  assert.equal(validateRfq({...input,company:''},catalog).ok,false,'company RFQ must include the legal entity name');
+  assert.equal(validateRfq({...input,tax_id:'123'},catalog).ok,false,'tax identifier format and length must be checked');
+  assert.equal(validateRfq({...input,sector:'invented-sector'},catalog).ok,false);
+  assert.equal(validateRfq({...input,incoterm:'FOB'},catalog).ok,false);
+  assert.equal(validateRfq({...input,required_certifications:['unknown-document']},catalog).ok,false);
+  assert.equal(validateRfq({...input,required_certifications:['msds','msds']},catalog).ok,false);
+
+  const individual={...input,buyer_type:'individual',company:'',tax_id:''};
+  assert.equal(validateRfq(individual,catalog).ok,true,'individual requests must not require company NIF');
+  for(const sector of Object.keys(SECTOR_LABELS)){
+    assert.equal(validateRfq({...input,sector},catalog).ok,true,'sector '+sector+' must be accepted');
+  }
+  for(const incoterm of INCOTERMS){
+    assert.equal(validateRfq({...input,incoterm},catalog).ok,true,'Incoterm '+incoterm+' must be accepted');
+  }
+  for(const certification of REQUIRED_CERTIFICATIONS){
+    assert.equal(validateRfq({...input,required_certifications:[certification]},catalog).ok,true,'certification '+certification+' must be accepted');
+  }
+});
+
 test('every customer-visible RFQ select option satisfies the shared API contract',()=>{
   const publicPage=readFileSync(new URL('../../rfq.html',import.meta.url),'utf8');
   const publicScript=readFileSync(new URL('../../rfq.js',import.meta.url),'utf8');
@@ -150,6 +181,10 @@ test('every customer-visible RFQ select option satisfies the shared API contract
     assert.ok(review.includes(label),'RFQ review desk label must match the shared option: '+label);
   }
   assert.ok(source.includes('Guarde a ligação privada'),'RFQ success message must use consistent Portuguese terminology');
+  assert.ok(source.includes('id="rfqSector"'),'RFQ must collect the operating sector');
+  assert.ok(source.includes('id="rfqIncoterm"'),'RFQ must collect the delivery Incoterm');
+  assert.ok(source.includes('id="rfqTaxId"'),'RFQ must collect the corporate tax identifier');
+  assert.ok(source.includes('required_certification'),'RFQ must expose optional compliance document requirements');
   const fields=[['rfqUrgency','urgency'],['rfqIntent','intent'],['rfqBuyer','buyer_type'],['rfqAlternatives','alternatives'],['rfqChannel','contact_channel']];
   for(const [selectId,payloadKey] of fields){
     const select=source.match(new RegExp('<select id="'+selectId+'"[\\s\\S]*?<\\/select>'));
@@ -221,14 +256,15 @@ test('RFQ persists once, encrypts qualification and restricts disclosure to admi
   assert.equal(db.prepare('SELECT count(*) n FROM sourcing_requests').get().n,1);
   const changed=await createSourcingRequest(request({...input,notes:'Changed payload'}),env);assert.equal(changed.status,409);
   const stored=db.prepare('SELECT * FROM sourcing_requests').get();
-  assert.ok(!JSON.stringify(stored).includes(input.requester_name));assert.ok(!JSON.stringify(stored).includes(input.requester_contact));assert.ok(!JSON.stringify(stored).includes(input.client_token));
+  assert.ok(!JSON.stringify(stored).includes(input.requester_name));assert.ok(!JSON.stringify(stored).includes(input.requester_contact));assert.ok(!JSON.stringify(stored).includes(input.tax_id));assert.ok(!JSON.stringify(stored).includes(input.client_token));
   const tracking=await getSourcingRequest(new Request('https://api.test'+created.status_path),env,created.id);
   const customer=(await tracking.json()).request;assert.equal(customer.items.length,2);
-  for(const field of ['rfq','requester_name','company','requester_contact','contact','budget','notes','internal_notes','rfq_details_encrypted','submission_key_hash'])assert.equal(Object.hasOwn(customer,field),false);
+  for(const field of ['rfq','requester_name','company','tax_id','sector','incoterm','required_certifications','requester_contact','contact','budget','notes','internal_notes','rfq_details_encrypted','submission_key_hash'])assert.equal(Object.hasOwn(customer,field),false);
   assert.equal((await getSourcingRequest(new Request('https://api.test/x?token=wrong'),env,created.id)).status,403);
   assert.equal((await listSourcingRequests(new Request('https://api.test/api/admin/sourcing-requests'),env)).status,401);
   const internal=await listSourcingRequests(admin('/api/admin/sourcing-requests'),env);const row=(await internal.json()).results[0];
   assert.equal(row.rfq.requester_name,input.requester_name);assert.equal(row.rfq.items[1].catalog_item_id,input.items[1].catalog_item_id);assert.equal(row.rfq.budget,100000);
+  assert.equal(row.rfq.tax_id,input.tax_id);assert.equal(row.rfq.sector,input.sector);assert.equal(row.rfq.incoterm,input.incoterm);assert.deepEqual(row.rfq.required_certifications,input.required_certifications);
   for(const status of ['quoted','awarded','purchased','delivered','completed']){
     const changed=await updateSourcingRequestStatus(admin('/x',{method:'POST',body:JSON.stringify({status})}),env,created.id);assert.equal(changed.status,200);
   }
