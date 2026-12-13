@@ -47,7 +47,7 @@ Em fornecimentos com origem fora da província ou do país, peça a origem de ex
 
 Consoante a especificação e a utilização, podem ser necessários ficha técnica, certificado do material, identificação do lote, declaração de conformidade, garantia ou documentação de origem.
 
-Um documento genérico não substitui a identificação do produto proposto. Registe a referência exacta a que cada documento corresponde.
+Um documento genérico não substitui a identificação do produto proposto. Registe a referência exata a que cada documento corresponde.
 
 ## 5. Use uma matriz de comparação
 
