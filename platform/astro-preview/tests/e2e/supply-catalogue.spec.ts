@@ -278,7 +278,7 @@ test.describe("HMATIAS Supply catalogue search", () => {
       page.waitForURL(url => url.pathname === "/source-ao/smart-rfq/"),
       product.locator("a.supply-product-cta").click()
     ]);
-    await expect(page.locator(".rfq-item .item-specification").first()).toHaveValue(/Furo: 25\\.4 mm\\./);
+    await expect(page.locator(".rfq-item .item-specification").first()).toHaveValue(/Furo: 25\.4 mm\./);
     await expect(page.locator(".rfq-item .item-description").first()).toHaveValue(/15454/);
   });
 
