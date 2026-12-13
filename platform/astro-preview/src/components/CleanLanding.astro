@@ -39,7 +39,7 @@ const privacyHref = isEn ? "/en/privacy/" : "/privacidade/";
         </div>
         <div class="clean-hero-meta">
           <span>{isEn ? "Supply on request" : "Fornecimento sob consulta"}</span>
-          <span>{isEn ? "Prices and stock confirmed before quotation" : "Preço e stock confirmados antes da cotação"}</span>
+          <span>{isEn ? "Prices and stock confirmed before quotation" : "Preço e disponibilidade confirmados antes da cotação"}</span>
         </div>
       </div>
       <aside class="clean-hero-panel" aria-label={isEn ? "Supply conditions" : "Condições de fornecimento"}>
@@ -47,7 +47,7 @@ const privacyHref = isEn ? "/en/privacy/" : "/privacidade/";
         <strong>{isEn ? <>Reference first.<br />Confirmation before supply.</> : <>Referência primeiro.<br />Confirmação antes do fornecimento.</>}</strong>
         <p>{isEn
           ? "Pack size, price, availability, lead time and delivery are checked for each request. No stock or price is assumed by this catalogue."
-          : "Formato, preço, disponibilidade, prazo e entrega são verificados em cada pedido. Este catálogo não pressupõe stock nem preços."}</p>
+          : "Formato, preço, disponibilidade, prazo e entrega são verificados em cada pedido. Este catálogo não pressupõe disponibilidade nem preços."}</p>
         <span class="clean-panel-rule"></span>
         <div><small>HMATIAS</small><small>LUANDA · ANGOLA</small></div>
       </aside>
@@ -93,7 +93,7 @@ const privacyHref = isEn ? "/en/privacy/" : "/privacidade/";
             <p>{isEn
               ? "All-purpose cleaning gel with pine fragrance and pH 7. Listed pack sizes are 500 g, 1 kg, 5 kg and 20 kg; availability must be confirmed. Follow the manufacturer's dilution and use instructions. Not recommended for food-contact surfaces."
               : "Gel de limpeza multiusos Taurus T563P, com fragrância a pinho e pH 7. Formatos indicados: 500 g, 1 kg, 5 kg e 20 kg; a disponibilidade deve ser confirmada. Seguir as diluições e instruções do fabricante. Não recomendado para superfícies em contacto com alimentos."}</p>
-            <div class="clean-product-status"><span>{isEn ? "Supply on request" : "Fornecimento sob consulta"}</span><span>{isEn ? "Pack size and stock to be confirmed" : "Formato e stock a confirmar"}</span></div>
+            <div class="clean-product-status"><span>{isEn ? "Supply on request" : "Fornecimento sob consulta"}</span><span>{isEn ? "Pack size and stock to be confirmed" : "Formato e disponibilidade a confirmar"}</span></div>
             <div class="clean-product-price"><span>{isEn ? "Price / pack size" : "Preço / formato"}</span><strong>{isEn ? "On request" : "Sob consulta"}</strong></div>
             <div class="clean-feature-actions">
               <button class="button button-dark" type="button" data-clean-product="Taurus Pine Gel T563P">{isEn ? "Add to request" : "Adicionar ao pedido"} <span aria-hidden="true">＋</span></button>
@@ -146,7 +146,7 @@ const privacyHref = isEn ? "/en/privacy/" : "/privacidade/";
           <p>{isEn
             ? "Add the required references to your list, then provide the contact and delivery details. Review the message before sending it through WhatsApp or email."
             : "Adicione as referências pretendidas à lista e indique os dados de contacto e entrega. Reveja a mensagem antes de a enviar pelo WhatsApp ou e-mail."}</p>
-          <ul><li>{isEn ? "Up to 20 items in one request" : "Até 20 artigos no mesmo pedido"}</li><li>{isEn ? "Pack size and quantity per item" : "Formato e quantidade por artigo"}</li><li>{isEn ? "Stock, price and delivery subject to confirmation" : "Stock, preço e entrega sujeitos a confirmação"}</li></ul>
+          <ul><li>{isEn ? "Up to 20 items in one request" : "Até 20 artigos no mesmo pedido"}</li><li>{isEn ? "Pack size and quantity per item" : "Formato e quantidade por artigo"}</li><li>{isEn ? "Stock, price and delivery subject to confirmation" : "Disponibilidade, preço e entrega sujeitos a confirmação"}</li></ul>
           <p class="clean-manual-note">{isEn
             ? "This form prepares a message in your browser. It does not submit a server request or register an order."
             : "Este formulário prepara uma mensagem no navegador. Não submete dados a um servidor nem regista uma encomenda."}</p>
@@ -157,7 +157,7 @@ const privacyHref = isEn ? "/en/privacy/" : "/privacidade/";
             <label for="clean-client-type">{isEn ? "Client type *" : "Tipo de cliente *"}<select id="clean-client-type" name="clientType" required><option value="">{isEn ? "Select" : "Selecione"}</option><option>{isEn ? "Individual" : "Particular"}</option><option>{isEn ? "Company" : "Empresa"}</option></select></label>
             <label for="clean-product">{isEn ? "Single product (optional)" : "Produto único (opcional)"}<select id="clean-product" name="product"><option value="">{isEn ? "Select if not using the multi-item list" : "Selecione se não utilizar a lista multiartigo"}</option><option>123 Pine Gel 500 ml</option><option>Taurus Pine Gel — pack size on request</option><option>{isEn ? "Other catalogue product" : "Outro produto do catálogo"}</option></select></label>
             <label for="clean-quantity">{isEn ? "Quantity *" : "Quantidade *"}<input id="clean-quantity" name="quantity" type="number" min="1" step="1" required placeholder={isEn ? "E.g. 4" : "Ex.: 4"} /></label>
-            <label for="clean-request">{isEn ? "Request type *" : "Tipo de pedido *"}<select id="clean-request" name="requestType" required><option value="">{isEn ? "Select" : "Selecione"}</option><option>{isEn ? "Ask for price" : "Consultar preço"}</option><option>{isEn ? "Confirm availability" : "Confirmar stock"}</option><option>{isEn ? "Request a quotation" : "Pedir cotação"}</option><option>{isEn ? "Order request — subject to commercial confirmation" : "Pedido de encomenda — sujeito a confirmação comercial"}</option></select></label>
+            <label for="clean-request">{isEn ? "Request type *" : "Tipo de pedido *"}<select id="clean-request" name="requestType" required><option value="">{isEn ? "Select" : "Selecione"}</option><option>{isEn ? "Ask for price" : "Consultar preço"}</option><option>{isEn ? "Confirm availability" : "Confirmar disponibilidade"}</option><option>{isEn ? "Request a quotation" : "Pedir cotação"}</option><option>{isEn ? "Order request — subject to commercial confirmation" : "Pedido de encomenda — sujeito a confirmação comercial"}</option></select></label>
             <label for="clean-location">{isEn ? "Delivery location *" : "Local de entrega *"}<input id="clean-location" name="location" type="text" required maxlength="180" placeholder={isEn ? "E.g. Viana, Luanda" : "Ex.: Viana, Luanda"} /></label>
             <label class="clean-form-full" for="clean-phone">{isEn ? "Phone / WhatsApp *" : "Telefone / WhatsApp *"}<input id="clean-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" required maxlength="60" placeholder="+244 ..." /></label>
             <label class="clean-form-full" for="clean-note">{isEn ? "Additional information" : "Observações"}<textarea id="clean-note" name="note" rows="3" maxlength="1200" placeholder={isEn ? "Catalogue code, technical reference or delivery conditions" : "Código do catálogo, referência técnica ou condições de entrega"}></textarea></label>
