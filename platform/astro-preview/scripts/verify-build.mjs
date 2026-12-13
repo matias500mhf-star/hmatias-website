@@ -1272,7 +1272,7 @@ for (const [route, heading, category] of specialistRoutes) {
 const englishSpecialistRoutes = [
   ["en/industrial-roofing", /Industrial roofing: assessment, repair and maintenance/, "construction"],
   ["en/post-construction-cleaning", /Post-construction cleaning for business premises/, "cleaning-facilities"],
-  ["en/ppe-workwear", /PPE and workwear supply for businesses/, "industrial-supply"],
+  ["en/ppe-workwear", /Personal protective equipment \(PPE\) and workwear supply for businesses\./, "industrial-supply"],
   ["en/office-remodelling", /Office and commercial premises remodelling/, "construction"],
 ];
 for (const [route, heading, category] of englishSpecialistRoutes) {
