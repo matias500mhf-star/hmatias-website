@@ -219,10 +219,12 @@ export async function updatePurchaseOrderCompliance(request,env,poId){
   const reviewNeedsReattribution=status!=='PENDENTE'&&(
     !existing||status!==previousStatus||documentsChanged||notesChanged
   );
-  const reviewer=cleanText(
-    data.verified_by===undefined?(reviewNeedsReattribution?null:existing?.verified_by):data.verified_by,
-    120,{required:reviewNeedsReattribution}
-  );
+  const reviewerInput=status==='PENDENTE'
+    ?null
+    :(data.verified_by===undefined||data.verified_by===null||data.verified_by===''
+      ?(reviewNeedsReattribution?null:existing?.verified_by)
+      :data.verified_by);
+  const reviewer=cleanText(reviewerInput,120,{required:reviewNeedsReattribution});
   const notes=cleanText(data.verification_notes===undefined?existing?.verification_notes:data.verification_notes,1200,{required:status==='DIVERGENCIA'});
   if(!reviewer.ok||!notes.ok)return fail(env,400,'invalid_review','A new named reviewer is required whenever a compliance decision, document reference or discrepancy note changes. A discrepancy note is also required.');
   if(status==='APROVADO'&&['po_document_ref','delivery_note_document_ref','invoice_document_ref'].some(key=>!fields[key].value)){
