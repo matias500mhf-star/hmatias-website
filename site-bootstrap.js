@@ -99,9 +99,29 @@
   };
 
   const normalizeOfficialEmail = () => {
-    // Remove duplicate addresses inside shared contact groups. The current
-    // institutional mailboxes are already canonical in the published markup.
-    document.querySelectorAll('.header-contact, footer').forEach(group => {
+    document.querySelectorAll('a[href^="mailto:"]').forEach(link => {
+      const href = (link.getAttribute('href') || '').trim();
+      const raw = href.slice(7);
+      const [address, suffix = ''] = raw.split(/(?=[?])/);
+      if (!inactiveEmails.has(address.toLowerCase())) return;
+      link.setAttribute('href', 'mailto:' + officialEmail + suffix);
+      if ((link.textContent || '').trim().toLowerCase() === address.toLowerCase()) {
+        // Update the visible text node only; never replace the anchor's children,
+        // because the contact icon is part of the approved header/footer layout.
+        const textNodes = document.createTreeWalker(link, NodeFilter.SHOW_TEXT);
+        while (textNodes.nextNode()) {
+          const textNode = textNodes.currentNode;
+          const visibleText = textNode.textContent.trim();
+          if (visibleText.toLowerCase() !== address.toLowerCase()) continue;
+          const leadingWhitespace = (textNode.textContent.match(/^\\s*/) || [''])[0];
+          const trailingWhitespace = (textNode.textContent.match(/\\s*$/) || [''])[0];
+          textNode.textContent = leadingWhitespace + officialEmail + trailingWhitespace;
+          break;
+        }
+      }
+    });
+
+    document.querySelectorAll('.header-contact, footer .footer-contact, footer .footer-links, footer .footer-pro-contact, footer').forEach(group => {
       const seen = new Set();
       group.querySelectorAll('a[href^="mailto:"]').forEach(link => {
         const address = ((link.getAttribute('href') || '').slice(7).split('?')[0] || '').trim().toLowerCase();
@@ -110,7 +130,16 @@
         else seen.add(address);
       });
     });
+
+    document.querySelectorAll('script[type="application/ld+json"]').forEach(script => {
+      let value = script.textContent || '';
+      inactiveEmails.forEach(email => {
+        value = value.replace(new RegExp(email.replaceAll('.', '\\\\.'), 'gi'), officialEmail);
+      });
+      script.textContent = value;
+    });
   };
+
   const normaliseSharedLinks = () => {
     document.querySelectorAll(
       'a[href="hmatias-clean.html"],a[href="/hmatias-clean.html"],a[href="hmatias-clean-en.html"],a[href="/hmatias-clean-en.html"]'
