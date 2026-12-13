@@ -6,6 +6,7 @@ import SiteFooter from "../../components/SiteFooter.astro";
 import { company, services, getContactHref } from "../../data/site";
 import projectPhoto from "../../../../../images/catalogue/pavilhoes-rurais-concluidos.webp";
 const contactHref = getContactHref(false, Astro.site?.hostname);
+const commercialEmailHref = "mailto:" + company.commercialEmail + "?subject=" + encodeURIComponent("Pedido de informação comercial — HMATIAS");
 ---
 <BaseLayout
   title="Sobre a HMATIAS | Construção e serviços em Angola"
@@ -134,6 +135,7 @@ const contactHref = getContactHref(false, Astro.site?.hostname);
         <a class="about-button about-button-primary" href={contactHref}>Enviar pedido <span aria-hidden="true">↗</span></a>
         <a href="/catalogo-obras/">Consultar referências visuais</a>
         <a href="/credibilidade/">Ver informação institucional</a>
+        <a href={commercialEmailHref}>Enviar e-mail comercial ↗</a>
       </div>
     </section>
   </main>
