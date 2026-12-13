@@ -1,4 +1,10 @@
 import {MAX_ITEMS,UNITS,CATEGORY_LABELS,SECTOR_LABELS,INCOTERMS,REQUIRED_CERTIFICATIONS,categoryLabel,itemLabel,validateRfq,validContact} from './rfq-model.js';
+const CERTIFICATION_LABELS={
+  origin_certificate:['Certificado de origem','Certificate of origin'],
+  quality_mtr:['Certificado de qualidade / MTR','Quality certificate / MTR'],
+  msds:['Ficha de dados de segurança (FDS / MSDS)','Safety data sheet (SDS / MSDS)'],
+  three_way_matching:['Conferência documental 3-Way Matching (PO + guia + factura)','3-way document matching (PO + delivery note + invoice)']
+};
 
 const $=selector=>document.querySelector(selector);
 const params=new URLSearchParams(location.search);
@@ -66,10 +72,7 @@ function renderFields(){
     <label>${copy('Aceita alternativas equivalentes?','Accept equivalent alternatives?')}<select id="rfqAlternatives" aria-label="${copy('Aceita alternativas equivalentes','Accept equivalent alternatives')}"><option value="discuss">${copy('Consultar antes de substituir','Discuss before replacing')}</option><option value="yes">${copy('Sim, aceito alternativas equivalentes','Yes, equivalent alternatives are fine')}</option><option value="no">${copy('Não, preciso do mesmo produto','No, I need the same product')}</option></select></label>
     <label class="full">${copy('Documentação exigida na entrega (opcional)','Required delivery documentation (optional)')}</label>
     <div class="full rfq-certifications" aria-label="${copy('Documentação de conformidade','Compliance documentation')}">
-      <label><input id="rfqCertOrigin" name="required_certification" type="checkbox" value="origin_certificate" /> <span>${copy('Certificado de origem','Certificate of origin')}</span></label>
-      <label><input id="rfqCertQuality" name="required_certification" type="checkbox" value="quality_mtr" /> <span>${copy('Certificado de qualidade / MTR','Quality certificate / MTR')}</span></label>
-      <label><input id="rfqCertMsds" name="required_certification" type="checkbox" value="msds" /> <span>${copy('Ficha de dados de segurança (FDS / MSDS)','Safety data sheet (SDS / MSDS)')}</span></label>
-      <label><input id="rfqCertThreeWay" name="required_certification" type="checkbox" value="three_way_matching" /> <span>${copy('Conferência documental 3-Way Matching (PO + guia + factura)','3-way document matching (PO + delivery note + invoice)')}</span></label>
+      ${REQUIRED_CERTIFICATIONS.map(code=>`<label><input id="rfqCert-${code}" name="required_certification" type="checkbox" value="${code}" /> <span>${copy(CERTIFICATION_LABELS[code][0],CERTIFICATION_LABELS[code][1])}</span></label>`).join('')}
     </div>
     <label class="full">${copy('Orçamento indicativo em Kz (opcional)','Indicative budget in Kz (optional)')}<input id="rfqBudget" type="number" min="0" max="1000000000000" step="0.01" inputmode="decimal" aria-label="${copy('Orçamento indicativo em Kz','Indicative budget in Kz')}" /></label>
     <label class="full">${copy('Condições de entrega / notas (opcional)','Delivery conditions / notes (optional)')}<textarea id="rfqNotes" rows="3" maxlength="1500" placeholder="${copy('Ex.: requisitos técnicos, embalagem, documentos ou condições especiais','Ex.: technical requirements, packaging, documents or special conditions')}" aria-label="${copy('Condições de entrega e notas','Delivery conditions and notes')}"></textarea></label>
