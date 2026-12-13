@@ -572,7 +572,11 @@ for (const filename of ["ops.html", "requests.html", "review.html", "supplier-di
   assert.match(privateHtml, /<meta name="robots" content="noindex, nofollow, noarchive"/, "Private page must remain noindex: " + filename);
   assert.match(privateHtml, /<meta name="referrer" content="no-referrer"/, "Private page must suppress referrer data: " + filename);
   assert.doesNotMatch(privateHtml, /Cookiebot|tag-manager\.js/i, "Private page must not load third-party consent or analytics scripts: " + filename);
+  assert.doesNotMatch(privateHtml, /https:\/\/source-ao-api\.matias500-mhf\.workers\.dev/i, "Private page must not hardcode the production API: " + filename);
   assert.ok(privateHtml.includes('src="runtime-config.js"'), "Private page must load the safe runtime configuration: " + filename);
+  if (filename === "ops.html") {
+    assert.ok(privateHtml.includes('href="website-leads.html"'), "Verification Desk must route to the local Website Leads tool");
+  }
 }
 for (const filename of ["sourceao.css", "ops.css", "ops.js", "requests.css", "requests.js", "review.css", "review.js", "supplier-discovery.js", "website-leads-ops.js", "confirm.css", "confirm.js", "track.css", "track.js"]) {
   assert.ok(existsSync(join(outDir, "source-ao", filename)), "Existing private SOURCE AO asset must be preserved: " + filename);
