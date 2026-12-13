@@ -37,11 +37,11 @@ test.describe("Bilingual brand and language accessibility", () => {
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-AO");
     await expect(page.locator(".brand img")).toHaveAttribute(
       "alt",
-      "HMATIAS — Construção, manutenção e fornecimento de materiais",
+      "HMATIAS — Construção, manutenção e fornecimento técnico",
     );
     await expect(page.locator(".footer-logo img")).toHaveAttribute(
       "alt",
-      "HMATIAS — Construção, manutenção e fornecimento de materiais",
+      "HMATIAS — Construção, manutenção e fornecimento técnico",
     );
 
     const languageSwitch = page.locator(".language-switch");
