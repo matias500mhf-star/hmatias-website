@@ -62,7 +62,7 @@ test.describe("SOURCE AO Smart RFQ", () => {
     await expect(product.locator('option[value="item-carbodiam-pantera-115"]')).toHaveCount(1);
     await product.selectOption("item-carbodiam-pantera-115");
 
-    await expect(page.locator(".item-description").first()).toHaveValue(/Carbodiam PANTERA DIA 115 mm/);
+    await expect(page.locator(".item-description").first()).toHaveValue(/Carbodiam PANTERA Ø115 mm/);
     await expect(page.locator(".item-specification").first()).toHaveValue(/Referência publicada do fabricante: Carbodiam PANTERA DIA 115 mm, ref\. 9193/);
   });
 
