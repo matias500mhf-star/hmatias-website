@@ -127,6 +127,24 @@ test.describe("SOURCE AO Smart RFQ", () => {
     }
   });
 
+  test("private tracking pages are available in Portuguese and English without exposing tokens", async ({ page }) => {
+    for (const [route, language, errorText] of [
+      ["/source-ao/track/", "pt-AO", "Link incompleto."],
+      ["/en/source-ao/track/", "en", "Incomplete link."],
+    ] as const) {
+      await page.goto(route);
+      await expect(page.locator("html")).toHaveAttribute("lang", language);
+      await expect(page.locator("meta[name=robots]")).toHaveAttribute("content", "noindex, nofollow, noarchive");
+      await expect(page.locator("meta[name=referrer]")).toHaveAttribute("content", "no-referrer");
+      await expect(page.locator("#errorState")).toBeVisible();
+      await expect(page.locator("#errorTitle")).toHaveText(errorText);
+      await expect(page.locator(".track-shell .brand-logo")).toBeVisible();
+      await expect(page.locator(".track-header .language-switch")).toBeVisible();
+      await expect(page.locator(".hm-floating-whatsapp")).toHaveCount(0);
+      await expect(page.locator("#Cookiebot")).toHaveCount(0);
+    }
+  });
+
   test("preview without a staging API prepares a complete manual handoff without attempting registration", async ({ page }) => {
     const registrationRequests: string[] = [];
     page.on("request", request => {
