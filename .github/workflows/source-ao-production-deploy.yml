@@ -102,6 +102,13 @@ jobs:
             exit 2
           fi
 
+          # Validate the protected supplier payload before creating or changing Cloudflare resources.
+          preflight_supplier_file="$RUNNER_TEMP/source-ao-private-supplier-preflight.json"
+          trap 'rm -f "$preflight_supplier_file"' EXIT
+          node scripts/export-private-supplier-contacts.mjs "$preflight_supplier_file"
+          rm -f "$preflight_supplier_file"
+          trap - EXIT
+
       - name: Install backend tooling
         run: npm install --no-audit --no-fund
 
