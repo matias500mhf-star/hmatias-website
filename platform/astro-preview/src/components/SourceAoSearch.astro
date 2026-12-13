@@ -2,8 +2,9 @@
 interface Props {
   apiBase?: string;
   lang?: "pt-AO" | "en";
+  environment?: "preview" | "staging" | "production";
 }
-const { apiBase = "", lang = "pt-AO" } = Astro.props;
+const { apiBase = "", lang = "pt-AO", environment = "preview" } = Astro.props;
 const english = lang === "en";
 const apiConfigured = Boolean(apiBase);
 ---
@@ -24,15 +25,17 @@ const apiConfigured = Boolean(apiBase);
   </form>
   <p id="sourceAoSearchStatus" class="source-live-search-status" role="status" aria-live="polite">
     {apiConfigured
-      ? (english ? "Staging API connected. Search uses published catalogue records only; this preview remains isolated from production." : "API de staging ligada. A pesquisa utiliza apenas artigos publicados; este preview mantém-se isolado da produção.")
-      : (english ? "Static preview catalogue search (not a D1 search); stock, price and delivery require commercial confirmation." : "Pesquisa no catálogo estático de pré-visualização (não consulta a D1); stock, preço e entrega dependem de confirmação comercial.")}
+      ? (environment === "production"
+        ? (english ? "Production catalogue search connected. Only published references are returned; stock, price and delivery still require commercial verification." : "Pesquisa do catálogo ligada à produção. São devolvidas apenas referências publicadas; stock, preço e entrega continuam sujeitos a validação comercial.")
+        : (english ? "Staging API connected. Search uses published catalogue records in an isolated environment; no production records are changed." : "API de staging ligada. A pesquisa utiliza referências publicadas num ambiente isolado; os registos de produção não são alterados."))
+      : (english ? "Static preview catalogue search (not a live D1 search); stock, price and delivery require commercial confirmation." : "Pesquisa no catálogo estático de pré-visualização (não consulta a D1); stock, preço e entrega dependem de confirmação comercial.")}
   </p>
   <div id="sourceAoSearchResults" class="source-live-search-results" aria-live="polite" hidden></div>
   <p class="source-live-search-footnote">{english ? "Search results are references, not a stock or price guarantee." : "Os resultados de pesquisa são referências, não uma garantia de stock ou preço."} <a href={english ? "/en/source-ao/smart-rfq/" : "/source-ao/smart-rfq/"}>{english ? "Submit a quotation request" : "Enviar pedido de cotação"}</a></p>
 </section>
-<script is:inline define:vars={{ apiBase, lang }}>
+<script is:inline define:vars={{ apiBase, lang, environment }}>
   window.SOURCE_AO_RUNTIME = Object.freeze({
-    environment: "preview",
+    environment: typeof environment === "string" ? environment : "preview",
     apiBase: typeof apiBase === "string" ? apiBase : "",
     catalogUrl: "/api/source-ao/catalog.json",
     language: typeof lang === "string" ? lang : "pt-AO"
