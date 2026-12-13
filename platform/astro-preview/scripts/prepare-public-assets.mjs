@@ -181,7 +181,8 @@ for (const filename of operationsPages) {
 
   const isEnglish = /<html\b[^>]*\blang=["']en["']/i.test(html);
   const hubLabel = isEnglish ? "Operations Hub" : "Centro de Operações";
-  const hubLink = '<a class="btn btn-outline btn-small" href="/source-ao/operations/">' + hubLabel + '</a>';
+  const hubHref = isEnglish ? "/en/source-ao/operations/" : "/source-ao/operations/";
+  const hubLink = '<a class="btn btn-outline btn-small" href="' + hubHref + '">' + hubLabel + '</a>';
   if (html.includes('class="nav-actions">')) {
     html = html.replace('class="nav-actions">', 'class="nav-actions">' + hubLink);
   } else if (html.includes('class="nav-actions"')) {
