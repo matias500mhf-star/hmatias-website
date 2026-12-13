@@ -121,7 +121,7 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page).toHaveTitle(/Aquisição e Fornecimento Técnico em Angola/);
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Aquisição e fornecimento técnico para obras");
     await expect(page.locator(".supply-category-tile")).toHaveCount(7);
-    for (const label of ["Ferramentas diamantadas", "Tubos e perfis metálicos", "Chapas perfiladas para cobertura", "Perfis metálicos e logística", "Equipamento de proteção individual (EPI) e vestuário profissional", "Climatização e material elétrico", "Fornecimento industrial"]) {
+    for (const label of ["Ferramentas diamantadas", "Tubos e perfis metálicos", "Chapas metálicas perfiladas para cobertura", "Perfis metálicos e logística", "Equipamento de proteção individual (EPI) e vestuário profissional", "Climatização e material elétrico", "Fornecimento industrial"]) {
       await expect(page.locator(".supply-category-tile").filter({ hasText: label })).toBeVisible();
     }
     await expect(page.locator(".supply-commercial-note")).toContainText("não anuncia stock próprio");
@@ -140,7 +140,7 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.locator(".supply-hero-quote")).toHaveAttribute("href", "/source-ao/smart-rfq/?from=supply");
     await expect(page.locator(".supply-request-strip .supply-request-primary")).toHaveAttribute("href", "/source-ao/smart-rfq/?from=supply");
     await expect(page.locator(".supply-product-cta").first()).toHaveAttribute("href", /from=supply&item=/);
-    const roofingTile = page.locator(".supply-category-tile").filter({ hasText: "Chapas perfiladas para cobertura" });
+    const roofingTile = page.locator(".supply-category-tile").filter({ hasText: "Chapas metálicas perfiladas para cobertura" });
     const roofingRequest = new URL(await roofingTile.getAttribute("href"), page.url());
     expect(roofingRequest.pathname).toBe("/source-ao/smart-rfq/");
     expect(roofingRequest.searchParams.get("from")).toBe("supply");
