@@ -233,7 +233,7 @@ export async function updatePurchaseOrderCompliance(request,env,poId){
   if(status==='APROVADO'&&['po_document_ref','delivery_note_document_ref','invoice_document_ref'].some(key=>!fields[key].value)){
     return fail(env,409,'three_documents_required','PO, delivery note and invoice references are required before approving the 3-Way Matching record.');
   }
-  const verifiedAt=status==='APROVADO'?(approvalNeedsReverification?nowIso():(existing?.verified_at||nowIso())):null;
+  const verifiedAt=status==='APROVADO'?(reviewNeedsReattribution?nowIso():(existing?.verified_at||nowIso())):null;
   const updatedAt=nowIso();
   await env.SOURCE_AO_DB.prepare(`
     INSERT INTO sourcing_purchase_order_compliance(
