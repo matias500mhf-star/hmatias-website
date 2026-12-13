@@ -345,6 +345,14 @@ test('purchase orders remain linked to sourcing requests and expose only token-p
   assert.equal(registered.status,201);
   const requestId=(await registered.json()).request.id;
 
+  const premature=await router.fetch(admin('/api/admin/sourcing-requests/'+requestId+'/purchase-orders',{
+    method:'POST',body:JSON.stringify({currency:'AOA',total_amount:'125000.50'})
+  }),env);
+  assert.equal(premature.status,409);
+  assert.equal((await premature.json()).error.code,'request_not_awarded');
+
+  db.prepare("UPDATE sourcing_requests SET status='awarded' WHERE id=?").run(requestId);
+
   const forbidden=await router.fetch(new Request('https://api.test/api/admin/sourcing-requests/'+requestId+'/purchase-orders',{
     method:'POST',headers:{'content-type':'application/json'},
     body:JSON.stringify({currency:'AOA',total_amount:'125000.50'})
