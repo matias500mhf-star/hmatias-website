@@ -320,7 +320,7 @@ assert.match(supplyHtml, /supply-filter-rail/, "Supply page must provide categor
 assert.match(supplyHtml, /supply-product-cta/, "Portuguese Supply cards must provide a product-level quotation CTA");
 assert.match(supplyHtml, /https:\/\/synvor-industrial\.com\/assets\/hero-disco-[^"]+\.jpg/, "Supply page must use the official SYNVOR diamond-disc reference photo");
 assert.match(supplyHtml, /IMAGEM DE REFERÊNCIA · PERFIS E LOGÍSTICA DE FORNECIMENTO/, "Supply hero must identify the metal-profile logistics reference image");
-assert.match(supplyHtml, /fotografia oficial de referência fornecida pela SYNVOR Industrial/i, "Supply diamond-tool product imagery must retain its manufacturer-source credit");
+assert.match(supplyHtml, /fotografia oficial da gama publicada pela SYNVOR Industrial/i, "Supply diamond-tool product imagery must retain its manufacturer-source credit");
 assert.doesNotMatch(supplyHtml, /supply-source-bridge|supply-process-section/, "Supply page must omit the generic bridge and process block");
 assert.equal((supplyHtml.match(/class="supply-product-spec"/g) || []).length, 6, "Portuguese Supply must render six concise, localised product specifications");
 assert.match(supplyHtml, /A gama do fabricante inclui a família Carbodiam PANTERA/, "Portuguese Supply must describe the PANTERA family accurately");
