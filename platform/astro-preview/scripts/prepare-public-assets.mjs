@@ -1,6 +1,7 @@
-import { cpSync, mkdirSync, existsSync, readFileSync } from "node:fs";
+import { cpSync, mkdirSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
+import { resolveSiteUrl } from "./site-url.mjs";
 
 const scriptDir = dirname(fileURLToPath(import.meta.url));
 const repositoryFonts = resolve(scriptDir, "../../../fonts");
@@ -92,3 +93,101 @@ for (const filename of requiredCatalogues) {
   if (!existsSync(generated)) throw new Error(`Generated HMATIAS catalogue is missing: ${filename}`);
 }
 console.log(`Prepared ${requiredFonts.length} licensed font assets, ${requiredPhotos.length} authentic HMATIAS project photos, verified one poultry-project source photo, ${requiredAssistantAssets.length} assistant assets, ${requiredMachineReadableAssets.length} machine-readable company profile assets and ${requiredCatalogues.length} generated HMATIAS supply catalogues.`);
+
+
+// Preserve the existing private SOURCE AO workspaces inside the Astro deployment.
+// These are static interfaces over the existing authenticated Worker APIs; no
+// second database, request queue or admin credential store is introduced.
+const sourceAoRoot = resolve(repositoryRoot, "source-ao");
+const publicSourceAo = resolve(scriptDir, "../public/source-ao");
+mkdirSync(publicSourceAo, { recursive: true });
+const privateOperationsAssets = [
+  "sourceao.css",
+  "ops.css", "ops.html", "ops.js",
+  "requests.css", "requests.html", "requests.js",
+  "review.css", "review.html", "review.js",
+  "supplier-discovery.html", "supplier-discovery.js",
+  "website-leads.html", "website-leads-ops.js",
+  "confirm.css", "confirm.html", "confirm.js",
+  "track.css", "track.html", "track.js"
+];
+for (const filename of privateOperationsAssets) {
+  const source = resolve(sourceAoRoot, filename);
+  if (!existsSync(source)) throw new Error("Required private SOURCE AO operations asset is missing: " + filename);
+  cpSync(source, resolve(publicSourceAo, filename));
+}
+
+const deploymentSite = new URL(resolveSiteUrl(process.env));
+const officialProductionBuild = process.env.PUBLIC_INDEXING_ENABLED === "true"
+  && deploymentSite.protocol === "https:"
+  && deploymentSite.hostname === "comercialhmatiasps.com";
+const candidateOperationsApi = String(process.env.PUBLIC_SOURCE_AO_API_BASE ?? "").trim();
+let operationsApiBase = "";
+let operationsEnvironment = "preview";
+if (candidateOperationsApi) {
+  let parsedApi;
+  try {
+    parsedApi = new URL(candidateOperationsApi);
+  } catch {
+    throw new Error("SOURCE AO private operations require PUBLIC_SOURCE_AO_API_BASE to be a valid HTTPS URL.");
+  }
+  const stagingApi = parsedApi.hostname.toLowerCase().includes("staging");
+  const environmentMatches = officialProductionBuild ? !stagingApi : stagingApi;
+  if (parsedApi.protocol !== "https:" || !environmentMatches) {
+    if (officialProductionBuild) {
+      throw new Error("Official SOURCE AO operations must use a HTTPS production API and must never target staging.");
+    }
+    throw new Error("Preview SOURCE AO operations may only use a HTTPS staging API.");
+  }
+  operationsApiBase = parsedApi.origin;
+  operationsEnvironment = officialProductionBuild ? "production" : "staging";
+} else if (officialProductionBuild) {
+  throw new Error("Official SOURCE AO operations require PUBLIC_SOURCE_AO_API_BASE.");
+}
+
+const operationsRuntime = [
+  "(() => {",
+  "  'use strict';",
+  "  window.SOURCE_AO_RUNTIME = Object.freeze({",
+  "    environment: " + JSON.stringify(operationsEnvironment) + ",",
+  "    apiBase: " + JSON.stringify(operationsApiBase),
+  "  });",
+  "})();",
+  ""
+].join("\\n");
+writeFileSync(resolve(publicSourceAo, "runtime-config.js"), operationsRuntime, "utf8");
+
+const operationsPages = [
+  "ops.html",
+  "requests.html",
+  "review.html",
+  "supplier-discovery.html",
+  "website-leads.html",
+  "confirm.html",
+  "track.html"
+];
+for (const filename of operationsPages) {
+  const filePath = resolve(publicSourceAo, filename);
+  let html = readFileSync(filePath, "utf8");
+  // Internal tools do not require third-party analytics or consent tooling.
+  html = html
+    .replace(/<script\\b[^>]*id=["']Cookiebot["'][^>]*>[\\s\\S]*?<\\/script>\\s*/gi, "")
+    .replace(/<script\\b[^>]*src=["'][^"']*tag-manager\\.js[^"']*["'][^>]*>\\s*<\\/script>\\s*/gi, "")
+    .replaceAll('href="index.html"', 'href="/source-ao/"');
+
+  html = html.replace(/<meta\\b[^>]*\\bname=["']robots["'][^>]*>\\s*/gi, "");
+  html = html.replace(/<meta\\b[^>]*\\bname=["']referrer["'][^>]*>\\s*/gi, "");
+  html = html.replace(/<head\\b[^>]*>/i, '<head>\\n  <meta name="robots" content="noindex, nofollow, noarchive">\\n  <meta name="referrer" content="no-referrer">');
+
+  const isEnglish = /<html\\b[^>]*\\blang=["']en["']/i.test(html);
+  const hubLabel = isEnglish ? "Operations Hub" : "Centro de Operações";
+  const hubLink = '<a class="btn btn-outline btn-small" href="/source-ao/operations/">' + hubLabel + '</a>';
+  if (html.includes('class="nav-actions">')) {
+    html = html.replace('class="nav-actions">', 'class="nav-actions">' + hubLink);
+  } else if (html.includes('class="nav-actions"')) {
+    html = html.replace(/(<div\\b[^>]*class=["'][^"']*\\bnav-actions\\b[^"']*["'][^>]*>)/, '$1' + hubLink);
+  }
+  writeFileSync(filePath, html, "utf8");
+}
+
+console.log("Prepared " + privateOperationsAssets.length + " existing private SOURCE AO operation assets, session-only API runtime config (" + operationsEnvironment + "), and noindex/no-referrer internal pages. No admin token or private supplier data is copied.");
