@@ -185,7 +185,7 @@ test.describe("HMATIAS company and platform pages", () => {
 
   test("works catalogue preserves the Luanda project, twelve archive records and image descriptions", async ({ page }) => {
     await page.goto("/catalogo-obras/");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText(/Registo de obras e fornecimentos documentados/);
+    await expect(page.getByRole("heading", { level: 1 })).toHaveAttribute("aria-label", "Registo de obras e fornecimentos documentados.");
     await expect(page.locator("#obra-privada-luanda .works-catalogue-featured-grid img[alt]")).toHaveCount(3);
     await expect(page.locator("#obras .works-catalogue-card")).toHaveCount(9);
     await expect(page.locator("#fornecimentos .works-catalogue-card")).toHaveCount(3);
