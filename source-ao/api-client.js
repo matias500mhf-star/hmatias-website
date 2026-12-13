@@ -85,7 +85,7 @@
       location:String(location||'Luanda'),
       catalogue_version:catalogue.version,
       catalogue_updated_at:catalogue.updated_at,
-      results:results.slice(0,12).map(({score,...item})=>item)
+      results:results.map(({score,...item})=>item)
     };
   }
 
@@ -104,7 +104,7 @@
 
   async function search(query,location='Luanda'){
     if(isConfigured()){
-      const payload=await request('/api/search?q='+encodeURIComponent(query)+'&location='+encodeURIComponent(location));
+      const payload=await request('/api/search?q='+encodeURIComponent(query)+'&location='+encodeURIComponent(location)+'&limit=200');
       const environment=String(config().environment||'preview');
       return {...payload,source:environment==='production'?'production-api':'staging-api'};
     }
