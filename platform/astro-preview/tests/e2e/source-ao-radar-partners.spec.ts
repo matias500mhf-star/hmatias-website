@@ -96,6 +96,11 @@ test.describe("SOURCE AO — Radar e candidaturas de parceiros", () => {
       expect(href).toContain("item=");
       expect(href).toContain("category=diamond-tools");
       await expect(page.locator("#sourceAoSearchStatus")).toContainText(/references|referências/i);
+      const itemId = new URL(href || "", "https://preview.example").searchParams.get("item");
+      expect(itemId).toBeTruthy();
+      await page.locator(".source-search-result-action").first().click();
+      await expect(page.locator(".item-product").first()).toHaveValue(itemId!);
+      await expect(page.locator(".item-description").first()).not.toHaveValue("");
     }
   });
 
