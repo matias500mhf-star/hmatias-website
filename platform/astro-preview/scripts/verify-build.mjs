@@ -548,6 +548,43 @@ assert.match(englishSmartRfqHtml, /data-en="What materials or services do you ne
 assert.match(englishSmartRfqHtml, /id="rfqForm"/, "English SOURCE AO RFQ form is missing");
 assert.match(englishSmartRfqHtml, /id="rfqSubmit"/, "English SOURCE AO RFQ submit control is missing");
 assert.doesNotMatch(englishSmartRfqHtml, /comercialhmatiasps\.com\/(?:rfq|rfq-en)\.html/i, "English SOURCE AO RFQ must not redirect to the official legacy form");
+const privateOperationsRuntimePath = join(outDir, "source-ao", "runtime-config.js");
+assert.ok(existsSync(privateOperationsRuntimePath), "Private SOURCE AO operations runtime config must be generated");
+const privateOperationsRuntime = readFileSync(privateOperationsRuntimePath, "utf8");
+if (productionIndexingEnabled) {
+  assert.ok(privateOperationsRuntime.includes('environment: "production"'), "Private operations runtime must be production");
+  assert.ok(privateOperationsRuntime.includes(new URL(process.env.PUBLIC_SOURCE_AO_API_BASE).origin), "Private operations runtime must target the configured production Worker");
+} else if (String(process.env.PUBLIC_SOURCE_AO_API_BASE ?? "").trim()) {
+  const previewApi = new URL(process.env.PUBLIC_SOURCE_AO_API_BASE);
+  assert.ok(previewApi.hostname.toLowerCase().includes("staging"), "Preview operations runtime must never use the production API");
+  assert.ok(privateOperationsRuntime.includes('environment: "staging"'), "Preview operations with a staging API must be labelled staging");
+  assert.ok(privateOperationsRuntime.includes(previewApi.origin), "Preview operations runtime must use the configured staging API");
+} else {
+  assert.ok(privateOperationsRuntime.includes('environment: "preview"'), "Unconfigured private operations must be marked as preview");
+  assert.ok(privateOperationsRuntime.includes('apiBase: ""'), "Unconfigured private operations must not call a live API");
+}
+for (const filename of ["ops.html", "requests.html", "review.html", "supplier-discovery.html", "website-leads.html", "confirm.html", "track.html"]) {
+  const privateHtmlPath = join(outDir, "source-ao", filename);
+  assert.ok(existsSync(privateHtmlPath), "Existing private SOURCE AO page must be preserved: " + filename);
+  const privateHtml = readFileSync(privateHtmlPath, "utf8");
+  assert.match(privateHtml, /<meta name="robots" content="noindex, nofollow, noarchive"/, "Private page must remain noindex: " + filename);
+  assert.match(privateHtml, /<meta name="referrer" content="no-referrer"/, "Private page must suppress referrer data: " + filename);
+  assert.doesNotMatch(privateHtml, /Cookiebot|tag-manager\.js/i, "Private page must not load third-party consent or analytics scripts: " + filename);
+  assert.ok(privateHtml.includes('src="runtime-config.js"'), "Private page must load the safe runtime configuration: " + filename);
+}
+for (const filename of ["sourceao.css", "ops.css", "ops.js", "requests.css", "requests.js", "review.css", "review.js", "supplier-discovery.js", "website-leads-ops.js", "confirm.css", "confirm.js", "track.css", "track.js"]) {
+  assert.ok(existsSync(join(outDir, "source-ao", filename)), "Existing private SOURCE AO asset must be preserved: " + filename);
+}
+for (const [filename, target] of [
+  ["ops.html", "/en/source-ao/operations/"],
+  ["requests.html", "/source-ao/operations/"],
+  ["review.html", "/source-ao/operations/"],
+  ["supplier-discovery.html", "/source-ao/operations/"],
+  ["website-leads.html", "/source-ao/operations/"],
+]) {
+  const privateHtml = readFileSync(join(outDir, "source-ao", filename), "utf8");
+  assert.ok(privateHtml.includes('href="' + target + '"'), "Private page must link back to the localised operations hub: " + filename);
+}
 const businessPath = join(outDir, "business-services", "index.html");
 assert.ok(existsSync(businessPath), "Business Services page must be generated");
 const businessHtml = readFileSync(businessPath, "utf8");
