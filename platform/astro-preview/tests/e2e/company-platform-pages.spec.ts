@@ -569,6 +569,8 @@ test.describe("HMATIAS company and platform pages", () => {
   });
 
   test("company and platform pages have no critical or serious axe violations", async ({ page }) => {
+    // This test runs 15 full-page axe scans in one browser project; keep its aggregate timeout separate from the default per-test budget.
+    test.setTimeout(120_000);
     for (const route of [
       "/business-services/",
       "/empresa/",
