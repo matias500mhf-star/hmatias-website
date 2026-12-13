@@ -66,9 +66,9 @@
       link.title = isEn ? 'Opens your email application' : 'Abre a aplicação de e-mail';
     });
 
-    document.querySelectorAll('a[href]').forEach(link => {
+    document.querySelectorAll('a[href*=".pdf" i]').forEach(link => {
       const href = (link.getAttribute('href') || '').toLowerCase();
-      if (/\.pdf(?:$|[?#])/.test(href)) {
+      if (/\\.pdf(?:$|[?#])/.test(href)) {
         link.title = isEn ? 'Opens a PDF document in a new tab' : 'Abre um documento PDF numa nova aba';
       }
     });
@@ -77,8 +77,15 @@
       if ((link.textContent || '').trim()) link.removeAttribute('aria-label');
     });
   };
-
   const improveAssistantAccessibility = () => {
+    const assistantRoutes = new Set([
+      '/source-ao/', '/en/source-ao/', '/source-ao/index.html',
+      '/source-ao/opportunity-radar.html', '/source-ao/rfq.html',
+      '/source-ao/radar/', '/en/source-ao/radar/',
+      '/source-ao/smart-rfq/', '/en/source-ao/smart-rfq/'
+    ]);
+    if (!assistantRoutes.has(path)) return;
+
     const apply = () => {
       const toggle = document.querySelector('.hmatias-assistant-toggle');
       if (!toggle) return false;
@@ -94,7 +101,6 @@
     });
     observer.observe(document.body, { childList: true, subtree: true });
   };
-
   const premiumiseHomepageIcons = () => {
     if (!isHome) return;
     const icons = [
