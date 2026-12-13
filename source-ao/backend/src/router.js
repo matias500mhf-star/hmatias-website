@@ -82,6 +82,29 @@ function sourcingRequestCors(request,env){
   }});
 }
 
+function adminApiCors(request,env){
+  const allowedOrigin=env.PUBLIC_ORIGIN||'https://comercialhmatiasps.com';
+  const origin=request.headers.get('origin')||'';
+  const requestedMethod=(request.headers.get('access-control-request-method')||'').toUpperCase();
+  const requestedHeaders=(request.headers.get('access-control-request-headers')||'')
+    .split(',').map(value=>value.trim().toLowerCase()).filter(Boolean);
+  const allowedMethods=new Set(['GET','POST','PATCH']);
+  const allowedHeaders=new Set(['authorization','content-type']);
+
+  if(origin!==allowedOrigin||!allowedMethods.has(requestedMethod)||requestedHeaders.some(value=>!allowedHeaders.has(value))){
+    return new Response(null,{status:403,headers:{'cache-control':'no-store','vary':'Origin'}});
+  }
+
+  return new Response(null,{status:204,headers:{
+    'access-control-allow-origin':allowedOrigin,
+    'access-control-allow-methods':'GET, POST, PATCH, OPTIONS',
+    'access-control-allow-headers':'authorization,content-type',
+    'access-control-max-age':'600',
+    'cache-control':'no-store',
+    'vary':'Origin'
+  }});
+}
+
 export default {
   async fetch(request,env){
     const started=Date.now();
@@ -100,6 +123,8 @@ export default {
         const collectorResponse=await collectorRoute(request,env,url.pathname);
         if(collectorResponse){
           response=collectorResponse;
+        }else if(request.method==='OPTIONS' && url.pathname.startsWith('/api/admin/')){
+          response=adminApiCors(request,env);
         }else if(request.method==='GET' && url.pathname==='/ready'){
           response=await readinessResponse(env);
         }else if(request.method==='GET' && url.pathname==='/api/automation/status'){
