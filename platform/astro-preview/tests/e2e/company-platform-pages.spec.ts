@@ -34,7 +34,6 @@ test.describe("HMATIAS company and platform pages", () => {
       await expect(page.locator('.header-cta[href^="https://comercialhmatiasps.com"], .nav-quote[href^="https://comercialhmatiasps.com"], .footer-contacts a[href^="https://comercialhmatiasps.com"]')).toHaveCount(0);
       if (route === "/empresa/" || route === "/en/about/") {
         const aboutContactPath = route.startsWith("/en/") ? "/en/contact/" : "/contacto/";
-        await expect(page.locator(".about-hero-actions a").filter({ has: page.locator(`a[href="${aboutContactPath}"]`) })).toHaveCount(0).catch(() => {});
         await expect(page.locator(`.about-hero-actions a[href="${aboutContactPath}"]`)).toHaveCount(1);
         await expect(page.locator(`.about-contact-actions a[href="${aboutContactPath}"]`)).toHaveCount(1);
         const commercialEmail = page.locator(".about-contact-actions a[href^='mailto:geral@comercialhmatiasps.com']");
