@@ -7,10 +7,6 @@ on:
         description: 'Type DEPLOY-PRODUCTION to continue'
         required: true
         type: string
-  push:
-    branches: [main]
-    paths:
-      - '.source-ao-production-release'
 
 permissions:
   contents: write
@@ -21,12 +17,12 @@ concurrency:
 
 jobs:
   deploy-production:
-    if: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.confirm == 'DEPLOY-PRODUCTION') }}
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.confirm == 'DEPLOY-PRODUCTION' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 24
-    # Reuse the already-validated Cloudflare credential scope from staging.
-    # Production D1/Worker resources remain separate and are created by this workflow.
-    environment: source-ao-staging
+    # Configure this dedicated environment with required reviewers, main-only deployment policy,
+    # and production-scoped secrets. Never reuse the staging environment for production.
+    environment: source-ao-production
     defaults:
       run:
         working-directory: source-ao/backend
@@ -40,6 +36,32 @@ jobs:
       SOURCE_AO_ALERT_TO: ${{ vars.SOURCE_AO_ALERT_TO || 'geral@comercialhmatiasps.com' }}
 
     steps:
+      - name: Require a private repository before production deployment
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          REPOSITORY: ${{ github.repository }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          response="$RUNNER_TEMP/source-ao-repository-metadata.json"
+          curl -fsS --max-time 15 \\
+            -H "Accept: application/vnd.github+json" \\
+            -H "Authorization: Bearer $GITHUB_TOKEN" \\
+            -H "X-GitHub-Api-Version: 2022-11-28" \\
+            "https://api.github.com/repos/$REPOSITORY" > "$response"
+          visibility="$(node --input-type=module - "$response" <<'NODE'
+          import {readFileSync} from 'node:fs';
+          const repository=JSON.parse(readFileSync(process.argv[2],'utf8'));
+          process.stdout.write(repository.private===true?'private':'public');
+          NODE
+          )"
+          rm -f "$response"
+          if [ "$visibility" != "private" ]; then
+            echo "::error title=Production deployment blocked::The repository must be private until public Git history has been sanitised and verified."
+            exit 2
+          fi
+          echo "Repository privacy verified."
+
       - name: Checkout production release
         uses: actions/checkout@v5
         with:
