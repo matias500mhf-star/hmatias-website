@@ -55,3 +55,7 @@
 .catalog-admin-top small,
 .catalog-visibility{color:#526576}
 #apiEndpoint{color:#526576}
+
+/* Accessible contrast for section labels and initial connection status. */
+.ops-card-head small{color:#0b5b97}
+#apiStatus{color:#526576}
