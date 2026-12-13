@@ -167,6 +167,8 @@ test.describe("HMATIAS Supply catalogue search", () => {
       await page.locator("#rfqSector").selectOption("industrial_mro");
       await page.locator("#rfqNext").click();
       await page.locator("#rfqName").fill("Contacto de teste HMATIAS");
+      await page.locator("#rfqCompany").fill("Empresa de Teste HMATIAS");
+      await page.locator("#rfqTaxId").fill("1234567890");
       await page.locator("#rfqContact").fill("+244 948 806 673");
       await page.locator("#rfqConsent").check();
 
