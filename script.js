@@ -18,11 +18,12 @@
     ?(homePage?'#contact':'en.html#contact')
     :(homePage?'#contacto':'/#contacto');
 
-  // Route legacy HMATIAS Clean links to the current canonical pages.
-  document.querySelectorAll('a[href]').forEach(a=>{
+  // Route only known legacy HMATIAS Clean links to their canonical pages.
+  document.querySelectorAll(
+    'a[href="hmatias-clean.html"],a[href="/hmatias-clean.html"],a[href="hmatias-clean-en.html"],a[href="/hmatias-clean-en.html"]'
+  ).forEach(a=>{
     const href=a.getAttribute('href')||'';
-    if(href==='hmatias-clean.html'||href==='/hmatias-clean.html')a.setAttribute('href','clean.html');
-    if(href==='hmatias-clean-en.html'||href==='/hmatias-clean-en.html')a.setAttribute('href','clean-en.html');
+    a.setAttribute('href',href.endsWith('-en.html')?'clean-en.html':'clean.html');
   });
 
   // Keep quotation CTAs direct: homepage requests go straight to the contact form,
