@@ -2,8 +2,9 @@
 interface Props {
   apiBase?: string;
   lang?: "pt-AO" | "en";
+  environment?: "preview" | "staging" | "production";
 }
-const { apiBase = "", lang = "pt-AO" } = Astro.props;
+const { apiBase = "", lang = "pt-AO", environment = "preview" } = Astro.props;
 const english = lang === "en";
 const homeUrl = english ? "/en/source-ao/" : "/source-ao/";
 const oppositeUrl = english ? "/source-ao/parceiros/" : "/en/source-ao/partners/";
@@ -27,10 +28,12 @@ const capabilities = [
 <div class="partner-preview">
   <div class="partner-preview-bar">
     <a href={homeUrl}>SOURCE AO</a>
-    <span>{english ? "PRIVATE PARTNER INTAKE · PREVIEW" : "CANDIDATURA PRIVADA DE PARCEIROS · PRÉ-VISUALIZAÇÃO"}</span>
+    <span>{environment === "production" ? (english ? "PRIVATE PARTNER INTAKE · OFFICIAL" : "CANDIDATURA PRIVADA DE PARCEIROS · OFICIAL") : (english ? "PRIVATE PARTNER INTAKE · PREVIEW" : "CANDIDATURA PRIVADA DE PARCEIROS · PRÉ-VISUALIZAÇÃO")}</span>
   </div>
   {!apiBase && <p class="partner-stage-note" role="status">{english ? "Isolated preview: submission is disabled until a staging API is configured. No application is sent to the production database." : "Pré-visualização isolada: a submissão fica desativada até existir uma API de staging configurada. Nenhuma candidatura é enviada para a base de dados de produção."}</p>}
-  {apiBase && <p class="partner-stage-note" role="status">{english ? "Staging environment: submitted applications are stored privately for HMATIAS review. This is not an approval or a commercial commitment." : "Ambiente de staging: as candidaturas são guardadas de forma privada para avaliação da HMATIAS. O registo não representa aprovação nem compromisso comercial."}</p>}
+  {apiBase && <p class="partner-stage-note" role="status">{environment === "production"
+    ? (english ? "Official environment: applications are stored privately for HMATIAS assessment. Submission is not approval or a commercial commitment." : "Ambiente oficial: as candidaturas são guardadas de forma privada para avaliação da HMATIAS. A submissão não representa aprovação nem compromisso comercial.")
+    : (english ? "Staging environment: applications are stored privately for HMATIAS review. This is not an approval or a commercial commitment." : "Ambiente de staging: as candidaturas são guardadas de forma privada para avaliação da HMATIAS. O registo não representa aprovação nem compromisso comercial.")}</p>}
 
   <header class="top">
     <a class="brand" href={homeUrl}><span>SOURCE AO</span><small>by HMATIAS</small></a>
@@ -128,8 +131,8 @@ const capabilities = [
   <footer><span>© 2026 SOURCE AO · HMATIAS</span><a href={privacyUrl}>{english ? "Privacy" : "Privacidade"}</a><a href="mailto:geral@comercialhmatiasps.com">geral@comercialhmatiasps.com</a></footer>
 </div>
 
-<script is:inline define:vars={{ apiBase }}>
-  window.SOURCE_AO_RUNTIME = Object.freeze({ environment: "preview", apiBase: typeof apiBase === "string" ? apiBase : "" });
+<script is:inline define:vars={{ apiBase, environment }}>
+  window.SOURCE_AO_RUNTIME = Object.freeze({ environment: typeof environment === "string" ? environment : "preview", apiBase: typeof apiBase === "string" ? apiBase : "" });
 </script>
 <script>
   import "../../../../source-ao/partner-application.js";
