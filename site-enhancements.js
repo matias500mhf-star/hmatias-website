@@ -68,7 +68,7 @@
 
     document.querySelectorAll('a[href*=".pdf" i]').forEach(link => {
       const href = (link.getAttribute('href') || '').toLowerCase();
-      if (/\\.pdf(?:$|[?#])/.test(href)) {
+      if (/\.pdf(?:$|[?#])/.test(href)) {
         link.title = isEn ? 'Opens a PDF document in a new tab' : 'Abre um documento PDF numa nova aba';
       }
     });
