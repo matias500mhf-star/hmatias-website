@@ -267,7 +267,7 @@ for (const homepage of homepageRoutes) {
     const operations = page.locator(".footer-operations");
     await expect(operations.getByRole("link", { name: /Construction|Construção/ })).toBeVisible();
     await expect(operations.getByRole("link", { name: /Facilities|Manutenção de instalações/ })).toBeVisible();
-    const supplyLabel = homepage.language === "en" ? "Supply" : "Fornecimento de materiais";
+    const supplyLabel = homepage.language === "en" ? "Technical procurement & supply" : "Aquisição e fornecimento técnico";
     const supplyLink = operations.getByRole("link", { name: supplyLabel, exact: true });
     await expect(supplyLink).toBeVisible();
     await expect(supplyLink).toHaveAttribute("href", homepage.language === "en" ? "/en/supply/" : "/supply/");
