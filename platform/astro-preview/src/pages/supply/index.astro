@@ -95,7 +95,10 @@ const searchIndex = publicCatalogueItems.map((item) => ({
   subcategory: item.subcategory,
   specification: specificationForPt(item),
   aliases: item.aliases || [],
-  keywords: item.keywords || [],
+  keywords: [
+    ...(item.keywords || []),
+    ...(item.category === "industrial-supply" ? ["fornecimento industrial", "industrial supply", "industrial supplies"] : [])
+  ],
   ...(productVisuals[item.id] || {})
 }));
 const familyQuoteUrl = (category: string, request: string) => {
@@ -174,7 +177,7 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Olá
         </a>
         <a class="supply-category-tile supply-category-tile-photo" href={familyQuoteUrl("construction", "Chapas metálicas perfiladas para cobertura")}>
           <Picture src={sheetsPhoto} alt="Chapas metálicas perfiladas empilhadas para aplicação em cobertura" widths={[480,720,960,1120]} sizes="(max-width:700px) 100vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={90} loading="lazy" decoding="async"/>
-          <span class="supply-tile-label"><b>Chapas perfiladas para cobertura</b><small>Perfil · espessura · revestimento · comprimento</small><small>Preparar pedido técnico</small></span>
+          <span class="supply-tile-label"><b>Chapas metálicas perfiladas para cobertura</b><small>Perfil · espessura · revestimento · comprimento</small><small>Preparar pedido técnico</small></span>
           <span class="supply-tile-arrow">↗</span>
         </a>
         <a class="supply-category-tile supply-category-tile-photo" href="#catalogo" data-supply-search="estrutura metálica perfis">
