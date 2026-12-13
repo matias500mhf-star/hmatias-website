@@ -104,7 +104,11 @@ const oppositeHref = english ? "/source-ao/operations/" : "/en/source-ao/operati
   <main class="hub-main">
     <section class="hub-intro">
       <p class="hub-eyebrow">{english ? "PROCUREMENT OPERATIONS · HMATIAS" : "OPERAÇÕES DE PROCUREMENT · HMATIAS"}</p>
-      <h1>{english ? "One operating desk.<br/><em>Distinct control points.</em>" : "Um centro de operações.<br/><em>Controlos por função.</em>"}</h1>
+      <h1>
+        {english ? "One operating desk." : "Um centro de operações."}
+        <br />
+        <em>{english ? "Distinct control points." : "Controlos por função."}</em>
+      </h1>
       <p class="hub-lead">{english
         ? "Use this directory to open the existing SOURCE AO operational tools. Each module remains connected to its own backend workflow and permission checks."
         : "Utilize este diretório para abrir as ferramentas operacionais já existentes no SOURCE AO. Cada módulo mantém o seu próprio fluxo de backend e os respectivos controlos de autorização."}</p>
