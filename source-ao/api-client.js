@@ -89,10 +89,24 @@
     };
   }
 
+  async function catalogue(){
+    if(isConfigured()){
+      const payload=await request('/api/catalog');
+      if(payload?.ok!==true||!Array.isArray(payload.items)||!Array.isArray(payload.taxonomy)){
+        throw new Error('Invalid public catalogue response');
+      }
+      const environment=String(config().environment||'preview');
+      return {...payload,source:environment==='production'?'production-api':'staging-api'};
+    }
+    const payload=await loadPublicCatalog();
+    return {...payload,ok:true,source:'static-preview'};
+  }
+
   async function search(query,location='Luanda'){
     if(isConfigured()){
       const payload=await request('/api/search?q='+encodeURIComponent(query)+'&location='+encodeURIComponent(location));
-      return {...payload,source:'staging-api'};
+      const environment=String(config().environment||'preview');
+      return {...payload,source:environment==='production'?'production-api':'staging-api'};
     }
     return searchStaticCatalog(query,location);
   }
@@ -123,5 +137,5 @@
     return request('/api/automation/status',8000);
   }
 
-  window.SourceAOAPI=Object.freeze({isConfigured,search,searchIntelligence,procurementMission,opportunities,health,automationStatus});
+  window.SourceAOAPI=Object.freeze({isConfigured,catalogue,search,searchIntelligence,procurementMission,opportunities,health,automationStatus});
 })();
