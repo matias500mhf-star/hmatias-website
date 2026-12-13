@@ -70,6 +70,7 @@ for (const route of generatedRoutes) {
         "/source-ao/ops.html",
         "/source-ao/requests.html",
         "/source-ao/review.html",
+        "/source-ao/confirm.html",
         "/source-ao/supplier-discovery.html",
         "/source-ao/website-leads.html",
         "/source-ao/track.html",
