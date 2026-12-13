@@ -91,8 +91,11 @@ service.close();
 - The private tracking path is a bearer secret. Do not log it, place it in
   analytics, or share it in public channels.
 - The Dart client intentionally has no `dart:io` dependency and does not send
-  a custom `X-Client-Platform` header. This keeps it compatible with Flutter
-  mobile and Flutter Web using the current Worker CORS contract.
+  a custom `X-Client-Platform` header. Native Flutter mobile requests do not
+  use browser CORS. Flutter Web must be served from the exact origin configured
+  as `PUBLIC_ORIGIN` on the Worker; the current Worker does not allow arbitrary
+  browser origins. Configure a separate staging Worker with the staging app
+  origin before testing Flutter Web.
 - Attachment upload is not implemented. The deployed Worker does not yet have
   a confirmed R2 binding or an authenticated upload endpoint. A local file path
   is not an R2 object key and must never be presented as an uploaded document.
