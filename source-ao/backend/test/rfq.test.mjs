@@ -357,9 +357,9 @@ test('authenticated admin API CORS preflight is restricted to the HMATIAS origin
   const allowed=await preflight(env.PUBLIC_ORIGIN,'POST');
   assert.equal(allowed.status,204);
   assert.equal(allowed.headers.get('access-control-allow-origin'),env.PUBLIC_ORIGIN);
-  assert.match(allowed.headers.get('access-control-allow-methods')||/POST/,'POST');
-  assert.match(allowed.headers.get('access-control-allow-headers')||'','authorization');
-  assert.match(allowed.headers.get('access-control-allow-headers')||'','content-type');
+  assert.match(allowed.headers.get('access-control-allow-methods')||'',/POST/);
+  assert.match(allowed.headers.get('access-control-allow-headers')||'',/authorization/);
+  assert.match(allowed.headers.get('access-control-allow-headers')||'',/content-type/);
 
   assert.equal((await preflight('https://attacker.example','POST')).status,403);
   assert.equal((await preflight(env.PUBLIC_ORIGIN,'DELETE')).status,403);
