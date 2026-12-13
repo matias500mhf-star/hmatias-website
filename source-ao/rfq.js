@@ -1,4 +1,4 @@
-import {MAX_ITEMS,UNITS,CATEGORY_LABELS,categoryLabel,itemLabel,validateRfq,validContact} from './rfq-model.js';
+import {MAX_ITEMS,UNITS,CATEGORY_LABELS,SECTOR_LABELS,INCOTERMS,REQUIRED_CERTIFICATIONS,categoryLabel,itemLabel,validateRfq,validContact} from './rfq-model.js';
 
 const $=selector=>document.querySelector(selector);
 const params=new URLSearchParams(location.search);
@@ -58,20 +58,39 @@ function setAccessibleLabel(input, labelText) {
 function renderFields(){
   $('#deliveryFields').innerHTML=`
     <label class="full">${copy('Local de entrega em Angola *','Delivery location in Angola *')}<input id="rfqLocation" required maxlength="100" autocomplete="address-level2" placeholder="${copy('Ex.: Luanda, Talatona','Ex.: Luanda, Talatona')}" aria-label="${copy('Local de entrega em Angola','Delivery location in Angola')}" /></label>
+    <label>${copy('Sector de operação *','Operating sector *')}<select id="rfqSector" required aria-label="${copy('Sector de operação','Operating sector')}"></select></label>
+    <label>${copy('Incoterm / modalidade de entrega *','Incoterm / delivery term *')}<select id="rfqIncoterm" required aria-label="${copy('Incoterm de fornecimento','Supply Incoterm')}"></select></label>
     <label>${copy('Prazo / urgência *','Timing / urgency *')}<select id="rfqUrgency" aria-label="${copy('Prazo ou urgência','Timing or urgency')}"><option value="normal">${copy('Prazo normal','Standard')}</option><option value="urgent">${copy('Urgente','Urgent')}</option><option value="planned">${copy('Compra programada','Scheduled purchase')}</option></select></label>
     <label>${copy('Data pretendida (opcional)','Target date (optional)')}<input id="rfqDate" type="date" min="${today()}" aria-label="${copy('Data pretendida','Target date')}" /></label>
     <label>${copy('Finalidade do pedido *','Purpose of request *')}<select id="rfqIntent" aria-label="${copy('Finalidade do pedido','Purpose of request')}"><option value="ready">${copy('Comprar após aprovação da proposta','Buy after proposal approval')}</option><option value="budgeting">${copy('Consulta de orçamento para projeto / instalação','Budget estimate for a project / installation')}</option><option value="recurring">${copy('Fornecimento recorrente','Recurring supply')}</option></select></label>
     <label>${copy('Aceita alternativas equivalentes?','Accept equivalent alternatives?')}<select id="rfqAlternatives" aria-label="${copy('Aceita alternativas equivalentes','Accept equivalent alternatives')}"><option value="discuss">${copy('Consultar antes de substituir','Discuss before replacing')}</option><option value="yes">${copy('Sim, aceito alternativas equivalentes','Yes, equivalent alternatives are fine')}</option><option value="no">${copy('Não, preciso do mesmo produto','No, I need the same product')}</option></select></label>
+    <label class="full">${copy('Documentação exigida na entrega (opcional)','Required delivery documentation (optional)')}</label>
+    <div class="full rfq-certifications" aria-label="${copy('Documentação de conformidade','Compliance documentation')}">
+      <label><input id="rfqCertOrigin" name="required_certification" type="checkbox" value="origin_certificate" /> <span>${copy('Certificado de origem','Certificate of origin')}</span></label>
+      <label><input id="rfqCertQuality" name="required_certification" type="checkbox" value="quality_mtr" /> <span>${copy('Certificado de qualidade / MTR','Quality certificate / MTR')}</span></label>
+      <label><input id="rfqCertMsds" name="required_certification" type="checkbox" value="msds" /> <span>${copy('Ficha de dados de segurança (FDS / MSDS)','Safety data sheet (SDS / MSDS)')}</span></label>
+      <label><input id="rfqCertThreeWay" name="required_certification" type="checkbox" value="three_way_matching" /> <span>${copy('Conferência documental 3-Way Matching (PO + guia + factura)','3-way document matching (PO + delivery note + invoice)')}</span></label>
+    </div>
     <label class="full">${copy('Orçamento indicativo em Kz (opcional)','Indicative budget in Kz (optional)')}<input id="rfqBudget" type="number" min="0" max="1000000000000" step="0.01" inputmode="decimal" aria-label="${copy('Orçamento indicativo em Kz','Indicative budget in Kz')}" /></label>
-    <label class="full">${copy('Condições de entrega / notas (opcional)','Delivery conditions / notes (optional)')}<textarea id="rfqNotes" rows="3" maxlength="1500" placeholder="${copy('Ex.: entrega em Luanda, requisitos técnicos, embalagem, documentos','Ex.: delivery in Luanda, technical requirements, packaging, documents')}" aria-label="${copy('Condições de entrega e notas','Delivery conditions and notes')}"></textarea></label>
+    <label class="full">${copy('Condições de entrega / notas (opcional)','Delivery conditions / notes (optional)')}<textarea id="rfqNotes" rows="3" maxlength="1500" placeholder="${copy('Ex.: requisitos técnicos, embalagem, documentos ou condições especiais','Ex.: technical requirements, packaging, documents or special conditions')}" aria-label="${copy('Condições de entrega e notas','Delivery conditions and notes')}"></textarea></label>
   `;
+  options($('#rfqSector'),[['',copy('Seleccionar sector','Select sector')],...Object.entries(SECTOR_LABELS).map(([key,labels])=>[key,labels[en?1:0]])]);
+  options($('#rfqIncoterm'),INCOTERMS.map(term=>[term,({
+    DDP:copy('DDP — Entrega no local acordado','DDP — Delivery at the named place'),
+    CIF:copy('CIF — Custo, seguro e frete até ao porto de destino','CIF — Cost, insurance and freight to destination port'),
+    EXW:copy('EXW — Recolha nas instalações do vendedor','EXW — Collection at the seller’s premises')
+  })[term]]));
+  $('#rfqIncoterm').value='DDP';
   $('#contactFields').innerHTML=`
     <label>${copy('Nome do contacto *','Contact name *')}<input id="rfqName" required maxlength="120" autocomplete="name" aria-label="${copy('Nome do contacto','Contact name')}" /></label>
     <label>${copy('Tipo de cliente *','Customer type *')}<select id="rfqBuyer" aria-label="${copy('Tipo de cliente','Customer type')}" ><option value="company">${copy('Empresa','Company')}</option><option value="individual">${copy('Particular','Individual')}</option><option value="institution">${copy('Instituição pública / estatal','Public institution / authority')}</option></select></label>
-    <label class="full">${copy('Empresa / instituição (opcional)','Company / institution (optional)')}<input id="rfqCompany" maxlength="160" autocomplete="organization" aria-label="${copy('Empresa ou instituição','Company or institution')}" /></label>
+    <label class="full" id="rfqCompanyField">${copy('Empresa / instituição *','Company / institution *')}<input id="rfqCompany" maxlength="160" autocomplete="organization" aria-label="${copy('Empresa ou instituição','Company or institution')}" /></label>
+    <label id="rfqTaxIdField"><span id="rfqTaxIdLabel">${copy('NIF *','Tax ID *')}</span><input id="rfqTaxId" type="text" maxlength="30" autocomplete="off" aria-label="${copy('Número de Identificação Fiscal','Tax identification number')}" /></label>
     <label>${copy('Contacto preferencial *','Preferred channel *')}<select id="rfqChannel" aria-label="${copy('Contacto preferencial','Preferred channel')}"><option value="whatsapp">WhatsApp</option><option value="phone">${copy('Telefone','Phone')}</option><option value="email">${copy('E-mail','Email')}</option></select></label>
     <label><span id="contactLabel">WhatsApp *</span><input id="rfqContact" required type="tel" maxlength="180" autocomplete="tel" placeholder="+244 …" aria-label="${copy('Contacto telefónico ou WhatsApp','Phone or WhatsApp contact')}" /></label>`;
+  $('#rfqBuyer').addEventListener('change',syncBuyer);
   $('#rfqChannel').addEventListener('change',syncContact);
+  syncBuyer();
   $('#rfqContact').addEventListener('input',()=>$('#rfqContact').setCustomValidity(''));
 }
 function syncContact(){
@@ -79,6 +98,14 @@ function syncContact(){
   $('#contactLabel').textContent=email?'E-mail *':copy('Telefone / WhatsApp *','Phone / WhatsApp *');
   const input=$('#rfqContact');input.type=email?'email':'tel';input.autocomplete=email?'email':'tel';input.placeholder=email?'nome@empresa.com':'+244 …';input.setCustomValidity('');
   input.setAttribute('aria-label', email ? copy('E-mail do contacto','Contact email') : copy('Telefone ou WhatsApp do contacto','Phone or WhatsApp contact'));
+}
+function syncBuyer(){
+  const organisation=value('rfqBuyer')!=='individual';
+  const company=$('#rfqCompany'),taxId=$('#rfqTaxId');
+  company.required=organisation;company.disabled=!organisation;
+  taxId.required=organisation;taxId.disabled=!organisation;
+  $('#rfqCompanyField').hidden=!organisation;
+  $('#rfqTaxIdField').hidden=!organisation;
 }
 
 function addItem(initial={}){
@@ -138,9 +165,13 @@ function summary(){
   $('#addItem').disabled=items.length>=MAX_ITEMS;
 }
 function payload(){return {
-  rfq_version:1,items:readItems(),location:value('rfqLocation'),needed_by:value('rfqDate'),urgency:value('rfqUrgency'),
+  rfq_version:1,items:readItems(),location:value('rfqLocation'),sector:value('rfqSector'),incoterm:value('rfqIncoterm'),
+  required_certifications:[...document.querySelectorAll('[name="required_certification"]:checked')].map(input=>input.value),
+  needed_by:value('rfqDate'),urgency:value('rfqUrgency'),
   intent:value('rfqIntent'),alternatives:value('rfqAlternatives'),budget:value('rfqBudget'),notes:value('rfqNotes'),
-  requester_name:value('rfqName'),company:value('rfqCompany'),buyer_type:value('rfqBuyer'),requester_contact:value('rfqContact'),
+  requester_name:value('rfqName'),company:value('rfqBuyer')==='individual'?'':value('rfqCompany'),
+  tax_id:value('rfqBuyer')==='individual'?'':value('rfqTaxId'),
+  buyer_type:value('rfqBuyer'),requester_contact:value('rfqContact'),
   contact_channel:value('rfqChannel'),consent:$('#rfqConsent').checked,website:$('#rfqForm [name="website"]').value,
   origin:['supply','catalog'].includes(params.get('from'))?params.get('from'):'source-ao',language:en?'en':'pt'
 };}
@@ -151,8 +182,27 @@ function review(){
   readItems().forEach(item=>{const li=document.createElement('li');li.textContent=`${item.quantity} ${item.unit} · ${item.description} · ${categoryLabel(item.category,en)}${item.specification?' · '+item.specification:''}`;list.append(li);});
   box.append(list);
   const info=document.createElement('p');
-  info.textContent=[value('rfqLocation'),value('rfqDate')||copy('Data a confirmar','Date to confirm'),$('#rfqUrgency option:checked').textContent,$('#rfqIntent option:checked').textContent,$('#rfqAlternatives option:checked').textContent].join(' · ');
+  info.textContent=[
+    value('rfqLocation'),SECTOR_LABELS[value('rfqSector')]?.[en?1:0],value('rfqIncoterm'),
+    value('rfqDate')||copy('Data a confirmar','Date to confirm'),
+    $('#rfqUrgency option:checked').textContent,$('#rfqIntent option:checked').textContent,$('#rfqAlternatives option:checked').textContent
+  ].filter(Boolean).join(' · ');
   box.append(info);
+  if(value('rfqBuyer')!=='individual'){
+    const identity=document.createElement('p');
+    identity.textContent=[value('rfqCompany'),copy('NIF: ','Tax ID: ')+value('rfqTaxId')].join(' · ');
+    box.append(identity);
+  }
+  const certs=payload().required_certifications;
+  if(certs.length){
+    const labels=certs.map(code=>({
+      origin_certificate:copy('Certificado de origem','Certificate of origin'),
+      quality_mtr:copy('Certificado de qualidade / MTR','Quality certificate / MTR'),
+      msds:copy('Ficha de dados de segurança (FDS / MSDS)','Safety data sheet (SDS / MSDS)'),
+      three_way_matching:'3-Way Matching'
+    })[code]);
+    const docs=document.createElement('p');docs.textContent=copy('Documentação solicitada: ','Required documentation: ')+labels.join(', ');box.append(docs);
+  }
   if(value('rfqNotes')){const note=document.createElement('p');note.textContent=value('rfqNotes');box.append(note);}
 }
 function validateStep(index){
@@ -192,13 +242,17 @@ function message(data){
     copy('CONTACTO','CONTACT'),
     'Nome: '+data.requester_name,
     data.company?copy('Empresa / instituição: ','Company / institution: ')+data.company:null,
+    data.tax_id?copy('NIF: ','Tax ID: ')+data.tax_id:null,
     copy('Tipo de cliente: ','Customer type: ')+buyer,
     copy('Contacto preferencial: ','Preferred contact: ')+channel+' — '+data.requester_contact,
     '',
     copy('ARTIGOS','ITEMS'),
     ...itemLines,
     '',
+    copy('Sector: ','Sector: ')+SECTOR_LABELS[data.sector]?.[en?1:0],
     copy('Local de entrega: ','Delivery location: ')+data.location,
+    'Incoterm: '+data.incoterm,
+    data.required_certifications.length?copy('Documentação exigida: ','Required documents: ')+data.required_certifications.join(', '):null,
     copy('Necessário até: ','Needed by: ')+(data.needed_by||copy('a confirmar','to be confirmed')),
     copy('Urgência: ','Urgency: ')+urgency,
     copy('Finalidade: ','Purpose: ')+intent,
