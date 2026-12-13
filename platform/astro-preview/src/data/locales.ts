@@ -21,6 +21,7 @@ const ptToEn: Record<string, string> = {
   "/cookies/": "/en/cookies/",
   "/termos/": "/en/terms/",
   "/source-ao/": "/en/source-ao/",
+  "/source-ao/operations/": "/en/source-ao/operations/",
   "/source-ao/smart-rfq/": "/en/source-ao/smart-rfq/",
   "/source-ao/track/": "/en/source-ao/track/",
   "/source-ao/radar/": "/en/source-ao/radar/",
