@@ -101,6 +101,17 @@ test('public search resolves exact Carbodiam 115 mm references without implying 
       return {bind(...values){return {async all(){return {results:db.prepare(sql).all(...values)}}};}};
     }
   };
+  const broad=await publicSearch(new Request('https://api.test/api/search?q=Carbodiam&location=Portugal&limit=200'),{SOURCE_AO_DB:adapter,PUBLIC_ORIGIN:'https://preview.example'});
+  const broadBody=await broad.json();
+  assert.ok(broadBody.results.length>12,'the public search endpoint must return all matching pages requested for progressive UI pagination');
+  assert.equal(broadBody.results.some(row=>row.id==='item-private'),false,'public search must not return non-public items');
+
+  const defaultLimit=await publicSearch(new Request('https://api.test/api/search?q=Carbodiam&location=Portugal'),{SOURCE_AO_DB:adapter,PUBLIC_ORIGIN:'https://preview.example'});
+  assert.equal((await defaultLimit.json()).results.length,12,'existing search consumers must retain the default 12-result response');
+
+  const invalidLimit=await publicSearch(new Request('https://api.test/api/search?q=Carbodiam&location=Portugal&limit=201'),{SOURCE_AO_DB:adapter,PUBLIC_ORIGIN:'https://preview.example'});
+  assert.equal(invalidLimit.status,400,'the public search endpoint must cap requested result counts at 200');
+
   const luanda=await publicSearch(new Request('https://api.test/api/search?q='+encodeURIComponent('discos diamantados 115 mm')+'&location=Luanda'),{SOURCE_AO_DB:adapter,PUBLIC_ORIGIN:'https://preview.example'});
   const localBody=await luanda.json();
   const expectedIds=products.map(x=>x.id).sort();
