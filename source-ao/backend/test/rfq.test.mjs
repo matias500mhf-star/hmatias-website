@@ -339,6 +339,44 @@ test('in-stock evidence approval rejects missing references and future dates',as
 
 
 
+
+test('private Sourcing Desk exposes guarded PO issuance, operations and tokenised tracking',()=>{
+  const deskHtml=readFileSync(new URL('../../requests.html',import.meta.url),'utf8');
+  const deskScript=readFileSync(new URL('../../requests.js',import.meta.url),'utf8');
+  const deskCss=readFileSync(new URL('../../requests.css',import.meta.url),'utf8');
+  const trackingHtml=readFileSync(new URL('../../track.html',import.meta.url),'utf8');
+  const trackingScript=readFileSync(new URL('../../track.js',import.meta.url),'utf8');
+
+  assert.match(deskHtml,/name="robots" content="noindex,nofollow,noarchive"/);
+  assert.match(deskHtml,/name="referrer" content="no-referrer"/);
+  for(const selector of [
+    'purchase-orders-block','purchase-orders-panel','purchase-order-create-form',
+    'po-currency','po-total-amount','po-supplier-ref','po-estimated-delivery',
+    'po-logistics-notes','po-tracking-link','po-tracking-url','copy-po-tracking'
+  ])assert.ok(deskHtml.includes(selector),'Private Sourcing Desk must expose '+selector);
+
+  for(const route of [
+    '/api/admin/sourcing-requests/',
+    '/purchase-orders',
+    '/api/admin/purchase-orders/',
+    '/status',
+    '/compliance'
+  ])assert.ok(deskScript.includes(route),'Private PO desk must connect '+route);
+  assert.ok(deskScript.includes("['awarded','purchased'].includes(row.status)"),
+    'PO creation must stay gated until a sourcing request is awarded or purchased');
+  assert.ok(deskScript.includes('initializePurchaseOrderControls(card,row)'),
+    'PO controls must be connected to each sourcing request');
+  assert.doesNotMatch(deskScript,/localStorage\.setItem\(['"]adminToken/i,
+    'The admin token must not be persisted in browser storage');
+  assert.match(deskCss,/\.po-admin-card/);
+  assert.match(deskCss,/@media\(max-width:720px\)/);
+
+  assert.match(trackingHtml,/id="poPanel"/);
+  assert.match(trackingHtml,/name="referrer" content="no-referrer"/);
+  assert.ok(trackingScript.includes('/api/purchase-orders/'));
+  assert.ok(trackingScript.includes('renderPurchaseOrder'));
+});
+
 test('purchase orders remain linked to sourcing requests and expose only token-protected tracking',async()=>{
   const {db,env}=testEnvironment();
   const registered=await router.fetch(request(rfqFixture()),env);
