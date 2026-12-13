@@ -548,7 +548,7 @@ for (const stage of ["Descrever", "Avaliar", "Apresentar proposta", "Executar ou
   assert.ok(aboutText.includes(stage), "About page working method is missing: " + stage);
 }
 assert.match(aboutText, /Uma empresa identificada e contactável/, "About page registered profile is missing");
-for (const fact of ["5001578065", "24.094-23", "12 de Julho de 2023", "Viana"]) {
+for (const fact of ["5001578065", "24.094-23", "12 de julho de 2023", "Viana"]) {
   assert.ok(aboutText.includes(fact), "About page company identity is missing: " + fact);
 }
 assert.equal((aboutHtml.match(/class="about-purpose-card(?:\s|")/g) || []).length, 3, "About page must present three cards describing scope, resources and proposal terms");
