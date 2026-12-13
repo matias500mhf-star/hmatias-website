@@ -432,7 +432,8 @@ test('purchase orders remain linked to sourcing requests and expose only token-p
   assert.equal(adminPo.supplier_ref,'SUP-PRIVATE-001');
   assert.equal(adminPo.total_amount,125000.5);
   assert.equal(adminPo.three_way_match_status,'APROVADO');
-  assert.equal(adminPo.invoice_document_ref,'DOC-FAT-001');
+  assert.equal(adminPo.invoice_document_ref,'DOC-FAT-002');
+  assert.equal(adminPo.verified_by,'Segundo responsável de compras');
 
   const refreshed=await router.fetch(new Request(privatePath),env);
   const refreshedPo=(await refreshed.json()).purchase_order;
