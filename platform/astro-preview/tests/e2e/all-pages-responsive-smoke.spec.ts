@@ -83,7 +83,7 @@ for (const route of generatedRoutes) {
       const internalToolPage = internalToolRoutes.has(route) || sourceAoLegalRoutes.has(route);
       if (!internalToolPage && route !== "/en/" && !route.startsWith("/en/")) {
         // Cloudflare Workers AI is the vendor's official product name, not untranslated editorial copy.
-        const editorialBodyText = inspection.bodyText.replace(/\\bCloudflare Workers AI\\b/g, " ");
+        const editorialBodyText = inspection.bodyText.replace(/\bCloudflare Workers AI\b/g, " ");
         const forbiddenPortuguese = [
           /\bactualiza[cç][aã]o\b/i,
           /\bprojectos?\b/i,
@@ -117,7 +117,7 @@ for (const route of generatedRoutes) {
           /\bAI\b/i,
         ];
         for (const pattern of forbiddenPortuguese) {
-          if (pattern.test(inspection.bodyText)) issues.push("termo a normalizar " + pattern + " em " + viewport.name);
+          if (pattern.test(editorialBodyText)) issues.push("termo a normalizar " + pattern + " em " + viewport.name);
         }
       }
       if (route === "/") {
