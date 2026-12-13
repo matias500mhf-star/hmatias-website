@@ -218,3 +218,7 @@
 .po-tracking-link p,
 .po-truth-note{color:#526576}
 #apiEndpoint{color:#526576}
+
+/* Accessible contrast for small section labels and connection status. */
+.desk-head small,.section-toolbar small{color:#0b5b97}
+#apiStatus{color:#526576}
