@@ -31,11 +31,14 @@ test.describe("SOURCE AO Smart RFQ", () => {
     await page.locator("#rfqNext").click();
     await expect(page.locator('[data-step="1"]')).toBeVisible();
     await page.locator("#rfqLocation").fill("Viana, Luanda");
+    await page.locator("#rfqSector").selectOption("construction_infrastructure");
     await page.locator("#rfqNotes").fill("Entrega em horário laboral.");
 
     await page.locator("#rfqNext").click();
     await expect(page.locator('[data-step="2"]')).toBeVisible();
     await page.locator("#rfqName").fill("Contacto de teste");
+    await page.locator("#rfqCompany").fill("Empresa de Teste");
+    await page.locator("#rfqTaxId").fill("5000000000");
     await page.locator("#rfqChannel").selectOption("email");
     await page.locator("#rfqContact").fill("teste@example.com");
     await page.locator("#rfqConsent").check();
@@ -179,11 +182,13 @@ test.describe("SOURCE AO Smart RFQ", () => {
 
     await page.locator("#rfqNext").click();
     await page.locator("#rfqLocation").fill("Luanda");
+    await page.locator("#rfqSector").selectOption("construction_infrastructure");
     await page.locator("#rfqDate").fill(futureDeliveryDate);
 
     await page.locator("#rfqNext").click();
     await page.locator("#rfqName").fill("Contacto de teste");
     await page.locator("#rfqCompany").fill("HMATIAS Teste");
+    await page.locator("#rfqTaxId").fill("5000000000");
     await page.locator("#rfqChannel").selectOption("email");
     await page.locator("#rfqContact").fill("teste@example.com");
     await page.locator("#rfqConsent").check();
