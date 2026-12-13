@@ -626,7 +626,7 @@ test.describe("HMATIAS company and platform pages", () => {
         productName: /Diamond cutting, drilling and grinding tools/,
         diamondPdf: "/catalogos/hmatias-diamond-tools-2026.pdf",
         diamondLabel: "Diamond tools",
-        categoryLabels: ["Diamond tools", "Pipes and metal profiles", "Profiled roofing sheets", "Metal profiles and logistics", "Personal protective equipment (PPE) and workwear", "Air conditioning and electrical components", "Industrial supply"],
+        categoryLabels: ["Diamond tools", "Pipes and metal profiles", "Profiled metal roofing sheets", "Metal profiles and logistics", "Personal protective equipment (PPE) and workwear", "Air conditioning and electrical components", "Industrial supply"],
         ppeLabel: /PPE and workwear/,
         specialistRoute: "/en/ppe-workwear/",
       },
@@ -645,7 +645,7 @@ test.describe("HMATIAS company and platform pages", () => {
       const productQuote = diamondProduct.getByRole("link", { name: /Pedir cotação|Request a quote/ });
       await expect(productQuote).toHaveAttribute("href", /smart-rfq\/\?from=supply&item=item-diamond-tools/);
       await expect(page.locator(".supply-category-tile")).toHaveCount(7);
-      const roofingTile = page.locator(".supply-category-tile").filter({ hasText: item.route === "/supply/" ? "Chapas metálicas perfiladas para cobertura" : "Profiled roofing sheets" });
+      const roofingTile = page.locator(".supply-category-tile").filter({ hasText: item.route === "/supply/" ? "Chapas metálicas perfiladas para cobertura" : "Profiled metal roofing sheets" });
       expect(await roofingTile.getAttribute("href")).toContain("smart-rfq/?from=supply&category=construction&request=");
       for (const label of item.categoryLabels) {
         await expect(page.locator(".supply-category-tile").filter({ hasText: label })).toBeVisible();
