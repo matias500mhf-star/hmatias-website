@@ -83,7 +83,8 @@ const featuredProducts = featuredIds.map((id) => publicCatalogueItems.find((item
 const initialProducts = featuredProducts.slice(0, 6);
 const searchIndex = publicCatalogueItems.map((item) => ({
   id: item.id, name: item.name, name_pt: item.name_pt || item.name, category: item.category,
-  subcategory: item.subcategory, specification: specificationEn[item.id] || item.specification, aliases: item.aliases || [], keywords: item.keywords || [],
+  subcategory: item.subcategory, specification: specificationEn[item.id] || item.specification, aliases: item.aliases || [],
+  keywords: [...(item.keywords || []), ...(item.category === "industrial-supply" ? ["industrial supply", "industrial supplies", "fornecimento industrial"] : [])],
   ...(productVisuals[item.id] || {})
 }));
 const categoryNames = Object.fromEntries(categories.map((category) => [category.id, category.name_en]));
@@ -159,7 +160,7 @@ const whatsappSupply = company.whatsappUri + "?text=" + encodeURIComponent("Hell
         </a>
         <a class="supply-category-tile supply-category-tile-photo" href={familyQuoteUrl("construction", "Profiled metal roofing sheets for roofing application")}>
           <Picture src={sheetsPhoto} alt="Profiled metal sheets stacked for roofing applications" widths={[480,720,960,1120]} sizes="(max-width:700px) 100vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={90} loading="lazy" decoding="async"/>
-          <span class="supply-tile-label"><b>Profiled roofing sheets</b><small>Profile · thickness · coating · length</small><small>Prepare a technical RFQ</small></span>
+          <span class="supply-tile-label"><b>Profiled metal roofing sheets</b><small>Profile · thickness · coating · length</small><small>Prepare a technical RFQ</small></span>
           <span class="supply-tile-arrow">↗</span>
         </a>
               <a class="supply-category-tile supply-category-tile-photo" href="#catalogue" data-supply-search="metal structure profiles">
