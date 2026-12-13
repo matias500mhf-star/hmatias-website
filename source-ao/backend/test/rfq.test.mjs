@@ -9,7 +9,6 @@ import {createSourcingRequest,getSourcingRequest,listSourcingRequests,updateSour
 import core from '../src/index.js';
 import router from '../src/router.js';
 import {runMaintenance} from '../src/maintenance.js';
-import {createPurchaseOrder,listPurchaseOrders,updatePurchaseOrder,updatePurchaseOrderCompliance,getPublicPurchaseOrder} from '../src/purchase-orders.js';
 
 // A real SQLite database exercises migrations, bindings, deduplication and retention.
 export function testEnvironment(){
