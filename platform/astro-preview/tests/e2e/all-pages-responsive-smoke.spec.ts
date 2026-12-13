@@ -82,6 +82,8 @@ for (const route of generatedRoutes) {
       const sourceAoLegalRoutes = new Set(["/source-ao/privacy.html", "/source-ao/terms.html"]);
       const internalToolPage = internalToolRoutes.has(route) || sourceAoLegalRoutes.has(route);
       if (!internalToolPage && route !== "/en/" && !route.startsWith("/en/")) {
+        // Cloudflare Workers AI is the vendor's official product name, not untranslated editorial copy.
+        const editorialBodyText = inspection.bodyText.replace(/\\bCloudflare Workers AI\\b/g, " ");
         const forbiddenPortuguese = [
           /\bactualiza[cç][aã]o\b/i,
           /\bprojectos?\b/i,
