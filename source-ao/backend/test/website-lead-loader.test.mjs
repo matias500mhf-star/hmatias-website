@@ -81,7 +81,7 @@ test('a late intake capability response preserves an already-prepared manual req
   const requests=[];
   const document={readyState:'complete',documentElement:{lang:'pt-AO',dataset:{}},
     getElementById:id=>id==='contactForm'?form:null};
-  vm.runInNewContext(intake,{document,window:{turnstile:{}},AbortSignal,
+  vm.runInNewContext(intake,{document,window:{turnstile:{}},location:{hostname:'comercialhmatiasps.com',protocol:'https:',href:'https://comercialhmatiasps.com/'},AbortSignal,
     fetch:async url=>{requests.push(url);return {ok:true,json:async()=>({enabled:true,turnstileSiteKey:'test-site-key'})};}});
   await settle();
   assert.equal(button.textContent,'Preparar pedido');
