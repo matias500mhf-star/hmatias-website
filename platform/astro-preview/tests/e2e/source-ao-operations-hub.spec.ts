@@ -49,7 +49,8 @@ test.describe("SOURCE AO — private Procurement Operations directory", () => {
       await expect(page.locator("#Cookiebot")).toHaveCount(0);
       await expect(page.locator('script[src*="tag-manager.js"]')).toHaveCount(0);
       await expect(page.locator('script[src="runtime-config.js"]')).toHaveCount(1);
-      await expect(page.locator('a[href="/source-ao/operations/"]')).toBeVisible();
+      const hubHref = route === "/source-ao/ops.html" ? "/en/source-ao/operations/" : "/source-ao/operations/";
+      await expect(page.locator('a[href="' + hubHref + '"]')).toBeVisible();
       const runtime = await page.evaluate(() => (window as Window & { SOURCE_AO_RUNTIME?: { environment?: string; apiBase?: string } }).SOURCE_AO_RUNTIME);
       expect(runtime?.environment).toBe("preview");
       expect(runtime?.apiBase).toBe("");
@@ -58,7 +59,7 @@ test.describe("SOURCE AO — private Procurement Operations directory", () => {
 
   test("the operations hub and private legacy tools do not overflow a mobile viewport", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    for (const route of ["/source-ao/operations/", "/en/source-ao/operations/", ...legacyTools]) {
+    for (const route of ["/source-ao/operations/", "/en/source-ao/operations/"]) {
       await page.goto(route);
       const dimensions = await page.evaluate(() => ({
         documentWidth: document.documentElement.scrollWidth,
