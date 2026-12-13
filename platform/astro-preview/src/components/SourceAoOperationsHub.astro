@@ -97,6 +97,7 @@ const oppositeHref = english ? "/source-ao/operations/" : "/en/source-ao/operati
     <a href={homeHref}>SOURCE AO <span>· HMATIAS</span></a>
     <div>
       <span>{english ? "PRIVATE OPERATIONS DIRECTORY" : "DIRETÓRIO DE OPERAÇÕES INTERNAS"}</span>
+      <a class="hub-admin-access" href="https://admin.comercialhmatiasps.com/" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer">{english ? "Admin access ↗" : "Área administrativa ↗"}</a>
       <a class="hub-language" href={oppositeHref} aria-label={english ? "PT — Switch to Portuguese" : "EN — Mudar para inglês"}>{english ? "PT" : "EN"}</a>
     </div>
   </div>
@@ -165,6 +166,8 @@ const oppositeHref = english ? "/source-ao/operations/" : "/en/source-ao/operati
   .hub-topbar>a span{color:#9db8ca;font-weight:500}
   .hub-topbar>div{display:flex;align-items:center;gap:18px;color:#aac1d1;font-size:9px;font-weight:750;letter-spacing:.12em}
   .hub-language{display:grid;place-items:center;min-width:36px;height:34px;border:1px solid #496175;color:#fff;text-decoration:none}
+  .hub-admin-access{display:inline-flex;align-items:center;min-height:34px;padding:0 12px;border:1px solid #496175;color:#fff;text-decoration:none;font-size:9px;font-weight:750;letter-spacing:.06em;white-space:nowrap}
+  .hub-admin-access:hover,.hub-admin-access:focus-visible{background:#173b59;border-color:#9db8ca}
   .hub-main{width:min(1160px,calc(100% - 40px));margin:0 auto;padding:68px 0 76px}
   .hub-intro{max-width:850px;padding-bottom:42px}
   .hub-eyebrow{margin:0 0 13px;color:#1265a5;font-size:9px;font-weight:800;letter-spacing:.16em}
