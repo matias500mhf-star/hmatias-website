@@ -104,10 +104,26 @@ for (const filePath of htmlFiles) {
   const language = html.match(/<html\b[^>]*\blang=["']([^"']+)["']/i)?.[1] || "";
   const corpus = extractEditorialText(html);
   const relativePagePath = filePath.slice(outputRoot.length + 1).replaceAll("\\", "/");
-  // Astro emits these exact legacy aliases as redirect documents. Their URL
-  // still contains the retired product name; that is not active page copy.
-  const isRetiredProductRedirect = new Set(["karta/index.html", "en/karta/index.html"]).has(relativePagePath);
-  if (/\bKARTA\b/i.test(corpus) && !isRetiredProductRedirect) {
+  // These two paths are the only approved legacy KARTA compatibility aliases.
+  // They may retain the old URL label only while noindex and canonical to SOURCE AO.
+  const retiredRedirectTargets = new Map([
+    ["karta/index.html", "/source-ao/"],
+    ["en/karta/index.html", "/en/source-ao/"],
+  ]);
+  const retiredRedirectTarget = retiredRedirectTargets.get(relativePagePath);
+  if (retiredRedirectTarget) {
+    const robotsContent = html.match(/<meta\b[^>]*name=["']robots["'][^>]*content=["']([^"']+)["']/i)?.[1] ?? "";
+    const canonicalHref = html.match(/<link\b[^>]*rel=["']canonical["'][^>]*href=["']([^"']+)["']/i)?.[1];
+    let canonicalPath = "";
+    try { canonicalPath = canonicalHref ? new URL(canonicalHref).pathname : ""; } catch {}
+    if (!/\bnoindex\b/i.test(robotsContent)) {
+      findings.push({ file: relativePagePath, term: "KARTA compatibility indexability", context: "Retired KARTA compatibility pages must remain noindex." });
+    }
+    if (canonicalPath !== retiredRedirectTarget) {
+      findings.push({ file: relativePagePath, term: "KARTA compatibility canonical", context: "Retired KARTA compatibility pages must canonicalise to " + retiredRedirectTarget });
+    }
+  }
+  if (/\bKARTA\b/i.test(corpus) && !retiredRedirectTarget) {
     findings.push({ file: relativePagePath, term: "retired KARTA product", context: "KARTA must not appear in current institutional pages." });
   }
   if (!language.toLowerCase().startsWith("pt")) continue;
