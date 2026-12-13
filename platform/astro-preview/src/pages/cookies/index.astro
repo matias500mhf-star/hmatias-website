@@ -1,4 +1,8 @@
 ---
+const cookieConfigurationActive = import.meta.env.PUBLIC_ANALYTICS_ENABLED === "true"
+  && import.meta.env.PUBLIC_INDEXING_ENABLED === "true"
+  && Astro.site?.protocol === "https:"
+  && Astro.site?.hostname === "comercialhmatiasps.com";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
@@ -26,6 +30,7 @@ import SiteFooter from "../../components/SiteFooter.astro";
       <p>O visitante pode recusar categorias opcionais ou alterar as escolhas no mecanismo de gestão de consentimento do website oficial. A retirada do consentimento não afeta a licitude do tratamento efetuado antes dessa retirada.</p>
       <h2>7. Relação com a Política de Privacidade</h2>
       <p>Esta política complementa a <a href="/privacidade/">Política de Privacidade</a>, onde se encontram informações sobre os dados tratados, as finalidades, os canais de contacto e as práticas de conservação.</p>
+      {!cookieConfigurationActive && <p><strong>Nota sobre esta versão de avaliação:</strong> neste ambiente, o Cookiebot, o Google Tag Manager, o Google Analytics 4 e o Microsoft Clarity não são carregados. Esta página descreve a configuração do website oficial; a publicação só deve ocorrer depois de a integração e o consentimento serem validados no ambiente de produção.</p>}
       <a class="legal-back" href="/">← Voltar à HMATIAS</a>
     </article>
   </main>
