@@ -1097,8 +1097,8 @@ for (const pagePath of generatedPages) {
       for (const href of ["/source-ao/requests.html", "/source-ao/ops.html", "/source-ao/review.html", "/source-ao/supplier-discovery.html", "/source-ao/website-leads.html"]) {
         assert.ok(pageHtml.includes('href="' + href + '"'), "Private operations hub is missing module link " + href + ": " + relativePagePath);
       }
-      assert.match(pageHtml, /This directory does not grant access|Este directório não concede acesso/, "Operations hub must clarify that it does not grant access: " + relativePagePath);
-      assert.match(pageHtml, /noindex directive reduces search exposure|directiva noindex reduz a exposição/, "Operations hub must explain that noindex is not access control: " + relativePagePath);
+      assert.match(pageHtml, /This directory does not grant access|Este diretório não concede acesso/, "Operations hub must clarify that it does not grant access: " + relativePagePath);
+      assert.match(pageHtml, /noindex directive reduces search exposure|diretiva noindex reduz a exposição/, "Operations hub must explain that noindex is not access control: " + relativePagePath);
       assert.match(pageHtml, /noindex, nofollow, noarchive/, "Operations hub must remain noindex: " + relativePagePath);
       assert.match(pageHtml, /no-referrer/, "Operations hub must suppress referrer data: " + relativePagePath);
     }
