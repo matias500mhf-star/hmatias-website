@@ -1036,6 +1036,21 @@ for (const pagePath of generatedPages) {
     );
     continue;
   }
+  const privateOperationsPagePaths = new Set([
+    "source-ao/ops.html",
+    "source-ao/requests.html",
+    "source-ao/review.html",
+    "source-ao/supplier-discovery.html",
+    "source-ao/website-leads.html",
+    "source-ao/confirm.html",
+    "source-ao/track.html",
+  ]);
+  if (privateOperationsPagePaths.has(relativePagePath)) {
+    // These private legacy interfaces are validated separately for noindex,
+    // no-referrer and environment-safe runtime configuration. They are not
+    // public SEO pages and must not be forced to expose social metadata.
+    continue;
+  }
   const isEnglishPage = relativePagePath.startsWith("en/");
   const imageTags = [...pageHtml.matchAll(/<img\b[^>]*>/g)].map((match) => match[0]);
   for (const imageTag of imageTags) {
