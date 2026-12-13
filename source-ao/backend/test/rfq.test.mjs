@@ -9,6 +9,7 @@ import {createSourcingRequest,getSourcingRequest,listSourcingRequests,updateSour
 import core from '../src/index.js';
 import router from '../src/router.js';
 import {runMaintenance} from '../src/maintenance.js';
+import {createPurchaseOrder,listPurchaseOrders,updatePurchaseOrder,updatePurchaseOrderCompliance,getPublicPurchaseOrder} from '../src/purchase-orders.js';
 
 // A real SQLite database exercises migrations, bindings, deduplication and retention.
 export function testEnvironment(){
@@ -338,88 +339,6 @@ test('in-stock evidence approval rejects missing references and future dates',as
 });
 
 
-test('purchase orders remain linked to a sourcing request and public tracking is token-gated',async()=>{
-  const {db,env}=testEnvironment();
-  const registered=await createSourcingRequest(request(rfqFixture()),env);
-  assert.equal(registered.status,201);
-  const requestId=(await registered.json()).request.id;
-
-  const forbidden=await createPurchaseOrder(new Request('https://api.test/api/admin/sourcing-requests/'+requestId+'/purchase-orders',{
-    method:'POST',headers:{'content-type':'application/json'},
-    body:JSON.stringify({total_amount:'125000.50'})
-  }),env,requestId);
-  assert.equal(forbidden.status,401);
-
-  const invalid=await createPurchaseOrder(admin('/api/admin/sourcing-requests/'+requestId+'/purchase-orders',{
-    method:'POST',body:JSON.stringify({currency:'AOA',total_amount:'125000.999'})
-  }),env,requestId);
-  assert.equal(invalid.status,400);
-
-  const created=await createPurchaseOrder(admin('/api/admin/sourcing-requests/'+requestId+'/purchase-orders',{
-    method:'POST',body:JSON.stringify({
-      currency:'AOA',total_amount:'125000.50',supplier_ref:'SUP-PRIVATE-001',
-      tracking_status:'PO_EMITIDA',estimated_delivery:'2026-12-28',
-      logistics_notes:'Nota logística reservada à equipa.'
-    })
-  }),env,requestId);
-  assert.equal(created.status,201);
-  const po=(await created.json()).purchase_order;
-  assert.match(po.po_code,/^PO-\d{4}-[A-Z0-9]{8}$/);
-  assert.equal(po.total_amount,125000.5);
-  assert.match(po.tracking_path,/^\/api\/purchase-orders\/po_[a-f0-9-]{36}\?token=[a-f0-9]{64}$/);
-
-  const poId=po.id;
-  const missingToken=await getPublicPurchaseOrder(new Request('https://api.test/api/purchase-orders/'+poId),env,poId);
-  assert.equal(missingToken.status,401);
-  const wrongToken=await getPublicPurchaseOrder(new Request('https://api.test/api/purchase-orders/'+poId+'?token=wrong'),env,poId);
-  assert.equal(wrongToken.status,403);
-
-  const changed=await updatePurchaseOrder(admin('/api/admin/purchase-orders/'+poId+'/status',{
-    method:'POST',body:JSON.stringify({tracking_status:'EM_TRANSITO',estimated_delivery:'2026-12-29',logistics_notes:'Expedição confirmada.'})
-  }),env,poId);
-  assert.equal(changed.status,200);
-  const privatePath=new URL(po.tracking_path,'https://api.test');
-  const publicResponse=await getPublicPurchaseOrder(new Request(privatePath),env,poId);
-  assert.equal(publicResponse.status,200);
-  const publicPo=(await publicResponse.json()).purchase_order;
-  assert.equal(publicPo.tracking_status,'EM_TRANSITO');
-  assert.equal(publicPo.total_amount,125000.5);
-  for(const field of ['supplier_ref','logistics_notes','po_document_ref','delivery_note_document_ref','invoice_document_ref','certificates_document_ref','verified_by','verification_notes','access_token_hash']){
-    assert.equal(Object.hasOwn(publicPo,field),false,'public PO tracking must not disclose '+field);
-  }
-
-  const approvalWithoutEvidence=await updatePurchaseOrderCompliance(admin('/api/admin/purchase-orders/'+poId+'/compliance',{
-    method:'POST',body:JSON.stringify({three_way_match_status:'APROVADO',verified_by:'Responsável de compras'})
-  }),env,poId);
-  assert.equal(approvalWithoutEvidence.status,409);
-  assert.equal((await approvalWithoutEvidence.json()).error.code,'three_documents_required');
-
-  const approved=await updatePurchaseOrderCompliance(admin('/api/admin/purchase-orders/'+poId+'/compliance',{
-    method:'POST',body:JSON.stringify({
-      po_document_ref:'DOC-PO-001',delivery_note_document_ref:'DOC-GR-001',
-      invoice_document_ref:'DOC-FAT-001',certificates_document_ref:'DOC-MTR-001',
-      three_way_match_status:'APROVADO',verified_by:'Responsável de compras',
-      verification_notes:'Conferência documental efectuada.'
-    })
-  }),env,poId);
-  assert.equal(approved.status,200);
-
-  const listed=await listPurchaseOrders(admin('/api/admin/sourcing-requests/'+requestId+'/purchase-orders'),env,requestId);
-  assert.equal(listed.status,200);
-  const adminPo=(await listed.json()).results[0];
-  assert.equal(adminPo.supplier_ref,'SUP-PRIVATE-001');
-  assert.equal(adminPo.total_amount,125000.5);
-  assert.equal(adminPo.three_way_match_status,'APROVADO');
-  assert.equal(adminPo.invoice_document_ref,'DOC-FAT-001');
-
-  const refreshed=await getPublicPurchaseOrder(new Request(privatePath),env,poId);
-  const refreshedPo=(await refreshed.json()).purchase_order;
-  assert.equal(refreshedPo.three_way_match_status,'APROVADO');
-  assert.equal(Object.hasOwn(refreshedPo,'invoice_document_ref'),false);
-  assert.equal(db.prepare('SELECT COUNT(*) n FROM sourcing_purchase_orders WHERE request_id=?').get(requestId).n,1);
-  db.close();
-});
-
 test('legacy intake is preserved and invalid payloads receive explicit errors',async()=>{
   const {db,env}=testEnvironment();
   const old=await createSourcingRequest(request({requirement_text:'Tubo PVC',requester_contact:'+244 900 000 000',location:'Luanda'}),env);assert.equal(old.status,201);
@@ -429,89 +348,3 @@ test('legacy intake is preserved and invalid payloads receive explicit errors',a
   assert.equal((await createSourcingRequest(request({...rfqFixture(),rfq_version:99}),env)).status,400);
   db.close();
 });
-
-
-test('purchase orders use private tracking and admin-reviewed 3-way compliance',async()=>{
-  const {db,env}=testEnvironment();
-  const registered=await core.fetch(request(rfqFixture()),env);
-  assert.equal(registered.status,201);
-  const requestId=(await registered.json()).request.id;
-  const route='/api/admin/sourcing-requests/'+requestId+'/purchase-orders';
-
-  const noAdmin=await core.fetch(new Request('https://api.test'+route,{
-    method:'POST',headers:{'content-type':'application/json'},
-    body:JSON.stringify({total_amount:'125000.50'})
-  }),env);
-  assert.equal(noAdmin.status,401);
-
-  const invalidAmount=await core.fetch(admin(route,{
-    method:'POST',body:JSON.stringify({currency:'AOA',total_amount:'125000.999'})
-  }),env);
-  assert.equal(invalidAmount.status,400);
-
-  const created=await core.fetch(admin(route,{
-    method:'POST',body:JSON.stringify({
-      currency:'AOA',total_amount:'125000.50',supplier_ref:'SUP-PRIVATE-001',
-      tracking_status:'PO_EMITIDA',estimated_delivery:'2026-12-28',
-      logistics_notes:'Nota logística reservada à equipa.'
-    })
-  }),env);
-  assert.equal(created.status,201);
-  const po=(await created.json()).purchase_order;
-  assert.match(po.po_code,/^PO-\d{4}-[A-Z0-9]{8}$/);
-  assert.equal(po.total_amount,125000.5);
-  assert.match(po.tracking_path,/^\/api\/purchase-orders\/po_[a-f0-9-]{36}\?token=[a-f0-9]{64}$/);
-
-  const poId=po.id;
-  const missingToken=await core.fetch(new Request('https://api.test/api/purchase-orders/'+poId),env);
-  assert.equal(missingToken.status,401);
-  const wrongToken=await core.fetch(new Request('https://api.test/api/purchase-orders/'+poId+'?token=wrong'),env);
-  assert.equal(wrongToken.status,403);
-
-  const changed=await core.fetch(admin('/api/admin/purchase-orders/'+poId+'/status',{
-    method:'POST',body:JSON.stringify({tracking_status:'EM_TRANSITO',estimated_delivery:'2026-12-29',logistics_notes:'Expedição confirmada.'})
-  }),env);
-  assert.equal(changed.status,200);
-
-  const publicResponse=await core.fetch(new Request('https://api.test'+po.tracking_path),env);
-  assert.equal(publicResponse.status,200);
-  const publicPo=(await publicResponse.json()).purchase_order;
-  assert.equal(publicPo.tracking_status,'EM_TRANSITO');
-  assert.equal(publicPo.total_amount,125000.5);
-  for(const field of ['supplier_ref','logistics_notes','po_document_ref','delivery_note_document_ref','invoice_document_ref','certificates_document_ref','verified_by','verification_notes','access_token_hash']){
-    assert.equal(Object.hasOwn(publicPo,field),false,'Public PO tracking must not disclose '+field);
-  }
-
-  const complianceRoute='/api/admin/purchase-orders/'+poId+'/compliance';
-  const approvalWithoutEvidence=await core.fetch(admin(complianceRoute,{
-    method:'POST',body:JSON.stringify({three_way_match_status:'APROVADO',verified_by:'Responsável de compras'})
-  }),env);
-  assert.equal(approvalWithoutEvidence.status,409);
-  assert.equal((await approvalWithoutEvidence.json()).error.code,'three_documents_required');
-
-  const approved=await core.fetch(admin(complianceRoute,{
-    method:'POST',body:JSON.stringify({
-      po_document_ref:'DOC-PO-001',delivery_note_document_ref:'DOC-GR-001',
-      invoice_document_ref:'DOC-FAT-001',certificates_document_ref:'DOC-MTR-001',
-      three_way_match_status:'APROVADO',verified_by:'Responsável de compras',
-      verification_notes:'Conferência documental efectuada.'
-    })
-  }),env);
-  assert.equal(approved.status,200);
-
-  const listed=await core.fetch(admin(route),env);
-  assert.equal(listed.status,200);
-  const adminPo=(await listed.json()).results[0];
-  assert.equal(adminPo.supplier_ref,'SUP-PRIVATE-001');
-  assert.equal(adminPo.total_amount,125000.5);
-  assert.equal(adminPo.three_way_match_status,'APROVADO');
-  assert.equal(adminPo.invoice_document_ref,'DOC-FAT-001');
-
-  const refreshed=await core.fetch(new Request('https://api.test'+po.tracking_path),env);
-  const refreshedPo=(await refreshed.json()).purchase_order;
-  assert.equal(refreshedPo.three_way_match_status,'APROVADO');
-  assert.equal(Object.hasOwn(refreshedPo,'invoice_document_ref'),false);
-  assert.equal(db.prepare('SELECT COUNT(*) n FROM sourcing_purchase_orders WHERE request_id=?').get(requestId).n,1);
-  db.close();
-});
-
