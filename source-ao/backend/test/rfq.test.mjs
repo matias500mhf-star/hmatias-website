@@ -371,7 +371,7 @@ test('purchase orders remain linked to sourcing requests and expose only token-p
   }),env);
   assert.equal(created.status,201);
   const po=(await created.json()).purchase_order;
-  assert.match(po.po_code,/^PO-\d{4}-[A-Z0-9]{8}$/);
+  assert.match(po.po_code,/^PO-\d{4}-[A-Z0-9]{12}$/);
   assert.equal(po.total_amount,125000.5);
   assert.match(po.tracking_path,/^\/api\/purchase-orders\/po_[a-f0-9-]{36}\?token=[a-f0-9]{64}$/);
   assert.match(po.tracking_page_path,/^\/source-ao\/track\.html#po=po_[a-f0-9-]{36}&token=[a-f0-9]{64}$/);
