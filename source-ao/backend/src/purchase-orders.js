@@ -178,20 +178,23 @@ export async function updatePurchaseOrderCompliance(request,env,poId){
   if(!data||typeof data!=='object'||Array.isArray(data))return fail(env,400,'invalid_request','Invalid compliance update.');
   const exists=await env.SOURCE_AO_DB.prepare('SELECT id FROM sourcing_purchase_orders WHERE id=?').bind(poId).first();
   if(!exists)return fail(env,404,'purchase_order_not_found','Purchase order does not exist.');
+  const existing=await env.SOURCE_AO_DB.prepare(
+    'SELECT * FROM sourcing_purchase_order_compliance WHERE purchase_order_id=?'
+  ).bind(poId).first();
   const fields={};
   for(const name of ['po_document_ref','delivery_note_document_ref','invoice_document_ref','certificates_document_ref']){
-    fields[name]=documentRef(data[name]);
+    fields[name]=documentRef(data[name]===undefined?existing?.[name]:data[name]);
     if(!fields[name].ok)return fail(env,400,'invalid_document_reference','A document reference is invalid.');
   }
-  const status=String(data.three_way_match_status||'PENDENTE').trim().toUpperCase();
+  const status=String(data.three_way_match_status??existing?.three_way_match_status??'PENDENTE').trim().toUpperCase();
   if(!MATCH_STATUSES.has(status))return fail(env,400,'invalid_match_status','Unsupported 3-Way Matching status.');
-  const reviewer=cleanText(data.verified_by,120,{required:status==='APROVADO'});
-  const notes=cleanText(data.verification_notes,1200,{required:status==='DIVERGENCIA'});
+  const reviewer=cleanText(data.verified_by===undefined?existing?.verified_by:data.verified_by,120,{required:status==='APROVADO'});
+  const notes=cleanText(data.verification_notes===undefined?existing?.verification_notes:data.verification_notes,1200,{required:status==='DIVERGENCIA'});
   if(!reviewer.ok||!notes.ok)return fail(env,400,'invalid_review','An approver or discrepancy note is required.');
   if(status==='APROVADO'&&['po_document_ref','delivery_note_document_ref','invoice_document_ref'].some(key=>!fields[key].value)){
     return fail(env,409,'three_documents_required','PO, delivery note and invoice references are required before approving the 3-Way Matching record.');
   }
-  const verifiedAt=status==='APROVADO'?nowIso():null;
+  const verifiedAt=status==='APROVADO'?(existing?.three_way_match_status==='APROVADO'&&existing?.verified_at?existing.verified_at:nowIso()):null;
   const updatedAt=nowIso();
   await env.SOURCE_AO_DB.prepare(`
     INSERT INTO sourcing_purchase_order_compliance(
