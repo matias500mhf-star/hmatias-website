@@ -102,8 +102,11 @@ export async function createPurchaseOrder(request,env,requestId){
   let data;
   try{data=await request.json();}catch{return fail(env,400,'invalid_json','Invalid JSON body.');}
   if(!data||typeof data!=='object'||Array.isArray(data))return fail(env,400,'invalid_request','Invalid purchase order payload.');
-  const source=await env.SOURCE_AO_DB.prepare('SELECT id FROM sourcing_requests WHERE id=?').bind(requestId).first();
+  const source=await env.SOURCE_AO_DB.prepare('SELECT id,status FROM sourcing_requests WHERE id=?').bind(requestId).first();
   if(!source)return fail(env,404,'request_not_found','Sourcing request does not exist.');
+  if(!['awarded','purchased'].includes(source.status)){
+    return fail(env,409,'request_not_awarded','A purchase order can only be created after the sourcing request has been awarded.');
+  }
 
   const currency=String(data.currency||'AOA').trim().toUpperCase();
   if(!CURRENCIES.has(currency))return fail(env,400,'invalid_currency','Unsupported purchase order currency.');
