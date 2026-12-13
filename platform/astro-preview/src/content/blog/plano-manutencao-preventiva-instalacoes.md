@@ -1,6 +1,6 @@
 ---
 title: "Como estruturar um plano de manutenção preventiva de instalações"
-description: "Um roteiro para inventariar activos, definir criticidade, calendarizar tarefas e acompanhar a manutenção de instalações empresariais."
+description: "Um roteiro para inventariar ativos, definir criticidade, calendarizar tarefas e acompanhar a manutenção de instalações empresariais."
 pubDate: 2026-11-13
 category: "Gestão operacional"
 author: "Equipa Editorial HMATIAS"
@@ -14,13 +14,13 @@ language: "pt-AO"
 draft: false
 ---
 
-A manutenção preventiva começa com informação organizada sobre os activos e as condições de utilização. Sem inventário, histórico e responsáveis, o calendário transforma-se numa lista de tarefas que pode não refletir o risco real da instalação.
+A manutenção preventiva começa com informação organizada sobre os ativos e as condições de utilização. Sem inventário, histórico e responsáveis, o calendário transforma-se numa lista de tarefas que pode não refletir o risco real da instalação.
 
 Um plano útil liga cada activo a uma rotina, a uma evidência de execução e a uma regra de escalonamento quando é detectada uma anomalia.
 
-## 1. Construa o inventário dos activos
+## 1. Construa o inventário dos ativos
 
-Registe identificação, localização, fabricante, modelo, número de série quando disponível, data de instalação, documentação técnica e responsável interno. Inclua sistemas eléctricos, climatização, bombagem, proteção contra incêndio, cobertura, drenagem e outros equipamentos relevantes para a operação.
+Registe identificação, localização, fabricante, modelo, número de série quando disponível, data de instalação, documentação técnica e responsável interno. Inclua sistemas elétricos, climatização, bombagem, proteção contra incêndio, cobertura, drenagem e outros equipamentos relevantes para a operação.
 
 Não atribua uma idade ou condição técnica sem evidência. Quando um dado é desconhecido, assinale-o para levantamento.
 
@@ -28,7 +28,7 @@ Não atribua uma idade ou condição técnica sem evidência. Quando um dado é 
 
 Avalie o impacto de uma falha na segurança, continuidade da atividade, conformidade, custo de reparação e disponibilidade de peças. A classificação deve refletir o uso real da instalação e não apenas o valor de aquisição do equipamento.
 
-Activos críticos podem exigir verificações mais frequentes, redundância, peças de reserva ou um procedimento de resposta específico.
+Ativos críticos podem exigir verificações mais frequentes, redundância, peças de reserva ou um procedimento de resposta específico.
 
 ## 3. Defina tarefas e periodicidade
 
