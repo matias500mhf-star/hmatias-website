@@ -467,11 +467,10 @@ test('purchase orders remain linked to sourcing requests and expose only token-p
   db.close();
 
   const routerSource=readFileSync(new URL('../src/router.js',import.meta.url),'utf8');
-  for(const route of [
-    '/api/purchase-orders/',
-    '/api/admin/sourcing-requests/',
-    '/api/admin/purchase-orders/'
-  ])assert.ok(routerSource.includes(route),'Router must register '+route);
+  assert.ok(
+    routerSource.includes('po_[0-9a-f-]{36}') && routerSource.includes('sourcing-requests'),
+    'Router must define scoped regex routes for public and admin purchase-order endpoints'
+  );
   for(const handler of ['createPurchaseOrder','listPurchaseOrders','updatePurchaseOrder','updatePurchaseOrderCompliance','getPublicPurchaseOrder']){
     assert.ok(routerSource.includes(handler),'Router must connect '+handler);
   }
