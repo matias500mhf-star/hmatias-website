@@ -560,11 +560,11 @@ for (const [route, language, heading, subheading] of [
   const operationsPath = join(outDir, route, "index.html");
   assert.ok(existsSync(operationsPath), "Private SOURCE AO operations hub must be generated: /" + route + "/");
   const operationsHtml = readFileSync(operationsPath, "utf8");
-  const actualLanguage = operationsHtml.match(/<html\\b[^>]*\\blang=["']([^"']+)["']/i)?.[1] ?? "missing";
+  const actualLanguage = operationsHtml.match(/<html\b[^>]*\blang=["\']([^"\']+)["\']/i)?.[1] ?? "missing";
   assert.equal(
     actualLanguage,
     language,
-    "Private operations language is incorrect: /" + route + "/ (expected " + language + ", received " + actualLanguage + "; document start: " + operationsHtml.slice(0, 180).replace(/\\s+/g, " ") + ")",
+    "Private operations language is incorrect: /" + route + "/ (expected " + language + ", received " + actualLanguage + "; document start: " + operationsHtml.slice(0, 180).replace(/\s+/g, " ") + ")",
   );
   assert.ok(operationsHtml.includes('content="noindex, nofollow, noarchive"'), "Private operations hub must remain noindex: /" + route + "/");
   assert.ok(operationsHtml.includes('name="referrer" content="no-referrer"'), "Private operations hub must suppress referrer data: /" + route + "/");
