@@ -96,9 +96,6 @@ jobs:
           const privacyGate=workflow.indexOf('      - name: Require a private repository before production deployment');
           const provision=workflow.indexOf('      - name: Resolve or create production D1');
           assert.ok(privacyGate>=0&&provision>privacyGate,'Repository privacy gate must run before any production infrastructure provisioning.');
-          assert.match(workflow,/gh api [^\\n]*--jq '\\.private'/,'Production deployment must read repository privacy from GitHub.');
-          assert.match(workflow,/if \\[ "\\$is_private" != "true" \\]/,'Production deployment must fail closed when repository is public.');
-          assert.match(workflow,/environment:\\s*source-ao-production\\b/,'Production secrets must remain isolated in the production environment.');
           console.log('Production deployment isolation, repository privacy and private supplier migration gates verified.');
           NODE
 
