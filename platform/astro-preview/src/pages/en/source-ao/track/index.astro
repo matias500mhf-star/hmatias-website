@@ -3,7 +3,6 @@ import BaseLayout from "../../../../layouts/BaseLayout.astro";
 import SourceAoTracking from "../../../../components/SourceAoTracking.astro";
 import { resolveSourceAoRuntime } from "../../../../data/site";
 
-const isProductionBuild = isPublicProductionBuild(Astro.site?.hostname);
 const sourceAoRuntime = resolveSourceAoRuntime(
   String(import.meta.env.PUBLIC_SOURCE_AO_API_BASE ?? ""),
   Astro.site?.hostname,
