@@ -1,23 +1,13 @@
 ---
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
 import SourceAoTracking from "../../../../components/SourceAoTracking.astro";
-import { isPublicProductionBuild } from "../../../../data/site";
+import { resolveSourceAoRuntime } from "../../../../data/site";
 
 const isProductionBuild = isPublicProductionBuild(Astro.site?.hostname);
-const candidateApiBase = String(import.meta.env.PUBLIC_SOURCE_AO_API_BASE ?? "").trim();
-let sourceAoApiBase = "";
-try {
-  const parsed = new URL(candidateApiBase);
-  const isStagingApi = parsed.hostname.toLowerCase().includes("staging");
-  if (parsed.protocol === "https:" && (isProductionBuild ? !isStagingApi : isStagingApi)) {
-    sourceAoApiBase = parsed.origin;
-  }
-} catch {
-  sourceAoApiBase = "";
-}
-if (isProductionBuild && !sourceAoApiBase) {
-  throw new Error("Production SOURCE AO tracking requires a valid HTTPS production API base. Set PUBLIC_SOURCE_AO_API_BASE before building.");
-}
+const sourceAoRuntime = resolveSourceAoRuntime(
+  String(import.meta.env.PUBLIC_SOURCE_AO_API_BASE ?? ""),
+  Astro.site?.hostname,
+);
 ---
 <BaseLayout
   title="Private Request Tracking · SOURCE AO"
@@ -25,5 +15,5 @@ if (isProductionBuild && !sourceAoApiBase) {
   lang="en"
   noindex
 >
-  <SourceAoTracking apiBase={sourceAoApiBase} lang="en" environment={isProductionBuild ? "production" : "preview"} />
+  <SourceAoTracking apiBase={sourceAoRuntime.apiBase} lang="en" environment={sourceAoRuntime.environment} />
 </BaseLayout>
