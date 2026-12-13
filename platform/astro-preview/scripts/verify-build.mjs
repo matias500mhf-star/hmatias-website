@@ -631,7 +631,8 @@ assert.match(englishPrivacyHtml, /encrypted private profile/i, "English privacy 
 const worksCataloguePath = join(outDir, "catalogo-obras", "index.html");
 assert.ok(existsSync(worksCataloguePath), "Works catalogue page must be generated");
 const worksCatalogueHtml = readFileSync(worksCataloguePath, "utf8");
-assert.match(worksCatalogueHtml, /Registo de obras e fornecimentos documentados\./, "Works catalogue heading must match the reviewed Portuguese page title");
+assert.match(worksCatalogueHtml, /Registo de obras e fornecimentos/, "Works catalogue heading must match the reviewed Portuguese page title");
+assert.match(worksCatalogueHtml, /<em>documentados\.<\/em>/, "Works catalogue heading emphasis must match the reviewed Portuguese page title");
 assert.match(worksCatalogueHtml, /Fornecimento e mobilização/, "Catalogue must include supply references in its scope");
 assert.match(worksCatalogueHtml, /associação de uma imagem a uma obra, cliente ou localização só é publicada quando confirmada e autorizada/i, "Catalogue must preserve image association and disclosure controls");
 assert.match(worksCatalogueHtml, /auto de medição ou certificado técnico/, "Catalogue disclaimer must distinguish photos from technical records");
