@@ -373,6 +373,8 @@ test('purchase orders remain linked to sourcing requests and expose only token-p
   const po=(await created.json()).purchase_order;
   assert.match(po.po_code,/^PO-\d{4}-[A-Z0-9]{8}$/);
   assert.equal(po.total_amount,125000.5);
+  assert.match(po.tracking_path,/^\/api\/purchase-orders\/po_[a-f0-9-]{36}\?token=[a-f0-9]{64}$/);
+  assert.match(po.tracking_page_path,/^\/source-ao\/track\.html#po=po_[a-f0-9-]{36}&token=[a-f0-9]{64}$/);
 
   const poId=po.id;
   assert.equal((await router.fetch(new Request('https://api.test/api/purchase-orders/'+poId),env)).status,401);
@@ -473,6 +475,14 @@ test('purchase orders remain linked to sourcing requests and expose only token-p
   for(const handler of ['createPurchaseOrder','listPurchaseOrders','updatePurchaseOrder','updatePurchaseOrderCompliance','getPublicPurchaseOrder']){
     assert.ok(routerSource.includes(handler),'Router must connect '+handler);
   }
+  const trackingPage=readFileSync(new URL('../../track.html',import.meta.url),'utf8');
+  const trackingScript=readFileSync(new URL('../../track.js',import.meta.url),'utf8');
+  for(const id of ['poPanel','poPublicCode','poStatusBadge','poEstimatedDelivery','poCompliance','poTimeline']){
+    assert.ok(trackingPage.includes('id="'+id+'"'),'Private tracking page must render '+id);
+  }
+  assert.ok(trackingScript.includes('/api/purchase-orders/'),'Private tracking script must query the token-protected PO endpoint');
+  assert.ok(trackingScript.includes('renderPurchaseOrder'),'Private tracking script must render the public PO status');
+  assert.match(trackingPage,/name="referrer" content="no-referrer"/,'Private tracking page must not send its bearer token as a referrer');
 });
 
 test('legacy intake is preserved and invalid payloads receive explicit errors',async()=>{
