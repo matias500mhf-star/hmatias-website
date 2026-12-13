@@ -1,6 +1,19 @@
 // Shared public RFQ contract. No supplier identities, buying prices or margins belong here.
 export const MAX_ITEMS = 20;
 export const UNITS = ['un','caixa','rolo','par','kit','m','m²','m³','kg','L','serviço'];
+export const SECTOR_LABELS = {
+  construction_infrastructure: ['Construção Civil e Infraestruturas','Construction and infrastructure'],
+  oil_gas_energy: ['Oil & Gas e Energia','Oil & Gas and energy'],
+  industrial_mro: ['Manutenção industrial e MRO','Industrial maintenance and MRO'],
+  corporate_services: ['Logística e serviços empresariais','Logistics and corporate services']
+};
+export const INCOTERMS = ['DDP','CIF','EXW'];
+export const REQUIRED_CERTIFICATIONS = [
+  'origin_certificate',
+  'quality_mtr',
+  'msds',
+  'three_way_matching'
+];
 export const CATEGORY_LABELS = {
   construction: ['Materiais de construção e estruturas','Construction materials and structural products'],
   'hvac-electrical': ['Climatização e material elétrico','HVAC and electrical materials'],
@@ -46,6 +59,17 @@ export function validateRfq(data,catalog,now=new Date()) {
       if(!['string','number'].includes(typeof row.quantity) || !Number.isFinite(quantity) || quantity<=0 || quantity>1e9) throw new Error('invalid_quantity');
       return {catalog_item_id:product?.id||null,category,description:text(row.description,200,true),specification:text(row.specification,600),quantity,unit:choice(row.unit,UNITS)};
     });
+    const buyerType=choice(data.buyer_type,['company','individual','institution']);
+    const organisationRequired=buyerType!=='individual';
+    const company=text(data.company,160,organisationRequired);
+    const taxId=text(data.tax_id,30,organisationRequired);
+    if(taxId && !/^[A-Za-z0-9][A-Za-z0-9./-]{5,29}$/.test(taxId)) throw new Error('invalid_tax_id');
+    const sector=choice(data.sector,Object.keys(SECTOR_LABELS));
+    const incoterm=choice(data.incoterm||'DDP',INCOTERMS);
+    const requiredCertifications=data.required_certifications==null?[]:data.required_certifications;
+    if(!Array.isArray(requiredCertifications) || requiredCertifications.length>REQUIRED_CERTIFICATIONS.length ||
+      new Set(requiredCertifications).size!==requiredCertifications.length ||
+      requiredCertifications.some(value=>!REQUIRED_CERTIFICATIONS.includes(value))) throw new Error('invalid_certifications');
     const channel=choice(data.contact_channel,['whatsapp','phone','email']);
     const contact=text(data.requester_contact,180,true);
     if(!validContact(contact,channel)) throw new Error('invalid_contact');
@@ -55,8 +79,8 @@ export function validateRfq(data,catalog,now=new Date()) {
     const budget=data.budget==null || data.budget==='' ? null : Number(data.budget);
     if(budget!=null && (!['string','number'].includes(typeof data.budget) || !Number.isFinite(budget) || budget<0 || budget>1e12)) throw new Error('invalid_budget');
     return {ok:true,value:{
-      version:1,items,requester_name:text(data.requester_name,120,true),company:text(data.company,160),
-      buyer_type:choice(data.buyer_type,['company','individual','institution']),
+      version:1,items,requester_name:text(data.requester_name,120,true),company,tax_id:taxId,buyer_type:buyerType,
+      sector,incoterm,required_certifications:requiredCertifications,
       requester_contact:contact,contact_channel:channel,location:text(data.location,100,true),needed_by:neededBy||null,
       urgency:choice(data.urgency,['normal','urgent','planned']),intent:choice(data.intent,['ready','budgeting','recurring']),
       alternatives:choice(data.alternatives,['yes','no','discuss']),budget,currency:'AOA',notes:text(data.notes,1500),
