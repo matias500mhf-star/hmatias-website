@@ -108,8 +108,9 @@ export async function createPurchaseOrder(request,env,requestId){
   const notes=cleanText(data.logistics_notes,1200);
   const delivery=parseDate(data.estimated_delivery);
   if(!supplier.ok||!notes.ok||!delivery.ok)return fail(env,400,'invalid_fields','Check supplier reference, logistics notes and estimated delivery date.');
-  const status=String(data.tracking_status||'PO_EMITIDA').trim().toUpperCase();
-  if(!PO_STATUSES.has(status))return fail(env,400,'invalid_status','Unsupported purchase order status.');
+  const initialStatus=String(data.tracking_status||'PO_EMITIDA').trim().toUpperCase();
+  if(initialStatus!=='PO_EMITIDA')return fail(env,400,'invalid_initial_status','A new purchase order must start in PO_EMITIDA.');
+  const status='PO_EMITIDA';
   let poCode=data.po_code==null||data.po_code===''?publicCode():String(data.po_code).trim().toUpperCase();
   if(!/^PO-\d{4}-[A-Z0-9]{4,12}$/.test(poCode))return fail(env,400,'invalid_po_code','PO code must follow PO-YYYY-XXXX format.');
   const id=makeId(),token=makeToken(),tokenHash=await sha256Hex(token),timestamp=nowIso();
@@ -248,7 +249,7 @@ export async function getPublicPurchaseOrder(request,env,poId){
   const token=new URL(request.url).searchParams.get('token')||'';
   if(!token)return fail(env,401,'access_token_required','Private purchase order tracking token is required.');
   const row=await env.SOURCE_AO_DB.prepare(`
-    SELECT p.id,p.po_code,p.access_token_hash,p.currency,p.total_amount_minor,
+    SELECT p.id,p.po_code,p.access_token_hash,
       p.tracking_status,p.estimated_delivery,p.updated_at,
       c.three_way_match_status
     FROM sourcing_purchase_orders p
@@ -259,8 +260,7 @@ export async function getPublicPurchaseOrder(request,env,poId){
   const suppliedHash=await sha256Hex(token);
   if(!secureEqual(suppliedHash,row.access_token_hash))return fail(env,403,'invalid_access_token','Private purchase order tracking token is invalid.');
   return json(env,{ok:true,type:'PO',purchase_order:{
-    id:row.id,po_code:row.po_code,currency:row.currency,
-    total_amount:Number(row.total_amount_minor)/100,
+    id:row.id,po_code:row.po_code,
     tracking_status:row.tracking_status,estimated_delivery:row.estimated_delivery,
     three_way_match_status:row.three_way_match_status||'PENDENTE',updated_at:row.updated_at
   }});
