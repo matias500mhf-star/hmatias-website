@@ -44,7 +44,15 @@
       loadStylesheet('link[data-hmatias-premium-typography]', premiumTypographyStylesheet, 'hmatiasPremiumTypography');
     }
     loadStylesheet('link[data-hmatias-brand-lock]', brandLockStylesheet, 'hmatiasBrandLock');
-    loadStylesheet('link[data-hmatias-mobile-contact]', 'mobile-contact-layout.css?v=20261008-1', 'hmatiasMobileContact');
+    const assistantRoutes = new Set([
+      '/source-ao/', '/en/source-ao/', '/source-ao/index.html',
+      '/source-ao/opportunity-radar.html', '/source-ao/rfq.html',
+      '/source-ao/radar/', '/en/source-ao/radar/',
+      '/source-ao/smart-rfq/', '/en/source-ao/smart-rfq/'
+    ]);
+    if (assistantRoutes.has(window.location.pathname) || document.querySelector('.mobile-sticky-contact,.hmatias-assistant')) {
+      loadStylesheet('link[data-hmatias-mobile-contact]', 'mobile-contact-layout.css?v=20261008-1', 'hmatiasMobileContact');
+    }
     if (!stablePresentation) loadStylesheet('link[data-hmatias-corporate-cleanup]', corporateCleanupStylesheet, 'hmatiasCorporateCleanup');
     // This is an opt-in integration: no request, storage or browser-side CRM calls
     // until the secure Worker endpoint and Turnstile site key are explicitly configured.
@@ -91,29 +99,9 @@
   };
 
   const normalizeOfficialEmail = () => {
-    document.querySelectorAll('a[href^="mailto:"]').forEach(link => {
-      const href = (link.getAttribute('href') || '').trim();
-      const raw = href.slice(7);
-      const [address, suffix = ''] = raw.split(/(?=[?])/);
-      if (!inactiveEmails.has(address.toLowerCase())) return;
-      link.setAttribute('href', 'mailto:' + officialEmail + suffix);
-      if ((link.textContent || '').trim().toLowerCase() === address.toLowerCase()) {
-        const textNodes = document.createTreeWalker(link, NodeFilter.SHOW_TEXT);
-        while (textNodes.nextNode()) {
-          const textNode = textNodes.currentNode;
-          const visibleText = textNode.textContent.trim();
-          if (visibleText.toLowerCase() !== address.toLowerCase()) continue;
-          const leadingWhitespace = (textNode.textContent.match(/^\s*/) || [''])[0];
-          const trailingWhitespace = (textNode.textContent.match(/\s*$/) || [''])[0];
-          textNode.textContent = leadingWhitespace + officialEmail + trailingWhitespace;
-          break;
-        }
-      }
-    });
-
-    /* Earlier contact normalization can leave the same operational mailbox twice.
-       Keep one visible email per shared header/footer contact group without changing layout. */
-    document.querySelectorAll('.header-contact, footer .footer-contact, footer .footer-links, footer .footer-pro-contact, footer').forEach(group => {
+    // Remove duplicate addresses inside shared contact groups. The current
+    // institutional mailboxes are already canonical in the published markup.
+    document.querySelectorAll('.header-contact, footer').forEach(group => {
       const seen = new Set();
       group.querySelectorAll('a[href^="mailto:"]').forEach(link => {
         const address = ((link.getAttribute('href') || '').slice(7).split('?')[0] || '').trim().toLowerCase();
@@ -122,27 +110,19 @@
         else seen.add(address);
       });
     });
-
-    document.querySelectorAll('script[type="application/ld+json"]').forEach(script => {
-      let value = script.textContent || '';
-      inactiveEmails.forEach(email => {
-        value = value.replace(new RegExp(email.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), officialEmail);
-      });
-      script.textContent = value;
-    });
   };
-
   const normaliseSharedLinks = () => {
-    document.querySelectorAll('a[href]').forEach(link => {
+    document.querySelectorAll(
+      'a[href="hmatias-clean.html"],a[href="/hmatias-clean.html"],a[href="hmatias-clean-en.html"],a[href="/hmatias-clean-en.html"]'
+    ).forEach(link => {
       const href = (link.getAttribute('href') || '').trim();
-      if (href === 'hmatias-clean.html' || href === '/hmatias-clean.html') link.setAttribute('href', 'clean.html');
-      if (href === 'hmatias-clean-en.html' || href === '/hmatias-clean-en.html') link.setAttribute('href', 'clean-en.html');
-      if (link.target === '_blank') {
-        const rel = new Set((link.rel || '').split(/\s+/).filter(Boolean));
-        rel.add('noopener');
-        rel.add('noreferrer');
-        link.rel = [...rel].join(' ');
-      }
+      link.setAttribute('href', href.endsWith('-en.html') ? 'clean-en.html' : 'clean.html');
+    });
+    document.querySelectorAll('a[target="_blank"]').forEach(link => {
+      const rel = new Set((link.rel || '').split(/\s+/).filter(Boolean));
+      rel.add('noopener');
+      rel.add('noreferrer');
+      link.rel = [...rel].join(' ');
     });
 
     const isEn = (document.documentElement.lang || '').toLowerCase().startsWith('en');
