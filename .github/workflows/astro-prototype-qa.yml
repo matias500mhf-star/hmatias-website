@@ -100,7 +100,7 @@ jobs:
           const preflight=workflow.slice(preflightStart,preflightEnd);
           assert.match(preflight,/node scripts\/export-private-supplier-contacts\.mjs/,'Private supplier payload must be validated before infrastructure provisioning.');
           assert.match(preflight,/source-ao-private-supplier-preflight\.json/,'Preflight validation must use an isolated temporary file.');
-          assert.match(preflight,/trap 'rm -f \$preflight_supplier_file'/,'Preflight supplier data must be removed after validation.');
+          assert.match(preflight,/trap 'rm -f "\$preflight_supplier_file"'/,'Preflight supplier data must be removed after validation.');
           assert.match(workflow,/SOURCE_AO_PRIVATE_SUPPLIER_CONTACTS_JSON:\s*\$\{\{\s*secrets\.SOURCE_AO_PRIVATE_SUPPLIER_CONTACTS_JSON\s*\}\}/,'Supplier migration must use a protected production environment secret.');
           assert.doesNotMatch(workflow,/SOURCE_AO_LEGACY_SUPPLIER_REF|2de50ecc5d02cce4d5f600ab59813431bda04a18/,'Production workflow must not read supplier contacts from a public Git commit.');
           assert.match(migration,/process\.env\.SOURCE_AO_PRIVATE_SUPPLIER_CONTACTS_JSON/,'Migration exporter must read the protected environment secret.');
