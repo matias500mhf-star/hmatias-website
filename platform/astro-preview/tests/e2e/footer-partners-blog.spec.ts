@@ -199,7 +199,7 @@ for (const homepage of homepageRoutes) {
     await page.locator(".partner-logos").scrollIntoViewIfNeeded();
 
     const partners = page.locator(".partner-logo");
-    await expect(partners).toHaveCount(7);
+    await expect(partners).toHaveCount(6);
     await expect(partners.nth(0).locator("img")).toHaveAttribute("alt", "Miliart");
     const lola = partners.nth(1);
     await expect(lola).toContainText("LOLA");
@@ -213,13 +213,7 @@ for (const homepage of homepageRoutes) {
     await expect(partners.nth(4).locator(".partner-country-badge")).toHaveText("PT");
     await expect(partners.nth(4).locator("svg[aria-label*='Portugal']")).toHaveCount(1);
     await expect(partners.nth(5).locator("img")).toHaveAttribute("alt", "Kent Offshore");
-    const potentialPartner = partners.nth(6);
-    await expect(potentialPartner.locator(".partner-country-badge")).toHaveText("PT");
-    await expect(potentialPartner.locator("svg[aria-label*='Portugal']")).toHaveCount(1);
-    await expect(potentialPartner).toContainText("FORMICASA");
-    await expect(potentialPartner).toContainText(homepage.language === "en" ? "Potential partner" : "Potencial parceiro");
-    await expect(potentialPartner).not.toHaveAttribute("href", /.+/);
-    await expect(page.locator(".partner-section")).not.toContainText("FRANSGA");
+    await expect(page.locator(".partner-section")).not.toContainText(/FRANSGA|FORMICASA/i);
     await expect(page.locator(".partner-logo img")).toHaveCount(4);
 
     await expect.poll(() => page.locator(".partner-logo img").evaluateAll((images) =>
