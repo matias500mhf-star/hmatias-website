@@ -35,3 +35,23 @@
 #catalogDeskStatus[data-state="ready"]{color:#176a47}
 @media(max-width:820px){.catalog-admin-list{grid-template-columns:1fr}}
 @media(max-width:560px){.catalog-admin-grid,.catalog-admin-form{grid-template-columns:1fr}.catalog-admin-grid .wide,.catalog-admin-form label:nth-child(5),.catalog-admin-form label:nth-child(6),.catalog-admin-form label:nth-child(7),.catalog-admin-form .catalog-publish-toggle,.catalog-admin-actions{grid-column:1}}
+
+/* Accessibility: readable muted text on light operational surfaces. */
+.ops-private,
+.ops-intro>p:not(.eyebrow),
+.ops-card-head>span,
+.ops-note,
+.op-source-row small,
+.op-pipeline-head>span,
+.op-candidate-meta,
+.op-candidate-summary,
+.partner-card-head small,
+.partner-note,
+.partner-action span,
+.pursuit-summary small,
+.pursuit-top small,
+.pursuit-facts small,
+.pursuit-note,
+.catalog-admin-top small,
+.catalog-visibility{color:#526576}
+#apiEndpoint{color:#526576}
