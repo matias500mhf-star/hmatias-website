@@ -373,10 +373,15 @@ test('purchase orders remain linked to sourcing requests and expose only token-p
   assert.equal((await router.fetch(new Request('https://api.test/api/purchase-orders/'+poId+'?token=wrong'),env)).status,403);
   const privatePath=new URL(po.tracking_path,'https://api.test');
 
-  const changed=await router.fetch(admin('/api/admin/purchase-orders/'+poId+'/status',{
-    method:'POST',body:JSON.stringify({tracking_status:'EM_TRANSITO',estimated_delivery:'2026-12-29',logistics_notes:'Expedição confirmada.'})
-  }),env);
-  assert.equal(changed.status,200);
+  for(const trackingStatus of ['CONFIRMADA','EM_PREPARACAO','EM_TRANSITO']){
+    const body=trackingStatus==='EM_TRANSITO'
+      ?{tracking_status:trackingStatus,estimated_delivery:'2026-12-29',logistics_notes:'Expedição confirmada.'}
+      :{tracking_status:trackingStatus};
+    const transition=await router.fetch(admin('/api/admin/purchase-orders/'+poId+'/status',{
+      method:'POST',body:JSON.stringify(body)
+    }),env);
+    assert.equal(transition.status,200,'Valid PO transition to '+trackingStatus+' must be accepted.');
+  }
   const regression=await router.fetch(admin('/api/admin/purchase-orders/'+poId+'/status',{
     method:'POST',body:JSON.stringify({tracking_status:'CONFIRMADA'})
   }),env);
