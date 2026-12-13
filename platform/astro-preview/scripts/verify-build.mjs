@@ -177,7 +177,12 @@ assert.doesNotMatch(exploreHtml, /KARTA|karta/i, "Retired KARTA product must not
 assert.match(exploreHtml, /footer-source-link/, "SOURCE AO must receive a restrained Explore accent");
 assert.doesNotMatch(exploreHtml, /Smart RFQ|Projetos|Catálogo de Obras/, "Construction resources must not be duplicated in Explore");
 assert.doesNotMatch(html, /<section class="karta-feature"/, "KARTA must not be a homepage section");
-assert.doesNotMatch(html.match(/<main[\s\S]*?<\/main>/)?.[0] ?? "", /SOURCE AO|source-ao-highlight/i, "Portuguese homepage main content must not promote SOURCE AO");
+const portugueseHomepageMain = html.match(/<main[\\s\\S]*?<\\/main>/)?.[0] ?? "";
+assert.doesNotMatch(portugueseHomepageMain, /<section[^>]*class=["'][^"']*\\bsource-ao-highlight\\b/i,
+  "Portuguese homepage must not contain a dedicated SOURCE AO promotional section");
+const contextualSupplyRfq = portugueseHomepageMain.match(/<div class=["']contact-rfq-note["'][\\s\\S]*?<\\/div>/)?.[0] ?? "";
+assert.match(contextualSupplyRfq, /href=["']\\/source-ao\\/smart-rfq\\//,
+  "The commercial contact section must retain its contextual multi-item supply RFQ route");
 assert.match(footerHtml ?? "", /footer-source-link/, "SOURCE AO must remain accessible from the footer");
 const englishHomeHtml = readFileSync(join(outDir, "en", "index.html"), "utf8");
 const englishNavHtml = englishHomeHtml.match(/<nav class="main-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
