@@ -17,6 +17,8 @@ on:
       - "source-ao/backend/src/catalog.js"
       - "source-ao/backend/test/catalog.test.mjs"
       - "source-ao/backend/test/public-catalog-generation.test.mjs"
+      - "source-ao/backend/scripts/export-private-supplier-contacts.mjs"
+      - "source-ao/backend/src/private-sourcing-suppliers.js"
       - "source-ao/opportunity-radar.js"
       - "source-ao/opportunity-radar.css"
       - "source-ao/api-client.js"
