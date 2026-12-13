@@ -228,7 +228,9 @@ function trackingUrl(path){
   const endpoint=new URL(path,apiBase()+'/');
   if(endpoint.origin!==new URL(apiBase()).origin || !/^\/api\/sourcing-requests\/sr_[a-f0-9-]+$/.test(endpoint.pathname))throw new Error('tracking_path');
   const access=endpoint.searchParams.get('token');if(access!==clientToken)throw new Error('tracking_token');
-  const url=new URL('track.html',location.href);url.search='';url.hash=new URLSearchParams({id:endpoint.pathname.split('/').pop(),token:access}).toString();return url.href;
+  const isAstroSmartRfqRoute=/^\/(?:en\/)?source-ao\/smart-rfq\/?$/.test(location.pathname);
+  const trackingPath=isAstroSmartRfqRoute?(en?'/en/source-ao/track/':'/source-ao/track/'):'track.html';
+  const url=new URL(trackingPath,location.href);url.search='';url.hash=new URLSearchParams({id:endpoint.pathname.split('/').pop(),token:access}).toString();return url.href;
 }
 function link(label,href,primary=false){const a=document.createElement('a');a.textContent=label;a.href=href;a.className=primary?'primary':'secondary';return a;}
 function paragraph(parent,text){const p=document.createElement('p');p.textContent=text;parent.append(p);return p;}
