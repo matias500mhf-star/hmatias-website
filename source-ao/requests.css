@@ -134,3 +134,49 @@
 .cockpit-empty{padding:12px;border:1px dashed rgba(255,255,255,.15);border-radius:10px;color:#9fb2c1;font-size:9px;text-align:center}
 .request-card.action-focus{outline:3px solid rgba(47,126,216,.22);box-shadow:0 18px 55px rgba(47,126,216,.14)}
 @media(max-width:720px){.cockpit-action-head{align-items:flex-start;flex-direction:column}.commercial-action-item{grid-template-columns:1fr}.commercial-action-side{justify-items:start}.commercial-action-side .btn{width:100%}}
+
+
+/* Private purchase order desk */
+.purchase-orders-block{margin:16px 0;padding:14px;border:1px solid #d7e2ea;border-radius:13px;background:#f7fafc}
+.purchase-orders-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.purchase-orders-toolbar small,.po-form-heading small,.po-tracking-link small{display:block;color:#2f7ed8;font-size:8px;font-weight:850;letter-spacing:.1em}
+.purchase-orders-toolbar strong,.po-form-heading strong{display:block;margin-top:4px;color:#173a56;font-size:13px}
+.purchase-orders-count{display:block;margin-top:3px;color:#788a98;font-size:9px}
+.purchase-orders-panel{margin-top:13px;padding-top:13px;border-top:1px solid #dce5ec}
+.purchase-orders-list{display:grid;gap:10px}
+.po-admin-card{padding:14px;border:1px solid #dbe5ed;border-radius:12px;background:#fff}
+.po-admin-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.po-admin-head small{display:block;color:#2f7ed8;font-size:8px;font-weight:850;letter-spacing:.08em}
+.po-admin-head strong{display:block;margin-top:5px;color:#173a56;font-size:13px}
+.po-admin-status{padding:6px 8px;border:1px solid #d8e5ef;border-radius:999px;background:#eef6fc;color:#0b5b97;font-size:8px;font-weight:850;white-space:nowrap}
+.po-admin-meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;margin:12px 0}
+.po-admin-meta>div{padding:9px;border:1px solid #e5ebf0;border-radius:9px;background:#fbfcfd;min-width:0}
+.po-admin-meta small{display:block;color:#7b8b98;font-size:7px;font-weight:850;letter-spacing:.06em;text-transform:uppercase}
+.po-admin-meta strong{display:block;margin-top:4px;color:#173a56;font-size:10px;line-height:1.4;overflow-wrap:anywhere}
+.po-status-form,.po-compliance-form{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;padding-top:12px;border-top:1px solid #edf1f4}
+.po-status-form label,.po-compliance-form label,.purchase-order-create-form label{display:grid;gap:5px;color:#5e7080;font-size:9px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;min-width:0}
+.po-status-form input,.po-status-form select,.po-status-form textarea,.po-compliance-form input,.po-compliance-form select,.po-compliance-form textarea,.purchase-order-create-form input,.purchase-order-create-form select,.purchase-order-create-form textarea{width:100%;min-width:0;padding:9px 10px;border:1px solid #dce5ec;border-radius:9px;background:#fff;color:#102235;font:inherit;font-size:11px;letter-spacing:normal;text-transform:none;outline:0}
+.po-status-form input:focus,.po-status-form select:focus,.po-status-form textarea:focus,.po-compliance-form input:focus,.po-compliance-form select:focus,.po-compliance-form textarea:focus,.purchase-order-create-form input:focus,.purchase-order-create-form select:focus,.purchase-order-create-form textarea:focus{border-color:#8bb6d8;box-shadow:0 0 0 3px rgba(47,126,216,.08)}
+.po-status-form textarea,.po-compliance-form textarea,.purchase-order-create-form textarea{resize:vertical}
+.po-status-form .po-notes-label,.po-compliance-form .po-form-heading,.po-compliance-form .po-reviewer-hint,.po-compliance-form>button,.purchase-order-create-form .po-form-heading,.purchase-order-create-form .po-notes-field,.purchase-order-create-form .po-create-actions{grid-column:1/-1}
+.po-compliance-form{margin-top:12px}
+.po-form-heading{padding-bottom:2px}
+.po-form-heading strong{font-size:11px}
+.po-reviewer-hint{color:#778897;font-size:9px;line-height:1.45}
+.po-status-form>button,.po-compliance-form>button{justify-self:start}
+.po-admin-truth-note{margin:10px 0 0;color:#788a98;font-size:8px;line-height:1.5}
+.purchase-order-create-form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin-top:14px;padding:14px;border:1px solid #dce5ec;border-radius:12px;background:#fff}
+.purchase-order-create-form .po-form-heading{grid-column:1/-1}
+.po-create-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.purchase-order-message{font-size:9px;color:#6f8190}
+.purchase-order-message.success{color:#16613e}
+.purchase-order-message.error{color:#a02f2f}
+.po-eligibility-note{margin:11px 0;padding:10px 11px;border-left:3px solid #d4a34f;background:#fff9ed;color:#7c5a22;font-size:9px;line-height:1.5}
+.po-tracking-link{margin-top:12px;padding:13px;border:1px solid #cddde9;border-radius:11px;background:#fff}
+.po-tracking-link>div:first-child strong{display:block;margin-top:4px;color:#173a56;font-size:11px}
+.po-tracking-url{width:100%;margin-top:9px;padding:9px 10px;border:1px solid #dce5ec;border-radius:8px;background:#f8fafc;color:#405a6d;font-size:10px}
+.po-tracking-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.po-tracking-link p{margin:8px 0 0;color:#778897;font-size:8px;line-height:1.5}
+.po-truth-note{margin:12px 0 0;color:#778897;font-size:8px;line-height:1.55}
+@media(max-width:980px){.po-admin-meta{grid-template-columns:1fr 1fr}.po-status-form,.po-compliance-form{grid-template-columns:1fr 1fr}.purchase-order-create-form{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.purchase-orders-toolbar,.po-admin-head{align-items:flex-start;flex-direction:column}.po-admin-meta,.po-status-form,.po-compliance-form,.purchase-order-create-form{grid-template-columns:1fr}.po-status-form .po-notes-label,.po-compliance-form .po-form-heading,.po-compliance-form .po-reviewer-hint,.po-compliance-form>button,.purchase-order-create-form .po-form-heading,.purchase-order-create-form .po-notes-field,.purchase-order-create-form .po-create-actions{grid-column:auto}.po-status-form>button,.po-compliance-form>button,.po-create-actions .btn,.po-tracking-actions .btn{width:100%}.po-tracking-actions{flex-direction:column}}
