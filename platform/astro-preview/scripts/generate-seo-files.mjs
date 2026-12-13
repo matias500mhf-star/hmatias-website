@@ -30,9 +30,7 @@ const operationalDisallows = [
   "/source-ao/confirm/",
   "/source-ao/track/",
   "/source-ao/operations/",
-  "/en/source-ao/operations/",
-  "/source-ao/website-leads.html",
-  "/source-ao/supplier-discovery.html"
+  "/en/source-ao/operations/"
 ];
 const disallowRules = operationalDisallows.map((path) => `Disallow: ${path}`).join("\n");
 
