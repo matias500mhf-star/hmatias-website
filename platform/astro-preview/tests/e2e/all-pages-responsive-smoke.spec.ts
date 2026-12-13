@@ -66,8 +66,21 @@ for (const route of generatedRoutes) {
       if (inspection.language !== expectedLanguage) issues.push("idioma " + inspection.language + ", esperado " + expectedLanguage);
       if (inspection.documentWidth > inspection.viewportWidth + 1) issues.push("overflow horizontal de " + (inspection.documentWidth - inspection.viewportWidth) + "px em " + viewport.name);
       if (inspection.imagesWithoutAlt.length) issues.push("imagens sem atributo alt em " + viewport.name + ": " + inspection.imagesWithoutAlt.join(", "));
-      const publicIndexablePage = !/noindex/i.test(inspection.robots);
-      if (publicIndexablePage && route !== "/en/" && !route.startsWith("/en/")) {
+      const internalToolRoutes = new Set([
+        "/source-ao/ops.html",
+        "/source-ao/requests.html",
+        "/source-ao/review.html",
+        "/source-ao/supplier-discovery.html",
+        "/source-ao/website-leads.html",
+        "/source-ao/track.html",
+        "/source-ao/track/",
+        "/en/source-ao/track/",
+        "/source-ao/operations/",
+        "/en/source-ao/operations/"
+      ]);
+      const sourceAoLegalRoutes = new Set(["/source-ao/privacy.html", "/source-ao/terms.html"]);
+      const internalToolPage = internalToolRoutes.has(route) || sourceAoLegalRoutes.has(route);
+      if (!internalToolPage && route !== "/en/" && !route.startsWith("/en/")) {
         const forbiddenPortuguese = [
           /\bactualiza[cç][aã]o\b/i,
           /\bprojectos?\b/i,
