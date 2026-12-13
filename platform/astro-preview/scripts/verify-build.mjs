@@ -296,7 +296,7 @@ const supplyPath = join(outDir, "supply", "index.html");
 assert.ok(existsSync(supplyPath), "Supply page must be generated");
 const supplyHtml = readFileSync(supplyPath, "utf8");
 assert.match(supplyHtml, /Aquisição e fornecimento técnico para obras, instalações e operações empresariais\./, "Portuguese Supply H1 must state the technical purchasing and delivery scope");
-assert.match(supplyHtml, /Referências de fabricante e famílias de fornecimento\./, "Portuguese Supply page must distinguish manufacturer references from supply families");
+assert.match(supplyHtml, /Referências de produto e famílias de fornecimento\./, "Portuguese Supply page must distinguish product references from supply families");
 assert.equal((supplyHtml.match(/class="supply-quick-rfq-form"/g) || []).length, 1, "Portuguese Supply must expose one quick quotation form alongside the catalogue workflow");
 assert.match(supplyHtml, /id="quick-rfq-category"/, "Portuguese Supply quick quotation must capture the supply category");
 assert.match(supplyHtml, /id="quick-rfq-item"/, "Portuguese Supply quick quotation must capture the product or reference");
