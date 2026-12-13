@@ -6,6 +6,7 @@ import SiteFooter from "../../../components/SiteFooter.astro";
 import { company, services, getContactHref } from "../../../data/site";
 import projectPhoto from "../../../../../../images/catalogue/pavilhoes-rurais-concluidos.webp";
 const contactHref = getContactHref(true, Astro.site?.hostname);
+const commercialEmailHref = "mailto:" + company.commercialEmail + "?subject=" + encodeURIComponent("HMATIAS commercial enquiry");
 ---
 <BaseLayout title="About HMATIAS | Civil Construction, Facilities and Procurement in Angola" description="Angolan company providing civil construction, facilities maintenance, procurement and business support from Viana, Luanda." lang="en">
   <div class="preview-bar"><span><i aria-hidden="true"></i> ABOUT HMATIAS</span><span>COMPANY PROFILE · ANGOLA</span></div>
@@ -131,6 +132,7 @@ const contactHref = getContactHref(true, Astro.site?.hostname);
         <a class="about-button about-button-primary" href={contactHref}>Send an enquiry <span aria-hidden="true">↗</span></a>
         <a href="/en/works-catalogue/">View visual references</a>
         <a href="/en/credibility/">Company information</a>
+        <a href={commercialEmailHref}>Send a commercial e-mail ↗</a>
       </div>
     </section>
   </main>
