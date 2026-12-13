@@ -92,8 +92,8 @@ test.describe("HMATIAS company and platform pages", () => {
     const businessEmail = page.locator(".business-contact-cta a[href^='mailto:geral@comercialhmatiasps.com']");
     await expect(businessEmail).toHaveCount(1);
     await expect(businessEmail).toBeVisible();
-    await expect(businessEmail).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\\.com\\?subject=/);
-    await expect(page.locator(".business-contact-cta .business-booking-link")).toHaveAttribute("href", /contacto\\/\\?request=appointment/);
+    await expect(businessEmail).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\.com\?subject=/);
+    await expect(page.locator(".business-contact-cta .business-booking-link")).toHaveAttribute("href", "/contacto/?service=business");
     await expect(page.getByRole("link", { name: "Consultar Política de Privacidade" }))
       .toHaveAttribute("href", "/privacidade/");
   });
