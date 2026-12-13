@@ -1007,7 +1007,8 @@ for (const pagePath of generatedPages) {
   const isSourceAoRadar = relativePagePath === "source-ao/radar/index.html" || relativePagePath === "en/source-ao/radar/index.html";
   const isSourceAoRfq = relativePagePath === "source-ao/smart-rfq/index.html" || relativePagePath === "en/source-ao/smart-rfq/index.html";
   const isSourceAoTrack = relativePagePath === "source-ao/track/index.html" || relativePagePath === "en/source-ao/track/index.html";
-  if (isSourceAoRadar || isSourceAoRfq || isSourceAoTrack) {
+  const isSourceAoOperationsHub = relativePagePath === "source-ao/operations/index.html" || relativePagePath === "en/source-ao/operations/index.html";
+  if (isSourceAoRadar || isSourceAoRfq || isSourceAoTrack || isSourceAoOperationsHub) {
     const sourceFooterMatches = [...pageHtml.matchAll(/<footer\b[^>]*>[\s\S]*?<\/footer>/g)];
     assert.equal(sourceFooterMatches.length, 1, "SOURCE AO application must render exactly one dedicated footer: " + relativePagePath);
     const sourceFooter = sourceFooterMatches[0][0];
@@ -1034,7 +1035,7 @@ for (const pagePath of generatedPages) {
       assert.match(sourceFooter, /id="sourceAoTermsLink"[^>]*data-en="Terms"/, "Smart RFQ footer must provide a bilingual terms link: " + relativePagePath);
       assert.match(sourceFooter, /href="mailto:geral@comercialhmatiasps\.com"/, "Smart RFQ footer must provide the institutional email: " + relativePagePath);
       assert.match(sourceFooter, /href="mailto:info@comercialhmatiasps\.com"/, "Smart RFQ footer must provide the institutional information email: " + relativePagePath);
-    } else {
+    } else if (isSourceAoTrack) {
       const trackHeader = pageHtml.match(/<header\b[^>]*class="[^"]*\btrack-header\b[^"]*"[^>]*>[\s\S]*?<\/header>/)?.[0];
       assert.ok(trackHeader, "Private tracking must render its dedicated header: " + relativePagePath);
       assert.match(trackHeader, /class="brand"/, "Private tracking must retain the SOURCE AO brand: " + relativePagePath);
@@ -1044,7 +1045,15 @@ for (const pagePath of generatedPages) {
       assert.match(sourceFooter, /privacy|privacidade/i, "Private tracking footer must provide a privacy link: " + relativePagePath);
       assert.match(sourceFooter, /terms|termos/i, "Private tracking footer must provide a terms link: " + relativePagePath);
       assert.match(sourceFooter, /href="mailto:geral@comercialhmatiasps\.com"/, "Private tracking footer must provide a commercial contact: " + relativePagePath);
-    }
+    } else {
+      assert.match(pageHtml, /<main class="hub-main"/, "Private operations hub must render its dedicated layout: " + relativePagePath);
+      assert.equal((pageHtml.match(/class="hub-tool"/g) || []).length, 5, "Private operations hub must list five existing modules: " + relativePagePath);
+      for (const href of ["/source-ao/requests.html", "/source-ao/ops.html", "/source-ao/review.html", "/source-ao/supplier-discovery.html", "/source-ao/website-leads.html"]) {
+        assert.ok(pageHtml.includes('href="' + href + '"'), "Private operations hub is missing module link " + href + ": " + relativePagePath);
+      }
+      assert.match(pageHtml, /noindex|noindex/i, "Operations hub must state that search exclusion is not access control: " + relativePagePath);
+      assert.match(pageHtml, /noindex, nofollow, noarchive/, "Operations hub must remain noindex: " + relativePagePath);
+      assert.match(pageHtml, /no-referrer/, "Operations hub must suppress referrer data: " + relativePagePath);
     continue;
   }
   if (isSourceAoLanding || isSourceAoPartner) {
