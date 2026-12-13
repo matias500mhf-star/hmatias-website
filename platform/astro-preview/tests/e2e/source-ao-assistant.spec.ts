@@ -112,7 +112,7 @@ test.describe("SOURCE AO public AI assistant", () => {
     await page.locator(".source-ao-assistant-toggle").click();
     await page.locator(".source-ao-assistant-form input").fill("Existe stock confirmado e qual é o preço?");
     await page.locator(".source-ao-assistant-form button[type='submit']").click();
-    await expect(page.locator(".source-ao-assistant-messages")).toContainText("não confirma stock");
+    await expect(page.locator(".source-ao-assistant-messages")).toContainText("não confirma disponibilidade, preço ou prazo de entrega atuais");
     expect(apiRequests).toBe(0);
   });
 
@@ -121,14 +121,14 @@ test.describe("SOURCE AO public AI assistant", () => {
       {
         path: "/source-ao/",
         question: "Existe stock confirmado e qual é o preço?",
-        answer: "não confirma stock",
-        notExpected: "does not confirm current stock",
+        answer: "não confirma disponibilidade, preço ou prazo de entrega atuais",
+        notExpected: "does not confirm current stock, price or delivery",
       },
       {
         path: "/en/source-ao/",
         question: "Is stock confirmed and what is the price?",
-        answer: "does not confirm current stock",
-        notExpected: "não confirma stock",
+        answer: "does not confirm current stock, price or delivery",
+        notExpected: "não confirma disponibilidade, preço ou prazo de entrega atuais",
       },
     ];
 
