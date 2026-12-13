@@ -74,6 +74,31 @@ test.describe("SOURCE AO — Radar e candidaturas de parceiros", () => {
     expect(liveSearchRequests).toBe(0);
   });
 
+  test("public catalogue families filter D1-safe references and prefill Smart RFQ", async ({ page }) => {
+    for (const route of [
+      { path: "/source-ao/", lang: "pt-AO", chip: "Ferramentas diamantadas", status: "Requer verificação", rfq: "/source-ao/smart-rfq/" },
+      { path: "/en/source-ao/", lang: "en", chip: "Diamond tools", status: "Verification required", rfq: "/en/source-ao/smart-rfq/" },
+    ] as const) {
+      await page.goto(route.path);
+      const categories = page.locator("#sourceAoSearchCategories");
+      await expect(categories).toBeVisible();
+      await expect(categories).toHaveAttribute("aria-busy", "false");
+      const categoryButton = categories.getByRole("button", { name: new RegExp(route.chip, "i") });
+      await expect(categoryButton).toBeVisible();
+      await categoryButton.click();
+      await expect(categoryButton).toHaveAttribute("aria-pressed", "true");
+
+      const results = page.locator("#sourceAoSearchResults");
+      await expect(results.locator("article").first()).toBeVisible();
+      await expect(results.locator(".source-search-result-status").first()).toHaveText(route.status);
+      const href = await results.locator(".source-search-result-action").first().getAttribute("href");
+      expect(href).toContain(route.rfq);
+      expect(href).toContain("item=");
+      expect(href).toContain("category=diamond-tools");
+      await expect(page.locator("#sourceAoSearchStatus")).toContainText(/references|referências/i);
+    }
+  });
+
   for (const route of radarRoutes) {
     test(`Radar ${route.lang} is isolated, honest about live status and operational`, async ({ page }) => {
       const errors: string[] = [];
