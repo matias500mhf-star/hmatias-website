@@ -46,7 +46,7 @@ Separe prazo declarado pelo fornecedor de prazo já confirmado por transportador
 
 Consoante o artigo, peça ficha técnica, certificado, declaração de conformidade, manual, garantia, amostra ou identificação de lote. Para fornecimentos críticos, confirme o canal de comunicação para tratar discrepâncias e atrasos.
 
-A documentação deve corresponder ao produto efectivamente proposto, não apenas a uma família genérica.
+A documentação deve corresponder ao produto efetivamente proposto, não apenas a uma família genérica.
 
 ## Matriz simples de comparação
 
