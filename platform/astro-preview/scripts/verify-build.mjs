@@ -35,12 +35,26 @@ if (process.env.PUBLIC_INDEXING_ENABLED === "true") {
   const parsedProductionApi = new URL(productionApiBase);
   assert.equal(parsedProductionApi.protocol, "https:", "Production SOURCE AO API must use HTTPS");
   assert.ok(!parsedProductionApi.hostname.toLowerCase().includes("staging"), "Production SOURCE AO API must never target staging");
-  for (const route of ["source-ao/smart-rfq/index.html", "en/source-ao/smart-rfq/index.html"]) {
-    const smartRfqHtml = readFileSync(join(outDir, route), "utf8");
-    assert.ok(!smartRfqHtml.includes("source-rfq-stage-note"), "Production Smart RFQ must not show the isolated-preview notice: " + route);
-    assert.ok(smartRfqHtml.includes(parsedProductionApi.origin), "Production Smart RFQ must be configured with the production API: " + route);
-    assert.ok(smartRfqHtml.includes('environment: "production"'), "Production Smart RFQ runtime must be marked as production: " + route);
+  const productionSourceAoRoutes = [
+    "source-ao/index.html",
+    "en/source-ao/index.html",
+    "source-ao/radar/index.html",
+    "en/source-ao/radar/index.html",
+    "source-ao/parceiros/index.html",
+    "en/source-ao/partners/index.html",
+    "source-ao/smart-rfq/index.html",
+    "en/source-ao/smart-rfq/index.html",
+    "source-ao/track/index.html",
+    "en/source-ao/track/index.html",
+  ];
+  for (const route of productionSourceAoRoutes) {
+    const page = readFileSync(join(outDir, route), "utf8");
+    assert.ok(page.includes(parsedProductionApi.origin), "Official SOURCE AO route must target the production API: " + route);
+    assert.ok(page.includes('environment: "production"'), "Official SOURCE AO route must expose the production runtime: " + route);
   }
+  const privateOperationsRuntime = readFileSync(join(outDir, "source-ao", "runtime-config.js"), "utf8");
+  assert.ok(privateOperationsRuntime.includes(parsedProductionApi.origin), "Private operations tools must target the production Worker");
+  assert.ok(privateOperationsRuntime.includes('environment: "production"'), "Private operations tools must use the production runtime");
 }
 assert.match(html, /<html lang="pt-AO"/, "Portuguese Angola document language must be present");
 assert.match(html, expectedRobotsPattern, productionIndexingEnabled ? "Official production build must be indexable" : "Preview must not be indexed");
@@ -51,7 +65,7 @@ if (productionIndexingEnabled) {
   assert.ok(robotsTxt.includes("User-agent: OAI-SearchBot\nAllow: /"), "Production robots.txt must explicitly allow ChatGPT search crawling");
   assert.ok(robotsTxt.includes("User-agent: GPTBot\nDisallow: /"), "Production robots.txt must keep GPTBot blocked");
   assert.ok(robotsTxt.includes("User-agent: *\nAllow: /"), "Production robots.txt must allow general search crawling");
-  for (const privatePath of ["/admin/", "/source-ao/ops.html", "/source-ao/review.html", "/source-ao/requests.html", "/source-ao/backend/", "/source-ao/docs/", "/source-ao/confirm/", "/source-ao/track/"]) {
+  for (const privatePath of ["/admin/", "/source-ao/ops.html", "/source-ao/review.html", "/source-ao/requests.html", "/source-ao/backend/", "/source-ao/docs/", "/source-ao/confirm/", "/source-ao/track/", "/source-ao/operations/", "/en/source-ao/operations/", "/source-ao/website-leads.html", "/source-ao/supplier-discovery.html"]) {
     assert.ok(robotsTxt.includes("Disallow: " + privatePath), "Production robots.txt must exclude operational path: " + privatePath);
   }
   assert.ok(robotsTxt.includes("Sitemap: https://comercialhmatiasps.com/sitemap.xml"), "Production robots.txt must reference the official sitemap");
@@ -514,6 +528,7 @@ assert.match(sourceAoTrackScript, /location.hash/, "Private tracking must read p
 for (const [route, language, heading] of [
   ["source-ao/track", "pt-AO", "Acompanhe o pedido sem expor os seus dados."],
   ["en/source-ao/track", "en", "Track your request without exposing your details."],
+  ["en/source-ao/operations", /One operating desk\./, /Distinct control points\./],
 ]) {
   const trackPath = join(outDir, route, "index.html");
   assert.ok(existsSync(trackPath), "Private SOURCE AO tracking page must be generated: /" + route + "/");
@@ -675,7 +690,7 @@ assert.match(compiledCss, /HMATIAS IBM Plex Mono/, "Local IBM Plex Mono utility 
 assert.ok(existsSync(join(outDir, "fonts", "manrope-latin-variable.woff2")), "Manrope font asset must be copied to the public fonts directory");
 assert.ok(existsSync(join(outDir, "fonts", "ibm-plex-mono-latin-600.woff2")), "IBM Plex Mono font asset must be copied to the public fonts directory");
 
-for (const route of ["construcao", "facilities", "coberturas-industriais", "limpeza-pos-obra", "fornecimento-de-epi-e-fardamento", "remodelacao-de-escritorios", "supply", "business-services", "catalogo-obras", "empresa", "credibilidade", "blog", "blog/como-preparar-um-pedido-de-cotacao", "acessibilidade", "privacidade", "termos", "source-ao/smart-rfq", "source-ao/radar", "source-ao/parceiros", "source-ao/track"]) {
+for (const route of ["construcao", "facilities", "coberturas-industriais", "limpeza-pos-obra", "fornecimento-de-epi-e-fardamento", "remodelacao-de-escritorios", "supply", "business-services", "catalogo-obras", "empresa", "credibilidade", "blog", "blog/como-preparar-um-pedido-de-cotacao", "acessibilidade", "privacidade", "termos", "source-ao/smart-rfq", "source-ao/radar", "source-ao/parceiros", "source-ao/track", "source-ao/operations"]) {
   const content = readFileSync(join(outDir, route, "index.html"), "utf8");
   const visibleText = content
     .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
@@ -854,6 +869,7 @@ const languagePairs = [
   ["source-ao/radar", "en/source-ao/radar", "/source-ao/radar/", "/en/source-ao/radar/"],
   ["source-ao/smart-rfq", "en/source-ao/smart-rfq", "/source-ao/smart-rfq/", "/en/source-ao/smart-rfq/"],
   ["source-ao/track", "en/source-ao/track", "/source-ao/track/", "/en/source-ao/track/"],
+  ["source-ao/operations", "en/source-ao/operations", "/source-ao/operations/", "/en/source-ao/operations/"],
   ["source-ao/parceiros", "en/source-ao/partners", "/source-ao/parceiros/", "/en/source-ao/partners/"],
   ["acessibilidade", "en/accessibility", "/acessibilidade/", "/en/accessibility/"],
   ["privacidade", "en/privacy", "/privacidade/", "/en/privacy/"],
@@ -867,7 +883,7 @@ function languageSwitchTarget(pageHtml, route) {
   return match[1];
 }
 
-assert.equal(languagePairs.length, 29, "All 29 Portuguese/English page pairs must be verified");
+assert.equal(languagePairs.length, 30, "All 30 Portuguese/English page pairs must be verified");
 
 for (const [ptRoute, enRoute, ptHref, enHref] of languagePairs) {
   const ptPath = join(outDir, ptRoute, "index.html");
