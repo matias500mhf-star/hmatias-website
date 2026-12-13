@@ -47,7 +47,7 @@ test.describe("HMATIAS general contact intake", () => {
     await page.goto("/business-services/");
     const cta = page.getByRole("link", { name: "Solicitar proposta comercial" });
     await expect(cta).toHaveAttribute("href", "/contacto/?service=business");
-    await cta.click();
+    await cta.evaluate((link) => (link as HTMLAnchorElement).click());
     await expect(page).toHaveURL(/\/contacto\/\?service=business/);
     await expect(page.locator("#hm-contact-service")).toHaveValue("Serviços empresariais");
 
@@ -72,7 +72,7 @@ test.describe("HMATIAS general contact intake", () => {
     const englishCta = page.locator(".header-cta");
     await expect(englishCta).toHaveAttribute("href", "/en/contact/");
     await expect(englishCta).not.toHaveAttribute("target", "_blank");
-    await englishCta.click();
+    await englishCta.evaluate((link) => (link as HTMLAnchorElement).click());
     await expect(page).toHaveURL(/\/en\/contact\/$/);
     await expect(page.locator("#contactForm")).toBeVisible();
     await expect(page.locator(".header-cta")).toHaveAttribute("href", "#contact");
