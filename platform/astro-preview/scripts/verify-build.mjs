@@ -540,7 +540,7 @@ const aboutHtml = readFileSync(aboutPath, "utf8");
 const aboutText = aboutHtml.replace(/<[^>]*>/g, " ");
 assert.ok(aboutHtml.includes("SOBRE A HMATIAS"), "About page label is missing");
 assert.match(aboutText, /Antes de cotar, confirmamos o que será feito/, "About page must state how requests are assessed");
-assert.match(aboutText, /A HMATIAS iniciou actividade em Angola em 2023 e presta serviços em quatro áreas/, "About page must identify the company and its service areas");
+assert.match(aboutText, /A HMATIAS iniciou ac?tividade em Angola em 2023 e presta serviços em quatro áreas/, "About page must identify the company and its service areas");
 assert.match(aboutText, /Cada proposta identifica o serviço, os recursos, o prazo e as condições comerciais/, "About page must explain what a proposal confirms");
 assert.match(aboutText, /O que confirmamos antes de avançar/, "About page must explain its request assessment");
 assert.match(aboutText, /Da descrição do pedido à entrega/, "About page working method is missing");
