@@ -35,8 +35,25 @@ test.describe("SOURCE AO — private Procurement Operations directory", () => {
       for (const title of titles) await expect(page.locator(".hub-tools")).toContainText(title);
       await expect(page.locator(".hub-topbar > a")).toHaveAttribute("href", homeHref);
       await expect(page.locator(".hub-radar > a")).toHaveAttribute("href", radarHref);
+      const adminLink = page.locator(".hub-admin-access");
+      await expect(adminLink).toHaveAttribute("href", "https://admin.comercialhmatiasps.com/");
+      await expect(adminLink).toHaveAttribute("target", "_blank");
+      await expect(adminLink).toHaveAttribute("rel", "noopener noreferrer");
+      await expect(adminLink).toHaveAttribute("referrerpolicy", "no-referrer");
       await expect(page.locator(".hub-tools input, .hub-tools form, input[type=password]")).toHaveCount(0);
       await expect(page.locator(".hub-control-note")).toContainText(/noindex|noindex/i);
+    }
+  });
+
+  test("Portuguese and English public SOURCE AO pages expose the protected admin sign-in entry", async ({ page }) => {
+    for (const route of ["/source-ao/", "/en/source-ao/"]) {
+      await page.goto(route);
+      const adminLink = page.locator(".source-admin-link");
+      await expect(adminLink).toBeVisible();
+      await expect(adminLink).toHaveAttribute("href", "https://admin.comercialhmatiasps.com/");
+      await expect(adminLink).toHaveAttribute("target", "_blank");
+      await expect(adminLink).toHaveAttribute("rel", "noopener noreferrer");
+      await expect(adminLink).toHaveAttribute("referrerpolicy", "no-referrer");
     }
   });
 
