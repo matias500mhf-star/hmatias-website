@@ -145,6 +145,18 @@ test.describe("SOURCE AO Smart RFQ", () => {
     }
   });
 
+  test("private tracking keeps access keys in the URL fragment, not the query string", async ({ page }) => {
+    const accessToken = "a".repeat(64);
+    await page.goto("/source-ao/track/#id=sr_0123456789abcdef&token=" + accessToken);
+    await expect(page.locator("#errorTitle")).toHaveText("Acompanhamento ainda não disponível.");
+    const locationParts = await page.evaluate(() => ({
+      search: window.location.search,
+      hash: window.location.hash,
+    }));
+    expect(locationParts.search).toBe("");
+    expect(locationParts.hash).toContain("token=" + accessToken);
+  });
+
   test("preview without a staging API prepares a complete manual handoff without attempting registration", async ({ page }) => {
     const registrationRequests: string[] = [];
     page.on("request", request => {
