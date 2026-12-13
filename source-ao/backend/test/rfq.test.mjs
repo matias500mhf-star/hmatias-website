@@ -340,6 +340,33 @@ test('in-stock evidence approval rejects missing references and future dates',as
 
 
 
+
+test('authenticated admin API CORS preflight is restricted to the HMATIAS origin and headers',async()=>{
+  const {db,env}=testEnvironment();
+  env.PUBLIC_ORIGIN='https://comercialhmatiasps.com';
+  const endpoint='https://api.test/api/admin/purchase-orders/po_00000000-0000-4000-8000-000000000000/status';
+  const preflight=async(origin,method,headers='authorization,content-type')=>router.fetch(new Request(endpoint,{
+    method:'OPTIONS',
+    headers:{
+      origin,
+      'access-control-request-method':method,
+      'access-control-request-headers':headers
+    }
+  }),env);
+
+  const allowed=await preflight(env.PUBLIC_ORIGIN,'POST');
+  assert.equal(allowed.status,204);
+  assert.equal(allowed.headers.get('access-control-allow-origin'),env.PUBLIC_ORIGIN);
+  assert.match(allowed.headers.get('access-control-allow-methods')||/POST/,'POST');
+  assert.match(allowed.headers.get('access-control-allow-headers')||'','authorization');
+  assert.match(allowed.headers.get('access-control-allow-headers')||'','content-type');
+
+  assert.equal((await preflight('https://attacker.example','POST')).status,403);
+  assert.equal((await preflight(env.PUBLIC_ORIGIN,'DELETE')).status,403);
+  assert.equal((await preflight(env.PUBLIC_ORIGIN,'POST','authorization,x-admin-token')).status,403);
+  db.close();
+});
+
 test('private Sourcing Desk exposes guarded PO issuance, operations and tokenised tracking',()=>{
   const deskHtml=readFileSync(new URL('../../requests.html',import.meta.url),'utf8');
   const deskScript=readFileSync(new URL('../../requests.js',import.meta.url),'utf8');
