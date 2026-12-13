@@ -174,7 +174,8 @@ for (const filename of operationsPages) {
   html = html
     .replace(/<script\b[^>]*id=["']Cookiebot["'][^>]*>[\s\S]*?<\/script>\s*/gi, "")
     .replace(/<script\b[^>]*src=["'][^"']*tag-manager\.js[^"']*["'][^>]*>\s*<\/script>\s*/gi, "")
-    .replaceAll('href="index.html"', 'href="' + (isEnglish ? "/en/source-ao/" : "/source-ao/") + '"');
+    .replaceAll('href="index.html"', 'href="' + (isEnglish ? "/en/source-ao/" : "/source-ao/") + '"')
+    .replaceAll('href="https://source-ao-api.matias500-mhf.workers.dev/internal/website-leads" target="_blank" rel="noopener noreferrer"', 'href="website-leads.html"');
 
   html = html.replace(/<meta\b[^>]*\bname=["']robots["'][^>]*>\s*/gi, "");
   html = html.replace(/<meta\b[^>]*\bname=["']referrer["'][^>]*>\s*/gi, "");
