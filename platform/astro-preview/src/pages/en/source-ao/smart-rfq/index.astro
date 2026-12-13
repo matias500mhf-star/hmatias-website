@@ -2,23 +2,13 @@
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
 import SourceAoAssistant from "../../../../components/SourceAoAssistant.astro";
 import SourceAoRfqForm from "../../../../components/SourceAoRfqForm.astro";
-import { isPublicProductionBuild } from "../../../../data/site";
+import { resolveSourceAoRuntime } from "../../../../data/site";
 
 const isProductionBuild = isPublicProductionBuild(Astro.site?.hostname);
-const candidateApiBase = String(import.meta.env.PUBLIC_SOURCE_AO_API_BASE ?? "").trim();
-let sourceAoApiBase = "";
-try {
-  const parsed = new URL(candidateApiBase);
-  const isStagingApi = parsed.hostname.toLowerCase().includes("staging");
-  if (parsed.protocol === "https:" && (isProductionBuild ? !isStagingApi : isStagingApi)) {
-    sourceAoApiBase = parsed.origin;
-  }
-} catch {
-  sourceAoApiBase = "";
-}
-if (isProductionBuild && !sourceAoApiBase) {
-  throw new Error("Production SOURCE AO Smart RFQ requires a valid HTTPS production API base. Set PUBLIC_SOURCE_AO_API_BASE before building.");
-}
+const sourceAoRuntime = resolveSourceAoRuntime(
+  String(import.meta.env.PUBLIC_SOURCE_AO_API_BASE ?? ""),
+  Astro.site?.hostname,
+);
 ---
 <BaseLayout
   title="Quotation Request / RFQ · SOURCE AO"
@@ -30,7 +20,7 @@ if (isProductionBuild && !sourceAoApiBase) {
     <span data-pt="PEDIDO DE COTAÇÃO · HMATIAS" data-en="QUOTATION REQUEST · HMATIAS">QUOTATION REQUEST · HMATIAS</span>
   </div>
   {!sourceAoApiBase && <p class="source-rfq-stage-note" role="status" data-pt="Pré-visualização isolada: o registo online só será activado quando a API de staging estiver configurada. Esta página não envia pedidos para a base de dados de produção." data-en="Isolated preview: online registration will only be enabled when the staging API is configured. This page does not submit requests to the production database.">Isolated preview: online registration will only be enabled when the staging API is configured. This page does not submit requests to the production database.</p>}
-  <SourceAoRfqForm apiBase={sourceAoApiBase} lang="en" environment={isProductionBuild ? "production" : "preview"} />
+  <SourceAoRfqForm apiBase={sourceAoRuntime.apiBase} lang="en" environment={sourceAoRuntime.environment} />
   <SourceAoAssistant />
 </BaseLayout>
 <style>
