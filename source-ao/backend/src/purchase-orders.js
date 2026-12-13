@@ -6,6 +6,15 @@ const PO_STATUSES=new Set([
   'DESEMBARACO','ENTREGUE','CANCELADA'
 ]);
 const MATCH_STATUSES=new Set(['PENDENTE','DIVERGENCIA','APROVADO']);
+const PO_TRANSITIONS={
+  PO_EMITIDA:new Set(['PO_EMITIDA','CONFIRMADA','CANCELADA']),
+  CONFIRMADA:new Set(['CONFIRMADA','EM_PREPARACAO','CANCELADA']),
+  EM_PREPARACAO:new Set(['EM_PREPARACAO','EM_TRANSITO','CANCELADA']),
+  EM_TRANSITO:new Set(['EM_TRANSITO','DESEMBARACO','ENTREGUE','CANCELADA']),
+  DESEMBARACO:new Set(['DESEMBARACO','EM_TRANSITO','ENTREGUE','CANCELADA']),
+  ENTREGUE:new Set(['ENTREGUE']),
+  CANCELADA:new Set(['CANCELADA'])
+};
 
 function headers(env){
   return {
@@ -154,6 +163,9 @@ export async function updatePurchaseOrder(request,env,poId){
   if(!current)return fail(env,404,'purchase_order_not_found','Purchase order does not exist.');
   const status=data.tracking_status===undefined?current.tracking_status:String(data.tracking_status).trim().toUpperCase();
   if(!PO_STATUSES.has(status))return fail(env,400,'invalid_status','Unsupported purchase order status.');
+  if(!PO_TRANSITIONS[current.tracking_status]?.has(status)){
+    return fail(env,409,'invalid_status_transition','The purchase order cannot move backwards or leave a final status.');
+  }
   const supplier=data.supplier_ref===undefined?{ok:true,value:current.supplier_ref}:cleanText(data.supplier_ref,160);
   const notes=data.logistics_notes===undefined?{ok:true,value:current.logistics_notes}:cleanText(data.logistics_notes,1200);
   const delivery=data.estimated_delivery===undefined?{ok:true,value:current.estimated_delivery}:parseDate(data.estimated_delivery);
