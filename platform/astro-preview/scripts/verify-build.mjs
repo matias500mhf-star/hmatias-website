@@ -1098,6 +1098,7 @@ for (const pagePath of generatedPages) {
       assert.match(pageHtml, /noindex|noindex/i, "Operations hub must state that search exclusion is not access control: " + relativePagePath);
       assert.match(pageHtml, /noindex, nofollow, noarchive/, "Operations hub must remain noindex: " + relativePagePath);
       assert.match(pageHtml, /no-referrer/, "Operations hub must suppress referrer data: " + relativePagePath);
+    }
     continue;
   }
   if (isSourceAoLanding || isSourceAoPartner) {
