@@ -4,7 +4,7 @@ import sourceLogo from "../../../../images/source-ao-logo.svg";
 interface Props {
   apiBase?: string;
   lang?: "pt-AO" | "en";
-  environment?: "preview" | "production";
+  environment?: "preview" | "staging" | "production";
 }
 
 const { apiBase = "", lang = "pt-AO", environment = "preview" } = Astro.props;
