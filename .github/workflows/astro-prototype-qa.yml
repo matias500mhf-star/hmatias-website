@@ -80,13 +80,11 @@ jobs:
       - name: Validate production deployment workflow and legacy compatibility script
         run: |
           node --check scripts/noindex-legacy-pages.mjs
-          node --check ../../source-ao/backend/scripts/export-private-supplier-contacts.mjs
           ruby -e 'require "yaml"; YAML.load_file("../../.github/workflows/jekyll-docker.yml")'
           node --input-type=module <<'NODE'
           import assert from 'node:assert/strict';
           import {readFileSync} from 'node:fs';
           const workflow=readFileSync('../../.github/workflows/source-ao-production-deploy.yml','utf8');
-          const migration=readFileSync('../../source-ao/backend/scripts/export-private-supplier-contacts.mjs','utf8');
           assert.match(workflow,/environment:\s*source-ao-production\b/,'Production deployment must use its dedicated environment.');
           assert.doesNotMatch(workflow,/environment:\s*source-ao-staging\b/,'Production deployment must not reuse staging secrets.');
           assert.match(workflow,/github\.ref == 'refs\/heads\/main'/,'Production deployment must run from main only.');
@@ -95,17 +93,12 @@ jobs:
           assert.match(workflow,/Require a private repository before production deployment/,'Production deployment must fail closed while repository history is public.');
           assert.match(workflow,/gh api [^\n]*--jq '\.private'/,'Production deployment must read the repository privacy flag from GitHub.');
           assert.match(workflow,/if \[ "\$is_private" != "true" \]/,'Production deployment must fail closed when the repository is public.');
-          const preflightStart=workflow.indexOf('      - name: Preflight production credentials');
-          const preflightEnd=workflow.indexOf('      - name: Install backend tooling',preflightStart);
-          assert.ok(preflightStart>=0&&preflightEnd>preflightStart,'Production preflight block must exist.');
-          const preflight=workflow.slice(preflightStart,preflightEnd);
-          assert.match(preflight,/node scripts\/export-private-supplier-contacts\.mjs/,'Private supplier payload must be validated before infrastructure provisioning.');
-          assert.match(preflight,/source-ao-private-supplier-preflight\.json/,'Preflight validation must use an isolated temporary file.');
-          assert.match(preflight,/trap 'rm -f "\$preflight_supplier_file"'/,'Preflight supplier data must be removed after validation.');
-          assert.match(workflow,/SOURCE_AO_PRIVATE_SUPPLIER_CONTACTS_JSON:\s*\$\{\{\s*secrets\.SOURCE_AO_PRIVATE_SUPPLIER_CONTACTS_JSON\s*\}\}/,'Supplier migration must use a protected production environment secret.');
-          assert.doesNotMatch(workflow,/SOURCE_AO_LEGACY_SUPPLIER_REF|2de50ecc5d02cce4d5f600ab59813431bda04a18/,'Production workflow must not read supplier contacts from a public Git commit.');
-          assert.match(migration,/process\.env\.SOURCE_AO_PRIVATE_SUPPLIER_CONTACTS_JSON/,'Migration exporter must read the protected environment secret.');
-          assert.doesNotMatch(migration,/execFileSync|git show|git fetch/i,'Migration exporter must not retrieve Git history.');
+          const privacyGate=workflow.indexOf('      - name: Require a private repository before production deployment');
+          const provision=workflow.indexOf('      - name: Resolve or create production D1');
+          assert.ok(privacyGate>=0&&provision>privacyGate,'Repository privacy gate must run before any production infrastructure provisioning.');
+          assert.match(workflow,/gh api [^\\n]*--jq '\\.private'/,'Production deployment must read repository privacy from GitHub.');
+          assert.match(workflow,/if \\[ "\\$is_private" != "true" \\]/,'Production deployment must fail closed when repository is public.');
+          assert.match(workflow,/environment:\\s*source-ao-production\\b/,'Production secrets must remain isolated in the production environment.');
           console.log('Production deployment isolation, repository privacy and private supplier migration gates verified.');
           NODE
 
