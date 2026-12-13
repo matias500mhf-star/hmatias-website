@@ -169,17 +169,17 @@ const operationsPages = [
 for (const filename of operationsPages) {
   const filePath = resolve(publicSourceAo, filename);
   let html = readFileSync(filePath, "utf8");
+  const isEnglish = /<html\b[^>]*\blang=["']en["']/i.test(html);
   // Internal tools do not require third-party analytics or consent tooling.
   html = html
     .replace(/<script\b[^>]*id=["']Cookiebot["'][^>]*>[\s\S]*?<\/script>\s*/gi, "")
     .replace(/<script\b[^>]*src=["'][^"']*tag-manager\.js[^"']*["'][^>]*>\s*<\/script>\s*/gi, "")
-    .replaceAll('href="index.html"', 'href="/source-ao/"');
+    .replaceAll('href="index.html"', 'href="' + (isEnglish ? "/en/source-ao/" : "/source-ao/") + '"');
 
   html = html.replace(/<meta\b[^>]*\bname=["']robots["'][^>]*>\s*/gi, "");
   html = html.replace(/<meta\b[^>]*\bname=["']referrer["'][^>]*>\s*/gi, "");
   html = html.replace(/<head\b[^>]*>/i, '<head>\n  <meta name="robots" content="noindex, nofollow, noarchive">\n  <meta name="referrer" content="no-referrer">');
 
-  const isEnglish = /<html\b[^>]*\blang=["']en["']/i.test(html);
   const hubLabel = isEnglish ? "Operations Hub" : "Centro de Operações";
   const hubHref = isEnglish ? "/en/source-ao/operations/" : "/source-ao/operations/";
   const hubLink = '<a class="btn btn-outline btn-small" href="' + hubHref + '">' + hubLabel + '</a>';
