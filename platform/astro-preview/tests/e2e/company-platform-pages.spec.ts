@@ -37,7 +37,8 @@ test.describe("HMATIAS company and platform pages", () => {
         await expect(page.locator(".about-contact-actions a[href='/contacto/']")).toHaveCount(1);
         const commercialEmail = page.locator(".about-contact-actions a[href^='mailto:geral@comercialhmatiasps.com']");
         await expect(commercialEmail).toHaveCount(1);
-        await expect(commercialEmail).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\\.com\\?subject=/);
+        const commercialEmailHref = await commercialEmail.getAttribute("href");
+        expect(commercialEmailHref?.startsWith("mailto:geral@comercialhmatiasps.com?subject=")).toBe(true);
         await expect(commercialEmail).toBeVisible();
       }
     }
