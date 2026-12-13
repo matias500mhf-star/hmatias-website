@@ -142,7 +142,8 @@ export async function createPurchaseOrder(request,env,requestId){
   return json(env,{ok:true,purchase_order:{
     id,po_code:poCode,request_id:requestId,currency,total_amount:Number(totalMinor)/100,
     tracking_status:status,estimated_delivery:delivery.value,created_at:timestamp,
-    tracking_path:`/api/purchase-orders/${id}?token=${token}`
+    tracking_path:`/api/purchase-orders/${id}?token=${token}`,
+    tracking_page_path:`/source-ao/track.html#po=${id}&token=${token}`
   }},201);
 }
 
