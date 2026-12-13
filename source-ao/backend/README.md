@@ -196,6 +196,14 @@ logistics status, estimated delivery and 3-Way Matching state. Amount, currency,
 supplier references, document references, reviewer identity and logistics
 notes remain admin-only.
 
+The private Sourcing Desk at `/source-ao/requests.html` lists the POs
+under each RFQ. It requires an in-memory admin session; the token is not written
+to browser storage. PO creation is permitted only while the sourcing request is
+in `awarded` or `purchased`. The operator receives the private tracking link
+at creation time; the bearer token is not returned by the subsequent PO list
+endpoint. Admin API preflight is limited to `PUBLIC_ORIGIN`, methods
+`GET/POST/PATCH` and the `authorization` / `content-type` headers.
+
 The administrator records the three document references (PO, delivery note
 and invoice) and the reviewer when changing 3-Way Matching to `APROVADO`.
 This is a manual administrative attestation: the current Worker does not
