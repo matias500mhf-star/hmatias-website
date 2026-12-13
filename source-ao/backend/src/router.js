@@ -43,6 +43,7 @@ import {getCommercialDashboard} from './commercial-dashboard.js';
 import {getCollectionsCase,upsertInvoice,addPayment,voidPayment} from './collections.js';
 import {getCommercialActions} from './commercial-actions.js';
 import {listOpportunityPursuits,upsertOpportunityPursuit} from './opportunity-pursuits.js';
+import {createPurchaseOrder,listPurchaseOrders,updatePurchaseOrder,updatePurchaseOrderCompliance,getPublicPurchaseOrder} from './purchase-orders.js';
 
 function securityFailure(env,requestId){
   return new Response(JSON.stringify({
@@ -156,6 +157,16 @@ export default {
           response=await createSourcingRequest(request,env);
         }else if(request.method==='POST' && url.pathname==='/api/partner-applications'){
           response=await createPartnerApplication(request,env);
+        }else if(request.method==='GET' && /^\/api\/purchase-orders\/po_[0-9a-f-]{36}$/.test(url.pathname)){
+          response=await getPublicPurchaseOrder(request,env,url.pathname.split('/').pop());
+        }else if(request.method==='POST' && /^\/api\/admin\/sourcing-requests\/sr_[0-9a-f-]{36}\/purchase-orders$/.test(url.pathname)){
+          response=await createPurchaseOrder(request,env,url.pathname.split('/').at(-2));
+        }else if(request.method==='GET' && /^\/api\/admin\/sourcing-requests\/sr_[0-9a-f-]{36}\/purchase-orders$/.test(url.pathname)){
+          response=await listPurchaseOrders(request,env,url.pathname.split('/').at(-2));
+        }else if(request.method==='POST' && /^\/api\/admin\/purchase-orders\/po_[0-9a-f-]{36}\/status$/.test(url.pathname)){
+          response=await updatePurchaseOrder(request,env,url.pathname.split('/').at(-2));
+        }else if(request.method==='POST' && /^\/api\/admin\/purchase-orders\/po_[0-9a-f-]{36}\/compliance$/.test(url.pathname)){
+          response=await updatePurchaseOrderCompliance(request,env,url.pathname.split('/').at(-2));
         }else{
           const publicRequest=url.pathname.match(/^\/api\/sourcing-requests\/([^/]+)$/);
           if(publicRequest && request.method==='GET'){
