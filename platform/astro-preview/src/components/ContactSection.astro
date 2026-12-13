@@ -45,11 +45,11 @@ const headingId = standalone ? "commercial-contact-page-heading" : "components-c
     </div>
     <div class="contact-form-column">
       <ContactForm />
-      <div class="contact-rfq-note">
+      {standalone && <div class="contact-rfq-note">
         <span>{isEnglish ? "TECHNICAL SUPPLY REQUEST" : "PEDIDO TÉCNICO DE FORNECIMENTO"}</span>
         <p>{isEnglish ? "Need to quote several items with quantities, units and specifications?" : "Precisa de cotar vários artigos com quantidades, unidades e especificações?"}</p>
         <a href={supplyRequestUrl}>{isEnglish ? "Open SOURCE AO Smart RFQ" : "Abrir o Smart RFQ do SOURCE AO"} ↗</a>
-      </div>
+      </div>}
     </div>
   </div>
 </section>
