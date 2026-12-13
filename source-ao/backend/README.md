@@ -174,3 +174,55 @@ See [AUTOMATION.md](./AUTOMATION.md) for the scheduled Worker jobs, five-minute 
 - The excluded `item-formaldehyde` item cannot be published. No pricing, stock, supplier identity, contacts, delivery promises or margins are part of the public catalog contract.
 
 See [AUTOMATION.md](./AUTOMATION.md) for the update model and publication boundaries.
+
+## Structured RFQ, purchase orders and 3-Way Matching
+
+The public Smart RFQ continues to use the existing `POST /api/sourcing-requests`
+contract and the encrypted `sourcing_requests.rfq_details_encrypted` payload.
+The extended RFQ contract also accepts the buyer's sector, NIF, delivery
+Incoterm and requested compliance documents. These values are encrypted with
+the rest of the commercial qualification; they are not added as plaintext
+columns and are not included in the public RFQ tracking projection. The
+administrator review endpoint is the authorised view of the complete
+qualification.
+
+Purchase orders are child records of `sourcing_requests`, introduced by
+`0030_purchase_orders_compliance.sql`. This deliberately does not create a
+second `rfqs` table or a second intake path. A sourcing request can have
+multiple POs. Each PO has its own private tracking token, currency, exact
+minor-unit amount, internal supplier reference, delivery status and logistics
+notes. Public PO tracking requires the token and returns only the PO code,
+status, estimated delivery, currency, amount and 3-Way Matching state.
+Supplier references, document references, reviewer identity and logistics
+notes are admin-only.
+
+The administrator records the three document references (PO, delivery note
+and invoice) and the reviewer when changing 3-Way Matching to `APROVADO`.
+This is a manual administrative attestation: the current Worker does not
+inspect file contents or verify an R2 object. Document-reference values are
+identifiers only, not proof of an upload.
+
+### R2 upload is a separate release gate
+
+The current Worker configuration has a D1 binding but no R2 bucket binding or
+authenticated upload endpoint. Therefore the portal and Flutter adapter do
+not claim to upload attachments. Do not treat a local file path or a manually
+entered document reference as an R2 object key. Before enabling uploads, create
+separate staging and production buckets, configure the corresponding Worker
+bindings and access controls, and implement a size/type-checked upload flow
+that verifies the object before attaching its key to a PO or RFQ. Do not point
+staging at a production bucket.
+
+The supplied legacy SQL that creates a new `rfqs` table and the sample
+`/api/rfq` and `/api/track` endpoints are not deployed: they duplicate the
+existing RFQ intake and would expose private request data through enumerable
+codes. Likewise, the sample Wrangler file contains a placeholder D1 database
+ID and is not a deployment configuration. The current Worker `wrangler.jsonc`
+and migrations remain authoritative.
+
+The reusable Flutter API adapter is in `source-ao/mobile/lib/`. It uses the
+same JSON intake endpoint and tokenised tracking paths as the web RFQ, avoids
+`dart:io` and custom CORS headers, and intentionally has no fake attachment
+upload behaviour. The repository does not yet contain a complete Flutter
+application; integrate this adapter into the mobile app's own project and
+supply the staging Worker origin through build-time configuration.
