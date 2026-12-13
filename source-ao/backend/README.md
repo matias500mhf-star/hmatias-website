@@ -192,9 +192,9 @@ second `rfqs` table or a second intake path. A sourcing request can have
 multiple POs. Each PO has its own private tracking token, currency, exact
 minor-unit amount, internal supplier reference, delivery status and logistics
 notes. Public PO tracking requires the token and returns only the PO code,
-status, estimated delivery, currency, amount and 3-Way Matching state.
-Supplier references, document references, reviewer identity and logistics
-notes are admin-only.
+logistics status, estimated delivery and 3-Way Matching state. Amount, currency,
+supplier references, document references, reviewer identity and logistics
+notes remain admin-only.
 
 The administrator records the three document references (PO, delivery note
 and invoice) and the reviewer when changing 3-Way Matching to `APROVADO`.
