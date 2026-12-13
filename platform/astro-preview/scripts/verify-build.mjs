@@ -530,7 +530,6 @@ assert.match(sourceAoTrackScript, /location.hash/, "Private tracking must read p
 for (const [route, language, heading] of [
   ["source-ao/track", "pt-AO", "Acompanhe o pedido sem expor os seus dados."],
   ["en/source-ao/track", "en", "Track your request without exposing your details."],
-  ["en/source-ao/operations", /One operating desk\./, /Distinct control points\./],
 ]) {
   const trackPath = join(outDir, route, "index.html");
   assert.ok(existsSync(trackPath), "Private SOURCE AO tracking page must be generated: /" + route + "/");
@@ -542,6 +541,19 @@ for (const [route, language, heading] of [
   for (const id of ["loadingState", "errorState", "poPanel", "requestPanel", "publicRef", "poPublicCode", "timeline", "poTimeline"]) {
     assert.ok(trackHtml.includes('id="' + id + '"'), "Private tracking control " + id + " is missing: /" + route + "/");
   }
+}
+
+for (const [route, language, heading, subheading] of [
+  ["source-ao/operations", "pt-AO", "Um centro de operações.", "Controlos por função."],
+  ["en/source-ao/operations", "en", "One operating desk.", "Distinct control points."],
+]) {
+  const operationsPath = join(outDir, route, "index.html");
+  assert.ok(existsSync(operationsPath), "Private SOURCE AO operations hub must be generated: /" + route + "/");
+  const operationsHtml = readFileSync(operationsPath, "utf8");
+  assert.ok(operationsHtml.includes('<html lang="' + language + '"'), "Private operations language is incorrect: /" + route + "/");
+  assert.ok(operationsHtml.includes('content="noindex, nofollow, noarchive"'), "Private operations hub must remain noindex: /" + route + "/");
+  assert.ok(operationsHtml.includes('name="referrer" content="no-referrer"'), "Private operations hub must suppress referrer data: /" + route + "/");
+  assert.ok(operationsHtml.includes(heading) && operationsHtml.includes(subheading), "Private operations heading is missing: /" + route + "/");
 }
 
 const englishSmartRfqHtml = readFileSync(join(outDir, "en", "source-ao", "smart-rfq", "index.html"), "utf8");
