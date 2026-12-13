@@ -5,8 +5,9 @@ import sourceLogo from "../../../../images/source-ao-logo.svg";
 interface Props {
   apiBase?: string;
   lang?: "pt-AO" | "en";
+  environment?: "preview" | "staging" | "production";
 }
-const { apiBase = "", lang = "pt-AO" } = Astro.props;
+const { apiBase = "", lang = "pt-AO", environment = "preview" } = Astro.props;
 const english = lang === "en";
 const homeUrl = english ? "/en/source-ao/" : "/source-ao/";
 const rfqUrl = english ? "/en/source-ao/smart-rfq/" : "/source-ao/smart-rfq/";
@@ -17,10 +18,12 @@ const termsUrl = english ? "/en/source-ao/terms.html" : "/source-ao/terms.html";
 <div class="op-body">
   <div class="source-radar-preview-bar">
     <a href={homeUrl} id="radarHomeLink">SOURCE AO</a>
-    <span>{english ? "PUBLIC OPPORTUNITY RADAR · PREVIEW" : "RADAR PÚBLICO DE OPORTUNIDADES · PRÉ-VISUALIZAÇÃO"}</span>
+    <span>{environment === "production" ? (english ? "PUBLIC OPPORTUNITY RADAR · LIVE" : "RADAR PÚBLICO DE OPORTUNIDADES · OFICIAL") : (english ? "PUBLIC OPPORTUNITY RADAR · PREVIEW" : "RADAR PÚBLICO DE OPORTUNIDADES · PRÉ-VISUALIZAÇÃO")}</span>
   </div>
   {!apiBase && <p class="source-radar-stage-note" role="status">{english ? "Isolated preview: the live opportunity feed is disabled until a staging API is configured. No production data is requested or displayed here." : "Pré-visualização isolada: o feed de oportunidades só é ligado após configuração da API de staging. Esta página não consulta nem apresenta dados de produção."}</p>}
-  {apiBase && <p class="source-radar-stage-note" role="status">{english ? "Staging feed. Only public opportunities approved for publication and with a valid deadline are displayed." : "Feed de staging. São apresentadas apenas oportunidades públicas aprovadas para publicação e com prazo válido."}</p>}
+  {apiBase && <p class="source-radar-stage-note" role="status">{environment === "production"
+    ? (english ? "Official public feed. Only opportunities approved by HMATIAS for publication and with a valid deadline are displayed." : "Feed público oficial. São apresentadas apenas oportunidades aprovadas pela HMATIAS para publicação e com prazo válido.")
+    : (english ? "Staging feed. Only public opportunities approved for publication and with a valid deadline are displayed." : "Feed de staging. São apresentadas apenas oportunidades públicas aprovadas para publicação e com prazo válido.")}</p>}
 
   <header class="topbar op-topbar">
     <div class="shell nav">
@@ -31,7 +34,7 @@ const termsUrl = english ? "/en/source-ao/terms.html" : "/source-ao/terms.html";
         <a class="source-header-email" href="mailto:geral@comercialhmatiasps.com" aria-label={english ? "HMATIAS commercial email" : "E-mail comercial HMATIAS"}>
           <span aria-hidden="true">✉</span>
         </a>
-        <span class="op-live-pill"><i></i><span id="liveStateLabel">{apiBase ? (english ? "Staging feed" : "Feed de staging") : (english ? "Preview only" : "Pré-visualização")}</span></span>
+        <span class="op-live-pill"><i></i><span id="liveStateLabel">{apiBase ? (environment === "production" ? (english ? "Live public feed" : "Feed público oficial") : (english ? "Staging feed" : "Feed de staging")) : (english ? "Preview only" : "Pré-visualização")}</span></span>
         <button class="lang" type="button" id="langToggle" aria-label={english ? "PT — Switch to Portuguese" : "EN — Mudar para inglês"}>{english ? "PT" : "EN"}</button>
         <a class="btn btn-outline btn-small" id="radarBackLink" href={homeUrl} data-i18n="back">{english ? "← Source AO" : "← Source AO"}</a>
       </div>
@@ -129,8 +132,8 @@ const termsUrl = english ? "/en/source-ao/terms.html" : "/source-ao/terms.html";
   </footer>
 </div>
 
-<script is:inline define:vars={{ apiBase }}>
-  window.SOURCE_AO_RUNTIME = Object.freeze({ environment: "preview", apiBase: typeof apiBase === "string" ? apiBase : "" });
+<script is:inline define:vars={{ apiBase, environment }}>
+  window.SOURCE_AO_RUNTIME = Object.freeze({ environment: typeof environment === "string" ? environment : "preview", apiBase: typeof apiBase === "string" ? apiBase : "" });
 </script>
 <script>
   import "../../../../source-ao/api-client.js";
