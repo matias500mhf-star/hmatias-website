@@ -78,11 +78,13 @@ jobs:
       - name: Validate production deployment workflow and legacy compatibility script
         run: |
           node --check scripts/noindex-legacy-pages.mjs
+          node --check ../../source-ao/backend/scripts/export-private-supplier-contacts.mjs
           ruby -e 'require "yaml"; YAML.load_file("../../.github/workflows/jekyll-docker.yml")'
           node --input-type=module <<'NODE'
           import assert from 'node:assert/strict';
           import {readFileSync} from 'node:fs';
           const workflow=readFileSync('../../.github/workflows/source-ao-production-deploy.yml','utf8');
+          const migration=readFileSync('../../source-ao/backend/scripts/export-private-supplier-contacts.mjs','utf8');
           assert.match(workflow,/environment:\s*source-ao-production\b/,'Production deployment must use its dedicated environment.');
           assert.doesNotMatch(workflow,/environment:\s*source-ao-staging\b/,'Production deployment must not reuse staging secrets.');
           assert.match(workflow,/github\.ref == 'refs\/heads\/main'/,'Production deployment must run from main only.');
@@ -90,7 +92,11 @@ jobs:
           assert.doesNotMatch(workflow,/^  push:/m,'Production deployment must not be triggered by a push marker.');
           assert.match(workflow,/Require a private repository before production deployment/,'Production deployment must fail closed while repository history is public.');
           assert.match(workflow,/repository\.private===true/,'Production deployment must verify repository privacy at runtime.');
-          console.log('Production deployment isolation and privacy gates verified.');
+          assert.match(workflow,/SOURCE_AO_PRIVATE_SUPPLIER_CONTACTS_JSON:\s*\$\{\{\s*secrets\.SOURCE_AO_PRIVATE_SUPPLIER_CONTACTS_JSON\s*\}\}/,'Supplier migration must use a protected production environment secret.');
+          assert.doesNotMatch(workflow,/SOURCE_AO_LEGACY_SUPPLIER_REF|2de50ecc5d02cce4d5f600ab59813431bda04a18/,'Production workflow must not read supplier contacts from a public Git commit.');
+          assert.match(migration,/process\.env\.SOURCE_AO_PRIVATE_SUPPLIER_CONTACTS_JSON/,'Migration exporter must read the protected environment secret.');
+          assert.doesNotMatch(migration,/execFileSync|git show|git fetch/i,'Migration exporter must not retrieve Git history.');
+          console.log('Production deployment isolation, repository privacy and private supplier migration gates verified.');
           NODE
 
       - name: Verify Source AO RFQ contract and persistence
