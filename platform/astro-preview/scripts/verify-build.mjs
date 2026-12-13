@@ -210,7 +210,12 @@ const englishExploreHtml = englishFooterHtml.match(/<nav class="footer-column fo
 assert.ok(englishExploreHtml, "English Explore footer column is missing");
 assert.equal((englishExploreHtml.match(/<a\b/g) || []).length, 3, "English Explore must contain exactly three links");
 assert.doesNotMatch(englishExploreHtml, /KARTA|karta/i, "Retired KARTA product must not appear in English Explore");
-assert.doesNotMatch(englishHomeHtml.match(/<main[\s\S]*?<\/main>/)?.[0] ?? "", /SOURCE AO|source-ao-highlight/i, "English homepage main content must not promote SOURCE AO");
+const englishHomepageMain = englishHomeHtml.match(/<main[\s\S]*?<\/main>/)?.[0] ?? "";
+assert.doesNotMatch(englishHomepageMain, /<section[^>]*class=["'][^"']*\bsource-ao-highlight\b/i,
+  "English homepage must not contain a dedicated SOURCE AO promotional section");
+const englishContextualSupplyRfq = englishHomepageMain.match(/<div class=["']contact-rfq-note["'][\s\S]*?<\/div>/)?.[0] ?? "";
+assert.match(englishContextualSupplyRfq, /href=["']\/en\/source-ao\/smart-rfq\//,
+  "The English commercial contact section must retain its contextual multi-item supply RFQ route");
 assert.doesNotMatch(englishHomeHtml, /<section class="karta-feature"/, "KARTA must not be an English homepage section");
 assert.ok(html.includes('href="/empresa/">Sobre a HMATIAS'), "Footer About link must point to the About page");
 assert.ok(html.includes('href="/credibilidade/">Credibilidade'), "Footer credibility link must point to the credibility page");
