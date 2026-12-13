@@ -35,6 +35,10 @@ test.describe("HMATIAS company and platform pages", () => {
       if (route === "/empresa/" || route === "/en/about/") {
         await expect(page.locator(".about-hero-actions a[href='/contacto/']")).toHaveCount(1);
         await expect(page.locator(".about-contact-actions a[href='/contacto/']")).toHaveCount(1);
+        const commercialEmail = page.locator(".about-contact-actions a[href^='mailto:geral@comercialhmatiasps.com']");
+        await expect(commercialEmail).toHaveCount(1);
+        await expect(commercialEmail).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\\.com\\?subject=/);
+        await expect(commercialEmail).toBeVisible();
       }
     }
   });
