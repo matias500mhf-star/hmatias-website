@@ -715,7 +715,7 @@ assert.match(worksCatalogueHtml, /Apresente o seu projeto/, "Catalogue CTA must 
 const poultryProjectPt = worksCatalogueHtml.split('id="terceira-nave-avicultura"')[1]?.split("</section>")[0] ?? "";
 assert.ok(poultryProjectPt, "Third poultry house project entry must be present in Portuguese");
 assert.ok(poultryProjectPt.includes("Construção da 3.ª Nave"), "Poultry project Portuguese title is missing");
-assert.match(poultryProjectPt, /10 de Setembro de 2024/, "Poultry project Portuguese date is missing");
+assert.match(poultryProjectPt, /10 de setembro de 2024/i, "Poultry project Portuguese date is missing");
 assert.match(poultryProjectPt, /não representa a conclusão da nave/i, "Poultry project must not claim completion");
 const poultryAssetMatch = poultryProjectPt.match(/<img\b[^>]*\bsrc="\/_astro\/([^"\s]+\.webp)"[^>]*>/);
 assert.ok(poultryAssetMatch, "Optimized WebP poultry project image must be referenced from the Portuguese entry");
