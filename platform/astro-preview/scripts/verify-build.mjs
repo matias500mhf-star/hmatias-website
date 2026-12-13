@@ -506,6 +506,8 @@ assert.ok(previewCatalogEndpoint.includes('public-catalog.json'), 'Astro fallbac
 assert.match(sourceRfqScript, /fetch\(apiBase\(\)\+'\/api\/sourcing-requests'/, "SOURCE AO RFQ must post requests to its configured API");
 assert.match(sourceRfqScript, /result\?\.ok!==true/, "SOURCE AO RFQ must require a confirmed API response");
 assert.match(sourceRfqScript, /trackingUrl\(result\.request\.status_path\)/, "SOURCE AO RFQ must validate and expose the private tracking link");
+assert.match(sourceRfqScript, /isAstroSmartRfqRoute/, "Astro Smart RFQ must use its private tracking route");
+assert.match(sourceRfqScript, /source-ao\\/track\\//, "Astro Smart RFQ must route tracking links to the dedicated SOURCE AO page");
 const sourceAoTrackScript = readFileSync(new URL("../../../source-ao/track.js", import.meta.url), "utf8");
 assert.match(sourceAoTrackScript, /cache:'no-store'/, "Private tracking must request current status without caching");
 assert.match(sourceAoTrackScript, /location.hash/, "Private tracking must read private access tokens from the URL fragment");
