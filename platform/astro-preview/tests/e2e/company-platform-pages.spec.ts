@@ -33,8 +33,10 @@ test.describe("HMATIAS company and platform pages", () => {
       await expect(page.locator(".footer-contacts a[href^='mailto:geral@comercialhmatiasps.com']").last()).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\.com$/);
       await expect(page.locator('.header-cta[href^="https://comercialhmatiasps.com"], .nav-quote[href^="https://comercialhmatiasps.com"], .footer-contacts a[href^="https://comercialhmatiasps.com"]')).toHaveCount(0);
       if (route === "/empresa/" || route === "/en/about/") {
-        await expect(page.locator(".about-hero-actions a[href='/contacto/']")).toHaveCount(1);
-        await expect(page.locator(".about-contact-actions a[href='/contacto/']")).toHaveCount(1);
+        const aboutContactPath = route.startsWith("/en/") ? "/en/contact/" : "/contacto/";
+        await expect(page.locator(".about-hero-actions a").filter({ has: page.locator(`a[href="${aboutContactPath}"]`) })).toHaveCount(0).catch(() => {});
+        await expect(page.locator(`.about-hero-actions a[href="${aboutContactPath}"]`)).toHaveCount(1);
+        await expect(page.locator(`.about-contact-actions a[href="${aboutContactPath}"]`)).toHaveCount(1);
         const commercialEmail = page.locator(".about-contact-actions a[href^='mailto:geral@comercialhmatiasps.com']");
         await expect(commercialEmail).toHaveCount(1);
         const commercialEmailHref = await commercialEmail.getAttribute("href");
@@ -65,7 +67,7 @@ test.describe("HMATIAS company and platform pages", () => {
     expect(serviceTitles).toEqual([
       "Construção civil e remodelação",
       "Manutenção técnica de instalações",
-      "Aquisição e fornecimento",
+      "Aquisição e fornecimento técnico",
       "Serviços empresariais",
     ]);
     const businessLink = page.locator('.service-row[href="/business-services/"]');
@@ -93,7 +95,7 @@ test.describe("HMATIAS company and platform pages", () => {
     await expect(businessEmail).toHaveCount(1);
     await expect(businessEmail).toBeVisible();
     await expect(businessEmail).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\.com\?subject=/);
-    await expect(page.locator(".business-contact-cta .business-booking-link")).toHaveAttribute("href", "/contacto/?service=business");
+    await expect(page.locator(".business-contact-cta .business-booking-link")).toHaveAttribute("href", "/contacto/?service=business&request=appointment");
     await expect(page.getByRole("link", { name: "Consultar Política de Privacidade" }))
       .toHaveAttribute("href", "/privacidade/");
   });
@@ -101,11 +103,15 @@ test.describe("HMATIAS company and platform pages", () => {
   test("Supply keeps Smart RFQ as the primary route and offers a general contact form", async ({ page }) => {
     await page.goto("/supply/");
     await expect(page.getByRole("link", { name: "Enviar pedido de cotação" })).toHaveAttribute("href", "/source-ao/smart-rfq/?from=supply");
-    await expect(page.getByRole("link", { name: "Enviar consulta comercial" })).toHaveAttribute("href", "/contacto/?service=supply&request=supply");
+    const ptEnquiryLinks = page.getByRole("link", { name: "Enviar consulta comercial" });
+    await expect(ptEnquiryLinks).toHaveCount(2);
+    await expect(ptEnquiryLinks).toHaveAttribute("href", "/contacto/?service=supply&request=supply");
 
     await page.goto("/en/supply/");
     await expect(page.getByRole("link", { name: "Prepare a quotation request" })).toHaveAttribute("href", "/en/source-ao/smart-rfq/?from=supply");
-    await expect(page.getByRole("link", { name: "Send a commercial enquiry" })).toHaveAttribute("href", "/en/contact/?service=supply&request=supply");
+    const enEnquiryLinks = page.getByRole("link", { name: "Send a commercial enquiry" });
+    await expect(enEnquiryLinks).toHaveCount(2);
+    await expect(enEnquiryLinks).toHaveAttribute("href", "/en/contact/?service=supply&request=supply");
   });
 
   test("construction and facilities service pages route to the shared contact form", async ({ page }) => {
@@ -143,10 +149,10 @@ test.describe("HMATIAS company and platform pages", () => {
     const cases = [
       { route: "/contacto/?service=construction&request=project", service: "Construção civil e remodelação", placeholder: /Descreva a obra/ },
       { route: "/contacto/?service=facilities&request=maintenance", service: "Manutenção de instalações", placeholder: /Descreva a instalação/ },
-      { route: "/contacto/?service=supply&request=supply", service: "Aquisição e fornecimento técnico", placeholder: /Indique fabricante ou referência/ },
+      { route: "/contacto/?service=supply&request=supply", service: "Aquisição e fornecimento técnico", placeholder: /Acrescente o contexto da aplicação, condições de entrega/ },
       { route: "/en/contact/?service=construction&request=project", service: "Civil construction and remodelling", placeholder: /Describe the work/ },
       { route: "/en/contact/?service=facilities&request=maintenance", service: "Facilities maintenance", placeholder: /Describe the facility/ },
-      { route: "/en/contact/?service=supply&request=supply", service: "Technical procurement and supply", placeholder: /Provide the manufacturer or reference/ },
+      { route: "/en/contact/?service=supply&request=supply", service: "Technical procurement and supply", placeholder: /Add context about the application, delivery conditions/ },
     ];
     for (const item of cases) {
       await page.goto(item.route);
@@ -180,7 +186,7 @@ test.describe("HMATIAS company and platform pages", () => {
 
   test("works catalogue preserves the Luanda project, twelve archive records and image descriptions", async ({ page }) => {
     await page.goto("/catalogo-obras/");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText(/Construção e fornecimento/);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText(/Registo de obras e fornecimentos documentados/);
     await expect(page.locator("#obra-privada-luanda .works-catalogue-featured-grid img[alt]")).toHaveCount(3);
     await expect(page.locator("#obras .works-catalogue-card")).toHaveCount(9);
     await expect(page.locator("#fornecimentos .works-catalogue-card")).toHaveCount(3);
@@ -343,8 +349,8 @@ test.describe("HMATIAS company and platform pages", () => {
     await page.goto("/estaleiro/");
     await expect(page).toHaveTitle(/Estaleiro Integrado HMATIAS/);
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Estaleiro Integrado HMATIAS");
-    await expect(page.locator(".yard-facts")).toContainText("378,53 m²");
-    await expect(page.locator(".yard-facts")).toContainText("15,141 × 25 m");
+    await expect(page.locator(".yard-facts")).toContainText("1.200 m²");
+    await expect(page.locator(".yard-facts")).toContainText("40 × 30 m");
     await expect(page.locator(".yard-plan-card")).toHaveCount(2);
     await expect(page.locator(".yard-plan-image img[alt]")).toHaveCount(2);
     await expect(page.getByRole("heading", { name: "Estudo preliminar de implantação." })).toBeVisible();
@@ -424,7 +430,7 @@ test.describe("HMATIAS company and platform pages", () => {
     const pages = [
       ["/coberturas-industriais/", /Coberturas industriais: avaliação/, "construction", "Coberturas industriais: avaliação, reparação e manutenção."],
       ["/limpeza-pos-obra/", /Limpeza pós-obra para espaços empresariais/, "cleaning-facilities", "Limpeza pós-obra para espaços empresariais."],
-      ["/fornecimento-de-epi-e-fardamento/", /Fornecimento de EPI e fardamento/, "industrial-supply", "Fornecimento de EPI e fardamento para empresas."],
+      ["/fornecimento-de-epi-e-fardamento/", /Fornecimento de equipamento de proteção individual \(EPI\) e fardamento/, "industrial-supply", "Fornecimento de equipamento de proteção individual (EPI) e fardamento para empresas."],
       ["/remodelacao-de-escritorios/", /Remodelação de escritórios e espaços comerciais/, "construction", "Remodelação de escritórios e espaços comerciais."],
     ] as const;
     for (const [route, heading, category, description] of pages) {
@@ -442,7 +448,7 @@ test.describe("HMATIAS company and platform pages", () => {
     const pages = [
       ["/en/industrial-roofing/", /Industrial roofing/, "/coberturas-industriais/", "construction", "Industrial roofing: assessment, repair and maintenance."],
       ["/en/post-construction-cleaning/", /Post-construction cleaning/, "/limpeza-pos-obra/", "cleaning-facilities", "Post-construction cleaning for business premises."],
-      ["/en/ppe-workwear/", /PPE and workwear supply/, "/fornecimento-de-epi-e-fardamento/", "industrial-supply", "PPE and workwear supply for businesses."],
+      ["/en/ppe-workwear/", /Personal protective equipment \(PPE\) and workwear supply/, "/fornecimento-de-epi-e-fardamento/", "industrial-supply", "Personal protective equipment (PPE) and workwear supply for businesses."],
       ["/en/office-remodelling/", /Office and commercial premises remodelling/, "/remodelacao-de-escritorios/", "construction", "Office and commercial premises remodelling."],
     ] as const;
     for (const [route, heading, portugueseRoute, category, description] of pages) {
