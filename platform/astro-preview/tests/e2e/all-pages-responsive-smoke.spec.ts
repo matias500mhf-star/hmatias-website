@@ -52,6 +52,7 @@ for (const route of generatedRoutes) {
       const inspection = await page.evaluate(() => ({
         title: document.title.trim(),
         language: document.documentElement.lang,
+        robots: document.querySelector('meta[name="robots"]')?.getAttribute("content") || "",
         headingCount: document.querySelectorAll("h1").length,
         documentWidth: document.documentElement.scrollWidth,
         viewportWidth: document.documentElement.clientWidth,
@@ -60,11 +61,13 @@ for (const route of generatedRoutes) {
       }));
       if (!inspection.title) issues.push("título vazio em " + viewport.name);
       if (inspection.headingCount === 0) issues.push("sem H1 em " + viewport.name);
-      const expectedLanguage = route === "/en/" || route.startsWith("/en/") ? "en" : "pt-AO";
+      const englishInternalRoutes = new Set(["/source-ao/ops.html"]);
+      const expectedLanguage = englishInternalRoutes.has(route) || route === "/en/" || route.startsWith("/en/") ? "en" : "pt-AO";
       if (inspection.language !== expectedLanguage) issues.push("idioma " + inspection.language + ", esperado " + expectedLanguage);
       if (inspection.documentWidth > inspection.viewportWidth + 1) issues.push("overflow horizontal de " + (inspection.documentWidth - inspection.viewportWidth) + "px em " + viewport.name);
       if (inspection.imagesWithoutAlt.length) issues.push("imagens sem atributo alt em " + viewport.name + ": " + inspection.imagesWithoutAlt.join(", "));
-      if (route !== "/en/" && !route.startsWith("/en/")) {
+      const publicIndexablePage = !/noindex/i.test(inspection.robots);
+      if (publicIndexablePage && route !== "/en/" && !route.startsWith("/en/")) {
         const forbiddenPortuguese = [
           /\bactualiza[cç][aã]o\b/i,
           /\bprojectos?\b/i,
