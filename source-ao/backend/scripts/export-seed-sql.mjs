@@ -78,8 +78,9 @@ for(const p of services){
 }
 
 for(const o of opportunities){
-  upsert('opportunities','id,title,type,sector,location,issuer,reference,published_at,deadline,status,source_url,source_checked_at,scope_summary,source_fit',[
-    esc(o.id),esc(o.title),esc(o.type),esc(o.sector),esc(o.location),esc(o.issuer),esc(o.reference),esc(o.published_at),esc(o.deadline),esc(o.status),esc(o.source_url),esc(o.source_checked_at),esc(o.scope_summary),esc(o.source_fit)
+  // Persist fields required by the public API filter; otherwise curated opportunities are invisible.
+  upsert('opportunities','id,title,type,sector,location,country_code,currency_code,issuer,reference,published_at,deadline,status,source_url,source_checked_at,scope_summary,source_fit',[
+    esc(o.id),esc(o.title),esc(o.type),esc(o.sector),esc(o.location),esc(o.country_code||'AO'),esc(o.currency_code||'AOA'),esc(o.issuer),esc(o.reference),esc(o.published_at),esc(o.deadline),esc(o.status),esc(o.source_url),esc(o.source_checked_at),esc(o.scope_summary),esc(o.source_fit)
   ]);
 }
 

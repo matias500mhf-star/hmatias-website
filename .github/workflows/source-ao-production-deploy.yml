@@ -7,13 +7,9 @@ on:
         description: 'Type DEPLOY-PRODUCTION to continue'
         required: true
         type: string
-  push:
-    branches: [main]
-    paths:
-      - '.source-ao-production-release'
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: source-ao-production-deploy
@@ -21,12 +17,11 @@ concurrency:
 
 jobs:
   deploy-production:
-    if: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.confirm == 'DEPLOY-PRODUCTION') }}
+    if: ${{ github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.confirm == 'DEPLOY-PRODUCTION' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 24
-    # Reuse the already-validated Cloudflare credential scope from staging.
-    # Production D1/Worker resources remain separate and are created by this workflow.
-    environment: source-ao-staging
+    # Production credentials must be isolated from staging and protected by reviewers.
+    environment: source-ao-production
     defaults:
       run:
         working-directory: source-ao/backend
@@ -44,14 +39,27 @@ jobs:
         uses: actions/checkout@v5
         with:
           ref: main
-          fetch-depth: 0
-          persist-credentials: true
+          fetch-depth: 1
+          persist-credentials: false
 
       - name: Setup Node 22
         uses: actions/setup-node@v5
         with:
           node-version: '22'
           package-manager-cache: false
+
+      - name: Require a private repository before production deployment
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          is_private="$(gh api "repos/$GITHUB_REPOSITORY" --jq '.private')"
+          if [ "$is_private" != "true" ]; then
+            echo "::error title=Production deployment blocked::The repository must be private because its Git history contains supplier contact data."
+            exit 1
+          fi
 
       - name: Preflight production credentials
         shell: bash
@@ -410,16 +418,9 @@ jobs:
           writeFileSync('source-ao/runtime-config.js',runtime);
           NODE
 
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add source-ao/runtime-config.js
-          if git diff --cached --quiet; then
-            echo "Public runtime already points to production API."
-          else
-            git commit -m "Source AO: connect production API"
-            git pull --rebase origin main
-            git push origin HEAD:main
-          fi
+          # Never push to main from a deployment workflow. Publish the generated
+          # runtime as an artifact for a separately reviewed website release.
+          echo "Production API runtime generated for release review; no repository write performed."
 
       - name: Verify public frontend configuration targets production API
         shell: bash
