@@ -408,6 +408,24 @@ test('purchase orders remain linked to sourcing requests and expose only token-p
   }),env);
   assert.equal(approved.status,200);
 
+  const evidenceChangeWithoutReviewer=await router.fetch(admin('/api/admin/purchase-orders/'+poId+'/compliance',{
+    method:'POST',body:JSON.stringify({
+      invoice_document_ref:'DOC-FAT-002',
+      three_way_match_status:'APROVADO'
+    })
+  }),env);
+  assert.equal(evidenceChangeWithoutReviewer.status,400);
+  assert.equal((await evidenceChangeWithoutReviewer.json()).error.code,'invalid_review');
+
+  const reapproved=await router.fetch(admin('/api/admin/purchase-orders/'+poId+'/compliance',{
+    method:'POST',body:JSON.stringify({
+      invoice_document_ref:'DOC-FAT-002',
+      three_way_match_status:'APROVADO',
+      verified_by:'Segundo responsável de compras'
+    })
+  }),env);
+  assert.equal(reapproved.status,200);
+
   const listed=await router.fetch(admin('/api/admin/sourcing-requests/'+requestId+'/purchase-orders'),env);
   assert.equal(listed.status,200);
   const adminPo=(await listed.json()).results[0];
