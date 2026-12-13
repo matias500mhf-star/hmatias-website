@@ -404,12 +404,6 @@ test('purchase orders remain linked to sourcing requests and expose only token-p
     assert.equal(Object.hasOwn(publicPo,field),false,'Public PO tracking must not disclose '+field);
   }
 
-  const rollbackCompliance=await router.fetch(admin('/api/admin/purchase-orders/'+poId+'/compliance',{
-    method:'POST',body:JSON.stringify({three_way_match_status:'PENDENTE'})
-  }),env);
-  assert.equal(rollbackCompliance.status,409);
-  assert.equal((await rollbackCompliance.json()).error.code,'invalid_match_transition');
-
   const divergenceWithoutReviewer=await router.fetch(admin('/api/admin/purchase-orders/'+poId+'/compliance',{
     method:'POST',body:JSON.stringify({three_way_match_status:'DIVERGENCIA',verification_notes:'Documento por confirmar.'})
   }),env);
@@ -431,6 +425,12 @@ test('purchase orders remain linked to sourcing requests and expose only token-p
     })
   }),env);
   assert.equal(approved.status,200);
+
+  const rollbackCompliance=await router.fetch(admin('/api/admin/purchase-orders/'+poId+'/compliance',{
+    method:'POST',body:JSON.stringify({three_way_match_status:'PENDENTE'})
+  }),env);
+  assert.equal(rollbackCompliance.status,409);
+  assert.equal((await rollbackCompliance.json()).error.code,'invalid_match_transition');
 
   const evidenceChangeWithoutReviewer=await router.fetch(admin('/api/admin/purchase-orders/'+poId+'/compliance',{
     method:'POST',body:JSON.stringify({
