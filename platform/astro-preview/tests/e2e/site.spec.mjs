@@ -351,7 +351,6 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
         const businessEmails = page.locator(".business-contact-cta a[href^='mailto:geral@comercialhmatiasps.com']");
         await expect(businessEmails).toHaveCount(1);
         await expect(businessEmails.nth(0)).toBeVisible();
-        await expect(businessEmails.nth(1)).toBeVisible();
         await expect(page.getByRole("link", { name: "Consultar Política de Privacidade" }))
           .toHaveAttribute("href", "/privacidade/");
       }
