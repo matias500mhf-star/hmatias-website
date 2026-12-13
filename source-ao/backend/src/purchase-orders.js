@@ -215,15 +215,16 @@ export async function updatePurchaseOrderCompliance(request,env,poId){
   if(!MATCH_TRANSITIONS[previousStatus]?.has(status))return fail(env,409,'invalid_match_transition','The 3-Way Matching record cannot return from approval to pending.');
   const documentKeys=['po_document_ref','delivery_note_document_ref','invoice_document_ref','certificates_document_ref'];
   const documentsChanged=Boolean(existing)&&documentKeys.some(key=>fields[key].value!==(existing[key]||null));
-  const approvalNeedsReverification=status==='APROVADO'&&(
-    previousStatus!=='APROVADO'||documentsChanged
+  const notesChanged=data.verification_notes!==undefined&&data.verification_notes!==(existing?.verification_notes||null);
+  const reviewNeedsReattribution=status!=='PENDENTE'&&(
+    !existing||status!==previousStatus||documentsChanged||notesChanged
   );
   const reviewer=cleanText(
-    data.verified_by===undefined?(approvalNeedsReverification?null:existing?.verified_by):data.verified_by,
-    120,{required:status!=='PENDENTE'}
+    data.verified_by===undefined?(reviewNeedsReattribution?null:existing?.verified_by):data.verified_by,
+    120,{required:reviewNeedsReattribution}
   );
   const notes=cleanText(data.verification_notes===undefined?existing?.verification_notes:data.verification_notes,1200,{required:status==='DIVERGENCIA'});
-  if(!reviewer.ok||!notes.ok)return fail(env,400,'invalid_review','A named reviewer is required for an approval or discrepancy; a discrepancy note is also required.');
+  if(!reviewer.ok||!notes.ok)return fail(env,400,'invalid_review','A new named reviewer is required whenever a compliance decision, document reference or discrepancy note changes. A discrepancy note is also required.');
   if(status==='APROVADO'&&['po_document_ref','delivery_note_document_ref','invoice_document_ref'].some(key=>!fields[key].value)){
     return fail(env,409,'three_documents_required','PO, delivery note and invoice references are required before approving the 3-Way Matching record.');
   }
