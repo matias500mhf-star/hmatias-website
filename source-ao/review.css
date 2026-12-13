@@ -13,3 +13,7 @@
 .card-message,
 .empty-state p{color:#526576}
 #apiEndpoint{color:#526576}
+
+/* Accessible contrast for small section labels and connection status. */
+.review-card-head small,.mapping-head small{color:#0b5b97}
+#apiStatus{color:#526576}
