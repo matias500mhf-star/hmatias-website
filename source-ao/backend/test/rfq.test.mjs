@@ -379,6 +379,11 @@ test('purchase orders remain linked to sourcing requests and expose only token-p
     method:'POST',body:JSON.stringify({tracking_status:'EM_TRANSITO',estimated_delivery:'2026-12-29',logistics_notes:'Expedição confirmada.'})
   }),env,poId);
   assert.equal(changed.status,200);
+  const regression=await updatePurchaseOrder(admin('/api/admin/purchase-orders/'+poId+'/status',{
+    method:'POST',body:JSON.stringify({tracking_status:'CONFIRMADA'})
+  }),env,poId);
+  assert.equal(regression.status,409);
+  assert.equal((await regression.json()).error.code,'invalid_status_transition');
 
   const publicResponse=await getPublicPurchaseOrder(new Request(privatePath),env,poId);
   assert.equal(publicResponse.status,200);
