@@ -24,7 +24,7 @@ test.describe("HMATIAS general contact intake", () => {
       await expect(form.locator("#hm-contact-location")).toBeVisible();
       await expect(form.locator("#hm-contact-details")).toBeVisible();
       await expect(form.locator("#hm-contact-consent")).toHaveCount(1);
-      await expect(form.locator("#hm-contact-consent")).toBeRequired();
+      await expect(form.locator("#hm-contact-consent")).toHaveAttribute("required", "");
       await expect(form.locator('button[type="submit"]')).toBeEnabled();
 
       await form.locator("#hm-contact-name").fill("Teste Auditoria");
@@ -45,14 +45,14 @@ test.describe("HMATIAS general contact intake", () => {
 
   test("Business Services CTA preselects the correct service on the contact page", async ({ page }) => {
     await page.goto("/business-services/");
-    const cta = page.getByRole("link", { name: "Solicitar atendimento" });
+    const cta = page.getByRole("link", { name: "Solicitar proposta comercial" });
     await expect(cta).toHaveAttribute("href", "/contacto/?service=business");
     await cta.click();
     await expect(page).toHaveURL(/\/contacto\/\?service=business/);
     await expect(page.locator("#hm-contact-service")).toHaveValue("Serviços empresariais");
 
     await page.goto("/en/business-services/");
-    const englishCta = page.getByRole("link", { name: "Request an assessment" });
+    const englishCta = page.getByRole("link", { name: "Request a commercial proposal" });
     await expect(englishCta).toHaveAttribute("href", "/en/contact/?service=business");
     await englishCta.click();
     await expect(page).toHaveURL(/\/en\/contact\/\?service=business/);
@@ -105,10 +105,10 @@ test.describe("HMATIAS general contact intake", () => {
 
       await form.locator("#hm-contact-service").selectOption({ label: entry.service });
       await expect(supplyFields).toBeVisible();
-      await expect(item).toBeRequired();
-      await expect(quantity).toBeRequired();
-      await expect(unit).toBeRequired();
-      await expect(specification).toBeRequired();
+      await expect(item).toHaveAttribute("required", "");
+      await expect(quantity).toHaveAttribute("required", "");
+      await expect(unit).toHaveAttribute("required", "");
+      await expect(specification).toHaveAttribute("required", "");
       await expect(item).toBeEnabled();
 
       await item.fill("Perfil tubular de aço");
