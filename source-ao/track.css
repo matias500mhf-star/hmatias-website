@@ -2,4 +2,4 @@
 #trackedItems{border-top:1px solid #dce5ec;margin-top:20px;padding-top:12px}#trackedItemList{padding-left:20px}#trackedItemList li{font-size:15px;line-height:1.6;margin:12px 0;overflow-wrap:anywhere}
 
 /* Keep the failure state readable against its light alert surface. */
-#errorMessage,.state-card.error p{color:#526576;}
+#errorMessage,.state-card.error p{color:#8b2b2b;}
