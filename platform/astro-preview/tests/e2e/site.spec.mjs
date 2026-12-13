@@ -127,8 +127,8 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.locator(".supply-commercial-note")).toContainText("não declara existências próprias em armazém");
     await expect(page.locator(".supply-commercial-note")).toContainText("A disponibilidade, origem, preço");
     await expect(page.locator(".supply-source-bridge, .supply-process-section")).toHaveCount(0);
-    await expect(page.locator(".supply-product-visual")).toHaveCount(4);
-    await expect(page.locator(".supply-product-visual img")).toHaveCount(4);
+    await expect(page.locator(".supply-product-visual")).toHaveCount(3);
+    await expect(page.locator(".supply-product-visual img")).toHaveCount(3);
     const featuredImageAlts = await page.locator(".supply-product-visual img").evaluateAll((images) => images.map((image) => image.getAttribute("alt") || ""));
     expect(featuredImageAlts.every((alt) => alt.trim().length > 0)).toBe(true);
     await expect(page.locator(".supply-product-spec")).toHaveCount(6);
