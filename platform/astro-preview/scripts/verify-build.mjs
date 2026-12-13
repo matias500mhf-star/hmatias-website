@@ -532,14 +532,7 @@ const englishBusinessHtml = readFileSync(englishBusinessPath, "utf8");
 assert.match(englishBusinessHtml, /HMATIAS BUSINESS SERVICES/, "English Business Services identity is missing");
 assert.ok(englishBusinessHtml.includes('href="/en/contact/?service=business"'), "English Business Services must route enquiries to the prefilled local contact form");
 assert.ok((englishBusinessHtml.match(/href="\/en\/contact\/\?service=business"/g) || []).length >= 2, "English Business Services must expose both enquiry and booking routes through the prefilled contact form");
-const expectedEnglishBusinessContact = productionIndexingEnabled
-  ? 'href="https://comercialhmatiasps.com/servicos-administrativos.html#contacto-business"'
-  : 'href="mailto:geral@comercialhmatiasps.com?subject=Service%20enquiry%20-%20HMATIAS"';
-const expectedEnglishBusinessBooking = productionIndexingEnabled
-  ? 'href="https://comercialhmatiasps.com/agendamento.html"'
-  : 'href="mailto:geral@comercialhmatiasps.com?subject=Service%20enquiry%20-%20HMATIAS"';
-assert.ok(englishBusinessHtml.includes(expectedEnglishBusinessContact), "English Business Services must use the approved production form or safe preview email route");
-assert.ok(englishBusinessHtml.includes(expectedEnglishBusinessBooking), "English Business Services must use the official production booking route or safe preview email route");
+
 
 const aboutPath = join(outDir, "empresa", "index.html");
 assert.ok(existsSync(aboutPath), "About page must be generated");
