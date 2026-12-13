@@ -356,6 +356,12 @@ test('purchase orders remain linked to sourcing requests and expose only token-p
   }),env);
   assert.equal(invalid.status,400);
 
+  const premature=await router.fetch(admin('/api/admin/sourcing-requests/'+requestId+'/purchase-orders',{
+    method:'POST',body:JSON.stringify({currency:'AOA',total_amount:'125000.50',tracking_status:'ENTREGUE'})
+  }),env);
+  assert.equal(premature.status,400);
+  assert.equal((await premature.json()).error.code,'invalid_initial_status');
+
   const created=await router.fetch(admin('/api/admin/sourcing-requests/'+requestId+'/purchase-orders',{
     method:'POST',body:JSON.stringify({
       currency:'AOA',total_amount:'125000.50',supplier_ref:'SUP-PRIVATE-001',
@@ -392,10 +398,21 @@ test('purchase orders remain linked to sourcing requests and expose only token-p
   assert.equal(publicResponse.status,200);
   const publicPo=(await publicResponse.json()).purchase_order;
   assert.equal(publicPo.tracking_status,'EM_TRANSITO');
-  assert.equal(publicPo.total_amount,125000.5);
-  for(const field of ['supplier_ref','logistics_notes','po_document_ref','delivery_note_document_ref','invoice_document_ref','certificates_document_ref','verified_by','verification_notes','access_token_hash']){
+  for(const field of ['currency','total_amount','supplier_ref','logistics_notes','po_document_ref','delivery_note_document_ref','invoice_document_ref','certificates_document_ref','verified_by','verification_notes','access_token_hash']){
     assert.equal(Object.hasOwn(publicPo,field),false,'Public PO tracking must not disclose '+field);
   }
+
+  const rollbackCompliance=await router.fetch(admin('/api/admin/purchase-orders/'+poId+'/compliance',{
+    method:'POST',body:JSON.stringify({three_way_match_status:'PENDENTE'})
+  }),env);
+  assert.equal(rollbackCompliance.status,409);
+  assert.equal((await rollbackCompliance.json()).error.code,'invalid_match_transition');
+
+  const divergenceWithoutReviewer=await router.fetch(admin('/api/admin/purchase-orders/'+poId+'/compliance',{
+    method:'POST',body:JSON.stringify({three_way_match_status:'DIVERGENCIA',verification_notes:'Documento por confirmar.'})
+  }),env);
+  assert.equal(divergenceWithoutReviewer.status,400);
+  assert.equal((await divergenceWithoutReviewer.json()).error.code,'invalid_review');
 
   const approvalWithoutEvidence=await router.fetch(admin('/api/admin/purchase-orders/'+poId+'/compliance',{
     method:'POST',body:JSON.stringify({three_way_match_status:'APROVADO',verified_by:'Responsável de compras'})
