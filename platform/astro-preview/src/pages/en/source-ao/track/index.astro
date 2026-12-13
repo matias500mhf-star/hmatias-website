@@ -1,0 +1,29 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import SourceAoTracking from "../../../../components/SourceAoTracking.astro";
+import { isPublicProductionBuild } from "../../../../data/site";
+
+const isProductionBuild = isPublicProductionBuild(Astro.site?.hostname);
+const candidateApiBase = String(import.meta.env.PUBLIC_SOURCE_AO_API_BASE ?? "").trim();
+let sourceAoApiBase = "";
+try {
+  const parsed = new URL(candidateApiBase);
+  const isStagingApi = parsed.hostname.toLowerCase().includes("staging");
+  if (parsed.protocol === "https:" && (isProductionBuild ? !isStagingApi : isStagingApi)) {
+    sourceAoApiBase = parsed.origin;
+  }
+} catch {
+  sourceAoApiBase = "";
+}
+if (isProductionBuild && !sourceAoApiBase) {
+  throw new Error("Production SOURCE AO tracking requires a valid HTTPS production API base. Set PUBLIC_SOURCE_AO_API_BASE before building.");
+}
+---
+<BaseLayout
+  title="Private Request Tracking · SOURCE AO"
+  description="Track the status of a SOURCE AO request using the private link provided after registration."
+  lang="en"
+  noindex
+>
+  <SourceAoTracking apiBase={sourceAoApiBase} lang="en" environment={isProductionBuild ? "production" : "preview"} />
+</BaseLayout>
