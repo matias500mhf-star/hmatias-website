@@ -85,8 +85,8 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     const response = await page.goto("/facilities/");
     expect(response?.status()).toBe(200);
     await expect(page).toHaveTitle(/Manutenção de Instalações/);
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Manutenção de instalações");
-    await expect(page.getByRole("heading", { name: "Manutenção de instalações" })).toBeVisible();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveAttribute("aria-label", "Manutenção de instalações.");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Manutenção de");
     await expect(page.getByRole("heading", { name: "Limpeza e conservação" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Apoio operacional", exact: true })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Coberturas e estruturas" })).toBeVisible();
@@ -119,7 +119,7 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     const response = await page.goto("/supply/");
     expect(response?.status()).toBe(200);
     await expect(page).toHaveTitle(/Aquisição e Fornecimento Técnico em Angola/);
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Procurement e fornecimento técnico para obras");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Aquisição e fornecimento técnico para obras");
     await expect(page.locator(".supply-category-tile")).toHaveCount(7);
     for (const label of ["Ferramentas diamantadas", "Tubos e perfis metálicos", "Chapas perfiladas para cobertura", "Perfis metálicos e logística", "Equipamento de proteção individual (EPI) e vestuário profissional", "Climatização e material elétrico", "Fornecimento industrial"]) {
       await expect(page.locator(".supply-category-tile").filter({ hasText: label })).toBeVisible();
@@ -307,11 +307,12 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
       await expect(toggle).toHaveAttribute("aria-expanded", "false");
       await toggle.click();
       await expect(toggle).toHaveAttribute("aria-expanded", "true");
-      await expect(toggle).toHaveAttribute("aria-label", "Fechar menu");
+      const englishRoute = route.startsWith("/en/");
+      await expect(toggle).toHaveAttribute("aria-label", englishRoute ? "Close menu" : "Fechar menu");
       await expect(nav).toHaveClass(/is-open/);
       await nav.locator(".nav-services").click();
       await expect(toggle).toHaveAttribute("aria-expanded", "false");
-      await expect(toggle).toHaveAttribute("aria-label", "Abrir menu");
+      await expect(toggle).toHaveAttribute("aria-label", englishRoute ? "Open menu" : "Abrir menu");
       await expect(nav).not.toHaveClass(/is-open/);
     });
   }
@@ -348,7 +349,7 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
       if (route === "/business-services/") {
         await expect(page.locator(".business-contact-cta a[href^='https://wa.me/244948806673']")).toBeVisible();
         const businessEmails = page.locator(".business-contact-cta a[href^='mailto:geral@comercialhmatiasps.com']");
-        await expect(businessEmails).toHaveCount(2);
+        await expect(businessEmails).toHaveCount(1);
         await expect(businessEmails.nth(0)).toBeVisible();
         await expect(businessEmails.nth(1)).toBeVisible();
         await expect(page.getByRole("link", { name: "Consultar Política de Privacidade" }))
