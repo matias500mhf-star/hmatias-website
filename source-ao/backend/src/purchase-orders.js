@@ -126,8 +126,12 @@ export async function createPurchaseOrder(request,env,requestId){
         VALUES(?,'PENDENTE',?)
       `).bind(id,timestamp)
     ]);
-  }catch{
-    return fail(env,409,'po_code_conflict','Purchase order could not be created. Check whether the PO code already exists.');
+  }catch(error){
+    const reason=error instanceof Error?error.message:'';
+    if(/UNIQUE constraint failed/.test(reason)){
+      return fail(env,409,'po_code_conflict','Purchase order could not be created. Check whether the PO code already exists.');
+    }
+    return fail(env,503,'purchase_order_registration_unavailable','The purchase order could not be registered. Please retry.');
   }
   return json(env,{ok:true,purchase_order:{
     id,po_code:poCode,request_id:requestId,currency,total_amount:Number(totalMinor)/100,
@@ -200,13 +204,21 @@ export async function updatePurchaseOrderCompliance(request,env,poId){
   }
   const status=String(data.three_way_match_status??existing?.three_way_match_status??'PENDENTE').trim().toUpperCase();
   if(!MATCH_STATUSES.has(status))return fail(env,400,'invalid_match_status','Unsupported 3-Way Matching status.');
-  const reviewer=cleanText(data.verified_by===undefined?existing?.verified_by:data.verified_by,120,{required:status==='APROVADO'});
+  const documentKeys=['po_document_ref','delivery_note_document_ref','invoice_document_ref','certificates_document_ref'];
+  const documentsChanged=Boolean(existing)&&documentKeys.some(key=>fields[key].value!==(existing[key]||null));
+  const approvalNeedsReverification=status==='APROVADO'&&(
+    existing?.three_way_match_status!=='APROVADO'||documentsChanged
+  );
+  const reviewer=cleanText(
+    data.verified_by===undefined?(approvalNeedsReverification?null:existing?.verified_by):data.verified_by,
+    120,{required:status==='APROVADO'}
+  );
   const notes=cleanText(data.verification_notes===undefined?existing?.verification_notes:data.verification_notes,1200,{required:status==='DIVERGENCIA'});
-  if(!reviewer.ok||!notes.ok)return fail(env,400,'invalid_review','An approver or discrepancy note is required.');
+  if(!reviewer.ok||!notes.ok)return fail(env,400,'invalid_review','A named reviewer is required for a new approval; a discrepancy note is required for a divergence.');
   if(status==='APROVADO'&&['po_document_ref','delivery_note_document_ref','invoice_document_ref'].some(key=>!fields[key].value)){
     return fail(env,409,'three_documents_required','PO, delivery note and invoice references are required before approving the 3-Way Matching record.');
   }
-  const verifiedAt=status==='APROVADO'?(existing?.three_way_match_status==='APROVADO'&&existing?.verified_at?existing.verified_at:nowIso()):null;
+  const verifiedAt=status==='APROVADO'?(approvalNeedsReverification?nowIso():(existing?.verified_at||nowIso())):null;
   const updatedAt=nowIso();
   await env.SOURCE_AO_DB.prepare(`
     INSERT INTO sourcing_purchase_order_compliance(
