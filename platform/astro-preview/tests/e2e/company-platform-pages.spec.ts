@@ -260,7 +260,7 @@ test.describe("HMATIAS company and platform pages", () => {
     expect(serviceTitles).toEqual([
       "Civil construction and remodelling",
       "Facilities maintenance",
-      "Procurement and supply",
+      "Technical procurement and supply",
       "Business support services",
     ]);
   });
@@ -609,7 +609,7 @@ test.describe("HMATIAS company and platform pages", () => {
         productName: /Ferramentas diamantadas para corte, perfuração e desbaste/,
         diamondPdf: "/catalogos/hmatias-ferramentas-diamantadas-2026.pdf",
         diamondLabel: "Ferramentas diamantadas",
-        categoryLabels: ["Ferramentas diamantadas", "Tubos e perfis metálicos", "Chapas perfiladas para cobertura", "Perfis metálicos e logística", "Equipamento de proteção individual (EPI) e vestuário profissional", "Climatização e material elétrico", "Fornecimento industrial"],
+        categoryLabels: ["Ferramentas diamantadas", "Tubos e perfis metálicos", "Chapas metálicas perfiladas para cobertura", "Perfis metálicos e logística", "Equipamento de proteção individual (EPI) e vestuário profissional", "Climatização e material elétrico", "Fornecimento industrial"],
         ppeLabel: /EPI e fardamento/,
         specialistRoute: "/fornecimento-de-epi-e-fardamento/",
       },
@@ -637,7 +637,7 @@ test.describe("HMATIAS company and platform pages", () => {
       const productQuote = diamondProduct.getByRole("link", { name: /Pedir cotação|Request a quote/ });
       await expect(productQuote).toHaveAttribute("href", /smart-rfq\/\?from=supply&item=item-diamond-tools/);
       await expect(page.locator(".supply-category-tile")).toHaveCount(7);
-      const roofingTile = page.locator(".supply-category-tile").filter({ hasText: item.route === "/supply/" ? "Chapas perfiladas para cobertura" : "Profiled roofing sheets" });
+      const roofingTile = page.locator(".supply-category-tile").filter({ hasText: item.route === "/supply/" ? "Chapas metálicas perfiladas para cobertura" : "Profiled roofing sheets" });
       expect(await roofingTile.getAttribute("href")).toContain("smart-rfq/?from=supply&category=construction&request=");
       for (const label of item.categoryLabels) {
         await expect(page.locator(".supply-category-tile").filter({ hasText: label })).toBeVisible();
