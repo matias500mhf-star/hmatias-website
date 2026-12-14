@@ -10,7 +10,7 @@
     pt:{
       capabilities:'Selecione pelo menos uma capacidade comercial.',
       contact:'Indique um email ou WhatsApp para contacto.',
-      offline:'A submissão online está indisponível nesta pré-visualização.',
+      offline:'O serviço de candidatura está temporariamente indisponível. Contacte geral@comercialhmatiasps.com para apresentar a sua empresa.',
       submitting:'A submeter candidatura…',
       duplicate:'Esta candidatura já se encontra registada.',
       registered:'Candidatura registada na plataforma.',
@@ -21,7 +21,7 @@
     en:{
       capabilities:'Select at least one business capability.',
       contact:'Provide an email address or WhatsApp number.',
-      offline:'Online submission is disabled in this preview.',
+      offline:'The application service is temporarily unavailable. Contact geral@comercialhmatiasps.com to introduce your company.',
       submitting:'Submitting application…',
       duplicate:'This application is already registered.',
       registered:'Application registered on the platform.',
@@ -35,9 +35,40 @@
   const apiBase=()=>String(window.SOURCE_AO_RUNTIME?.apiBase||'').replace(/\/$/,'');
   const message=(text,type='')=>{status.textContent=text;status.className='status '+type};
   const track=(eventName,parameters={})=>window.hmatiasAnalytics?.track?.(eventName,parameters);
+  let serviceReady=false;
+
+  async function verifyService(){
+    button.disabled=true;
+    const base=apiBase();
+    if(!base){message(copy.offline,'error');return}
+    message(english?'Checking application service availability…':'A verificar a disponibilidade do serviço…');
+    try{
+      const res=await fetch(base+'/ready',{
+        method:'GET',
+        headers:{'accept':'application/json'},
+        cache:'no-store'
+      });
+      const health=await res.json().catch(()=>null);
+      const expectedEnvironment=window.SOURCE_AO_RUNTIME?.environment;
+      if(!res.ok||health?.ok!==true||health?.ready!==true||
+        (expectedEnvironment&&health?.environment&&health.environment!==expectedEnvironment)){
+        throw new Error('service_not_ready');
+      }
+      serviceReady=true;
+      button.disabled=false;
+      message('');
+    }catch{
+      serviceReady=false;
+      button.disabled=true;
+      message(copy.offline,'error');
+    }
+  }
+
+  void verifyService();
 
   form.addEventListener('submit',async event=>{
     event.preventDefault();
+    if(!serviceReady){message(copy.offline,'error');return}
     const capabilities=values();
     if(!capabilities.length){message(copy.capabilities,'error');return}
     const data=new FormData(form);
@@ -75,6 +106,7 @@
         cache:'no-store'
       });
       const body=await res.json().catch(()=>({}));
+      if(res.status===503){serviceReady=false;button.disabled=true;throw new Error(copy.offline)}
       if(!res.ok){
         const error=new Error(body?.error?.message||copy.failed);
         error.code=body?.error?.code||'submission_failed';
@@ -110,7 +142,7 @@
       };
       message(validation[error?.code]||(error instanceof TypeError?copy.failed:(error?.message||copy.failed)),'error');
     }finally{
-      button.disabled=false;
+      button.disabled=!serviceReady;
     }
   });
 })();
