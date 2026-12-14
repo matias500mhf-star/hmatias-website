@@ -1,5 +1,7 @@
+import {assertNonProductionHttpsTarget,assertStagingReadiness} from './staging-target-guards.mjs';
 const base=(process.env.SOURCE_AO_API_BASE||'').replace(/\/$/,'');
 if(!base){console.error('SOURCE_AO_API_BASE is required');process.exit(2)}
+assertNonProductionHttpsTarget(base,'SOURCE_AO_API_BASE');
 
 const fail=message=>{throw new Error(message)};
 const get=async path=>{
@@ -14,6 +16,7 @@ if(!health||health.ok!==true) fail('/health did not return ok=true');
 
 const ready=await get('/ready');
 if(!ready||ready.ready!==true||ready.ok!==true) fail('/ready did not confirm staging readiness');
+assertStagingReadiness(ready);
 if(!ready.checks?.configuration||!ready.checks?.database||!ready.checks?.rate_limits||!ready.checks?.contact_retention) fail('/ready security/database/retention checks did not all pass');
 
 const search=await get('/api/search?q='+encodeURIComponent('PVC pipe 110 mm')+'&location='+encodeURIComponent('Luanda'));
