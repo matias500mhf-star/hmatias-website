@@ -72,7 +72,7 @@ test('partner application does not expose private contact in response',async()=>
   assert.equal(res.status,201);
   const body=await res.json();
   assert.equal(body.ok,true);
-  assert.match(body.reference,/^PAR-\d{8}-[A-Z0-9]{6}$/);
+  assert.match(body.reference,/^PAR-\\d{8}-[A-Z0-9]{6}$/);
   assert.equal(Object.hasOwn(body,'email'),false);
   assert.equal(Object.hasOwn(body,'whatsapp'),false);
   assert.equal(inserted,true);
@@ -81,6 +81,14 @@ test('partner application does not expose private contact in response',async()=>
   assert.equal(insertArgs.at(-1),'source-ao-partner-privacy-2026-11');
 });
 
+test('partner intake frontend sends the explicit consent required by the API',async()=>{
+  const client=await readFile(new URL('../../partner-application.js',import.meta.url),'utf8');
+  const component=await readFile(new URL('../../../platform/astro-preview/src/components/SourceAoPartnerApplication.astro',import.meta.url),'utf8');
+  assert.match(client,/privacy_consent:\\s*consent/);
+  assert.match(client,/confirmAccuracy[^\\n]*checked===true/);
+  assert.match(component,/name="privacy_consent"[^>]*required/);
+  assert.match(component,/disabled=!apiBase/);
+});
 
 test('partner privacy migration adds nullable consent audit fields without backfilling old records',async()=>{
   const sql=await readFile(new URL('../migrations/0027_partner_application_privacy_consent.sql',import.meta.url),'utf8');
