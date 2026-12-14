@@ -330,7 +330,19 @@
     if(!existing){
       link.classList.add('btn','btn-outline');
       link.href='mailto:geral@comercialhmatiasps.com';
-      link.textContent=pageEnglish?'Prepare email instead':'Preparar por e-mail';
+      const icon=document.createElement('img');
+      icon.className='contact-icon';
+      icon.src='images/contact-email.svg?v=20261214-smoke1';
+      icon.width=16;
+      icon.height=16;
+      icon.alt='';
+      icon.setAttribute('aria-hidden','true');
+      const label=document.createElement('span');
+      label.textContent=pageEnglish?'Prepare email instead':'Preparar por e-mail';
+      link.replaceChildren(icon,label);
+      link.style.display='inline-flex';
+      link.style.alignItems='center';
+      link.style.gap='7px';
       link.style.margin='8px 0 0 10px';
     }
     link.setAttribute('aria-label',link.textContent.trim()+(pageEnglish?' (opens your email application)':' (abre a aplicação de e-mail)'));
