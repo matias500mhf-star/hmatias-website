@@ -330,11 +330,18 @@ jobs:
           grep -q 'Verify existing Cloudflare Worker secrets' .github/workflows/source-ao-staging-deploy.yml
           grep -q "PII_ENCRYPTION_KEY" .github/workflows/source-ao-staging-deploy.yml
           grep -q "RATE_LIMIT_SECRET" .github/workflows/source-ao-staging-deploy.yml
-          grep -q 'Prove private D1 export path' .github/workflows/source-ao-staging-deploy.yml
+          grep -q 'Verify private D1 export capability without retaining data' .github/workflows/source-ao-staging-deploy.yml
           grep -q 'Deploy isolated staging frontend' .github/workflows/source-ao-staging-deploy.yml
           grep -q 'Record active staging Worker versions' .github/workflows/source-ao-staging-deploy.yml
           grep -q 'Rehearse staging rollback and restore reviewed release' .github/workflows/source-ao-staging-deploy.yml
           grep -q 'ROLLBACK_REHEARSAL=PASS' .github/workflows/source-ao-staging-deploy.yml
+          grep -q 'SOURCE_AO_PRIVATE_SUPPLIER_CONTACTS_JSON' .github/workflows/source-ao-staging-deploy.yml
+          grep -q 'export-private-supplier-contacts.mjs "$legacy_file"' .github/workflows/source-ao-staging-deploy.yml
+          ! grep -q 'SOURCE_AO_LEGACY_SUPPLIER_REF' .github/workflows/source-ao-staging-deploy.yml
+          grep -q 'Verify staging API and frontend targets before any writes' .github/workflows/source-ao-staging-deploy.yml
+          grep -q 'D1 migrations and data are not reverted' .github/workflows/source-ao-staging-deploy.yml
+          grep -q 'assertStagingReadiness' source-ao/backend/scripts/smoke-staging.mjs
+          grep -q "environment !== 'staging'" source-ao/backend/scripts/staging-target-guards.mjs
       - name: Validate backend package manifest and private contact boundaries
         run: |
           node -e "JSON.parse(require('fs').readFileSync('source-ao/backend/package.json','utf8')); console.log('package manifest PASS')"
