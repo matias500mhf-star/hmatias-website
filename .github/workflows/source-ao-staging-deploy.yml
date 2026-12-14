@@ -14,7 +14,7 @@ on:
       run_pilot:
         description: 'Run synthetic end-to-end pilot after deploy'
         required: true
-        default: false
+        default: true
         type: boolean
       rehearse_rollback:
         description: 'Rehearse API/web Worker-version rollback and restore this release; D1 migrations and data are not reverted'
