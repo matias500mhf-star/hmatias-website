@@ -84,10 +84,10 @@ test('partner application does not expose private contact in response',async()=>
 test('partner intake frontend sends the explicit consent required by the API',async()=>{
   const client=await readFile(new URL('../../partner-application.js',import.meta.url),'utf8');
   const component=await readFile(new URL('../../../platform/astro-preview/src/components/SourceAoPartnerApplication.astro',import.meta.url),'utf8');
-  assert.match(client,/privacy_consent:\\s*consent/);
-  assert.match(client,/confirmAccuracy[^\\n]*checked===true/);
-  assert.match(component,/name="privacy_consent"[^>]*required/);
-  assert.match(component,/disabled=!apiBase/);
+  assert.equal(client.includes('privacy_consent:consent'),true);
+  assert.equal(client.includes("confirmAccuracy") && client.includes("checked===true"),true);
+  assert.equal(component.includes('name="privacy_consent" type="checkbox" value="true" required'),true);
+  assert.equal(component.includes('disabled={!apiBase}'),true);
 });
 
 test('partner privacy migration adds nullable consent audit fields without backfilling old records',async()=>{
