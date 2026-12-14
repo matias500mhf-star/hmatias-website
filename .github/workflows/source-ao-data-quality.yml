@@ -287,6 +287,7 @@ jobs:
       - name: Validate staging scripts syntax
         run: |
           node --check source-ao/backend/scripts/smoke-staging.mjs
+          node --check source-ao/backend/scripts/staging-target-guards.mjs
           node --check source-ao/backend/scripts/pilot-staging.mjs
           node --check source-ao/backend/scripts/prepare-staging-config.mjs
           node --check source-ao/backend/scripts/build-staging-web.mjs
