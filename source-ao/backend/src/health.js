@@ -54,3 +54,42 @@ export async function readinessResponse(env){
     return new Response(JSON.stringify({ok:false,ready:false,service:'source-ao-api',checks:{configuration:true,database:false,rate_limits:false,contact_retention:false}}),{status:503,headers:headers(env)});
   }
 }
+
+
+/**
+ * Authenticated operational diagnostic. Only configuration names and boolean
+ * dependency checks are returned; secret values and database records are never
+ * included in the response.
+ */
+export async function readinessDiagnostics(env={}){
+  const missing=missingReadinessConfig(env);
+  const checks={
+    configuration:missing.length===0,
+    database:false,
+    rate_limits:false,
+    contact_retention:false
+  };
+
+  if(env?.SOURCE_AO_DB){
+    try{
+      const db=await env.SOURCE_AO_DB.prepare('SELECT 1 AS ok').first();
+      checks.database=Number(db?.ok)===1;
+    }catch{}
+
+    try{
+      const rateTable=await env.SOURCE_AO_DB.prepare("SELECT name FROM sqlite_master WHERE type='table' AND name='rate_limit_windows'").first();
+      checks.rate_limits=rateTable?.name==='rate_limit_windows';
+    }catch{}
+
+    try{
+      await env.SOURCE_AO_DB.prepare('SELECT contact_purged_at FROM sourcing_requests LIMIT 0').all();
+      checks.contact_retention=true;
+    }catch{}
+  }
+
+  return {
+    ready:missing.length===0&&Object.values(checks).every(Boolean),
+    missing_configuration:missing,
+    checks
+  };
+}
