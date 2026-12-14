@@ -1,4 +1,5 @@
 import {writeFile} from 'node:fs/promises';
+import {assertNonProductionHttpsTarget} from './staging-target-guards.mjs';
 
 const d1=(process.env.SOURCE_AO_STAGING_D1_ID||'').trim();
 const origin=(process.env.SOURCE_AO_STAGING_PUBLIC_ORIGIN||'').trim();
@@ -9,12 +10,10 @@ if(!/^[0-9a-f-]{32,40}$/i.test(d1)){
 }
 
 let parsedOrigin;
-try{parsedOrigin=new URL(origin);}catch{
-  console.error('SOURCE_AO_STAGING_PUBLIC_ORIGIN must be a valid URL');
-  process.exit(2);
-}
-if(parsedOrigin.protocol!=='https:'){
-  console.error('SOURCE_AO_STAGING_PUBLIC_ORIGIN must use HTTPS');
+try{
+  parsedOrigin=assertNonProductionHttpsTarget(origin,'SOURCE_AO_STAGING_PUBLIC_ORIGIN');
+}catch(error){
+  console.error(error instanceof Error?error.message:'Invalid staging public origin');
   process.exit(2);
 }
 
