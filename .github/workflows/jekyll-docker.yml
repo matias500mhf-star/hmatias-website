@@ -139,7 +139,8 @@ jobs:
           fetch "/robots.txt" /tmp/robots.txt
           fetch "/sitemap.xml" /tmp/sitemap.xml
           fetch "/rfq.html" /tmp/rfq.html
-          fetch "/karta.html" /tmp/karta.html
+          curl --fail --silent --show-error "$base/karta.html" -o /tmp/karta.html
+          curl --fail --silent --show-error "$base/karta-en.html" -o /tmp/karta-en.html
           fetch "/credibilidade.html" /tmp/credibilidade.html
           fetch "/servicos-administrativos.html" /tmp/business-services-pt.html
           fetch "/business-services.html" /tmp/business-services-en.html
@@ -174,7 +175,11 @@ jobs:
           done
           grep -Fq "Sitemap: https://comercialhmatiasps.com/sitemap.xml" /tmp/robots.txt
           grep -Fq "SMART RFQ" /tmp/rfq.html
-          grep -Fq "KARTA Wallet Mobile" /tmp/karta.html
+          grep -Fq 'name="robots" content="noindex,follow"' /tmp/karta.html
+          grep -Fq 'rel="canonical" href="https://comercialhmatiasps.com/source-ao/"' /tmp/karta.html
+          grep -Fq 'http-equiv="refresh" content="0; url=/source-ao/"' /tmp/karta.html
+          grep -Fq 'name="robots" content="noindex,follow"' /tmp/karta-en.html
+          grep -Fq 'rel="canonical" href="https://comercialhmatiasps.com/source-ao/"' /tmp/karta-en.html
           grep -Fq "Como assumimos cada trabalho." /tmp/credibilidade.html
           grep -Fq 'mailto:geral@comercialhmatiasps.com' /tmp/business-services-pt.html
           grep -Fq 'mailto:geral@comercialhmatiasps.com' /tmp/business-services-en.html
@@ -273,6 +278,8 @@ jobs:
               raise SystemExit('Production sitemap is valid XML but contains no URLs')
           if 'https://comercialhmatiasps.com/' not in urls:
               raise SystemExit('Production sitemap does not contain the homepage')
+          if any(url.rstrip('/') in {'https://comercialhmatiasps.com/karta.html', 'https://comercialhmatiasps.com/karta-en.html'} for url in urls):
+              raise SystemExit('Discontinued legacy product URLs must not remain in the production sitemap')
 
           for path, credibility in (('/tmp/home.html', 'credibilidade.html'), ('/tmp/en.html', 'credibility.html')):
               html = open(path, encoding='utf-8').read()
@@ -307,8 +314,6 @@ jobs:
             "facilities.html"
             "fornecimento-de-epi-e-fardamento.html"
             "index.html"
-            "karta-en.html"
-            "karta.html"
             "limpeza-pos-obra.html"
             "privacidade.html"
             "privacy.html"
