@@ -336,8 +336,6 @@ jobs:
           grep -q 'Record active staging Worker versions' .github/workflows/source-ao-staging-deploy.yml
           grep -q 'Rehearse staging rollback and restore reviewed release' .github/workflows/source-ao-staging-deploy.yml
           grep -q 'ROLLBACK_REHEARSAL=PASS' .github/workflows/source-ao-staging-deploy.yml
-          grep -q 'SOURCE_AO_PRIVATE_SUPPLIER_CONTACTS_JSON' .github/workflows/source-ao-staging-deploy.yml
-          grep -q 'export-private-supplier-contacts.mjs "$legacy_file"' .github/workflows/source-ao-staging-deploy.yml
           ! grep -q 'SOURCE_AO_LEGACY_SUPPLIER_REF' .github/workflows/source-ao-staging-deploy.yml
           grep -q 'Verify staging API and frontend targets before any writes' .github/workflows/source-ao-staging-deploy.yml
           grep -q 'D1 migrations and data are not reverted' .github/workflows/source-ao-staging-deploy.yml
@@ -348,15 +346,17 @@ jobs:
           grep -q 'Restore staging Worker baseline after a failed deployment' .github/workflows/source-ao-staging-deploy.yml
           grep -q 'SOURCE_AO_VALIDATION_DEPLOY_ATTEMPTED=true' .github/workflows/source-ao-staging-deploy.yml
           grep -q 'Staging rollback protection required' .github/workflows/source-ao-staging-deploy.yml
+          grep -q 'Encrypt legacy supplier contacts already stored in staging D1' .github/workflows/source-ao-staging-deploy.yml
+          grep -q 'migrate-legacy-contacts' .github/workflows/source-ao-staging-deploy.yml
+          grep -q -- "--data '{}'" .github/workflows/source-ao-staging-deploy.yml
+          ! grep -q 'SOURCE_AO_PRIVATE_SUPPLIER_CONTACTS_JSON' .github/workflows/source-ao-staging-deploy.yml
+          ! grep -q 'SOURCE_AO_PRIVATE_SUPPLIER_CONTACTS_JSON' .github/workflows/source-ao-staging-preflight.yml
           grep -q 'timeout-minutes: 40' .github/workflows/source-ao-staging-deploy.yml
           grep -q 'candidates_persisted' source-ao/backend/scripts/brave-pilot-staging.mjs
           grep -q 'search_run_id' source-ao/backend/scripts/brave-pilot-staging.mjs
           grep -q "candidate.source_type!=='search_result'" source-ao/backend/scripts/brave-pilot-staging.mjs
           grep -q '"brave:staging": "node scripts/brave-pilot-staging.mjs"' source-ao/backend/package.json
           node --check source-ao/backend/scripts/brave-pilot-staging.mjs
-          grep -q 'SOURCE_AO_PRIVATE_SUPPLIER_CONTACTS_JSON' .github/workflows/source-ao-staging-preflight.yml
-          grep -q 'Validate protected supplier migration payload without exposing contacts' .github/workflows/source-ao-staging-preflight.yml
-          grep -q 'export-private-supplier-contacts.mjs "$file"' .github/workflows/source-ao-staging-preflight.yml
       - name: Validate backend package manifest and private contact boundaries
         run: |
           node -e "JSON.parse(require('fs').readFileSync('source-ao/backend/package.json','utf8')); console.log('package manifest PASS')"
