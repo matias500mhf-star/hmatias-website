@@ -1,6 +1,10 @@
 name: HMATIAS Pages Deploy
 
 on:
+  pull_request:
+    branches: ["main"]
+    paths:
+      - '.github/workflows/jekyll-docker.yml'
   push:
     branches: ["main"]
   workflow_dispatch:
@@ -11,14 +15,41 @@ permissions:
   id-token: write
 
 concurrency:
-  group: "pages"
-  cancel-in-progress: false
+  group: pages-${{ github.event_name }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
+  validate-workflow:
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse YAML and validate embedded Bash scripts without executing them
+        shell: bash
+        run: |
+          ruby -ryaml -ropen3 -e '
+            path = ".github/workflows/jekyll-docker.yml"
+            YAML.parse_file(path)
+            workflow = YAML.load_file(path, aliases: true)
+            jobs = workflow.fetch("jobs")
+            jobs.each do |job_name, job|
+              Array(job["steps"]).each_with_index do |step, index|
+                script = step["run"]
+                next unless script.is_a?(String)
+                _stdout, stderr, status = Open3.capture3("bash", "-n", stdin_data: script)
+                abort "Bash syntax error in #{job_name} step #{index + 1} (#{step["name"] || "unnamed"}): #{stderr}" unless status.success?
+              end
+            end
+            puts "Pages deployment workflow YAML and embedded Bash scripts are syntactically valid."
+          '
+
   integrity:
+    if: ${{ github.event_name != 'pull_request' }}
     uses: ./.github/workflows/site-integrity.yml
 
   quality:
+    if: ${{ github.event_name != 'pull_request' }}
     uses: ./.github/workflows/site-quality.yml
 
   deploy:
@@ -139,7 +170,8 @@ jobs:
           fetch "/robots.txt" /tmp/robots.txt
           fetch "/sitemap.xml" /tmp/sitemap.xml
           fetch "/rfq.html" /tmp/rfq.html
-          fetch "/karta.html" /tmp/karta.html
+          curl --fail --silent --show-error "$base/karta.html" -o /tmp/karta.html
+          curl --fail --silent --show-error "$base/karta-en.html" -o /tmp/karta-en.html
           fetch "/credibilidade.html" /tmp/credibilidade.html
           fetch "/servicos-administrativos.html" /tmp/business-services-pt.html
           fetch "/business-services.html" /tmp/business-services-en.html
@@ -174,7 +206,12 @@ jobs:
           done
           grep -Fq "Sitemap: https://comercialhmatiasps.com/sitemap.xml" /tmp/robots.txt
           grep -Fq "SMART RFQ" /tmp/rfq.html
-          grep -Fq "KARTA Wallet Mobile" /tmp/karta.html
+          grep -Fq 'name="robots" content="noindex,follow"' /tmp/karta.html
+          grep -Fq 'rel="canonical" href="https://comercialhmatiasps.com/credibilidade.html#projetos-digitais"' /tmp/karta.html
+          grep -Fq 'http-equiv="refresh" content="0; url=/credibilidade.html#projetos-digitais"' /tmp/karta.html
+          grep -Fq 'name="robots" content="noindex,follow"' /tmp/karta-en.html
+          grep -Fq 'rel="canonical" href="https://comercialhmatiasps.com/credibility.html#digital-projects"' /tmp/karta-en.html
+          grep -Fq 'http-equiv="refresh" content="0; url=/credibility.html#digital-projects"' /tmp/karta-en.html
           grep -Fq "Como assumimos cada trabalho." /tmp/credibilidade.html
           grep -Fq 'mailto:geral@comercialhmatiasps.com' /tmp/business-services-pt.html
           grep -Fq 'mailto:geral@comercialhmatiasps.com' /tmp/business-services-en.html
@@ -273,6 +310,8 @@ jobs:
               raise SystemExit('Production sitemap is valid XML but contains no URLs')
           if 'https://comercialhmatiasps.com/' not in urls:
               raise SystemExit('Production sitemap does not contain the homepage')
+          if any(url.rstrip('/') in {'https://comercialhmatiasps.com/karta.html', 'https://comercialhmatiasps.com/karta-en.html'} for url in urls):
+              raise SystemExit('Discontinued legacy product URLs must not remain in the production sitemap')
 
           for path, credibility in (('/tmp/home.html', 'credibilidade.html'), ('/tmp/en.html', 'credibility.html')):
               html = open(path, encoding='utf-8').read()
@@ -307,8 +346,6 @@ jobs:
             "facilities.html"
             "fornecimento-de-epi-e-fardamento.html"
             "index.html"
-            "karta-en.html"
-            "karta.html"
             "limpeza-pos-obra.html"
             "privacidade.html"
             "privacy.html"

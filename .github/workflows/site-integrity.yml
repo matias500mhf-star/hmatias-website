@@ -384,7 +384,8 @@ jobs:
 
               required_knowledge = {
                   'SOURCE AO': 'sourceAO: {',
-                  'KARTA': 'karta: {',
+                  'KARTA (historical status)': 'karta: {',
+                  'SOURCE AO App': 'sourceAoApp: {',
                   'Smart RFQ': 'smartRfq: {',
                   'Projectos em Desenvolvimento': 'developmentYard: {',
                   'Directório de páginas do site': 'siteDirectory: {',
@@ -442,6 +443,8 @@ jobs:
 
       - name: Audit commercial client attribution, site copy and navigation
         run: |
+          node --check assistant.js
+          node --check assistant-knowledge.js
           node --check tag-manager.js
           node --check analytics.js
           node --check analytics-events.js

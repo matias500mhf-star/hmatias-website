@@ -12,11 +12,20 @@ assert.ok(!enCatalogue.includes('<a href="karta-en.html">KARTA Wallet</a>'));
 assert.ok(ptCatalogue.includes('href="credibilidade.html#projetos-digitais"'));
 assert.ok(enCatalogue.includes('href="credibility.html#digital-projects"'));
 
-for(const path of ['karta.html','karta-en.html']){
+for(const [path,canonical,redirect] of [
+  ['karta.html','https://comercialhmatiasps.com/credibilidade.html#projetos-digitais','/credibilidade.html#projetos-digitais'],
+  ['karta-en.html','https://comercialhmatiasps.com/credibility.html#digital-projects','/credibility.html#digital-projects']
+]){
   const html=read(path);
-  assert.match(html, /Projeto Digital HMATIAS|Digital Project/);
-  assert.match(html, /Alpha/i);
+  assert.match(html, /name="robots" content="noindex,follow"/);
+  assert.ok(html.includes(`rel="canonical" href="${canonical}"`), 'Legacy redirect canonical must preserve language: '+path);
+  assert.ok(html.includes(`http-equiv="refresh" content="0; url=${redirect}"`), 'Legacy redirect must preserve language: '+path);
+  assert.ok(html.includes(`window.location.replace('${redirect}')`), 'JavaScript fallback must preserve language: '+path);
+  assert.ok(html.includes(`href="${redirect}"`), 'Fallback link must preserve language: '+path);
+  assert.ok(!html.includes('Alpha'));
 }
+assert.ok(read('credibilidade.html').includes('SOURCE AO App'));
+assert.ok(read('credibility.html').includes('SOURCE AO App'));
 
 const source=read('source-ao/index.html');
 const sourceJs=read('source-ao/sourceao.js');
