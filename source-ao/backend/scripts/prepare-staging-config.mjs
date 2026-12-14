@@ -35,7 +35,9 @@ const config={
     PUBLIC_ORIGIN:origin,
     SOURCE_AO_ENV:'staging',
     SOURCE_AO_RELEASE:process.env.GITHUB_SHA||'source-ao-v1',
-    CONTACT_RETENTION_DAYS:'30'
+    CONTACT_RETENTION_DAYS:'30',
+    SOURCE_AO_AI_PILOT_ENABLED:'true',
+    SOURCE_AO_DISCOVERY_DAILY_LIMIT:'5'
   }
 };
 
