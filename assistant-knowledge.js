@@ -90,6 +90,7 @@
       summaryPt: 'O antigo projecto KARTA Identity Wallet foi descontinuado pela HMATIAS e já não é um produto activo nem está em desenvolvimento.',
       summaryEn: 'The former KARTA Identity Wallet project has been discontinued by HMATIAS. It is no longer an active product or under development.',
       statusPt: 'Estado: descontinuado. As antigas páginas redireccionam para SOURCE AO. Não apresentar KARTA como aplicação disponível, produto activo ou roadmap vigente.',
+      statusEn: 'Status: discontinued. Legacy pages redirect to SOURCE AO. Do not present KARTA as an available application, active product or current roadmap.',
       currentPt: ['Não existe aplicação KARTA disponível para download público','Não anunciar funcionalidades, integrações ou suporte da antiga carteira digital'],
       roadmapPt: [],
       rulePt: 'Quando questionado, informar que o produto foi descontinuado e encaminhar para SOURCE AO, o actual projecto de plataforma e aplicação móvel da HMATIAS.',
