@@ -102,6 +102,18 @@ test('daily quota counts each Brave market request rather than each form submiss
   assert.equal(next.status,429);
   assert.equal(calls,2);
 });
+
+test('a market batch larger than the remaining daily quota is rejected before Brave calls',async()=>{
+  const e=env({SOURCE_AO_DISCOVERY_DAILY_LIMIT:'2'});
+  let calls=0;
+  const response=await discoverExternalSuppliers(
+    makeRequest({query:'cinta PP 9mm',markets:['AO','NA','ZA']}),
+    e,
+    {fetchFn:async url=>{calls++;return fetchSearch(url);}}
+  );
+  assert.equal(response.status,429);
+  assert.equal(calls,0);
+});
 test('optional GPT assessment attaches opinions only to existing sourced IDs',async()=>{
   const e=env({OPENAI_API_KEY:'openai-secret'});
   let aiPayload;
