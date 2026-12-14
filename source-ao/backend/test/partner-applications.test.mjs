@@ -72,7 +72,7 @@ test('partner application does not expose private contact in response',async()=>
   assert.equal(res.status,201);
   const body=await res.json();
   assert.equal(body.ok,true);
-  assert.match(body.reference,/^PAR-\\d{8}-[A-Z0-9]{6}$/);
+  assert.match(body.reference,/^PAR-[0-9]{8}-[A-Z0-9]{6}$/);
   assert.equal(Object.hasOwn(body,'email'),false);
   assert.equal(Object.hasOwn(body,'whatsapp'),false);
   assert.equal(inserted,true);
