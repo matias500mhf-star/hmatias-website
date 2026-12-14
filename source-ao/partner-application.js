@@ -14,6 +14,8 @@
     if(!capabilities.length){message('Selecione pelo menos uma capacidade comercial.','error');return}
     const data=new FormData(form);
     if(!data.get('email')&&!data.get('whatsapp')){message('Indique um email ou WhatsApp para contacto.','error');return}
+    const consent=document.getElementById('confirmAccuracy')?.checked===true;
+    if(!consent){message('É necessário aceitar a Política de Privacidade.','error');return}
     if(!apiBase()){message('O serviço de candidatura está temporariamente indisponível.','error');return}
     const payload={
       company_name:data.get('company_name'),
@@ -28,6 +30,7 @@
       whatsapp:data.get('whatsapp'),
       portfolio_url:data.get('portfolio_url'),
       note:data.get('note'),
+      privacy_consent:consent,
       capabilities,
       sectors:[]
     };
@@ -37,7 +40,8 @@
       const res=await fetch(apiBase()+'/api/partner-applications',{
         method:'POST',
         headers:{'content-type':'application/json','accept':'application/json'},
-        body:JSON.stringify(payload)
+        body:JSON.stringify(payload),
+        cache:'no-store'
       });
       const body=await res.json().catch(()=>({}));
       if(!res.ok)throw new Error(body?.error?.message||'Não foi possível submeter a candidatura.');
