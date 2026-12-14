@@ -9,9 +9,12 @@ const makeRequest=(body,token='correct')=>new Request('https://example.test/api/
 function env(overrides={}){
   let requests=0;
   return {
-    ADMIN_API_TOKEN:'correct',SOURCE_AO_AI_PILOT_ENABLED:'true',
+    ADMIN_API_TOKEN:'correct',SOURCE_AO_ENV:'staging',SOURCE_AO_AI_PILOT_ENABLED:'true',
     BRAVE_SEARCH_API_KEY:'brave-secret',SOURCE_AO_DISCOVERY_DAILY_LIMIT:'2',
-    SOURCE_AO_DB:{prepare(){return {bind(){return {async first(){requests+=1;return requests<=2?{requests}:null;}};}};}},
+    SOURCE_AO_DB:{
+      prepare(){return {bind(_day,units=1,limit=2){return {async first(){requests+=Number(units||1);return requests<=Number(limit||2)?{requests}:null;}};}};},
+      async batch(){return [];}
+    },
     ...overrides
   };
 }
@@ -53,6 +56,17 @@ test('feature flag and missing API key fail closed without charge',async()=>{
   assert.equal((await discoverExternalSuppliers(makeRequest({query:'cinta PP 9mm'}),env({BRAVE_SEARCH_API_KEY:''}),opts)).status,503);
   assert.equal(calls,0);
 });
+
+test('Brave pilot is unavailable on production even when the feature flag is true',async()=>{
+  let calls=0;
+  const response=await discoverExternalSuppliers(
+    makeRequest({query:'cinta PP 9mm',markets:['AO']}),
+    env({SOURCE_AO_ENV:'production'}),
+    {fetchFn:async()=>{calls++;return fetchSearch('https://api.search.brave.com/res/v1/web/search');}}
+  );
+  assert.equal(response.status,404);
+  assert.equal(calls,0);
+});
 test('searches specified countries, deduplicates URLs and labels evidence',async()=>{
   const res=await discoverExternalSuppliers(makeRequest({query:'cinta PP 9mm',markets:['AO','NA']}),env(),{fetchFn:fetchSearch});
   assert.equal(res.status,200);
@@ -72,6 +86,20 @@ test('enforces an atomic budget before initiating external search',async()=>{
   }
   const third=await discoverExternalSuppliers(makeRequest({query:'capacete EPI',markets:['AO']}),e,args);
   assert.equal(third.status,429);
+  assert.equal(calls,2);
+});
+
+test('daily quota counts each Brave market request rather than each form submission',async()=>{
+  const e=env();let calls=0;
+  const args={fetchFn:async url=>{calls++;return fetchSearch(url);},day:'2026-10-10'};
+  const first=await discoverExternalSuppliers(
+    makeRequest({query:'cinta PP 9mm',markets:['AO','NA']}),e,args
+  );
+  assert.equal(first.status,200);
+  const next=await discoverExternalSuppliers(
+    makeRequest({query:'cinta PP 9mm',markets:['AO']}),e,args
+  );
+  assert.equal(next.status,429);
   assert.equal(calls,2);
 });
 test('optional GPT assessment attaches opinions only to existing sourced IDs',async()=>{
