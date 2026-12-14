@@ -77,6 +77,18 @@ test('searches specified countries, deduplicates URLs and labels evidence',async
   assert.equal(body.candidates[0].stock_confirmed,false);
   assert.equal(body.ai_status,'not_configured');
 });
+
+test('staging discovery responses use the configured exact CORS origin',async()=>{
+  const origin='https://staging-source-ao.example.invalid';
+  const response=await discoverExternalSuppliers(
+    makeRequest({query:'cinta PP 9mm',markets:['AO']}),
+    env({PUBLIC_ORIGIN:origin}),
+    {fetchFn:fetchSearch}
+  );
+  assert.equal(response.status,200);
+  assert.equal(response.headers.get('access-control-allow-origin'),origin);
+  assert.notEqual(response.headers.get('access-control-allow-origin'),'*');
+});
 test('enforces an atomic budget before initiating external search',async()=>{
   const e=env();let calls=0;
   const args={fetchFn:async url=>{calls++;return fetchSearch(url);},day:'2026-10-09'};
