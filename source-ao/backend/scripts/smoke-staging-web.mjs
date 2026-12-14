@@ -1,6 +1,9 @@
+import {assertNonProductionHttpsTarget} from './staging-target-guards.mjs';
 const origin=(process.env.SOURCE_AO_STAGING_PUBLIC_ORIGIN||'').replace(/\/$/,'');
 const apiBase=(process.env.SOURCE_AO_API_BASE||'').replace(/\/$/,'');
 if(!origin||!apiBase){console.error('SOURCE_AO_STAGING_PUBLIC_ORIGIN and SOURCE_AO_API_BASE are required');process.exit(2)}
+assertNonProductionHttpsTarget(origin,'SOURCE_AO_STAGING_PUBLIC_ORIGIN');
+assertNonProductionHttpsTarget(apiBase,'SOURCE_AO_API_BASE');
 
 const fail=message=>{throw new Error(message)};
 const text=async(path,{expect=200}={})=>{
