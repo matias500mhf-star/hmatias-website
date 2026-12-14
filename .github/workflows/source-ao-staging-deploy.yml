@@ -17,7 +17,7 @@ on:
         default: false
         type: boolean
       rehearse_rollback:
-        description: 'Rehearse staging rollback to the recorded baseline and restore this release'
+        description: 'Rehearse API/web Worker-version rollback and restore this release; D1 migrations and data are not reverted'
         required: true
         default: true
         type: boolean
@@ -158,7 +158,7 @@ jobs:
       - name: Apply D1 migrations
         run: npx wrangler d1 migrations apply source-ao-staging --remote --config wrangler.staging.runtime.jsonc
 
-      - name: Prove private D1 export path
+      - name: Verify private D1 export capability without retaining data
         shell: bash
         run: |
           set -euo pipefail
@@ -428,7 +428,9 @@ jobs:
 
           trap - ERR
           echo "ROLLBACK_REHEARSAL=PASS"
-          echo "Verified latest baseline passed; reviewed staging candidate restored; temporary validation token remains rejected."
+          echo "Verified latest API/web Worker baseline passed; reviewed candidate restored; temporary validation token remains rejected."
+          echo "D1 schema migrations, encrypted contact migration and staging seed data remain in staging; this rehearsal does not restore D1."
+          echo "D1 rollback boundary: Worker versions only; database schema/data are retained." >> "$GITHUB_STEP_SUMMARY"
       - name: Remove generated sensitive temporary files
         if: ${{ always() }}
         shell: bash
