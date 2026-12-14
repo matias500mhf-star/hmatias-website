@@ -80,10 +80,11 @@
       pricingRulePt: 'A HMATIAS não publica uma tabela de preços do Business Services. Cada serviço é orçamentado após avaliação do âmbito, volume documental, complexidade e prazo. Solicitar proposta pelos canais comerciais.',
     },
     smartRfq: {
-      summaryPt: 'O Smart RFQ organiza um briefing comercial para Construção & Remodelação, Facilities & Manutenção ou Supply & Procurement, sem criar conta e sem carregar documentos.',
-      summaryEn: 'Smart RFQ structures a commercial briefing for Construction & Remodelling, Facilities & Maintenance or Supply & Procurement, without creating an account or uploading documents.',
-      limitsPt: 'Não é uma cotação automática: não calcula preço ou prazo, não confirma stock ou disponibilidade e o envio só acontece quando o utilizador escolhe um canal. Preço, prazo, stock, logística e condições são confirmados pela equipa comercial.',
-      privacyPt: 'Não deve ser usado para enviar palavras-passe, dados bancários, passaporte, BI ou outros documentos de identidade.'
+      summaryPt: 'O Smart RFQ estrutura e submete um pedido comercial para Construção & Remodelação, Facilities & Manutenção ou Supply & Procurement através do serviço SOURCE AO, sem criar conta e sem carregar documentos.',
+      summaryEn: 'Smart RFQ structures and submits a commercial request for Construction & Remodelling, Facilities & Maintenance or Supply & Procurement through the SOURCE AO service, without an account or document uploads.',
+      limitsPt: 'Não é uma cotação automática: não calcula preço ou prazo, nem confirma stock ou disponibilidade. O pedido só fica registado quando o serviço confirma a submissão e a interface apresenta uma referência e uma ligação privada de acompanhamento. Se ocorrer erro, não assumir que o pedido foi recebido; usar WhatsApp ou e-mail. A referência confirma o registo, mas não prova que a equipa já foi notificada. Preço, prazo, stock, logística e condições são confirmados pela equipa comercial.',
+      limitsEn: 'It is not an automated quotation: it does not calculate price or lead time or confirm stock or availability. A request is registered only when the service confirms submission and the interface displays a reference and private tracking link. If submission fails, do not assume the request was received; use WhatsApp or email. The reference confirms registration but does not prove that the team has been notified. Price, lead time, stock, logistics and terms are confirmed by the commercial team.',
+       privacyPt: 'Não deve ser usado para enviar palavras-passe, dados bancários, passaporte, BI ou outros documentos de identidade.'
     },
     booking: {summaryPt:'O agendamento do site é um pedido de atendimento HMATIAS. Pode ser presencial em Luanda ou remoto quando aplicável. O horário é sempre sujeito a confirmação da equipa.',rulesPt:['Não existe disponibilidade em tempo real','O formulário não confirma automaticamente data ou hora','Não processa pagamentos online','A marcação só fica confirmada após resposta expressa da HMATIAS']},
     karta: {
@@ -171,7 +172,7 @@
       `CLEAN: ${kb.clean.summaryPt} ${kb.clean.summaryEn} 123 Pine Gel 500 ml: preço sob consulta. Taurus Pine Gel T563P: ${p.descriptionPt} ${p.featuresPt} Formato, preço, stock e prazo sujeitos a confirmação comercial. Aplicações: ${p.applicationsPt.join(', ')}. Diluições: ${p.dilutionsPt.join('; ')}. Aviso: ${p.warningPt} ${kb.clean.brandNotePt}`,
       `CATÁLOGO CLEAN: ${cleanCatalog.map(x=>`${x[0]} ${x[1]} [${x[2]}]`).join('; ')}. Para estes itens, se não houver preço publicado, confirmar com equipa comercial.`,
       `BUSINESS SERVICES: ${kb.businessServices.servicesPt.join('; ')}. ${kb.businessServices.pricingRulePt}`,
-      `SMART RFQ: ${kb.smartRfq.summaryPt} ${kb.smartRfq.summaryEn} ${kb.smartRfq.limitsPt} ${kb.smartRfq.privacyPt}`,
+      `SMART RFQ: ${kb.smartRfq.summaryPt} ${kb.smartRfq.summaryEn} ${kb.smartRfq.limitsPt} ${kb.smartRfq.limitsEn} ${kb.smartRfq.privacyPt}`,
       `AGENDAMENTO HMATIAS: ${kb.booking.summaryPt} ${kb.booking.rulesPt.join('; ')}.`,
       `KARTA (HISTÓRICO): ${kb.karta.summaryPt} ${kb.karta.summaryEn} ${kb.karta.statusPt} ${kb.karta.rulePt} SOURCE AO APP: ${kb.sourceAoApp.summaryPt} ${kb.sourceAoApp.summaryEn} ${kb.sourceAoApp.statusPt} ${kb.sourceAoApp.statusEn} ${kb.sourceAoApp.rulePt}`,
       `SOURCE AO: ${kb.sourceAO.positioningPt} ${kb.sourceAO.positioningEn} Mercados: ${kb.sourceAO.marketsPt.join('; ')}. ${kb.sourceAO.marketRulePt} ${kb.sourceAO.coreRulePt} ${kb.sourceAO.searchTruthPt} ${kb.sourceAO.intakeTruthPt} ${kb.sourceAO.commercialFlowPt} Capacidades públicas: ${kb.sourceAO.publicCapabilitiesPt.join('; ')}. ${kb.sourceAO.rfqPt} ${kb.sourceAO.lifecyclePt} ${kb.sourceAO.opportunityPt} ${kb.sourceAO.refreshPt} ${kb.sourceAO.privacyPt} ${kb.sourceAO.architecturePt} ${kb.sourceAO.brandPt}`,
