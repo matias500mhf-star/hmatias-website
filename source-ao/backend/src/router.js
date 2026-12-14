@@ -7,7 +7,8 @@ import {
   demandRadar
 } from './sourcing.js';
 import {enforceRateLimit,hardenResponse,safeRequestLog} from './security.js';
-import {readinessResponse} from './health.js';
+import {readinessResponse,readinessDiagnostics} from './health.js';
+import {automationStatusResponse} from './automation-status.js';
 import {runMaintenance} from './maintenance.js';
 import {sendPendingIntakeAlerts,intakeAlertStatus} from './intake-alerts.js';
 import {websiteLeadDesk} from './website-lead-desk.js';
@@ -76,6 +77,33 @@ export default {
           response=collectorResponse;
         }else if(request.method==='GET' && url.pathname==='/ready'){
           response=await readinessResponse(env);
+        }else if(request.method==='GET' && url.pathname==='/api/automation/status'){
+          response=await automationStatusResponse(env);
+        }else if(request.method==='OPTIONS' && url.pathname==='/api/admin/readiness'){
+          response=new Response(null,{status:204,headers:{
+            'cache-control':'no-store',
+            'access-control-allow-origin':env.PUBLIC_ORIGIN||'https://comercialhmatiasps.com',
+            'access-control-allow-methods':'GET,OPTIONS',
+            'access-control-allow-headers':'authorization,content-type'
+          }});
+        }else if(request.method==='GET' && url.pathname==='/api/admin/readiness'){
+          const diagnosticHeaders={
+            'content-type':'application/json; charset=utf-8',
+            'cache-control':'no-store',
+            'access-control-allow-origin':env.PUBLIC_ORIGIN||'https://comercialhmatiasps.com',
+            'access-control-allow-methods':'GET,OPTIONS',
+            'access-control-allow-headers':'authorization,content-type'
+          };
+          if(!isAdmin(request,env)){
+            response=new Response(JSON.stringify({ok:false,error:{code:'unauthorized'}}),{
+              status:401,headers:diagnosticHeaders
+            });
+          }else{
+            const diagnostics=await readinessDiagnostics(env);
+            response=new Response(JSON.stringify({ok:true,...diagnostics}),{
+              status:200,headers:diagnosticHeaders
+            });
+          }
         }else if(request.method==='GET' && url.pathname==='/internal/website-leads'){
           response=websiteLeadDesk();
         }else if(request.method==='GET' && url.pathname==='/api/admin/intake-alerts/status'){
