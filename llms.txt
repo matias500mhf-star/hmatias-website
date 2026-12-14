@@ -48,8 +48,8 @@ SOURCE AO is a HMATIAS procurement-intelligence and sourcing interface focused o
 
 ## Portfolio and digital products
 - Executed works catalogue: https://comercialhmatiasps.com/catalogo-obras.html
-- KARTA Wallet Mobile: https://comercialhmatiasps.com/karta.html
-KARTA is a HMATIAS digital product in Alpha development. Do not describe it as publicly available for download or claim roadmap capabilities as already active.
+- SOURCE AO App: https://comercialhmatiasps.com/source-ao/index.html
+The SOURCE AO mobile application is in development. Do not describe it as publicly available for download; the public web platform and the mobile application are separate delivery surfaces.
 
 ## English pages
 - Home: https://comercialhmatiasps.com/en.html
@@ -59,7 +59,7 @@ KARTA is a HMATIAS digital product in Alpha development. Do not describe it as p
 - Smart RFQ: https://comercialhmatiasps.com/rfq-en.html
 - Works catalogue: https://comercialhmatiasps.com/work-catalogue.html
 - HMATIAS Clean: https://comercialhmatiasps.com/clean-en.html
-- KARTA Wallet Mobile: https://comercialhmatiasps.com/karta-en.html
+- SOURCE AO platform and app information: https://comercialhmatiasps.com/source-ao/index.html
 - Business Services: https://comercialhmatiasps.com/business-services.html
 - Booking: https://comercialhmatiasps.com/booking.html
 
