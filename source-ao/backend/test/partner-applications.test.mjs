@@ -91,7 +91,7 @@ test('partner intake frontend sends the explicit consent required by the API',as
   assert.equal(client.includes('if(!serviceReady)'),true);
   assert.equal(client.includes('button.disabled=!serviceReady'),true);
   assert.equal(component.includes('name="privacy_consent" type="checkbox" value="true" required'),true);
-  assert.equal(component.includes('disabled={!apiBase}'),true);
+  assert.equal(component.includes('type="submit" disabled'),true);
 });
 
 test('partner privacy migration adds nullable consent audit fields without backfilling old records',async()=>{
