@@ -218,12 +218,26 @@ $('#rfqLanguage').addEventListener('click',()=>{
   en=!en;staticLanguage();renderFields();Object.entries(saved).forEach(([id,val])=>{$('#'+id).value=val;});syncContact();$('#rfqItems').replaceChildren();items.forEach(addItem);showStep(step,false);updateCatalogNotice();
 });
 let catalogLoaded=false;
+let catalogSource='unavailable';
 function updateCatalogNotice(){
   const node=$('#catalogStatus');
   node.hidden=false;
-  node.textContent=catalogLoaded?
-    copy('Categorias disponíveis. Se não encontrar a referência, descreva o produto no campo abaixo.','Categories available. If the reference is not listed, describe the product below.'):
-    copy('O catálogo não está disponível neste momento. Pode descrever os produtos e selecionar a categoria manualmente.','The catalogue is temporarily unavailable. Describe your products and choose the category manually.');
+  if(catalogSource==='live'){
+    node.textContent=copy(
+      'Catálogo SOURCE AO actualizado. Preço, stock e prazo continuam sujeitos a confirmação comercial.',
+      'Current SOURCE AO catalogue loaded. Price, stock and lead time remain subject to commercial confirmation.'
+    );
+  }else if(catalogSource==='static'){
+    node.textContent=copy(
+      'Catálogo de referência carregado. Se não encontrar o artigo, descreva-o manualmente; disponibilidade e preço carecem de confirmação.',
+      'Reference catalogue loaded. If the item is not listed, describe it manually; availability and price require confirmation.'
+    );
+  }else{
+    node.textContent=copy(
+      'O catálogo não está disponível neste momento. Pode descrever os produtos e selecionar a categoria manualmente.',
+      'The catalogue is temporarily unavailable. Describe your products and choose the category manually.'
+    );
+  }
 }
 
 staticLanguage();
@@ -235,16 +249,37 @@ if(params.get('urgency')==='urgent')$('#rfqUrgency').value='urgent';
 if(/^\d{4}-\d{2}-\d{2}$/.test(params.get('needed_by')||''))$('#rfqDate').value=params.get('needed_by');
 showStep(0,false);
 
-const controller=new AbortController();
-const timeout=setTimeout(()=>controller.abort(),8000);
-try{
-  const response=await fetch('data/catalog.json',{cache:'no-store',signal:controller.signal});
-  if(!response.ok)throw new Error('catalog');
-  const data=await response.json();
-  if(!Array.isArray(data.items))throw new Error('catalog');
-  catalog=data;
-  catalogLoaded=true;
-}catch{}finally{clearTimeout(timeout);}
+async function loadCatalogue(url,timeoutMs){
+  const controller=new AbortController();
+  const timeout=setTimeout(()=>controller.abort(),timeoutMs);
+  try{
+    const response=await fetch(url,{cache:'no-store',headers:{accept:'application/json'},signal:controller.signal});
+    if(!response.ok)throw new Error('catalog');
+    const data=await response.json();
+    if(!Array.isArray(data.items))throw new Error('catalog');
+    return data;
+  }finally{
+    clearTimeout(timeout);
+  }
+}
+
+// Prefer the curated public API projection; fall back to the static catalogue
+// if the Worker is unavailable. Never load private supplier or sourcing data.
+const configuredApi=apiBase();
+if(/^https:\/\//.test(configuredApi)){
+  try{
+    catalog=await loadCatalogue(configuredApi+'/api/catalog',4500);
+    catalogLoaded=true;
+    catalogSource='live';
+  }catch{}
+}
+if(!catalogLoaded){
+  try{
+    catalog=await loadCatalogue('data/catalog.json',3500);
+    catalogLoaded=true;
+    catalogSource='static';
+  }catch{}
+}
 
 if(catalogLoaded){
   const normalize=text=>String(text||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,' ').trim();
