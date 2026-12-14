@@ -48,7 +48,8 @@ SOURCE AO is a HMATIAS procurement-intelligence and sourcing interface focused o
 
 ## Portfolio and digital products
 - Executed works catalogue: https://comercialhmatiasps.com/catalogo-obras.html
-- SOURCE AO App: https://comercialhmatiasps.com/source-ao/index.html
+- SOURCE AO web platform: https://comercialhmatiasps.com/source-ao/index.html
+- SOURCE AO App (development information): https://comercialhmatiasps.com/credibilidade.html#projetos-digitais
 The SOURCE AO mobile application is in development. Do not describe it as publicly available for download; the public web platform and the mobile application are separate delivery surfaces.
 
 ## English pages
@@ -59,7 +60,8 @@ The SOURCE AO mobile application is in development. Do not describe it as public
 - Smart RFQ: https://comercialhmatiasps.com/rfq-en.html
 - Works catalogue: https://comercialhmatiasps.com/work-catalogue.html
 - HMATIAS Clean: https://comercialhmatiasps.com/clean-en.html
-- SOURCE AO platform and app information: https://comercialhmatiasps.com/source-ao/index.html
+- SOURCE AO web platform: https://comercialhmatiasps.com/source-ao/index.html
+- SOURCE AO App (development information): https://comercialhmatiasps.com/credibility.html#digital-projects
 - Business Services: https://comercialhmatiasps.com/business-services.html
 - Booking: https://comercialhmatiasps.com/booking.html
 
