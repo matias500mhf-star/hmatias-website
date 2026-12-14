@@ -35,7 +35,6 @@ jobs:
       SOURCE_AO_STAGING_D1_ID: ${{ secrets.SOURCE_AO_STAGING_D1_ID || vars.SOURCE_AO_STAGING_D1_ID }}
       SOURCE_AO_STAGING_PUBLIC_ORIGIN: ${{ vars.SOURCE_AO_STAGING_PUBLIC_ORIGIN || secrets.SOURCE_AO_STAGING_PUBLIC_ORIGIN }}
       SOURCE_AO_API_BASE: ${{ vars.SOURCE_AO_STAGING_API_BASE || secrets.SOURCE_AO_STAGING_API_BASE }}
-      SOURCE_AO_PRIVATE_SUPPLIER_CONTACTS_JSON: ${{ secrets.SOURCE_AO_PRIVATE_SUPPLIER_CONTACTS_JSON }}
 
     steps:
       - name: Checkout reviewed QA branch
@@ -60,7 +59,6 @@ jobs:
             SOURCE_AO_STAGING_D1_ID
             SOURCE_AO_STAGING_PUBLIC_ORIGIN
             SOURCE_AO_API_BASE
-            SOURCE_AO_PRIVATE_SUPPLIER_CONTACTS_JSON
           )
           missing=()
           for key in "${required[@]}"; do
@@ -71,7 +69,7 @@ jobs:
               echo "## SOURCE AO staging preflight"
               echo
               echo "**Blocked — missing protected configuration names:**"
-              for key in "${missing[@]}"; do echo "- `$key`"; done
+              for key in "${missing[@]}"; do printf -- '- `%s`\n' "$key"; done
               echo
               echo "No deployment, migration, secret change or data write was attempted."
             } >> "$GITHUB_STEP_SUMMARY"
@@ -117,17 +115,6 @@ jobs:
             echo "- Staging URLs: HTTPS and not the official production origin"
             echo "- No deployment, migration or data write will be performed"
           } >> "$GITHUB_STEP_SUMMARY"
-
-      - name: Validate protected supplier migration payload without exposing contacts
-        if: steps.config.outputs.ready == 'true'
-        shell: bash
-        run: |
-          set -euo pipefail
-          file="$RUNNER_TEMP/source-ao-private-supplier-contacts-preflight.json"
-          trap 'rm -f "$file"' EXIT
-          node scripts/export-private-supplier-contacts.mjs "$file"
-          rm -f "$file"
-          trap - EXIT
 
       - name: Verify Cloudflare token is active
         if: steps.config.outputs.ready == 'true'
@@ -216,4 +203,3 @@ jobs:
           rm -f wrangler.staging.runtime.jsonc wrangler.web.staging.runtime.jsonc
           rm -f "$RUNNER_TEMP/cloudflare-token-verify.json" "$RUNNER_TEMP/source-ao-d1-metadata.json"
           rm -f "$RUNNER_TEMP/source-ao-staging-secret-names.json"
-          rm -f "$RUNNER_TEMP/source-ao-private-supplier-contacts-preflight.json"
