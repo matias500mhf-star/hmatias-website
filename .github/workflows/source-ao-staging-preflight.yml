@@ -172,13 +172,13 @@ jobs:
           const records=JSON.parse(readFileSync(process.argv[2],'utf8'));
           if(!Array.isArray(records)) throw new Error('Invalid Cloudflare Worker secret metadata response');
           const names=new Set(records.map(record=>record.name));
-          const required=['ADMIN_API_TOKEN','CONFIRMATION_SECRET','PII_ENCRYPTION_KEY','RATE_LIMIT_SECRET'];
+          const required=['ADMIN_API_TOKEN','CONFIRMATION_SECRET','PII_ENCRYPTION_KEY','RATE_LIMIT_SECRET','BRAVE_SEARCH_API_KEY'];
           const missing=required.filter(name=>!names.has(name));
           if(missing.length) {
             for(const name of missing) console.error('Missing Cloudflare Worker secret name: '+name);
             process.exit(2);
           }
-          console.log('All four required staging API Worker secret names are present; values were not read.');
+          console.log('All five required staging API Worker secret names are present; values were not read.');
           NODE
 
       - name: Verify staging API and database acceptance checks
