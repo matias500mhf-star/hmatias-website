@@ -349,7 +349,9 @@ jobs:
           grep -q 'Staging rollback protection required' .github/workflows/source-ao-staging-deploy.yml
           grep -q 'candidates_persisted' source-ao/backend/scripts/brave-pilot-staging.mjs
           grep -q 'search_run_id' source-ao/backend/scripts/brave-pilot-staging.mjs
-          grep -q 'source_type!==\x27search_result\x27' source-ao/backend/scripts/brave-pilot-staging.mjs
+          grep -q "candidate.source_type!=='search_result'" source-ao/backend/scripts/brave-pilot-staging.mjs
+          grep -q '"brave:staging": "node scripts/brave-pilot-staging.mjs"' source-ao/backend/package.json
+          node --check source-ao/backend/scripts/brave-pilot-staging.mjs
       - name: Validate backend package manifest and private contact boundaries
         run: |
           node -e "JSON.parse(require('fs').readFileSync('source-ao/backend/package.json','utf8')); console.log('package manifest PASS')"
