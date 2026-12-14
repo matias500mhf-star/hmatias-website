@@ -46,7 +46,7 @@ const isEnglish = Astro.url.pathname.startsWith("/en/");
       <span class="partner-name">Telewise</span>
     </div>
 
-    <a class="partner-logo partner-logo-synvor" href="https://synvor-industrial.com/" target="_blank" rel="noopener noreferrer">
+    <div class="partner-logo partner-logo-synvor">
       <img src={synvorLogo.src} alt="SYNVOR Industrial" width="320" height="142" loading="lazy" decoding="async" />
       <span class="partner-country-badge">PT</span>
       <svg class="partner-country-flag" viewBox="0 0 30 20" role="img" aria-label={isEnglish ? "Flag of Portugal" : "Bandeira de Portugal"} xmlns="http://www.w3.org/2000/svg">
@@ -56,7 +56,7 @@ const isEnglish = Astro.url.pathname.startsWith("/en/");
         <path d="M9.5 7.7h5v4.7h-5z" fill="#fff" stroke="#DA291C" stroke-width=".65" />
         <path d="M10.4 8.5h3.2v3h-3.2z" fill="#DA291C" />
       </svg>
-    </a>
+    </div>
 
     <div class="partner-logo">
       <img src={kentOffshoreLogo.src} alt="Kent Offshore" width="320" height="142" loading="lazy" decoding="async" />
