@@ -1,6 +1,10 @@
 name: Source AO Production Deploy
 
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/source-ao-production-deploy.yml'
   workflow_dispatch:
     inputs:
       confirm:
@@ -20,12 +24,34 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  validate-workflow:
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse YAML and validate every Bash step without running it
+        shell: bash
+        run: |
+          ruby -ryaml -ropen3 -e '
+            path = ".github/workflows/source-ao-production-deploy.yml"
+            YAML.parse_file(path)
+            workflow = YAML.load_file(path, aliases: true)
+            steps = workflow.fetch("jobs").fetch("deploy-production").fetch("steps")
+            steps.each_with_index do |step, index|
+              script = step["run"]
+              next unless script.is_a?(String)
+              _stdout, stderr, status = Open3.capture3("bash", "-n", stdin_data: script)
+              abort "Bash syntax error in step #{index + 1} (#{step["name"] || "unnamed"}): #{stderr}" unless status.success?
+            end
+            puts "Workflow YAML and all embedded Bash scripts are syntactically valid."
+          '
+
   deploy-production:
     if: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.confirm == 'DEPLOY-PRODUCTION') }}
     runs-on: ubuntu-24.04
     timeout-minutes: 24
-    # Reuse the already-validated Cloudflare credential scope from staging.
-    # Production D1/Worker resources remain separate and are created by this workflow.
+    # Production credentials are isolated in this protected environment; staging secrets are not reused.
     environment: source-ao-production
     defaults:
       run:
@@ -77,6 +103,58 @@ jobs:
             echo "Cloudflare token contains whitespace." >&2
             exit 2
           fi
+
+      - name: Verify Cloudflare token and production D1 access (read-only)
+        shell: bash
+        run: |
+          set -euo pipefail
+          verify_file="$RUNNER_TEMP/source-ao-cloudflare-token-verify.json"
+          verify_ok=false
+          for endpoint in \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/tokens/verify" \
+            "https://api.cloudflare.com/client/v4/user/tokens/verify"; do
+            code="$(curl -sS --max-time 15 -o "$verify_file" -w '%{http_code}' \
+              -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" "$endpoint" || true)"
+            if [ "$code" = "200" ] && node --input-type=module - "$verify_file" <<'NODE'
+          import {readFileSync} from 'node:fs';
+          const data=JSON.parse(readFileSync(process.argv[2],'utf8'));
+          process.exit(data?.success===true&&data?.result?.status==='active'?0:1);
+          NODE
+            then
+              verify_ok=true
+              break
+            fi
+          done
+          if [ "$verify_ok" != "true" ]; then
+            echo "::error title=Cloudflare token rejected::The production token is not accepted as an active Cloudflare API token. Replace the CLOUDFLARE_API_TOKEN secret in the source-ao-production environment; never paste it into logs or chat." >&2
+            rm -f "$verify_file"
+            exit 1
+          fi
+
+          d1_file="$RUNNER_TEMP/source-ao-cloudflare-d1-access.json"
+          d1_code="$(curl -sS --max-time 20 -o "$d1_file" -w '%{http_code}' \
+            -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/d1/database?per_page=1" || true)"
+          if [ "$d1_code" != "200" ] || ! node --input-type=module - "$d1_file" <<'NODE'
+          import {readFileSync} from 'node:fs';
+          const data=JSON.parse(readFileSync(process.argv[2],'utf8'));
+          process.exit(data?.success===true?0:1);
+          NODE
+          then
+            error_codes="$(node --input-type=module - "$d1_file" <<'NODE'
+          import {readFileSync} from 'node:fs';
+          let data={};
+          try{data=JSON.parse(readFileSync(process.argv[2],'utf8'))}catch{}
+          const codes=(data.errors||[]).map(x=>String(x.code)).filter(x=>/^\d{3,6}$/.test(x)).slice(0,3);
+          process.stdout.write(codes.join(',')||'not_available');
+          NODE
+            )"
+            echo "::error title=Cloudflare D1 permission check failed::D1 API returned HTTP $d1_code (error codes: $error_codes). Check that this token is scoped to the correct account and includes D1 Edit permission." >&2
+            rm -f "$verify_file" "$d1_file"
+            exit 1
+          fi
+          rm -f "$verify_file" "$d1_file"
+          echo "Cloudflare token is active and production D1 API access is confirmed (read-only)."
 
       - name: Install backend tooling
         run: npm install --no-audit --no-fund
