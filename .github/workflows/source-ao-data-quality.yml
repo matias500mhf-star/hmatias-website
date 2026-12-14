@@ -348,6 +348,7 @@ jobs:
           grep -q 'Restore staging Worker baseline after a failed deployment' .github/workflows/source-ao-staging-deploy.yml
           grep -q 'SOURCE_AO_VALIDATION_DEPLOY_ATTEMPTED=true' .github/workflows/source-ao-staging-deploy.yml
           grep -q 'Staging rollback protection required' .github/workflows/source-ao-staging-deploy.yml
+          grep -q 'timeout-minutes: 40' .github/workflows/source-ao-staging-deploy.yml
           grep -q 'candidates_persisted' source-ao/backend/scripts/brave-pilot-staging.mjs
           grep -q 'search_run_id' source-ao/backend/scripts/brave-pilot-staging.mjs
           grep -q "candidate.source_type!=='search_result'" source-ao/backend/scripts/brave-pilot-staging.mjs
