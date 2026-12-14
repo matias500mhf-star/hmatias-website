@@ -354,6 +354,9 @@ jobs:
           grep -q "candidate.source_type!=='search_result'" source-ao/backend/scripts/brave-pilot-staging.mjs
           grep -q '"brave:staging": "node scripts/brave-pilot-staging.mjs"' source-ao/backend/package.json
           node --check source-ao/backend/scripts/brave-pilot-staging.mjs
+          grep -q 'SOURCE_AO_PRIVATE_SUPPLIER_CONTACTS_JSON' .github/workflows/source-ao-staging-preflight.yml
+          grep -q 'Validate protected supplier migration payload without exposing contacts' .github/workflows/source-ao-staging-preflight.yml
+          grep -q 'export-private-supplier-contacts.mjs "$file"' .github/workflows/source-ao-staging-preflight.yml
       - name: Validate backend package manifest and private contact boundaries
         run: |
           node -e "JSON.parse(require('fs').readFileSync('source-ao/backend/package.json','utf8')); console.log('package manifest PASS')"
