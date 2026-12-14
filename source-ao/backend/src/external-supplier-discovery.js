@@ -7,12 +7,15 @@ const MARKETS=Object.freeze({
   NA:'Namíbia',
   ZA:'África do Sul'
 });
-const JSON_HEADERS={'content-type':'application/json; charset=utf-8','cache-control':'no-store',
-  'access-control-allow-origin':'https://comercialhmatiasps.com',
+const responseHeaders=env=>({
+  'content-type':'application/json; charset=utf-8',
+  'cache-control':'no-store',
+  'access-control-allow-origin':env?.PUBLIC_ORIGIN||'https://comercialhmatiasps.com',
   'access-control-allow-methods':'POST,OPTIONS',
-  'access-control-allow-headers':'authorization,content-type'};
-const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:JSON_HEADERS});
-const fail=(status,code,message)=>json({ok:false,error:{code,message}},status);
+  'access-control-allow-headers':'authorization,content-type'
+});
+const json=(env,data,status=200)=>new Response(JSON.stringify(data),{status,headers:responseHeaders(env)});
+const fail=(env,status,code,message)=>json(env,{ok:false,error:{code,message}},status);
 
 export function validateDiscoveryInput(value){
   const query=String(value?.query||'').trim().replace(/\s+/g,' ');
@@ -189,27 +192,27 @@ export async function assessSourceCandidates(fetchFn,apiKey,query,candidates){
 }
 
 export async function discoverExternalSuppliers(request,env,{fetchFn=fetch,day=new Date().toISOString().slice(0,10)}={}){
-  if(env.SOURCE_AO_ENV!=='staging')return fail(404,'not_found','Not found.');
-  if(!isAdmin(request,env))return fail(401,'unauthorized','Admin authorization required.');
-  if(env.SOURCE_AO_AI_PILOT_ENABLED!=='true')return fail(503,'pilot_disabled','O piloto de descoberta externa ainda não está ativado.');
-  if(!env.BRAVE_SEARCH_API_KEY)return fail(503,'search_not_configured','A pesquisa externa não está configurada.');
+  if(env.SOURCE_AO_ENV!=='staging')return fail(env,404,'not_found','Not found.');
+  if(!isAdmin(request,env))return fail(env,401,'unauthorized','Admin authorization required.');
+  if(env.SOURCE_AO_AI_PILOT_ENABLED!=='true')return fail(env,503,'pilot_disabled','O piloto de descoberta externa ainda não está ativado.');
+  if(!env.BRAVE_SEARCH_API_KEY)return fail(env,503,'search_not_configured','A pesquisa externa não está configurada.');
   let input;
   try{
-    if(Number(request.headers.get('content-length')||0)>4000)return fail(413,'request_too_large','Pedido demasiado extenso.');
+    if(Number(request.headers.get('content-length')||0)>4000)return fail(env,413,'request_too_large','Pedido demasiado extenso.');
     input=validateDiscoveryInput(await request.json());
   }catch{
-    return fail(400,'invalid_input','Introduza um material técnico e selecione 1 a 3 países válidos.');
+    return fail(env,400,'invalid_input','Introduza um material técnico e selecione 1 a 3 países válidos.');
   }
   let plan;
   try{plan=buildSmartSearchPlan({query:input.query,location:'Angola'});}
-  catch{return fail(400,'invalid_input','O pedido não pôde ser convertido num plano de pesquisa válido.');}
+  catch{return fail(env,400,'invalid_input','O pedido não pôde ser convertido num plano de pesquisa válido.');}
   if(plan.interpretation.requires_manual_compliance_review){
-    return fail(409,'manual_compliance_review_required','Este material exige revisão técnica e de conformidade antes de qualquer pesquisa externa.');
+    return fail(env,409,'manual_compliance_review_required','Este material exige revisão técnica e de conformidade antes de qualquer pesquisa externa.');
   }
   let allowed;
   try{allowed=await consumeDailyBudget(env,day,input.markets.length);}
-  catch{return fail(503,'budget_unavailable','O controlo diário de consumo não está disponível.');}
-  if(!allowed)return fail(429,'daily_limit','Limite diário do piloto atingido. Nenhuma pesquisa externa foi efetuada.');
+  catch{return fail(env,503,'budget_unavailable','O controlo diário de consumo não está disponível.');}
+  if(!allowed)return fail(env,429,'daily_limit','Limite diário do piloto atingido. Nenhuma pesquisa externa foi efetuada.');
 
   const lookups=await Promise.all(input.markets.map(async code=>{
     const url=new URL('https://api.search.brave.com/res/v1/web/search');
@@ -257,10 +260,10 @@ export async function discoverExternalSuppliers(request,env,{fetchFn=fetch,day=n
       searchStatus:failures.length===input.markets.length?'unavailable':failures.length?'partial':'completed'
     });
   }catch{
-    return fail(503,'search_persistence_unavailable','A pesquisa foi concluída, mas os resultados não puderam ser guardados no histórico SOURCE AO. Não apresente esta execução como registada.');
+    return fail(env,503,'search_persistence_unavailable','A pesquisa foi concluída, mas os resultados não puderam ser guardados no histórico SOURCE AO. Não apresente esta execução como registada.');
   }
 
-  return json({
+  return json(env,{
     ok:true,engine:'source-ao-external-discovery-pilot-v1',
     search_run_id:persistence.search_run_id,
     persisted_candidates:persistence.persisted_candidates,
