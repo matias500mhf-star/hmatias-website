@@ -91,7 +91,10 @@ for (const homepage of homepageRoutes) {
     const partnerApplication = page.locator(".partner-section-foot a");
     await expect(partnerApplication).toHaveAttribute("href", isEnglishRoute(homepage.language) ? "/en/source-ao/partners/" : "/source-ao/parceiros/");
     const partnerExternalLinks = await page.locator(".partner-logo[href]").evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).href));
-    expect(partnerExternalLinks.every((url) => !url.includes("comercialhmatiasps.com"))).toBe(true);
+    expect(partnerExternalLinks).toEqual([
+      "https://www.miliart-angola.com/",
+      "https://www.lolaeng.pt/",
+    ]);
     // Inspect menu links in a desktop layout even when this test runs in the mobile browser project.
     await page.setViewportSize({ width: 1280, height: 900 });
 
@@ -210,6 +213,7 @@ for (const homepage of homepageRoutes) {
     await expect(partners.nth(3)).toHaveText("Telewise");
     await expect(partners.nth(3).locator("img")).toHaveCount(0);
     await expect(partners.nth(4).locator("img")).toHaveAttribute("alt", "SYNVOR Industrial");
+    await expect(partners.nth(4)).not.toHaveAttribute("href");
     await expect(partners.nth(4).locator(".partner-country-badge")).toHaveText("PT");
     await expect(partners.nth(4).locator("svg[aria-label*='Portugal']")).toHaveCount(1);
     await expect(partners.nth(5).locator("img")).toHaveAttribute("alt", "Kent Offshore");
