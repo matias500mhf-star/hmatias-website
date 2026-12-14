@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {discoverExternalSuppliers,validateDiscoveryInput,normalizeBraveResults} from '../src/external-supplier-discovery.js';
+import {discoverExternalSuppliers,validateDiscoveryInput,normalizeBraveResults,persistExternalDiscoveryResults} from '../src/external-supplier-discovery.js';
 
 const makeRequest=(body,token='correct')=>new Request('https://example.test/api/admin/supplier-discovery',{
   method:'POST',headers:{'content-type':'application/json','authorization':'Bearer '+token},
@@ -106,4 +106,60 @@ test('AI outage does not fabricate confirmation or discard sourced links',async(
   assert.equal(body.ai_status,'unavailable');
   assert.equal(body.candidates.length,1);
   assert.equal(body.candidates[0].stock_confirmed,false);
+});
+
+
+test('Brave results are persisted in the shared SOURCE AO collector without inventing supplier location',async()=>{
+  const statements=[];
+  const db={
+    prepare(sql){
+      return {bind(...args){return {sql,args};}};
+    },
+    async batch(batchStatements){statements.push(...batchStatements);return [];}
+  };
+  const candidates=normalizeBraveResults({
+    web:{results:[{
+      title:'Fornecedor Industrial Angola',
+      url:'https://supplier.example/catalogue',
+      description:'Cintas PP para embalagem industrial.'
+    }]}
+  },'AO','cinta PP 9mm supplier Angola');
+  const result=await persistExternalDiscoveryResults({
+    SOURCE_AO_DB:db
+  },{
+    query:'cinta PP 9mm',
+    plan:{urgency:'standard',interpretation:{
+      category:'industrial-supply',
+      family_id:'packaging-strapping',
+      item_id:'item-packaging-strapping'
+    }},
+    markets:['AO','NA'],
+    candidates,
+    searchStatus:'completed'
+  });
+
+  assert.match(result.search_run_id,/^search_/);
+  assert.equal(result.persisted_candidates,1);
+  assert.equal(result.run_status,'completed');
+  assert.equal(statements.length,2);
+  assert.match(statements[0].sql,/INSERT INTO search_runs/);
+  assert.match(statements[1].sql,/INSERT INTO search_candidates/);
+  assert.equal(statements[1].args[5],'search_result');
+  assert.equal(statements[1].args[6],null);
+  assert.match(statements[1].args[7],/Angola/);
+  assert.match(statements[1].args[8],/Mercado pesquisado: Angola/);
+  assert.match(statements[1].args[8],/não comprova a localização/);
+});
+
+test('Brave discovery stops before quota and external calls for mandatory compliance review',async()=>{
+  let calls=0;
+  const response=await discoverExternalSuppliers(
+    makeRequest({query:'formol 37%',markets:['AO']}),
+    env(),
+    {fetchFn:async()=>{calls++;return fetchSearch('https://api.search.brave.com/res/v1/web/search');}}
+  );
+  assert.equal(response.status,409);
+  const body=await response.json();
+  assert.equal(body.error.code,'manual_compliance_review_required');
+  assert.equal(calls,0);
 });
