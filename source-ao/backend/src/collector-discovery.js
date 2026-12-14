@@ -197,7 +197,26 @@ export async function queueKnownSourceDiscovery(env,runId){
 async function processJob(env,job){
   const run=await getRun(env,job.search_run_id);
   const supplier=await getSupplier(env,job.supplier_id);
-  if(!run||!supplier) throw new Error('discovery_context_missing');
+  if(!run||!supplier){
+    const missingContext=[
+      ...(!run?['search_run']:[]),
+      ...(!supplier?['supplier']:[])
+    ];
+    const lastError='discovery_context_missing:'+missingContext.join(',');
+    await env.SOURCE_AO_DB.prepare(`
+      UPDATE discovery_jobs
+      SET status='failed',attempts=attempts+1,
+          started_at=COALESCE(started_at,CURRENT_TIMESTAMP),
+          completed_at=CURRENT_TIMESTAMP,last_error=?
+      WHERE id=? AND status IN ('pending','running')
+    `).bind(lastError,job.id).run();
+    return {
+      job_id:job.id,
+      status:'failed',
+      error:'discovery_context_missing',
+      missing_context:missingContext
+    };
+  }
 
   await env.SOURCE_AO_DB.prepare(
     "UPDATE discovery_jobs SET status='running',attempts=attempts+1,started_at=CURRENT_TIMESTAMP,last_error=NULL WHERE id=?"
