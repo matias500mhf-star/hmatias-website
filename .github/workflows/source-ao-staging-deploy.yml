@@ -145,13 +145,13 @@ jobs:
           const records=JSON.parse(readFileSync(process.argv[2],'utf8'));
           if(!Array.isArray(records)) throw new Error('Invalid Worker secret metadata response');
           const names=new Set(records.map(record=>record.name));
-          const required=['ADMIN_API_TOKEN','CONFIRMATION_SECRET','PII_ENCRYPTION_KEY','RATE_LIMIT_SECRET'];
+          const required=['ADMIN_API_TOKEN','CONFIRMATION_SECRET','PII_ENCRYPTION_KEY','RATE_LIMIT_SECRET','BRAVE_SEARCH_API_KEY'];
           const missing=required.filter(name=>!names.has(name));
           if(missing.length){
             for(const name of missing) console.error(`::error title=Cloudflare Worker secret missing::Configure ${name} on source-ao-api-staging before deployment.`);
             process.exit(2);
           }
-          console.log('All four Worker secret names are present. Existing values will be preserved.');
+          console.log('All five Worker secret names are present. Existing values will be preserved.');
           NODE
 
       - name: Apply D1 migrations
