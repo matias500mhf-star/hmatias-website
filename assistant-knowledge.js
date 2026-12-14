@@ -94,13 +94,15 @@
       currentPt: ['Não existe aplicação KARTA disponível para download público','Não anunciar funcionalidades, integrações ou suporte da antiga carteira digital'],
       roadmapPt: [],
       rulePt: 'Quando questionado, informar que o produto foi descontinuado e encaminhar para SOURCE AO, o actual projecto de plataforma e aplicação móvel da HMATIAS.',
+      ruleEn: 'When asked, explain that the product was discontinued and direct users to SOURCE AO, the current HMATIAS platform and mobile-app project.',
     },
     sourceAoApp: {
       summaryPt: 'SOURCE AO App é a aplicação móvel da HMATIAS em desenvolvimento, concebida para apoiar operações de sourcing, gestão de necessidades e acompanhamento de pedidos. A aplicação móvel é distinta da plataforma web pública SOURCE AO.',
       summaryEn: 'SOURCE AO App is HMATIAS’s mobile application in development, intended to support sourcing operations, requirement management and request tracking. The mobile app is separate from the public SOURCE AO web platform.',
       statusPt: 'Estado: em desenvolvimento. Não está disponível para download público nem deve ser apresentada como lançada.',
       statusEn: 'Status: in development. It is not available for public download and must not be described as launched.',
-      rulePt: 'A página pública SOURCE AO apresenta a plataforma web; não confundir a plataforma web com a aplicação móvel em desenvolvimento.'
+      rulePt: 'A página pública SOURCE AO apresenta a plataforma web; não confundir a plataforma web com a aplicação móvel em desenvolvimento.',
+      ruleEn: 'The public SOURCE AO page presents the web platform; do not confuse it with the mobile app in development.'
     },
     sourceAO: {
       name: 'SOURCE AO',
