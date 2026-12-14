@@ -1,6 +1,10 @@
 name: Source AO Production Deploy
 
 on:
+  pull_request:
+    branches: [main]
+    paths:
+      - '.github/workflows/source-ao-production-deploy.yml'
   workflow_dispatch:
     inputs:
       confirm:
@@ -20,6 +24,29 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  validate-workflow:
+    if: ${{ github.event_name == 'pull_request' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Parse YAML and validate every Bash step without running it
+        shell: bash
+        run: |
+          ruby -ryaml -ropen3 -e '
+            path = ".github/workflows/source-ao-production-deploy.yml"
+            YAML.parse_file(path)
+            workflow = YAML.load_file(path, aliases: true)
+            steps = workflow.fetch("jobs").fetch("deploy-production").fetch("steps")
+            steps.each_with_index do |step, index|
+              script = step["run"]
+              next unless script.is_a?(String)
+              _stdout, stderr, status = Open3.capture3("bash", "-n", stdin_data: script)
+              abort "Bash syntax error in step #{index + 1} (#{step["name"] || "unnamed"}): #{stderr}" unless status.success?
+            end
+            puts "Workflow YAML and all embedded Bash scripts are syntactically valid."
+          '
+
   deploy-production:
     if: ${{ github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.confirm == 'DEPLOY-PRODUCTION') }}
     runs-on: ubuntu-24.04
