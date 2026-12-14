@@ -14,9 +14,13 @@ assert.ok(enCatalogue.includes('href="credibility.html#digital-projects"'));
 
 for(const path of ['karta.html','karta-en.html']){
   const html=read(path);
-  assert.match(html, /Projeto Digital HMATIAS|Digital Project/);
-  assert.match(html, /Alpha/i);
+  assert.match(html, /name="robots" content="noindex,follow"/);
+  assert.match(html, /rel="canonical" href="https:\/\/comercialhmatiasps[.]com\/source-ao\//);
+  assert.match(html, /http-equiv="refresh" content="0; url=\/source-ao\//);
+  assert.ok(!html.includes('Alpha'));
 }
+assert.ok(read('credibilidade.html').includes('SOURCE AO App'));
+assert.ok(read('credibility.html').includes('SOURCE AO App'));
 
 const source=read('source-ao/index.html');
 const sourceJs=read('source-ao/sourceao.js');
