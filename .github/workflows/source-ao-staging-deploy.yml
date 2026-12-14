@@ -51,7 +51,7 @@ jobs:
       - name: Checkout reviewed Source AO release
         uses: actions/checkout@v5
         with:
-          ref: 1637a92ea11e792dfb1d3ebd1158c6fc24332e17
+          ref: 00768e332bd14d778d6150573a51433a487c5a2e
           persist-credentials: false
 
       - name: Setup Node 22
