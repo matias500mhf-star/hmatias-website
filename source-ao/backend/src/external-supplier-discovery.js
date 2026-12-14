@@ -42,17 +42,18 @@ export function normalizeBraveResults(payload,market,searchQuery=''){
   });
 }
 
-async function consumeDailyBudget(env,day){
+async function consumeDailyBudget(env,day,units=1){
   const raw=Number(env.SOURCE_AO_DISCOVERY_DAILY_LIMIT||5);
   const limit=Number.isInteger(raw)?Math.max(1,Math.min(10,raw)):5;
+  const charge=Number.isInteger(Number(units))?Math.max(1,Math.min(3,Number(units))):1;
   if(!env.SOURCE_AO_DB)return false;
   const row=await env.SOURCE_AO_DB.prepare(`
     INSERT INTO external_discovery_usage(day,requests)
-    VALUES(?,1)
-    ON CONFLICT(day) DO UPDATE SET requests=requests+1
-      WHERE requests < ?
+    VALUES(?,?)
+    ON CONFLICT(day) DO UPDATE SET requests=requests+excluded.requests
+      WHERE requests + excluded.requests <= ?
     RETURNING requests
-  `).bind(day,limit).first();
+  `).bind(day,charge,limit).first();
   return Boolean(row);
 }
 
@@ -188,6 +189,7 @@ export async function assessSourceCandidates(fetchFn,apiKey,query,candidates){
 }
 
 export async function discoverExternalSuppliers(request,env,{fetchFn=fetch,day=new Date().toISOString().slice(0,10)}={}){
+  if(env.SOURCE_AO_ENV!=='staging')return fail(404,'not_found','Not found.');
   if(!isAdmin(request,env))return fail(401,'unauthorized','Admin authorization required.');
   if(env.SOURCE_AO_AI_PILOT_ENABLED!=='true')return fail(503,'pilot_disabled','O piloto de descoberta externa ainda não está ativado.');
   if(!env.BRAVE_SEARCH_API_KEY)return fail(503,'search_not_configured','A pesquisa externa não está configurada.');
@@ -205,7 +207,7 @@ export async function discoverExternalSuppliers(request,env,{fetchFn=fetch,day=n
     return fail(409,'manual_compliance_review_required','Este material exige revisão técnica e de conformidade antes de qualquer pesquisa externa.');
   }
   let allowed;
-  try{allowed=await consumeDailyBudget(env,day);}
+  try{allowed=await consumeDailyBudget(env,day,input.markets.length);}
   catch{return fail(503,'budget_unavailable','O controlo diário de consumo não está disponível.');}
   if(!allowed)return fail(429,'daily_limit','Limite diário do piloto atingido. Nenhuma pesquisa externa foi efetuada.');
 
