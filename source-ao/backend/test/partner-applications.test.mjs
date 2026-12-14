@@ -86,6 +86,10 @@ test('partner intake frontend sends the explicit consent required by the API',as
   const component=await readFile(new URL('../../../platform/astro-preview/src/components/SourceAoPartnerApplication.astro',import.meta.url),'utf8');
   assert.equal(client.includes('privacy_consent:consent'),true);
   assert.equal(client.includes("confirmAccuracy") && client.includes("checked===true"),true);
+  assert.equal(client.includes("fetch(base+'/ready'"),true);
+  assert.equal(client.includes('health?.ready!==true'),true);
+  assert.equal(client.includes('if(!serviceReady)'),true);
+  assert.equal(client.includes('button.disabled=!serviceReady'),true);
   assert.equal(component.includes('name="privacy_consent" type="checkbox" value="true" required'),true);
   assert.equal(component.includes('disabled={!apiBase}'),true);
 });
