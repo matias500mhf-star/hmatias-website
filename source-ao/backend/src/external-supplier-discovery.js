@@ -46,7 +46,7 @@ async function consumeDailyBudget(env,day,units=1){
   const raw=Number(env.SOURCE_AO_DISCOVERY_DAILY_LIMIT||5);
   const limit=Number.isInteger(raw)?Math.max(1,Math.min(10,raw)):5;
   const charge=Number.isInteger(Number(units))?Math.max(1,Math.min(3,Number(units))):1;
-  if(!env.SOURCE_AO_DB)return false;
+  if(charge>limit||!env.SOURCE_AO_DB)return false;
   const row=await env.SOURCE_AO_DB.prepare(`
     INSERT INTO external_discovery_usage(day,requests)
     VALUES(?,?)
