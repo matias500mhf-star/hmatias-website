@@ -360,7 +360,6 @@ jobs:
       - name: Validate backend package manifest and private contact boundaries
         run: |
           node -e "JSON.parse(require('fs').readFileSync('source-ao/backend/package.json','utf8')); console.log('package manifest PASS')"
-          node --check source-ao/backend/scripts/export-private-supplier-contacts.mjs
           node --check source-ao/backend/src/private-sourcing-suppliers.js
           node --check source-ao/backend/src/procurement-mission.js
           node --check source-ao/backend/src/collector.js
