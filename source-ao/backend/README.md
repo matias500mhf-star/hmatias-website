@@ -145,6 +145,7 @@ The internal discovery page displays the D1 search-run reference and persisted-c
 Do not deploy until all of the following are true:
 
 - CI passes on the branch;
+- dispatch the staging workflow with the synthetic E2E pilot enabled and Worker-version rollback rehearsal enabled (both are now the protected defaults);
 - secrets are configured outside GitHub source files;
 - database migrations are reviewed;
 - confirmation flow is tested with a non-production supplier/test account;
