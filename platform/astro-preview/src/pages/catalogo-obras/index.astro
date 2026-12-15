@@ -20,6 +20,9 @@ import poultryNave from "../../../../../images/catalogue/avicultura-nave-03-vist
 import luandaOverview from "../../../../../images/catalogue/obra-privada-luanda-alvenaria-vista-geral.avif";
 import luandaFormwork from "../../../../../images/catalogue/obra-privada-luanda-cofragem-armadura-fundacao.avif";
 import luandaMasonry from "../../../../../images/catalogue/obra-privada-luanda-detalhe-alvenaria.avif";
+import pavilionOverview from "../../../../../images/catalogue/pavilhao-industrial/pavilhao-industrial-vista-geral-20220903.webp";
+import pavilionFoundations from "../../../../../images/catalogue/pavilhao-industrial/pavilhao-industrial-cofragem-fundacoes-20220702.webp";
+import pavilionStructure from "../../../../../images/catalogue/pavilhao-industrial/pavilhao-industrial-estrutura-metalica-interior-20220903.webp";
 
 const works = [
   {category:"Coberturas · Manutenção",title:"Intervenção em cobertura metálica",description:"Registo de chapas perfiladas novas colocadas junto às chapas existentes, documentando uma fase de substituição localizada.",image:roofMaintenance,alt:"Chapas metálicas perfiladas novas e existentes numa cobertura em intervenção"},
@@ -56,8 +59,10 @@ const isProductionBuild = isPublicProductionBuild(siteHostname);
     </section>
     <nav class="works-catalogue-index" aria-label="Navegação do catálogo">
       <a href="#obra-privada-luanda">01 · Obras documentadas</a>
-      <a href="#obras">02 · Elementos construtivos</a>
-      <a href="#fornecimentos">03 · Materiais e logística</a>
+      <a href="#pavilhao-industrial">02 · Pavilhão industrial</a>
+      <a href="#terceira-nave-avicultura">03 · Avicultura</a>
+      <a href="#obras">04 · Trabalhos por especialidade</a>
+      <a href="#fornecimentos">05 · Materiais e logística</a>
     </nav>
     <section class="works-catalogue-featured section-pad" id="obra-privada-luanda" aria-labelledby="obra-privada-luanda-heading">
       <div class="works-catalogue-featured-heading">
@@ -79,10 +84,39 @@ const isProductionBuild = isPublicProductionBuild(siteHostname);
       <p class="works-catalogue-case-note">A localização é indicada ao nível do município para preservar a confidencialidade do cliente. As fotografias documentam fases de execução e não constituem, isoladamente, um auto de medição ou certificado técnico.</p>
     </section>
 
+    <section class="works-catalogue-featured section-pad" id="pavilhao-industrial" aria-labelledby="pavilhao-industrial-heading">
+      <div class="works-catalogue-featured-heading">
+        <div>
+          <p class="section-kicker">02 / REGISTO DE OBRA</p>
+          <h2 id="pavilhao-industrial-heading">Pavilhão industrial<br /><em>fundações e estrutura metálica.</em></h2>
+        </div>
+        <dl class="works-catalogue-project-meta">
+          <div><dt>Registos fotográficos</dt><dd>02 de Julho e 03 de Setembro de 2022</dd></div>
+          <div><dt>Fases visíveis</dt><dd>Fundações, estrutura e cobertura</dd></div>
+        </dl>
+      </div>
+      <p class="works-catalogue-featured-description">Registo fotográfico de trabalhos num pavilhão com estrutura metálica e alvenaria de apoio. As fotografias documentam uma frente de fundação com cofragem, a estrutura metálica de cobertura e a vista geral do edifício. Esta ficha identifica as fases visíveis nos registos; não declara o estado actual da obra nem acrescenta dimensões ou parâmetros técnicos que não estejam documentados.</p>
+      <div class="works-catalogue-featured-grid">
+        <figure>
+          <Picture src={pavilionFoundations} alt="Trabalhos de cofragem e preparação de uma fundação, com trabalhadores e materiais visíveis no estaleiro" widths={[480,720,960]} sizes="(max-width:650px) 100vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={92} loading="lazy" decoding="async" />
+          <figcaption><strong>01 · Fundações e cofragem</strong><span>Registo de 02 de Julho de 2022</span></figcaption>
+        </figure>
+        <figure>
+          <Picture src={pavilionStructure} alt="Estrutura metálica de cobertura e alvenaria de apoio vistas a partir do interior do pavilhão" widths={[480,720,960]} sizes="(max-width:650px) 100vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={92} loading="lazy" decoding="async" />
+          <figcaption><strong>02 · Estrutura e cobertura metálica</strong><span>Registo de 03 de Setembro de 2022</span></figcaption>
+        </figure>
+        <figure>
+          <Picture src={pavilionOverview} alt="Vista exterior de pavilhão com cobertura metálica vermelha, alvenaria de apoio e área de construção" widths={[480,720,960]} sizes="(max-width:650px) 100vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={92} loading="lazy" decoding="async" />
+          <figcaption><strong>03 · Vista geral do pavilhão</strong><span>Registo de 03 de Setembro de 2022</span></figcaption>
+        </figure>
+      </div>
+      <p class="works-catalogue-case-note">As datas correspondem aos nomes dos ficheiros originais recebidos. A localização exacta, área, especificações de betão e estado actual não são indicados por não terem sido confirmados nesta ficha.</p>
+    </section>
+
     <section class="works-catalogue-featured section-pad poultry-project" id="terceira-nave-avicultura" aria-labelledby="terceira-nave-avicultura-heading">
       <div class="works-catalogue-featured-heading">
         <div>
-          <p class="section-kicker">02 / OBRA DOCUMENTADA</p>
+          <p class="section-kicker">03 / OBRA DOCUMENTADA</p>
           <h2 id="terceira-nave-avicultura-heading">Construção da 3.ª Nave<br /><em>pavilhão para avicultura.</em></h2>
         </div>
         <dl class="works-catalogue-project-meta">
@@ -115,7 +149,7 @@ const isProductionBuild = isPublicProductionBuild(siteHostname);
       </div>
     </section>
     <section class="works-catalogue-supply section-pad" id="fornecimentos" aria-labelledby="works-catalogue-supply-heading">
-      <div class="section-heading"><div><div class="section-kicker">04 / MATERIAIS E LOGÍSTICA</div><h2 id="works-catalogue-supply-heading">Fornecimento e mobilização<br /><em>de materiais.</em></h2></div><p>Registos visuais de materiais e transporte. As fotografias não confirmam preço, prazo ou disponibilidade dos materiais.</p></div>
+      <div class="section-heading"><div><div class="section-kicker">05 / MATERIAIS E LOGÍSTICA</div><h2 id="works-catalogue-supply-heading">Fornecimento e mobilização<br /><em>de materiais.</em></h2></div><p>Registos visuais de materiais e transporte. As fotografias não confirmam preço, prazo ou disponibilidade dos materiais.</p></div>
       <div class="works-catalogue-grid works-catalogue-supply-grid">
         {works.filter((work) => work.group === "supply").map((work,index) => (
           <article class="works-catalogue-card">
