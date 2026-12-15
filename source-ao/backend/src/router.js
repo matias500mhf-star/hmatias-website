@@ -30,7 +30,7 @@ import {
   scanOpportunitySources
 } from './opportunity-pipeline.js';
 import {listCommercialPartners,upsertCommercialPartner} from './partner-network.js';
-import {createPartnerApplication,listPartnerApplications,getPartnerApplication,reviewPartnerApplication} from './partner-applications.js';
+import {createPartnerApplication,partnerApplicationCors,listPartnerApplications,getPartnerApplication,reviewPartnerApplication} from './partner-applications.js';
 import {
   listPrivateSourcingSuppliers,
   upsertPrivateSourcingSupplier,
@@ -180,6 +180,8 @@ export default {
           response=sourcingRequestCors(request,env);
         }else if(request.method==='POST' && url.pathname==='/api/sourcing-requests'){
           response=await createSourcingRequest(request,env);
+        }else if(request.method==='OPTIONS' && url.pathname==='/api/partner-applications'){
+          response=partnerApplicationCors(request,env);
         }else if(request.method==='POST' && url.pathname==='/api/partner-applications'){
           response=await createPartnerApplication(request,env);
         }else if(request.method==='GET' && /^\/api\/purchase-orders\/po_[0-9a-f-]{36}$/.test(url.pathname)){
