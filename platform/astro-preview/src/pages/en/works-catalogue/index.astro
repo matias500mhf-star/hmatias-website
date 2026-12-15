@@ -19,9 +19,6 @@ import poultryNave from "../../../../../../images/catalogue/avicultura-nave-03-v
 import luandaOverview from "../../../../../../images/catalogue/obra-privada-luanda-alvenaria-vista-geral.avif";
 import luandaFormwork from "../../../../../../images/catalogue/obra-privada-luanda-cofragem-armadura-fundacao.avif";
 import luandaMasonry from "../../../../../../images/catalogue/obra-privada-luanda-detalhe-alvenaria.avif";
-import pavilionOverview from "../../../../../../images/catalogue/pavilhao-industrial/pavilhao-industrial-vista-geral-20220903.webp";
-import pavilionFoundations from "../../../../../../images/catalogue/pavilhao-industrial/pavilhao-industrial-cofragem-fundacoes-20220702.webp";
-import pavilionStructure from "../../../../../../images/catalogue/pavilhao-industrial/pavilhao-industrial-estrutura-metalica-interior-20220903.webp";
 
 const works = [
   {category:"Roofing · Maintenance",title:"Metal roof intervention",description:"Record of new profiled sheets positioned alongside existing sheets, documenting a localised replacement phase.",image:roofMaintenance,alt:"New and existing profiled metal sheets on a roof under intervention"},
@@ -52,10 +49,9 @@ const works = [
     </section>
     <nav class="works-catalogue-index" aria-label="Catalogue navigation">
       <a href="#private-project-luanda">01 · Documented projects</a>
-      <a href="#industrial-pavilion">02 · Industrial pavilion</a>
-      <a href="#third-poultry-house">03 · Poultry facilities</a>
-      <a href="#works">04 · Works by specialism</a>
-      <a href="#supply-records">05 · Materials and logistics</a>
+      <a href="#third-poultry-house">02 · Poultry facilities</a>
+      <a href="#works">03 · Works by specialism</a>
+      <a href="#supply-records">04 · Materials and logistics</a>
     </nav>
     <section class="works-catalogue-featured section-pad" id="private-project-luanda" aria-labelledby="private-project-luanda-heading">
       <div class="works-catalogue-featured-heading">
@@ -77,39 +73,11 @@ const works = [
       <p class="works-catalogue-case-note">The location is shown at municipality level to protect client confidentiality. The photographs document execution stages and do not, by themselves, constitute a measurement record or technical certificate.</p>
     </section>
 
-    <section class="works-catalogue-featured section-pad" id="industrial-pavilion" aria-labelledby="industrial-pavilion-heading">
-      <div class="works-catalogue-featured-heading">
-        <div>
-          <p class="section-kicker">02 / WORK RECORD</p>
-          <h2 id="industrial-pavilion-heading">Industrial pavilion<br /><em>foundations and steel structure.</em></h2>
-        </div>
-        <dl class="works-catalogue-project-meta">
-          <div><dt>Photographic records</dt><dd>2 July and 3 September 2022</dd></div>
-          <div><dt>Visible stages</dt><dd>Foundations, structure and roof</dd></div>
-        </dl>
-      </div>
-      <p class="works-catalogue-featured-description">Photographic records of work on a pavilion with a steel structure and supporting masonry. The photographs document a foundation workfront with formwork, the steel roof structure and an exterior overview of the building. This entry identifies the stages visible in the records; it does not state the current project status or add dimensions or technical parameters that have not been documented.</p>
-      <div class="works-catalogue-featured-grid">
-        <figure>
-          <Picture src={pavilionFoundations} alt="Foundation formwork and preparation work, with workers and materials visible on site" widths={[480,720,960]} sizes="(max-width:650px) 100vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={92} loading="lazy" decoding="async" />
-          <figcaption><strong>01 · Foundations and formwork</strong><span>Record dated 2 July 2022</span></figcaption>
-        </figure>
-        <figure>
-          <Picture src={pavilionStructure} alt="Steel roof structure and supporting masonry viewed from inside the pavilion" widths={[480,720,960]} sizes="(max-width:650px) 100vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={92} loading="lazy" decoding="async" />
-          <figcaption><strong>02 · Steel structure and roof</strong><span>Record dated 3 September 2022</span></figcaption>
-        </figure>
-        <figure>
-          <Picture src={pavilionOverview} alt="Exterior view of a pavilion with a red metal roof, supporting masonry and construction area" widths={[480,720,960]} sizes="(max-width:650px) 100vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={92} loading="lazy" decoding="async" />
-          <figcaption><strong>03 · Pavilion overview</strong><span>Record dated 3 September 2022</span></figcaption>
-        </figure>
-      </div>
-      <p class="works-catalogue-case-note">Dates follow the names of the original files received. The exact location, area, concrete specifications and current project status are not stated because they have not been confirmed in this entry.</p>
-    </section>
 
     <section class="works-catalogue-featured section-pad poultry-project" id="third-poultry-house" aria-labelledby="third-poultry-house-heading">
       <div class="works-catalogue-featured-heading">
         <div>
-          <p class="section-kicker">03 / DOCUMENTED PROJECT</p>
+          <p class="section-kicker">02 / DOCUMENTED PROJECT</p>
           <h2 id="third-poultry-house-heading">Construction of the 3rd Poultry House<br /><em>Aviculture facility.</em></h2>
         </div>
         <dl class="works-catalogue-project-meta">
@@ -142,7 +110,7 @@ const works = [
       </div>
     </section>
     <section class="works-catalogue-supply section-pad" id="supply-records" aria-labelledby="works-catalogue-supply-heading">
-      <div class="section-heading"><div><div class="section-kicker">05 / MATERIALS AND LOGISTICS</div><h2 id="works-catalogue-supply-heading">Supply and mobilisation<br /><em>of materials.</em></h2></div><p>Visual records of materials and transport. These photographs do not confirm current stock or availability.</p></div>
+      <div class="section-heading"><div><div class="section-kicker">04 / MATERIALS AND LOGISTICS</div><h2 id="works-catalogue-supply-heading">Supply and mobilisation<br /><em>of materials.</em></h2></div><p>Visual records of materials and transport. These photographs do not confirm current stock or availability.</p></div>
       <div class="works-catalogue-grid works-catalogue-supply-grid">
         {works.filter((work) => work.group === "supply").map((work,index) => (
           <article class="works-catalogue-card">
