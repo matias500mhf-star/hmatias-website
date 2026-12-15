@@ -238,7 +238,7 @@
         );
         const fd=new FormData(form),get=key=>key?String(fd.get(key)||'').trim():'';
         const body=['HMATIAS · '+config.kind,get(config.name),
-          get(config.service),get(config.location),detail(config,fd,form),
+          get(config.service),get(config.location),detail(config,fd),
           'Telefone: '+get(config.phone),'Email: '+get(config.email)].filter(Boolean).join('\n');
         let fallback=status.parentElement.querySelector('[data-website-lead-fallback]');
         if(!fallback){
