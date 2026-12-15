@@ -188,9 +188,10 @@ test.describe("HMATIAS company and platform pages", () => {
     await expect(page.locator("#hm-contact-details")).toHaveAttribute("placeholder", /preferred date and time window/);
   });;
 
-  test("works catalogue preserves the Luanda project, twelve archive records and image descriptions", async ({ page }) => {
+  test("works catalogue keeps verified project photographs and twelve archive records", async ({ page }) => {
     await page.goto("/catalogo-obras/");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Catálogo de obras");
+    await expect(page.locator("#pavilhao-industrial")).toHaveCount(0);
     await expect(page.locator("#obra-privada-luanda .works-catalogue-featured-grid img[alt]")).toHaveCount(3);
     await expect(page.locator("#obras .works-catalogue-card")).toHaveCount(9);
     await expect(page.locator("#fornecimentos .works-catalogue-card")).toHaveCount(3);
