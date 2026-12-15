@@ -67,17 +67,17 @@ for (const homepage of homepageRoutes) {
     const serviceSection = page.locator(homepage.language === "en" ? "#services" : "#servicos");
     const workSection = page.locator(homepage.language === "en" ? "#projects" : "#projetos");
     await expect(serviceSection.locator(".service-row")).toHaveCount(4);
-    await expect(workSection.locator(".project-card img")).toHaveCount(6);
+    await expect(workSection.locator(".project-card img")).toHaveCount(3);
     const workImageSources = await workSection.locator(".project-card img").evaluateAll((images) =>
       images.map((image) => image.getAttribute("src") || "")
     );
-    for (const expectedPhoto of ["projeto-2", "terraplanagem-preparacao-terreno", "cobertura-metalica-substituicao", "projeto-3", "projeto-01", "caixilharia-vidro-fumado"]) {
+    for (const expectedPhoto of ["terraplanagem-preparacao-terreno", "cobertura-metalica-substituicao", "projeto-01"]) {
       expect(workImageSources.some((source) => source.includes(expectedPhoto)), expectedPhoto).toBe(true);
     }
     expect(workImageSources.some((source) => /projeto-06|projeto-07|projeto-08|reservatorio-compartimentado/i.test(source))).toBe(false);
     const highestPortfolioSrcset = await workSection.locator(".project-card img").first().getAttribute("srcset");
-    expect(highestPortfolioSrcset).toContain("1600w");
-    await expect(workSection).toContainText(homepage.language === "en" ? "Construction in detail" : "Construção em detalhe");
+    expect(highestPortfolioSrcset).toContain("960w");
+    await expect(workSection).toContainText(homepage.language === "en" ? "Selected work" : "Trabalhos seleccionados");
     await expect(page.locator(".hero-image-wrap img")).toHaveAttribute("alt", /construction|obra/i);
     await expect(page.locator(".supply-home-points > div")).toHaveCount(4);
     const commercialCommitments = page.locator(".home-delivery-grid article");
