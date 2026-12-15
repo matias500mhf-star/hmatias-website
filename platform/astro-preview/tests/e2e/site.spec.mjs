@@ -17,7 +17,7 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.locator("#projetos")).toContainText("REFERÊNCIAS VISUAIS");
     await expect(page.locator("#projetos")).toContainText("As legendas descrevem o que é visível.");
     await expect(page.locator("#projetos")).not.toContainText("Luanda, Angola");
-    await expect(page.locator("#projetos .project-card img")).toHaveCount(6);
+    await expect(page.locator("#projetos .project-card img")).toHaveCount(3);
     await expect(page.locator(".hero-image-wrap img")).toHaveAttribute("alt", /obra|construção/i);
     await expect(page.locator(".supply-home-points > div")).toHaveCount(4);
     await expect(page.locator(".intro, .statement")).toHaveCount(0);
