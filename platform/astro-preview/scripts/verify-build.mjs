@@ -754,7 +754,7 @@ assert.match(poultryProjectEnHtml, /10 September 2024/, "Poultry project English
 assert.match(poultryProjectEnHtml, /does not show the completed poultry house/i, "Poultry project English copy must not claim completion");
 assert.match(poultryProjectEnHtml, /photograph has been temporarily withheld/i, "Undecodable poultry project image must be withheld in English");
 assert.match(poultryProjectEnHtml, /cannot be decoded reliably/i, "English poultry image integrity reason must be stated");
-assert.doesNotMatch(poultryProjectEnHtml.split('id="third-poultry-house"')[1]?.split("</section>")[0] ?? "", /<img\\b/i, "Undecodable poultry project photo must not be emitted in English");
+assert.doesNotMatch(poultryProjectEnHtml.split('id="third-poultry-house"')[1]?.split("</section>")[0] ?? "", /<img\b/i, "Undecodable poultry project photo must not be emitted in English");
 
 const assetDir = join(outDir, "_astro");
 assert.ok(existsSync(assetDir), "Astro must emit processed assets");
