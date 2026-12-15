@@ -8,9 +8,9 @@ const catalogueUrl = isEnglish ? "/en/works-catalogue/" : company.worksCatalogue
 const englishCaptions = [
   {
     category: "METAL STRUCTURES",
-    title: "Metal structure and supporting masonry",
-    description: "Metal structure, sheet roof covering and supporting masonry visible during an execution stage.",
-    alt: "Metal structure with sheet roof covering and supporting masonry"
+    title: "Metal roof structure",
+    description: "Steel roof trusses, supporting masonry and site work visible during assembly.",
+    alt: "Steel roof trusses above supporting masonry during assembly"
   },
   {
     category: "INFRASTRUCTURE",
@@ -26,21 +26,21 @@ const englishCaptions = [
   },
   {
     category: "COVERED STRUCTURES",
-    title: "Pavilions with metal roofing",
-    description: "Two elongated pavilions with metal roofing and partially open sides.",
-    alt: "Two elongated pavilions with metal roofing and partially open sides"
+    title: "Pavilion with metal roofing",
+    description: "An elongated pavilion with metal roofing, side masonry and construction materials visible outside.",
+    alt: "Elongated pavilion with metal roofing and side masonry during construction"
   },
   {
     category: "MASONRY AND STRUCTURE",
-    title: "Masonry, openings and structural elements",
-    description: "Masonry walls with openings and visible concrete structural elements during construction.",
-    alt: "Masonry wall with openings and visible concrete structural elements"
+    title: "Masonry and openings",
+    description: "Masonry walls and openings during construction, with scaffolding and the work area visible.",
+    alt: "Masonry walls and openings under construction"
   },
   {
-    category: "CONCRETE STRUCTURES",
-    title: "Compartmented concrete structure",
-    description: "A compartmented concrete structure shown during the construction phase.",
-    alt: "Compartmented concrete structure with internal divisions"
+    category: "WINDOW FRAMES AND GLAZING",
+    title: "Tinted-glass frames",
+    description: "Light-coloured frames and tinted glass panels installed in a building façade.",
+    alt: "Light-coloured window frames with tinted glass panels installed in a façade"
   }
 ];
 ---
@@ -65,10 +65,10 @@ const englishCaptions = [
           <Picture
             src={project.image}
             alt={isEnglish ? englishCaptions[index].alt : project.alt}
-            widths={[480, 720, 960, 1120]}
+            widths={[480, 720, 960, 1280, 1600]}
             sizes="(max-width: 650px) 100vw, 50vw"
             formats={["avif", "webp"]} fallbackFormat="jpg"
-            quality={88} decoding="async" loading="lazy" />
+            quality={92} decoding="async" loading="lazy" />
         </figure>
         <div class="project-caption">
           <span>{isEnglish ? englishCaptions[index].category : project.category}</span>
