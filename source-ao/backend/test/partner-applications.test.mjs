@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createPartnerApplication} from '../src/partner-applications.js';
+import {createPartnerApplication,partnerApplicationCors} from '../src/partner-applications.js';
 import {readFile} from 'node:fs/promises';
 
 function request(body){
@@ -10,6 +10,38 @@ function request(body){
     body:JSON.stringify(body)
   });
 }
+
+test('partner application preflight allows only the configured origin and JSON POST',()=>{
+  const env={PUBLIC_ORIGIN:'https://comercialhmatiasps.com'};
+  const allowed=partnerApplicationCors(new Request('https://source.example/api/partner-applications',{
+    method:'OPTIONS',headers:{
+      origin:'https://comercialhmatiasps.com',
+      'access-control-request-method':'POST',
+      'access-control-request-headers':'content-type'
+    }
+  }),env);
+  assert.equal(allowed.status,204);
+  assert.equal(allowed.headers.get('access-control-allow-origin'),'https://comercialhmatiasps.com');
+  assert.equal(allowed.headers.get('access-control-allow-methods'),'POST, OPTIONS');
+
+  const attacker=partnerApplicationCors(new Request('https://source.example/api/partner-applications',{
+    method:'OPTIONS',headers:{
+      origin:'https://attacker.example',
+      'access-control-request-method':'POST',
+      'access-control-request-headers':'content-type'
+    }
+  }),env);
+  assert.equal(attacker.status,403);
+
+  const wrongMethod=partnerApplicationCors(new Request('https://source.example/api/partner-applications',{
+    method:'OPTIONS',headers:{
+      origin:'https://comercialhmatiasps.com',
+      'access-control-request-method':'DELETE',
+      'access-control-request-headers':'content-type'
+    }
+  }),env);
+  assert.equal(wrongMethod.status,403);
+});
 
 test('partner application rejects incomplete commercial identity',async()=>{
   const env={
