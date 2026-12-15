@@ -14,6 +14,26 @@ const headers=env=>({
   'access-control-allow-methods':'GET,POST,OPTIONS',
   'access-control-allow-headers':'content-type,authorization'
 });
+
+export function partnerApplicationCors(request,env){
+  const allowedOrigin=env.PUBLIC_ORIGIN||'https://comercialhmatiasps.com';
+  const origin=request.headers.get('origin')||'';
+  const requestedMethod=(request.headers.get('access-control-request-method')||'').toUpperCase();
+  const requestedHeaders=(request.headers.get('access-control-request-headers')||'')
+    .split(',').map(value=>value.trim().toLowerCase()).filter(Boolean);
+  if(origin!==allowedOrigin||requestedMethod!=='POST'||requestedHeaders.some(value=>value!=='content-type')){
+    return new Response(null,{status:403,headers:{'cache-control':'no-store','vary':'Origin'}});
+  }
+  return new Response(null,{status:204,headers:{
+    'content-type':'application/json; charset=utf-8',
+    'cache-control':'no-store',
+    'access-control-allow-origin':allowedOrigin,
+    'access-control-allow-methods':'POST, OPTIONS',
+    'access-control-allow-headers':'content-type',
+    'access-control-max-age':'600',
+    'vary':'Origin'
+  }});
+}
 const json=(env,data,status=200)=>new Response(JSON.stringify(data),{status,headers:headers(env)});
 const fail=(env,status,code,message)=>json(env,{ok:false,error:{code,message}},status);
 const clean=(value,max=500)=>{
