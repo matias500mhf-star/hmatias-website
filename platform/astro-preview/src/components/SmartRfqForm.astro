@@ -3,14 +3,8 @@ interface Props {
   lang?: "pt" | "en";
 }
 
-import { resolveSourceAoRuntime } from "../data/site";
-
 const { lang = "pt" } = Astro.props;
 const isEn = lang === "en";
-const sourceAoRuntime = resolveSourceAoRuntime(
-  String(import.meta.env.PUBLIC_SOURCE_AO_API_BASE ?? ""),
-  Astro.site?.hostname,
-);
 ---
 <main class="smart-rfq-builder">
   <section class="rfq-hero" aria-labelledby="review-src-components-SmartRfqForm-astro-section-1-heading">
@@ -273,17 +267,6 @@ const sourceAoRuntime = resolveSourceAoRuntime(
   import "../scripts/smart-rfq.js";
 </script>
 
-<script is:inline define:vars={{ leadApiBase: sourceAoRuntime.apiBase, leadEnvironment: sourceAoRuntime.environment }}>
-  window.HMATIAS_WEBSITE_LEADS_RUNTIME = Object.freeze({
-    apiBase: typeof leadApiBase === "string" ? leadApiBase : "",
-    environment: typeof leadEnvironment === "string" ? leadEnvironment : "preview"
-  });
-  const loader = document.createElement("script");
-  loader.src = "/website-lead-client.js?v=20261215-smart-rfq1";
-  loader.defer = true;
-  loader.dataset.hmatiasWebsiteLeads = "true";
-  document.head.appendChild(loader);
-</script>
 
 <style>
 .smart-rfq-builder { color:var(--hm-ink); }
