@@ -13,7 +13,7 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.locator(".contact-details a[href^='https://wa.me/']")).toBeVisible();
     await expect(page.getByText("geral@comercialhmatiasps.com").first()).toBeAttached();
     await expect(page.locator("#servicos .service-row")).toHaveCount(4);
-    await expect(page.locator("#projetos")).toContainText("Construção em detalhe");
+    await expect(page.locator("#projetos")).toContainText("Trabalhos seleccionados");
     await expect(page.locator("#projetos")).toContainText("REFERÊNCIAS VISUAIS");
     await expect(page.locator("#projetos")).toContainText("As legendas descrevem o que é visível.");
     await expect(page.locator("#projetos")).not.toContainText("Luanda, Angola");
