@@ -86,7 +86,7 @@ const works = [
       <p class="works-catalogue-featured-description">Photographic record of site layout and formwork preparation for the third poultry house. The selected photograph documents a construction stage recorded on 10 September 2024; it does not show the completed poultry house.</p>
       <div class="poultry-project-visual">
         <figure>
-          <Image src={poultryNave} alt="Site layout and formwork preparation for the third poultry house, photographed on 10 September 2024" width={360} format="webp" quality={92} loading="lazy" decoding="async" />
+          <Picture src={poultryNave} alt="Site layout and formwork preparation for the third poultry house, photographed on 10 September 2024" widths={[480,720,960,1120]} sizes="(max-width:650px) 100vw, (max-width:1100px) 85vw, 900px" formats={["avif","webp"]} fallbackFormat="jpg" quality={92} loading="lazy" decoding="async" />
           <figcaption><strong>01 · Site layout and formwork</strong><span>Construction area preparation · 10 September 2024</span></figcaption>
         </figure>
       </div>
@@ -148,8 +148,9 @@ const works = [
 .works-catalogue-project-meta dd { margin:5px 0 0; color:var(--hm-ink); font-size:12px; line-height:1.5; font-weight:600; }
 .works-catalogue-featured-description { max-width:920px; margin:24px 0 0; color:var(--hm-muted); font-size:13px; line-height:1.85; }
 .works-catalogue-featured-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-top:32px; }
-.works-catalogue-featured-grid figure { display:flex; flex-direction:column; min-width:0; margin:0; background:#fff; border:1px solid var(--hm-line); }\n.works-catalogue-featured-grid figure picture { display:block; width:100%; }
-.works-catalogue-featured-grid img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:contain; background:#fff; }
+.works-catalogue-featured-grid figure { display:flex; flex-direction:column; min-width:0; margin:0; background:#fff; border:1px solid var(--hm-line); }
+.works-catalogue-featured-grid figure picture { display:block; width:100%; }
+.works-catalogue-featured-grid img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:contain; background:#edf1f4; }
 .works-catalogue-featured-grid figcaption { display:grid; gap:5px; padding:13px 14px 16px; }
 .works-catalogue-featured-grid figcaption strong { color:var(--hm-ink); font-size:12px; line-height:1.4; }
 .works-catalogue-featured-grid figcaption span { color:var(--hm-muted); font-size:10px; line-height:1.5; }
@@ -157,8 +158,9 @@ const works = [
 .works-catalogue-supply { border-top:1px solid var(--hm-line); }
 .works-catalogue-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start; gap:35px 22px; margin-top:55px; }
 .works-catalogue-card { min-width:0; }
-.works-catalogue-card figure { margin:0; background:var(--hm-light); }
-.works-catalogue-card figure img { display:block; width:100%; height:auto; object-fit:contain; }
+.works-catalogue-card figure { display:grid; place-items:center; aspect-ratio:4/3; overflow:hidden; margin:0; background:#edf1f4; }
+.works-catalogue-card figure picture { display:block; width:100%; height:100%; }
+.works-catalogue-card figure img { display:block; width:100%; height:100%; object-fit:contain; object-position:center; }
 .works-catalogue-copy { padding:16px 2px 0; }
 .works-catalogue-copy > span { color:var(--hm-blue); font-size:9px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; }
 .works-catalogue-copy h3 { margin:10px 0 8px; color:var(--hm-ink); font-size:16px; line-height:1.35; font-weight:650; letter-spacing:-.025em; }
