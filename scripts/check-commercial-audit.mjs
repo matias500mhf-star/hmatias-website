@@ -14,8 +14,10 @@ assert.ok(enCatalogue.includes('href="credibility.html#digital-projects"'));
 
 for(const path of ['karta.html','karta-en.html']){
   const html=read(path);
-  assert.match(html, /Projeto Digital HMATIAS|Digital Project/);
-  assert.match(html, /Alpha/i);
+  assert.match(html, /noindex,follow/i, 'Retired KARTA routes must not be indexed');
+  assert.match(html, /SOURCE AO App/i, 'Retired routes must point visitors to the current digital project');
+  assert.match(html, /location\\.replace\\(/, 'Retired routes must redirect to the current HMATIAS project information');
+  assert.doesNotMatch(html, /KARTA Identity Wallet|Alpha/i, 'KARTA must not be presented as an active project');
 }
 
 const source=read('source-ao/index.html');
