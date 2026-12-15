@@ -74,6 +74,7 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.getByRole("heading", { name: "Construção civil" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Movimentação e regularização de terreno" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Pavilhões com cobertura metálica" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Instalações embutidas e alvenaria em execução" })).toBeVisible();
     await expect(page.locator(".construction-work-card img")).toHaveCount(6);
     await expect(page.locator("#trabalhos")).toContainText(/arquivo visual/i);
     await expect(page.locator("#trabalhos")).not.toContainText(/registos de trabalhos HMATIAS/i);

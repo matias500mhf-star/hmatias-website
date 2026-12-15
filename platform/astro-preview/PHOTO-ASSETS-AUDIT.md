@@ -9,12 +9,12 @@ A homepage Astro PT/EN usa uma fotografia real de estrutura metálica no hero e 
 
 | Posição | Ficheiro de origem | Conteúdo visível | Utilização |
 |---|---|---|---|
-| Hero | `projeto-02.jpg` | Estrutura metálica com treliças de cobertura e paredes laterais em alvenaria, em fase de execução | Homepage PT/EN |
+| Hero | `projeto-2.jpg` | Estrutura metálica de cobertura em fase de montagem sobre alvenaria de apoio | Homepage PT/EN |
 | Cartão 01 | `images/catalogue/terraplanagem-preparacao-terreno.webp` | Equipamento de movimentação de terras numa área de terreno natural | Homepage PT/EN |
 | Cartão 02 | `images/catalogue/pavilhoes-rurais-concluidos.webp` | Dois pavilhões alongados com cobertura metálica e laterais parcialmente abertas | Homepage PT/EN |
-| Cartão 03 | `images/catalogue/alvenaria-elementos-estruturais.webp` | Parede de alvenaria com vãos e elementos estruturais de betão | Homepage PT/EN |
+| Cartão 03 | `images/catalogue/instalacoes-embutidas-construcao.webp` | Interior com paredes de bloco, vãos e condutas de instalações embutidas | Homepage PT/EN |
 
-A fotografia do hero foi escolhida pelo enquadramento panorâmico e leitura clara da estrutura. A galeria combina preparação do terreno, edifícios com cobertura metálica e alvenaria. O antigo detalhe de cobertura em chapa foi retirado da homepage porque era excessivamente panorâmico para um cartão. O antigo cartão `projeto-01.jpg` foi substituído por uma fotografia com elementos estruturais mais legíveis.
+A fotografia do hero usa o original horizontal de maior resolução (`1800 × 875`), escolhido pela leitura clara das treliças metálicas e pela escala do conjunto. A galeria combina preparação do terreno, pavilhões com cobertura metálica e instalações embutidas no interior de uma construção. O antigo detalhe de cobertura em chapa foi retirado da homepage porque era excessivamente panorâmico para um cartão. O cartão de alvenaria foi substituído por uma fotografia interior mais nítida, com condutas e caixas de instalações visíveis.
 
 As legendas e textos alternativos descrevem apenas elementos visíveis. Não inferem cliente, localização exacta, dimensões, estado de conclusão ou especificações técnicas não comprovadas. As imagens mantêm-se sem retoques generativos.
 
@@ -77,7 +77,7 @@ A ficha deve usar, enquanto não forem confirmados por documentação:
 
 ## 6. Estado de integração
 
-- Homepage Astro PT/EN: hero com `projeto-02.jpg`; galeria com terraplanagem, pavilhões com cobertura metálica e alvenaria/elementos estruturais. As versões PT e EN usam as mesmas fotografias, com legendas e textos alternativos localizados.
+- Homepage Astro PT/EN: hero com `projeto-2.jpg`; galeria com terraplanagem, pavilhões com cobertura metálica e instalações embutidas. As versões PT e EN usam as mesmas fotografias, com legendas e textos alternativos localizados.
 - A galeria termina com a identificação `REFERÊNCIAS VISUAIS · ELEMENTOS VISÍVEIS` em português e `VISUAL REFERENCES · VISIBLE ELEMENTS` em inglês.
 - A ficha destacada do pavilhão industrial de 2022 continua retirada: os três derivados WebP no repositório falham a validação de assinatura RIFF/WEBP.
 - Os JPG de origem identificados no manifesto (`20220903_104432.jpg`, `20220903_105354.jpg` e `20220702_112022.jpg`) não estão presentes como ficheiros válidos no branch actual; o fragmento Base64 versionado é incompleto e não permite reconstrução.

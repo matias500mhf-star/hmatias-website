@@ -1,7 +1,7 @@
 import type { ImageMetadata } from "astro";
 import earthworks from "../../../../images/catalogue/terraplanagem-preparacao-terreno.webp";
 import ruralPavilions from "../../../../images/catalogue/pavilhoes-rurais-concluidos.webp";
-import masonryStructure from "../../../../images/catalogue/alvenaria-elementos-estruturais.webp";
+import embeddedInstallations from "../../../../images/catalogue/instalacoes-embutidas-construcao.webp";
 
 export interface Project {
   category: string;
@@ -46,12 +46,12 @@ export const projects: Project[] = [
   {
     category: "Construção civil",
     categoryEn: "CIVIL CONSTRUCTION",
-    title: "Paredes de alvenaria e elementos estruturais",
-    titleEn: "Masonry walls and structural elements",
-    description: "Paredes de bloco, vãos e elementos estruturais de betão visíveis numa fase de execução.",
-    descriptionEn: "Block walls, openings and concrete structural elements visible during construction.",
-    image: masonryStructure,
-    alt: "Parede de alvenaria com vãos e elementos estruturais de betão",
-    altEn: "Masonry wall with openings and visible concrete structural elements"
+    title: "Instalações embutidas e alvenaria em execução",
+    titleEn: "Embedded installations and masonry in progress",
+    description: "Interior com paredes de bloco, vãos e condutas de instalações embutidas visíveis.",
+    descriptionEn: "An interior with block walls, openings and visible embedded service conduits.",
+    image: embeddedInstallations,
+    alt: "Interior em construção com paredes de bloco, vãos e condutas de instalações embutidas",
+    altEn: "Interior under construction with block walls, openings and embedded service conduits"
   }
 ];
