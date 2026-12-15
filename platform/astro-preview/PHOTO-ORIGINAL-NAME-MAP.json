@@ -13,7 +13,10 @@
       ],
       "original_filename": "20220903_104432.jpg",
       "match_status": "original-name-preserved",
-      "note": "Vista geral do pavilhão com cobertura metálica e alvenaria de apoio."
+      "note": "Vista geral do pavilhão com cobertura metálica e alvenaria de apoio.",
+      "repo_path": "images/catalogue/pavilhao-industrial/pavilhao-industrial-vista-geral-20220903.webp",
+      "integration_status": "integrated",
+      "processing": "WebP 960 px, quality 66; no crop or content alteration"
     },
     {
       "upload_filename": "Gemini_Generated_Image_gpdsqqgpdsqqgpds.jpeg",
@@ -35,7 +38,10 @@
       ],
       "original_filename": "20220903_105354.jpg",
       "match_status": "original-name-preserved",
-      "note": "Vista interior/frontal da estrutura e cobertura metálica."
+      "note": "Vista interior/frontal da estrutura e cobertura metálica.",
+      "repo_path": "images/catalogue/pavilhao-industrial/pavilhao-industrial-estrutura-metalica-interior-20220903.webp",
+      "integration_status": "integrated",
+      "processing": "WebP 960 px, quality 66; no crop or content alteration"
     },
     {
       "upload_filename": "20220702_112022.jpg",
@@ -46,7 +52,10 @@
       ],
       "original_filename": "20220702_112022.jpg",
       "match_status": "original-name-preserved",
-      "note": "Registo dos trabalhos de cofragem/fundação com trabalhadores em obra."
+      "note": "Registo dos trabalhos de cofragem/fundação com trabalhadores em obra.",
+      "repo_path": "images/catalogue/pavilhao-industrial/pavilhao-industrial-cofragem-fundacoes-20220702.webp",
+      "integration_status": "integrated",
+      "processing": "WebP 960 px, quality 66; no crop or content alteration"
     },
     {
       "upload_filename": "Gemini_Generated_Image_yl5pxmyl5pxmyl5p (4).jpeg",
