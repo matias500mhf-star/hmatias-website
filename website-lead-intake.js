@@ -5,8 +5,25 @@
   'use strict';
   const hostname=location.hostname.toLowerCase();
   const officialHosts=['comercialhmatiasps.com','www.comercialhmatiasps.com'];
-  if(location.protocol!=='https:'||!officialHosts.includes(hostname)||document.body?.classList.contains('site-preview'))return;
-  const base='https://source-ao-api.matias500-mhf.workers.dev';
+  const isOfficial=officialHosts.includes(hostname)&&!document.body?.classList.contains('site-preview');
+  const runtime=window.HMATIAS_WEBSITE_LEADS_RUNTIME||{};
+  const stagingPreviewHost='pr-327.hmatias-pr316-preview.pages.dev';
+  let stagingBase='';
+  try{
+    const candidate=new URL(String(runtime.apiBase||''));
+    if(runtime.environment==='staging'&&
+       location.protocol==='https:'&&
+       hostname===stagingPreviewHost&&
+       document.body?.classList.contains('site-preview')&&
+       candidate.protocol==='https:'&&
+       candidate.hostname.startsWith('source-ao-api-staging.')){
+      stagingBase=candidate.origin;
+    }
+  }catch{}
+  // Staging is limited to the dedicated PR preview host and staging Worker.
+  // Institutional production traffic continues to use the production Worker.
+  if(location.protocol!=='https:'||(!isOfficial&&!stagingBase))return;
+  const base=stagingBase||'https://source-ao-api.matias500-mhf.workers.dev';
   const endpoint=base+'/api/website-leads';
   const en=(document.documentElement.lang||'').toLowerCase().startsWith('en');
   if(document.documentElement.dataset.hmatiasLeadsEndpoint)return; // legacy integration is separately gated
