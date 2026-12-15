@@ -15,7 +15,7 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.locator("#servicos .service-row")).toHaveCount(4);
     await expect(page.locator("#projetos")).toContainText("Trabalhos seleccionados");
     await expect(page.locator("#projetos")).toContainText("TRABALHOS SELECCIONADOS");
-    await expect(page.locator("#projetos")).toContainText("As legendas identificam o trabalho visível.");
+    await expect(page.locator("#projetos")).toContainText("As legendas descrevem apenas os elementos visíveis.");
     await expect(page.locator("#projetos")).not.toContainText("Luanda, Angola");
     await expect(page.locator("#projetos .project-card img")).toHaveCount(3);
     await expect(page.locator(".partner-logo-synvor img")).toBeVisible();
