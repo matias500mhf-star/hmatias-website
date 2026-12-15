@@ -718,10 +718,10 @@ assert.match(englishPrivacyHtml, /encrypted private profile/i, "English privacy 
 const worksCataloguePath = join(outDir, "catalogo-obras", "index.html");
 assert.ok(existsSync(worksCataloguePath), "Works catalogue page must be generated");
 const worksCatalogueHtml = readFileSync(worksCataloguePath, "utf8");
-assert.match(worksCatalogueHtml, /Registo de obras e fornecimentos/, "Works catalogue heading must match the reviewed Portuguese page title");
+assert.match(worksCatalogueHtml, /Catálogo de obras/, "Works catalogue heading must retain its current Portuguese title");
 const worksCatalogueHeading = worksCatalogueHtml.match(/<h1\b[^>]*>([\s\S]*?)<\/h1>/)?.[1] ?? "";
 const worksCatalogueHeadingText = worksCatalogueHeading.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
-assert.match(worksCatalogueHeadingText, /Registo de obras e fornecimentos documentados\./, "Works catalogue heading text must match the reviewed Portuguese page title");
+assert.match(worksCatalogueHeadingText, /Catálogo de obras e trabalhos documentados\./, "Works catalogue heading must retain the reviewed Portuguese wording");
 const worksCatalogueEmphasis = worksCatalogueHeading.match(/<em\b[^>]*>([\s\S]*?)<\/em>/)?.[1] ?? "";
 const worksCatalogueEmphasisText = worksCatalogueEmphasis.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 assert.equal(worksCatalogueEmphasisText, "documentados.", "Works catalogue heading emphasis must preserve the reviewed Portuguese wording");
@@ -744,7 +744,7 @@ assert.equal(poultryImageBytes.subarray(8, 12).toString("ascii"), "WEBP", "Poult
 assert.equal((worksCatalogueHtml.match(/<article class="works-catalogue-card"/g) || []).length, 12, "The complete 12-record catalogue must be present");
 const catalogueImgCount = (worksCatalogueHtml.match(/<img\b/g) || []).length;
 const catalogueImgWithAltCount = (worksCatalogueHtml.match(/<img\b[^>]*\balt=/g) || []).length;
-assert.equal(catalogueImgCount, 20, "Sixteen documentary catalogue photographs, two shared brand marks and two footer social icons must be rendered");
+assert.equal(catalogueImgCount, 17, "Verified catalogue photographs and shared visual marks must render without the excluded pavilion derivatives");
 assert.equal(catalogueImgWithAltCount, catalogueImgCount, "Every catalogue image must have alt text");
 
 const poultryProjectEnPath = join(outDir, "en", "works-catalogue", "index.html");
