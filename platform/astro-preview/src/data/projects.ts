@@ -1,10 +1,10 @@
 import type { ImageMetadata } from "astro";
-import galpao from "../../../../images/catalogue/galpao-estrutura-metalica.webp";
-import terraplanagem from "../../../../images/catalogue/terraplanagem-preparacao-terreno.webp";
-import cobertura from "../../../../images/catalogue/cobertura-metalica-substituicao.webp";
-import pavilhoes from "../../../../images/catalogue/pavilhoes-rurais-concluidos.webp";
-import masonry from "../../../../images/catalogue/alvenaria-elementos-estruturais.webp";
-import waterTank from "../../../../images/catalogue/reservatorio-compartimentado-betao.webp";
+import metalPavilion from "../../../../projeto-2.jpg";
+import earthworks from "../../../../images/catalogue/terraplanagem-preparacao-terreno.webp";
+import roofReplacement from "../../../../images/catalogue/cobertura-metalica-substituicao.webp";
+import coveredPavilion from "../../../../projeto-3.jpg";
+import masonry from "../../../../projeto-01.jpg";
+import glazedFrames from "../../../../images/catalogue/caixilharia-vidro-fumado.webp";
 
 export interface Project {
   category: string;
@@ -14,47 +14,52 @@ export interface Project {
   alt: string;
 }
 
+/**
+ * Public portfolio selection is restricted to identifiable, photographic
+ * records already present in the repository. Higher-resolution originals
+ * are preferred where an older, compressed square crop existed.
+ */
 export const projects: Project[] = [
   {
     category: "Estruturas metálicas",
-    title: "Estrutura metálica e alvenaria de apoio",
-    description: "Estrutura metálica, cobertura em chapa e alvenaria de apoio em fase de execução.",
-    image: galpao,
-    alt: "Estrutura metálica com cobertura em chapa e alvenaria de apoio"
+    title: "Estrutura metálica de pavilhão",
+    description: "Estrutura de cobertura em aço, alvenaria de apoio e zona de execução visíveis durante a montagem.",
+    image: metalPavilion,
+    alt: "Estrutura metálica de cobertura em fase de montagem sobre alvenaria de apoio"
   },
   {
     category: "Infraestrutura",
     title: "Movimentação e regularização de terreno",
     description: "Equipamento de movimentação de terras sobre terreno natural, com material escavado e superfície regularizada visíveis.",
-    image: terraplanagem,
+    image: earthworks,
     alt: "Equipamento de movimentação de terras num terreno natural"
   },
   {
     category: "Coberturas · Manutenção",
-    title: "Chapas de cobertura perfilada",
+    title: "Substituição de chapas de cobertura",
     description: "Chapas perfiladas novas junto a chapas existentes numa cobertura em intervenção.",
-    image: cobertura,
+    image: roofReplacement,
     alt: "Chapas perfiladas novas junto a chapas existentes numa cobertura em intervenção"
   },
   {
     category: "Estruturas cobertas",
-    title: "Pavilhões com cobertura metálica",
-    description: "Dois pavilhões alongados com cobertura metálica e laterais parcialmente abertas.",
-    image: pavilhoes,
-    alt: "Dois pavilhões alongados com cobertura metálica e laterais parcialmente abertas"
+    title: "Pavilhão com cobertura metálica",
+    description: "Pavilhão alongado com cobertura metálica, alvenaria lateral e materiais de construção visíveis na área exterior.",
+    image: coveredPavilion,
+    alt: "Pavilhão alongado com cobertura metálica e alvenaria lateral durante a execução"
   },
   {
     category: "Alvenaria e estrutura",
-    title: "Paredes, vãos e elementos estruturais",
-    description: "Paredes de alvenaria com vãos e elementos de betão visíveis numa fase de execução.",
+    title: "Execução de alvenaria e vãos",
+    description: "Paredes de alvenaria e vãos em fase de execução, com andaimes e área de trabalho visíveis.",
     image: masonry,
-    alt: "Parede de alvenaria com vãos e elementos estruturais de betão"
+    alt: "Paredes de alvenaria e vãos em execução num estaleiro de construção"
   },
   {
-    category: "Estruturas de betão",
-    title: "Estrutura de betão compartimentada",
-    description: "Estrutura compartimentada em betão, apresentada durante a fase de construção.",
-    image: waterTank,
-    alt: "Estrutura de betão com vários compartimentos internos visíveis"
+    category: "Caixilharia e envidraçados",
+    title: "Caixilharia com vidro fumado",
+    description: "Conjunto de vãos envidraçados com perfis claros e painéis de vidro fumado instalados em fachada.",
+    image: glazedFrames,
+    alt: "Caixilharia de perfis claros com painéis de vidro fumado numa fachada"
   }
 ];
