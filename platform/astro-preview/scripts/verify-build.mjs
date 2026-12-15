@@ -312,6 +312,8 @@ const facilitiesHtml = readFileSync(facilitiesPath, "utf8");
 assert.match(facilitiesHtml, /Manutenção de<br[^>]*>\s*<em[^>]*>instalações\./, "Facilities page H1 must use the approved Portuguese service title");
 assert.match(facilitiesHtml, /Manutenção de instalações/, "Facilities services are missing");
 assert.match(facilitiesHtml, /Chapas perfiladas novas junto a chapas existentes/, "Facilities roofing intervention visual reference is missing");
+assert.match(facilitiesHtml, /Registo fotográfico em validação/i, "Facilities interior finishing image must show a validation notice");
+assert.doesNotMatch(facilitiesHtml, /facilities-interior-stair-finishing/i, "Undecodable Facilities stair photo must not be published");
 assert.match(facilitiesHtml, /Pedido de serviço/i, "Facilities contact section is missing");
 assert.match(facilitiesHtml, /href="https:\/\/wa\.me\/244948806673\?text=/, "Facilities WhatsApp enquiry must include a prefilled service brief");
 const facilitiesImgCount = (facilitiesHtml.match(/<img\b/g) || []).length;
@@ -916,6 +918,8 @@ assert.doesNotMatch(englishConstruction, /instalacoes-embutidas-construcao/i, "E
 assert.match(englishConstruction, /href="https:\/\/wa\.me\/244948806673\?text=/, "English construction WhatsApp enquiry must include a prefilled service brief");
 const englishFacilities = readFileSync(join(outDir, "en", "facilities", "index.html"), "utf8");
 assert.match(englishFacilities, /href="https:\/\/wa\.me\/244948806673\?text=/, "English Facilities WhatsApp enquiry must include a prefilled service brief");
+assert.match(englishFacilities, /Photographic record under validation/i, "English Facilities interior finishing image must show a validation notice");
+assert.doesNotMatch(englishFacilities, /facilities-interior-stair-finishing/i, "Undecodable English Facilities stair photo must not be published");
 
 const englishArticle = readFileSync(join(outDir, "en", "blog", "how-to-prepare-a-comparable-supply-quotation", "index.html"), "utf8");
 assert.ok(englishArticle.includes('href="/en/source-ao/smart-rfq/"'), "English article must link to the English SOURCE AO RFQ page");
