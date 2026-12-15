@@ -96,3 +96,8 @@ Acções aplicadas:
 4. Mantidas as restantes fotografias e registos cuja integridade pode ser validada.
 
 A ficha do pavilhão só deve regressar depois de os JPG originais serem novamente disponibilizados e convertidos para formatos válidos, com verificação do conteúdo e das dimensões. A documentação de origem identifica os nomes dos uploads; não substitui os ficheiros binários em falta.
+
+
+## 8. Fotografia da 3.ª Nave — ficheiro em quarentena
+
+O ficheiro `images/catalogue/avicultura-nave-03-vista-implantacao.webp` apresenta cabeçalho RIFF/WEBP, mas o descodificador Sharp não o consegue processar; o pipeline Astro também o deixa sem optimização. Os dois fragmentos Base64 versionados reproduzem exactamente o mesmo ficheiro e não fornecem um original alternativo. A fotografia foi retirada das páginas PT/EN do Catálogo de Obras. A ficha textual mantém a data e a fase indicadas no registo original, mas identifica expressamente que a imagem está indisponível. Não foi usada a fotografia de outro pavilhão para preencher esse espaço. O ficheiro e os fragmentos permanecem no repositório, sem serem publicados, até ser recebido um original válido e confirmada a sua associação à intervenção.
