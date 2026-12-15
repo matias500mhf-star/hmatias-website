@@ -7,7 +7,7 @@ import ProjectGallery from "../components/ProjectGallery.astro";
 import PartnerSection from "../components/PartnerSection.astro";
 import ContactSection from "../components/ContactSection.astro";
 import SiteFooter from "../components/SiteFooter.astro";
-import heroPhoto from "../../../../images/catalogue/instalacoes-embutidas-construcao.webp";
+import heroPhoto from "../../../../../../../../projeto-2.jpg";
 import { company } from "../data/site";
 ---
 
@@ -34,14 +34,14 @@ import { company } from "../data/site";
       <div class="hero-image-wrap">
         <Picture
           src={heroPhoto}
-          alt="Interior em construção com paredes de bloco, tubagens e caixas técnicas visíveis"
+          alt="Estrutura metálica e alvenaria de apoio em execução numa obra, com treliças de cobertura visíveis"
           widths={[640, 960, 1120]}
           sizes="(max-width: 900px) 100vw, 50vw"
           formats={["avif", "webp"]} fallbackFormat="jpg"
           quality={90}
           loading="eager"
           fetchpriority="high" decoding="async" />
-        <div class="image-index"><span>01</span><span>ALVENARIA · INSTALAÇÕES TÉCNICAS VISÍVEIS</span></div>
+        <div class="image-index"><span>01</span><span>ESTRUTURA METÁLICA · EXECUÇÃO</span></div>
       </div>
       <div class="hero-side-note">EXECUÇÃO · PROCUREMENT · SERVIÇOS</div>
     </section>
@@ -81,5 +81,8 @@ import { company } from "../data/site";
 .supply-home-points strong{color:var(--hm-ink);font-size:13px;font-weight:650}
 .supply-home-points small{color:var(--hm-muted);font-size:11px;line-height:1.65}
 @media(max-width:760px){.supply-home-highlight{grid-template-columns:1fr;gap:26px}}
+
+@media(min-width:761px){.hero-image-wrap{aspect-ratio:3/2}.hero-image-wrap :global(img){object-fit:cover}}
+@media(max-width:760px){.hero-image-wrap :global(img){object-fit:cover}}
 </style>
 </BaseLayout>
