@@ -11,12 +11,12 @@ const facilitiesWhatsapp = company.whatsappUri + "?text=" + encodeURIComponent(
 
 import heroPhoto from "../../../../../images/catalogue/caixilharia-vidro-fumado.webp";
 import roofMaintenance from "../../../../../images/catalogue/cobertura-metalica-substituicao.webp";
-import interiorStair from "../../../../../images/catalogue/facilities-interior-stair-finishing.webp";
+
 import embeddedServices from "../../../../../images/catalogue/instalacoes-embutidas-construcao.webp";
 
 const evidence = [
   { category: "COBERTURAS · MANUTENÇÃO", title: "Intervenção em cobertura metálica", description: "Chapas perfiladas novas junto a chapas existentes numa cobertura em intervenção.", image: roofMaintenance, alt: "Chapas perfiladas novas junto a chapas existentes numa cobertura em intervenção" },
-  { category: "INTERIORES · ACABAMENTOS", title: "Circulação e acabamento interior", description: "Escada em betão e pavimento revestido, registados durante uma fase de acabamento interior.", image: interiorStair, alt: "Escada em betão e pavimento revestido numa área interior durante trabalhos de acabamento" },
+  { category: "INTERIORES · ACABAMENTOS", title: "Circulação e acabamento interior", description: "Registo fotográfico em validação. A imagem original será publicada após recuperação e confirmação da sua integridade.", image: null, alt: "" },
   { category: "INSTALAÇÕES · CONSTRUÇÃO", title: "Instalações técnicas embutidas", description: "Pontos técnicos e tubagens integrados numa fase de construção interior.", image: embeddedServices, alt: "Pontos de instalação técnica e tubagens embutidas numa parede em construção" },
 ];
 ---
@@ -117,21 +117,28 @@ const evidence = [
           <div class="section-kicker">03 / ELEMENTOS DE REFERÊNCIA</div>
           <h2 id="pages-facilities-index-section-4-heading">Manutenção e acabamento<br /><em>nas instalações.</em></h2>
         </div>
-        <p>O arquivo fotográfico apresenta três referências visuais: uma cobertura metálica em intervenção, elementos de acabamento interior e pontos de instalação técnica. As legendas limitam-se ao que é observável nas imagens.</p>
+        <p>O arquivo apresenta duas referências fotográficas válidas: uma intervenção em cobertura metálica e pontos de instalação técnica. O registo de acabamento interior mantém-se identificado, mas a fotografia está em validação e não é publicada enquanto o original não for recuperado.</p>
       </div>
 
       <div class="construction-work-grid facilities-work-grid">
         {evidence.map((work, index) => (
           <article class="construction-work-card facilities-work-card">
-            <figure>
-              <Picture
-                src={work.image}
-                alt={work.alt}
-                widths={[480, 720, 960, 1120]}
-                sizes="(max-width: 650px) 100vw, 50vw"
-                formats={["avif", "webp"]} fallbackFormat="jpg"
-                quality={88} decoding="async" loading="lazy" />
-            </figure>
+            {work.image ? (
+              <figure>
+                <Picture
+                  src={work.image}
+                  alt={work.alt}
+                  widths={[480, 720, 960]}
+                  sizes="(max-width: 650px) 100vw, 50vw"
+                  formats={["avif", "webp"]} fallbackFormat="jpg"
+                  quality={84} decoding="async" loading="lazy" />
+              </figure>
+            ) : (
+              <div class="facilities-photo-validation" role="note">
+                <strong>Registo fotográfico em validação</strong>
+                <p>A imagem original não será publicada até ser recuperada e verificada.</p>
+              </div>
+            )}
             <div class="construction-work-caption">
               <span>{String(index + 2).padStart(2, "0")} · {work.category}</span>
               <h3>{work.title}</h3>
@@ -176,6 +183,9 @@ const evidence = [
 
 <style>
   .facilities-work-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 30px 22px; }
+  .facilities-photo-validation { display:grid; align-content:center; gap:10px; min-height:220px; aspect-ratio:4/3; padding:24px; border:1px dashed var(--hm-line); background:var(--hm-light); }
+  .facilities-photo-validation strong { color:var(--hm-ink); font-size:12px; }
+  .facilities-photo-validation p { margin:0; color:var(--hm-muted); font-size:11px; line-height:1.7; }
   .facilities-record-link { margin: 22px 0 0; }
   .facilities-record-link a { font-size: 11px; }
   @media (max-width: 1000px) { .facilities-work-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
