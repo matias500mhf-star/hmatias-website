@@ -1,0 +1,134 @@
+{
+  "schema_version": "1.0",
+  "updated": "2026-12-15",
+  "policy": "Preserve exact upload filenames. Gemini_Generated_Image_* denotes the processed upload name, not an indication that the photograph is synthetic. Only mark an original-name match when visually verified.",
+  "assets": [
+    {
+      "upload_filename": "20220903_104432.jpg",
+      "display_name": "pavilhao-vista-geral",
+      "category": "estruturas-metalicas",
+      "recommended_use": [
+        "catalogue",
+        "homepage-hero"
+      ],
+      "original_filename": "20220903_104432.jpg",
+      "match_status": "original-name-preserved",
+      "note": "Vista geral do pavilhão com cobertura metálica e alvenaria de apoio."
+    },
+    {
+      "upload_filename": "Gemini_Generated_Image_gpdsqqgpdsqqgpds.jpeg",
+      "display_name": "pavilhao-vista-geral-gemini",
+      "category": "estruturas-metalicas",
+      "recommended_use": [
+        "archive"
+      ],
+      "original_filename": "20220903_104432.jpg",
+      "match_status": "visual-match-confirmed",
+      "note": "Versão processada com a mesma vista geral. Não duplicar no catálogo; usar o ficheiro com nome original como mestre."
+    },
+    {
+      "upload_filename": "20220903_105354.jpg",
+      "display_name": "estrutura-metalica-interior",
+      "category": "estruturas-metalicas",
+      "recommended_use": [
+        "catalogue"
+      ],
+      "original_filename": "20220903_105354.jpg",
+      "match_status": "original-name-preserved",
+      "note": "Vista interior/frontal da estrutura e cobertura metálica."
+    },
+    {
+      "upload_filename": "20220702_112022.jpg",
+      "display_name": "cofragem-fundacoes",
+      "category": "fundacoes",
+      "recommended_use": [
+        "catalogue"
+      ],
+      "original_filename": "20220702_112022.jpg",
+      "match_status": "original-name-preserved",
+      "note": "Registo dos trabalhos de cofragem/fundação com trabalhadores em obra."
+    },
+    {
+      "upload_filename": "Gemini_Generated_Image_yl5pxmyl5pxmyl5p (4).jpeg",
+      "display_name": "composicao-catalogo-fundacoes",
+      "category": "fundacoes",
+      "recommended_use": [
+        "archive-layout"
+      ],
+      "original_filename": "20220702_112022.jpg",
+      "match_status": "source-photo-contained-in-layout",
+      "note": "A imagem é uma composição/página de catálogo que contém a fotografia de fundações. Não usar como fotografia individual."
+    },
+    {
+      "upload_filename": "20220811_101050.jpg",
+      "display_name": "preparacao-interior-piso",
+      "category": "pavimentos-industriais",
+      "recommended_use": [
+        "catalogue"
+      ],
+      "original_filename": "20220811_101050.jpg",
+      "match_status": "original-name-preserved",
+      "note": "Interior coberto com base em preparação e áreas de trabalho. Não representa pavimento acabado."
+    },
+    {
+      "upload_filename": "Gemini_Generated_Image_qmznelqmznelqmzn.jpeg",
+      "display_name": "betonagem-interior-pavilhao",
+      "category": "pavimentos-industriais",
+      "recommended_use": [
+        "catalogue"
+      ],
+      "original_filename": null,
+      "match_status": "original-name-not-recovered",
+      "note": "Fotografia real de descarga/espalhamento de betão no interior do pavilhão, conforme confirmação do utilizador. Conservar o nome exacto de upload; não inferir data."
+    },
+    {
+      "upload_filename": "20240926_133047.jpg",
+      "display_name": "edificio-industrial-vermelho-e-agregados",
+      "category": "instalacoes-industriais",
+      "recommended_use": [
+        "catalogue-separate-project"
+      ],
+      "original_filename": "20240926_133047.jpg",
+      "match_status": "original-name-preserved",
+      "note": "Vista exterior de edifício com revestimento vermelho e agregados no primeiro plano. Manter como registo separado até confirmar associação ao projecto de 2022."
+    },
+    {
+      "upload_filename": "Gemini_Generated_Image_ygs3sfygs3sfygs3.jpeg",
+      "display_name": "interior-fabrica-racao",
+      "category": "instalacoes-industriais",
+      "recommended_use": [
+        "catalogue-separate-project"
+      ],
+      "original_filename": null,
+      "match_status": "original-name-not-recovered",
+      "note": "Fotografia real do interior da fábrica de ração. A cópia carregada contém texto sobreposto; procurar a versão limpa antes de publicar."
+    },
+    {
+      "upload_filename": "Gemini_Generated_Image_7iibfh7iibfh7iib.jpeg",
+      "display_name": "muro-alvenaria-acesso",
+      "category": "alvenaria",
+      "recommended_use": [
+        "catalogue"
+      ],
+      "original_filename": null,
+      "match_status": "original-name-not-recovered",
+      "note": "Registo fotográfico de muro em alvenaria e zona de acesso. Manter o nome de upload."
+    },
+    {
+      "upload_filename": "Gemini_Generated_Image_g7zrqcg7zrqcg7zr.jpeg",
+      "display_name": "corredor-interior-em-execucao",
+      "category": "acabamentos-interiores",
+      "recommended_use": [
+        "catalogue"
+      ],
+      "original_filename": null,
+      "match_status": "original-name-not-recovered",
+      "note": "Fotografia real de circulação interior em fase de execução; nome original anterior ao Gemini não identificado."
+    }
+  ],
+  "do_not_infer": [
+    "data de captura de ficheiros Gemini sem correspondência original",
+    "associação de imagens de projectos de anos diferentes ao mesmo contrato",
+    "área, dimensões, resistência do betão, espessura do pavimento, controlo topográfico ou conclusão da obra apenas a partir da fotografia"
+  ]
+}
