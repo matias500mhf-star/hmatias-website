@@ -39,15 +39,15 @@ const siteHostname = Astro.site?.hostname;
 const contactHref = getContactHref(false, siteHostname);
 const isProductionBuild = isPublicProductionBuild(siteHostname);
 ---
-<BaseLayout title="Referências Visuais de Construção e Fornecimento | HMATIAS" description="Referências visuais de construção, materiais e fases de execução. A associação a obras, clientes ou locais só é publicada após confirmação e autorização.">
-  <div class="preview-bar"><span><i aria-hidden="true"></i> REFERÊNCIAS VISUAIS</span><span>Construção · Materiais · Execução</span></div>
+<BaseLayout title="Catálogo de Obras e Projectos | HMATIAS" description="Registo fotográfico de obras, intervenções e fornecimentos da HMATIAS nas áreas da construção civil, estruturas, manutenção e materiais em Angola.">
+  <div class="preview-bar"><span><i aria-hidden="true"></i> CATÁLOGO DE OBRAS</span><span>Construção · Manutenção · Fornecimento</span></div>
   <SiteHeader />
   <main class="works-catalogue">
     <section class="works-catalogue-hero" aria-labelledby="pages-catalogo-obras-index-section-1-heading">
       <div class="works-catalogue-hero-inner">
-        <p class="eyebrow"><span class="eyebrow-line"></span> REFERÊNCIAS VISUAIS</p>
-        <h1 id="pages-catalogo-obras-index-section-1-heading" aria-label="Registo de obras e fornecimentos documentados.">Registo de obras e fornecimentos<br />{" "}<em>documentados.</em></h1>
-        <p>Fotografias de elementos construtivos, fases de execução e materiais. As legendas descrevem o que é visível; a associação de uma imagem a uma obra, cliente ou localização só é publicada quando confirmada e autorizada.</p>
+        <p class="eyebrow"><span class="eyebrow-line"></span> PORTFÓLIO TÉCNICO HMATIAS</p>
+        <h1 id="pages-catalogo-obras-index-section-1-heading">Catálogo de obras<br /><em>e trabalhos documentados.</em></h1>
+        <p>Registo fotográfico de obras, intervenções e fornecimentos. Os projectos estão organizados por especialidade e fase de execução. As legendas descrevem o trabalho visível e os dados de localização, período e âmbito são indicados quando confirmados.</p>
         <div class="hero-actions">
           <a class="button button-light" href={contactHref}>Solicitar avaliação técnica <span aria-hidden="true">↗</span></a>
           <a class="text-link text-link-light" href={company.constructionUrl}>Construção &amp; Infraestrutura <span aria-hidden="true">↗</span></a>
