@@ -5,11 +5,11 @@ Branch: `qa-base/hmatias-astro-20261111`
 
 ## 1. Selecção para a homepage
 
-A homepage foi reduzida a quatro imagens no total: uma fotografia principal e três cartões. A fotografia principal não se repete na galeria. A nova fotografia principal é um original fornecido pela HMATIAS, convertido para WebP sem recorte ou alteração de conteúdo.
+A homepage utiliza uma ilustração vectorial técnica em `HeroArtwork.astro` e três fotografias nos cartões de trabalhos. A ilustração não é apresentada como fotografia de uma obra.
 
 | Posição | Ficheiro de origem | Conteúdo | Utilização |
 |---|---|---|---|
-| Imagem principal | `images/catalogue/pavilhao-industrial/pavilhao-industrial-vista-geral-20220903.webp` (original: `20220903_104432.jpg`) | Vista geral do pavilhão com cobertura metálica vermelha e alvenaria de apoio | Hero PT/EN |
+| Hero gráfico | `platform/astro-preview/src/components/HeroArtwork.astro` | Ilustração vectorial esquemática de uma estrutura metálica | Homepage PT/EN |
 | Cartão 01 | `images/catalogue/terraplanagem-preparacao-terreno.webp` | Movimentação e preparação de terreno | Homepage |
 | Cartão 02 | `images/catalogue/cobertura-metalica-substituicao.webp` | Intervenção em cobertura metálica | Homepage |
 | Cartão 03 | `projeto-01.jpg` | Alvenaria e execução de vãos | Homepage |
@@ -22,9 +22,9 @@ O utilizador confirmou que todas as fotografias enviadas são registos reais de 
 
 | Ficheiro recebido | Conteúdo visível | Utilização recomendada | Observações de proveniência |
 |---|---|---|---|
-| `20220903_104432.jpg` | Vista geral do pavilhão, cobertura metálica, alvenaria e estaleiro | Imagem principal do projecto no catálogo | Nome original preservado. A versão `Gemini_Generated_Image_gpdsqqgpdsqqgpds.jpeg` apresenta a mesma vista; usar o original como mestre. |
-| `20220903_105354.jpg` | Interior/frente do pavilhão, cobertura e estrutura metálica | Catálogo — estrutura e cobertura | Nome original preservado. |
-| `20220702_112022.jpg` | Cofragem e trabalho de fundação com trabalhadores | Catálogo — fundações | Nome original preservado. |
+| `20220903_104432.jpg` | Vista geral do pavilhão, cobertura metálica, alvenaria e estaleiro | Catálogo — vista geral, após recuperação da fonte | Nome original identificado. O derivado WebP actual no repositório falha a validação RIFF/WEBP e está excluído da publicação. A versão `Gemini_Generated_Image_gpdsqqgpdsqqgpds.jpeg` apresenta a mesma vista; recuperar o original antes de reutilizar. |
+| `20220903_105354.jpg` | Interior/frente do pavilhão, cobertura e estrutura metálica | Catálogo — estrutura e cobertura, após recuperação da fonte | O derivado WebP actual no repositório falha a validação RIFF/WEBP e está excluído da publicação. O JPG original deve ser restaurado antes de reutilizar. |
+| `20220702_112022.jpg` | Cofragem e trabalho de fundação com trabalhadores | Catálogo — fundações, após recuperação da fonte | O derivado WebP actual no repositório falha a validação RIFF/WEBP e está excluído da publicação. O JPG original deve ser restaurado antes de reutilizar. |
 | `20220811_101050.jpg` | Interior coberto, preparação do piso e áreas de trabalho | Catálogo — preparação interior | Nome original preservado. Não descrever como pavimento concluído. |
 | `Gemini_Generated_Image_qmznelqmznelqmzn.jpeg` | Descarga e espalhamento de betão no interior do pavilhão | Catálogo — betonagem em execução | Fotografia real confirmada pelo utilizador. O nome do ficheiro original anterior ao Gemini não foi recuperado; manter este nome como fonte. |
 | `20240926_133047.jpg` | Edifício industrial vermelho com agregados no primeiro plano | Catálogo — projecto/instalação a identificar | Nome original preservado. Manter separado do conjunto de Setembro de 2022 até confirmar a relação entre projectos. |
@@ -75,13 +75,22 @@ A ficha deve usar, enquanto não forem confirmados por documentação:
 
 ## 6. Estado de integração
 
-- Homepage PT/EN: quatro imagens no total — uma fotografia principal de pavilhão e três cartões por especialidade; a fotografia principal não se repete.
-- A imagem principal utiliza o original `20220903_104432.jpg`, optimizado para WebP a 960 px e sem recorte ou alteração de conteúdo.
-- Catálogo PT/EN: foi criada uma ficha própria de pavilhão industrial com três registos reais: cofragem/fundações (`20220702_112022.jpg`), estrutura metálica (`20220903_105354.jpg`) e vista geral (`20220903_104432.jpg`). A associação destas três imagens está documentada por conteúdo e nomes de origem.
-- Os três derivados WebP foram integrados em `images/catalogue/pavilhao-industrial/`. Os nomes de upload/origem permanecem no manifesto.
-- A preparação interior (`20220811_101050.jpg`) e a betonagem (`Gemini_Generated_Image_qmznelqmznelqmzn.jpeg`) permanecem fora da ficha pública nesta passagem; não foram integradas na branch como ficheiros. Podem ser adicionadas depois de concluir a validação de sequência e qualidade.
-- A fotografia exterior de 26 de Setembro de 2024 permanece numa entrada separada até confirmar a sua relação com o conjunto de 2022.
-- A correcção SYNVOR mantém o cartão do logótipo não clicável; a homepage PT/EN não deve conter destino para `synvor-industrial.com`.
-- O E2E verifica agora a presença das três fotografias da ficha de pavilhão nas versões PT e EN.
-- Não publicar composições de páginas como se fossem fotografias individuais.
+- Homepage PT/EN: hero vectorial em `HeroArtwork.astro` e três fotografias de trabalho, sem repetir uma fotografia como hero.
+- Catálogo PT/EN: mantém a obra privada de Luanda, a nave avícola e os registos fotográficos por especialidade que têm fontes válidas.
+- A ficha destacada do pavilhão industrial de 2022 foi temporariamente retirada das versões PT/EN: os três derivados WebP no repositório falham a validação de assinatura RIFF/WEBP.
+- Os JPG de origem identificados no manifesto (`20220903_104432.jpg`, `20220903_105354.jpg` e `20220702_112022.jpg`) não estão presentes como ficheiros no branch actual; o único fragmento Base64 versionado para este conjunto é incompleto e não permite reconstrução.
+- As fotografias válidas de galpões e pavilhões que já constam do catálogo geral permanecem com as suas legendas próprias. Não são apresentadas como os registos datados do pavilhão de 2022.
+- O cartão SYNVOR permanece não clicável; a homepage PT/EN não deve conter destino para `synvor-industrial.com`.
+- Não foram geradas, aumentadas por IA, reconstruídas ou retocadas fotografias para contornar a falta dos originais.
 
+## 7. Incidente de integridade fotográfica — 15 de Dezembro de 2026
+
+A validação dos três ficheiros `images/catalogue/pavilhao-industrial/*.webp` falhou: os bytes armazenados não começam com a assinatura RIFF/WEBP e não podem ser tratados como fotografias WebP válidas. O ficheiro `pavilhao-industrial-vista-geral-20220903.webp.b64.part-01` contém apenas um fragmento Base64; faltam as restantes partes necessárias à reconstrução.
+
+Acções aplicadas:
+1. Removidas as importações e a ficha pública destacada do pavilhão industrial nos catálogos português e inglês.
+2. Removido o passo de reconstrução defeituoso dos comandos `dev`, `check`, `build` e `verify`, para que ficheiros não válidos não bloqueiem a plataforma.
+3. Actualizado o manifesto para marcar os três derivados como excluídos da publicação.
+4. Mantidas as restantes fotografias e registos cuja integridade pode ser validada.
+
+A ficha do pavilhão só deve regressar depois de os JPG originais serem novamente disponibilizados e convertidos para formatos válidos, com verificação do conteúdo e das dimensões. A documentação de origem identifica os nomes dos uploads; não substitui os ficheiros binários em falta.
