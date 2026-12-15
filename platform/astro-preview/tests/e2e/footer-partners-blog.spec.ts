@@ -57,6 +57,8 @@ for (const homepage of homepageRoutes) {
     await expect(page.locator(".partner-section")).toContainText(homepage.language === "en" ? "REFERENCED COMPANIES" : "EMPRESAS REFERENCIADAS");
     await expect(page.locator("#partner-section-heading")).toContainText(homepage.language === "en" ? "Suppliers and specialist" : "Fornecedores e colaboradores");
     await expect(page.locator(".partner-section")).not.toContainText(/AfriNex Technologies|NEXORA|FORMICASA/i);
+    await expect(page.locator(".header-actions .header-cta")).toHaveAttribute("href", homepage.language === "en" ? "/en/contact/" : "/contacto/");
+    await expect(page.locator("a[href*='synvor-industrial.com']")).toHaveCount(0);
     const hero = page.locator(".hero");
     await expect(hero.locator("h1")).toContainText(homepage.language === "en" ? "Civil construction, maintenance and procurement" : "Construção civil, manutenção e fornecimento técnico");
     const heroExplore = hero.locator(".hero-actions .button");
