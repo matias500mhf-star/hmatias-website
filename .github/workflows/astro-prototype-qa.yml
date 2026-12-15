@@ -44,12 +44,14 @@ concurrency:
 jobs:
   build-and-verify:
     runs-on: ubuntu-latest
+    environment: source-ao-staging
     timeout-minutes: 45
     # Use the stable Cloudflare Pages branch-preview hostname for canonical/hreflang checks.
     env:
       ASTRO_PREVIEW_SITE_URL: https://pr-327.hmatias-pr316-preview.pages.dev
       PUBLIC_INDEXING_ENABLED: "false"
       PUBLIC_ANALYTICS_ENABLED: "false"
+      PUBLIC_SOURCE_AO_API_BASE: ${{ vars.SOURCE_AO_STAGING_API_BASE || '' }}
     defaults:
       run:
         working-directory: platform/astro-preview
