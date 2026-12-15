@@ -177,6 +177,8 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     expect(portugueseAlts.join(" ")).toContain("vão de acesso");
     await expect(page.locator("#obras .works-catalogue-card")).toHaveCount(9);
     await expect(page.locator("#fornecimentos .works-catalogue-card")).toHaveCount(3);
+    await expect(page.locator("#terceira-nave-avicultura .poultry-image-validation-note")).toBeVisible();
+    await expect(page.locator("#terceira-nave-avicultura img")).toHaveCount(0);
     await expect(privateWork.locator('img[src*="images.unsplash.com"]')).toHaveCount(0);
 
     const pavilion = page.locator("#pavilhao-industrial");
@@ -200,6 +202,8 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     expect(englishAlts.join(" ")).toContain("access opening");
     await expect(page.locator("#works .works-catalogue-card")).toHaveCount(9);
     await expect(page.locator("#supply-records .works-catalogue-card")).toHaveCount(3);
+    await expect(page.locator("#third-poultry-house .poultry-image-validation-note")).toBeVisible();
+    await expect(page.locator("#third-poultry-house img")).toHaveCount(0);
     await expect(englishWork.locator('img[src*="images.unsplash.com"]')).toHaveCount(0);
 
     const industrialPavilion = page.locator("#industrial-pavilion");
