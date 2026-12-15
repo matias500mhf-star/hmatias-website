@@ -7,7 +7,7 @@ import ProjectGallery from "../../components/ProjectGallery.astro";
 import PartnerSection from "../../components/PartnerSection.astro";
 import ContactSection from "../../components/ContactSection.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
-import heroPhoto from "../../../../../images/catalogue/instalacoes-embutidas-construcao.webp";
+import heroPhoto from "../../../../../projeto-2.jpg";
 ---
 
 <BaseLayout
@@ -34,16 +34,16 @@ import heroPhoto from "../../../../../images/catalogue/instalacoes-embutidas-con
       <div class="hero-image-wrap">
         <Picture
           src={heroPhoto}
-          alt="Construction area showing masonry, pipework and embedded building services"
-          widths={[640, 960, 1120]}
+          alt="Industrial pavilion with a steel roof structure and supporting masonry during construction"
+          widths={[640, 960, 1120, 1440, 1800]}
           sizes="(max-width: 900px) 100vw, 50vw"
           formats={["avif", "webp"]} fallbackFormat="jpg"
-          quality={90}
+          quality={92}
           loading="eager"
           fetchpriority="high" decoding="async" />
-        <div class="image-index"><span>01</span><span>CIVIL WORKS · BUILDING SERVICES</span></div>
+        <div class="image-index"><span>01</span><span>METAL STRUCTURES · CONSTRUCTION</span></div>
       </div>
-      <div class="hero-side-note">CIVIL CONSTRUCTION · MAINTENANCE · PROCUREMENT</div>
+      <div class="hero-side-note">CIVIL CONSTRUCTION · METAL STRUCTURES</div>
     </section>
 
     <ServiceSection />
