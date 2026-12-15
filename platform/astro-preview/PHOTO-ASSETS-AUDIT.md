@@ -5,11 +5,11 @@ Branch: `qa-base/hmatias-astro-20261111`
 
 ## 1. Selecção para a homepage
 
-A homepage foi reduzida a quatro imagens no total: uma fotografia principal e três cartões. A fotografia principal não se repete na galeria.
+A homepage foi reduzida a quatro imagens no total: uma fotografia principal e três cartões. A fotografia principal não se repete na galeria. A nova fotografia principal é um original fornecido pela HMATIAS, convertido para WebP sem recorte ou alteração de conteúdo.
 
 | Posição | Ficheiro de origem | Conteúdo | Utilização |
 |---|---|---|---|
-| Imagem principal | `projeto-2.jpg` | Pavilhão com estrutura metálica e alvenaria de apoio | Hero PT/EN |
+| Imagem principal | `images/catalogue/pavilhao-industrial/pavilhao-industrial-vista-geral-20220903.webp` (original: `20220903_104432.jpg`) | Vista geral do pavilhão com cobertura metálica vermelha e alvenaria de apoio | Hero PT/EN |
 | Cartão 01 | `images/catalogue/terraplanagem-preparacao-terreno.webp` | Movimentação e preparação de terreno | Homepage |
 | Cartão 02 | `images/catalogue/cobertura-metalica-substituicao.webp` | Intervenção em cobertura metálica | Homepage |
 | Cartão 03 | `projeto-01.jpg` | Alvenaria e execução de vãos | Homepage |
@@ -75,9 +75,13 @@ A ficha deve usar, enquanto não forem confirmados por documentação:
 
 ## 6. Estado de integração
 
-- Homepage PT/EN: hero + três cartões, com imagens responsivas e sem repetição do assunto principal.
-- Catálogo PT/EN: textos editoriais e grelhas harmonizados; imagens destacadas usam `Picture` e fontes responsivas.
-- Correcção SYNVOR: o cartão do logótipo é não clicável; não existe destino para `synvor-industrial.com` na homepage PT/EN do preview.
-- Fotografias adicionais listadas na secção 2: ainda necessitam de integração binária na branch para surgirem no catálogo público. Os ficheiros e o manifesto de correspondência devem ser preservados com os nomes de upload.
-- Não publicar imagens de composição/página como se fossem fotografias individuais.
+- Homepage PT/EN: quatro imagens no total — uma fotografia principal de pavilhão e três cartões por especialidade; a fotografia principal não se repete.
+- A imagem principal utiliza o original `20220903_104432.jpg`, optimizado para WebP a 960 px e sem recorte ou alteração de conteúdo.
+- Catálogo PT/EN: foi criada uma ficha própria de pavilhão industrial com três registos reais: cofragem/fundações (`20220702_112022.jpg`), estrutura metálica (`20220903_105354.jpg`) e vista geral (`20220903_104432.jpg`). A associação destas três imagens está documentada por conteúdo e nomes de origem.
+- Os três derivados WebP foram integrados em `images/catalogue/pavilhao-industrial/`. Os nomes de upload/origem permanecem no manifesto.
+- A preparação interior (`20220811_101050.jpg`) e a betonagem (`Gemini_Generated_Image_qmznelqmznelqmzn.jpeg`) permanecem fora da ficha pública nesta passagem; não foram integradas na branch como ficheiros. Podem ser adicionadas depois de concluir a validação de sequência e qualidade.
+- A fotografia exterior de 26 de Setembro de 2024 permanece numa entrada separada até confirmar a sua relação com o conjunto de 2022.
+- A correcção SYNVOR mantém o cartão do logótipo não clicável; a homepage PT/EN não deve conter destino para `synvor-industrial.com`.
+- O E2E verifica agora a presença das três fotografias da ficha de pavilhão nas versões PT e EN.
+- Não publicar composições de páginas como se fossem fotografias individuais.
 
