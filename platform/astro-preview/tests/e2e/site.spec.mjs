@@ -18,6 +18,8 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.locator("#projetos")).toContainText("As legendas identificam o trabalho visível.");
     await expect(page.locator("#projetos")).not.toContainText("Luanda, Angola");
     await expect(page.locator("#projetos .project-card img")).toHaveCount(3);
+    await expect(page.locator(".partner-logo-synvor img")).toBeVisible();
+    await expect(page.locator('a[href*="synvor-industrial.com"]')).toHaveCount(0);
     await expect(page.locator(".hero-image-wrap img")).toHaveAttribute("alt", /obra|construção/i);
     await expect(page.locator(".supply-home-points > div")).toHaveCount(4);
     await expect(page.locator(".intro, .statement")).toHaveCount(0);

@@ -5,16 +5,18 @@ Branch: `qa-base/hmatias-astro-20261111`
 
 ## 1. Selecção para a homepage
 
-A homepage utiliza uma ilustração vectorial técnica em `HeroArtwork.astro` e três fotografias nos cartões de trabalhos. A ilustração não é apresentada como fotografia de uma obra.
+A homepage Astro PT/EN usa uma fotografia real de estrutura metálica no hero e três fotografias distintas na galeria. A selecção foi revista visualmente a partir dos ficheiros originais disponíveis no repositório.
 
-| Posição | Ficheiro de origem | Conteúdo | Utilização |
+| Posição | Ficheiro de origem | Conteúdo visível | Utilização |
 |---|---|---|---|
-| Hero gráfico | `platform/astro-preview/src/components/HeroArtwork.astro` | Ilustração vectorial esquemática de uma estrutura metálica | Homepage PT/EN |
-| Cartão 01 | `images/catalogue/terraplanagem-preparacao-terreno.webp` | Movimentação e preparação de terreno | Homepage |
-| Cartão 02 | `images/catalogue/cobertura-metalica-substituicao.webp` | Intervenção em cobertura metálica | Homepage |
-| Cartão 03 | `projeto-01.jpg` | Alvenaria e execução de vãos | Homepage |
+| Hero | `projeto-02.jpg` | Estrutura metálica com treliças de cobertura e paredes laterais em alvenaria, em fase de execução | Homepage PT/EN |
+| Cartão 01 | `images/catalogue/terraplanagem-preparacao-terreno.webp` | Equipamento de movimentação de terras numa área de terreno natural | Homepage PT/EN |
+| Cartão 02 | `images/catalogue/pavilhoes-rurais-concluidos.webp` | Dois pavilhões alongados com cobertura metálica e laterais parcialmente abertas | Homepage PT/EN |
+| Cartão 03 | `images/catalogue/alvenaria-elementos-estruturais.webp` | Parede de alvenaria com vãos e elementos estruturais de betão | Homepage PT/EN |
 
-Critérios: variedade de especialidades, boa leitura em ecrã, proporção coerente, fotografia de origem disponível no repositório e legenda curta que não prometa resultados não documentados. A galeria usa três cartões para evitar repetição e manter a homepage focada.
+A fotografia do hero foi escolhida pelo enquadramento panorâmico e leitura clara da estrutura. A galeria combina preparação do terreno, edifícios com cobertura metálica e alvenaria. O antigo detalhe de cobertura em chapa foi retirado da homepage porque era excessivamente panorâmico para um cartão. O antigo cartão `projeto-01.jpg` foi substituído por uma fotografia com elementos estruturais mais legíveis.
+
+As legendas e textos alternativos descrevem apenas elementos visíveis. Não inferem cliente, localização exacta, dimensões, estado de conclusão ou especificações técnicas não comprovadas. As imagens mantêm-se sem retoques generativos.
 
 ## 2. Fotografias reais adicionais recebidas
 
@@ -75,12 +77,12 @@ A ficha deve usar, enquanto não forem confirmados por documentação:
 
 ## 6. Estado de integração
 
-- Homepage PT/EN: hero vectorial em `HeroArtwork.astro` e três fotografias de trabalho, sem repetir uma fotografia como hero.
-- Catálogo PT/EN: mantém a obra privada de Luanda, a nave avícola e os registos fotográficos por especialidade que têm fontes válidas.
-- A ficha destacada do pavilhão industrial de 2022 foi temporariamente retirada das versões PT/EN: os três derivados WebP no repositório falham a validação de assinatura RIFF/WEBP.
-- Os JPG de origem identificados no manifesto (`20220903_104432.jpg`, `20220903_105354.jpg` e `20220702_112022.jpg`) não estão presentes como ficheiros no branch actual; o único fragmento Base64 versionado para este conjunto é incompleto e não permite reconstrução.
-- As fotografias válidas de galpões e pavilhões que já constam do catálogo geral permanecem com as suas legendas próprias. Não são apresentadas como os registos datados do pavilhão de 2022.
-- O cartão SYNVOR permanece não clicável; a homepage PT/EN não deve conter destino para `synvor-industrial.com`.
+- Homepage Astro PT/EN: hero com `projeto-02.jpg`; galeria com terraplanagem, pavilhões com cobertura metálica e alvenaria/elementos estruturais. As versões PT e EN usam as mesmas fotografias, com legendas e textos alternativos localizados.
+- A galeria termina com a identificação `REFERÊNCIAS VISUAIS · ELEMENTOS VISÍVEIS` em português e `VISUAL REFERENCES · VISIBLE ELEMENTS` em inglês.
+- A ficha destacada do pavilhão industrial de 2022 continua retirada: os três derivados WebP no repositório falham a validação de assinatura RIFF/WEBP.
+- Os JPG de origem identificados no manifesto (`20220903_104432.jpg`, `20220903_105354.jpg` e `20220702_112022.jpg`) não estão presentes como ficheiros válidos no branch actual; o fragmento Base64 versionado é incompleto e não permite reconstrução.
+- O cartão SYNVOR permanece não clicável. As páginas iniciais PT/EN não devem incluir qualquer destino externo para `synvor-industrial.com`; o Supply pode continuar a usar recursos de fabricante devidamente identificados na própria página de produto.
+- As imagens `projeto-06.jpeg`, `projeto-07.webp` e `projeto-08.jpg`, que aparentam ser renders/visuais gerados e não registos fotográficos documentados, ficam excluídas da homepage institucional.
 - Não foram geradas, aumentadas por IA, reconstruídas ou retocadas fotografias para contornar a falta dos originais.
 
 ## 7. Incidente de integridade fotográfica — 15 de Dezembro de 2026

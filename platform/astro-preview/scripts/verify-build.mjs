@@ -185,6 +185,7 @@ assert.match(contextualSupplyRfq, /href=["']\/source-ao\/smart-rfq\//,
   "The commercial contact section must retain its contextual multi-item supply RFQ route");
 assert.match(footerHtml ?? "", /footer-source-link/, "SOURCE AO must remain accessible from the footer");
 const englishHomeHtml = readFileSync(join(outDir, "en", "index.html"), "utf8");
+assert.doesNotMatch(englishHomeHtml, /href=["\']https?:\/\/(?:www\.)?synvor-industrial\.com\/?["\']/i, "English homepage must not link the SYNVOR logo to its external website");
 const englishNavHtml = englishHomeHtml.match(/<nav class="main-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
 assert.ok(englishNavHtml, "English primary navigation is missing");
 const expectedEnglishContactLabel = "Request a commercial quotation";
@@ -227,12 +228,13 @@ assert.match(html, /5001578065/, "Company tax number is missing");
 assert.match(html, /24\.094-23/, "Company commercial registration is missing");
 assert.match(html, /Instagram/, "Instagram footer link is missing");
 assert.match(html, /REFERÊNCIAS VISUAIS · ELEMENTOS VISÍVEIS/, "Portuguese homepage project gallery must use evidence-safe visual-reference wording");
+assert.doesNotMatch(html, /href=["\']https?:\/\/(?:www\.)?synvor-industrial\.com\/?["\']/i, "Portuguese homepage must not link the SYNVOR logo to its external website");
 assert.doesNotMatch(html, /OBRA REAL HMATIAS|IMAGENS DE TRABALHOS REAIS/, "Portuguese homepage must not attribute unverified archive photos to HMATIAS work");
 
 for (const activity of ["Construção e remodelação", "Manutenção de instalações", "Aquisição e fornecimento técnico", "Serviços empresariais"]) {
   assert.ok(html.includes(activity), `Activity missing: ${activity}`);
 }
-for (const project of ["Estrutura metálica e alvenaria de apoio", "Movimentação e regularização de terreno", "Chapas de cobertura perfilada", "Pavilhões com cobertura metálica"]) {
+for (const project of ["Estrutura metálica e alvenaria de apoio em execução", "Movimentação e preparação de terreno", "Pavilhões com cobertura metálica", "Paredes de alvenaria e elementos estruturais"]) {
   assert.ok(html.includes(project), `Project missing: ${project}`);
 }
 

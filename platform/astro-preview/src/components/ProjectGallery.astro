@@ -5,26 +5,6 @@ import { company } from "../data/site";
 
 const isEnglish = Astro.url.pathname.startsWith("/en/");
 const catalogueUrl = isEnglish ? "/en/works-catalogue/" : company.worksCatalogueUrl;
-const englishCaptions = [
-  {
-    category: "INFRASTRUCTURE",
-    title: "Earthmoving and site preparation",
-    description: "Earthmoving work and preparation of the intervention area.",
-    alt: "Earthmoving equipment on natural ground"
-  },
-  {
-    category: "ROOFING AND MAINTENANCE",
-    title: "Metal roof intervention",
-    description: "Localised replacement of profiled sheets on an existing roof.",
-    alt: "New profiled sheets beside existing sheets on a roof under intervention"
-  },
-  {
-    category: "CIVIL CONSTRUCTION",
-    title: "Masonry and wall openings",
-    description: "Masonry walls and openings under construction.",
-    alt: "Masonry walls and openings under construction"
-  }
-];
 ---
 
 <section class="portfolio section-pad" id={isEnglish ? "projects" : "projetos"} aria-labelledby="homepage-work-heading">
@@ -36,33 +16,33 @@ const englishCaptions = [
       </h2>
     </div>
     <p>{isEnglish
-      ? "A concise selection of HMATIAS work records across site preparation, roofing and civil construction. Captions identify the work shown."
-      : "Uma selecção de registos de obra nas áreas de preparação de terrenos, coberturas e construção civil. As legendas identificam o trabalho visível."}</p>
+      ? "A concise selection of visual records across site preparation, metal-roofed buildings and civil construction. Captions describe only what is visible."
+      : "Uma selecção de registos visuais nas áreas de preparação de terrenos, pavilhões com cobertura metálica e construção civil. As legendas descrevem apenas os elementos visíveis."}</p>
   </div>
 
   <div class="project-grid">
-    {projects.map((project, index) => (
+    {projects.map((project) => (
       <article class="project-card">
         <figure class="project-photo">
           <Picture
             src={project.image}
-            alt={isEnglish ? englishCaptions[index].alt : project.alt}
+            alt={isEnglish ? project.altEn : project.alt}
             widths={[480, 720, 960]}
             sizes="(max-width: 650px) 100vw, (max-width: 1100px) 50vw, 33vw"
             formats={["avif", "webp"]} fallbackFormat="jpg"
             quality={92} decoding="async" loading="lazy" />
         </figure>
         <div class="project-caption">
-          <span>{isEnglish ? englishCaptions[index].category : project.category}</span>
-          <h3>{isEnglish ? englishCaptions[index].title : project.title}</h3>
-          <p>{isEnglish ? englishCaptions[index].description : project.description}</p>
+          <span>{isEnglish ? project.categoryEn : project.category}</span>
+          <h3>{isEnglish ? project.titleEn : project.title}</h3>
+          <p>{isEnglish ? project.descriptionEn : project.description}</p>
         </div>
       </article>
     ))}
   </div>
 
   <div class="portfolio-note">
-    <span>{isEnglish ? "CONSTRUCTION · MAINTENANCE · PHOTOGRAPHIC RECORD" : "CONSTRUÇÃO · MANUTENÇÃO · REGISTO FOTOGRÁFICO"}</span>
+    <span>{isEnglish ? "VISUAL REFERENCES · VISIBLE ELEMENTS" : "REFERÊNCIAS VISUAIS · ELEMENTOS VISÍVEIS"}</span>
     <span>HMATIAS · ANGOLA</span>
   </div>
   <div class="portfolio-catalogue-link">
@@ -71,9 +51,9 @@ const englishCaptions = [
     </a>
   </div>
   <style>
-    .project-photo { display:grid; place-items:center; aspect-ratio:16/10; margin:0; overflow:hidden; background:var(--hm-light); }
+    .project-photo { display:grid; place-items:center; aspect-ratio:4/3; margin:0; overflow:hidden; background:var(--hm-light); }
     .project-photo :global(picture) { display:block; width:100%; height:100%; }
-    .project-photo :global(img) { display:block; width:100%; height:100%; object-fit:contain; object-position:center; }
+    .project-photo :global(img) { display:block; width:100%; height:100%; object-fit:cover; object-position:center; }
     .portfolio-catalogue-link { display:flex; justify-content:flex-end; margin-top:24px; }
     .portfolio-catalogue-link a { display:inline-flex; align-items:center; gap:18px; padding-bottom:9px; color:var(--hm-blue); border-bottom:1px solid var(--hm-blue); font-size:11px; font-weight:700; }
   </style>
