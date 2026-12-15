@@ -39,6 +39,10 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     expect(constructionWhatsApp.searchParams.get("text")?.toLowerCase()).toContain("localização da obra");
     await expect(page.locator('.main-nav a[href="/#servicos"]')).toHaveCount(1);
     await expect(page.getByRole("link", { name: "Voltar ao topo" })).toHaveAttribute("href", "/#inicio");
+    await page.goto("/en/facilities/");
+    await expect(page.locator(".construction-work-card")).toHaveCount(3);
+    await expect(page.locator(".construction-work-card img")).toHaveCount(2);
+    await expect(page.locator(".facilities-photo-validation")).toContainText("original image will not be published");
   });
 
   test("página de Facilities apresenta serviços e referências visuais", async ({ page }) => {
