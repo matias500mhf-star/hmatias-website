@@ -67,9 +67,9 @@ for (const homepage of homepageRoutes) {
     const serviceSection = page.locator(homepage.language === "en" ? "#services" : "#servicos");
     const workSection = page.locator(homepage.language === "en" ? "#projects" : "#projetos");
     await expect(serviceSection.locator(".service-row")).toHaveCount(4);
-    await expect(workSection.locator(".project-card img")).toHaveCount(6);
-    await expect(workSection).toContainText(homepage.language === "en" ? "Construction in detail" : "Construção em detalhe");
-    await expect(page.locator(".hero-image-wrap img")).toHaveAttribute("alt", /interior/i);
+    await expect(workSection.locator(".project-card img")).toHaveCount(3);
+    await expect(workSection).toContainText(homepage.language === "en" ? "Selected work" : "Trabalhos seleccionados");
+    await expect(page.locator(".hero-image-wrap img")).toHaveAttribute("alt", /structure|estrutura|construction|obra/i);
     await expect(page.locator(".supply-home-points > div")).toHaveCount(4);
     await expect(page.locator(".supply-home-points")).toContainText(homepage.language === "en" ? "Construction materials" : "Materiais de construção");
     await expect(page.locator(".supply-home-points")).toContainText(homepage.language === "en" ? "Pipes and metal profiles" : "Tubos e perfis metálicos");
@@ -82,6 +82,8 @@ for (const homepage of homepageRoutes) {
     await expect(partnerApplication).toHaveAttribute("href", isEnglishRoute(homepage.language) ? "/en/source-ao/partners/" : "/source-ao/parceiros/");
     const partnerExternalLinks = await page.locator(".partner-logo[href]").evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).href));
     expect(partnerExternalLinks.every((url) => !url.includes("comercialhmatiasps.com"))).toBe(true);
+    await expect(page.locator(".partner-logo-synvor img")).toBeVisible();
+    await expect(page.locator('a[href*="synvor-industrial.com"]')).toHaveCount(0);
     // Inspect menu links in a desktop layout even when this test runs in the mobile browser project.
     await page.setViewportSize({ width: 1280, height: 900 });
 
