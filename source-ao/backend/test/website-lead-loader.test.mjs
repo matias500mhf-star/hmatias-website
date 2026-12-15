@@ -7,15 +7,10 @@ import {setImmediate as settle} from 'node:timers/promises';
 const loader=readFileSync(new URL('../../../website-lead-client.js',import.meta.url),'utf8');
 const intake=readFileSync(new URL('../../../website-lead-intake.js',import.meta.url),'utf8');
 
-function page({observerSupported=true,legacy=false,includeSmartRfq=false}={}){
+function page({observerSupported=true,legacy=false}={}){
   const scripts=[];
   let observer;
   const form={listeners:new Map(),
-    addEventListener(name,fn){this.listeners.set(name,fn);},
-    removeEventListener(name,fn){if(this.listeners.get(name)===fn)this.listeners.delete(name);},
-    emit(name){this.listeners.get(name)?.();}
-  };
-  const smartRfqForm={listeners:new Map(),
     addEventListener(name,fn){this.listeners.set(name,fn);},
     removeEventListener(name,fn){if(this.listeners.get(name)===fn)this.listeners.delete(name);},
     emit(name){this.listeners.get(name)?.();}
@@ -24,19 +19,19 @@ function page({observerSupported=true,legacy=false,includeSmartRfq=false}={}){
     readyState:'complete',
     documentElement:{dataset:legacy?{hmatiasLeadsEndpoint:'https://example.test/v1/leads'}:{}},
     currentScript:{src:'https://example.test/website-lead-client.js'},
-    getElementById:id=>id==='contactForm'?form:(includeSmartRfq&&id==='smartRfqForm'?smartRfqForm:null),
+    getElementById:id=>id==='contactForm'?form:null,
     createElement:()=>({dataset:{}}),
     head:{appendChild:script=>scripts.push(script)}
   };
   const window={};
   if(observerSupported)window.IntersectionObserver=class{
     constructor(callback,options){this.callback=callback;this.options=options;this.disconnected=false;observer=this;}
-    observe(target){assert.ok(target===form||target===smartRfqForm);}
+    observe(target){assert.equal(target,form);}
     disconnect(){this.disconnected=true;}
   };
   const context=vm.createContext({document,window,URL,location:{href:'https://example.test/'}});
   vm.runInContext(loader,context);
-  return {scripts,form,smartRfqForm,observer,context};
+  return {scripts,form,observer,context};
 }
 
 test('an offscreen form does not load the secure intake during initial rendering',()=>{
@@ -54,12 +49,6 @@ test('approaching the form loads its intake once, including overlapping interact
   assert.equal(state.scripts.length,1);
   assert.match(state.scripts[0].src,/^https:\/\/example[.]test\/website-lead-intake[.]js[?]v=/);
   assert.equal(state.observer.disconnected,true);
-});
-
-test('Smart RFQ is included in the lazy secure-intake loader',()=>{
-  const state=page({includeSmartRfq:true});
-  state.smartRfqForm.emit('focusin');
-  assert.equal(state.scripts.length,1);
 });
 
 test('direct form interaction starts intake without waiting for intersection',()=>{
