@@ -101,3 +101,8 @@ A ficha do pavilhão só deve regressar depois de os JPG originais serem novamen
 ## 8. Fotografia da 3.ª Nave — ficheiro em quarentena
 
 O ficheiro `images/catalogue/avicultura-nave-03-vista-implantacao.webp` apresenta cabeçalho RIFF/WEBP, mas o descodificador Sharp não o consegue processar; o pipeline Astro também o deixa sem optimização. Os dois fragmentos Base64 versionados reproduzem exactamente o mesmo ficheiro e não fornecem um original alternativo. A fotografia foi retirada das páginas PT/EN do Catálogo de Obras. A ficha textual mantém a data e a fase indicadas no registo original, mas identifica expressamente que a imagem está indisponível. Não foi usada a fotografia de outro pavilhão para preencher esse espaço. O ficheiro e os fragmentos permanecem no repositório, sem serem publicados, até ser recebido um original válido e confirmada a sua associação à intervenção.
+
+
+## 9. Fotografia de acabamento interior — ficheiro em quarentena
+
+O ficheiro `images/catalogue/facilities-interior-stair-finishing.webp` tem 6.907 bytes e não pode ser descodificado pelo visualizador de imagens nem pelo processador Sharp; o Astro avisava que a fotografia seria servida sem optimização. Não foi encontrado um original alternativo com proveniência confirmada no branch actual. A imagem foi retirada das páginas Facilities PT/EN. O cartão de circulação e acabamento interior permanece em texto, com indicação de validação fotográfica pendente. Não foi substituído por outra fotografia de interior que documente um trabalho diferente.
