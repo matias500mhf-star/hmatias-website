@@ -89,7 +89,10 @@ const englishCaptions = [
     </a>
   </div>
   <style>
-    .project-photo :global(img) { display:block; width:100%; height:100%; object-fit:contain; object-position:center; }\n    .portfolio-catalogue-link { display:flex; justify-content:flex-end; margin-top:24px; }
+    .project-photo { display:grid; place-items:center; aspect-ratio:16/10; margin:0; overflow:hidden; background:var(--hm-light); }
+    .project-photo :global(picture) { display:block; width:100%; height:100%; }
+    .project-photo :global(img) { display:block; width:100%; height:100%; object-fit:contain; object-position:center; }
+    .portfolio-catalogue-link { display:flex; justify-content:flex-end; margin-top:24px; }
     .portfolio-catalogue-link a { display:inline-flex; align-items:center; gap:18px; padding-bottom:9px; color:var(--hm-blue); border-bottom:1px solid var(--hm-blue); font-size:11px; font-weight:700; }
   </style>
 </section>
