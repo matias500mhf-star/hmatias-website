@@ -36,8 +36,6 @@
       email:'email',service:'service_type',details:'notes',location:'location',
       date:'preferred_date',channel:'meeting_mode',window:'time_window'},
     {id:'cleanQuoteForm',kind:'clean',name:'name',phone:'phone',location:'location'},
-    {id:'smartRfqForm',kind:'rfq',name:'requester_name',company:'company',phone:'phone',
-      email:'email',service:'service',location:'location'},
   ];
   const text=(pt,english)=>en?english:pt;
   // Campaign information is read only when the visitor submits a lead form.
@@ -59,28 +57,9 @@
     return {source:code('utm_source',60),medium:code('utm_medium',60),
       campaign:code('utm_campaign',80),landing_path,referrer_host};
   }
-  function detail(config,fd,form){
+  function detail(config,fd){
     const get=key=>String(fd.get(key)||'').trim();
     const baseDetails=get(config.details);
-    if(config.kind==='rfq'){
-      const lines=[];
-      let lastGroup='';
-      for(const field of form.querySelectorAll('input,select,textarea')){
-        if(field.disabled||field.type==='hidden'||['submit','button','reset'].includes(field.type)||
-          ['website_url','privacy_consent','website_lead_consent'].includes(field.name)||
-          field.closest('[hidden]')||field.type==='checkbox'&&!field.checked)continue;
-        let value='';
-        if(field.tagName==='SELECT')value=field.selectedOptions?.[0]?.textContent?.trim()||'';
-        else if(field.type==='checkbox')value=text('Sim','Yes');
-        else value=String(field.value||'').trim();
-        if(!value)continue;
-        const group=field.closest('fieldset')?.querySelector('legend')?.textContent?.trim()||'';
-        if(group&&group!==lastGroup){lines.push('',group.toUpperCase());lastGroup=group;}
-        const label=field.labels?.[0]?.textContent?.replace(/\\s*\\*\\s*$/,'').trim()||field.name||text('Campo','Field');
-        lines.push(label+': '+value);
-      }
-      return lines.join('\\n').trim().slice(0,2400);
-    }
     if(config.kind==='contact'&&get('supply_item')){
       const alternative=get('supply_alternative');
       const alternativeLabel=alternative==='yes'?text('Sim','Yes'):
@@ -225,7 +204,7 @@
         email:get(config.email),service:config.kind==='clean'?'HMATIAS Clean':
           get(config.service)||text('Contacto comercial','Business enquiry'),
         location:get(config.location),
-        details:detail(config,fd,form)
+        details:detail(config,fd)
       };
       if(config.kind==='appointment')payload.preferred_date=get(config.date);
       submit.disabled=true;
@@ -250,7 +229,7 @@
         nonce=crypto.randomUUID();
         // Consent-gated GA4 tracking receives no contact details or lead references.
         const leadTypes={contact:'general_quote',business:'business_services_request',
-          appointment:'appointment_request',clean:'clean_quote_request',rfq:'smart_rfq_request'};
+          appointment:'appointment_request',clean:'clean_quote_request'};
         window.hmatiasAnalytics?.confirmLead?.(leadTypes[config.kind]||'general_quote','website');
       }catch{
         status.textContent=text(
