@@ -528,7 +528,7 @@ assert.ok(existsSync(poultryProjectEnPath), "English works catalogue must be gen
 const poultryProjectEnHtml = readFileSync(poultryProjectEnPath, "utf8");
 assert.match(poultryProjectEnHtml, /Construction of the 3rd Poultry House/, "Poultry project English title is missing");
 assert.match(poultryProjectEnHtml, /10 September 2024/, "Poultry project English date is missing");
-assert.match(poultryProjectEnHtml, /does not show the completed poultry house/i, "Poultry project English copy must not claim completion");
+assert.match(poultryProjectEnHtml, /does not present the poultry house as completed/i, "Poultry project English copy must not claim completion");
 assert.match(poultryProjectEnHtml, /photograph has been temporarily withheld/i, "Undecodable poultry project image must be withheld in English");
 assert.match(poultryProjectEnHtml, /cannot be decoded reliably/i, "English poultry image integrity reason must be stated");
 assert.doesNotMatch(poultryProjectEnHtml.split('id="third-poultry-house"')[1]?.split("</section>")[0] ?? "", /<img\b/i, "Undecodable poultry project photo must not be emitted in English");
