@@ -1,60 +1,57 @@
 import type { ImageMetadata } from "astro";
-import galpao from "../../../../images/catalogue/galpao-estrutura-metalica.webp";
-import terraplanagem from "../../../../images/catalogue/terraplanagem-preparacao-terreno.webp";
-import cobertura from "../../../../images/catalogue/cobertura-metalica-substituicao.webp";
-import pavilhoes from "../../../../images/catalogue/pavilhoes-rurais-concluidos.webp";
-import masonry from "../../../../images/catalogue/alvenaria-elementos-estruturais.webp";
-import waterTank from "../../../../images/catalogue/reservatorio-compartimentado-betao.webp";
+import earthworks from "../../../../images/catalogue/terraplanagem-preparacao-terreno.webp";
+import ruralPavilions from "../../../../images/catalogue/pavilhoes-rurais-concluidos.webp";
+import embeddedInstallations from "../../../../images/catalogue/instalacoes-embutidas-construcao.webp";
 
 export interface Project {
   category: string;
+  categoryEn: string;
   title: string;
+  titleEn: string;
   description: string;
+  descriptionEn: string;
   image: ImageMetadata;
   alt: string;
+  altEn: string;
 }
 
+/**
+ * Homepage selection reviewed against the original repository images:
+ * earthworks, metal-roofed buildings and masonry/structural elements.
+ * Captions describe visible content only and do not add unverified project data.
+ */
 export const projects: Project[] = [
   {
-    category: "Estruturas metálicas",
-    title: "Estrutura metálica e alvenaria de apoio",
-    description: "Estrutura metálica, cobertura em chapa e alvenaria de apoio em fase de execução.",
-    image: galpao,
-    alt: "Estrutura metálica com cobertura em chapa e alvenaria de apoio"
-  },
-  {
     category: "Infraestrutura",
-    title: "Movimentação e regularização de terreno",
-    description: "Equipamento de movimentação de terras sobre terreno natural, com material escavado e superfície regularizada visíveis.",
-    image: terraplanagem,
-    alt: "Equipamento de movimentação de terras num terreno natural"
+    categoryEn: "INFRASTRUCTURE",
+    title: "Movimentação e preparação de terreno",
+    titleEn: "Earthmoving and site preparation",
+    description: "Equipamento de movimentação de terras numa área de terreno natural.",
+    descriptionEn: "Earthmoving equipment working on a natural-ground site.",
+    image: earthworks,
+    alt: "Equipamento de movimentação de terras numa área de terreno natural",
+    altEn: "Earthmoving equipment on a natural-ground worksite"
   },
   {
-    category: "Facilities · Manutenção",
-    title: "Chapas de cobertura perfilada",
-    description: "Chapas perfiladas novas junto a chapas existentes numa cobertura em intervenção.",
-    image: cobertura,
-    alt: "Chapas perfiladas novas junto a chapas existentes numa cobertura em intervenção"
-  },
-  {
-    category: "Construção rural",
+    category: "Construção industrial e rural",
+    categoryEn: "INDUSTRIAL AND RURAL BUILDINGS",
     title: "Pavilhões com cobertura metálica",
+    titleEn: "Buildings with metal roofing",
     description: "Dois pavilhões alongados com cobertura metálica e laterais parcialmente abertas.",
-    image: pavilhoes,
-    alt: "Dois pavilhões alongados com cobertura metálica e laterais parcialmente abertas"
+    descriptionEn: "Two long buildings with metal roofing and partially open sides.",
+    image: ruralPavilions,
+    alt: "Dois pavilhões alongados com cobertura metálica e laterais parcialmente abertas",
+    altEn: "Two long buildings with metal roofing and partially open sides"
   },
   {
-    category: "Alvenaria e estrutura",
-    title: "Paredes, vãos e elementos estruturais",
-    description: "Paredes de alvenaria com vãos e elementos de betão visíveis numa fase de execução.",
-    image: masonry,
-    alt: "Parede de alvenaria com vãos e elementos estruturais de betão"
-  },
-  {
-    category: "Estruturas de betão",
-    title: "Reservatório compartimentado",
-    description: "Estrutura compartimentada em betão, apresentada durante a fase de construção.",
-    image: waterTank,
-    alt: "Estrutura compartimentada em betão com divisórias internas"
+    category: "Construção civil",
+    categoryEn: "CIVIL CONSTRUCTION",
+    title: "Instalações embutidas e alvenaria em execução",
+    titleEn: "Embedded installations and masonry in progress",
+    description: "Interior com paredes de bloco, vãos e condutas de instalações embutidas visíveis.",
+    descriptionEn: "An interior with block walls, openings and visible embedded service conduits.",
+    image: embeddedInstallations,
+    alt: "Interior em construção com paredes de bloco, vãos e condutas de instalações embutidas",
+    altEn: "Interior under construction with block walls, openings and embedded service conduits"
   }
 ];
