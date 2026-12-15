@@ -40,3 +40,35 @@ These assets are not deleted from the repository because they may be referenced 
 - No AI upscaling or generative retouching was applied.
 - Captions and alt text describe only visible content.
 - Where a source image is not visibly verifiable or has unconfirmed provenance, it is withheld from the public portfolio rather than presented as a real project.
+
+
+## New HMATIAS originals received — 15 December 2026
+
+The following original photographs were supplied for review in this cycle. They are **selection candidates**, not yet copied into the repository or promoted to the public gallery. The treatment package prepared separately applies only exposure, contrast, colour and light sharpening; it does not create or remove scene content.
+
+| Original file | Recommended use | Editorial assessment |
+|---|---|---|
+| `20220903_104432.jpg` | Homepage candidate, subject to authorisation | Strong wide view of the industrial building and active site. Keep the building as the visual focus; describe it as a construction-stage record, not a completed project. |
+| `20220903_105354.jpg` | Catalogue — metal structure | Useful technical view of the covered structure, supports and temporary access/scaffolding. |
+| `20220811_101050.jpg` | Catalogue — internal floor works | Shows the interior work area and floor preparation under the metal roof. Do not describe the floor as completed. |
+| `20220702_112022.jpg` | Catalogue — foundations | Shows workers and formwork at a foundation element. Do not infer dimensions or structural design. |
+| `20240926_133047.jpg` | Catalogue archive / materials context | Portrait view of a red-clad industrial building behind aggregate piles. Not a homepage lead image; does not prove ownership, stock or supply. |
+| `20220813_100517.jpg` | Archive only | The vehicle and foreground distractions dominate; weaker as an institutional portfolio image. |
+
+## Gemini-assisted images — exclusion from project evidence
+
+The new `Gemini_Generated_Image_*` files include composite “before / after” panels and individual scene reconstructions. Several “after” panels depict finishes or site conditions that are not established by the corresponding original photographs (including office fit-out, floor completion, roof appearance, exterior ground treatment and landscaping). They may be retained as internal experimentation or layout references, but **must not be published as photographic proof, project completion evidence or authentic before/after records**.
+
+In particular:
+- Do not use the generated “after” halves as completed-work claims.
+- Do not use the catalogue-page composites as finished catalogue pages; their text, phase descriptions and completion claims require editorial verification.
+- Do not use the generated grass/landscaping or altered red-cladding scenes as actual HMATIAS project photographs.
+- When a genuine before/after pair is available, use the two original photographs, captured at the relevant stages, with matched angles where possible and a clear date or phase label.
+
+## Current integration status
+
+- Responsive delivery has been improved for existing PT/EN featured catalogue images. Luanda case-study images now request up to 1120 px rather than stopping at 480 px; the poultry-house image no longer has a 360 px source cap.
+- Catalogue cards use consistent 4:3 image frames with `object-fit: contain`, so the full photograph remains visible rather than being cropped to fill a tile.
+- Homepage portfolio images request up to 1800 px at quality 94, with a common 16:10 presentation frame and no crop.
+- The five new original photographs listed above remain pending asset ingestion into the Git branch. They are not yet live on the homepage or catalogue.
+- All new photos still require confirmation of project association, publication rights and any visible personal/client identifiers before public release.
