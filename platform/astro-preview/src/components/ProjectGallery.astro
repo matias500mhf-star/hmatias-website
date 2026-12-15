@@ -47,7 +47,7 @@ const englishCaptions = [
           <Picture
             src={project.image}
             alt={isEnglish ? englishCaptions[index].alt : project.alt}
-            widths={[480, 720, 960, 1280, 1600]}
+            widths={[480, 720, 960]}
             sizes="(max-width: 650px) 100vw, (max-width: 1100px) 50vw, 33vw"
             formats={["avif", "webp"]} fallbackFormat="jpg"
             quality={92} decoding="async" loading="lazy" />
