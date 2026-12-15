@@ -726,7 +726,7 @@ const worksCatalogueHeadingText = worksCatalogueHeading.replace(/<[^>]*>/g, " ")
 assert.match(worksCatalogueHeadingText, /Catálogo de obras e trabalhos documentados\./, "Works catalogue heading must retain the reviewed Portuguese wording");
 const worksCatalogueEmphasis = worksCatalogueHeading.match(/<em\b[^>]*>([\s\S]*?)<\/em>/)?.[1] ?? "";
 const worksCatalogueEmphasisText = worksCatalogueEmphasis.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
-assert.equal(worksCatalogueEmphasisText, "documentados.", "Works catalogue heading emphasis must preserve the reviewed Portuguese wording");
+assert.equal(worksCatalogueEmphasisText, "e trabalhos documentados.", "Works catalogue heading emphasis must preserve the reviewed Portuguese wording");
 assert.match(worksCatalogueHtml, /Fornecimento e mobilização/, "Catalogue must include supply references in its scope");
 assert.match(worksCatalogueHtml, /associação de uma imagem a uma obra, cliente ou localização só é publicada quando confirmada e autorizada/i, "Catalogue must preserve image association and disclosure controls");
 assert.match(worksCatalogueHtml, /auto de medição ou certificado técnico/, "Catalogue disclaimer must distinguish photos from technical records");
