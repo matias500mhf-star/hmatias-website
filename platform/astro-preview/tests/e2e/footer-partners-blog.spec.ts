@@ -68,6 +68,13 @@ for (const homepage of homepageRoutes) {
     const workSection = page.locator(homepage.language === "en" ? "#projects" : "#projetos");
     await expect(serviceSection.locator(".service-row")).toHaveCount(4);
     await expect(workSection.locator(".project-card img")).toHaveCount(6);
+    const workImageSources = await workSection.locator(".project-card img").evaluateAll((images) =>
+      images.map((image) => image.getAttribute("src") || "")
+    );
+    for (const expectedPhoto of ["projeto-2", "terraplanagem-preparacao-terreno", "cobertura-metalica-substituicao", "projeto-3", "projeto-01", "caixilharia-vidro-fumado"]) {
+      expect(workImageSources.some((source) => source.includes(expectedPhoto)), expectedPhoto).toBe(true);
+    }
+    expect(workImageSources.some((source) => /projeto-06|projeto-07|projeto-08|reservatorio-compartimentado/i.test(source))).toBe(false);
     await expect(workSection).toContainText(homepage.language === "en" ? "Construction in detail" : "Construção em detalhe");
     await expect(page.locator(".hero-image-wrap img")).toHaveAttribute("alt", /construction|obra/i);
     await expect(page.locator(".supply-home-points > div")).toHaveCount(4);
