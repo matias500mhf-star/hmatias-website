@@ -14,8 +14,8 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.getByText("geral@comercialhmatiasps.com").first()).toBeAttached();
     await expect(page.locator("#servicos .service-row")).toHaveCount(4);
     await expect(page.locator("#projetos")).toContainText("Trabalhos seleccionados");
-    await expect(page.locator("#projetos")).toContainText("REFERÊNCIAS VISUAIS");
-    await expect(page.locator("#projetos")).toContainText("As legendas descrevem o que é visível.");
+    await expect(page.locator("#projetos")).toContainText("TRABALHOS SELECCIONADOS");
+    await expect(page.locator("#projetos")).toContainText("As legendas identificam o trabalho visível.");
     await expect(page.locator("#projetos")).not.toContainText("Luanda, Angola");
     await expect(page.locator("#projetos .project-card img")).toHaveCount(3);
     await expect(page.locator(".hero-image-wrap img")).toHaveAttribute("alt", /obra|construção/i);
