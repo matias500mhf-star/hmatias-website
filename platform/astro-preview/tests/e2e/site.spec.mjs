@@ -13,11 +13,14 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.getByRole("link", { name: /Contactar a equipa/ })).toBeVisible();
     await expect(page.getByText("geral@comercialhmatiasps.com").first()).toBeAttached();
     await expect(page.locator("#servicos .service-row")).toHaveCount(4);
-    await expect(page.locator("#projetos")).toContainText("Construção em detalhe");
-    await expect(page.locator("#projetos")).toContainText("ARQUIVO VISUAL · ELEMENTOS VISÍVEIS");
+    await expect(page.locator("#projetos")).toContainText("Trabalhos seleccionados");
+    await expect(page.locator("#projetos")).toContainText("REFERÊNCIAS VISUAIS · ELEMENTOS VISÍVEIS");
     await expect(page.locator("#projetos")).not.toContainText("Luanda, Angola");
-    await expect(page.locator("#projetos .project-card img")).toHaveCount(6);
-    await expect(page.locator(".hero-image-wrap img")).toHaveAttribute("alt", /interior/i);
+    await expect(page.locator("#projetos .project-card img")).toHaveCount(3);
+    await expect(page.locator("#projetos")).toContainText("Instalações embutidas e alvenaria em execução");
+    await expect(page.locator(".partner-logo-synvor img")).toBeVisible();
+    await expect(page.locator('a[href*="synvor-industrial.com"]')).toHaveCount(0);
+    await expect(page.locator(".hero-image-wrap img")).toHaveAttribute("alt", /obra|construção/i);
     await expect(page.locator(".supply-home-points > div")).toHaveCount(4);
     await expect(page.locator(".intro, .statement")).toHaveCount(0);
   });
