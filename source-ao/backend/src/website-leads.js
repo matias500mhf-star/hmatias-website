@@ -1,15 +1,31 @@
 import {encryptPrivateText,decryptPrivateText,sha256Hex,isAdmin} from './sourcing.js';
 
 const ALLOWED_ORIGINS=new Set(['https://comercialhmatiasps.com','https://www.comercialhmatiasps.com']);
+const STAGING_PREVIEW_ORIGIN='https://pr-327.hmatias-pr316-preview.pages.dev';
+const STAGING_API_HOST='source-ao-api-staging.matias500-mhf.workers.dev';
 const KINDS=new Set(['contact','business','appointment','clean','rfq']);
 const STATUSES=new Set(['received','triage','responded','closed']);
 const iso=()=>new Date().toISOString();
+
+// The temporary PR form origin is accepted only by the isolated staging Worker.
+// Production keeps the two institutional origins and never trusts Origin alone.
+function isStagingWorker(request){
+  try{return new URL(request.url).hostname.toLowerCase()===STAGING_API_HOST;}
+  catch{return false;}
+}
+function allowedPublicOrigin(request){
+  const origin=request.headers.get('origin')||'';
+  return isStagingWorker(request)
+    ? origin===STAGING_PREVIEW_ORIGIN
+    : ALLOWED_ORIGINS.has(origin);
+}
 function headers(request){
   const origin=request.headers.get('origin')||'';
+  const allowed=allowedPublicOrigin(request);
   return {
     'content-type':'application/json; charset=utf-8','cache-control':'no-store',
     'vary':'Origin','x-content-type-options':'nosniff',
-    ...(ALLOWED_ORIGINS.has(origin)?{
+    ...(allowed?{
       'access-control-allow-origin':origin,
       'access-control-allow-methods':'GET,POST,OPTIONS',
       'access-control-allow-headers':'authorization,content-type'
@@ -80,11 +96,8 @@ export function websiteLeadConfig(request,env){
     ...(active?{turnstileSiteKey:env.WEBSITE_LEADS_TURNSTILE_SITE_KEY}:{})});
 }
 export function websiteLeadCors(request){
-  if(!ALLOWED_ORIGINS.has(request.headers.get('origin')||''))return fail(request,403,'origin_not_allowed');
+  if(!allowedPublicOrigin(request))return fail(request,403,'origin_not_allowed');
   return new Response(null,{status:204,headers:headers(request)});
-}
-function allowedPublicOrigin(request){
-  return ALLOWED_ORIGINS.has(request.headers.get('origin')||'');
 }
 function enabled(env){
   return env.WEBSITE_LEAD_INTAKE_ENABLED==='true'&&Boolean(
@@ -110,8 +123,10 @@ export async function verifyWebsiteLeadChallenge(request,env,raw,{fetchFn=fetch}
     });
     if(!response.ok)return false;
     const confirmation=await response.json();
-    return confirmation?.success===true&&
-      ['comercialhmatiasps.com','www.comercialhmatiasps.com'].includes(confirmation.hostname);
+    const expectedHosts=isStagingWorker(request)
+      ? [new URL(STAGING_PREVIEW_ORIGIN).hostname]
+      : ['comercialhmatiasps.com','www.comercialhmatiasps.com'];
+    return confirmation?.success===true&&expectedHosts.includes(confirmation.hostname);
   }catch{return false;}
 }
 
