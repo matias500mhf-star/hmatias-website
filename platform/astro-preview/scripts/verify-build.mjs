@@ -186,13 +186,16 @@ assert.match(html, /Acessibilidade/, "Accessibility footer link is missing");
 assert.match(html, /5001578065/, "Company tax number is missing");
 assert.match(html, /24\.094-23/, "Company commercial registration is missing");
 assert.match(html, /Instagram/, "Instagram footer link is missing");
-assert.match(html, /ARQUIVO VISUAL · ELEMENTOS VISÍVEIS/, "Portuguese homepage project gallery must use evidence-safe visual-reference wording");
+assert.match(html, /REFERÊNCIAS VISUAIS · ELEMENTOS VISÍVEIS/, "Portuguese homepage project gallery must use evidence-safe visual-reference wording");
+assert.doesNotMatch(html, /href=["\']https?:\/\/(?:www\.)?synvor-industrial\.com\/?["\']/i, "Portuguese homepage must not link the SYNVOR logo externally");
+assert.equal((html.match(/class="project-card"/g) || []).length, 3, "Portuguese homepage must render three selected project cards");
+assert.match(html, /Estrutura metálica e alvenaria de apoio em execução numa obra/, "Portuguese homepage hero must use the reviewed metal-structure photograph");
 assert.doesNotMatch(html, /OBRA REAL HMATIAS|IMAGENS DE TRABALHOS REAIS/, "Portuguese homepage must not attribute unverified archive photos to HMATIAS work");
 
 for (const activity of ["Construção e remodelação", "Facilities e manutenção", "Fornecimento e procurement", "Serviços empresariais"]) {
   assert.ok(html.includes(activity), `Activity missing: ${activity}`);
 }
-for (const project of ["Estrutura metálica e alvenaria de apoio", "Movimentação e regularização de terreno", "Chapas de cobertura perfilada", "Pavilhões com cobertura metálica"]) {
+for (const project of ["Movimentação e preparação de terreno", "Pavilhões com cobertura metálica", "Instalações embutidas e alvenaria em execução"]) {
   assert.ok(html.includes(project), `Project missing: ${project}`);
 }
 
@@ -668,7 +671,10 @@ assert.ok(portugueseArticle.includes('class="language-switch" href="/en/blog/how
 assert.ok(englishBlogArticle.includes('class="language-switch" href="/blog/como-preparar-um-pedido-de-cotacao/"'), "English article must switch to its Portuguese counterpart");
 
 const englishHomepagePortfolio = englishHomepage.match(/<section class="portfolio section-pad"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
-assert.match(englishHomepagePortfolio, /VISUAL ARCHIVE · VISIBLE ELEMENTS/, "English homepage gallery must use evidence-safe visual-reference wording");
+assert.match(englishHomepagePortfolio, /VISUAL REFERENCES · VISIBLE ELEMENTS/, "English homepage gallery must use evidence-safe visual-reference wording");
+assert.doesNotMatch(englishHomepage, /href=["\']https?:\/\/(?:www\.)?synvor-industrial\.com\/?["\']/i, "English homepage must not link the SYNVOR logo externally");
+assert.equal((englishHomepagePortfolio.match(/class="project-card"/g) || []).length, 3, "English homepage must render three selected project cards");
+assert.match(englishHomepage, /Metal structure and supporting masonry under construction/, "English homepage hero must use the reviewed metal-structure photograph");
 assert.doesNotMatch(englishHomepage, /REAL WORK RECORDS|HMATIAS PROJECT RECORD|Completed rural pavilions/, "English homepage must not attribute unverified archive photos to HMATIAS work");
 const englishConstruction = readFileSync(join(outDir, "en", "construction", "index.html"), "utf8");
 assert.match(englishConstruction, /anexo-coberto-estrutura-metalica/i, "English construction hero must use its distinct construction-archive photograph");
