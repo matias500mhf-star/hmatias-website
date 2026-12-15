@@ -72,3 +72,56 @@ In particular:
 - Homepage portfolio images request up to 1800 px at quality 94, with a common 16:10 presentation frame and no crop.
 - The five new original photographs listed above remain pending asset ingestion into the Git branch. They are not yet live on the homepage or catalogue.
 - All new photos still require confirmation of project association, publication rights and any visible personal/client identifiers before public release.
+
+
+## Gemini proposal review — 15 December 2026
+
+### Visual evidence review
+
+The following Gemini-generated JPEGs were supplied for consideration:
+
+- `Gemini_Generated_Image_kqnlunkqnlunkqnl (6).jpeg`
+- `Gemini_Generated_Image_kqnlunkqnlunkqnl (5).jpeg`
+- `Gemini_Generated_Image_qmznelqmznelqmzn.jpeg`
+
+They are not approved as photographic evidence. The square red-cladding view and the steel-frame view have altered/composed viewpoints when compared with the supplied originals. The interior concrete-pour image depicts a substantially more advanced floor state than the original `20220811_101050.jpg`, which shows a prepared earth floor and concrete trucks in the background, not the concrete surface shown in the generated version. The generated pour must not be represented as a real completed or in-progress HMATIAS operation without its matching original photograph.
+
+### Original records relevant to this review
+
+- `20220702_112022.jpg`: visible foundation formwork/reinforcement work with workers on site.
+- `20220811_101050.jpg`: interior of a covered structure with earth floor, marked work lanes and concrete trucks in the background; does not evidence a completed concrete slab or a pour.
+- `20220903_104432.jpg`: wide exterior view of a covered pavilion, supporting masonry, block stacks and site activity.
+- `20220903_105354.jpg`: interior/front view of metal roof structure, supporting masonry and temporary access/scaffolding.
+- `20240926_133047.jpg`: portrait exterior photograph of a red-clad building with aggregate piles in the foreground. Keep as an independent catalogue candidate until the project relationship with the 2022 records is confirmed.
+
+The date-like original filenames suggest separate photographic dates in 2022 and 2024. They do not, by themselves, prove that all photographs belong to one contract or one project. Do not merge the 2024 exterior image into the 2022 case study without confirmation.
+
+### Gemini code and data review
+
+The supplied files `gemini-code-1797300401510.txt` and `gemini-code-1797300377424.txt` are useful as layout references, but should not be copied verbatim into the Astro application.
+
+- The catalogue-index component is truncated at its empty-results message; no completed client-side filtering implementation is present.
+- The detail template uses `getStaticPaths()`, but the supplied set does not include a completed route path or a site-level layout/SEO wrapper.
+- The proposed links use `/obras/{slug}`; these routes are not present in the current PR branch.
+- The JSON image paths under `/images/obras/` are not present in the current repository tree.
+- The two supplied JSON files are identical copies.
+- The CTA query string uses `servico`; the current contact form reads `service` and supports the preset `service=construction&request=project`.
+- The utility classes are broadly compatible with the project's Tailwind 4 setup, but the current site uses shared HMATIAS design tokens and Astro image components; the page should be adapted to these existing conventions.
+
+### Claims requiring project documentation before publication
+
+The JSON draft states year 2026 and current execution status, whereas the visible date-like original filenames point to records from 2022 and 2024. It also claims topographic control, exact pillar alignment, rigid levelling guides, uniform slab thickness, high concrete strength, continuous supply and avoidance of cold joints. These are not independently established by the supplied photographs.
+
+The page must not publish those technical claims as facts until supported by drawings, method statements, inspection records, delivery tickets, concrete specifications, measurement records or confirmation from the project manager. Likewise, area, dimensions, municipality, client/sector and current completion status must remain unpublished or explicitly marked for confirmation until verified.
+
+### Recommended public wording pending confirmation
+
+**Suggested neutral title:** `Pavilhão com estrutura metálica e trabalhos de construção`
+
+**Suggested summary:** `Registo fotográfico de fases de construção de um pavilhão, incluindo trabalhos de fundação/cofragem, estrutura e cobertura metálica, alvenaria de apoio e preparação da área interior.`
+
+Use the original photographs only. Keep the concrete-pour image, red-cladding reinterpretation and generated steel-frame reinterpretation out of the public project gallery. The project can be promoted to a full case study after its project association, period, location, scope, area, status and technical records have been confirmed.
+
+### Implementation decision
+
+The Gemini prototype is retained as a reference, not imported into runtime. The current PR's Astro page structure, shared contact form, SEO handling and responsive `Picture` components remain the source of truth. Any project case-study route should reuse these components, validate its slug at build time, use real files already committed to the repository and add E2E checks for all PT/EN links, image loading, metadata, category filters and CTA preselection.
