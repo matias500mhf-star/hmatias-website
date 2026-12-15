@@ -176,6 +176,15 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.locator("#fornecimentos .works-catalogue-card")).toHaveCount(3);
     await expect(privateWork.locator('img[src*="images.unsplash.com"]')).toHaveCount(0);
 
+    const pavilion = page.locator("#pavilhao-industrial");
+    await expect(pavilion.getByRole("heading", { level: 2 })).toContainText("Pavilhão industrial");
+    await expect(pavilion.locator("img")).toHaveCount(3);
+    const pavilionAlts = await pavilion.locator("img").evaluateAll(images => images.map(image => image.alt));
+    expect(pavilionAlts.join(" ").toLowerCase()).toContain("cofragem");
+    expect(pavilionAlts.join(" ").toLowerCase()).toContain("estrutura metálica");
+    expect(pavilionAlts.join(" ").toLowerCase()).toContain("vista exterior");
+    await expect(pavilion.locator('img[src*="images.unsplash.com"]')).toHaveCount(0);
+
     await page.goto("/en/works-catalogue/");
     const englishWork = page.locator("#private-project-luanda");
     await expect(englishWork.getByRole("heading", { level: 2 })).toContainText("Foundations and masonry");
@@ -189,6 +198,15 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.locator("#works .works-catalogue-card")).toHaveCount(9);
     await expect(page.locator("#supply-records .works-catalogue-card")).toHaveCount(3);
     await expect(englishWork.locator('img[src*="images.unsplash.com"]')).toHaveCount(0);
+
+    const industrialPavilion = page.locator("#industrial-pavilion");
+    await expect(industrialPavilion.getByRole("heading", { level: 2 })).toContainText("Industrial pavilion");
+    await expect(industrialPavilion.locator("img")).toHaveCount(3);
+    const pavilionEnglishAlts = await industrialPavilion.locator("img").evaluateAll(images => images.map(image => image.alt));
+    expect(pavilionEnglishAlts.join(" ").toLowerCase()).toContain("foundation");
+    expect(pavilionEnglishAlts.join(" ").toLowerCase()).toContain("steel roof structure");
+    expect(pavilionEnglishAlts.join(" ").toLowerCase()).toContain("exterior view");
+    await expect(industrialPavilion.locator('img[src*="images.unsplash.com"]')).toHaveCount(0);
 
     await page.goto("/construcao/");
     await expect(page.getByRole("link", { name: /registo fotográfico de fundações e alvenaria em Luanda/i }))
