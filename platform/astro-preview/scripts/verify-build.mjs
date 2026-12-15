@@ -736,17 +736,14 @@ assert.ok(poultryProjectPt, "Third poultry house project entry must be present i
 assert.ok(poultryProjectPt.includes("Construção da 3.ª Nave"), "Poultry project Portuguese title is missing");
 assert.match(poultryProjectPt, /10 de setembro de 2024/i, "Poultry project Portuguese date is missing");
 assert.match(poultryProjectPt, /não representa a conclusão da nave/i, "Poultry project must not claim completion");
-const poultryAssetMatch = poultryProjectPt.match(/<img\b[^>]*\bsrc="\/_astro\/([^"\s]+\.webp)"[^>]*>/);
-assert.ok(poultryAssetMatch, "Optimized WebP poultry project image must be referenced from the Portuguese entry");
-const poultryProjectImage = join(outDir, "_astro", poultryAssetMatch[1]);
-assert.ok(existsSync(poultryProjectImage), "Optimized poultry project WebP must be emitted in Astro's asset directory");
-const poultryImageBytes = readFileSync(poultryProjectImage);
-assert.deepEqual([...poultryImageBytes.subarray(0, 3)], [0x52, 0x49, 0x46], "Poultry project image must have a valid RIFF container");
-assert.equal(poultryImageBytes.subarray(8, 12).toString("ascii"), "WEBP", "Poultry project image must contain a valid WebP signature");
+assert.match(poultryProjectPt, /fotografia associada foi retirada temporariamente/i, "Undecodable poultry project image must be explicitly withheld");
+assert.match(poultryProjectPt, /não pode ser descodificado de forma fiável/i, "Poultry image integrity reason must be stated");
+assert.doesNotMatch(poultryProjectPt, /<img\b/i, "Undecodable poultry project photo must not be emitted");
+assert.doesNotMatch(poultryProjectPt, /avicultura-nave-03-vista-implantacao/i, "Undecodable poultry source must not be referenced in public HTML");
 assert.equal((worksCatalogueHtml.match(/<article class="works-catalogue-card"/g) || []).length, 12, "The complete 12-record catalogue must be present");
 const catalogueImgCount = (worksCatalogueHtml.match(/<img\b/g) || []).length;
 const catalogueImgWithAltCount = (worksCatalogueHtml.match(/<img\b[^>]*\balt=/g) || []).length;
-assert.equal(catalogueImgCount, 17, "Verified catalogue photographs and shared visual marks must render without the excluded pavilion derivatives");
+assert.equal(catalogueImgCount, 16, "Verified catalogue photographs and shared visual marks must render without excluded or undecodable source images");
 assert.equal(catalogueImgWithAltCount, catalogueImgCount, "Every catalogue image must have alt text");
 
 const poultryProjectEnPath = join(outDir, "en", "works-catalogue", "index.html");
@@ -755,6 +752,9 @@ const poultryProjectEnHtml = readFileSync(poultryProjectEnPath, "utf8");
 assert.match(poultryProjectEnHtml, /Construction of the 3rd Poultry House/, "Poultry project English title is missing");
 assert.match(poultryProjectEnHtml, /10 September 2024/, "Poultry project English date is missing");
 assert.match(poultryProjectEnHtml, /does not show the completed poultry house/i, "Poultry project English copy must not claim completion");
+assert.match(poultryProjectEnHtml, /photograph has been temporarily withheld/i, "Undecodable poultry project image must be withheld in English");
+assert.match(poultryProjectEnHtml, /cannot be decoded reliably/i, "English poultry image integrity reason must be stated");
+assert.doesNotMatch(poultryProjectEnHtml.split('id="third-poultry-house"')[1]?.split("</section>")[0] ?? "", /<img\\b/i, "Undecodable poultry project photo must not be emitted in English");
 
 const assetDir = join(outDir, "_astro");
 assert.ok(existsSync(assetDir), "Astro must emit processed assets");
