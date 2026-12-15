@@ -7,7 +7,7 @@ import ProjectGallery from "../components/ProjectGallery.astro";
 import PartnerSection from "../components/PartnerSection.astro";
 import ContactSection from "../components/ContactSection.astro";
 import SiteFooter from "../components/SiteFooter.astro";
-import heroPhoto from "../../../../images/catalogue/instalacoes-embutidas-construcao.webp";
+import heroPhoto from "../../../../projeto-2.jpg";
 ---
 
 <BaseLayout
@@ -33,16 +33,16 @@ import heroPhoto from "../../../../images/catalogue/instalacoes-embutidas-constr
       <div class="hero-image-wrap">
         <Picture
           src={heroPhoto}
-          alt="Frente de obra com alvenaria, tubagens e caixas de instalações técnicas embutidas"
-          widths={[640, 960, 1120]}
+          alt="Pavilhão com estrutura metálica de cobertura e alvenaria de apoio, em fase de execução"
+          widths={[640, 960, 1120, 1440, 1800]}
           sizes="(max-width: 900px) 100vw, 50vw"
           formats={["avif", "webp"]} fallbackFormat="jpg"
-          quality={90}
+          quality={92}
           loading="eager"
           fetchpriority="high" decoding="async" />
-        <div class="image-index"><span>01</span><span>CONSTRUÇÃO CIVIL · INSTALAÇÕES TÉCNICAS</span></div>
+        <div class="image-index"><span>01</span><span>ESTRUTURAS METÁLICAS · CONSTRUÇÃO</span></div>
       </div>
-      <div class="hero-side-note">CONSTRUÇÃO CIVIL · INSTALAÇÕES TÉCNICAS · EXECUÇÃO</div>
+      <div class="hero-side-note">CONSTRUÇÃO CIVIL · ESTRUTURAS METÁLICAS</div>
     </section>
 
     <ServiceSection />
