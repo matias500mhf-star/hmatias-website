@@ -72,6 +72,43 @@ test('blocks cross-origin preflights and production writes',async()=>{
   assert.equal(res.status,503);
   assert.equal((await res.json()).error.code,'website_intake_disabled');
 });
+test('isolated PR preview origin is accepted only by the staging Worker',async()=>{
+  const stageOrigin='https://pr-327.hmatias-pr316-preview.pages.dev';
+  const stageRequest=new Request('https://source-ao-api-staging.matias500-mhf.workers.dev/api/website-leads',{
+    method:'OPTIONS',headers:{origin:stageOrigin}
+  });
+  const preflight=websiteLeadCors(stageRequest);
+  assert.equal(preflight.status,204);
+  assert.equal(preflight.headers.get('access-control-allow-origin'),stageOrigin);
+
+  const configRequest=new Request('https://source-ao-api-staging.matias500-mhf.workers.dev/api/website-leads/config',{
+    headers:{origin:stageOrigin}
+  });
+  const config=await websiteLeadConfig(configRequest,{WEBSITE_LEAD_INTAKE_ENABLED:'false'}).json();
+  assert.equal(config.ok,true);
+  assert.equal(config.enabled,false);
+
+  const wrongStageOrigin=new Request('https://source-ao-api-staging.matias500-mhf.workers.dev/api/website-leads',{
+    method:'OPTIONS',headers:{origin:'https://attacker.example'}
+  });
+  assert.equal(websiteLeadCors(wrongStageOrigin).status,403);
+
+  const productionWorkerRequest=new Request('https://source-ao-api.matias500-mhf.workers.dev/api/website-leads',{
+    method:'OPTIONS',headers:{origin:stageOrigin}
+  });
+  assert.equal(websiteLeadCors(productionWorkerRequest).status,403);
+
+  const stageChallenge=await verifyWebsiteLeadChallenge(
+    new Request('https://source-ao-api-staging.matias500-mhf.workers.dev/api/website-leads',{
+      method:'POST',headers:{origin:stageOrigin,'content-type':'application/json'},body:JSON.stringify(body)
+    }),
+    {WEBSITE_LEADS_TURNSTILE_SECRET:'staging-secret'},
+    {turnstileToken:'valid-stage-token'},
+    {fetchFn:async()=>new Response(JSON.stringify({success:true,hostname:'pr-327.hmatias-pr316-preview.pages.dev'}),{status:200})}
+  );
+  assert.equal(stageChallenge,true);
+});
+
 test('route has stricter creation rate limit than public searches',()=>{
   const p=rateLimitPolicy(submit(),'/api/website-leads');
   assert.equal(p.bucket,'website-lead-create');
