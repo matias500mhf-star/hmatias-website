@@ -15,7 +15,7 @@ import metalProfiles from "../../../../../../images/catalogue/perfis-metalicos-e
 import roofSheets from "../../../../../../images/catalogue/chapas-cobertura-fornecimento.webp";
 import logistics from "../../../../../../images/catalogue/logistica-estrutura-metalica.webp";
 import embeddedServices from "../../../../../../images/catalogue/instalacoes-embutidas-construcao.webp";
-import poultryNave from "../../../../../../images/catalogue/avicultura-nave-03-vista-implantacao.webp";
+
 import luandaOverview from "../../../../../../images/catalogue/obra-privada-luanda-alvenaria-vista-geral.avif";
 import luandaFormwork from "../../../../../../images/catalogue/obra-privada-luanda-cofragem-armadura-fundacao.avif";
 import luandaMasonry from "../../../../../../images/catalogue/obra-privada-luanda-detalhe-alvenaria.avif";
@@ -85,14 +85,14 @@ const works = [
           <div><dt>Visible stage</dt><dd>Site layout and formwork</dd></div>
         </dl>
       </div>
-      <p class="works-catalogue-featured-description">Photographic record of site layout and formwork preparation for the third poultry house. The selected photograph documents a construction stage recorded on 10 September 2024; it does not show the completed poultry house.</p>
-      <div class="poultry-project-visual">
-        <figure>
-          <Picture src={poultryNave} alt="Site layout and formwork preparation for the third poultry house, photographed on 10 September 2024" widths={[480,720,960,1120]} sizes="(max-width:650px) 100vw, (max-width:1100px) 85vw, 900px" formats={["avif","webp"]} fallbackFormat="jpg" quality={92} loading="lazy" decoding="async" />
-          <figcaption><strong>01 · Site layout and formwork</strong><span>Construction area preparation · 10 September 2024</span></figcaption>
-        </figure>
+      <p class="works-catalogue-featured-description">Textual record of site layout and formwork preparation for the third poultry house, dated 10 September 2024. The associated photograph has been temporarily withheld because the original file available in the repository cannot be decoded reliably. An image will be republished only after a valid original matching this project has been received and verified; this entry does not present the poultry house as completed.</p>
+      <div class="poultry-project-visual" role="note">
+        <div class="poultry-image-validation-note">
+          <strong>Photographic record under technical validation</strong>
+          <p>The photograph is withheld until the original file can be decoded and safely matched to this project.</p>
+        </div>
       </div>
-      <p class="works-catalogue-case-note">This entry shows only the stage evidenced by the selected photograph. It is not presented as a completed project, and no unconfirmed location is stated.</p>
+      <p class="works-catalogue-case-note">This entry remains a text-only record of the stated stage. It is not presented as a completed project; a photograph and location will be published only after documentary verification.</p>
     </section>
 
     <section class="works-catalogue-body section-pad" id="works" aria-labelledby="pages-en-works-catalogue-index-section-2-heading">
@@ -167,7 +167,7 @@ const works = [
 .works-catalogue-copy > span { color:var(--hm-blue); font-size:9px; font-weight:700; letter-spacing:.09em; text-transform:uppercase; }
 .works-catalogue-copy h3 { margin:10px 0 8px; color:var(--hm-ink); font-size:16px; line-height:1.35; font-weight:650; letter-spacing:-.025em; }
 .works-catalogue-copy p { margin:0; color:var(--hm-muted); font-size:11px; line-height:1.8; }
-.poultry-project-visual{display:flex;justify-content:center;margin-top:30px}.poultry-project-visual figure{width:min(100%,960px);margin:0;background:#fff;border:1px solid var(--hm-line)}.poultry-project-visual figure picture{display:block;width:100%}.poultry-project-visual img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:contain;background:#edf1f4}.poultry-project-visual figcaption{display:grid;gap:5px;padding:13px 16px 16px}.poultry-project-visual figcaption strong{color:var(--hm-ink);font-size:12px;line-height:1.4}.poultry-project-visual figcaption span{color:var(--hm-muted);font-size:10px;line-height:1.5}
+.poultry-project-visual{display:flex;justify-content:center;margin-top:30px}.poultry-image-validation-note{width:min(100%,960px);padding:clamp(22px,4vw,36px);border:1px dashed var(--hm-line);background:#fff}.poultry-image-validation-note strong{display:block;color:var(--hm-ink);font-size:12px}.poultry-image-validation-note p{max-width:720px;margin:10px 0 0;color:var(--hm-muted);font-size:11px;line-height:1.8}
 .works-catalogue-note { max-width:900px; margin:44px auto 0; padding:19px 22px; color:var(--hm-muted); background:var(--hm-light); border-left:2px solid var(--hm-blue); font-size:10px; line-height:1.8; }
 .works-catalogue-cta { padding:clamp(60px,8vw,95px) var(--hm-gutter); display:flex; justify-content:space-between; align-items:center; gap:35px; color:#fff; background:var(--hm-navy); }
 .works-catalogue-cta .section-kicker { margin:0 0 18px; padding:0; color:#b9d8ed; }
