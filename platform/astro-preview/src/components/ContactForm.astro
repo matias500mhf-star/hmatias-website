@@ -1,8 +1,12 @@
 ---
-import { company, isPublicProductionBuild } from "../data/site";
+import { company, isPublicProductionBuild, resolveSourceAoRuntime } from "../data/site";
 
 const isEnglish = Astro.url.pathname.startsWith("/en/");
 const isPreview = !isPublicProductionBuild(Astro.site?.hostname);
+const sourceAoRuntime = resolveSourceAoRuntime(
+  String(import.meta.env.PUBLIC_SOURCE_AO_API_BASE ?? ""),
+  Astro.site?.hostname,
+);
 const privacyHref = isEnglish ? "/en/privacy/" : "/privacidade/";
 ---
 
@@ -134,7 +138,11 @@ const privacyHref = isEnglish ? "/en/privacy/" : "/privacidade/";
   </noscript>
 </div>
 
-<script is:inline>
+<script is:inline define:vars={{ leadApiBase: sourceAoRuntime.apiBase, leadEnvironment: sourceAoRuntime.environment }}>
+window.HMATIAS_WEBSITE_LEADS_RUNTIME = Object.freeze({
+  apiBase: typeof leadApiBase === "string" ? leadApiBase : "",
+  environment: typeof leadEnvironment === "string" ? leadEnvironment : "preview"
+});
 (() => {
   const panel = document.querySelector("[data-hm-contact-panel]");
   if (!panel || panel.dataset.contactFallbackBound === "true") return;
