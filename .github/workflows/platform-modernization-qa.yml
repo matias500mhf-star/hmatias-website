@@ -169,8 +169,8 @@ jobs:
       - name: Validate sitemap pages and local asset references
         run: python3 scripts/check-public-site-assets.py
 
-      - name: Test SOURCE AO partner intake and CORS preflight
-        run: node --test source-ao/backend/test/partner-applications.test.mjs
+      - name: Test SOURCE AO partner intake, CORS and readiness diagnostics
+        run: node --test source-ao/backend/test/partner-applications.test.mjs source-ao/backend/test/readiness-diagnostics.test.mjs
 
       - name: Test consent-aware lead intake
         run: node --test lead-intake/test.mjs
