@@ -11,10 +11,6 @@ const publicPhotos = resolve(scriptDir, "../public/images/hmatias");
 const publicCataloguePhotos = resolve(scriptDir, "../public/images/catalogue");
 const publicCatalogues = resolve(scriptDir, "../public/catalogos");
 
-const poultryPhotoParts = [
-  "avicultura-nave-03-vista-implantacao.webp.b64.part-01",
-  "avicultura-nave-03-vista-implantacao.webp.b64.part-02"
-];
 const repositoryRoot = resolve(scriptDir, "../../../");
 const requiredAssistantAssets = ["assistant.css", "assistant-api-bridge.js", "assistant.js", "source-ao-assistant-knowledge.js", "website-lead-client.js", "website-lead-intake.js"];
 const requiredMachineReadableAssets = ["llms.txt", "company-profile.json"];
@@ -54,26 +50,6 @@ for (const filename of requiredPhotos) {
   cpSync(source, resolve(publicCataloguePhotos, filename));
 }
 
-const poultryBase64 = poultryPhotoParts.map((filename) => {
-  const source = resolve(repositoryPhotos, filename);
-  if (!existsSync(source)) throw new Error("Poultry project photo source part is missing: " + filename);
-  return readFileSync(source, "utf8").trim();
-}).join("");
-if (!poultryBase64 || poultryBase64.length % 4 !== 0 || !/^[A-Za-z0-9+/]+={0,2}$/.test(poultryBase64)) {
-  throw new Error("Poultry project photo base64 source is incomplete or invalid.");
-}
-const poultryBytes = Buffer.from(poultryBase64, "base64");
-if (poultryBytes.length < 1000 || poultryBytes.subarray(0, 4).toString("ascii") !== "RIFF" || poultryBytes.subarray(8, 12).toString("ascii") !== "WEBP") {
-  throw new Error("Poultry project photo did not decode to a valid WebP image.");
-}
-if (poultryBytes.readUInt32LE(4) + 8 !== poultryBytes.length) {
-  throw new Error("Poultry project photo WebP RIFF length does not match the complete source file.");
-}
-const originalPoultryPhoto = readFileSync(resolve(repositoryPhotos, "avicultura-nave-03-vista-implantacao.webp"));
-if (!poultryBytes.equals(originalPoultryPhoto)) {
-  throw new Error("Poultry project photo parts do not match the original source image.");
-}
-
 for (const filename of requiredAssistantAssets) {
   const source = resolve(repositoryRoot, filename);
   if (!existsSync(source)) throw new Error(`Required HMATIAS assistant asset is missing: ${filename}`);
@@ -92,7 +68,7 @@ for (const filename of requiredCatalogues) {
   const generated = resolve(publicCatalogues, filename);
   if (!existsSync(generated)) throw new Error(`Generated HMATIAS catalogue is missing: ${filename}`);
 }
-console.log(`Prepared ${requiredFonts.length} licensed font assets, ${requiredPhotos.length} authentic HMATIAS project photos, verified one poultry-project source photo, ${requiredAssistantAssets.length} assistant assets, ${requiredMachineReadableAssets.length} machine-readable company profile assets and ${requiredCatalogues.length} generated HMATIAS supply catalogues.`);
+console.log(`Prepared ${requiredFonts.length} licensed font assets and ${requiredPhotos.length} authentic HMATIAS project photos. The unreadable poultry-project source remains quarantined and is not published. Prepared ${requiredAssistantAssets.length} assistant assets, ${requiredMachineReadableAssets.length} machine-readable company profile assets and ${requiredCatalogues.length} generated HMATIAS supply catalogues.`);
 
 
 // Preserve the existing private SOURCE AO workspaces inside the Astro deployment.
