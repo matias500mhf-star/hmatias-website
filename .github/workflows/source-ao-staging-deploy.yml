@@ -42,7 +42,8 @@ jobs:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID || '080c9eefe0c4dd70619fa213756e69ca' }}
       SOURCE_AO_STAGING_D1_ID: ${{ secrets.SOURCE_AO_STAGING_D1_ID || vars.SOURCE_AO_STAGING_D1_ID }}
-      SOURCE_AO_STAGING_PUBLIC_ORIGIN: ${{ vars.SOURCE_AO_STAGING_PUBLIC_ORIGIN || secrets.SOURCE_AO_STAGING_PUBLIC_ORIGIN }}
+      SOURCE_AO_STAGING_PUBLIC_ORIGIN: https://pr-327.hmatias-pr316-preview.pages.dev
+      WEBSITE_LEADS_TURNSTILE_SITE_KEY: ${{ vars.WEBSITE_LEADS_TURNSTILE_SITE_KEY }}
       SOURCE_AO_API_BASE: ${{ vars.SOURCE_AO_STAGING_API_BASE || secrets.SOURCE_AO_STAGING_API_BASE }}
       SOURCE_AO_RUN_PILOT: ${{ inputs.run_pilot }}
       SOURCE_AO_REHEARSE_ROLLBACK: ${{ inputs.rehearse_rollback }}
@@ -71,6 +72,7 @@ jobs:
             SOURCE_AO_STAGING_D1_ID
             SOURCE_AO_STAGING_PUBLIC_ORIGIN
             SOURCE_AO_API_BASE
+            WEBSITE_LEADS_TURNSTILE_SITE_KEY
           )
           missing=()
           for key in "${required[@]}"; do
@@ -101,6 +103,10 @@ jobs:
           fi
           case "$SOURCE_AO_STAGING_PUBLIC_ORIGIN" in https://*) ;; *) echo 'Staging public origin must use HTTPS' >&2; exit 2;; esac
           case "$SOURCE_AO_API_BASE" in https://*) ;; *) echo 'Staging API base must use HTTPS' >&2; exit 2;; esac
+          if ! [[ "$WEBSITE_LEADS_TURNSTILE_SITE_KEY" =~ ^[0-9A-Za-z_-]{8,180}$ ]]; then
+            echo '::error title=Website lead Turnstile site key missing::Configure WEBSITE_LEADS_TURNSTILE_SITE_KEY as an environment variable in source-ao-staging.' >&2
+            exit 2
+          fi
           if [ "$SOURCE_AO_REHEARSE_ROLLBACK" != "true" ]; then
             echo '::error title=Staging rollback protection required::Staging deployment is blocked unless Worker-version rollback rehearsal is enabled.'
             exit 2
@@ -148,7 +154,7 @@ jobs:
           const records=JSON.parse(readFileSync(process.argv[2],'utf8'));
           if(!Array.isArray(records)) throw new Error('Invalid Worker secret metadata response');
           const names=new Set(records.map(record=>record.name));
-          const required=['ADMIN_API_TOKEN','CONFIRMATION_SECRET','PII_ENCRYPTION_KEY','RATE_LIMIT_SECRET','BRAVE_SEARCH_API_KEY'];
+          const required=['ADMIN_API_TOKEN','CONFIRMATION_SECRET','PII_ENCRYPTION_KEY','RATE_LIMIT_SECRET','BRAVE_SEARCH_API_KEY','WEBSITE_LEADS_TURNSTILE_SECRET'];
           const missing=required.filter(name=>!names.has(name));
           if(missing.length){
             for(const name of missing) console.error(`::error title=Cloudflare Worker secret missing::Configure ${name} on source-ao-api-staging before deployment.`);
