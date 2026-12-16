@@ -49,7 +49,7 @@ async function prepareSecurity(form){
   securityMode='loading';button.disabled=true;
   securityNotice(form,copy('A verificar o serviço seguro de pedidos…','Checking the secure request service…'));
   try{
-    const response=await fetch(apiBase()+'/api/website-leads/config',{
+    const response=await fetch(apiBase()+'/api/public-intake/config',{
       headers:{accept:'application/json'},cache:'no-store',signal:AbortSignal.timeout(6500)
     });
     const config=await response.json().catch(()=>null);
