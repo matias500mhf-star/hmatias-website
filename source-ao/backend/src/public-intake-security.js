@@ -1,4 +1,4 @@
-import {allowedConfiguredPublicOrigin} from './public-cors.js';
+import {allowedConfiguredPublicOrigin,applyPublicApiCors} from './public-cors.js';
 
 /**
  * Shared server-side Cloudflare Turnstile verification for public SOURCE AO
@@ -41,4 +41,22 @@ export async function verifyPublicTurnstile(request,env,token,{fetchFn=fetch}={}
 
 export function publicIntakeOriginAllowed(request,env={}) {
   return Boolean(allowedConfiguredPublicOrigin(request,env));
+}
+
+export function publicIntakeConfig(request,env={}) {
+  if(!publicIntakeOriginAllowed(request,env)){
+    return new Response(JSON.stringify({ok:false,error:{code:'origin_not_allowed'}}),{
+      status:403,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'}
+    });
+  }
+  const siteKey=typeof env.WEBSITE_LEADS_TURNSTILE_SITE_KEY==='string'
+    ?env.WEBSITE_LEADS_TURNSTILE_SITE_KEY.trim():'';
+  const enabled=Boolean(env.SOURCE_AO_DB&&env.PII_ENCRYPTION_KEY&&
+    env.WEBSITE_LEADS_TURNSTILE_SECRET&&/^[0-9A-Za-z_-]{8,180}$/.test(siteKey));
+  const response=new Response(JSON.stringify({
+    ok:true,enabled,...(enabled?{turnstileSiteKey:siteKey}:{})
+  }),{
+    status:200,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'}
+  });
+  return applyPublicApiCors(response,request,env,{methods:'GET, OPTIONS',headers:'content-type'});
 }
