@@ -17,12 +17,90 @@ let busy=false;
 let registered=false;
 let lastBody='';
 let clientToken='';
+let securityMode='loading';
+let challengeToken='';
+let turnstileWidget=null;
+let turnstilePromise=null;
 const copy=(pt,eng)=>en?eng:pt;
 const track=(eventName,parameters={})=>window.hmatiasAnalytics?.track?.(eventName,parameters);
 const value=id=>$('#'+id)?.value.trim()||'';
 const apiBase=()=>String(window.SOURCE_AO_RUNTIME?.apiBase||'').replace(/\/$/,'');
 const today=()=>new Date(Date.now()+3600000).toISOString().slice(0,10);
 const rows=()=>[...document.querySelectorAll('.rfq-item')];
+function securityStatus(pt,en=pt){
+  const node=$('#rfqSecurityStatus');
+  if(node)node.textContent=copy(pt,en);
+}
+function syncSubmitAvailability(){
+  const button=$('#rfqSubmit');
+  if(!button)return;
+  const isManual=!/^https:\/\//.test(apiBase())||securityMode==='manual';
+  button.disabled=busy||registered||securityMode==='loading'||(securityMode==='secure'&&!challengeToken);
+  if(!busy&&!registered)button.textContent=isManual
+    ?copy('Preparar envio manual','Prepare manual request')
+    :copy('Enviar pedido de cotação','Send quotation request');
+}
+function loadTurnstile(){
+  if(window.turnstile)return Promise.resolve(window.turnstile);
+  if(!turnstilePromise)turnstilePromise=new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    script.async=true;
+    script.onload=()=>window.turnstile?resolve(window.turnstile):reject(new Error('turnstile_unavailable'));
+    script.onerror=()=>reject(new Error('turnstile_unavailable'));
+    document.head.appendChild(script);
+  });
+  return turnstilePromise;
+}
+async function prepareSecureIntake(){
+  if(!/^https:\/\//.test(apiBase())){
+    securityMode='manual';
+    securityStatus('Pré-visualização: o pedido não será registado. Pode preparar o texto para envio manual.','Preview: this request will not be registered. You can prepare it for manual sending.');
+    syncSubmitAvailability();
+    return;
+  }
+  securityMode='loading';
+  securityStatus('A verificar o serviço seguro de pedidos…','Checking the secure request service…');
+  syncSubmitAvailability();
+  try{
+    const response=await fetch(apiBase()+'/api/website-leads/config',{
+      headers:{accept:'application/json'},cache:'no-store',signal:AbortSignal.timeout(6500)
+    });
+    if(!response.ok)throw new Error('intake_config_unavailable');
+    const config=await response.json();
+    if(config?.enabled!==true||typeof config.turnstileSiteKey!=='string'||
+      !/^[0-9A-Za-z_-]{8,180}$/.test(config.turnstileSiteKey))throw new Error('intake_not_ready');
+    const turnstile=await loadTurnstile();
+    const container=$('#rfqTurnstile');
+    if(!container)throw new Error('turnstile_container_missing');
+    turnstileWidget=turnstile.render(container,{
+      sitekey:config.turnstileSiteKey,
+      callback:value=>{
+        challengeToken=String(value||'');
+        securityStatus('Verificação concluída. Já pode enviar o pedido.','Security check complete. You can now submit the request.');
+        syncSubmitAvailability();
+      },
+      'expired-callback':()=>{
+        challengeToken='';
+        securityStatus('A verificação expirou. Conclua-a novamente antes de enviar.','The security check expired. Complete it again before sending.');
+        syncSubmitAvailability();
+      },
+      'error-callback':()=>{
+        challengeToken='';
+        securityStatus('Não foi possível concluir a verificação. Tente novamente.','The security check could not be completed. Please try again.');
+        syncSubmitAvailability();
+      }
+    });
+    securityMode='secure';
+    securityStatus('Conclua a verificação de segurança para activar o envio seguro.','Complete the security check to enable secure submission.');
+    syncSubmitAvailability();
+  }catch{
+    securityMode='manual';
+    challengeToken='';
+    securityStatus('O registo seguro está temporariamente indisponível. O pedido não será guardado; utilize a alternativa manual abaixo.','Secure registration is temporarily unavailable. The request will not be stored; use the manual option below.');
+    syncSubmitAvailability();
+  }
+}
 
 function option(select,label,val){const node=new Option(label,val);select.add(node);}
 function options(select,values){select.replaceChildren();values.forEach(([val,label])=>option(select,label,val));}
@@ -51,8 +129,7 @@ function staticLanguage(){
     ['#rfqTermsLink', localizedLinks.terms]
   ];
   linkTargets.forEach(([selector, href]) => { const node=$(selector); if(node) node.href=href; });
-  const submitButton=$('#rfqSubmit');
-  if(submitButton) submitButton.textContent=/^https:\/\//.test(apiBase())?copy('Enviar pedido de cotação','Send quotation request'):copy('Preparar envio manual','Prepare manual request');
+  syncSubmitAvailability();
 }
 
 function setAccessibleLabel(input, labelText) {
@@ -175,7 +252,7 @@ function payload(){return {
   requester_name:value('rfqName'),company:value('rfqBuyer')==='individual'?'':value('rfqCompany'),
   tax_id:value('rfqBuyer')==='individual'?'':value('rfqTaxId'),
   buyer_type:value('rfqBuyer'),requester_contact:value('rfqContact'),
-  contact_channel:value('rfqChannel'),consent:$('#rfqConsent').checked,website:$('#rfqForm [name="website"]').value,
+  contact_channel:value('rfqChannel'),consent:$('#rfqConsent').checked,website:$('#rfqForm [name="website"]').value,turnstileToken:challengeToken,
   origin:['supply','catalog'].includes(params.get('from'))?params.get('from'):'source-ao',language:en?'en':'pt'
 };}
 function review(){
@@ -314,13 +391,21 @@ async function submit(event){
   data.client_token=clientToken;
   const validation=validateRfq(data,catalog,new Date(Date.now()+3600000));
   if(!validation.ok){error(copy('Verifique os campos e a data pretendida antes de enviar.','Check the fields and target date before sending.'));return;}
+  if(securityMode!=='secure'&&/^https:\/\//.test(apiBase())){
+    showFailure(data,503);
+    return;
+  }
+  if(securityMode==='secure'&&!challengeToken){
+    error(copy('Conclua a verificação de segurança antes de enviar.','Complete the security check before submitting.'));
+    return;
+  }
   if(!/^https:\/\//.test(apiBase())){
     track('source_rfq_preview_manual_handoff',{item_count:data.items.length,buyer_type:data.buyer_type,contact_channel:data.contact_channel,source_origin:data.origin,source_language:data.language});
     showPreviewManual(data);
     return;
   }
   track('source_rfq_submit_attempt',{item_count:data.items.length,buyer_type:data.buyer_type,urgency:data.urgency,purchase_intent:data.intent,contact_channel:data.contact_channel,source_origin:data.origin,source_language:data.language});
-  busy=true;$('#rfqSubmit').disabled=true;$('#rfqBack').disabled=true;$('#rfqLanguage').disabled=true;$('#rfqSubmit').textContent=copy('A registar…','Registering…');$('#rfqResult').hidden=true;error();
+  busy=true;syncSubmitAvailability();$('#rfqBack').disabled=true;$('#rfqLanguage').disabled=true;$('#rfqSubmit').textContent=copy('A registar…','Registering…');$('#rfqResult').hidden=true;error();
   const controller=new AbortController();const timeout=setTimeout(()=>controller.abort(),15000);
   try{
     if(!/^https:\/\//.test(apiBase()))throw new Error('unconfigured');
@@ -335,7 +420,7 @@ async function submit(event){
     track('source_rfq_registration_failed',{status_code:Number(failure.status)||0,source_origin:data.origin,source_language:data.language});
     showFailure(data,failure.status);
   }
-  finally{clearTimeout(timeout);busy=false;$('#rfqSubmit').disabled=false;$('#rfqBack').disabled=false;$('#rfqLanguage').disabled=registered;$('#rfqSubmit').textContent=/^https:\/\//.test(apiBase())?copy('Enviar pedido de cotação','Send quotation request'):copy('Preparar envio manual','Prepare manual request');}
+  finally{clearTimeout(timeout);busy=false;challengeToken='';try{if(turnstileWidget!==null&&window.turnstile)window.turnstile.reset(turnstileWidget);}catch{}$('#rfqBack').disabled=false;$('#rfqLanguage').disabled=registered;syncSubmitAvailability();}
 }
 
 $('#rfqNext').addEventListener('click',()=>{if(validateStep(step))showStep(step+1);});
@@ -394,6 +479,7 @@ if(params.get('alternatives')==='no')$('#rfqAlternatives').value='no';
 if(params.get('urgency')==='urgent')$('#rfqUrgency').value='urgent';
 if(/^\d{4}-\d{2}-\d{2}$/.test(params.get('needed_by')||''))$('#rfqDate').value=params.get('needed_by');
 showStep(0,false);
+void prepareSecureIntake();
 
 const staticCatalogUrl=window.SOURCE_AO_RUNTIME?.catalogUrl||'/source-ao/data/public-catalog.json';
 const liveCatalogUrl=apiBase()?apiBase()+'/api/catalog':staticCatalogUrl;
