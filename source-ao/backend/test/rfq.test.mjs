@@ -250,7 +250,7 @@ test('a private catalog family cannot be selected in a public RFQ',async()=>{
     VALUES(?,?,?,?,0,'managed')`).run(itemId,'Private item','construction','private item');
   const input=rfqFixture();
   input.items=[{...input.items[0],catalog_item_id:itemId,category:'construction',description:'Private item'}];
-  const result=await createSourcingRequest(request(input),env);
+  const result=await createSourcingRequest(request(input),env,{fetchFn:turnstileFetch});
   assert.equal(result.status,400);
   assert.equal((await result.json()).error.code,'invalid_catalog_item');
   db.close();
@@ -260,7 +260,7 @@ test('RFQ rejects missing, invalid and wrong-host Turnstile challenges before wr
   const {db,env}=testEnvironment();
   const input=rfqFixture();
   const missing={...input};delete missing.turnstileToken;
-  const denied=await createSourcingRequest(request(missing),env);
+  const denied=await createSourcingRequest(request(missing),env,{fetchFn:turnstileFetch});
   assert.equal(denied.status,403);
   assert.equal((await denied.json()).error.code,'turnstile_verification_failed');
   const wrongHost=await createSourcingRequest(request(input),env,{fetchFn:async()=>new Response(JSON.stringify({success:true,hostname:'attacker.example'}),{status:200})});
@@ -271,9 +271,9 @@ test('RFQ rejects missing, invalid and wrong-host Turnstile challenges before wr
 
 test('RFQ persists once, encrypts qualification and restricts disclosure to admin',async()=>{
   const {db,env}=testEnvironment();const input=rfqFixture();
-  const first=await createSourcingRequest(request(input),env);assert.equal(first.status,201);
+  const first=await createSourcingRequest(request(input),env,{fetchFn:turnstileFetch});assert.equal(first.status,201);
   const created=(await first.json()).request;assert.equal(created.item_count,2);
-  const retry=await createSourcingRequest(request(input),env);assert.equal(retry.status,200);assert.equal((await retry.json()).request.id,created.id);
+  const retry=await createSourcingRequest(request(input),env,{fetchFn:turnstileFetch});assert.equal(retry.status,200);assert.equal((await retry.json()).request.id,created.id);
   assert.equal(db.prepare('SELECT count(*) n FROM sourcing_requests').get().n,1);
   const changed=await createSourcingRequest(request({...input,notes:'Changed payload'}),env,{fetchFn:turnstileFetch});assert.equal(changed.status,409);
   const stored=db.prepare('SELECT * FROM sourcing_requests').get();
