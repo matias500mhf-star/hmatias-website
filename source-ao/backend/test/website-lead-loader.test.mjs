@@ -113,7 +113,9 @@ test('staging preflight and deploy resolve the web Worker origin from the stagin
   assert.ok(stagingOriginResolver.includes('source-ao-api-staging'));
   assert.ok(stagingOriginResolver.includes('source-ao-web-staging'));
   assert.ok(stagingOriginResolver.includes('assertNonProductionHttpsTarget'));
-  assert.ok(!stagingPreflight.match(/required=\([\s\S]*?SOURCE_AO_STAGING_WEB_ORIGIN/));
-  assert.ok(!stagingDeploy.match(/required=\([\s\S]*?SOURCE_AO_STAGING_WEB_ORIGIN/));
+  const preflightRequired=stagingPreflight.match(/required=\(([\s\S]*?)\)/)?.[1]||'';
+  const deployRequired=stagingDeploy.match(/required=\(([\s\S]*?)\)/)?.[1]||'';
+  assert.ok(!preflightRequired.includes('SOURCE_AO_STAGING_WEB_ORIGIN'));
+  assert.ok(!deployRequired.includes('SOURCE_AO_STAGING_WEB_ORIGIN'));
 });
 
