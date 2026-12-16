@@ -13,7 +13,11 @@ export default defineConfig({
     "/areas-de-negocio": "/#servicos",
     "/en/business-areas": "/en/#services",
     "/karta/": "/source-ao/",
-    "/en/karta/": "/en/source-ao/"
+    "/en/karta/": "/en/source-ao/",
+    "/rfq.html": "/source-ao/smart-rfq/",
+    "/rfq-en.html": "/en/source-ao/smart-rfq/",
+    "/source-ao/rfq.html": "/source-ao/smart-rfq/",
+    "/source-ao/partner-application.html": "/source-ao/parceiros/"
   },
   build: {
     format: "directory",
