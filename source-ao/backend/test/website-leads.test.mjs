@@ -126,6 +126,26 @@ test('isolated PR preview and staging web Worker origins are accepted only by th
   assert.equal(webStageChallenge,true);
 });
 
+test('public intake config never advertises registration without encryption, storage and Turnstile',async()=>{
+  const {publicIntakeConfig}=await import('../src/public-intake-security.js');
+  const request=new Request('https://worker.example/api/public-intake/config',{
+    headers:{origin:'https://comercialhmatiasps.com'}
+  });
+  const base={PUBLIC_ORIGIN:'https://comercialhmatiasps.com',SOURCE_AO_DB:{},
+    PII_ENCRYPTION_KEY:'synthetic-key',WEBSITE_LEADS_TURNSTILE_SECRET:'synthetic-secret',
+    WEBSITE_LEADS_TURNSTILE_SITE_KEY:'0x4AAAAA-test-key'};
+  for(const env of [
+    {...base,SOURCE_AO_DB:null},
+    {...base,PII_ENCRYPTION_KEY:''},
+    {...base,WEBSITE_LEADS_TURNSTILE_SECRET:''},
+    {...base,WEBSITE_LEADS_TURNSTILE_SITE_KEY:'invalid key'}
+  ]){
+    const data=await publicIntakeConfig(request,env).json();
+    assert.equal(data.enabled,false);
+    assert.equal(Object.hasOwn(data,'turnstileSiteKey'),false);
+  }
+});
+
 test('public intake config is independent from website-lead feature toggle and never exposes secrets',async()=>{
   const {publicIntakeConfig}=await import('../src/public-intake-security.js');
   const request=new Request('https://worker.example/api/public-intake/config',{
