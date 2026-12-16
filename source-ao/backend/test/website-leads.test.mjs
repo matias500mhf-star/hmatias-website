@@ -72,31 +72,36 @@ test('blocks cross-origin preflights and production writes',async()=>{
   assert.equal(res.status,503);
   assert.equal((await res.json()).error.code,'website_intake_disabled');
 });
-test('isolated PR preview origin is accepted only by the staging Worker',async()=>{
+test('isolated PR preview and staging web Worker origins are accepted only by the staging API Worker',async()=>{
   const stageOrigin='https://pr-327.hmatias-pr316-preview.pages.dev';
+  const webOrigin='https://source-ao-web-staging.matias500-mhf.workers.dev';
+  const stageEnv={SOURCE_AO_ENV:'staging',PUBLIC_ORIGIN:stageOrigin,SOURCE_AO_STAGING_WEB_ORIGIN:webOrigin};
   const stageRequest=new Request('https://source-ao-api-staging.matias500-mhf.workers.dev/api/website-leads',{
     method:'OPTIONS',headers:{origin:stageOrigin}
   });
-  const preflight=websiteLeadCors(stageRequest);
+  const preflight=websiteLeadCors(stageRequest,stageEnv);
   assert.equal(preflight.status,204);
   assert.equal(preflight.headers.get('access-control-allow-origin'),stageOrigin);
+
+  const webPreflight=websiteLeadCors(new Request('https://source-ao-api-staging.matias500-mhf.workers.dev/api/website-leads',{method:'OPTIONS',headers:{origin:webOrigin}}),stageEnv);
+  assert.equal(webPreflight.status,204);
 
   const configRequest=new Request('https://source-ao-api-staging.matias500-mhf.workers.dev/api/website-leads/config',{
     headers:{origin:stageOrigin}
   });
-  const config=await websiteLeadConfig(configRequest,{WEBSITE_LEAD_INTAKE_ENABLED:'false'}).json();
+  const config=await websiteLeadConfig(configRequest,{...stageEnv,WEBSITE_LEAD_INTAKE_ENABLED:'false'}).json();
   assert.equal(config.ok,true);
   assert.equal(config.enabled,false);
 
   const wrongStageOrigin=new Request('https://source-ao-api-staging.matias500-mhf.workers.dev/api/website-leads',{
     method:'OPTIONS',headers:{origin:'https://attacker.example'}
   });
-  assert.equal(websiteLeadCors(wrongStageOrigin).status,403);
+  assert.equal(websiteLeadCors(wrongStageOrigin,stageEnv).status,403);
 
   const productionWorkerRequest=new Request('https://source-ao-api.matias500-mhf.workers.dev/api/website-leads',{
     method:'OPTIONS',headers:{origin:stageOrigin}
   });
-  assert.equal(websiteLeadCors(productionWorkerRequest).status,403);
+  assert.equal(websiteLeadCors(productionWorkerRequest,{SOURCE_AO_ENV:'production',SOURCE_AO_STAGING_WEB_ORIGIN:webOrigin}).status,403);
 
   const stageChallenge=await verifyWebsiteLeadChallenge(
     new Request('https://source-ao-api-staging.matias500-mhf.workers.dev/api/website-leads',{
