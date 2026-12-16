@@ -12,7 +12,7 @@ function request(body){
 }
 
 test('partner application preflight allows only the configured origin and JSON POST',()=>{
-  const env={PUBLIC_ORIGIN:'https://comercialhmatiasps.com'};
+  const env={PUBLIC_ORIGIN:'https://preview.example',SOURCE_AO_ENV:'staging',SOURCE_AO_STAGING_WEB_ORIGIN:'https://web-staging.example.workers.dev'};
   const allowed=partnerApplicationCors(new Request('https://source.example/api/partner-applications',{
     method:'OPTIONS',headers:{
       origin:'https://comercialhmatiasps.com',
@@ -23,6 +23,12 @@ test('partner application preflight allows only the configured origin and JSON P
   assert.equal(allowed.status,204);
   assert.equal(allowed.headers.get('access-control-allow-origin'),'https://comercialhmatiasps.com');
   assert.equal(allowed.headers.get('access-control-allow-methods'),'POST, OPTIONS');
+
+  const webOrigin=partnerApplicationCors(new Request('https://source.example/api/partner-applications',{
+    method:'OPTIONS',headers:{origin:'https://web-staging.example.workers.dev','access-control-request-method':'POST','access-control-request-headers':'content-type'}
+  }),env);
+  assert.equal(webOrigin.status,204);
+  assert.equal(webOrigin.headers.get('access-control-allow-origin'),'https://web-staging.example.workers.dev');
 
   const attacker=partnerApplicationCors(new Request('https://source.example/api/partner-applications',{
     method:'OPTIONS',headers:{
