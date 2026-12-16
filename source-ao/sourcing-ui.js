@@ -6,6 +6,71 @@ const isPt=()=>document.documentElement.lang.toLowerCase().startsWith('pt');
 const apiBase=()=>String(window.SOURCE_AO_RUNTIME?.apiBase||'').replace(/\/$/,'');
 const copy=(pt,en)=>isPt()?pt:en;
 let trackingUrl='';
+let securityMode='loading';
+let challengeToken='';
+let turnstileWidget=null;
+let turnstilePromise=null;
+function securityNotice(form,text){
+  let node=$('#requestSecurityStatus');
+  if(!node){
+    node=document.createElement('p');node.id='requestSecurityStatus';
+    node.className='request-disclosure request-field-full';node.setAttribute('role','status');node.setAttribute('aria-live','polite');
+    $('#requestSecurity')?.append(node);
+  }
+  if(node)node.textContent=text;
+}
+function loadTurnstile(){
+  if(window.turnstile)return Promise.resolve(window.turnstile);
+  if(!turnstilePromise)turnstilePromise=new Promise((resolve,reject)=>{
+    const script=document.createElement('script');
+    script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';script.async=true;
+    script.onload=()=>window.turnstile?resolve(window.turnstile):reject(new Error('turnstile_unavailable'));
+    script.onerror=()=>reject(new Error('turnstile_unavailable'));
+    document.head.appendChild(script);
+  });
+  return turnstilePromise;
+}
+async function prepareSecurity(form){
+  const button=form.querySelector('button[type="submit"]');
+  if(!button)return;
+  let slot=$('#requestSecurity');
+  if(!slot){
+    slot=document.createElement('div');slot.id='requestSecurity';slot.className='request-field request-field-full';
+    const status=document.createElement('p');status.id='requestSecurityStatus';status.className='request-disclosure';
+    status.setAttribute('role','status');status.setAttribute('aria-live','polite');
+    const widget=document.createElement('div');widget.id='requestTurnstile';widget.style.minHeight='65px';
+    slot.append(status,widget);button.before(slot);
+  }
+  if(!apiBase()){
+    securityMode='manual';button.disabled=false;
+    securityNotice(form,copy('Pré-visualização: o pedido será preparado para envio manual e não ficará registado.','Preview: the request will be prepared for manual sending and will not be stored.'));
+    return;
+  }
+  securityMode='loading';button.disabled=true;
+  securityNotice(form,copy('A verificar o serviço seguro de pedidos…','Checking the secure request service…'));
+  try{
+    const response=await fetch(apiBase()+'/api/website-leads/config',{
+      headers:{accept:'application/json'},cache:'no-store',signal:AbortSignal.timeout(6500)
+    });
+    const config=await response.json().catch(()=>null);
+    if(!response.ok||config?.enabled!==true||typeof config.turnstileSiteKey!=='string'||
+      !/^[0-9A-Za-z_-]{8,180}$/.test(config.turnstileSiteKey))throw new Error('intake_not_ready');
+    const turnstile=await loadTurnstile();
+    turnstileWidget=turnstile.render($('#requestTurnstile'),{
+      sitekey:config.turnstileSiteKey,
+      callback:value=>{challengeToken=String(value||'');button.disabled=!challengeToken;securityNotice(form,copy('Verificação concluída. Pode registar o pedido.','Security check complete. You can register the request.'));},
+      'expired-callback':()=>{challengeToken='';button.disabled=true;securityNotice(form,copy('A verificação expirou. Conclua-a novamente.','The security check expired. Please complete it again.'));},
+      'error-callback':()=>{challengeToken='';button.disabled=true;securityNotice(form,copy('Não foi possível concluir a verificação. Tente novamente.','The security check could not be completed. Please try again.'));}
+    });
+    securityMode='secure';
+    button.disabled=true;
+    securityNotice(form,copy('Conclua a verificação de segurança para registar o pedido.','Complete the security check to register the request.'));
+  }catch{
+    securityMode='manual';challengeToken='';button.disabled=false;
+    button.textContent=copy('Preparar envio manual','Prepare manual request');
+    securityNotice(form,copy('O registo online está temporariamente indisponível. O pedido pode ser preparado e enviado manualmente; não será guardado pela plataforma.','Online registration is temporarily unavailable. The request can be prepared and sent manually; it will not be stored by the platform.'));
+  }
+}
 function syncLanguage(){
   document.querySelectorAll('[data-request-pt][data-request-en]').forEach(node=>{
     node.textContent=isPt()?node.dataset.requestPt:node.dataset.requestEn;
@@ -73,13 +138,15 @@ async function onSubmit(event){
     showResult(copy('Quantidade inválida.','Invalid quantity.'),copy('Introduza uma quantidade positiva ou deixe em branco.','Enter a positive quantity or leave this blank.'));return;
   }
   const button=form.querySelector('button[type="submit"]'),original=button.textContent;
+  if(apiBase()&&securityMode==='loading'){showResult(copy('Aguarde pela verificação.','Please wait for the security check.'),copy('O pedido não foi enviado.','The request has not been sent.'));return;}
+  if(apiBase()&&securityMode==='secure'&&!challengeToken){securityNotice(form,copy('Conclua a verificação de segurança antes de enviar.','Complete the security check before sending.'));return;}
   button.disabled=true;button.textContent=copy('A registar…','Registering…');
   const data={requirement_text:item,quantity,unit:unit||null,specification:spec||null,
     needed_by:urgency||null,location:loc,requester_contact:contact,
-    contact_channel:contact.includes('@')?'email':'whatsapp',consent:true};
+    contact_channel:contact.includes('@')?'email':'whatsapp',consent:true,turnstileToken:challengeToken};
   const handoff=(ref='')=>'https://wa.me/244948806673?text='+encodeURIComponent(message(item,qtyText,unit,spec,loc,urgency,ref));
   try{
-    if(!/^https:\/\//i.test(apiBase()))throw new Error('api_unavailable');
+    if(!/^https:\/\//i.test(apiBase())||securityMode!=='secure')throw new Error('api_unavailable');
     const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),11000);
     let response,body;
     try{
@@ -100,11 +167,11 @@ async function onSubmit(event){
       copy('O pedido pode não ter sido guardado. Abra o WhatsApp abaixo e confirme o envio da mensagem. O simples clique não envia o pedido.',
         'The request may not have been stored. Open WhatsApp below and send the message. Opening WhatsApp is not a submission.'));
     addAction(box,copy('Enviar pelo WhatsApp','Send via WhatsApp'),handoff(),true);
-  }finally{button.disabled=false;button.textContent=original;}
+  }finally{challengeToken='';try{if(turnstileWidget!==null&&window.turnstile)window.turnstile.reset(turnstileWidget);}catch{}button.disabled=securityMode==='loading'||securityMode==='secure';button.textContent=securityMode==='manual'?copy('Preparar envio manual','Prepare manual request'):original;}
 }
 document.addEventListener('DOMContentLoaded',()=>{
   syncLanguage();
-  const form=$('#requestForm');form?.addEventListener('submit',onSubmit,true);
+  const form=$('#requestForm');if(form){form.addEventListener('submit',onSubmit,true);void prepareSecurity(form);}
   $('#langToggle')?.addEventListener('click',()=>setTimeout(syncLanguage,0));
 },{once:true});
 })();
