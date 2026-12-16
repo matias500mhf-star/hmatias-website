@@ -1,5 +1,6 @@
 import {encryptPrivateText,decryptPrivateText,sha256Hex,isAdmin} from './sourcing.js';
 import {allowedConfiguredPublicOrigin} from './public-cors.js';
+import {verifyPublicTurnstile} from './public-intake-security.js';
 
 const ALLOWED_ORIGINS=new Set(['https://comercialhmatiasps.com','https://www.comercialhmatiasps.com']);
 const STAGING_PREVIEW_ORIGIN='https://pr-327.hmatias-pr316-preview.pages.dev';
@@ -113,26 +114,9 @@ function enabled(env){
   );
 }
 
-export async function verifyWebsiteLeadChallenge(request,env,raw,{fetchFn=fetch}={}){
-  const token=typeof raw?.turnstileToken==='string'?raw.turnstileToken.trim():'';
-  if(!token||token.length>2048||!env.WEBSITE_LEADS_TURNSTILE_SECRET)return false;
-  const challenge=new URLSearchParams({secret:env.WEBSITE_LEADS_TURNSTILE_SECRET,response:token});
-  const ip=request.headers.get('CF-Connecting-IP')||'';
-  if(ip)challenge.set('remoteip',ip);
-  try{
-    const response=await fetchFn('https://challenges.cloudflare.com/turnstile/v0/siteverify',{
-      method:'POST',
-      headers:{'content-type':'application/x-www-form-urlencoded'},
-      body:challenge,
-      signal:AbortSignal.timeout(10000)
-    });
-    if(!response.ok)return false;
-    const confirmation=await response.json();
-    const expectedHosts=isStagingWorker(request)
-      ? [new URL(STAGING_PREVIEW_ORIGIN).hostname,...(env.SOURCE_AO_STAGING_WEB_ORIGIN?[new URL(env.SOURCE_AO_STAGING_WEB_ORIGIN).hostname]:[])]
-      : ['comercialhmatiasps.com','www.comercialhmatiasps.com'];
-    return confirmation?.success===true&&expectedHosts.includes(confirmation.hostname);
-  }catch{return false;}
+export async function verifyWebsiteLeadChallenge(request,env,raw,{fetchFn=fetch}={}) {
+  if(!allowedPublicOrigin(request,env))return false;
+  return verifyPublicTurnstile(request,env,raw?.turnstileToken,{fetchFn});
 }
 
 const ref=()=> 'HM-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-'+crypto.randomUUID().replace(/-/g,'').slice(0,8).toUpperCase();
