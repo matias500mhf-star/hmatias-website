@@ -1115,6 +1115,16 @@ for (const pagePath of generatedPages) {
     // public SEO pages and must not be forced to expose social metadata.
     continue;
   }
+  const redirectTarget = pageHtml.match(/<meta http-equiv="refresh" content="0;url=([^"]+)">/i)?.[1];
+  if (redirectTarget) {
+    // Astro also emits noindex redirect documents for legacy URLs. They are
+    // navigation artifacts, not content pages, so validate their safety and
+    // destination instead of requiring page-level social metadata.
+    assert.match(pageHtml, /<meta name="robots" content="noindex"/i, "Generated legacy redirects must remain noindex: " + relativePagePath);
+    assert.ok(pageHtml.includes(`href="${redirectTarget}"`), "Generated legacy redirects must link to their declared destination: " + relativePagePath);
+    assert.match(pageHtml, /<link rel="canonical" href="https:\/\//, "Generated legacy redirects must retain an absolute canonical URL: " + relativePagePath);
+    continue;
+  }
   const isEnglishPage = relativePagePath.startsWith("en/");
   const imageTags = [...pageHtml.matchAll(/<img\b[^>]*>/g)].map((match) => match[0]);
   for (const imageTag of imageTags) {
