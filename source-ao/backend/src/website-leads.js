@@ -24,7 +24,9 @@ function allowedPublicOrigin(request,env={}){
 }
 function headers(request){
   const origin=request.headers.get('origin')||'';
-  const allowed=allowedPublicOrigin(request);
+  const allowed=isStagingWorker(request)
+    ? origin===STAGING_PREVIEW_ORIGIN
+    : ALLOWED_ORIGINS.has(origin);
   return {
     'content-type':'application/json; charset=utf-8','cache-control':'no-store',
     'vary':'Origin','x-content-type-options':'nosniff',
