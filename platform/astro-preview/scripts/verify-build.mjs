@@ -800,7 +800,7 @@ const englishRoutes = [
   ["en/clean", /Cleaning and hygiene products for business supply/, /Identify the item, required quantity, format and delivery location to request a quotation/],
   ["en/supply", /Technical procurement and supply for projects, facilities and industrial operations/, /Availability, origin, price, quotation validity, transport and lead time are confirmed with the supplier and stated before order approval/i],
   ["en/business-services", /Administrative,/, /Professional CV structuring/],
-  ["en/works-catalogue", /Construction and materials/, /Pavilions with metal roofing/],
+  ["en/works-catalogue", /Works and projects/, /Pavilions with metal roofing/],
   ["en/blog", /Practical Guides/, /FEATURED/],
   ["en/blog/how-to-prepare-a-comparable-supply-quotation", /How to prepare a quotation request/, /quantity and unit/i],
   ["en/source-ao/smart-rfq", /<h1[^>]*data-en="What materials or services do you need quoted\?"/, /Isolated preview: online registration/],
