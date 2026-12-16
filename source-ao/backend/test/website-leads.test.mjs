@@ -126,6 +126,30 @@ test('isolated PR preview and staging web Worker origins are accepted only by th
   assert.equal(webStageChallenge,true);
 });
 
+test('shared Turnstile intake security rejects missing tokens and mismatched hostnames',async()=>{
+  const {verifyPublicTurnstile,publicIntakeOriginAllowed}=await import('../src/public-intake-security.js');
+  const request=new Request('https://api.test/api/sourcing-requests',{
+    method:'POST',headers:{origin:'https://comercialhmatiasps.com','content-type':'application/json'},body:'{}'
+  });
+  const env={WEBSITE_LEADS_TURNSTILE_SECRET:'synthetic-secret'};
+  assert.equal(publicIntakeOriginAllowed(request,{}),true);
+  assert.equal(await verifyPublicTurnstile(request,env,'',{fetchFn:async()=>{throw new Error('must not fetch')}}),false);
+  assert.equal(await verifyPublicTurnstile(request,env,'valid-token',{
+    fetchFn:async(url,init)=>{
+      assert.equal(url,'https://challenges.cloudflare.com/turnstile/v0/siteverify');
+      assert.match(String(init.body),/secret=synthetic-secret/);
+      return new Response(JSON.stringify({success:true,hostname:'attacker.example'}),{status:200});
+    }
+  }),false);
+  assert.equal(await verifyPublicTurnstile(request,env,'valid-token',{
+    fetchFn:async()=>new Response(JSON.stringify({success:true,hostname:'comercialhmatiasps.com'}),{status:200})
+  }),true);
+  const staging=new Request('https://api.test/api/sourcing-requests',{
+    method:'POST',headers:{origin:'https://pr-327.hmatias-pr316-preview.pages.dev'},body:'{}'
+  });
+  assert.equal(publicIntakeOriginAllowed(staging,{SOURCE_AO_ENV:'staging',SOURCE_AO_STAGING_WEB_ORIGIN:'https://source-ao-web-staging.matias500-mhf.workers.dev',PUBLIC_ORIGIN:'https://comercialhmatiasps.com'}),false);
+});
+
 test('route has stricter creation rate limit than public searches',()=>{
   const p=rateLimitPolicy(submit(),'/api/website-leads');
   assert.equal(p.bucket,'website-lead-create');
