@@ -108,9 +108,14 @@ const capabilities = [
           <label class="wide">{english ? "Commercial note" : "Nota comercial"}<textarea name="note" maxlength="1600" rows="5" placeholder={english ? "Experience, geographic coverage, team and main capabilities" : "Experiência, cobertura geográfica, equipa e principais capacidades"}></textarea></label>
         </div>
 
+        <div class="partner-honeypot" aria-hidden="true">
+          <label>Website confirmation<input name="website_url" tabindex="-1" autocomplete="off" /></label>
+        </div>
         <label class="consent"><input id="confirmAccuracy" name="privacy_consent" type="checkbox" value="true" required /><span>{english ? "I confirm that the information is accurate and authorise HMATIAS to use it to assess this application and, where relevant, manage follow-up and a potential commercial relationship, in accordance with the " : "Confirmo que a informação é verdadeira e autorizo a HMATIAS a utilizá-la para avaliar esta candidatura e, quando aplicável, gerir o seguimento e uma eventual relação comercial, nos termos da "}<a href={privacyUrl} target="_blank" rel="noopener">{english ? "Privacy Policy" : "Política de Privacidade"}</a>.</span></label>
         <p class="privacy-note">{english ? "Do not submit identity documents, passports, bank details or confidential files here. Supporting documents may be requested separately after initial screening." : "Não envie documentos de identificação, passaportes, dados bancários ou ficheiros confidenciais nesta página. Documentação de suporte poderá ser solicitada separadamente após a triagem inicial."}</p>
 
+        <div id="partnerTurnstile" class="partner-turnstile" aria-label={english ? "Security verification" : "Verificação de segurança"}></div>
+        <p id="partnerSecurityStatus" class="privacy-note" role="status" aria-live="polite"></p>
         <div id="formStatus" class="status" role="status" aria-live="polite"></div>
         <button id="submitPartner" type="submit" disabled>{english ? "Submit application" : "Submeter candidatura"}</button>
       </form>
@@ -139,6 +144,9 @@ const capabilities = [
 </script>
 <style>
   @import "../../../../source-ao/partner-application.css";
+  .partner-honeypot{position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important}
+  .partner-turnstile{margin:14px 0 8px;min-height:65px;max-width:100%;overflow:hidden}
+  .partner-preview button:disabled{opacity:.48;cursor:not-allowed}
   .partner-preview-bar{display:flex;justify-content:space-between;gap:18px;padding:10px clamp(16px,5vw,72px);background:#061827;color:#c8d7e4;font-size:10px;font-weight:750;letter-spacing:.12em}
   .partner-preview-bar a{color:#fff;text-decoration:none}
   .partner-stage-note{margin:0;padding:11px clamp(16px,5vw,72px);background:#f6f9fb;border-bottom:1px solid #dce5ec;color:#526879;font-size:11px;line-height:1.55}
