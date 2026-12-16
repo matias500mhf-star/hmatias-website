@@ -63,7 +63,7 @@ async function prepareSecureIntake(){
   securityStatus('A verificar o serviço seguro de pedidos…','Checking the secure request service…');
   syncSubmitAvailability();
   try{
-    const response=await fetch(apiBase()+'/api/website-leads/config',{
+    const response=await fetch(apiBase()+'/api/public-intake/config',{
       headers:{accept:'application/json'},cache:'no-store',signal:AbortSignal.timeout(6500)
     });
     if(!response.ok)throw new Error('intake_config_unavailable');
