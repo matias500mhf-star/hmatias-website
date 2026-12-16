@@ -17,7 +17,12 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.locator("#projetos")).toContainText("TRABALHOS SELECIONADOS");
     await expect(page.locator("#projetos")).toContainText("As legendas descrevem apenas os elementos visíveis.");
     await expect(page.locator("#projetos")).not.toContainText("Luanda, Angola");
-    await expect(page.locator("#projetos .project-card img")).toHaveCount(3);
+    await expect(page.locator("#projetos .project-card img")).toHaveCount(4);
+    await expect(page.locator("#projetos")).toContainText("Galpão com Estrutura Metálica");
+    await expect(page.locator("#projetos")).toContainText("Preparação de Terreno");
+    await expect(page.locator("#projetos")).toContainText("Substituição de Cobertura Metálica");
+    await expect(page.locator("#projetos")).toContainText("Pavilhões Rurais Concluídos");
+    await expect(page.locator("#projetos")).not.toContainText("Estrutura de betão compartimentada");
     await expect(page.locator(".partner-logo-synvor img")).toBeVisible();
     await expect(page.locator('a[href*="synvor-industrial.com"]')).toHaveCount(0);
     await expect(page.locator(".hero-image-wrap img")).toHaveAttribute("alt", /obra|construção/i);
@@ -180,7 +185,11 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     expect(portugueseAlts.join(" ").toLowerCase()).toContain("cofragem");
     expect(portugueseAlts.join(" ")).toContain("blocos de betão");
     expect(portugueseAlts.join(" ")).toContain("vão de acesso");
-    await expect(page.locator("#obras .works-catalogue-card")).toHaveCount(9);
+    await expect(page.locator("#obras .works-catalogue-card")).toHaveCount(12);
+    for (const title of ["Cofragem e execução de fundações", "Preparação de pavimento em área coberta", "Betonagem em área coberta", "Alvenaria com vão de acesso"]) {
+      await expect(page.locator("#obras .works-catalogue-card").filter({ hasText: title })).toHaveCount(1);
+    }
+    await expect(page.locator("#obras")).not.toContainText("Estrutura de betão compartimentada");
     await expect(page.locator("#fornecimentos .works-catalogue-card")).toHaveCount(3);
     await expect(page.locator("#terceira-nave-avicultura .poultry-image-validation-note")).toBeVisible();
     await expect(page.locator("#terceira-nave-avicultura img")).toHaveCount(0);
@@ -203,7 +212,11 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     expect(englishAlts.join(" ")).toContain("Formwork");
     expect(englishAlts.join(" ")).toContain("concrete-block");
     expect(englishAlts.join(" ")).toContain("access opening");
-    await expect(page.locator("#works .works-catalogue-card")).toHaveCount(9);
+    await expect(page.locator("#works .works-catalogue-card")).toHaveCount(12);
+    for (const title of ["Foundation formwork and execution", "Floor preparation in a covered area", "Concrete placement in a covered area", "Masonry wall with access opening"]) {
+      await expect(page.locator("#works .works-catalogue-card").filter({ hasText: title })).toHaveCount(1);
+    }
+    await expect(page.locator("#works")).not.toContainText("Compartmented concrete structure");
     await expect(page.locator("#supply-records .works-catalogue-card")).toHaveCount(3);
     await expect(page.locator("#third-poultry-house .poultry-image-validation-note")).toBeVisible();
     await expect(page.locator("#third-poultry-house img")).toHaveCount(0);
