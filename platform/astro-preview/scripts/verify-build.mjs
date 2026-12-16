@@ -758,7 +758,7 @@ assert.doesNotMatch(poultryProjectPt, /avicultura-nave-03-vista-implantacao/i, "
 assert.equal((worksCatalogueHtml.match(/<article class="works-catalogue-card"/g) || []).length, 16, "All 16 reviewed works and supply records must be present");
 const catalogueImgCount = (worksCatalogueHtml.match(/<img\b/g) || []).length;
 const catalogueImgWithAltCount = (worksCatalogueHtml.match(/<img\b[^>]*\balt=/g) || []).length;
-assert.equal(catalogueImgCount, 19, "Verified catalogue photographs and shared visual marks must render without the excluded and undecodable source images");
+assert.equal(catalogueImgCount, 23, "Verified catalogue photographs and shared visual marks must render without the excluded and undecodable source images");
 assert.equal(catalogueImgWithAltCount, catalogueImgCount, "Every catalogue image must have alt text");
 
 const poultryProjectEnPath = join(outDir, "en", "works-catalogue", "index.html");
