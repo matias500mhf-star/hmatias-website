@@ -36,6 +36,7 @@
       email:'email',service:'service_type',details:'notes',location:'location',
       date:'preferred_date',channel:'meeting_mode',window:'time_window'},
     {id:'cleanQuoteForm',kind:'clean',name:'name',phone:'phone',location:'location'},
+    {id:'supplyRequestForm',kind:'supply',name:'client_name',phone:'phone',email:'email',location:'location'},
   ];
   const text=(pt,english)=>en?english:pt;
   // Campaign information is read only when the visitor submits a lead form.
@@ -82,6 +83,26 @@
         alternativeLabel&&text('Alternativa equivalente: ','Equivalent alternative: ')+alternativeLabel,
         get('supply_specification')&&text('Especificações técnicas / norma: ','Technical specifications / standard: ')+get('supply_specification')
       ].filter(Boolean).join('\n').slice(0,2400);
+    }
+    if(config.kind==='supply'){
+      const keys=Array.from(fd.keys());
+      const indices=[...new Set(keys.map(key=>key.match(/^item_(\d+)$/)?.[1]).filter(Boolean))].slice(0,10);
+      const items=indices.map(index=>({
+        item:get('item_'+index).slice(0,180),
+        spec:get('spec_'+index).slice(0,220),
+        qty:get('qty_'+index).slice(0,80)
+      })).filter(item=>item.item&&item.qty);
+      const lines=[
+        text('PEDIDO DE FORNECIMENTO / SOURCING','SUPPLY / SOURCING REQUEST'),
+        get('target_date')&&text('Prazo pretendido: ','Target date: ')+get('target_date').slice(0,100),
+        ...items.map((item,index)=>[
+          (index+1)+'. '+item.item,
+          (item.spec?text('Referência / especificação: ','Reference / specification: ')+item.spec:''),
+          text('Quantidade / unidade: ','Quantity / unit: ')+item.qty
+        ].filter(Boolean).join('\n')),
+        get('notes')&&text('Logística / observações: ','Logistics / notes: ')+get('notes').slice(0,1200)
+      ].filter(Boolean);
+      return lines.join('\n\n').slice(0,2400);
     }
     if(config.kind==='clean'){
       let items=[];
@@ -201,7 +222,7 @@
         kind:config.kind,nonce,consent:input.checked,website:'',turnstileToken:challengeToken,
         attribution:campaignAttribution(),
         name:get(config.name),company:get(config.company),phone:get(config.phone),
-        email:get(config.email),service:config.kind==='clean'?'HMATIAS Clean':
+        email:get(config.email),service:config.kind==='clean'?'HMATIAS Clean':config.kind==='supply'?'HMATIAS Supply':
           get(config.service)||text('Contacto comercial','Business enquiry'),
         location:get(config.location),
         details:detail(config,fd)
@@ -229,7 +250,7 @@
         nonce=crypto.randomUUID();
         // Consent-gated GA4 tracking receives no contact details or lead references.
         const leadTypes={contact:'general_quote',business:'business_services_request',
-          appointment:'appointment_request',clean:'clean_quote_request'};
+          appointment:'appointment_request',clean:'clean_quote_request',supply:'supply_quote_request'};
         window.hmatiasAnalytics?.confirmLead?.(leadTypes[config.kind]||'general_quote','website');
       }catch{
         status.textContent=text(
