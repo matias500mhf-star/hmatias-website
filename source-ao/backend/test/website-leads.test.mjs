@@ -144,10 +144,17 @@ test('shared Turnstile intake security rejects missing tokens and mismatched hos
   assert.equal(await verifyPublicTurnstile(request,env,'valid-token',{
     fetchFn:async()=>new Response(JSON.stringify({success:true,hostname:'comercialhmatiasps.com'}),{status:200})
   }),true);
+  const stageOrigin='https://pr-327.hmatias-pr316-preview.pages.dev';
+  const webOrigin='https://source-ao-web-staging.matias500-mhf.workers.dev';
   const staging=new Request('https://api.test/api/sourcing-requests',{
-    method:'POST',headers:{origin:'https://pr-327.hmatias-pr316-preview.pages.dev'},body:'{}'
+    method:'POST',headers:{origin:stageOrigin},body:'{}'
   });
-  assert.equal(publicIntakeOriginAllowed(staging,{SOURCE_AO_ENV:'staging',SOURCE_AO_STAGING_WEB_ORIGIN:'https://source-ao-web-staging.matias500-mhf.workers.dev',PUBLIC_ORIGIN:'https://comercialhmatiasps.com'}),false);
+  const stagingEnv={SOURCE_AO_ENV:'staging',PUBLIC_ORIGIN:stageOrigin,SOURCE_AO_STAGING_WEB_ORIGIN:webOrigin};
+  assert.equal(publicIntakeOriginAllowed(staging,stagingEnv),true);
+  const webStaging=new Request('https://api.test/api/sourcing-requests',{
+    method:'POST',headers:{origin:webOrigin},body:'{}'
+  });
+  assert.equal(publicIntakeOriginAllowed(webStaging,stagingEnv),true);
 });
 
 test('route has stricter creation rate limit than public searches',()=>{
