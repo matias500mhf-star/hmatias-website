@@ -106,7 +106,8 @@ test('partner application does not expose private contact in response',async()=>
     capabilities:['facilities','plumbing'],
     sectors:['construction'],
     note:'Disponível para manutenção e pequenas obras.',
-    privacy_consent:true
+    privacy_consent:true,
+    turnstileToken:'synthetic-valid-turnstile-token'
   }),env,{fetchFn:async()=>new Response(JSON.stringify({success:true,hostname:'comercialhmatiasps.com'}),{status:200})});
   assert.equal(res.status,201);
   const body=await res.json();
