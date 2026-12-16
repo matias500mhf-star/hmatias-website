@@ -1,6 +1,7 @@
 import {isAdmin,normalizeSearch} from './index.js';
 import {encryptPrivateText,decryptPrivateText,sha256Hex} from './sourcing.js';
 import {allowedConfiguredPublicOrigin} from './public-cors.js';
+import {verifyPublicTurnstile} from './public-intake-security.js';
 
 const PARTNER_TYPES=new Set(['supplier','subcontractor','service_provider','technical_partner','strategic_partner']);
 const COUNTRIES=new Set(['AO','NA','ZA']);
@@ -107,7 +108,8 @@ function validate(input={}){
   }};
 }
 
-export async function createPartnerApplication(request,env){
+export async function createPartnerApplication(request,env,{fetchFn=fetch}={}){
+  if(!allowedConfiguredPublicOrigin(request,env))return fail(env,403,'origin_not_allowed','This request origin is not allowed.');
   if(!(request.headers.get('content-type')||'').includes('application/json'))
     return fail(env,415,'json_required','JSON body required.');
   const raw=await request.text();
@@ -115,6 +117,7 @@ export async function createPartnerApplication(request,env){
   let input;
   try{input=JSON.parse(raw)}catch{return fail(env,400,'invalid_json','Invalid JSON request.')}
   if(!input||typeof input!=='object'||Array.isArray(input))return fail(env,400,'invalid_request','Invalid application.');
+  if(typeof input.website_url==='string'&&input.website_url.trim())return fail(env,400,'invalid_submission','Invalid application submission.');
   const valid=validate(input);
   if(!valid.ok){
     const messages={
@@ -135,6 +138,7 @@ export async function createPartnerApplication(request,env){
     return fail(env,400,valid.code,messages[valid.code]||'Invalid partner application.');
   }
   if(!env.PII_ENCRYPTION_KEY)return fail(env,503,'privacy_key_unavailable','Secure application intake is not configured.');
+  if(!(await verifyPublicTurnstile(request,env,input.turnstileToken,{fetchFn})))return fail(env,403,'turnstile_verification_failed','Complete the security check before submitting the application.');
   const v=valid.value;
   const normalized=normalizeSearch(v.companyName).replace(/\s+/g,' ').trim();
   const dedupeKey=await sha256Hex(normalized+'|'+normalizeSearch(v.registration));
