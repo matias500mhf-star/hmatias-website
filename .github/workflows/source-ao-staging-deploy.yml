@@ -42,7 +42,8 @@ jobs:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID || '080c9eefe0c4dd70619fa213756e69ca' }}
       SOURCE_AO_STAGING_D1_ID: ${{ secrets.SOURCE_AO_STAGING_D1_ID || vars.SOURCE_AO_STAGING_D1_ID }}
-      SOURCE_AO_STAGING_PUBLIC_ORIGIN: ${{ vars.SOURCE_AO_STAGING_WEB_ORIGIN || secrets.SOURCE_AO_STAGING_WEB_ORIGIN }}
+      SOURCE_AO_STAGING_PUBLIC_ORIGIN: https://pr-327.hmatias-pr316-preview.pages.dev
+      SOURCE_AO_STAGING_WEB_ORIGIN: ${{ vars.SOURCE_AO_STAGING_WEB_ORIGIN || secrets.SOURCE_AO_STAGING_WEB_ORIGIN }}
       WEBSITE_LEADS_TURNSTILE_SITE_KEY: ${{ vars.WEBSITE_LEADS_TURNSTILE_SITE_KEY }}
       SOURCE_AO_API_BASE: ${{ vars.SOURCE_AO_STAGING_API_BASE || secrets.SOURCE_AO_STAGING_API_BASE }}
       SOURCE_AO_RUN_PILOT: ${{ inputs.run_pilot }}
@@ -71,6 +72,7 @@ jobs:
             CLOUDFLARE_ACCOUNT_ID
             SOURCE_AO_STAGING_D1_ID
             SOURCE_AO_STAGING_PUBLIC_ORIGIN
+            SOURCE_AO_STAGING_WEB_ORIGIN
             SOURCE_AO_API_BASE
             WEBSITE_LEADS_TURNSTILE_SITE_KEY
           )
@@ -102,7 +104,18 @@ jobs:
             exit 2
           fi
           case "$SOURCE_AO_STAGING_PUBLIC_ORIGIN" in https://*) ;; *) echo 'Staging public origin must use HTTPS' >&2; exit 2;; esac
+          case "$SOURCE_AO_STAGING_WEB_ORIGIN" in https://*) ;; *) echo 'Staging web Worker origin must use HTTPS' >&2; exit 2;; esac
           case "$SOURCE_AO_API_BASE" in https://*) ;; *) echo 'Staging API base must use HTTPS' >&2; exit 2;; esac
+          node --input-type=module <<'NODE'
+          const productionHosts = new Set(['comercialhmatiasps.com','www.comercialhmatiasps.com']);
+          for (const name of ['SOURCE_AO_STAGING_PUBLIC_ORIGIN','SOURCE_AO_STAGING_WEB_ORIGIN','SOURCE_AO_API_BASE']) {
+            const url = new URL(process.env[name]);
+            const host = url.hostname.toLowerCase();
+            if (productionHosts.has(host) || host.endsWith('.comercialhmatiasps.com')) {
+              throw new Error(name + ' must not point to the official HMATIAS production domain or its subdomains.');
+            }
+          }
+          NODE
           if ! [[ "$WEBSITE_LEADS_TURNSTILE_SITE_KEY" =~ ^[0-9A-Za-z_-]{8,180}$ ]]; then
             echo '::error title=Website lead Turnstile site key missing::Configure WEBSITE_LEADS_TURNSTILE_SITE_KEY as an environment variable in source-ao-staging.' >&2
             exit 2
