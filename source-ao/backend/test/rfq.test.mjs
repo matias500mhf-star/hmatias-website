@@ -28,16 +28,17 @@ export function testEnvironment(){
     async first(){return db.prepare(sql).get(...args)||null;},
     async all(){return {results:db.prepare(sql).all(...args)};}
   };},async all(){return {results:db.prepare(sql).all()};}};},async batch(statements){return Promise.all(statements.map(s=>s.run()));}};
-  return {db,env:{SOURCE_AO_DB:adapter,PII_ENCRYPTION_KEY:'synthetic-test-encryption-key',ADMIN_API_TOKEN:'synthetic-test-admin-token',CONFIRMATION_SECRET:'synthetic-test-confirmation-secret',CONTACT_RETENTION_DAYS:'180'}};
+  return {db,env:{SOURCE_AO_DB:adapter,PII_ENCRYPTION_KEY:'synthetic-test-encryption-key',ADMIN_API_TOKEN:'synthetic-test-admin-token',CONFIRMATION_SECRET:'synthetic-test-confirmation-secret',CONTACT_RETENTION_DAYS:'180',WEBSITE_LEADS_TURNSTILE_SECRET:'synthetic-turnstile-secret'}};
 }
 export function rfqFixture(){return {
-  rfq_version:1,client_token:'a'.repeat(64),consent:true,website:'',
+  rfq_version:1,client_token:'a'.repeat(64),consent:true,website:'',turnstileToken:'synthetic-valid-turnstile-token',
   items:[{catalog_item_id:'item-ppe-workplace-safety',category:'forged-category',description:'Luvas de proteção',specification:'Tamanho L, EN 388',quantity:25,unit:'par'},{catalog_item_id:'item-vci-corrosion-protection',description:'Proteção VCI',specification:'Ficha técnica necessária',quantity:4,unit:'rolo'}],
   requester_name:'Cliente de teste',company:'Empresa de teste',tax_id:'5001578065',buyer_type:'company',requester_contact:'+244 900 000 000',contact_channel:'whatsapp',
   sector:'construction_infrastructure',incoterm:'DDP',required_certifications:['quality_mtr','three_way_matching'],
   location:'Viana, Luanda',needed_by:'',urgency:'urgent',intent:'recurring',alternatives:'discuss',budget:'100000',notes:'Pedido sintético',origin:'catalog',language:'pt'
 };}
-const request=(data)=>new Request('https://api.test/api/sourcing-requests',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data)});
+const request=(data,origin='https://comercialhmatiasps.com')=>new Request('https://api.test/api/sourcing-requests',{method:'POST',headers:{origin,'content-type':'application/json'},body:JSON.stringify(data)});
+const turnstileFetch=async()=>new Response(JSON.stringify({success:true,hostname:'comercialhmatiasps.com'}),{status:200});
 const admin=(url,options={})=>new Request('https://api.test'+url,{...options,headers:{authorization:'Bearer synthetic-test-admin-token','content-type':'application/json'}});
 
 async function createSupplierVerificationFixture({available=true,quantity=25}={}) {
@@ -235,7 +236,7 @@ test('a catalog family created and published in Ops Desk is accepted by the live
 
   const input=rfqFixture();
   input.items=[{...input.items[0],catalog_item_id:itemId,category:'construction',description:'Artigo de teste live'}];
-  const result=await createSourcingRequest(request(input),env);
+  const result=await createSourcingRequest(request(input),env,{fetchFn:turnstileFetch});
   assert.equal(result.status,201);
   const stored=db.prepare('SELECT count(*) n FROM sourcing_requests').get().n;
   assert.equal(stored,1);
@@ -255,13 +256,26 @@ test('a private catalog family cannot be selected in a public RFQ',async()=>{
   db.close();
 });
 
+test('RFQ rejects missing, invalid and wrong-host Turnstile challenges before writing to D1',async()=>{
+  const {db,env}=testEnvironment();
+  const input=rfqFixture();
+  const missing={...input};delete missing.turnstileToken;
+  const denied=await createSourcingRequest(request(missing),env);
+  assert.equal(denied.status,403);
+  assert.equal((await denied.json()).error.code,'turnstile_verification_failed');
+  const wrongHost=await createSourcingRequest(request(input),env,{fetchFn:async()=>new Response(JSON.stringify({success:true,hostname:'attacker.example'}),{status:200})});
+  assert.equal(wrongHost.status,403);
+  assert.equal(db.prepare('SELECT count(*) n FROM sourcing_requests').get().n,0);
+  db.close();
+});
+
 test('RFQ persists once, encrypts qualification and restricts disclosure to admin',async()=>{
   const {db,env}=testEnvironment();const input=rfqFixture();
   const first=await createSourcingRequest(request(input),env);assert.equal(first.status,201);
   const created=(await first.json()).request;assert.equal(created.item_count,2);
   const retry=await createSourcingRequest(request(input),env);assert.equal(retry.status,200);assert.equal((await retry.json()).request.id,created.id);
   assert.equal(db.prepare('SELECT count(*) n FROM sourcing_requests').get().n,1);
-  const changed=await createSourcingRequest(request({...input,notes:'Changed payload'}),env);assert.equal(changed.status,409);
+  const changed=await createSourcingRequest(request({...input,notes:'Changed payload'}),env,{fetchFn:turnstileFetch});assert.equal(changed.status,409);
   const stored=db.prepare('SELECT * FROM sourcing_requests').get();
   assert.ok(!JSON.stringify(stored).includes(input.requester_name));assert.ok(!JSON.stringify(stored).includes(input.requester_contact));assert.ok(!JSON.stringify(stored).includes(input.tax_id));assert.ok(!JSON.stringify(stored).includes(input.client_token));
   const tracking=await getSourcingRequest(new Request('https://api.test'+created.status_path),env,created.id);
