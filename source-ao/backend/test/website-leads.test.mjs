@@ -126,6 +126,37 @@ test('isolated PR preview and staging web Worker origins are accepted only by th
   assert.equal(webStageChallenge,true);
 });
 
+test('public intake config is independent from website-lead feature toggle and never exposes secrets',async()=>{
+  const {publicIntakeConfig}=await import('../src/public-intake-security.js');
+  const request=new Request('https://worker.example/api/public-intake/config',{
+    headers:{origin:'https://comercialhmatiasps.com'}
+  });
+  const env={
+    PUBLIC_ORIGIN:'https://comercialhmatiasps.com',
+    SOURCE_AO_DB:{},
+    PII_ENCRYPTION_KEY:'synthetic-private-key',
+    WEBSITE_LEADS_TURNSTILE_SECRET:'synthetic-turnstile-secret',
+    WEBSITE_LEADS_TURNSTILE_SITE_KEY:'0x4AAAAA-test-site-key',
+    WEBSITE_LEAD_INTAKE_ENABLED:'false'
+  };
+  const response=publicIntakeConfig(request,env);
+  assert.equal(response.status,200);
+  assert.equal(response.headers.get('access-control-allow-origin'),'https://comercialhmatiasps.com');
+  const config=await response.json();
+  assert.equal(config.ok,true);
+  assert.equal(config.enabled,true);
+  assert.equal(config.turnstileSiteKey,env.WEBSITE_LEADS_TURNSTILE_SITE_KEY);
+  assert.equal(Object.hasOwn(config,'secret'),false);
+  assert.equal(JSON.stringify(config).includes(env.WEBSITE_LEADS_TURNSTILE_SECRET),false);
+  assert.equal(publicIntakeConfig(new Request('https://worker.example/api/public-intake/config',{
+    headers:{origin:'https://attacker.example'}
+  }),env).status,403);
+  const incomplete=publicIntakeConfig(request,{...env,WEBSITE_LEADS_TURNSTILE_SECRET:''});
+  const disabled=await incomplete.json();
+  assert.equal(disabled.enabled,false);
+  assert.equal(Object.hasOwn(disabled,'turnstileSiteKey'),false);
+});
+
 test('shared Turnstile intake security rejects missing tokens and mismatched hostnames',async()=>{
   const {verifyPublicTurnstile,publicIntakeOriginAllowed}=await import('../src/public-intake-security.js');
   const request=new Request('https://api.test/api/sourcing-requests',{
