@@ -65,7 +65,7 @@
     // Opt-in to persisted institutional leads after the Worker capability check.
     // Keep WhatsApp and email working if the backend remains disabled.
     if(!leadEndpoint && document.querySelector('#contactForm,#businessContactForm,#bookingRequestForm')){
-      loadScript('script[data-hmatias-website-leads]','website-lead-client.js?v=20261216-supply-intake2','hmatiasWebsiteLeads',document.body);
+      loadScript('script[data-hmatias-website-leads]','website-lead-client.js?v=20261216-supply-intake3','hmatiasWebsiteLeads',document.body);
     }
     loadScript('script[data-hmatias-site-enhancements]', 'site-enhancements.js?v=20261019-icons1', 'hmatiasSiteEnhancements');
     loadScript('script[data-hmatias-growth-intelligence]', 'growth-intelligence.js?v=20261009-email-cta1', 'hmatiasGrowthIntelligence');
