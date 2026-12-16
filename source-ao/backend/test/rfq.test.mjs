@@ -605,6 +605,18 @@ test('purchase orders remain linked to sourcing requests and expose only token-p
   assert.match(trackingPage,/name="referrer" content="no-referrer"/,'Private tracking page must not send its bearer token as a referrer');
 });
 
+test('public sourcing intake rejects a filled honeypot before Turnstile or D1',async()=>{
+  const {db,env}=testEnvironment();
+  const result=await createSourcingRequest(request({
+    requirement_text:'Tubo PVC',requester_contact:'+244 900 000 000',location:'Luanda',
+    turnstileToken:'synthetic-token',website:'https://spam.example'
+  }),env,{fetchFn:turnstileFetch});
+  assert.equal(result.status,400);
+  assert.equal((await result.json()).error.code,'invalid_submission');
+  assert.equal(db.prepare('SELECT count(*) n FROM sourcing_requests').get().n,0);
+  db.close();
+});
+
 test('legacy quick sourcing intake now requires Turnstile before D1 write',async()=>{
   const {db,env}=testEnvironment();
   const input={requirement_text:'Tubo PVC',requester_contact:'+244 900 000 000',location:'Luanda'};
