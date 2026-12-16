@@ -234,7 +234,7 @@ assert.doesNotMatch(html, /OBRA REAL HMATIAS|IMAGENS DE TRABALHOS REAIS/, "Portu
 for (const activity of ["Construção e remodelação", "Manutenção de instalações", "Aquisição e fornecimento técnico", "Serviços empresariais"]) {
   assert.ok(html.includes(activity), `Activity missing: ${activity}`);
 }
-for (const project of ["Estrutura metálica e alvenaria de apoio em execução", "Movimentação e preparação de terreno", "Estrutura metálica em execução", "Instalações embutidas e alvenaria em execução"]) {
+for (const project of ["Galpão com Estrutura Metálica", "Preparação de Terreno", "Substituição de Cobertura Metálica", "Pavilhões Rurais Concluídos"]) {
   assert.ok(html.includes(project), `Project missing: ${project}`);
 }
 
