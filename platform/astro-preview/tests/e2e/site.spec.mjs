@@ -13,8 +13,8 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.locator(".contact-details a[href^='https://wa.me/']")).toBeVisible();
     await expect(page.getByText("geral@comercialhmatiasps.com").first()).toBeAttached();
     await expect(page.locator("#servicos .service-row")).toHaveCount(4);
-    await expect(page.locator("#projetos")).toContainText("Trabalhos seleccionados");
-    await expect(page.locator("#projetos")).toContainText("TRABALHOS SELECCIONADOS");
+    await expect(page.locator("#projetos")).toContainText("Trabalhos selecionados");
+    await expect(page.locator("#projetos")).toContainText("TRABALHOS SELECIONADOS");
     await expect(page.locator("#projetos")).toContainText("As legendas descrevem apenas os elementos visíveis.");
     await expect(page.locator("#projetos")).not.toContainText("Luanda, Angola");
     await expect(page.locator("#projetos .project-card img")).toHaveCount(3);
@@ -74,7 +74,7 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.getByRole("heading", { name: "Construção civil" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Movimentação e regularização de terreno" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Pavilhões com cobertura metálica" })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "Instalações embutidas e alvenaria em execução" })).toBeVisible();
+    await expect(page.getByRole("heading", { name: "Paredes, vãos e elementos estruturais" })).toBeVisible();
     await expect(page.locator(".construction-work-card img")).toHaveCount(6);
     await expect(page.locator("#trabalhos")).toContainText(/arquivo visual/i);
     await expect(page.locator("#trabalhos")).not.toContainText(/registos de trabalhos HMATIAS/i);
@@ -186,13 +186,11 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.locator("#terceira-nave-avicultura img")).toHaveCount(0);
     await expect(privateWork.locator('img[src*="images.unsplash.com"]')).toHaveCount(0);
 
-    const pavilion = page.locator("#pavilhao-industrial");
-    await expect(pavilion.getByRole("heading", { level: 2 })).toContainText("Pavilhão industrial");
-    await expect(pavilion.locator("img")).toHaveCount(3);
-    const pavilionAlts = await pavilion.locator("img").evaluateAll(images => images.map(image => image.alt));
-    expect(pavilionAlts.join(" ").toLowerCase()).toContain("cofragem");
-    expect(pavilionAlts.join(" ").toLowerCase()).toContain("estrutura metálica");
-    expect(pavilionAlts.join(" ").toLowerCase()).toContain("vista exterior");
+    await expect(page.locator("#pavilhao-industrial")).toHaveCount(0);
+    const pavilion = page.locator("#obras .works-catalogue-card").filter({ hasText: "Pavilhões com cobertura metálica" });
+    await expect(pavilion).toHaveCount(1);
+    await expect(pavilion.locator("img[alt]")).toHaveCount(1);
+    await expect(pavilion.locator("img[alt]")).toHaveAttribute("alt", /Dois pavilhões alongados com cobertura metálica/);
     await expect(pavilion.locator('img[src*="images.unsplash.com"]')).toHaveCount(0);
 
     await page.goto("/en/works-catalogue/");
@@ -211,13 +209,11 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.locator("#third-poultry-house img")).toHaveCount(0);
     await expect(englishWork.locator('img[src*="images.unsplash.com"]')).toHaveCount(0);
 
-    const industrialPavilion = page.locator("#industrial-pavilion");
-    await expect(industrialPavilion.getByRole("heading", { level: 2 })).toContainText("Industrial pavilion");
-    await expect(industrialPavilion.locator("img")).toHaveCount(3);
-    const pavilionEnglishAlts = await industrialPavilion.locator("img").evaluateAll(images => images.map(image => image.alt));
-    expect(pavilionEnglishAlts.join(" ").toLowerCase()).toContain("foundation");
-    expect(pavilionEnglishAlts.join(" ").toLowerCase()).toContain("steel roof structure");
-    expect(pavilionEnglishAlts.join(" ").toLowerCase()).toContain("exterior view");
+    await expect(page.locator("#industrial-pavilion")).toHaveCount(0);
+    const industrialPavilion = page.locator("#works .works-catalogue-card").filter({ hasText: "Pavilions with metal roofing" });
+    await expect(industrialPavilion).toHaveCount(1);
+    await expect(industrialPavilion.locator("img[alt]")).toHaveCount(1);
+    await expect(industrialPavilion.locator("img[alt]")).toHaveAttribute("alt", /Two elongated pavilions with metal roofing/);
     await expect(industrialPavilion.locator('img[src*="images.unsplash.com"]')).toHaveCount(0);
 
     await page.goto("/construcao/");
