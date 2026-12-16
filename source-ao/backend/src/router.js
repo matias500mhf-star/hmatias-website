@@ -343,8 +343,23 @@ export default {
       response=securityFailure(env,requestId);
     }
 
-    if(url.pathname==='/api/sourcing-requests'||url.pathname==='/api/partner-applications'||url.pathname==='/api/website-leads'||url.pathname==='/api/website-leads/config') {
-      response=applyPublicApiCors(response,request,env,{methods:'GET, POST, OPTIONS',headers:'authorization,content-type'});
+    const publicReadRoute=url.pathname==='/ready'||
+      url.pathname==='/api/automation/status'||
+      url.pathname==='/api/catalog'||
+      url.pathname==='/api/search'||
+      url.pathname==='/api/search-intelligence'||
+      url.pathname==='/api/procurement-mission'||
+      /^\\/api\\/sourcing-requests\\/[^/]+$/.test(url.pathname)||
+      /^\\/api\\/purchase-orders\\/po_[0-9a-f-]{36}$/.test(url.pathname);
+    const publicWriteRoute=url.pathname==='/api/sourcing-requests'||
+      url.pathname==='/api/partner-applications'||
+      url.pathname==='/api/website-leads'||
+      url.pathname==='/api/website-leads/config';
+    if(publicReadRoute||publicWriteRoute) {
+      response=applyPublicApiCors(response,request,env,{
+        methods:request.method==='GET'?'GET, OPTIONS':'POST, OPTIONS',
+        headers:'content-type'
+      });
     }
     const hardened=hardenResponse(response,requestId,rateMeta);
     console.log(safeRequestLog({
