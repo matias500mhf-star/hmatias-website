@@ -99,9 +99,12 @@
           <label class="wide">Nota comercial<textarea name="note" maxlength="1600" rows="5" placeholder="Experiência, cobertura geográfica, equipa, principais capacidades e tipo de colaboração" aria-label="Nota comercial da candidatura"></textarea></label>
         </div>
 
+        <div class="partner-honeypot" aria-hidden="true" style="position:absolute!important;left:-10000px!important;top:auto!important;width:1px!important;height:1px!important;overflow:hidden!important"><label>Website confirmation<input name="website_url" tabindex="-1" autocomplete="off"></label></div>
         <label class="consent"><input id="confirmAccuracy" name="privacy_consent" type="checkbox" value="true" required aria-label="Confirmo que a informação é verdadeira e autorizo o tratamento para avaliação e acompanhamento comercial"><span>Confirmo que a informação submetida é verdadeira e autorizo a HMATIAS a utilizá-la para avaliar esta candidatura e, quando aplicável, gerir o seguimento e uma eventual relação comercial, nos termos da <a href="privacy.html" target="_blank" rel="noopener">Política de Privacidade</a>.</span></label>
         <p class="privacy-note">Não envie documentos confidenciais, BI, passaporte, dados bancários ou ficheiros nesta página. Documentação adicional só será solicitada pela HMATIAS após triagem.</p>
 
+        <div id="partnerTurnstile" class="partner-turnstile" aria-label="Verificação de segurança" style="margin:14px 0 8px;min-height:65px"></div>
+        <p id="partnerSecurityStatus" class="privacy-note" role="status" aria-live="polite"></p>
         <div id="formStatus" class="status" role="status" aria-live="polite" aria-label="Estado da submissão"></div>
         <button id="submitPartner" type="submit" disabled aria-label="Submeter candidatura à rede de parceiros">Submeter candidatura</button>
       </form>
