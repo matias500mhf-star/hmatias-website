@@ -91,6 +91,14 @@ test.describe("HMATIAS Supply catalogue search", () => {
     });
 
     test(`WhatsApp handoff includes the completed request in ${route.language}`, async ({ page }) => {
+      await page.addInitScript(() => {
+        const openedUrls: string[] = [];
+        Object.defineProperty(window, "__hmatiasOpenedUrls", { value: openedUrls });
+        window.open = ((url?: string | URL) => {
+          openedUrls.push(String(url ?? ""));
+          return null;
+        }) as typeof window.open;
+      });
       await page.goto(route.path);
       await page.locator("#quick-rfq-category").selectOption("construction");
       await page.locator("#quick-rfq-item").fill("Chapas perfiladas");
@@ -98,17 +106,18 @@ test.describe("HMATIAS Supply catalogue search", () => {
       await page.locator("#quick-rfq-unit").selectOption("m²");
       await page.locator("#quick-rfq-location").fill("Benguela, Lobito");
 
-      const popupPromise = page.context().waitForEvent("page");
       await page.locator("[data-quick-rfq-whatsapp]").click();
-      const popup = await popupPromise;
-      const whatsappUrl = new URL(popup.url());
+      const openedUrls = await page.evaluate(() =>
+        (window as Window & { __hmatiasOpenedUrls?: string[] }).__hmatiasOpenedUrls || []
+      );
+      expect(openedUrls).toHaveLength(1);
+      const whatsappUrl = new URL(openedUrls[0]);
       expect(["wa.me", "api.whatsapp.com"].includes(whatsappUrl.hostname)).toBe(true);
       const message = whatsappUrl.searchParams.get("text") || "";
       expect(message).toContain(route.language === "en" ? "Construction materials" : "Materiais de construção");
       expect(message).toContain("Chapas perfiladas");
       expect(message).toContain("50 m²");
       expect(message).toContain("Benguela, Lobito");
-      await popup.close();
     });
   }
 
