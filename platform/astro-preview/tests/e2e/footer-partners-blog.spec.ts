@@ -225,8 +225,7 @@ for (const homepage of homepageRoutes) {
     await expect(partners.nth(3).locator("img")).toHaveCount(0);
     await expect(partners.nth(4).locator("img")).toHaveAttribute("alt", "SYNVOR Industrial");
     await expect(partners.nth(4)).not.toHaveAttribute("href");
-    await expect(partners.nth(4).locator(".partner-country-badge")).toHaveText("PT");
-    await expect(partners.nth(4).locator("svg[aria-label*='Portugal']")).toHaveCount(1);
+    await expect(partners.nth(4).locator(".partner-country-badge, .partner-portugal-flag")).toHaveCount(0);
     await expect(partners.nth(5).locator("img")).toHaveAttribute("alt", "Kent Offshore");
     await expect(page.locator(".partner-section")).not.toContainText(/FRANSGA|FORMICASA/i);
     await expect(page.locator(".partner-logo img")).toHaveCount(4);
