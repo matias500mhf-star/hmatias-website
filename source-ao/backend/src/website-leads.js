@@ -1,4 +1,5 @@
 import {encryptPrivateText,decryptPrivateText,sha256Hex,isAdmin} from './sourcing.js';
+import {allowedConfiguredPublicOrigin} from './public-cors.js';
 
 const ALLOWED_ORIGINS=new Set(['https://comercialhmatiasps.com','https://www.comercialhmatiasps.com']);
 const STAGING_PREVIEW_ORIGIN='https://pr-327.hmatias-pr316-preview.pages.dev';
@@ -13,11 +14,13 @@ function isStagingWorker(request){
   try{return new URL(request.url).hostname.toLowerCase()===STAGING_API_HOST;}
   catch{return false;}
 }
-function allowedPublicOrigin(request){
+function allowedPublicOrigin(request,env={}){
   const origin=request.headers.get('origin')||'';
-  return isStagingWorker(request)
-    ? origin===STAGING_PREVIEW_ORIGIN
-    : ALLOWED_ORIGINS.has(origin);
+  if(isStagingWorker(request)) {
+    if(env.SOURCE_AO_ENV!=='staging')return false;
+    return origin===STAGING_PREVIEW_ORIGIN||allowedConfiguredPublicOrigin(request,env)===origin;
+  }
+  return ALLOWED_ORIGINS.has(origin);
 }
 function headers(request){
   const origin=request.headers.get('origin')||'';
@@ -90,13 +93,13 @@ export function validateWebsiteLead(value){
 }
 
 export function websiteLeadConfig(request,env){
-  if(!allowedPublicOrigin(request))return fail(request,403,'origin_not_allowed');
+  if(!allowedPublicOrigin(request,env))return fail(request,403,'origin_not_allowed');
   const active=enabled(env);
   return result(request,{ok:true,enabled:active,
     ...(active?{turnstileSiteKey:env.WEBSITE_LEADS_TURNSTILE_SITE_KEY}:{})});
 }
-export function websiteLeadCors(request){
-  if(!allowedPublicOrigin(request))return fail(request,403,'origin_not_allowed');
+export function websiteLeadCors(request,env={}){
+  if(!allowedPublicOrigin(request,env))return fail(request,403,'origin_not_allowed');
   return new Response(null,{status:204,headers:headers(request)});
 }
 function enabled(env){
@@ -124,7 +127,7 @@ export async function verifyWebsiteLeadChallenge(request,env,raw,{fetchFn=fetch}
     if(!response.ok)return false;
     const confirmation=await response.json();
     const expectedHosts=isStagingWorker(request)
-      ? [new URL(STAGING_PREVIEW_ORIGIN).hostname]
+      ? [new URL(STAGING_PREVIEW_ORIGIN).hostname,...(env.SOURCE_AO_STAGING_WEB_ORIGIN?[new URL(env.SOURCE_AO_STAGING_WEB_ORIGIN).hostname]:[])]
       : ['comercialhmatiasps.com','www.comercialhmatiasps.com'];
     return confirmation?.success===true&&expectedHosts.includes(confirmation.hostname);
   }catch{return false;}
@@ -133,7 +136,7 @@ export async function verifyWebsiteLeadChallenge(request,env,raw,{fetchFn=fetch}
 const ref=()=> 'HM-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-'+crypto.randomUUID().replace(/-/g,'').slice(0,8).toUpperCase();
 
 export async function createWebsiteLead(request,env,{fetchFn=fetch}={}){
-  if(!allowedPublicOrigin(request))return fail(request,403,'origin_not_allowed');
+  if(!allowedPublicOrigin(request,env))return fail(request,403,'origin_not_allowed');
   if(!enabled(env))return fail(request,503,'website_intake_disabled');
   if(!(request.headers.get('content-type')||'').startsWith('application/json'))return fail(request,415,'json_required');
   if(Number(request.headers.get('content-length')||0)>6500)return fail(request,413,'payload_too_large');
