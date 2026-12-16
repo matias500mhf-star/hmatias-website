@@ -165,6 +165,18 @@ test('RFQ validates NIF, company identity, sector, Incoterm and compliance requi
   }
 });
 
+test('legacy SOURCE AO quick RFQ and legacy catalog RFQ expose the shared Turnstile challenge',()=>{
+  const quickPage=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
+  const quickClient=readFileSync(new URL('../../sourcing-ui.js',import.meta.url),'utf8');
+  const legacyRfq=readFileSync(new URL('../../rfq.html',import.meta.url),'utf8');
+  assert.ok(quickPage.includes('id="requestForm"'));
+  assert.ok(quickClient.includes("'/api/website-leads/config'"));
+  assert.ok(quickClient.includes('turnstileToken:challengeToken'));
+  assert.ok(quickClient.includes('Complete the security check before sending')||quickClient.includes('Conclua a verificação de segurança'));
+  assert.ok(legacyRfq.includes('id="rfqTurnstile"'));
+  assert.ok(legacyRfq.includes('id="rfqSecurityStatus"'));
+});
+
 test('every customer-visible RFQ select option satisfies the shared API contract',()=>{
   const publicPage=readFileSync(new URL('../../rfq.html',import.meta.url),'utf8');
   const publicScript=readFileSync(new URL('../../rfq.js',import.meta.url),'utf8');
