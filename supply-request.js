@@ -263,6 +263,9 @@
       ? `${copy.messageTitle}\n\nName / Company: ${name}\nPhone / WhatsApp: ${phone}\nE-mail: ${email}\nDelivery / project location: ${locationValue}\nTarget date: ${targetDate}\n\nITEMS\n${itemLines}\n\nLogistics / additional notes: ${notes}\n\nI understand that price, availability, lead time, origin and logistics are subject to HMATIAS commercial confirmation.`
       : `${copy.messageTitle}\n\nNome / Empresa: ${name}\nTelefone / WhatsApp: ${phone}\nE-mail: ${email}\nLocal de entrega / projeto: ${locationValue}\nPrazo pretendido: ${targetDate}\n\nITENS\n${itemLines}\n\nLogística / observações adicionais: ${notes}\n\nCompreendo que preço, disponibilidade, prazo, origem e logística ficam sujeitos a confirmação comercial da HMATIAS.`;
 
+    // The secure lead handler owns submission and its own manual fallback.
+    // Avoid opening a duplicate WhatsApp/email handoff when it is active.
+    if (form.dataset.hmatiasWebsiteIntake === 'true') return;
     presentDelivery(message);
   });
 })();
