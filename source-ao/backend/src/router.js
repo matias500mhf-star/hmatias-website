@@ -343,14 +343,18 @@ export default {
       response=securityFailure(env,requestId);
     }
 
+    const sourcingTrackingId=url.pathname.startsWith('/api/sourcing-requests/')
+      ?url.pathname.slice('/api/sourcing-requests/'.length):'';
+    const purchaseOrderId=url.pathname.startsWith('/api/purchase-orders/po_')
+      ?url.pathname.slice('/api/purchase-orders/'.length):'';
     const publicReadRoute=url.pathname==='/ready'||
       url.pathname==='/api/automation/status'||
       url.pathname==='/api/catalog'||
       url.pathname==='/api/search'||
       url.pathname==='/api/search-intelligence'||
       url.pathname==='/api/procurement-mission'||
-      /^\\/api\\/sourcing-requests\\/[^/]+$/.test(url.pathname)||
-      /^\\/api\\/purchase-orders\\/po_[0-9a-f-]{36}$/.test(url.pathname);
+      Boolean(sourcingTrackingId&&!sourcingTrackingId.includes('/'))||
+      Boolean(purchaseOrderId&&!purchaseOrderId.includes('/'));
     const publicWriteRoute=url.pathname==='/api/sourcing-requests'||
       url.pathname==='/api/partner-applications'||
       url.pathname==='/api/website-leads'||
