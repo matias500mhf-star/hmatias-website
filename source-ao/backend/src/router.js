@@ -44,6 +44,7 @@ import {getCollectionsCase,upsertInvoice,addPayment,voidPayment} from './collect
 import {getCommercialActions} from './commercial-actions.js';
 import {listOpportunityPursuits,upsertOpportunityPursuit} from './opportunity-pursuits.js';
 import {createPurchaseOrder,listPurchaseOrders,updatePurchaseOrder,updatePurchaseOrderCompliance,getPublicPurchaseOrder} from './purchase-orders.js';
+import {allowedConfiguredPublicOrigin,applyPublicApiCors} from './public-cors.js';
 
 function securityFailure(env,requestId){
   return new Response(JSON.stringify({
@@ -61,14 +62,14 @@ function securityFailure(env,requestId){
 }
 
 function sourcingRequestCors(request,env){
-  const allowedOrigin=env.PUBLIC_ORIGIN||'https://comercialhmatiasps.com';
+  const allowedOrigin=allowedConfiguredPublicOrigin(request,env);
   const origin=request.headers.get('origin')||'';
   const requestedMethod=(request.headers.get('access-control-request-method')||'').toUpperCase();
   const requestedHeaders=(request.headers.get('access-control-request-headers')||'')
     .split(',').map(value=>value.trim().toLowerCase()).filter(Boolean);
   const allowedHeaders=new Set(['content-type']);
 
-  if(origin!==allowedOrigin||requestedMethod!=='POST'||requestedHeaders.some(value=>!allowedHeaders.has(value))){
+  if(!allowedOrigin||origin!==allowedOrigin||requestedMethod!=='POST'||requestedHeaders.some(value=>!allowedHeaders.has(value))){
     return new Response(null,{status:403,headers:{'cache-control':'no-store','vary':'Origin'}});
   }
 
@@ -175,7 +176,7 @@ export default {
         }else if(request.method==='GET' && url.pathname==='/api/website-leads/config'){
           response=websiteLeadConfig(request,env);
         }else if(request.method==='OPTIONS' && url.pathname==='/api/website-leads'){
-          response=websiteLeadCors(request);
+          response=websiteLeadCors(request,env);
         }else if(request.method==='POST' && url.pathname==='/api/website-leads'){
           response=await createWebsiteLead(request,env);
         }else if(request.method==='GET' && url.pathname==='/api/admin/website-leads'){
@@ -342,6 +343,9 @@ export default {
       response=securityFailure(env,requestId);
     }
 
+    if(url.pathname==='/api/sourcing-requests'||url.pathname==='/api/partner-applications'||url.pathname==='/api/website-leads'||url.pathname==='/api/website-leads/config') {
+      response=applyPublicApiCors(response,request,env,{methods:'GET, POST, OPTIONS',headers:'authorization,content-type'});
+    }
     const hardened=hardenResponse(response,requestId,rateMeta);
     console.log(safeRequestLog({
       requestId,
