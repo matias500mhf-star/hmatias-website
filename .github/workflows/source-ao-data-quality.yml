@@ -297,6 +297,7 @@ jobs:
         env:
           SOURCE_AO_API_BASE: https://api-staging.example.test
           SOURCE_AO_STAGING_PUBLIC_ORIGIN: https://staging.example.test
+          SOURCE_AO_STAGING_WEB_ORIGIN: https://web-staging.example.test
         run: |
           node scripts/build-staging-web.mjs
           test -f .staging-web/index.html
