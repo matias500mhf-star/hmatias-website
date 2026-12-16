@@ -33,8 +33,9 @@ test('accepts only explicit consent and valid business contact fields',()=>{
   assert.equal(validateWebsiteLead({...body,email:'not-an-email'}),null);
   assert.equal(validateWebsiteLead({...body,nonce:'too short'}),null);
 });
-test('Clean and Smart RFQ are accepted as explicit business lead types',()=>{
+test('Clean, Supply and Smart RFQ are accepted as explicit business lead types',()=>{
   assert.equal(validateWebsiteLead({...body,kind:'clean',service:'HMATIAS Clean'})?.kind,'clean');
+  assert.equal(validateWebsiteLead({...body,kind:'supply',service:'HMATIAS Supply'})?.kind,'supply');
   assert.equal(validateWebsiteLead({...body,kind:'rfq',service:'Supply & Procurement'})?.kind,'rfq');
   assert.equal(validateWebsiteLead({...body,kind:'unknown'}),null);
 });
