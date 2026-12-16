@@ -107,7 +107,7 @@
             <div class="supply-items-head"><strong>${copy.items}</strong><button class="supply-add-item" type="button" id="supplyAddItem">${copy.add}</button></div>
           </div>
           <div class="supply-request-field full"><label for="supply-notes">${copy.notes}</label><textarea id="supply-notes" name="notes" maxlength="1200" placeholder="${copy.notesPlaceholder}"></textarea></div>
-          <label class="supply-request-consent"><input type="checkbox" id="supply-consent" required><span>${copy.consent}</span></label>
+          <label class="supply-request-consent"><input type="checkbox" id="supply-consent" name="privacy_consent" required><span>${copy.consent}</span></label>
           <div class="supply-request-actions"><button class="btn btn-primary" type="submit">${copy.submit}</button><p class="supply-request-status" id="supplyRequestStatus" aria-live="polite"></p></div>
         </div>
       </form>
@@ -191,6 +191,10 @@
   };
 
   const addItem = (preset = {}) => {
+    if(itemsWrap.querySelectorAll('.supply-item').length>=10){
+      status.textContent=isEn?'A request can contain up to 10 items.':'Cada pedido pode conter no máximo 10 itens.';
+      return;
+    }
     sequence += 1;
     const row = document.createElement('div');
     row.className = 'supply-item';
