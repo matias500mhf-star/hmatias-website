@@ -144,11 +144,11 @@ const privacyHref = isEn ? "/en/privacy/" : "/privacidade/";
           <p class="section-kicker">04 / {isEn ? "QUOTATION REQUEST" : "PEDIDO DE COTAÇÃO"}</p>
           <h2 id="clean-quote-heading">{isEn ? "Prepare a multi-item request." : "Prepare um pedido com vários artigos."}</h2>
           <p>{isEn
-            ? "Add the required references to your list, then provide the contact and delivery details. Review the message before sending it through WhatsApp or email."
-            : "Adicione as referências pretendidas à lista e indique os dados de contacto e entrega. Reveja a mensagem antes de a enviar pelo WhatsApp ou e-mail."}</p>
+            ? "Add the required references to your list, then provide the contact and delivery details. Registration is confirmed only when the platform returns a reference; if secure intake is unavailable, you can send the message manually by WhatsApp or email."
+            : "Adicione as referências pretendidas à lista e indique os dados de contacto e entrega. O pedido só fica confirmado após a plataforma emitir uma referência; se o registo seguro estiver indisponível, pode enviar a mensagem manualmente pelo WhatsApp ou e-mail."}</p>
           <ul><li>{isEn ? "Up to 20 items in one request" : "Até 20 artigos no mesmo pedido"}</li><li>{isEn ? "Pack size and quantity per item" : "Formato e quantidade por artigo"}</li><li>{isEn ? "Stock, price and delivery subject to confirmation" : "Disponibilidade, preço e entrega sujeitos a confirmação"}</li></ul>
           <p class="clean-manual-note">{isEn
-            ? "This form prepares a message in your browser. It does not submit a server request or register an order."
+            ? "Automatic registration is confirmed only when the platform returns a reference. If secure intake is unavailable, review the message and send it manually by WhatsApp or email."
             : "Este formulário prepara uma mensagem no navegador. Não submete dados a um servidor nem regista uma encomenda."}</p>
         </div>
         <form class="clean-quote-form" id="cleanQuoteForm">
@@ -175,6 +175,7 @@ const privacyHref = isEn ? "/en/privacy/" : "/privacidade/";
     import "../scripts/clean-catalog.js";
     import "../scripts/clean-store.js";
   </script>
+  <script is:inline src="/website-lead-client.js?v=20261216-clean-intake1" defer></script>
 
   <style>
     .clean-page{color:var(--hm-ink);background:var(--hm-paper)}
