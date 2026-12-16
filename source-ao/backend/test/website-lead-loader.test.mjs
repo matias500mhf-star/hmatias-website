@@ -9,6 +9,7 @@ const intake=readFileSync(new URL('../../../website-lead-intake.js',import.meta.
 const stagingPreflight=readFileSync(new URL('../../../.github/workflows/source-ao-staging-preflight.yml',import.meta.url),'utf8');
 const stagingDeploy=readFileSync(new URL('../../../.github/workflows/source-ao-staging-deploy.yml',import.meta.url),'utf8');
 const stagingSmoke=readFileSync(new URL('../scripts/smoke-staging.mjs',import.meta.url),'utf8');
+const stagingOriginResolver=readFileSync(new URL('../scripts/resolve-staging-web-origin.mjs',import.meta.url),'utf8');
 
 
 function page({observerSupported=true,legacy=false}={}){
@@ -105,3 +106,14 @@ test('staging readiness requires the Turnstile secret and verifies live lead int
   assert.ok(stagingSmoke.includes("leadConfig?.enabled!==true"));
   assert.ok(stagingSmoke.includes("leadConfig.turnstileSiteKey"));
 });
+  
+test('staging preflight and deploy resolve the web Worker origin from the staging API when no explicit value is set',()=>{
+  assert.ok(stagingPreflight.includes('node scripts/resolve-staging-web-origin.mjs'));
+  assert.ok(stagingDeploy.includes('node scripts/resolve-staging-web-origin.mjs'));
+  assert.ok(stagingOriginResolver.includes('source-ao-api-staging'));
+  assert.ok(stagingOriginResolver.includes('source-ao-web-staging'));
+  assert.ok(stagingOriginResolver.includes('assertNonProductionHttpsTarget'));
+  assert.ok(!stagingPreflight.match(/required=\([\s\S]*?SOURCE_AO_STAGING_WEB_ORIGIN/));
+  assert.ok(!stagingDeploy.match(/required=\([\s\S]*?SOURCE_AO_STAGING_WEB_ORIGIN/));
+});
+
