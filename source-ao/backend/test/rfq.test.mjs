@@ -165,6 +165,12 @@ test('RFQ validates NIF, company identity, sector, Incoterm and compliance requi
   }
 });
 
+test('Smart RFQ frontend uses the independent public intake configuration endpoint',()=>{
+  const client=readFileSync(new URL('../../rfq.js',import.meta.url),'utf8');
+  assert.ok(client.includes("'/api/public-intake/config'"));
+  assert.equal(client.includes("'/api/website-leads/config'"),false);
+});
+
 test('legacy SOURCE AO quick RFQ and legacy catalog RFQ expose the shared Turnstile challenge',()=>{
   const quickPage=readFileSync(new URL('../../index.html',import.meta.url),'utf8');
   const quickClient=readFileSync(new URL('../../sourcing-ui.js',import.meta.url),'utf8');
