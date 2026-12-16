@@ -34,6 +34,18 @@ if(leadConfig?.ok!==true||leadConfig?.enabled!==true||
   fail('secure website lead intake is not enabled with a valid Turnstile site key in staging');
 }
 
+const publicIntakeResponse=await fetch(base+'/api/public-intake/config',{
+  headers:{accept:'application/json',origin:new URL(leadOrigin).origin},
+  cache:'no-store',
+  signal:AbortSignal.timeout(10000)
+});
+if(!publicIntakeResponse.ok) fail('/api/public-intake/config: HTTP '+publicIntakeResponse.status);
+const publicIntake=await publicIntakeResponse.json().catch(()=>fail('/api/public-intake/config: invalid JSON'));
+if(publicIntake?.ok!==true||publicIntake?.enabled!==true||
+  publicIntake.turnstileSiteKey!==leadConfig.turnstileSiteKey) {
+  fail('shared public intake is not ready with the same staging Turnstile site key');
+}
+
 
 const search=await get('/api/search?q='+encodeURIComponent('PVC pipe 110 mm')+'&location='+encodeURIComponent('Luanda'));
 if(!search||typeof search!=='object') fail('/api/search returned an invalid payload');
@@ -113,6 +125,7 @@ console.log(JSON.stringify({
   health:true,
   ready:true,
   website_leads:true,
+  public_intake:true,
   search_results:rows.length,
   formaldehyde_exact_matches:formolMission.mission.exact_matches.length,
   pp_strapping_public_matches:(strapMission.mission.product_matches||[]).length,
