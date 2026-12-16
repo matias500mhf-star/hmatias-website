@@ -3,6 +3,15 @@ export function allowedConfiguredPublicOrigin(request,env={}) {
   if(!origin)return null;
   const primary=env.PUBLIC_ORIGIN||'https://comercialhmatiasps.com';
   if(origin===primary)return origin;
+  // The official site uses the apex as canonical, but www is also a valid
+  // public entry point and is covered by the dedicated Turnstile widget.
+  try{
+    const configured=new URL(primary);
+    const officialHosts=new Set(['comercialhmatiasps.com','www.comercialhmatiasps.com']);
+    const requested=new URL(origin);
+    if(configured.protocol==='https:'&&configured.port===''&&officialHosts.has(configured.hostname.toLowerCase())&&
+      requested.protocol==='https:'&&requested.port===''&&officialHosts.has(requested.hostname.toLowerCase()))return origin;
+  }catch{}
   if(env.SOURCE_AO_ENV==='staging'&&typeof env.SOURCE_AO_STAGING_WEB_ORIGIN==='string') {
     try {
       const candidate=new URL(env.SOURCE_AO_STAGING_WEB_ORIGIN);
