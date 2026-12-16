@@ -290,6 +290,13 @@
       .filter(x=>Boolean(x.form));
     if(!available.length)return;
     try{
+      const expectedEnvironment=stagingBase?'staging':'production';
+      const healthResponse=await fetch(base+'/ready',{
+        headers:{accept:'application/json'},cache:'no-store',signal:AbortSignal.timeout(6500)
+      });
+      const health=await healthResponse.json().catch(()=>null);
+      if(!healthResponse.ok||health?.ready!==true||
+        (health?.environment&&health.environment!==expectedEnvironment))return;
       const response=await fetch(endpoint+'/config',{headers:{accept:'application/json'},cache:'no-store',signal:AbortSignal.timeout(6500)});
       if(!response.ok)return;
       const data=await response.json();
