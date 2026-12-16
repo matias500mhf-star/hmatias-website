@@ -838,7 +838,7 @@ assert.match(cleanPortuguese, /clean-catalog-results/);
 assert.match(cleanPortuguese, /cleanQuoteForm/);
 assert.match(cleanPortuguese, /clean-privacy-consent/);
 assert.match(cleanPortuguese, /O registo automático só é confirmado quando a plataforma apresenta uma referência/);
-assert.match(cleanPortuguese, /website-lead-client\\.js/);
+assert.match(cleanPortuguese, /website-lead-client\.js/);
 assert.match(cleanPortuguese, expectedRobotsPattern);
 assert.match(cleanPortuguese, /href="https:\/\/www\.tmpn\.com\/resources\/taurus-catalogue\.pdf"/);
 assert.match(cleanEnglish, /HMATIAS Clean/);
@@ -849,7 +849,7 @@ assert.match(cleanEnglish, /clean-catalog-results/);
 assert.match(cleanEnglish, /cleanQuoteForm/);
 assert.match(cleanEnglish, /clean-privacy-consent/);
 assert.match(cleanEnglish, /Automatic registration is confirmed only when the platform returns a reference/);
-assert.match(cleanEnglish, /website-lead-client\\.js/);
+assert.match(cleanEnglish, /website-lead-client\.js/);
 assert.match(cleanEnglish, expectedRobotsPattern);
 
 const englishHomepage = readFileSync(join(outDir, "en", "index.html"), "utf8");
