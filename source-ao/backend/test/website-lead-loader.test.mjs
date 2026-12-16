@@ -108,6 +108,7 @@ test('legacy Supply form is wired to secure multi-item lead intake in PT and EN'
   assert.ok(intake.includes("supply:'supply_quote_request'"));
   assert.ok(supplyRequest.includes('name="privacy_consent"'));
   assert.ok(supplyRequest.includes("length>=10"));
+  assert.ok(supplyRequest.includes("form.dataset.hmatiasWebsiteIntake === 'true'"),'secure Supply intake must own submission when enabled');
   assert.ok(supplyPt.includes('website-lead-client.js'));
   assert.ok(supplyEn.includes('website-lead-client.js'));
 });
