@@ -10,6 +10,7 @@ const stagingPreflight=readFileSync(new URL('../../../.github/workflows/source-a
 const stagingDeploy=readFileSync(new URL('../../../.github/workflows/source-ao-staging-deploy.yml',import.meta.url),'utf8');
 const stagingSmoke=readFileSync(new URL('../scripts/smoke-staging.mjs',import.meta.url),'utf8');
 const stagingOriginResolver=readFileSync(new URL('../scripts/resolve-staging-web-origin.mjs',import.meta.url),'utf8');
+const stagingSecretSync=readFileSync(new URL('../../../.github/workflows/source-ao-staging-turnstile-secret-sync.yml',import.meta.url),'utf8');
 
 
 function page({observerSupported=true,legacy=false}={}){
@@ -119,3 +120,15 @@ test('staging preflight and deploy resolve the web Worker origin from the stagin
   assert.ok(!deployRequired.includes('SOURCE_AO_STAGING_WEB_ORIGIN'));
 });
 
+
+test('Turnstile staging secret sync is manual, isolated and verifies secure lead intake',()=>{
+  assert.ok(stagingSecretSync.includes("confirm == 'SYNC-STAGING-TURNSTILE'"));
+  assert.ok(stagingSecretSync.includes("environment: source-ao-staging"));
+  assert.ok(stagingSecretSync.includes("WEBSITE_LEADS_TURNSTILE_SECRET: ${{ secrets.WEBSITE_LEADS_TURNSTILE_SECRET }}"));
+  assert.ok(stagingSecretSync.includes("npx wrangler secret put WEBSITE_LEADS_TURNSTILE_SECRET --config wrangler.staging.runtime.jsonc"));
+  assert.ok(stagingSecretSync.includes("source-ao-api-staging"));
+  assert.ok(stagingSecretSync.includes("/api/website-leads/config"));
+  assert.ok(!stagingSecretSync.includes("wrangler d1 migrations apply"));
+  assert.ok(!stagingSecretSync.includes("wrangler deploy --config wrangler.jsonc"));
+  assert.ok(!stagingSecretSync.includes("DEPLOY-PRODUCTION"));
+});
