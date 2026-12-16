@@ -587,9 +587,19 @@ test('purchase orders remain linked to sourcing requests and expose only token-p
   assert.match(trackingPage,/name="referrer" content="no-referrer"/,'Private tracking page must not send its bearer token as a referrer');
 });
 
+test('legacy quick sourcing intake now requires Turnstile before D1 write',async()=>{
+  const {db,env}=testEnvironment();
+  const input={requirement_text:'Tubo PVC',requester_contact:'+244 900 000 000',location:'Luanda'};
+  const denied=await createSourcingRequest(request(input),env,{fetchFn:turnstileFetch});
+  assert.equal(denied.status,403);
+  assert.equal((await denied.json()).error.code,'turnstile_verification_failed');
+  assert.equal(db.prepare('SELECT count(*) n FROM sourcing_requests').get().n,0);
+  db.close();
+});
+
 test('legacy intake is preserved and invalid payloads receive explicit errors',async()=>{
   const {db,env}=testEnvironment();
-  const old=await createSourcingRequest(request({requirement_text:'Tubo PVC',requester_contact:'+244 900 000 000',location:'Luanda'}),env);assert.equal(old.status,201);
+  const old=await createSourcingRequest(request({requirement_text:'Tubo PVC',requester_contact:'+244 900 000 000',location:'Luanda',turnstileToken:'synthetic-valid-turnstile-token'}),env,{fetchFn:turnstileFetch});assert.equal(old.status,201);
   const created=(await old.json()).request;assert.equal((await getSourcingRequest(new Request('https://api.test'+created.status_path),env,created.id)).status,200);
   assert.equal((await createSourcingRequest(request(null),env)).status,400);
   assert.equal((await createSourcingRequest(request({x:'x'.repeat(40001)}),env)).status,413);
