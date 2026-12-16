@@ -73,7 +73,7 @@
         (expectedEnvironment&&health?.environment&&health.environment!==expectedEnvironment)){
         throw new Error('service_not_ready');
       }
-      const configResponse=await fetch(base+'/api/website-leads/config',{
+      const configResponse=await fetch(base+'/api/public-intake/config',{
         headers:{'accept':'application/json'},cache:'no-store',signal:AbortSignal.timeout(6500)
       });
       const config=await configResponse.json().catch(()=>null);
