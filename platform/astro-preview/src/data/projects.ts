@@ -1,6 +1,6 @@
 import type { ImageMetadata } from "astro";
 import earthworks from "../../../../images/catalogue/terraplanagem-preparacao-terreno.webp";
-import ruralPavilions from "../../../../images/catalogue/pavilhoes-rurais-concluidos.webp";
+import steelFrameUnderConstruction from "../../../../projeto-2.jpg";
 import embeddedInstallations from "../../../../images/catalogue/instalacoes-embutidas-construcao.webp";
 
 export interface Project {
@@ -35,13 +35,13 @@ export const projects: Project[] = [
   {
     category: "Construção industrial e rural",
     categoryEn: "INDUSTRIAL AND RURAL BUILDINGS",
-    title: "Pavilhões com cobertura metálica",
-    titleEn: "Buildings with metal roofing",
-    description: "Dois pavilhões alongados com cobertura metálica e laterais parcialmente abertas.",
-    descriptionEn: "Two long buildings with metal roofing and partially open sides.",
-    image: ruralPavilions,
-    alt: "Dois pavilhões alongados com cobertura metálica e laterais parcialmente abertas",
-    altEn: "Two long buildings with metal roofing and partially open sides"
+    title: "Estrutura metálica em execução",
+    titleEn: "Steel structure under construction",
+    description: "Estrutura metálica de cobertura instalada sobre alvenaria em fase de execução.",
+    descriptionEn: "Roof steelwork installed above masonry walls during construction.",
+    image: steelFrameUnderConstruction,
+    alt: "Estrutura metálica de cobertura em execução sobre paredes de alvenaria",
+    altEn: "Roof steel frame under construction above masonry walls"
   },
   {
     category: "Construção civil",
