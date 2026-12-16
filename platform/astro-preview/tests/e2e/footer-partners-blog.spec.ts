@@ -73,7 +73,7 @@ for (const homepage of homepageRoutes) {
     const workImageSources = await workSection.locator(".project-card img").evaluateAll((images) =>
       images.map((image) => image.getAttribute("src") || "")
     );
-    for (const expectedPhoto of ["terraplanagem-preparacao-terreno", "cobertura-metalica-substituicao", "projeto-01"]) {
+    for (const expectedPhoto of ["terraplanagem-preparacao-terreno", "projeto-2", "instalacoes-embutidas-construcao"]) {
       expect(workImageSources.some((source) => source.includes(expectedPhoto)), expectedPhoto).toBe(true);
     }
     expect(workImageSources.some((source) => /projeto-06|projeto-07|projeto-08|reservatorio-compartimentado/i.test(source))).toBe(false);
