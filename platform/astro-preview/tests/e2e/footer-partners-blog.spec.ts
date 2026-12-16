@@ -79,7 +79,7 @@ for (const homepage of homepageRoutes) {
     expect(workImageSources.some((source) => /projeto-06|projeto-07|projeto-08|reservatorio-compartimentado/i.test(source))).toBe(false);
     const highestPortfolioSrcset = await workSection.locator(".project-card img").first().getAttribute("srcset");
     expect(highestPortfolioSrcset).toContain("960w");
-    await expect(workSection).toContainText(homepage.language === "en" ? "Selected work" : "Trabalhos seleccionados");
+    await expect(workSection).toContainText(homepage.language === "en" ? "Selected work" : "Trabalhos selecionados");
     await expect(page.locator(".hero-image-wrap img")).toHaveAttribute("alt", /construction|obra/i);
     await expect(page.locator(".supply-home-points > div")).toHaveCount(4);
     const commercialCommitments = page.locator(".home-delivery-grid article");

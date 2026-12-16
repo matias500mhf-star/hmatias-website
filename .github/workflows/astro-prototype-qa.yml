@@ -51,13 +51,29 @@ jobs:
       ASTRO_PREVIEW_SITE_URL: https://pr-327.hmatias-pr316-preview.pages.dev
       PUBLIC_INDEXING_ENABLED: "false"
       PUBLIC_ANALYTICS_ENABLED: "false"
-      PUBLIC_SOURCE_AO_API_BASE: ${{ vars.SOURCE_AO_STAGING_API_BASE || '' }}
+      PUBLIC_SOURCE_AO_API_BASE: ${{ vars.SOURCE_AO_STAGING_API_BASE || secrets.SOURCE_AO_STAGING_API_BASE || '' }}
     defaults:
       run:
         working-directory: platform/astro-preview
     steps:
       - name: Checkout source
         uses: actions/checkout@v7
+
+      - name: Require the isolated staging API for form registration
+        env:
+          SOURCE_AO_STAGING_API_BASE: ${{ env.PUBLIC_SOURCE_AO_API_BASE }}
+        run: |
+          node --input-type=module <<'NODE'
+          const value = String(process.env.SOURCE_AO_STAGING_API_BASE || "").trim();
+          let api;
+          try { api = new URL(value); } catch {
+            throw new Error("Configure SOURCE_AO_STAGING_API_BASE in the source-ao-staging environment before building the preview.");
+          }
+          if (api.protocol !== "https:" || !api.hostname.toLowerCase().includes("staging")) {
+            throw new Error("The Astro preview may only register forms through an HTTPS staging API.");
+          }
+          console.log("Preview forms are configured for the isolated staging API.");
+          NODE
 
       - name: Setup Node.js from project pin
         uses: actions/setup-node@v7

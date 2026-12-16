@@ -457,13 +457,26 @@ for (const id of ["rfqForm", "rfqItems", "addItem", "deliveryFields", "contactFi
 assert.match(smartRfqHtml, /Your item list|A sua lista de artigos/, "RFQ item stage is missing");
 assert.match(smartRfqHtml, /Delivery and purchasing needs|Entrega e condições do pedido/, "RFQ delivery stage is missing");
 assert.match(smartRfqHtml, /Who should receive the proposal|Quem deve receber a proposta/, "RFQ contact stage is missing");
-assert.match(smartRfqHtml, /Pré-visualização isolada|isolated preview/i, "RFQ preview must disclose its isolated staging state");
+const stagingApiConfigured = Boolean(String(process.env.PUBLIC_SOURCE_AO_API_BASE ?? "").trim());
+if (productionIndexingEnabled) {
+  assert.doesNotMatch(smartRfqHtml, /Pré-visualização isolada|isolated preview/i, "Production RFQ must not be labelled as a preview");
+} else {
+  const expectedRfqPreviewNotice = stagingApiConfigured
+    ? /pedidos são registados apenas na API de staging|requests are registered only in the staging API/i
+    : /registo online está desativado|online registration is disabled/i;
+  assert.match(smartRfqHtml, expectedRfqPreviewNotice, "RFQ preview must explain its staging or disabled registration state");
+}
 assert.doesNotMatch(smartRfqHtml, /id="smartRfqForm"|id="rfqEmailSend"|id="rfqWhatsapp"/, "Obsolete browser-only Smart RFQ controls must not return");
 assert.doesNotMatch(smartRfqHtml, /comercialhmatiasps\.com\/(?:rfq|rfq-en)\.html/i, "SOURCE AO RFQ must not link to the legacy RFQ pages");
 
+const radarPreviewLabel = productionIndexingEnabled
+  ? ["Feed público oficial", "Official public feed"]
+  : stagingApiConfigured
+    ? ["Feed de staging", "Staging feed"]
+    : ["Pré-visualização isolada", "Isolated preview"];
 const radarRoutes = [
-  ["source-ao/radar", "pt-AO", "Pré-visualização isolada", "/source-ao/smart-rfq/"],
-  ["en/source-ao/radar", "en", "Isolated preview", "/en/source-ao/smart-rfq/"],
+  ["source-ao/radar", "pt-AO", radarPreviewLabel[0], "/source-ao/smart-rfq/"],
+  ["en/source-ao/radar", "en", radarPreviewLabel[1], "/en/source-ao/smart-rfq/"],
 ];
 for (const [route, language, previewLabel, rfqHref] of radarRoutes) {
   const file = join(outDir, route, "index.html");
@@ -803,7 +816,11 @@ const englishRoutes = [
   ["en/works-catalogue", /Works and projects/, /Pavilions with metal roofing/],
   ["en/blog", /Practical Guides/, /FEATURED/],
   ["en/blog/how-to-prepare-a-comparable-supply-quotation", /How to prepare a quotation request/, /quantity and unit/i],
-  ["en/source-ao/smart-rfq", /<h1[^>]*data-en="What materials or services do you need quoted\?"/, /Isolated preview: online registration/],
+  ["en/source-ao/smart-rfq", /<h1[^>]*data-en="What materials or services do you need quoted\?"/, productionIndexingEnabled
+    ? /Who should receive the proposal\?/
+    : stagingApiConfigured
+      ? /Isolated preview: requests are registered only in the staging API/
+      : /Isolated preview: online registration is disabled/],
   ["en/source-ao/track", /Track your request without exposing your details\./, /This private link shows the status/],
   ["en/accessibility", /more accessible to everyone/i, /independent audit/i],
   ["en/privacy", /Privacy Policy/, /Cookiebot/],

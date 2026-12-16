@@ -86,7 +86,7 @@ for (const route of generatedRoutes) {
         const editorialBodyText = inspection.bodyText.replace(/\bCloudflare Workers AI\b/g, " ");
         const forbiddenPortuguese = [
           /\bactualiza[cç][aã]o\b/i,
-          /\bprojectos?\b/i,
+          /\bprojetos?\b/i,
           /\bprotecção\b/i,
           /\beléctrico\b/i,
           /\belectricidade\b/i,

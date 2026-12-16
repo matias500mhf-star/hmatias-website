@@ -17,7 +17,9 @@ const sourceAoRuntime = resolveSourceAoRuntime(
     <a id="sourceAoPreviewHomeLink" href="/source-ao/" aria-label="Voltar ao SOURCE AO">SOURCE AO</a>
     <span data-pt="PEDIDO DE COTAÇÃO · HMATIAS" data-en="QUOTATION REQUEST · HMATIAS">PEDIDO DE COTAÇÃO · HMATIAS</span>
   </div>
-  {!sourceAoRuntime.apiBase && <p class="source-rfq-stage-note" role="status" data-pt="Pré-visualização isolada: o registo online só será ativado quando a API de staging estiver configurada. Esta página não envia pedidos para a base de dados de produção." data-en="Isolated preview: online registration will only be enabled when the staging API is configured. This page does not submit requests to the production database.">Pré-visualização isolada: o registo online só será ativado quando a API de staging estiver configurada. Esta página não envia pedidos para a base de dados de produção.</p>}
+  {sourceAoRuntime.environment !== "production" && <p class="source-rfq-stage-note" role="status">{sourceAoRuntime.apiBase
+    ? "Pré-visualização isolada: os pedidos são registados apenas na API de staging, nunca na base de dados de produção."
+    : "Pré-visualização isolada: o registo online está desativado até configurar a API de staging. Nenhum pedido é enviado para produção."}</p>}
   <SourceAoRfqForm apiBase={sourceAoRuntime.apiBase} environment={sourceAoRuntime.environment} />
   <SourceAoAssistant />
 </BaseLayout>
