@@ -17,9 +17,7 @@ export default defineConfig({
     "/rfq.html": "/source-ao/smart-rfq/",
     "/rfq-en.html": "/en/source-ao/smart-rfq/",
     "/source-ao/rfq.html": "/source-ao/smart-rfq/",
-    "/source-ao/index.html": "/source-ao/",
     "/source-ao/partner-application.html": "/source-ao/parceiros/",
-    "/en/source-ao/index.html": "/en/source-ao/",
     "/en/source-ao/partner-application.html": "/en/source-ao/partners/"
   },
   build: {
