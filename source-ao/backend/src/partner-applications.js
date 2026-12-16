@@ -1,5 +1,6 @@
 import {isAdmin,normalizeSearch} from './index.js';
 import {encryptPrivateText,decryptPrivateText,sha256Hex} from './sourcing.js';
+import {allowedConfiguredPublicOrigin} from './public-cors.js';
 
 const PARTNER_TYPES=new Set(['supplier','subcontractor','service_provider','technical_partner','strategic_partner']);
 const COUNTRIES=new Set(['AO','NA','ZA']);
@@ -16,12 +17,12 @@ const headers=env=>({
 });
 
 export function partnerApplicationCors(request,env){
-  const allowedOrigin=env.PUBLIC_ORIGIN||'https://comercialhmatiasps.com';
+  const allowedOrigin=allowedConfiguredPublicOrigin(request,env);
   const origin=request.headers.get('origin')||'';
   const requestedMethod=(request.headers.get('access-control-request-method')||'').toUpperCase();
   const requestedHeaders=(request.headers.get('access-control-request-headers')||'')
     .split(',').map(value=>value.trim().toLowerCase()).filter(Boolean);
-  if(origin!==allowedOrigin||requestedMethod!=='POST'||requestedHeaders.some(value=>value!=='content-type')){
+  if(!allowedOrigin||origin!==allowedOrigin||requestedMethod!=='POST'||requestedHeaders.some(value=>value!=='content-type')){
     return new Response(null,{status:403,headers:{'cache-control':'no-store','vary':'Origin'}});
   }
   return new Response(null,{status:204,headers:{
