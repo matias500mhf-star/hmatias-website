@@ -146,6 +146,21 @@ test('public intake config never advertises registration without encryption, sto
   }
 });
 
+test('public intake accepts the official www origin as well as the canonical apex',async()=>{
+  const {publicIntakeConfig}=await import('../src/public-intake-security.js');
+  const response=publicIntakeConfig(new Request('https://worker.example/api/public-intake/config',{
+    headers:{origin:'https://www.comercialhmatiasps.com'}
+  }),{
+    PUBLIC_ORIGIN:'https://comercialhmatiasps.com',
+    SOURCE_AO_DB:{},PII_ENCRYPTION_KEY:'synthetic-key',
+    WEBSITE_LEADS_TURNSTILE_SECRET:'synthetic-secret',
+    WEBSITE_LEADS_TURNSTILE_SITE_KEY:'0x4AAAAA-test-key'
+  });
+  assert.equal(response.status,200);
+  assert.equal(response.headers.get('access-control-allow-origin'),'https://www.comercialhmatiasps.com');
+  assert.equal((await response.json()).enabled,true);
+});
+
 test('public intake config is independent from website-lead feature toggle and never exposes secrets',async()=>{
   const {publicIntakeConfig}=await import('../src/public-intake-security.js');
   const request=new Request('https://worker.example/api/public-intake/config',{
