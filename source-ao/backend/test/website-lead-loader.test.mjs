@@ -129,6 +129,8 @@ test('staging readiness requires the Turnstile secret and verifies live lead int
   assert.ok(stagingSmoke.includes("base+'/api/website-leads/config'"));
   assert.ok(stagingSmoke.includes("leadConfig?.enabled!==true"));
   assert.ok(stagingSmoke.includes("leadConfig.turnstileSiteKey"));
+  assert.ok(stagingSmoke.includes("base+'/api/public-intake/config'"));
+  assert.ok(stagingSmoke.includes("publicIntake?.enabled!==true"));
 });
   
 test('staging preflight and deploy resolve the web Worker origin from the staging API when no explicit value is set',()=>{
