@@ -7,7 +7,7 @@ import ProjectGallery from "../../components/ProjectGallery.astro";
 import PartnerSection from "../../components/PartnerSection.astro";
 import ContactSection from "../../components/ContactSection.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
-import heroPhoto from "../../../../../projeto-2.jpg";
+import heroPhoto from "../../../../../images/catalogue/instalacoes-embutidas-construcao.webp";
 ---
 
 <BaseLayout
@@ -34,16 +34,16 @@ import heroPhoto from "../../../../../projeto-2.jpg";
       <div class="hero-image-wrap">
         <Picture
           src={heroPhoto}
-          alt="Metal structure and supporting masonry under construction, with visible roof trusses"
+          alt="Interior under construction with block walls, openings and embedded service conduits"
           widths={[480, 720, 960]}
           sizes="(max-width: 900px) 100vw, 50vw"
           formats={["avif", "webp"]} fallbackFormat="jpg"
           quality={92}
           loading="eager"
           fetchpriority="high" decoding="async" />
-        <div class="image-index"><span>01</span><span>METAL STRUCTURE · CONSTRUCTION</span></div>
+        <div class="image-index"><span>01</span><span>EMBEDDED SERVICES · CONSTRUCTION</span></div>
       </div>
-      <div class="hero-side-note">CIVIL CONSTRUCTION · METAL STRUCTURES</div>
+      <div class="hero-side-note">CIVIL CONSTRUCTION · TECHNICAL INSTALLATIONS</div>
     </section>
 
     <ServiceSection />
