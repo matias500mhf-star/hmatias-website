@@ -49,6 +49,13 @@ async function prepareSecurity(form){
   securityMode='loading';button.disabled=true;
   securityNotice(form,copy('A verificar o serviço seguro de pedidos…','Checking the secure request service…'));
   try{
+    const healthResponse=await fetch(apiBase()+'/ready',{
+      headers:{accept:'application/json'},cache:'no-store',signal:AbortSignal.timeout(6500)
+    });
+    const health=await healthResponse.json().catch(()=>null);
+    const expectedEnvironment=window.SOURCE_AO_RUNTIME?.environment;
+    if(!healthResponse.ok||health?.ready!==true||
+      (expectedEnvironment&&health?.environment&&health.environment!==expectedEnvironment))throw new Error('api_not_ready');
     const response=await fetch(apiBase()+'/api/public-intake/config',{
       headers:{accept:'application/json'},cache:'no-store',signal:AbortSignal.timeout(6500)
     });
