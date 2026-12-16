@@ -11,6 +11,10 @@ const stagingDeploy=readFileSync(new URL('../../../.github/workflows/source-ao-s
 const stagingSmoke=readFileSync(new URL('../scripts/smoke-staging.mjs',import.meta.url),'utf8');
 const stagingOriginResolver=readFileSync(new URL('../scripts/resolve-staging-web-origin.mjs',import.meta.url),'utf8');
 const stagingSecretSync=readFileSync(new URL('../../../.github/workflows/source-ao-staging-turnstile-secret-sync.yml',import.meta.url),'utf8');
+const supplyRequest=readFileSync(new URL('../../../supply-request.js',import.meta.url),'utf8');
+const supplyPt=readFileSync(new URL('../../../supply.html',import.meta.url),'utf8');
+const supplyEn=readFileSync(new URL('../../../supply-en.html',import.meta.url),'utf8');
+
 
 
 function page({observerSupported=true,legacy=false}={}){
@@ -94,6 +98,18 @@ test('a late intake capability response preserves an already-prepared manual req
   assert.equal(form.dataset.hmatiasWebsiteIntake,undefined);
   assert.equal(requests.length,1);
   assert.ok(requests[0].endsWith('/config'));
+});
+
+test('legacy Supply form is wired to secure multi-item lead intake in PT and EN',()=>{
+  assert.ok(loader.includes("'supplyRequestForm'"));
+  assert.ok(intake.includes("id:'supplyRequestForm',kind:'supply'"));
+  assert.ok(intake.includes("config.kind==='supply'"));
+  assert.ok(intake.includes("'item_'+index"));
+  assert.ok(intake.includes("supply:'supply_quote_request'"));
+  assert.ok(supplyRequest.includes('name="privacy_consent"'));
+  assert.ok(supplyRequest.includes("length>=10"));
+  assert.ok(supplyPt.includes('website-lead-client.js'));
+  assert.ok(supplyEn.includes('website-lead-client.js'));
 });
 
 test('staging readiness requires the Turnstile secret and verifies live lead intake capability',()=>{
