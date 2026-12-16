@@ -169,6 +169,7 @@ export async function createSourcingRequest(request,env,{fetchFn=fetch}={}){
     };
     return fail(env,400,validated.code,messages[validated.code]||'Invalid sourcing request.');
   }
+  if(!(await verifyPublicTurnstile(request,env,data.turnstileToken,{fetchFn}))) return fail(env,403,'turnstile_verification_failed','Complete the security check before submitting the sourcing request.');
   if(!env.PII_ENCRYPTION_KEY) return fail(env,503,'privacy_key_unavailable','Secure request intake is not configured.');
 
   const v=validated.value;
