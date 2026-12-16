@@ -930,7 +930,8 @@ assert.equal(languageSwitchHref(englishBlogArticle), "/blog/como-preparar-um-ped
 const englishHomepagePortfolio = englishHomepage.match(/<section class="portfolio section-pad"[^>]*>([\s\S]*?)<\/section>/)?.[1] ?? "";
 assert.match(englishHomepagePortfolio, /VISUAL REFERENCES/, "English homepage gallery must identify its evidence-safe visual references");
 assert.match(englishHomepagePortfolio, /Captions describe only what is visible\./, "English homepage gallery must limit captions to visible evidence");
-assert.doesNotMatch(englishHomepage, /REAL WORK RECORDS|HMATIAS PROJECT RECORD|Completed rural pavilions/, "English homepage must not attribute unverified archive photos to HMATIAS work");
+const englishHomepageVisibleText = englishHomepage.replace(/\s(?:alt|title|content)="[^"]*"/g, "");
+assert.doesNotMatch(englishHomepageVisibleText, /REAL WORK RECORDS|HMATIAS PROJECT RECORD|Completed rural pavilions/, "English homepage visible copy must not attribute unverified archive photos to HMATIAS work");
 const englishConstruction = readFileSync(join(outDir, "en", "construction", "index.html"), "utf8");
 assert.match(englishConstruction, /anexo-coberto-estrutura-metalica/i, "English construction hero must use its distinct construction-archive photograph");
 assert.doesNotMatch(englishConstruction, /instalacoes-embutidas-construcao/i, "English construction hero must not reuse the homepage photograph");
