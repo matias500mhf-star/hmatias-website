@@ -7,9 +7,9 @@ const sourceRoot=fileURLToPath(new URL('../../',import.meta.url));
 const backendRoot=fileURLToPath(new URL('../',import.meta.url));
 const out=path.join(backendRoot,'.staging-web');
 const apiBase=(process.env.SOURCE_AO_API_BASE||'').replace(/\/$/,'');
-const publicOrigin=(process.env.SOURCE_AO_STAGING_PUBLIC_ORIGIN||'').replace(/\/$/,'');
+const publicOrigin=(process.env.SOURCE_AO_STAGING_WEB_ORIGIN||'').replace(/\/$/,'');
 
-for(const [name,value] of [['SOURCE_AO_API_BASE',apiBase],['SOURCE_AO_STAGING_PUBLIC_ORIGIN',publicOrigin]]){
+for(const [name,value] of [['SOURCE_AO_API_BASE',apiBase],['SOURCE_AO_STAGING_WEB_ORIGIN',publicOrigin]]){
   let parsed;
   try{parsed=new URL(value);}catch{throw new Error(`${name} must be a valid URL`);}
   if(parsed.protocol!=='https:') throw new Error(`${name} must use HTTPS`);
@@ -76,7 +76,7 @@ await writeFile(path.join(backendRoot,'wrangler.web.staging.runtime.jsonc'),JSON
 console.log(JSON.stringify({
   ok:true,
   environment:'staging',
-  public_origin:publicOrigin,
+  web_origin:publicOrigin,
   api_base:apiBase,
   public_files:publicFiles.length,
   data_directory:true,
