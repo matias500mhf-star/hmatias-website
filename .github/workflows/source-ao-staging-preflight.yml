@@ -50,6 +50,9 @@ jobs:
           node-version: "22"
           package-manager-cache: false
 
+      - name: Resolve isolated staging web Worker origin
+        run: node scripts/resolve-staging-web-origin.mjs
+
       - name: Check required protected configuration
         id: config
         shell: bash
@@ -60,7 +63,6 @@ jobs:
             CLOUDFLARE_ACCOUNT_ID
             SOURCE_AO_STAGING_D1_ID
             SOURCE_AO_STAGING_PUBLIC_ORIGIN
-            SOURCE_AO_STAGING_WEB_ORIGIN
             SOURCE_AO_API_BASE
             WEBSITE_LEADS_TURNSTILE_SITE_KEY
           )
