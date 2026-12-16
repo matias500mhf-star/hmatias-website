@@ -4,7 +4,7 @@ import {allowedConfiguredPublicOrigin} from './public-cors.js';
 const ALLOWED_ORIGINS=new Set(['https://comercialhmatiasps.com','https://www.comercialhmatiasps.com']);
 const STAGING_PREVIEW_ORIGIN='https://pr-327.hmatias-pr316-preview.pages.dev';
 const STAGING_API_HOST='source-ao-api-staging.matias500-mhf.workers.dev';
-const KINDS=new Set(['contact','business','appointment','clean','rfq']);
+const KINDS=new Set(['contact','business','appointment','clean','supply','rfq']);
 const STATUSES=new Set(['received','triage','responded','closed']);
 const iso=()=>new Date().toISOString();
 
