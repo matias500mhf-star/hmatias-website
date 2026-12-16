@@ -90,9 +90,13 @@ jobs:
         run: npm run check
 
       - name: Build static website
+        env:
+          PUBLIC_SOURCE_AO_API_BASE: ""
         run: npm run build
 
       - name: Verify generated website
+        env:
+          PUBLIC_SOURCE_AO_API_BASE: ""
         run: npm run verify
 
       - name: Validate production deployment workflow and legacy compatibility script
@@ -138,6 +142,12 @@ jobs:
 
       - name: Run mobile Lighthouse CI audits
         run: npx lhci autorun --config=./lighthouserc-mobile.cjs
+
+      - name: Build staging preview artifact with isolated form runtime
+        run: npm run build
+
+      - name: Verify staging preview artifact
+        run: npm run verify
 
       - name: Upload static preview artifact
         uses: actions/upload-artifact@v7
