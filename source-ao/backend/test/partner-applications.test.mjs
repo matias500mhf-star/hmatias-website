@@ -3,10 +3,10 @@ import assert from 'node:assert/strict';
 import {createPartnerApplication,partnerApplicationCors} from '../src/partner-applications.js';
 import {readFile} from 'node:fs/promises';
 
-function request(body){
+function request(body,origin='https://comercialhmatiasps.com'){
   return new Request('https://source.example/api/partner-applications',{
     method:'POST',
-    headers:{'content-type':'application/json'},
+    headers:{origin,'content-type':'application/json'},
     body:JSON.stringify(body)
   });
 }
@@ -79,6 +79,7 @@ test('partner application does not expose private contact in response',async()=>
   let inserted=false,insertSql='',insertArgs=[];
   const env={
     PII_ENCRYPTION_KEY:'test-private-key',
+    WEBSITE_LEADS_TURNSTILE_SECRET:'synthetic-turnstile-secret',
     SOURCE_AO_DB:{
       prepare(sql){
         return {
@@ -106,7 +107,7 @@ test('partner application does not expose private contact in response',async()=>
     sectors:['construction'],
     note:'Disponível para manutenção e pequenas obras.',
     privacy_consent:true
-  }),env);
+  }),env,{fetchFn:async()=>new Response(JSON.stringify({success:true,hostname:'comercialhmatiasps.com'}),{status:200})});
   assert.equal(res.status,201);
   const body=await res.json();
   assert.equal(body.ok,true);
@@ -119,6 +120,19 @@ test('partner application does not expose private contact in response',async()=>
   assert.equal(insertArgs.at(-1),'source-ao-partner-privacy-2026-11');
 });
 
+test('partner application rejects untrusted origins and failed Turnstile without creating a record',async()=>{
+  let writes=0;
+  const env={PII_ENCRYPTION_KEY:'test-private-key',WEBSITE_LEADS_TURNSTILE_SECRET:'synthetic-secret',SOURCE_AO_DB:{prepare(){return {bind(){return {async first(){return null},async run(){writes++;return {success:true}}}}}}}};
+  const payload={company_name:'Empresa Técnica Lda',country_code:'AO',locality:'Luanda',partner_type:'service_provider',
+    registration_number:'5000000000',contact_name:'Responsável Comercial',email:'comercial@example.com',
+    capabilities:['facilities'],privacy_consent:true,turnstileToken:'synthetic-token'};
+  const originDenied=await createPartnerApplication(request(payload,'https://attacker.example'),env,{fetchFn:async()=>new Response(JSON.stringify({success:true,hostname:'comercialhmatiasps.com'}),{status:200})});
+  assert.equal(originDenied.status,403);
+  const captchaDenied=await createPartnerApplication(request(payload),env,{fetchFn:async()=>new Response(JSON.stringify({success:false,hostname:'comercialhmatiasps.com'}),{status:200})});
+  assert.equal(captchaDenied.status,403);
+  assert.equal(writes,0);
+});
+
 test('partner intake frontend sends the explicit consent required by the API',async()=>{
   const client=await readFile(new URL('../../partner-application.js',import.meta.url),'utf8');
   const component=await readFile(new URL('../../../platform/astro-preview/src/components/SourceAoPartnerApplication.astro',import.meta.url),'utf8');
@@ -127,7 +141,10 @@ test('partner intake frontend sends the explicit consent required by the API',as
   assert.equal(client.includes("fetch(base+'/ready'"),true);
   assert.equal(client.includes('health?.ready!==true'),true);
   assert.equal(client.includes('if(!serviceReady)'),true);
-  assert.equal(client.includes('button.disabled=!serviceReady'),true);
+  assert.equal(client.includes('button.disabled=!serviceReady'),false);
+  assert.equal(client.includes('turnstileToken:challengeToken'),true);
+  assert.equal(component.includes('id="partnerTurnstile"'),true);
+  assert.equal(component.includes('name="website_url"'),true);
   assert.equal(component.includes('name="privacy_consent" type="checkbox" value="true" required'),true);
   assert.equal(component.includes('type="submit" disabled'),true);
 });
