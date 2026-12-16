@@ -8,6 +8,12 @@ const sourceAoRuntime = resolveSourceAoRuntime(
   String(import.meta.env.PUBLIC_SOURCE_AO_API_BASE ?? ""),
   Astro.site?.hostname,
 );
+const previewNotePt = sourceAoRuntime.apiBase
+  ? "Pré-visualização isolada: os pedidos são registados apenas na API de staging, nunca na base de dados de produção."
+  : "Pré-visualização isolada: o registo online está desativado até configurar a API de staging. Nenhum pedido é enviado para produção.";
+const previewNoteEn = sourceAoRuntime.apiBase
+  ? "Isolated preview: requests are registered only in the staging API, never in the production database."
+  : "Isolated preview: online registration is disabled until the staging API is configured. No request is sent to production.";
 ---
 <BaseLayout
   title="Pedido de Cotação / RFQ · SOURCE AO"
@@ -17,9 +23,7 @@ const sourceAoRuntime = resolveSourceAoRuntime(
     <a id="sourceAoPreviewHomeLink" href="/source-ao/" aria-label="Voltar ao SOURCE AO">SOURCE AO</a>
     <span data-pt="PEDIDO DE COTAÇÃO · HMATIAS" data-en="QUOTATION REQUEST · HMATIAS">PEDIDO DE COTAÇÃO · HMATIAS</span>
   </div>
-  {sourceAoRuntime.environment !== "production" && <p class="source-rfq-stage-note" role="status">{sourceAoRuntime.apiBase
-    ? "Pré-visualização isolada: os pedidos são registados apenas na API de staging, nunca na base de dados de produção."
-    : "Pré-visualização isolada: o registo online está desativado até configurar a API de staging. Nenhum pedido é enviado para produção."}</p>}
+  {sourceAoRuntime.environment !== "production" && <p class="source-rfq-stage-note" role="status" data-pt={previewNotePt} data-en={previewNoteEn}>{previewNotePt}</p>}
   <SourceAoRfqForm apiBase={sourceAoRuntime.apiBase} environment={sourceAoRuntime.environment} />
   <SourceAoAssistant />
 </BaseLayout>
