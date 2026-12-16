@@ -755,7 +755,7 @@ assert.match(poultryProjectPt, /fotografia associada foi retirada temporariament
 assert.match(poultryProjectPt, /não pode ser descodificado de forma fiável/i, "Poultry image integrity reason must be stated");
 assert.doesNotMatch(poultryProjectPt, /<img\b/i, "Undecodable poultry project photo must not be emitted");
 assert.doesNotMatch(poultryProjectPt, /avicultura-nave-03-vista-implantacao/i, "Undecodable poultry source must not be referenced in public HTML");
-assert.equal((worksCatalogueHtml.match(/<article class="works-catalogue-card"/g) || []).length, 12, "The complete 12-record catalogue must be present");
+assert.equal((worksCatalogueHtml.match(/<article class="works-catalogue-card"/g) || []).length, 16, "All 16 reviewed works and supply records must be present");
 const catalogueImgCount = (worksCatalogueHtml.match(/<img\b/g) || []).length;
 const catalogueImgWithAltCount = (worksCatalogueHtml.match(/<img\b[^>]*\balt=/g) || []).length;
 assert.equal(catalogueImgCount, 19, "Verified catalogue photographs and shared visual marks must render without the excluded and undecodable source images");
