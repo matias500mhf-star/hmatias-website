@@ -11,6 +11,15 @@ function request(body,origin='https://comercialhmatiasps.com'){
   });
 }
 
+test('partner application preflight also accepts official www origin',()=>{
+  const response=partnerApplicationCors(new Request('https://source.example/api/partner-applications',{
+    method:'OPTIONS',headers:{origin:'https://www.comercialhmatiasps.com',
+      'access-control-request-method':'POST','access-control-request-headers':'content-type'}
+  }),{PUBLIC_ORIGIN:'https://comercialhmatiasps.com'});
+  assert.equal(response.status,204);
+  assert.equal(response.headers.get('access-control-allow-origin'),'https://www.comercialhmatiasps.com');
+});
+
 test('partner application preflight allows only the configured origin and JSON POST',()=>{
   const env={PUBLIC_ORIGIN:'https://comercialhmatiasps.com',SOURCE_AO_ENV:'staging',SOURCE_AO_STAGING_WEB_ORIGIN:'https://web-staging.example.workers.dev'};
   const allowed=partnerApplicationCors(new Request('https://source.example/api/partner-applications',{
