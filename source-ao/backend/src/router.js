@@ -45,6 +45,7 @@ import {getCommercialActions} from './commercial-actions.js';
 import {listOpportunityPursuits,upsertOpportunityPursuit} from './opportunity-pursuits.js';
 import {createPurchaseOrder,listPurchaseOrders,updatePurchaseOrder,updatePurchaseOrderCompliance,getPublicPurchaseOrder} from './purchase-orders.js';
 import {allowedConfiguredPublicOrigin,applyPublicApiCors} from './public-cors.js';
+import {publicIntakeConfig} from './public-intake-security.js';
 
 function securityFailure(env,requestId){
   return new Response(JSON.stringify({
@@ -173,6 +174,8 @@ export default {
               status:200,headers:alertHeaders
             });
           }
+        }else if(request.method==='GET' && url.pathname==='/api/public-intake/config'){
+          response=publicIntakeConfig(request,env);
         }else if(request.method==='GET' && url.pathname==='/api/website-leads/config'){
           response=websiteLeadConfig(request,env);
         }else if(request.method==='OPTIONS' && url.pathname==='/api/website-leads'){
@@ -350,6 +353,7 @@ export default {
     const publicReadRoute=url.pathname==='/ready'||
       url.pathname==='/api/automation/status'||
       url.pathname==='/api/catalog'||
+      url.pathname==='/api/public-intake/config'||
       url.pathname==='/api/search'||
       url.pathname==='/api/search-intelligence'||
       url.pathname==='/api/procurement-mission'||
