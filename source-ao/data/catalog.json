@@ -25,7 +25,10 @@
         "building",
         "civil construction"
       ],
-      "name_pt": "Materiais de construção"
+      "name_pt": "Materiais de construção",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-pipes-profiles",
@@ -56,7 +59,10 @@
         "pvc",
         "metal"
       ],
-      "name_pt": "Tubos e perfis metálicos"
+      "name_pt": "Tubos e perfis metálicos",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-electrical-materials",
@@ -81,7 +87,10 @@
         "automation",
         "automação"
       ],
-      "name_pt": "Materiais elétricos"
+      "name_pt": "Materiais elétricos",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-hvac",
@@ -106,7 +115,10 @@
         "ventilation",
         "climate"
       ],
-      "name_pt": "Climatização e ar condicionado"
+      "name_pt": "Climatização e ar condicionado",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-tools-equipment",
@@ -132,7 +144,10 @@
         "obra",
         "industrial"
       ],
-      "name_pt": "Ferramentas e equipamentos"
+      "name_pt": "Ferramentas e equipamentos",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-pvc-polymer",
@@ -159,7 +174,10 @@
         "composto",
         "industrial"
       ],
-      "name_pt": "PVC — resina e material polimérico"
+      "name_pt": "PVC — resina e material polimérico",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-industrial-supply",
@@ -189,7 +207,10 @@
         "mining",
         "maintenance"
       ],
-      "name_pt": "Equipamentos e fornecimento industrial"
+      "name_pt": "Equipamentos e fornecimento industrial",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-packaging-strapping",
@@ -220,7 +241,10 @@
         "arqueação",
         "arqueacao"
       ],
-      "name_pt": "Cintas de embalagem"
+      "name_pt": "Cintas de embalagem",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-formaldehyde",
@@ -252,7 +276,10 @@
         "industrial",
         "CAS 50-00-0"
       ],
-      "name_pt": "Formaldeído / solução de formol"
+      "name_pt": "Formaldeído / solução de formol",
+      "record_type": "quarantined",
+      "verification_status": "quarantined",
+      "public_claim": "review_required"
     },
     {
       "id": "item-vci-corrosion-protection",
@@ -282,7 +309,10 @@
         "shipping",
         "metal protection"
       ],
-      "name_pt": "Proteção anticorrosiva VCI"
+      "name_pt": "Proteção anticorrosiva VCI",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-industrial-protective-coatings",
@@ -312,7 +342,10 @@
         "tank",
         "industrial maintenance"
       ],
-      "name_pt": "Coatings anticorrosivos e primários"
+      "name_pt": "Coatings anticorrosivos e primários",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-flange-piping-protection",
@@ -339,7 +372,10 @@
         "oil and gas",
         "industrial"
       ],
-      "name_pt": "Proteção de flanges e tubagens"
+      "name_pt": "Proteção de flanges e tubagens",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-hydrotest-corrosion-treatment",
@@ -363,7 +399,10 @@
         "heat exchanger",
         "corrosion inhibitor"
       ],
-      "name_pt": "Tratamento anticorrosivo para hidrotestes"
+      "name_pt": "Tratamento anticorrosivo para hidrotestes",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-rust-preventive-storage",
@@ -389,7 +428,10 @@
         "corrosion",
         "preservation"
       ],
-      "name_pt": "Preservação em armazenamento e transporte"
+      "name_pt": "Preservação em armazenamento e transporte",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-industrial-cleaner-flash-rust",
@@ -413,7 +455,10 @@
         "corrosion",
         "maintenance"
       ],
-      "name_pt": "Limpeza industrial e preparação de superfícies"
+      "name_pt": "Limpeza industrial e preparação de superfícies",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-ppe-workplace-safety",
@@ -449,7 +494,10 @@
         "industrial",
         "facilities"
       ],
-      "name_pt": "EPI e segurança profissional"
+      "name_pt": "EPI e segurança profissional",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-industrial-maintenance-consumables",
@@ -473,7 +521,10 @@
         "facilities",
         "operations"
       ],
-      "name_pt": "Consumíveis industriais e de manutenção"
+      "name_pt": "Consumíveis industriais e de manutenção",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-professional-workwear-uniforms",
@@ -514,7 +565,10 @@
         "hospitality",
         "healthcare"
       ],
-      "name_pt": "Fardamento e uniformes profissionais"
+      "name_pt": "Fardamento e uniformes profissionais",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-furniture-workspaces",
@@ -543,7 +597,10 @@
         "restaurant",
         "interiors"
       ],
-      "name_pt": "Mobiliário e espaços"
+      "name_pt": "Mobiliário e espaços",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-partition-systems",
@@ -567,7 +624,10 @@
         "interiors",
         "acoustic"
       ],
-      "name_pt": "Sistemas de divisórias"
+      "name_pt": "Sistemas de divisórias",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-floor-coverings",
@@ -592,7 +652,10 @@
         "office",
         "hospitality"
       ],
-      "name_pt": "Pavimento vinílico e carpete"
+      "name_pt": "Pavimento vinílico e carpete",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-acoustic-solutions",
@@ -617,7 +680,10 @@
         "office",
         "hospitality"
       ],
-      "name_pt": "Soluções acústicas"
+      "name_pt": "Soluções acústicas",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-metal-ceilings-technical-floors",
@@ -643,7 +709,10 @@
         "interiors",
         "commercial"
       ],
-      "name_pt": "Tetos metálicos e pavimentos técnicos"
+      "name_pt": "Tetos metálicos e pavimentos técnicos",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-decorative-surfaces",
@@ -669,7 +738,10 @@
         "interiors",
         "fit-out"
       ],
-      "name_pt": "Superfícies em quartzo, pedra e ultracompactos"
+      "name_pt": "Superfícies em quartzo, pedra e ultracompactos",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-custom-kitchens-wardrobes",
@@ -695,7 +767,10 @@
         "joinery",
         "interiors"
       ],
-      "name_pt": "Cozinhas e roupeiros por medida"
+      "name_pt": "Cozinhas e roupeiros por medida",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-blinds-curtains",
@@ -718,7 +793,10 @@
         "cortinados",
         "interiors"
       ],
-      "name_pt": "Estores e cortinados"
+      "name_pt": "Estores e cortinados",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-smart-home",
@@ -740,7 +818,10 @@
         "integration",
         "residential"
       ],
-      "name_pt": "Soluções Smart Home"
+      "name_pt": "Soluções Smart Home",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     }
   ],
   "taxonomy": [
@@ -943,5 +1024,11 @@
         "consumiveis industriais"
       ]
     }
-  ]
+  ],
+  "classification_policy": {
+    "rule": "A record is not a verified product or confirmed stock. supply_family means the client must choose an exact specification; quarantined means it is excluded from commercial promotion until documentary and regulatory validation.",
+    "verified_record_type": "specific_verified",
+    "source_required_for_verified": true,
+    "stock_price_and_lead_time_require_observation": true
+  }
 }

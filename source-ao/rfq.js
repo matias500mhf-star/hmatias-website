@@ -76,7 +76,7 @@ function addItem(initial={}){
   options(category,[['',copy('Selecionar categoria','Select category')],...Object.keys(CATEGORY_LABELS).map(key=>[key,categoryLabel(key,en)])]);
   options(row.querySelector('.item-unit'),UNITS.map(unit=>[unit,unit==='serviço'?copy('serviço','service'):unit]));
   function products(){
-    options(row.querySelector('.item-product'),[['',copy('Descrever o produto','Describe the product')],...catalog.items.filter(item=>item.category===category.value).map(item=>[item.id,itemLabel(item,en)])]);
+    options(row.querySelector('.item-product'),[['',copy('Descrever o produto','Describe the product')],...catalog.items.filter(item=>item.category===category.value&&item.record_type!=='quarantined').map(item=>[item.id,itemLabel(item,en)])]);
   }
   category.addEventListener('change',()=>{products();summary();});
   row.querySelector('.item-product').addEventListener('change',event=>{

@@ -31,6 +31,14 @@ const itemIds=new Set(catalog.items.map(x=>x.id));
 const sourceTypes=new Map(registry.source_types.map(x=>[x.id,x]));
 const queueStatuses=new Set(verificationQueue.statuses||[]);
 
+const allowedRecordTypes=new Set(['supply_family','specific_candidate','specific_verified','quarantined','service']);
+for(const item of catalog.items){
+  required(item,['id','name','name_pt','record_type','verification_status','public_claim'],`catalog ${item.id}`);
+  if(!allowedRecordTypes.has(item.record_type)) errors.push(`catalog ${item.id}: invalid record_type ${item.record_type}`);
+  if(item.record_type==='quarantined'&&item.verification_status!=='quarantined') errors.push(`catalog ${item.id}: quarantined record must be quarantined`);
+  if(item.record_type==='specific_verified'&&(!item.source_urls||!item.source_urls.length)) errors.push(`catalog ${item.id}: specific_verified requires a source URL`);
+}
+
 for(const s of suppliers.suppliers){
   required(s,['id','name','location','source_urls','verification_status','last_verified_at'],`supplier ${s.id}`);
   if(!Array.isArray(s.source_urls)||!s.source_urls.length) errors.push(`supplier ${s.id}: at least one source URL required`);
