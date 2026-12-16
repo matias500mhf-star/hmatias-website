@@ -92,12 +92,18 @@ test('a late intake capability response preserves an already-prepared manual req
   const document={readyState:'complete',documentElement:{lang:'pt-AO',dataset:{}},
     getElementById:id=>id==='contactForm'?form:null};
   vm.runInNewContext(intake,{document,window:{turnstile:{}},location:{hostname:'comercialhmatiasps.com',protocol:'https:',href:'https://comercialhmatiasps.com/'},AbortSignal,
-    fetch:async url=>{requests.push(url);return {ok:true,json:async()=>({enabled:true,turnstileSiteKey:'test-site-key'})};}});
+    fetch:async url=>{
+      requests.push(url);
+      return url.endsWith('/ready')
+        ?{ok:true,json:async()=>({ready:true,environment:'production'})}
+        :{ok:true,json:async()=>({enabled:true,turnstileSiteKey:'test-site-key'})};
+    }});
   await settle();
   assert.equal(button.textContent,'Preparar pedido');
   assert.equal(form.dataset.hmatiasWebsiteIntake,undefined);
-  assert.equal(requests.length,1);
-  assert.ok(requests[0].endsWith('/config'));
+  assert.equal(requests.length,2);
+  assert.ok(requests[0].endsWith('/ready'));
+  assert.ok(requests[1].endsWith('/config'));
 });
 
 test('legacy Supply form is wired to secure multi-item lead intake in PT and EN',()=>{
