@@ -12,7 +12,7 @@ function request(body){
 }
 
 test('partner application preflight allows only the configured origin and JSON POST',()=>{
-  const env={PUBLIC_ORIGIN:'https://preview.example',SOURCE_AO_ENV:'staging',SOURCE_AO_STAGING_WEB_ORIGIN:'https://web-staging.example.workers.dev'};
+  const env={PUBLIC_ORIGIN:'https://comercialhmatiasps.com',SOURCE_AO_ENV:'staging',SOURCE_AO_STAGING_WEB_ORIGIN:'https://web-staging.example.workers.dev'};
   const allowed=partnerApplicationCors(new Request('https://source.example/api/partner-applications',{
     method:'OPTIONS',headers:{
       origin:'https://comercialhmatiasps.com',
