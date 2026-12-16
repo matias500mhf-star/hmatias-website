@@ -173,7 +173,7 @@ jobs:
             for(const name of missing) console.error(`::error title=Cloudflare Worker secret missing::Configure ${name} on source-ao-api-staging before deployment.`);
             process.exit(2);
           }
-          console.log('All five Worker secret names are present. Existing values will be preserved.');
+          console.log('All six Worker secret names are present. Existing values will be preserved.');
           NODE
 
       - name: Apply D1 migrations
