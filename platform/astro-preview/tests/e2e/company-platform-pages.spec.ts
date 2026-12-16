@@ -397,8 +397,13 @@ test.describe("HMATIAS company and platform pages", () => {
     await expect(page.getByRole("heading", { level: 1 })).toContainText(/acessível a todos/i);
   });
 
-  test("HMATIAS Clean exposes the full 100-reference catalogue and prepares a multi-item request", async ({ page }) => {
+  test("HMATIAS Clean exposes its catalogue and preserves a preview-safe manual handoff", async ({ page }) => {
+    const leadPosts: string[] = [];
+    page.on("request", (request) => {
+      if (request.url().includes("/api/website-leads")) leadPosts.push(request.method() + " " + request.url());
+    });
     await page.goto("/clean/");
+    await expect(page.locator('script[src^="/website-lead-client.js"]')).toHaveCount(1);
     await expect(page.getByRole("heading", { level: 1 })).toContainText(/Produtos de limpeza e higiene/);
     await expect(page.locator("#clean-catalog-count")).toHaveText("100 produtos");
     await expect(page.locator(".clean-catalog-item")).toHaveCount(100);
@@ -422,6 +427,7 @@ test.describe("HMATIAS company and platform pages", () => {
     await expect(page.locator("[data-clean-send-email]")).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\.com/);
     await expect(page.locator("#clean-form-status")).toContainText("não foi registado automaticamente");
     await expect(page.locator("[data-hmatias-clean-handoff]")).toContainText("não foi submetido automaticamente");
+    expect(leadPosts, "Preview must never write real customer details to the lead API").toEqual([]);
   });
 
   test("HMATIAS Clean English page keeps language and product catalogue", async ({ page }) => {
@@ -431,7 +437,7 @@ test.describe("HMATIAS company and platform pages", () => {
     await expect(page.locator("#clean-catalog-count")).toHaveText("100 products");
     await expect(page.locator(".clean-catalog-item")).toHaveCount(100);
     await expect(page.locator(".language-switch")).toHaveAttribute("href", "/clean/");
-    await expect(page.getByText(/does not submit a server request or register an order/)).toBeVisible();
+    await expect(page.getByText(/Automatic registration is confirmed only when the platform returns a reference/)).toBeVisible();
   });
 
   test("specialist service pages prefill the SOURCE AO request category and description", async ({ page }) => {
