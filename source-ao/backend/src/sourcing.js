@@ -157,6 +157,7 @@ export async function createSourcingRequest(request,env,{fetchFn=fetch}={}){
   try{data=JSON.parse(raw);}catch{return fail(env,400,'invalid_json','Invalid JSON request.');}
   if(!data || typeof data!=='object' || Array.isArray(data)) return fail(env,400,'invalid_request','Invalid request.');
   if(!publicIntakeOriginAllowed(request,env)) return fail(env,403,'origin_not_allowed','This request origin is not allowed.');
+  if(typeof data.website==='string'&&data.website.trim()) return fail(env,400,'invalid_submission','Invalid request submission.');
   if(data.rfq_version!=null) return createCatalogRfq(request,data,env,{fetchFn});
   const validated=validateSourcingRequestInput(data);
   if(!validated.ok){
