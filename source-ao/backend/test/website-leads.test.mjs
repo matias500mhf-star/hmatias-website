@@ -112,6 +112,16 @@ test('isolated PR preview and staging web Worker origins are accepted only by th
     {fetchFn:async()=>new Response(JSON.stringify({success:true,hostname:'pr-327.hmatias-pr316-preview.pages.dev'}),{status:200})}
   );
   assert.equal(stageChallenge,true);
+
+  const webStageChallenge=await verifyWebsiteLeadChallenge(
+    new Request('https://source-ao-api-staging.matias500-mhf.workers.dev/api/website-leads',{
+      method:'POST',headers:{origin:webOrigin,'content-type':'application/json'},body:JSON.stringify(body)
+    }),
+    {...stageEnv,WEBSITE_LEADS_TURNSTILE_SECRET:'staging-secret'},
+    {turnstileToken:'valid-web-stage-token'},
+    {fetchFn:async()=>new Response(JSON.stringify({success:true,hostname:'source-ao-web-staging.matias500-mhf.workers.dev'}),{status:200})}
+  );
+  assert.equal(webStageChallenge,true);
 });
 
 test('route has stricter creation rate limit than public searches',()=>{
