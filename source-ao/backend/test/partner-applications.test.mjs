@@ -149,6 +149,14 @@ test('partner intake frontend sends the explicit consent required by the API',as
   assert.equal(component.includes('type="submit" disabled'),true);
 });
 
+test('legacy partner application page includes captcha and a separate hidden honeypot',async()=>{
+  const legacy=await readFile(new URL('../../partner-application.html',import.meta.url),'utf8');
+  assert.ok(legacy.includes('id="partnerTurnstile"'));
+  assert.ok(legacy.includes('id="partnerSecurityStatus"'));
+  assert.ok(legacy.includes('name="website_url"'));
+  assert.ok(legacy.includes('id="confirmAccuracy"'));
+});
+
 test('partner privacy migration adds nullable consent audit fields without backfilling old records',async()=>{
   const sql=await readFile(new URL('../migrations/0027_partner_application_privacy_consent.sql',import.meta.url),'utf8');
   assert.match(sql,/ALTER TABLE partner_applications ADD COLUMN privacy_consent_at TEXT/);
