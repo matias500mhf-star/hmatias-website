@@ -16,7 +16,7 @@ const isExcludedPublicTaxonomyAlias = (value) => {
 const PUBLIC_RULE = "Only curated public supply families are exposed. Supplier identities, sourcing channels, prices, stock, availability and internal commercial data are not included.";
 
 const ALLOWED_MASTER_KEYS = ["version", "updated_at", "items", "taxonomy"];
-const ALLOWED_ITEM_KEYS = [
+const PUBLIC_ITEM_KEYS = [
   "id",
   "name",
   "aliases",
@@ -25,6 +25,12 @@ const ALLOWED_ITEM_KEYS = [
   "specification",
   "keywords",
   "name_pt"
+];
+const ALLOWED_ITEM_KEYS = [
+  ...PUBLIC_ITEM_KEYS,
+  "record_type",
+  "verification_status",
+  "public_claim"
 ];
 const ALLOWED_TAXONOMY_KEYS = ["id", "name_en", "name_pt", "aliases"];
 
@@ -95,7 +101,7 @@ export function buildPublicCatalog(master) {
     // Allowlist projection: any newly added source field requires explicit review above.
     // The Portuguese technical brief is generated from reviewed catalogue fields, not copied from supplier prose.
     const publicItem = Object.fromEntries(
-      ALLOWED_ITEM_KEYS.filter((key) => Object.hasOwn(item, key)).map((key) => [key, key === "id" ? sanitizePublicId(item[key]) : Array.isArray(item[key]) ? sanitizePublicArray(item[key]) : typeof item[key] === "string" ? sanitizePublicText(item[key]) : item[key]])
+      PUBLIC_ITEM_KEYS.filter((key) => Object.hasOwn(item, key)).map((key) => [key, key === "id" ? sanitizePublicId(item[key]) : Array.isArray(item[key]) ? sanitizePublicArray(item[key]) : typeof item[key] === "string" ? sanitizePublicText(item[key]) : item[key]])
     );
     publicItem.specification_pt = sanitizePublicText(specificationForPt(item));
     items.push(publicItem);

@@ -26,7 +26,12 @@ export const CATEGORY_LABELS = {
   other: ['Outra necessidade','Other requirement']
 };
 export const categoryLabel = (id, en=false) => CATEGORY_LABELS[id]?.[en?1:0] || id;
-export const itemLabel = (item, en=false) => en ? item.name : (item.name_pt || item.name);
+export const itemLabel = (item, en=false) => {
+  const name=en?item.name:(item.name_pt||item.name);
+  if(item.record_type==='quarantined') return en?'Quarantined reference — unavailable':'Referência em quarentena — indisponível';
+  if(item.record_type==='supply_family') return `${name}${en?' — supply family':' — família de fornecimento'}`;
+  return name;
+};
 
 const text = (value,max,required=false) => {
   if(value==null && !required) return '';

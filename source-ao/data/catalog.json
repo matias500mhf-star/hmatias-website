@@ -25,7 +25,10 @@
         "building",
         "civil construction"
       ],
-      "name_pt": "Materiais de construção"
+      "name_pt": "Materiais de construção",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-pipes-profiles",
@@ -56,7 +59,10 @@
         "pvc",
         "metal"
       ],
-      "name_pt": "Tubos e perfis metálicos"
+      "name_pt": "Tubos e perfis metálicos",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-electrical-materials",
@@ -81,7 +87,10 @@
         "automation",
         "automação"
       ],
-      "name_pt": "Materiais elétricos"
+      "name_pt": "Materiais elétricos",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-hvac",
@@ -106,7 +115,10 @@
         "ventilation",
         "climate"
       ],
-      "name_pt": "Climatização e ar condicionado"
+      "name_pt": "Climatização e ar condicionado",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-tools-equipment",
@@ -132,7 +144,10 @@
         "obra",
         "industrial"
       ],
-      "name_pt": "Ferramentas e equipamentos"
+      "name_pt": "Ferramentas e equipamentos",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-diamond-tools",
@@ -202,7 +217,10 @@
         "desbaste",
         "polimento"
       ],
-      "name_pt": "Ferramentas diamantadas para corte, perfuração e desbaste"
+      "name_pt": "Ferramentas diamantadas para corte, perfuração e desbaste",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-pvc-polymer",
@@ -229,7 +247,10 @@
         "composto",
         "industrial"
       ],
-      "name_pt": "PVC — resina e material polimérico"
+      "name_pt": "PVC — resina e material polimérico",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-industrial-supply",
@@ -259,7 +280,10 @@
         "mining",
         "maintenance"
       ],
-      "name_pt": "Equipamentos e fornecimento industrial"
+      "name_pt": "Equipamentos e fornecimento industrial",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-packaging-strapping",
@@ -290,7 +314,10 @@
         "arqueação",
         "arqueacao"
       ],
-      "name_pt": "Cintas de embalagem"
+      "name_pt": "Cintas de embalagem",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-formaldehyde",
@@ -322,7 +349,10 @@
         "industrial",
         "CAS 50-00-0"
       ],
-      "name_pt": "Formaldeído / solução de formol"
+      "name_pt": "Formaldeído / solução de formol",
+      "record_type": "quarantined",
+      "verification_status": "quarantined",
+      "public_claim": "review_required"
     },
     {
       "id": "item-vci-corrosion-protection",
@@ -352,7 +382,10 @@
         "shipping",
         "metal protection"
       ],
-      "name_pt": "Proteção anticorrosiva VCI"
+      "name_pt": "Proteção anticorrosiva VCI",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-industrial-protective-coatings",
@@ -382,7 +415,10 @@
         "tank",
         "industrial maintenance"
       ],
-      "name_pt": "Coatings anticorrosivos e primários"
+      "name_pt": "Coatings anticorrosivos e primários",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-flange-piping-protection",
@@ -409,7 +445,10 @@
         "oil and gas",
         "industrial"
       ],
-      "name_pt": "Proteção de flanges e tubagens"
+      "name_pt": "Proteção de flanges e tubagens",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-hydrotest-corrosion-treatment",
@@ -433,7 +472,10 @@
         "heat exchanger",
         "corrosion inhibitor"
       ],
-      "name_pt": "Tratamento anticorrosivo para hidrotestes"
+      "name_pt": "Tratamento anticorrosivo para hidrotestes",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-rust-preventive-storage",
@@ -459,7 +501,10 @@
         "corrosion",
         "preservation"
       ],
-      "name_pt": "Preservação em armazenamento e transporte"
+      "name_pt": "Preservação em armazenamento e transporte",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-industrial-cleaner-flash-rust",
@@ -483,7 +528,10 @@
         "corrosion",
         "maintenance"
       ],
-      "name_pt": "Limpeza industrial e preparação de superfícies"
+      "name_pt": "Limpeza industrial e preparação de superfícies",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-ppe-workplace-safety",
@@ -519,7 +567,10 @@
         "industrial",
         "facilities"
       ],
-      "name_pt": "EPI e segurança profissional"
+      "name_pt": "EPI e segurança profissional",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-industrial-maintenance-consumables",
@@ -543,7 +594,10 @@
         "facilities",
         "operations"
       ],
-      "name_pt": "Consumíveis industriais e de manutenção"
+      "name_pt": "Consumíveis industriais e de manutenção",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-professional-workwear-uniforms",
@@ -584,7 +638,10 @@
         "hospitality",
         "healthcare"
       ],
-      "name_pt": "Fardamento e uniformes profissionais"
+      "name_pt": "Fardamento e uniformes profissionais",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-furniture-workspaces",
@@ -613,7 +670,10 @@
         "restaurant",
         "interiors"
       ],
-      "name_pt": "Mobiliário e espaços"
+      "name_pt": "Mobiliário e espaços",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-partition-systems",
@@ -637,7 +697,10 @@
         "interiors",
         "acoustic"
       ],
-      "name_pt": "Sistemas de divisórias"
+      "name_pt": "Sistemas de divisórias",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-floor-coverings",
@@ -662,7 +725,10 @@
         "office",
         "hospitality"
       ],
-      "name_pt": "Pavimento vinílico e carpete"
+      "name_pt": "Pavimento vinílico e carpete",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-acoustic-solutions",
@@ -687,7 +753,10 @@
         "office",
         "hospitality"
       ],
-      "name_pt": "Soluções acústicas"
+      "name_pt": "Soluções acústicas",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-metal-ceilings-technical-floors",
@@ -713,7 +782,10 @@
         "interiors",
         "commercial"
       ],
-      "name_pt": "Tetos metálicos e pavimentos técnicos"
+      "name_pt": "Tetos metálicos e pavimentos técnicos",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-decorative-surfaces",
@@ -739,7 +811,10 @@
         "interiors",
         "fit-out"
       ],
-      "name_pt": "Superfícies em quartzo, pedra e ultracompactos"
+      "name_pt": "Superfícies em quartzo, pedra e ultracompactos",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-custom-kitchens-wardrobes",
@@ -765,7 +840,10 @@
         "joinery",
         "interiors"
       ],
-      "name_pt": "Cozinhas e roupeiros por medida"
+      "name_pt": "Cozinhas e roupeiros por medida",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-blinds-curtains",
@@ -788,7 +866,10 @@
         "cortinados",
         "interiors"
       ],
-      "name_pt": "Estores e cortinados"
+      "name_pt": "Estores e cortinados",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-smart-home",
@@ -810,7 +891,10 @@
         "integration",
         "residential"
       ],
-      "name_pt": "Soluções Smart Home"
+      "name_pt": "Soluções Smart Home",
+      "record_type": "supply_family",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-pantera-115",
@@ -841,7 +925,10 @@
         "diamond cutting disc",
         "disco de corte diamantado"
       ],
-      "name_pt": "Disco diamantado Carbodiam PANTERA Ø115 mm — Ref. 9193"
+      "name_pt": "Disco diamantado Carbodiam PANTERA Ø115 mm — Ref. 9193",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-pantera-neutre-115",
@@ -872,7 +959,10 @@
         "diamond cutting disc",
         "disco de corte diamantado"
       ],
-      "name_pt": "Disco diamantado Carbodiam PANTERA NEUTRE Ø115 mm — Ref. 15448"
+      "name_pt": "Disco diamantado Carbodiam PANTERA NEUTRE Ø115 mm — Ref. 15448",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-crack-chaser-115",
@@ -904,7 +994,10 @@
         "diamond cutting disc",
         "disco de corte diamantado"
       ],
-      "name_pt": "Disco diamantado Carbodiam CRACK CHASER Ø115 mm — Ref. 12000"
+      "name_pt": "Disco diamantado Carbodiam CRACK CHASER Ø115 mm — Ref. 12000",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-disc-family-carbodiam-acier",
@@ -934,7 +1027,10 @@
         "stone",
         "ceramic"
       ],
-      "name_pt": "Família de discos diamantados Carbodiam ACIER Ø300–400 mm"
+      "name_pt": "Família de discos diamantados Carbodiam ACIER Ø300–400 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-disc-family-carbodiam-beton",
@@ -964,7 +1060,10 @@
         "stone",
         "ceramic"
       ],
-      "name_pt": "Família de discos diamantados Carbodiam BETON Ø400–900 mm"
+      "name_pt": "Família de discos diamantados Carbodiam BETON Ø400–900 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-disc-family-carbodiam-beton-sol",
@@ -994,7 +1093,10 @@
         "stone",
         "ceramic"
       ],
-      "name_pt": "Família de discos diamantados Carbodiam BETON SOL Ø600 mm"
+      "name_pt": "Família de discos diamantados Carbodiam BETON SOL Ø600 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-disc-family-carbodiam-crack-chaser",
@@ -1026,7 +1128,10 @@
         "stone",
         "ceramic"
       ],
-      "name_pt": "Família de discos diamantados Carbodiam CRACK CHASER Ø115–230 mm"
+      "name_pt": "Família de discos diamantados Carbodiam CRACK CHASER Ø115–230 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-disc-family-carbodiam-incisor",
@@ -1056,7 +1161,10 @@
         "stone",
         "ceramic"
       ],
-      "name_pt": "Família de discos diamantados Carbodiam INCISOR Ø125–400 mm"
+      "name_pt": "Família de discos diamantados Carbodiam INCISOR Ø125–400 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-disc-family-carbodiam-mural",
@@ -1086,7 +1194,10 @@
         "stone",
         "ceramic"
       ],
-      "name_pt": "Família de discos diamantados Carbodiam MURAL Ø400–2200 mm"
+      "name_pt": "Família de discos diamantados Carbodiam MURAL Ø400–2200 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-disc-family-carbodiam-pantera",
@@ -1118,7 +1229,10 @@
         "stone",
         "ceramic"
       ],
-      "name_pt": "Família de discos diamantados Carbodiam PANTERA Ø115–400 mm"
+      "name_pt": "Família de discos diamantados Carbodiam PANTERA Ø115–400 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-disc-family-carbodiam-pantera-neutre",
@@ -1150,7 +1264,10 @@
         "stone",
         "ceramic"
       ],
-      "name_pt": "Família de discos diamantados Carbodiam PANTERA NEUTRE Ø115–400 mm"
+      "name_pt": "Família de discos diamantados Carbodiam PANTERA NEUTRE Ø115–400 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-crown-family-carbodiam-profor",
@@ -1180,7 +1297,10 @@
         "column",
         "wet"
       ],
-      "name_pt": "Família de coroas diamantadas Carbodiam PROFOR Ø42–700 mm"
+      "name_pt": "Família de coroas diamantadas Carbodiam PROFOR Ø42–700 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-crown-family-carbodiam-rocket-line",
@@ -1210,7 +1330,10 @@
         "column",
         "wet"
       ],
-      "name_pt": "Família de coroas diamantadas Carbodiam ROCKET LINE Ø51–526 mm"
+      "name_pt": "Família de coroas diamantadas Carbodiam ROCKET LINE Ø51–526 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-crown-family-carbodiam-foret-asphalte",
@@ -1240,7 +1363,10 @@
         "manual or column",
         "confirm per version"
       ],
-      "name_pt": "Família de coroas diamantadas Carbodiam FORET ASPHALTE Ø101–151 mm"
+      "name_pt": "Família de coroas diamantadas Carbodiam FORET ASPHALTE Ø101–151 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-crown-family-carbodiam-foret-score",
@@ -1270,7 +1396,10 @@
         "column",
         "wet"
       ],
-      "name_pt": "Família de coroas diamantadas Carbodiam FORET SCORE Ø20–250 mm"
+      "name_pt": "Família de coroas diamantadas Carbodiam FORET SCORE Ø20–250 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-crown-family-carbodiam-foret-silicate",
@@ -1300,7 +1429,10 @@
         "column",
         "wet"
       ],
-      "name_pt": "Família de coroas diamantadas Carbodiam FORET SILICATE Ø71–180 mm"
+      "name_pt": "Família de coroas diamantadas Carbodiam FORET SILICATE Ø71–180 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-crown-family-carbodiam-profor-c",
@@ -1330,7 +1462,10 @@
         "manual or column",
         "confirm per version"
       ],
-      "name_pt": "Família de coroas diamantadas Carbodiam PROFOR C Ø10–40 mm"
+      "name_pt": "Família de coroas diamantadas Carbodiam PROFOR C Ø10–40 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-crown-family-carbodiam-profor-s",
@@ -1360,7 +1495,10 @@
         "manual or column",
         "confirm per version"
       ],
-      "name_pt": "Família de coroas diamantadas Carbodiam PROFOR S Ø28–40 mm"
+      "name_pt": "Família de coroas diamantadas Carbodiam PROFOR S Ø28–40 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-crown-family-carbodiam-foret",
@@ -1390,7 +1528,10 @@
         "angle grinder M14",
         "dry"
       ],
-      "name_pt": "Família de coroas diamantadas Carbodiam FORET Ø10–110 mm"
+      "name_pt": "Família de coroas diamantadas Carbodiam FORET Ø10–110 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-crown-family-carbodiam-foret-electricien",
@@ -1420,7 +1561,10 @@
         "manual M16",
         "dry"
       ],
-      "name_pt": "Família de coroas diamantadas Carbodiam FORET ELECTRICIEN Ø31–131 mm"
+      "name_pt": "Família de coroas diamantadas Carbodiam FORET ELECTRICIEN Ø31–131 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-crown-family-carbodiam-score",
@@ -1450,7 +1594,10 @@
         "column",
         "wet"
       ],
-      "name_pt": "Família de coroas diamantadas Carbodiam SCORE Ø400 mm"
+      "name_pt": "Família de coroas diamantadas Carbodiam SCORE Ø400 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-crown-family-carbodiam-foret-continu",
@@ -1480,7 +1627,10 @@
         "manual or column",
         "confirm per version"
       ],
-      "name_pt": "Família de coroas diamantadas Carbodiam FORET CONTINU Ø35–50 mm"
+      "name_pt": "Família de coroas diamantadas Carbodiam FORET CONTINU Ø35–50 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-crown-family-samedia-shoxx-dbx",
@@ -1510,7 +1660,10 @@
         "column",
         "wet"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA SHOXX DBX Ø32–400 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA SHOXX DBX Ø32–400 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-crown-family-samedia-master-dbk",
@@ -1540,7 +1693,10 @@
         "column",
         "wet"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA MASTER DBK Ø32–400 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA MASTER DBK Ø32–400 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-crown-family-samedia-shoxx-dbw",
@@ -1570,7 +1726,10 @@
         "column",
         "wet"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA SHOXX DBW Ø32–600 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA SHOXX DBW Ø32–600 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-crown-family-samedia-master-dbk-s",
@@ -1600,7 +1759,10 @@
         "column",
         "wet"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA MASTER DBK-S Ø138–226 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA MASTER DBK-S Ø138–226 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-crown-family-samedia-master-dbk-3l",
@@ -1630,7 +1792,10 @@
         "column",
         "wet"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA MASTER DBK-3L Ø108–257 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA MASTER DBK-3L Ø108–257 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-crown-family-samedia-master-dbr",
@@ -1660,7 +1825,10 @@
         "manual or column",
         "confirm per version"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA MASTER DBR Ø16–35 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA MASTER DBR Ø16–35 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-crown-family-samedia-master-dbh",
@@ -1690,7 +1858,10 @@
         "column",
         "wet"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA MASTER DBH Ø41–200 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA MASTER DBH Ø41–200 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-crown-family-samedia-master-dbd",
@@ -1720,7 +1891,10 @@
         "column",
         "wet"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA MASTER DBD Ø52–202 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA MASTER DBD Ø52–202 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-crown-family-samedia-master-dbd-ds",
@@ -1750,7 +1924,10 @@
         "manual or column",
         "confirm per version"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA MASTER DBD-DS Ø68–82 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA MASTER DBD-DS Ø68–82 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-crown-family-samedia-master-dbs-l",
@@ -1780,7 +1957,10 @@
         "column",
         "wet"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA MASTER DBS-L Ø32–257 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA MASTER DBS-L Ø32–257 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-crown-family-samedia-shoxx-dax",
@@ -1810,7 +1990,10 @@
         "manual M16",
         "dry"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA SHOXX DAX Ø68–82 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA SHOXX DAX Ø68–82 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-crown-family-samedia-shoxx-dax-l",
@@ -1840,7 +2023,10 @@
         "manual M16",
         "dry"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA SHOXX DAX-L Ø68–82 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA SHOXX DAX-L Ø68–82 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-crown-family-samedia-master-dam",
@@ -1870,7 +2056,10 @@
         "manual M16",
         "dry"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA MASTER DAM Ø68–100 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA MASTER DAM Ø68–100 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-crown-family-samedia-master-dsm",
@@ -1900,7 +2089,10 @@
         "manual M16",
         "dry"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA MASTER DSM Ø68–100 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA MASTER DSM Ø68–100 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-crown-family-samedia-technic-dst",
@@ -1930,7 +2122,10 @@
         "manual M16",
         "dry"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA TECHNIC DST Ø68–82 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA TECHNIC DST Ø68–82 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-crown-family-samedia-solid-dse",
@@ -1960,7 +2155,10 @@
         "manual M16",
         "confirm per version"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA SOLID DSE Ø82 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA SOLID DSE Ø82 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-crown-family-samedia-shoxx-dbv",
@@ -1990,7 +2188,10 @@
         "angle grinder M14",
         "dry"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA SHOXX DBV Ø6–125 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA SHOXX DBV Ø6–125 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-crown-family-samedia-technic-dbv-e",
@@ -2020,7 +2221,10 @@
         "angle grinder M14",
         "dry"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA TECHNIC DBV-E Ø6–110 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA TECHNIC DBV-E Ø6–110 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-crown-family-samedia-technic-dbv-e-set",
@@ -2050,7 +2254,10 @@
         "manual or column",
         "confirm per version"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA TECHNIC DBV-E-SET Ø20 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA TECHNIC DBV-E-SET Ø20 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-crown-family-samedia-shoxx-dbt",
@@ -2080,7 +2287,10 @@
         "manual or column",
         "confirm per version"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA SHOXX DBT Ø10–14 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA SHOXX DBT Ø10–14 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-crown-family-samedia-shoxx-dbz",
@@ -2110,7 +2320,10 @@
         "manual or column",
         "confirm per version"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA SHOXX DBZ Ø40 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA SHOXX DBZ Ø40 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-crown-family-samedia-technic-dbt-e",
@@ -2140,7 +2353,10 @@
         "manual or column",
         "confirm per version"
       ],
-      "name_pt": "Família de coroas diamantadas SAMEDIA TECHNIC DBT-E Ø10–14 mm"
+      "name_pt": "Família de coroas diamantadas SAMEDIA TECHNIC DBT-E Ø10–14 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-synvor-diamond-grinding-cups",
@@ -2168,7 +2384,10 @@
         "single segment",
         "double segment"
       ],
-      "name_pt": "Copos de desbaste diamantados Ø100–180 mm"
+      "name_pt": "Copos de desbaste diamantados Ø100–180 mm",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-synvor-metal-grinding-segments",
@@ -2195,7 +2414,10 @@
         "medium bond",
         "hard bond"
       ],
-      "name_pt": "Segmentos metálicos de desbaste para pavimentos, grão 16–150"
+      "name_pt": "Segmentos metálicos de desbaste para pavimentos, grão 16–150",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-synvor-diamond-polishing-resins",
@@ -2221,7 +2443,10 @@
         "concrete",
         "stone"
       ],
-      "name_pt": "Resinas diamantadas de polimento, grão 50–3000"
+      "name_pt": "Resinas diamantadas de polimento, grão 50–3000",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-diamond-grinding-plates",
@@ -2243,7 +2468,10 @@
         "concrete",
         "stone"
       ],
-      "name_pt": "Placas diamantadas de desbaste Carbodiam"
+      "name_pt": "Placas diamantadas de desbaste Carbodiam",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-multicut-400p",
@@ -2267,7 +2495,10 @@
         "1000 mm blade",
         "415 mm cut depth"
       ],
-      "name_pt": "Serra de chão Carbodiam Multicut 400P"
+      "name_pt": "Serra de chão Carbodiam Multicut 400P",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-fb650-700",
@@ -2290,7 +2521,10 @@
         "stone",
         "masonry"
       ],
-      "name_pt": "Serra de mesa Carbodiam FB650/700"
+      "name_pt": "Serra de mesa Carbodiam FB650/700",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-weka-ts40",
@@ -2316,7 +2550,10 @@
         "masonry",
         "water cooled"
       ],
-      "name_pt": "Serra diamantada manual WEKA TS40"
+      "name_pt": "Serra diamantada manual WEKA TS40",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-amphibia",
@@ -2341,7 +2578,10 @@
         "dust separation",
         "closed circuit"
       ],
-      "name_pt": "Serra de mesa Carbodiam Amphibia a seco e a húmido"
+      "name_pt": "Serra de mesa Carbodiam Amphibia a seco e a húmido",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-hypergrinder-rtk-280-vs",
@@ -2364,7 +2604,10 @@
         "floor grinding",
         "pavement"
       ],
-      "name_pt": "Máquina de desbaste HG Hyper Grinder RTK 280 VS"
+      "name_pt": "Máquina de desbaste HG Hyper Grinder RTK 280 VS",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-synvor-industrial-dust-slurry-extraction",
@@ -2398,7 +2641,10 @@
         "slurry",
         "industrial cleaning"
       ],
-      "name_pt": "Equipamentos industriais de aspiração de poeiras, líquidos e lamas"
+      "name_pt": "Equipamentos industriais de aspiração de poeiras, líquidos e lamas",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-weka-dk17",
@@ -2419,7 +2665,10 @@
         "carotagem",
         "2000 W, 3 speeds; Ø20–160 mm on stand and up to Ø200 mm handheld in masonry."
       ],
-      "name_pt": "Carotadora WEKA DK17"
+      "name_pt": "Carotadora WEKA DK17",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-weka-sr38",
@@ -2440,7 +2689,10 @@
         "carotagem",
         "Wet core drilling, Ø40–400 mm, 3700 W and 18 speeds."
       ],
-      "name_pt": "Carotadora de coluna WEKA SR38"
+      "name_pt": "Carotadora de coluna WEKA SR38",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-weka-hd16",
@@ -2461,7 +2713,10 @@
         "carotagem",
         "Wet core drilling, Ø20–150 mm, 3700 W and 3 speeds."
       ],
-      "name_pt": "Carotadora de alta frequência WEKA HD16"
+      "name_pt": "Carotadora de alta frequência WEKA HD16",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-weka-dk09",
@@ -2482,7 +2737,10 @@
         "carotagem",
         "Wet/dry handheld core drilling, Ø30–200 mm, 1800 W and 2 speeds."
       ],
-      "name_pt": "Carotadora manual WEKA DK09"
+      "name_pt": "Carotadora manual WEKA DK09",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-weka-dk1603",
@@ -2503,7 +2761,10 @@
         "carotagem",
         "Wet core drilling, Ø20–160 mm, 2000 W and 3 speeds."
       ],
-      "name_pt": "Carotadora WEKA DK1603"
+      "name_pt": "Carotadora WEKA DK1603",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-weka-dk118",
@@ -2524,7 +2785,10 @@
         "carotagem",
         "Dry drilling of large holes in masonry, Ø100–250 mm, 1600 W."
       ],
-      "name_pt": "Carotadora WEKA DK118 para alvenaria a seco"
+      "name_pt": "Carotadora WEKA DK118 para alvenaria a seco",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-weka-dk119",
@@ -2545,7 +2809,10 @@
         "carotagem",
         "Wet drilling in concrete, Ø100–250 mm, 1600 W."
       ],
-      "name_pt": "Carotadora WEKA DK119 para betão a húmido"
+      "name_pt": "Carotadora WEKA DK119 para betão a húmido",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-weka-dk32",
@@ -2566,7 +2833,10 @@
         "carotagem",
         "Wet stand drilling, 3200 W, 230 V, 3 speeds, Ø55–350 mm."
       ],
-      "name_pt": "Carotadora de coluna WEKA DK32"
+      "name_pt": "Carotadora de coluna WEKA DK32",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-weka-dk34",
@@ -2587,7 +2857,10 @@
         "carotagem",
         "Wet stand drilling, 3200 W, 230 V, 3 speeds, Ø80–450 mm."
       ],
-      "name_pt": "Carotadora de coluna WEKA DK34 para grandes diâmetros"
+      "name_pt": "Carotadora de coluna WEKA DK34 para grandes diâmetros",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-weka-sr65",
@@ -2608,7 +2881,10 @@
         "carotagem",
         "Water-cooled SR motor, 7500 W, 400 V, 6 speeds, Ø120–500 mm."
       ],
-      "name_pt": "Sistema de carotagem de coluna WEKA SR65"
+      "name_pt": "Sistema de carotagem de coluna WEKA SR65",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-weka-sr75",
@@ -2629,7 +2905,10 @@
         "carotagem",
         "Wet large-diameter drilling, 7500 W, 400 V, 15 speeds, Ø150–900 mm."
       ],
-      "name_pt": "Sistema de carotagem de coluna WEKA SR75 para grandes diâmetros"
+      "name_pt": "Sistema de carotagem de coluna WEKA SR75 para grandes diâmetros",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-pantera-pantera-125-ref-9194",
@@ -2661,7 +2940,10 @@
         "PANTERA DIA 125 MM",
         "bore not specified"
       ],
-      "name_pt": "Disco Carbodiam PANTERA Ø125 mm · PANTERA DIA 125 MM · Ref. 9194"
+      "name_pt": "Disco Carbodiam PANTERA Ø125 mm · PANTERA DIA 125 MM · Ref. 9194",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-pantera-pantera-150-ref-9195",
@@ -2693,7 +2975,10 @@
         "PANTERA DIA 150 MM",
         "bore not specified"
       ],
-      "name_pt": "Disco Carbodiam PANTERA Ø150 mm · PANTERA DIA 150 MM · Ref. 9195"
+      "name_pt": "Disco Carbodiam PANTERA Ø150 mm · PANTERA DIA 150 MM · Ref. 9195",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-pantera-pantera-180-ref-13857",
@@ -2725,7 +3010,10 @@
         "PANTERA DIA 180 MM",
         "bore not specified"
       ],
-      "name_pt": "Disco Carbodiam PANTERA Ø180 mm · PANTERA DIA 180 MM · Ref. 13857"
+      "name_pt": "Disco Carbodiam PANTERA Ø180 mm · PANTERA DIA 180 MM · Ref. 13857",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-pantera-pantera-230-ref-8667",
@@ -2757,7 +3045,10 @@
         "PANTERA DIA 230 MM",
         "bore not specified"
       ],
-      "name_pt": "Disco Carbodiam PANTERA Ø230 mm · PANTERA DIA 230 MM · Ref. 8667"
+      "name_pt": "Disco Carbodiam PANTERA Ø230 mm · PANTERA DIA 230 MM · Ref. 8667",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-pantera-pantera-300-h20-ref-9197",
@@ -2789,7 +3080,10 @@
         "PANTERA DIA 300 MM - H20",
         "bore 20 mm"
       ],
-      "name_pt": "Disco Carbodiam PANTERA Ø300 mm · PANTERA DIA 300 MM - H20 · Ref. 9197"
+      "name_pt": "Disco Carbodiam PANTERA Ø300 mm · PANTERA DIA 300 MM - H20 · Ref. 9197",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-pantera-pantera-300-h254-ref-9198",
@@ -2821,7 +3115,10 @@
         "PANTERA DIA 300 MM - H25.4",
         "bore 25.4 mm"
       ],
-      "name_pt": "Disco Carbodiam PANTERA Ø300 mm · PANTERA DIA 300 MM - H25.4 · Ref. 9198"
+      "name_pt": "Disco Carbodiam PANTERA Ø300 mm · PANTERA DIA 300 MM - H25.4 · Ref. 9198",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-pantera-pantera-350-h20-ref-9199",
@@ -2853,7 +3150,10 @@
         "PANTERA DIA 350 MM H20",
         "bore 20 mm"
       ],
-      "name_pt": "Disco Carbodiam PANTERA Ø350 mm · PANTERA DIA 350 MM H20 · Ref. 9199"
+      "name_pt": "Disco Carbodiam PANTERA Ø350 mm · PANTERA DIA 350 MM H20 · Ref. 9199",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-pantera-pantera-350-h254-ref-9200",
@@ -2885,7 +3185,10 @@
         "PANTERA DIA 350 MM H25.4",
         "bore 25.4 mm"
       ],
-      "name_pt": "Disco Carbodiam PANTERA Ø350 mm · PANTERA DIA 350 MM H25.4 · Ref. 9200"
+      "name_pt": "Disco Carbodiam PANTERA Ø350 mm · PANTERA DIA 350 MM H25.4 · Ref. 9200",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-pantera-pantera-400-h20-ref-9202",
@@ -2917,7 +3220,10 @@
         "PANTERA DIA 400 MM H20",
         "bore 20 mm"
       ],
-      "name_pt": "Disco Carbodiam PANTERA Ø400 mm · PANTERA DIA 400 MM H20 · Ref. 9202"
+      "name_pt": "Disco Carbodiam PANTERA Ø400 mm · PANTERA DIA 400 MM H20 · Ref. 9202",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-pantera-pantera-400-h254-ref-9201",
@@ -2949,7 +3255,10 @@
         "PANTERA DIA 400 MM H25.4",
         "bore 25.4 mm"
       ],
-      "name_pt": "Disco Carbodiam PANTERA Ø400 mm · PANTERA DIA 400 MM H25.4 · Ref. 9201"
+      "name_pt": "Disco Carbodiam PANTERA Ø400 mm · PANTERA DIA 400 MM H25.4 · Ref. 9201",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-neutre-pantera-neutre-125-ref-15449",
@@ -2981,7 +3290,10 @@
         "PANTERA NEUTRE DIA 125 MM",
         "bore not specified"
       ],
-      "name_pt": "Disco Carbodiam NEUTRE Ø125 mm · PANTERA NEUTRE DIA 125 MM · Ref. 15449"
+      "name_pt": "Disco Carbodiam NEUTRE Ø125 mm · PANTERA NEUTRE DIA 125 MM · Ref. 15449",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-neutre-pantera-neutre-125-alt-ref-20435",
@@ -3013,7 +3325,10 @@
         "PANTERA NEUTRE DIA 125 MM",
         "bore not specified"
       ],
-      "name_pt": "Disco Carbodiam NEUTRE Ø125 mm · PANTERA NEUTRE DIA 125 MM · Ref. 20435"
+      "name_pt": "Disco Carbodiam NEUTRE Ø125 mm · PANTERA NEUTRE DIA 125 MM · Ref. 20435",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-neutre-pantera-neutre-150-ref-15450",
@@ -3045,7 +3360,10 @@
         "PANTERA NEUTRE DIA 150 MM",
         "bore not specified"
       ],
-      "name_pt": "Disco Carbodiam NEUTRE Ø150 mm · PANTERA NEUTRE DIA 150 MM · Ref. 15450"
+      "name_pt": "Disco Carbodiam NEUTRE Ø150 mm · PANTERA NEUTRE DIA 150 MM · Ref. 15450",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-neutre-pantera-neutre-180-ref-15451",
@@ -3077,7 +3395,10 @@
         "PANTERA NEUTRE DIA 180 MM",
         "bore not specified"
       ],
-      "name_pt": "Disco Carbodiam NEUTRE Ø180 mm · PANTERA NEUTRE DIA 180 MM · Ref. 15451"
+      "name_pt": "Disco Carbodiam NEUTRE Ø180 mm · PANTERA NEUTRE DIA 180 MM · Ref. 15451",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-neutre-pantera-neutre-230-ref-15452",
@@ -3109,7 +3430,10 @@
         "PANTERA NEUTRE DIA 230 MM",
         "bore not specified"
       ],
-      "name_pt": "Disco Carbodiam NEUTRE Ø230 mm · PANTERA NEUTRE DIA 230 MM · Ref. 15452"
+      "name_pt": "Disco Carbodiam NEUTRE Ø230 mm · PANTERA NEUTRE DIA 230 MM · Ref. 15452",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-neutre-pantera-neutre-300-h254-ref-19853",
@@ -3141,7 +3465,10 @@
         "PANTERA NEUTRE DIA 300 MM H25.4",
         "bore 25.4 mm"
       ],
-      "name_pt": "Disco Carbodiam NEUTRE Ø300 mm · PANTERA NEUTRE DIA 300 MM H25.4 · Ref. 19853"
+      "name_pt": "Disco Carbodiam NEUTRE Ø300 mm · PANTERA NEUTRE DIA 300 MM H25.4 · Ref. 19853",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-neutre-pantera-neutre-350-h20-ref-15453",
@@ -3173,7 +3500,10 @@
         "PANTERA NEUTRE DIA 350 MM H20",
         "bore 20 mm"
       ],
-      "name_pt": "Disco Carbodiam NEUTRE Ø350 mm · PANTERA NEUTRE DIA 350 MM H20 · Ref. 15453"
+      "name_pt": "Disco Carbodiam NEUTRE Ø350 mm · PANTERA NEUTRE DIA 350 MM H20 · Ref. 15453",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-neutre-pantera-neutre-350-h254-ref-15454",
@@ -3205,7 +3535,10 @@
         "PANTERA NEUTRE DIA 350 MM H25.4",
         "bore 25.4 mm"
       ],
-      "name_pt": "Disco Carbodiam NEUTRE Ø350 mm · PANTERA NEUTRE DIA 350 MM H25.4 · Ref. 15454"
+      "name_pt": "Disco Carbodiam NEUTRE Ø350 mm · PANTERA NEUTRE DIA 350 MM H25.4 · Ref. 15454",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-neutre-pantera-neutre-400-h254-ref-15460",
@@ -3237,7 +3570,10 @@
         "PANTERA NEUTRE DIA 400 MM H25.4",
         "bore 25.4 mm"
       ],
-      "name_pt": "Disco Carbodiam NEUTRE Ø400 mm · PANTERA NEUTRE DIA 400 MM H25.4 · Ref. 15460"
+      "name_pt": "Disco Carbodiam NEUTRE Ø400 mm · PANTERA NEUTRE DIA 400 MM H25.4 · Ref. 15460",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-crack-crack-chaser-125-ref-11603",
@@ -3269,7 +3605,10 @@
         "CRACK CHASER DIA125",
         "bore not specified"
       ],
-      "name_pt": "Disco Carbodiam CRACK Ø125 mm · CRACK CHASER DIA125 · Ref. 11603"
+      "name_pt": "Disco Carbodiam CRACK Ø125 mm · CRACK CHASER DIA125 · Ref. 11603",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-crack-crack-chaser-150-ref-13408",
@@ -3301,7 +3640,10 @@
         "CRACK CHASER DIA 150",
         "bore not specified"
       ],
-      "name_pt": "Disco Carbodiam CRACK Ø150 mm · CRACK CHASER DIA 150 · Ref. 13408"
+      "name_pt": "Disco Carbodiam CRACK Ø150 mm · CRACK CHASER DIA 150 · Ref. 13408",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-crack-crack-chaser-230-ref-13409",
@@ -3333,7 +3675,10 @@
         "CRACK CHASER DIA 230",
         "bore not specified"
       ],
-      "name_pt": "Disco Carbodiam CRACK Ø230 mm · CRACK CHASER DIA 230 · Ref. 13409"
+      "name_pt": "Disco Carbodiam CRACK Ø230 mm · CRACK CHASER DIA 230 · Ref. 13409",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-acier-acier-300-h20-ref-14491",
@@ -3365,7 +3710,10 @@
         "DISQUE ACIER DIA 300 H20",
         "bore 20 mm"
       ],
-      "name_pt": "Disco Carbodiam ACIER Ø300 mm · DISQUE ACIER DIA 300 H20 · Ref. 14491"
+      "name_pt": "Disco Carbodiam ACIER Ø300 mm · DISQUE ACIER DIA 300 H20 · Ref. 14491",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-acier-acier-350-h20-ref-9776",
@@ -3397,7 +3745,10 @@
         "DISQUE ACIER DIA 350H20",
         "bore not specified"
       ],
-      "name_pt": "Disco Carbodiam ACIER Ø350 mm · DISQUE ACIER DIA 350H20 · Ref. 9776"
+      "name_pt": "Disco Carbodiam ACIER Ø350 mm · DISQUE ACIER DIA 350H20 · Ref. 9776",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-acier-acier-400-h20-ref-9777",
@@ -3429,7 +3780,10 @@
         "DISQUE ACIER DIA 400 H20",
         "bore 20 mm"
       ],
-      "name_pt": "Disco Carbodiam ACIER Ø400 mm · DISQUE ACIER DIA 400 H20 · Ref. 9777"
+      "name_pt": "Disco Carbodiam ACIER Ø400 mm · DISQUE ACIER DIA 400 H20 · Ref. 9777",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-beton-beton-400-ref-19722",
@@ -3461,7 +3815,10 @@
         "DISQUE BETON DIA 400H20 - T&P",
         "bore not specified"
       ],
-      "name_pt": "Disco Carbodiam BETON Ø400 mm · DISQUE BETON DIA 400H20 - T&P · Ref. 19722"
+      "name_pt": "Disco Carbodiam BETON Ø400 mm · DISQUE BETON DIA 400H20 - T&P · Ref. 19722",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-beton-beton-600-h60-ref-19703",
@@ -3493,7 +3850,10 @@
         "DISQUE BETON DIA 600 SILENCIEUX H60",
         "bore 60 mm"
       ],
-      "name_pt": "Disco Carbodiam BETON Ø600 mm · DISQUE BETON DIA 600 SILENCIEUX H60 · Ref. 19703"
+      "name_pt": "Disco Carbodiam BETON Ø600 mm · DISQUE BETON DIA 600 SILENCIEUX H60 · Ref. 19703",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-beton-beton-800-h60-ref-14405",
@@ -3525,7 +3885,10 @@
         "DISQUE BETON DIA 800 SILENCIEUX H60",
         "bore 60 mm"
       ],
-      "name_pt": "Disco Carbodiam BETON Ø800 mm · DISQUE BETON DIA 800 SILENCIEUX H60 · Ref. 14405"
+      "name_pt": "Disco Carbodiam BETON Ø800 mm · DISQUE BETON DIA 800 SILENCIEUX H60 · Ref. 14405",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-beton-beton-800-h60-laser-ref-19793",
@@ -3557,7 +3920,10 @@
         "DISQUE BETON DIA 800 SILENCIEUX H60 - LASER",
         "bore 60 mm"
       ],
-      "name_pt": "Disco Carbodiam BETON Ø800 mm · DISQUE BETON DIA 800 SILENCIEUX H60 - LASER · Ref. 19793"
+      "name_pt": "Disco Carbodiam BETON Ø800 mm · DISQUE BETON DIA 800 SILENCIEUX H60 - LASER · Ref. 19793",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-beton-beton-900-h60-silencieux-ref-15144",
@@ -3589,7 +3955,10 @@
         "DISQUE BETON DIA 900 SILENCIEUX H60",
         "bore 60 mm"
       ],
-      "name_pt": "Disco Carbodiam BETON Ø900 mm · DISQUE BETON DIA 900 SILENCIEUX H60 · Ref. 15144"
+      "name_pt": "Disco Carbodiam BETON Ø900 mm · DISQUE BETON DIA 900 SILENCIEUX H60 · Ref. 15144",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-beton-beton-900-h60-ref-15145",
@@ -3621,7 +3990,10 @@
         "DISQUE BETON DIA 900 H60",
         "bore 60 mm"
       ],
-      "name_pt": "Disco Carbodiam BETON Ø900 mm · DISQUE BETON DIA 900 H60 · Ref. 15145"
+      "name_pt": "Disco Carbodiam BETON Ø900 mm · DISQUE BETON DIA 900 H60 · Ref. 15145",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-betonsol-beton-sol-600-1-ref-13745",
@@ -3653,7 +4025,10 @@
         "DISQUE BETON SOL DIA 600",
         "bore not specified"
       ],
-      "name_pt": "Disco Carbodiam BETONSOL Ø600 mm · DISQUE BETON SOL DIA 600 · Ref. 13745"
+      "name_pt": "Disco Carbodiam BETONSOL Ø600 mm · DISQUE BETON SOL DIA 600 · Ref. 13745",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-betonsol-beton-sol-600-2-ref-14270",
@@ -3685,7 +4060,10 @@
         "DISQUE BETON SOL DIA 600",
         "bore not specified"
       ],
-      "name_pt": "Disco Carbodiam BETONSOL Ø600 mm · DISQUE BETON SOL DIA 600 · Ref. 14270"
+      "name_pt": "Disco Carbodiam BETONSOL Ø600 mm · DISQUE BETON SOL DIA 600 · Ref. 14270",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-betonsol-beton-sol-600-bm15-ref-14475",
@@ -3717,7 +4095,10 @@
         "DISQUE BETON SOL DIA 600 BM15",
         "bore not specified"
       ],
-      "name_pt": "Disco Carbodiam BETONSOL Ø600 mm · DISQUE BETON SOL DIA 600 BM15 · Ref. 14475"
+      "name_pt": "Disco Carbodiam BETONSOL Ø600 mm · DISQUE BETON SOL DIA 600 BM15 · Ref. 14475",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-incisor-incisor-125-ref-5182",
@@ -3749,7 +4130,10 @@
         "INCISOR DIA 125",
         "bore not specified"
       ],
-      "name_pt": "Disco Carbodiam INCISOR Ø125 mm · INCISOR DIA 125 · Ref. 5182"
+      "name_pt": "Disco Carbodiam INCISOR Ø125 mm · INCISOR DIA 125 · Ref. 5182",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-incisor-incisor-230-ref-5097",
@@ -3781,7 +4165,10 @@
         "INCISOR DIA 230",
         "bore not specified"
       ],
-      "name_pt": "Disco Carbodiam INCISOR Ø230 mm · INCISOR DIA 230 · Ref. 5097"
+      "name_pt": "Disco Carbodiam INCISOR Ø230 mm · INCISOR DIA 230 · Ref. 5097",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-incisor-incisor-300-h20-ref-4237",
@@ -3813,7 +4200,10 @@
         "INCISOR DIA 300 - H20",
         "bore 20 mm"
       ],
-      "name_pt": "Disco Carbodiam INCISOR Ø300 mm · INCISOR DIA 300 - H20 · Ref. 4237"
+      "name_pt": "Disco Carbodiam INCISOR Ø300 mm · INCISOR DIA 300 - H20 · Ref. 4237",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-incisor-incisor-300-h254-ref-4474",
@@ -3845,7 +4235,10 @@
         "INCISOR DIA 300 - H25.4",
         "bore 25.4 mm"
       ],
-      "name_pt": "Disco Carbodiam INCISOR Ø300 mm · INCISOR DIA 300 - H25.4 · Ref. 4474"
+      "name_pt": "Disco Carbodiam INCISOR Ø300 mm · INCISOR DIA 300 - H25.4 · Ref. 4474",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-incisor-incisor-350-h20-ref-4475",
@@ -3877,7 +4270,10 @@
         "INCISOR DIA 350 - H20",
         "bore 20 mm"
       ],
-      "name_pt": "Disco Carbodiam INCISOR Ø350 mm · INCISOR DIA 350 - H20 · Ref. 4475"
+      "name_pt": "Disco Carbodiam INCISOR Ø350 mm · INCISOR DIA 350 - H20 · Ref. 4475",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-incisor-incisor-350-h222-ref-5184",
@@ -3909,7 +4305,10 @@
         "INCISOR DIA 350 - H22.2",
         "bore 22.2 mm"
       ],
-      "name_pt": "Disco Carbodiam INCISOR Ø350 mm · INCISOR DIA 350 - H22.2 · Ref. 5184"
+      "name_pt": "Disco Carbodiam INCISOR Ø350 mm · INCISOR DIA 350 - H22.2 · Ref. 5184",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-incisor-incisor-350-h254-ref-4476",
@@ -3941,7 +4340,10 @@
         "INCISOR DIA 350 - H25.4",
         "bore 25.4 mm"
       ],
-      "name_pt": "Disco Carbodiam INCISOR Ø350 mm · INCISOR DIA 350 - H25.4 · Ref. 4476"
+      "name_pt": "Disco Carbodiam INCISOR Ø350 mm · INCISOR DIA 350 - H25.4 · Ref. 4476",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-incisor-incisor-400-h20-ref-5185",
@@ -3973,7 +4375,10 @@
         "INCISOR DIA 400 - H20",
         "bore 20 mm"
       ],
-      "name_pt": "Disco Carbodiam INCISOR Ø400 mm · INCISOR DIA 400 - H20 · Ref. 5185"
+      "name_pt": "Disco Carbodiam INCISOR Ø400 mm · INCISOR DIA 400 - H20 · Ref. 5185",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     },
     {
       "id": "item-carbodiam-sku-incisor-incisor-400-h254-ref-5176",
@@ -4005,7 +4410,10 @@
         "INCISOR DIA 400 - H25.4",
         "bore 25.4 mm"
       ],
-      "name_pt": "Disco Carbodiam INCISOR Ø400 mm · INCISOR DIA 400 - H25.4 · Ref. 5176"
+      "name_pt": "Disco Carbodiam INCISOR Ø400 mm · INCISOR DIA 400 - H25.4 · Ref. 5176",
+      "record_type": "specific_candidate",
+      "verification_status": "unverified",
+      "public_claim": "review_required"
     }
   ],
   "taxonomy": [
