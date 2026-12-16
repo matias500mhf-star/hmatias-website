@@ -143,7 +143,7 @@ async function onSubmit(event){
   button.disabled=true;button.textContent=copy('A registar…','Registering…');
   const data={requirement_text:item,quantity,unit:unit||null,specification:spec||null,
     needed_by:urgency||null,location:loc,requester_contact:contact,
-    contact_channel:contact.includes('@')?'email':'whatsapp',consent:true,turnstileToken:challengeToken};
+    contact_channel:contact.includes('@')?'email':'whatsapp',consent:true,turnstileToken:challengeToken,website:form.querySelector('[name="website"]')?.value||''};
   const handoff=(ref='')=>'https://wa.me/244948806673?text='+encodeURIComponent(message(item,qtyText,unit,spec,loc,urgency,ref));
   try{
     if(!/^https:\/\//i.test(apiBase())||securityMode!=='secure')throw new Error('api_unavailable');
