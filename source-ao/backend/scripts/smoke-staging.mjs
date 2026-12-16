@@ -18,6 +18,22 @@ const ready=await get('/ready');
 if(!ready||ready.ready!==true||ready.ok!==true) fail('/ready did not confirm staging readiness');
 assertStagingReadiness(ready);
 if(!ready.checks?.configuration||!ready.checks?.database||!ready.checks?.rate_limits||!ready.checks?.contact_retention) fail('/ready security/database/retention checks did not all pass');
+const leadOrigin=(process.env.SOURCE_AO_STAGING_PUBLIC_ORIGIN||'').trim();
+if(!leadOrigin) fail('SOURCE_AO_STAGING_PUBLIC_ORIGIN is required for secure website lead intake smoke');
+assertNonProductionHttpsTarget(leadOrigin,'SOURCE_AO_STAGING_PUBLIC_ORIGIN');
+const leadConfigResponse=await fetch(base+'/api/website-leads/config',{
+  headers:{accept:'application/json',origin:new URL(leadOrigin).origin},
+  cache:'no-store',
+  signal:AbortSignal.timeout(10000)
+});
+if(!leadConfigResponse.ok) fail('/api/website-leads/config: HTTP '+leadConfigResponse.status);
+const leadConfig=await leadConfigResponse.json().catch(()=>fail('/api/website-leads/config: invalid JSON'));
+if(leadConfig?.ok!==true||leadConfig?.enabled!==true||
+  typeof leadConfig.turnstileSiteKey!=='string'||
+  !/^[0-9A-Za-z_-]{8,180}$/.test(leadConfig.turnstileSiteKey)) {
+  fail('secure website lead intake is not enabled with a valid Turnstile site key in staging');
+}
+
 
 const search=await get('/api/search?q='+encodeURIComponent('PVC pipe 110 mm')+'&location='+encodeURIComponent('Luanda'));
 if(!search||typeof search!=='object') fail('/api/search returned an invalid payload');
@@ -96,6 +112,7 @@ console.log(JSON.stringify({
   base,
   health:true,
   ready:true,
+  website_leads:true,
   search_results:rows.length,
   formaldehyde_exact_matches:formolMission.mission.exact_matches.length,
   pp_strapping_public_matches:(strapMission.mission.product_matches||[]).length,
