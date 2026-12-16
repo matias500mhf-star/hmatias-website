@@ -4,6 +4,7 @@ import {
   assertNonProductionHttpsTarget,
   assertStagingReadiness
 } from '../scripts/staging-target-guards.mjs';
+import {resolveStagingWebOrigin} from '../scripts/resolve-staging-web-origin.mjs';
 
 test('staging HTTPS endpoints are accepted',()=>{
   assert.equal(
@@ -61,4 +62,48 @@ test('readiness rejects production, unknown and unhealthy environments',()=>{
       /environment=staging/
     );
   }
+});
+
+test('staging web Worker origin is derived from the isolated API Worker account hostname',()=>{
+  assert.equal(
+    resolveStagingWebOrigin({apiBase:'https://source-ao-api-staging.example-account.workers.dev'}),
+    'https://source-ao-web-staging.example-account.workers.dev'
+  );
+});
+
+test('an explicitly configured staging web Worker origin is retained after validation',()=>{
+  assert.equal(
+    resolveStagingWebOrigin({
+      apiBase:'https://source-ao-api-staging.example-account.workers.dev',
+      configuredOrigin:'https://source-ao-web-staging.example-account.workers.dev'
+    }),
+    'https://source-ao-web-staging.example-account.workers.dev'
+  );
+});
+
+test('staging web Worker origin refuses unknown API hostnames without an explicit origin',()=>{
+  assert.throws(
+    ()=>resolveStagingWebOrigin({apiBase:'https://api-staging.example.org'}),
+    /does not use the standard source-ao-api-staging/
+  );
+});
+
+test('staging web Worker origin refuses production hosts',()=>{
+  assert.throws(
+    ()=>resolveStagingWebOrigin({
+      apiBase:'https://source-ao-api-staging.example-account.workers.dev',
+      configuredOrigin:'https://admin.comercialhmatiasps.com'
+    }),
+    /production domain/
+  );
+});
+
+test('staging web Worker origin must differ from the API Worker origin',()=>{
+  assert.throws(
+    ()=>resolveStagingWebOrigin({
+      apiBase:'https://source-ao-api-staging.example-account.workers.dev',
+      configuredOrigin:'https://source-ao-api-staging.example-account.workers.dev'
+    }),
+    /must be a distinct Worker origin/
+  );
 });
