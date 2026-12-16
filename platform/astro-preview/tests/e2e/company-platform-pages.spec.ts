@@ -198,8 +198,9 @@ test.describe("HMATIAS company and platform pages", () => {
     await expect(page.locator(".works-catalogue-card img[alt]")).toHaveCount(12);
     await expect(page.locator(".works-catalogue-case-note").filter({ hasText: /não constituem, isoladamente, um auto de medição ou certificado técnico/i })).toContainText(/não constituem, isoladamente, um auto de medição ou certificado técnico/i);
     await expect(page.locator(".works-catalogue-case-note").filter({ hasText: /confidencialidade do cliente/i })).toContainText("confidencialidade do cliente");
-    await expect(page.locator("#terceira-nave-avicultura img[alt]")).toHaveCount(1);
-    await expect(page.locator("#terceira-nave-avicultura figcaption")).toContainText(/Implantação e cofragem/i);
+    await expect(page.locator("#terceira-nave-avicultura img[alt]")).toHaveCount(0);
+    await expect(page.locator("#terceira-nave-avicultura .poultry-image-validation-note")).toBeVisible();
+    await expect(page.locator("#terceira-nave-avicultura .poultry-image-validation-note")).toContainText(/ficheiro original não puder ser descodificado/i);
     const heroEnquiry = page.locator(".works-catalogue-hero .button");
     await expect(heroEnquiry).toHaveCount(1);
     await expect(heroEnquiry).toContainText("Solicitar avaliação técnica");
