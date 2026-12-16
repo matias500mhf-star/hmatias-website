@@ -50,6 +50,17 @@ jobs:
           node-version: "22"
           package-manager-cache: false
 
+      - name: Check GitHub environment Turnstile secret availability
+        env:
+          WEBSITE_LEADS_TURNSTILE_SECRET: ${{ secrets.WEBSITE_LEADS_TURNSTILE_SECRET }}
+        shell: bash
+        run: |
+          if [ -n "${WEBSITE_LEADS_TURNSTILE_SECRET:-}" ]; then
+            echo "GitHub environment Turnstile secret: configured (value not read or printed)."
+          else
+            echo "::warning::Add WEBSITE_LEADS_TURNSTILE_SECRET to GitHub > Environments > source-ao-staging > Secrets."
+          fi
+
       - name: Resolve isolated staging web Worker origin
         run: node scripts/resolve-staging-web-origin.mjs
 
