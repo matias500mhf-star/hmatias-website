@@ -62,24 +62,7 @@ const privacyHref = isEn ? "/en/privacy/" : "/privacidade/";
           : "As fotografias apoiam a identificação dos produtos. Preços, formatos e disponibilidade são confirmados antes da cotação."}</p>
       </div>
       <div class="clean-feature-grid">
-        <article class="clean-feature-card">
-          <div class="clean-product-image">
-            <img src="/images/products/taurus-pine-gel-t563p-official.jpg?v=20261009"
-              alt={isEn ? "Official Taurus Pine Gel T563P manufacturer containers" : "Embalagens oficiais do produto Taurus Pine Gel T563P"}
-              width="520" height="520" loading="lazy" decoding="async" />
-            <span>{isEn ? "MANUFACTURER PHOTO · T563P" : "FOTOGRAFIA DO FABRICANTE · T563P"}</span>
-          </div>
-          <div class="clean-feature-content">
-            <div class="clean-product-tags"><span>{isEn ? "PROFESSIONAL CLEANING" : "LIMPEZA PROFISSIONAL"}</span><span>T563P</span></div>
-            <h3>Taurus Pine Gel <small>T563P</small></h3>
-            <p>{isEn
-              ? "Multipurpose Taurus cleaning gel. Pack size, price, stock and lead time require commercial confirmation."
-              : "Gel de limpeza multiusos Taurus. Formato, preço, stock e prazo dependem de confirmação comercial."}</p>
-            <div class="clean-product-status"><span>{isEn ? "Supply on request" : "Fornecimento sob consulta"}</span><span>{isEn ? "Format and stock to confirm" : "Formato e stock a confirmar"}</span></div>
-            <div class="clean-product-price"><span>{isEn ? "Price / format" : "Preço / formato"}</span><strong>{isEn ? "On request" : "Sob consulta"}</strong></div>
-            <button class="button button-dark" type="button" data-clean-product="Taurus Pine Gel">{isEn ? "Add to request" : "Adicionar ao pedido"} <span aria-hidden="true">＋</span></button>
-          </div>
-        </article>
+        
         <article class="clean-feature-card">
           <div class="clean-product-image clean-product-image-light">
             <Picture src={taurusPineImage} alt={isEn ? "Taurus Pine Gel T563P — manufacturer product packaging" : "Taurus Pine Gel T563P — embalagem do fabricante"}
@@ -190,7 +173,7 @@ const privacyHref = isEn ? "/en/privacy/" : "/privacidade/";
     .clean-hero-panel strong{display:block;font-size:21px;line-height:1.35;font-weight:650}.clean-hero-panel p{margin:15px 0;color:var(--hm-muted);font-size:11px;line-height:1.75}
     .clean-panel-rule{display:block;height:1px;margin:23px 0;background:var(--hm-line)}.clean-hero-panel div{display:flex;justify-content:space-between;gap:10px;color:var(--hm-blue);font-size:9px;font-weight:700;letter-spacing:.11em}
     .clean-section-heading{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:30px}.clean-section-heading .section-kicker{margin:0 0 14px}.clean-section-heading h2{margin:0;font-size:clamp(30px,4vw,48px);font-weight:520;letter-spacing:-.05em}.clean-section-heading>p{max-width:390px;margin:0;color:var(--hm-muted);font-size:12px;line-height:1.75}
-    .clean-featured{background:var(--hm-paper)}.clean-feature-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}.clean-feature-card{min-width:0;display:grid;grid-template-rows:auto 1fr;background:#fff;border:1px solid var(--hm-line)}
+    .clean-featured{background:var(--hm-paper)}.clean-feature-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}.clean-feature-card{min-width:0;display:grid;grid-template-columns:minmax(270px,.85fr) minmax(0,1.15fr);grid-template-rows:1fr;background:#fff;border:1px solid var(--hm-line)}
     .clean-product-image{position:relative;display:flex;align-items:center;justify-content:center;min-height:270px;padding:20px;background:#f3f6f8;overflow:hidden}.clean-product-image img{display:block;width:100%;max-width:390px;max-height:310px;object-fit:contain}.clean-product-image>span{position:absolute;left:16px;bottom:12px;color:#4d6275;font-size:8px;font-weight:700;letter-spacing:.13em}.clean-product-image-light{background:#fff}
     .clean-feature-content{padding:23px;display:flex;flex-direction:column;align-items:flex-start}.clean-product-tags{display:flex;flex-wrap:wrap;gap:7px}.clean-product-tags span{padding:7px 9px;color:var(--hm-blue);background:var(--hm-sky-soft);font-size:8px;font-weight:700;letter-spacing:.08em}.clean-feature-content h3{margin:16px 0 10px;font-size:24px;font-weight:600;letter-spacing:-.04em}.clean-feature-content h3 small{color:var(--hm-muted);font-family:var(--hm-mono);font-size:11px;font-weight:500}
     .clean-feature-content>p{margin:0;color:var(--hm-muted);font-size:11px;line-height:1.8}.clean-product-status{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:18px;color:#526b7d;font-size:9px}.clean-product-status span:first-child{font-weight:700;color:var(--hm-blue)}
@@ -237,7 +220,7 @@ const privacyHref = isEn ? "/en/privacy/" : "/privacidade/";
     :global(.clean-cart-clear){min-height:36px;padding:8px 12px;background:#fff;border:1px solid var(--hm-line);color:var(--hm-blue);font:inherit;font-size:9px;font-weight:700;cursor:pointer}
     :global(.clean-cart-summary){margin-bottom:14px;padding:12px;background:var(--hm-sky-soft);color:#27465e;font-size:11px;line-height:1.6}
     :global(.clean-cart-handoff){margin-top:14px;padding:17px;background:var(--hm-light);border:1px solid var(--hm-line)}
-    @media(max-width:900px){.clean-hero{grid-template-columns:1fr}.clean-hero-panel{max-width:620px}.clean-quote-layout{grid-template-columns:1fr}.clean-section-heading{display:block}.clean-section-heading>p{margin-top:13px}.clean-pdf-card{align-items:flex-start;flex-direction:column}}
+    @media(max-width:900px){.clean-hero{grid-template-columns:1fr}.clean-feature-card{grid-template-columns:1fr}.clean-hero-panel{max-width:620px}.clean-quote-layout{grid-template-columns:1fr}.clean-section-heading{display:block}.clean-section-heading>p{margin-top:13px}.clean-pdf-card{align-items:flex-start;flex-direction:column}}
     @media(max-width:650px){.clean-hero h1{font-size:clamp(40px,11vw,58px)}.clean-feature-grid,.clean-catalog-results{grid-template-columns:1fr}.clean-catalog-tools{align-items:flex-start;flex-direction:column}.clean-form-grid{grid-template-columns:1fr}.clean-form-grid .clean-form-full{grid-column:auto}:global(.clean-cart-item){grid-template-columns:1fr 1fr}:global(.clean-cart-item-main){grid-column:1/-1}:global(.clean-cart-remove){justify-self:end}:global(.clean-cart-actions){align-items:flex-start;flex-direction:column}.clean-feature-content{padding:20px}.clean-hero-meta{flex-direction:column;gap:8px}}
   </style>
 </BaseLayout>
