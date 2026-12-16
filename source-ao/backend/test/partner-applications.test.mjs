@@ -141,7 +141,7 @@ test('partner intake frontend sends the explicit consent required by the API',as
   assert.equal(client.includes("fetch(base+'/ready'"),true);
   assert.equal(client.includes('health?.ready!==true'),true);
   assert.equal(client.includes('if(!serviceReady)'),true);
-  assert.equal(client.includes('button.disabled=!serviceReady'),false);
+  assert.equal(client.includes('button.disabled=!(serviceReady&&challengeToken)'),true);
   assert.equal(client.includes('turnstileToken:challengeToken'),true);
   assert.equal(component.includes('id="partnerTurnstile"'),true);
   assert.equal(component.includes('name="website_url"'),true);
