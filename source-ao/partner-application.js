@@ -3,6 +3,8 @@
   const form=document.getElementById('partnerForm');
   const status=document.getElementById('formStatus');
   const button=document.getElementById('submitPartner');
+  const securityStatus=document.getElementById('partnerSecurityStatus');
+  const securityContainer=document.getElementById('partnerTurnstile');
   if(!form||!status||!button)return;
 
   const english=document.documentElement.lang==='en';
@@ -36,6 +38,23 @@
   const message=(text,type='')=>{status.textContent=text;status.className='status '+type};
   const track=(eventName,parameters={})=>window.hmatiasAnalytics?.track?.(eventName,parameters);
   let serviceReady=false;
+  let challengeToken='';
+  let turnstileWidget=null;
+  let turnstilePromise=null;
+  const securityMessage=(pt,en=pt)=>{if(securityStatus)securityStatus.textContent=english?en:pt;};
+  const syncButton=()=>{button.disabled=!(serviceReady&&challengeToken);};
+  function loadTurnstile(){
+    if(window.turnstile)return Promise.resolve(window.turnstile);
+    if(!turnstilePromise)turnstilePromise=new Promise((resolve,reject)=>{
+      const script=document.createElement('script');
+      script.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+      script.async=true;
+      script.onload=()=>window.turnstile?resolve(window.turnstile):reject(new Error('turnstile_unavailable'));
+      script.onerror=()=>reject(new Error('turnstile_unavailable'));
+      document.head.appendChild(script);
+    });
+    return turnstilePromise;
+  }
 
   async function verifyService(){
     button.disabled=true;
@@ -54,12 +73,41 @@
         (expectedEnvironment&&health?.environment&&health.environment!==expectedEnvironment)){
         throw new Error('service_not_ready');
       }
+      const configResponse=await fetch(base+'/api/website-leads/config',{
+        headers:{'accept':'application/json'},cache:'no-store',signal:AbortSignal.timeout(6500)
+      });
+      const config=await configResponse.json().catch(()=>null);
+      if(!configResponse.ok||config?.enabled!==true||typeof config.turnstileSiteKey!=='string'||
+        !/^[0-9A-Za-z_-]{8,180}$/.test(config.turnstileSiteKey))throw new Error('secure_intake_unavailable');
+      if(!securityContainer)throw new Error('security_widget_missing');
+      const turnstile=await loadTurnstile();
       serviceReady=true;
-      button.disabled=false;
+      turnstileWidget=turnstile.render(securityContainer,{
+        sitekey:config.turnstileSiteKey,
+        callback:value=>{
+          challengeToken=String(value||'');
+          securityMessage('Verificação concluída. Pode submeter a candidatura.','Security check complete. You can submit the application.');
+          syncButton();
+        },
+        'expired-callback':()=>{
+          challengeToken='';
+          securityMessage('A verificação expirou. Conclua-a novamente.','The security check expired. Please complete it again.');
+          syncButton();
+        },
+        'error-callback':()=>{
+          challengeToken='';
+          securityMessage('Não foi possível concluir a verificação. Tente novamente.','The security check could not be completed. Please try again.');
+          syncButton();
+        }
+      });
+      securityMessage('Conclua a verificação de segurança para activar a submissão.','Complete the security check to enable submission.');
+      syncButton();
       message('');
     }catch{
       serviceReady=false;
-      button.disabled=true;
+      challengeToken='';
+      syncButton();
+      securityMessage('A verificação segura está indisponível. A candidatura online não está activa.','Secure verification is unavailable. Online applications are disabled.');
       message(copy.offline,'error');
     }
   }
@@ -69,6 +117,7 @@
   form.addEventListener('submit',async event=>{
     event.preventDefault();
     if(!serviceReady){message(copy.offline,'error');return}
+    if(!challengeToken){securityMessage('Conclua a verificação de segurança antes de submeter.','Complete the security check before submitting.');return}
     const capabilities=values();
     if(!capabilities.length){message(copy.capabilities,'error');return}
     const data=new FormData(form);
@@ -92,6 +141,8 @@
       whatsapp:data.get('whatsapp'),
       portfolio_url:data.get('portfolio_url'),
       note:data.get('note'),
+      website_url:data.get('website_url'),
+      turnstileToken:challengeToken,
       privacy_consent:consent,
       capabilities,
       sectors:[]
@@ -106,7 +157,7 @@
         cache:'no-store'
       });
       const body=await res.json().catch(()=>({}));
-      if(res.status===503){serviceReady=false;button.disabled=true;throw new Error(copy.offline)}
+      if(res.status===503){serviceReady=false;throw new Error(copy.offline)}
       if(!res.ok){
         const error=new Error(body?.error?.message||copy.failed);
         error.code=body?.error?.code||'submission_failed';
@@ -131,6 +182,8 @@
         privacy_consent_required:english?'Privacy consent is required.':'É necessário aceitar a Política de Privacidade.',
         email_invalid:english?'Enter a valid email address.':'Indique um email válido.',
         privacy_key_unavailable:english?'Secure application intake is temporarily unavailable.':'O registo seguro de candidaturas está temporariamente indisponível.',
+        turnstile_verification_failed:english?'Complete the security check again before submitting.':'Conclua novamente a verificação de segurança antes de submeter.',
+        origin_not_allowed:english?'This submission origin is not authorised.':'A origem desta submissão não está autorizada.',
       company_required:english?'Legal company name is required.':'O nome legal da empresa é obrigatório.',
       country_invalid:english?'Select a supported country.':'Seleccione um país suportado.',
       locality_required:english?'Province or city is required.':'A província ou cidade é obrigatória.',
@@ -142,7 +195,10 @@
       };
       message(validation[error?.code]||(error instanceof TypeError?copy.failed:(error?.message||copy.failed)),'error');
     }finally{
-      button.disabled=!serviceReady;
+      challengeToken='';
+      try{if(turnstileWidget!==null&&window.turnstile)window.turnstile.reset(turnstileWidget);}catch{}
+      securityMessage('Conclua a verificação de segurança para submeter.','Complete the security check to submit.');
+      syncButton();
     }
   });
 })();
