@@ -69,8 +69,12 @@ jobs:
           try { api = new URL(value); } catch {
             throw new Error("Configure SOURCE_AO_STAGING_API_BASE in the source-ao-staging environment before building the preview.");
           }
-          if (api.protocol !== "https:" || !api.hostname.toLowerCase().includes("staging")) {
-            throw new Error("The Astro preview may only register forms through an HTTPS staging API.");
+          const host = api.hostname.toLowerCase();
+          const allowedStagingWorker = /^source-ao-api-staging\.[a-z0-9-]+\.workers\.dev$/.test(host);
+          const safeOrigin = !api.username && !api.password && !api.port &&
+            api.pathname === "/" && !api.search && !api.hash;
+          if (api.protocol !== "https:" || !allowedStagingWorker || !safeOrigin) {
+            throw new Error("The Astro preview may only register forms through the isolated HTTPS source-ao-api-staging Cloudflare Worker origin.");
           }
           console.log("Preview forms are configured for the isolated staging API.");
           NODE
