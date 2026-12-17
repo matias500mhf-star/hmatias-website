@@ -18,6 +18,15 @@ export function allowedConfiguredPublicOrigin(request,env={}) {
       if(candidate.protocol==='https:'&&candidate.origin===origin)return origin;
     } catch {}
   }
+  if(env.SOURCE_AO_ENV==='staging'&&typeof env.SOURCE_AO_STAGING_ADDITIONAL_ORIGINS==='string') {
+    for(const entry of env.SOURCE_AO_STAGING_ADDITIONAL_ORIGINS.split(',').map(value=>value.trim()).filter(Boolean)){
+      try{
+        const candidate=new URL(entry);
+        if(candidate.protocol==='https:'&&!candidate.username&&!candidate.password&&!candidate.port&&
+          candidate.pathname==='/'&&!candidate.search&&!candidate.hash&&candidate.origin===entry&&candidate.origin===origin)return origin;
+      }catch{}
+    }
+  }
   return null;
 }
 
