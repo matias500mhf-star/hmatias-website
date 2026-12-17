@@ -12,8 +12,9 @@
   try{
     const candidate=new URL(String(runtime.apiBase||''));
     const approvedPreviewApi =
-      candidate.hostname.startsWith('source-ao-api-staging.') ||
-      /^ais-dev-[a-z0-9-]+(?:\.[a-z0-9-]+)*\.run\.app$/.test(candidate.hostname);
+      /^source-ao-api-staging\.[a-z0-9-]+\.workers\.dev$/.test(candidate.hostname.toLowerCase()) &&
+      !candidate.port && candidate.pathname === '/' && !candidate.search && !candidate.hash &&
+      !candidate.username && !candidate.password;
     if(runtime.environment==='staging'&&
        location.protocol==='https:'&&
        hostname===stagingPreviewHost&&
