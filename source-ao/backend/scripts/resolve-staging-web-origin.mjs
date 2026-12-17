@@ -1,6 +1,6 @@
 import {appendFile} from 'node:fs/promises';
 import {pathToFileURL} from 'node:url';
-import {assertNonProductionHttpsTarget} from './staging-target-guards.mjs';
+import {assertNonProductionHttpsTarget,assertStagingApiTarget} from './staging-target-guards.mjs';
 
 /**
  * Resolves the isolated Static Assets Worker origin.
@@ -12,7 +12,7 @@ import {assertNonProductionHttpsTarget} from './staging-target-guards.mjs';
 export function resolveStagingWebOrigin({apiBase,configuredOrigin=''}) {
   let api;
   try {
-    api=assertNonProductionHttpsTarget(apiBase,'SOURCE_AO_API_BASE');
+    api=assertStagingApiTarget(apiBase,'SOURCE_AO_API_BASE');
   } catch (error) {
     throw new Error('A valid HTTPS SOURCE_AO_API_BASE is required to resolve the staging web Worker origin: '+error.message);
   }
