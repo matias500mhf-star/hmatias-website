@@ -33,7 +33,7 @@ export function assertNonProductionHttpsTarget(value, label = 'staging target') 
 export function assertStagingApiTarget(value, label = 'SOURCE_AO_API_BASE') {
   const url = assertNonProductionHttpsTarget(value, label);
   const hostname = url.hostname.toLowerCase();
-  const allowedHost = /^source-ao-api-staging\\.[a-z0-9-]+\\.workers\\.dev$/.test(hostname);
+  const allowedHost = /^source-ao-api-staging\.[a-z0-9-]+\.workers\.dev$/.test(hostname);
 
   if (
     !allowedHost ||
