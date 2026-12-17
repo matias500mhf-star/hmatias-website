@@ -172,6 +172,14 @@ jobs:
       - name: Test SOURCE AO partner intake, CORS and readiness diagnostics
         run: node --test source-ao/backend/test/partner-applications.test.mjs source-ao/backend/test/readiness-diagnostics.test.mjs
 
+      - name: Test isolated SOURCE AO staging API target guard
+        run: |
+          node --check source-ao/backend/scripts/staging-target-guards.mjs
+          node --check source-ao/backend/scripts/resolve-staging-web-origin.mjs
+          node --check source-ao/backend/scripts/prepare-staging-config.mjs
+          node --check source-ao/backend/scripts/smoke-staging.mjs
+          node --test source-ao/backend/test/staging-target-guards.test.mjs
+
       - name: Test consent-aware lead intake
         run: node --test lead-intake/test.mjs
 
