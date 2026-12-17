@@ -1,6 +1,15 @@
 name: Astro prototype QA
 
 on:
+  push:
+    branches:
+      - "qa-base/hmatias-astro-20261111"
+    paths:
+      - "platform/astro-preview/**"
+      - "source-ao/rfq.js"
+      - "source-ao/rfq-model.js"
+      - "source-ao/backend/**"
+      - ".github/workflows/astro-prototype-qa.yml"
   pull_request:
     types: [opened, synchronize, reopened]
     paths:
