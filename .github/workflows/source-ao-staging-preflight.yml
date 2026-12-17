@@ -76,6 +76,7 @@ jobs:
             SOURCE_AO_STAGING_D1_ID
             SOURCE_AO_STAGING_PUBLIC_ORIGIN
             SOURCE_AO_API_BASE
+            SOURCE_AO_STAGING_ADDITIONAL_ORIGINS
             WEBSITE_LEADS_TURNSTILE_SITE_KEY
           )
           missing=()
