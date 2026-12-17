@@ -137,7 +137,10 @@ test('RFQ validates catalog identity, strict quantities, contact, consent and da
 
 test('RFQ rejects incomplete item descriptions but accepts short technical references',()=>{
   const input=rfqFixture();
-  for(const description of ['g',' ','-','/']){
+  const blank=validateRfq({...input,items:[{...input.items[0],description:' '}]},catalog);
+  assert.equal(blank.ok,false);
+  assert.equal(blank.code,'invalid_text');
+  for(const description of ['g','-','/']){
     const result=validateRfq({...input,items:[{...input.items[0],description}]},catalog);
     assert.equal(result.ok,false,'description must not be a one-character or punctuation-only placeholder');
     assert.equal(result.code,'invalid_item_description');
@@ -460,7 +463,14 @@ test('private Sourcing Desk exposes guarded PO issuance, operations and tokenise
 
 test('purchase orders remain linked to sourcing requests and expose only token-protected tracking',async()=>{
   const {db,env}=testEnvironment();
-  const registered=await router.fetch(request(rfqFixture()),env);
+  const originalFetch=globalThis.fetch;
+  let registered;
+  try{
+    globalThis.fetch=turnstileFetch;
+    registered=await router.fetch(request(rfqFixture()),env);
+  }finally{
+    globalThis.fetch=originalFetch;
+  }
   assert.equal(registered.status,201);
   const requestId=(await registered.json()).request.id;
 
