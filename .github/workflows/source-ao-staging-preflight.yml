@@ -115,6 +115,14 @@ jobs:
             }
           }
           NODE
+          node --input-type=module <<'NODE'
+          import {parseStagingAdditionalOrigins} from './scripts/staging-target-guards.mjs';
+          const origins=parseStagingAdditionalOrigins(process.env.SOURCE_AO_STAGING_ADDITIONAL_ORIGINS);
+          if(!origins.includes('https://pr-327.hmatias-pr316-preview.pages.dev')) {
+            throw new Error('The Astro PR #327 Pages preview origin is not explicitly allowed for staging CORS.');
+          }
+          console.log('Exact Astro preview origin is included in the staging-only CORS allowlist.');
+          NODE
           case "$CLOUDFLARE_API_TOKEN" in
             Bearer\ *|bearer\ *|\\"*\\"|\\'*\\')
               echo "::error title=Malformed Cloudflare token::Use the raw token value without a Bearer prefix or surrounding quotes."
