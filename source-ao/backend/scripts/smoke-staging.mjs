@@ -1,7 +1,7 @@
-import {assertNonProductionHttpsTarget,assertStagingReadiness} from './staging-target-guards.mjs';
+import {assertNonProductionHttpsTarget,assertStagingApiTarget,assertStagingReadiness} from './staging-target-guards.mjs';
 const base=(process.env.SOURCE_AO_API_BASE||'').replace(/\/$/,'');
 if(!base){console.error('SOURCE_AO_API_BASE is required');process.exit(2)}
-assertNonProductionHttpsTarget(base,'SOURCE_AO_API_BASE');
+assertStagingApiTarget(base,'SOURCE_AO_API_BASE');
 
 const fail=message=>{throw new Error(message)};
 const get=async path=>{
