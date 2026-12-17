@@ -118,10 +118,18 @@ export function resolveSourceAoRuntime(
   }
 
   const apiHostname = parsed.hostname.toLowerCase();
-  const isStagingApi = apiHostname.includes("staging");
-  const isDevelopmentApi =
-    apiHostname.startsWith("ais-dev-") && apiHostname.endsWith(".run.app");
-  if (parsed.protocol !== "https:" || (productionBuild && (isStagingApi || isDevelopmentApi))) {
+  const isStagingApi =
+    /^source-ao-api-staging\\.[a-z0-9-]+\\.workers\\.dev$/.test(apiHostname);
+  const hasUnsafeUrlParts =
+    Boolean(parsed.username || parsed.password || parsed.port) ||
+    parsed.pathname !== "/" || Boolean(parsed.search || parsed.hash);
+
+  if (
+    parsed.protocol !== "https:" ||
+    hasUnsafeUrlParts ||
+    (!productionBuild && !isStagingApi) ||
+    (productionBuild && isStagingApi)
+  ) {
     if (productionBuild) {
       throw new Error("Production SOURCE AO pages must use a HTTPS production API, never a staging or development API.");
     }
