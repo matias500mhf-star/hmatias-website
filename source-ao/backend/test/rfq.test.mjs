@@ -135,6 +135,19 @@ test('RFQ validates catalog identity, strict quantities, contact, consent and da
   assert.equal(validateRfq({...input,items:Array(21).fill(input.items[0])},catalog).code,'invalid_items');
 });
 
+test('RFQ rejects incomplete item descriptions but accepts short technical references',()=>{
+  const input=rfqFixture();
+  for(const description of ['g',' ','-','/']){
+    const result=validateRfq({...input,items:[{...input.items[0],description}]},catalog);
+    assert.equal(result.ok,false,'description must not be a one-character or punctuation-only placeholder');
+    assert.equal(result.code,'invalid_item_description');
+  }
+  for(const description of ['EPI','M8','Ø115']){
+    const result=validateRfq({...input,items:[{...input.items[0],description}]},catalog);
+    assert.equal(result.ok,true,'valid short product descriptions and technical references must remain accepted');
+  }
+});
+
 test('RFQ validates NIF, company identity, sector, Incoterm and compliance requirements',()=>{
   const input=rfqFixture();
   const result=validateRfq(input,catalog);
