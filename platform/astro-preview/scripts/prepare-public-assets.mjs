@@ -110,7 +110,7 @@ if (candidateOperationsApi) {
   const apiHostname = parsedApi.hostname.toLowerCase();
   const stagingApi = apiHostname.includes("staging");
   const approvedDevelopmentApi =
-    /^ais-dev-[a-z0-9-]+(?:\\.[a-z0-9-]+)*\\.run\\.app$/.test(apiHostname);
+    apiHostname.startsWith("ais-dev-") && apiHostname.endsWith(".run.app");
   const environmentMatches = officialProductionBuild
     ? !stagingApi && !approvedDevelopmentApi
     : stagingApi || approvedDevelopmentApi;
