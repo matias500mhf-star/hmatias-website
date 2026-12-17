@@ -4,9 +4,16 @@ if(!base){console.error('SOURCE_AO_API_BASE is required');process.exit(2)}
 assertStagingApiTarget(base,'SOURCE_AO_API_BASE');
 
 const fail=message=>{throw new Error(message)};
+const assertJsonResponse=(response,path)=>{
+  const contentType=(response.headers.get('content-type')||'').toLowerCase();
+  if(!contentType.includes('application/json')&&!contentType.includes('+json')) {
+    fail(`${path}: expected a JSON content type, received ${contentType||'no content type'}`);
+  }
+};
 const get=async path=>{
-  const res=await fetch(base+path,{headers:{accept:'application/json'}});
+  const res=await fetch(base+path,{headers:{accept:'application/json'},cache:'no-store'});
   if(!res.ok) fail(`${path}: HTTP ${res.status}`);
+  assertJsonResponse(res,path);
   const data=await res.json().catch(()=>fail(`${path}: invalid JSON`));
   return data;
 };
@@ -26,7 +33,7 @@ const leadConfigResponse=await fetch(base+'/api/website-leads/config',{
   cache:'no-store',
   signal:AbortSignal.timeout(10000)
 });
-if(!leadConfigResponse.ok) fail('/api/website-leads/config: HTTP '+leadConfigResponse.status);
+if(!leadConfigResponse.ok) fail('/api/website-leads/config: HTTP '+leadConfigResponse.status);\nassertJsonResponse(leadConfigResponse,'/api/website-leads/config');
 const leadConfig=await leadConfigResponse.json().catch(()=>fail('/api/website-leads/config: invalid JSON'));
 if(leadConfig?.ok!==true||leadConfig?.enabled!==true||
   typeof leadConfig.turnstileSiteKey!=='string'||
@@ -39,7 +46,7 @@ const publicIntakeResponse=await fetch(base+'/api/public-intake/config',{
   cache:'no-store',
   signal:AbortSignal.timeout(10000)
 });
-if(!publicIntakeResponse.ok) fail('/api/public-intake/config: HTTP '+publicIntakeResponse.status);
+if(!publicIntakeResponse.ok) fail('/api/public-intake/config: HTTP '+publicIntakeResponse.status);\nassertJsonResponse(publicIntakeResponse,'/api/public-intake/config');
 const publicIntake=await publicIntakeResponse.json().catch(()=>fail('/api/public-intake/config: invalid JSON'));
 if(publicIntake?.ok!==true||publicIntake?.enabled!==true||
   publicIntake.turnstileSiteKey!==leadConfig.turnstileSiteKey) {
