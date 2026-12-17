@@ -7,20 +7,23 @@
   const officialHosts=['comercialhmatiasps.com','www.comercialhmatiasps.com'];
   const isOfficial=officialHosts.includes(hostname)&&!document.body?.classList.contains('site-preview');
   const runtime=window.HMATIAS_WEBSITE_LEADS_RUNTIME||{};
-  const stagingPreviewHost='https://hmatias-pr327-validation.onrender.com';
+  const stagingPreviewHost='hmatias-pr327-validation.onrender.com';
   let stagingBase='';
   try{
     const candidate=new URL(String(runtime.apiBase||''));
+    const approvedPreviewApi =
+      candidate.hostname.startsWith('source-ao-api-staging.') ||
+      /^ais-dev-[a-z0-9-]+(?:\.[a-z0-9-]+)*\.run\.app$/.test(candidate.hostname);
     if(runtime.environment==='staging'&&
        location.protocol==='https:'&&
        hostname===stagingPreviewHost&&
        document.body?.classList.contains('site-preview')&&
        candidate.protocol==='https:'&&
-       candidate.hostname.startsWith('source-ao-api-staging.')){
+       approvedPreviewApi){
       stagingBase=candidate.origin;
     }
   }catch{}
-  // Staging is limited to the dedicated PR preview host and staging Worker.
+  // Preview intake is limited to the dedicated PR preview host and approved HTTPS API.
   // Institutional production traffic continues to use the production Worker.
   if(location.protocol!=='https:'||(!isOfficial&&!stagingBase))return;
   const base=stagingBase||'https://source-ao-api.matias500-mhf.workers.dev';
@@ -155,7 +158,7 @@
     });
     return turnstilePromise;
   }
-  function setup(form,config,siteKey,turnstile){
+  function setup(form,config,{turnstileRequired=true,siteKey='',turnstile=null}={}){
     if(form.dataset.hmatiasWebsiteIntake)return;
     // A late capability response must preserve a manual request already prepared.
     if(form.querySelector('[data-hmatias-send-actions],[data-hmatias-clean-handoff]'))return;
@@ -192,18 +195,21 @@
     parent.insertAdjacentElement('beforebegin',consent);
     }
     const status=notice(form);
-    const verification=document.createElement('div');
-    verification.className='hmatias-turnstile';
-    verification.style.gridColumn='1 / -1';
-    verification.style.margin='10px 0';
-    parent.insertAdjacentElement('beforebegin',verification);
     let challengeToken='';
-    const widget=turnstile.render(verification,{
-      sitekey:siteKey,
-      callback:value=>{challengeToken=value;},
-      'expired-callback':()=>{challengeToken='';},
-      'error-callback':()=>{challengeToken='';}
-    });
+    let widget=null;
+    if(turnstileRequired){
+      const verification=document.createElement('div');
+      verification.className='hmatias-turnstile';
+      verification.style.gridColumn='1 / -1';
+      verification.style.margin='10px 0';
+      parent.insertAdjacentElement('beforebegin',verification);
+      widget=turnstile.render(verification,{
+        sitekey:siteKey,
+        callback:value=>{challengeToken=value;},
+        'expired-callback':()=>{challengeToken='';},
+        'error-callback':()=>{challengeToken='';}
+      });
+    }
     let nonce=crypto.randomUUID();
     const submitRequest=async event=>{
       event.preventDefault();
@@ -212,7 +218,7 @@
         status.textContent=text('Preencha os campos obrigatórios e aceite a política de privacidade.','Complete the required fields and accept the privacy policy.');
         return;
       }
-      if(!challengeToken){
+      if(turnstileRequired&&!challengeToken){
         status.textContent=text('Conclua a verificação de segurança antes de enviar.','Complete the security check before submitting.');
         return;
       }
@@ -279,7 +285,7 @@
         fallback.querySelector('[data-channel="mail"]').href='mailto:geral@comercialhmatiasps.com?subject='+encodeURIComponent('Pedido HMATIAS')+'&body='+encodeURIComponent(body.slice(0,3400));
       }finally{
         challengeToken='';
-        try{turnstile.reset(widget);}catch{}
+        if(turnstileRequired)try{turnstile.reset(widget);}catch{}
         submit.disabled=false;
       }
     };
@@ -290,22 +296,32 @@
       .filter(x=>Boolean(x.form));
     if(!available.length)return;
     try{
-      const expectedEnvironment=stagingBase?'staging':'production';
+      const allowedPreviewEnvironments=['staging','dev','development'];
       const healthResponse=await fetch(base+'/ready',{
         headers:{accept:'application/json'},cache:'no-store',signal:AbortSignal.timeout(6500)
       });
       const health=await healthResponse.json().catch(()=>null);
-      if(!healthResponse.ok||health?.ready!==true||
-        (health?.environment&&health.environment!==expectedEnvironment))return;
+      const healthEnvironment=String(health?.environment||'').toLowerCase();
+      const environmentMismatch=healthEnvironment&&(
+        stagingBase
+          ? !allowedPreviewEnvironments.includes(healthEnvironment)
+          : healthEnvironment!=='production'
+      );
+      if(!healthResponse.ok||health?.ready!==true||environmentMismatch)return;
       const response=await fetch(endpoint+'/config',{headers:{accept:'application/json'},cache:'no-store',signal:AbortSignal.timeout(6500)});
       if(!response.ok)return;
       const data=await response.json();
-      if(data?.enabled!==true||
-        typeof data.turnstileSiteKey!=='string'||
-        !/^[0-9A-Za-z_-]{8,180}$/.test(data.turnstileSiteKey))return;
-      let verifier;
-      try{verifier=await turnstileApi();}catch{return;}
-      for(const item of available)setup(item.form,item.config,data.turnstileSiteKey,verifier);
+      if(data?.enabled!==true)return;
+      const turnstileRequired=data.turnstileRequired!==false;
+      const siteKey=typeof data.turnstileSiteKey==='string'?data.turnstileSiteKey:'';
+      let verifier=null;
+      if(turnstileRequired){
+        if(!/^[0-9A-Za-z_-]{8,180}$/.test(siteKey))return;
+        try{verifier=await turnstileApi();}catch{return;}
+      }
+      for(const item of available)setup(item.form,item.config,{
+        turnstileRequired,siteKey,turnstile:verifier
+      });
     }catch{
       // The original WhatsApp/email flows are unaffected when the API is unavailable.
     }
