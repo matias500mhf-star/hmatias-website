@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   assertNonProductionHttpsTarget,
+  assertStagingApiTarget,
   assertStagingReadiness
 } from '../scripts/staging-target-guards.mjs';
 import {resolveStagingWebOrigin} from '../scripts/resolve-staging-web-origin.mjs';
@@ -39,6 +40,26 @@ test('staging targets reject embedded URL credentials',()=>{
     ()=>assertNonProductionHttpsTarget('https://user:password@staging.example.invalid'),
     /must not embed credentials/
   );
+});
+
+test('staging API accepts only the dedicated Cloudflare staging Worker origin',()=>{
+  assert.equal(
+    assertStagingApiTarget('https://source-ao-api-staging.example-account.workers.dev').origin,
+    'https://source-ao-api-staging.example-account.workers.dev'
+  );
+});
+
+test('staging API rejects Cloud Run, AI Studio and non-staging Worker hosts',()=>{
+  for(const value of [
+    'https://ais-dev-project.europe-west2.run.app',
+    'https://aistudio.google.com',
+    'https://source-ao-api.matias500-mhf.workers.dev',
+    'https://api-staging.example.org',
+    'https://source-ao-api-staging.example-account.workers.dev/path',
+    'https://source-ao-api-staging.example-account.workers.dev?x=1'
+  ]) {
+    assert.throws(()=>assertStagingApiTarget(value),/isolated source-ao-api-staging/);
+  }
 });
 
 test('readiness accepts only a healthy staging environment',()=>{
