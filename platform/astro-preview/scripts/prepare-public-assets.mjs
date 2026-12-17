@@ -108,13 +108,13 @@ if (candidateOperationsApi) {
     throw new Error("SOURCE AO private operations require PUBLIC_SOURCE_AO_API_BASE to be a valid HTTPS URL.");
   }
   const apiHostname = parsedApi.hostname.toLowerCase();
-  const stagingApi = apiHostname.includes("staging");
-  const approvedDevelopmentApi =
-    apiHostname.startsWith("ais-dev-") && apiHostname.endsWith(".run.app");
-  const environmentMatches = officialProductionBuild
-    ? !stagingApi && !approvedDevelopmentApi
-    : stagingApi || approvedDevelopmentApi;
-  if (parsedApi.protocol !== "https:" || !environmentMatches) {
+  const stagingApi =
+    /^source-ao-api-staging\.[a-z0-9-]+\.workers\.dev$/.test(apiHostname);
+  const safeApiOrigin =
+    !parsedApi.username && !parsedApi.password && !parsedApi.port &&
+    parsedApi.pathname === "/" && !parsedApi.search && !parsedApi.hash;
+  const environmentMatches = officialProductionBuild ? !stagingApi : stagingApi;
+  if (parsedApi.protocol !== "https:" || !safeApiOrigin || !environmentMatches) {
     if (officialProductionBuild) {
       throw new Error("Official SOURCE AO operations must use a HTTPS production API and must never target staging or development.");
     }
