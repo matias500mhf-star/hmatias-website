@@ -47,6 +47,7 @@ jobs:
       WEBSITE_LEADS_TURNSTILE_SITE_KEY: ${{ vars.WEBSITE_LEADS_TURNSTILE_SITE_KEY }}
       WEBSITE_LEADS_TURNSTILE_SECRET: ${{ secrets.WEBSITE_LEADS_TURNSTILE_SECRET }}
       SOURCE_AO_API_BASE: ${{ vars.SOURCE_AO_STAGING_API_BASE || secrets.SOURCE_AO_STAGING_API_BASE }}
+      SOURCE_AO_STAGING_ADDITIONAL_ORIGINS: https://pr-327.hmatias-pr316-preview.pages.dev
       SOURCE_AO_RUN_PILOT: ${{ inputs.run_pilot }}
       SOURCE_AO_REHEARSE_ROLLBACK: ${{ inputs.rehearse_rollback }}
 
