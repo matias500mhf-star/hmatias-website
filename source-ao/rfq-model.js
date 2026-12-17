@@ -44,6 +44,13 @@ const choice = (value,allowed) => {
   if(!allowed.includes(value)) throw new Error('invalid_choice');
   return value;
 };
+export function validItemDescription(value) {
+  if(typeof value!=='string') return false;
+  const normalized=value.normalize('NFKC').trim();
+  const meaningfulCharacters=normalized.match(/[\p{L}\p{N}]/gu)||[];
+  return meaningfulCharacters.length>=2 && normalized.length<=200;
+}
+
 export function validContact(value,channel) {
   if(channel==='email') return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
   return /^\+?[\d\s().-]+$/.test(value) && value.replace(/\D/g,'').length>=7 && value.replace(/\D/g,'').length<=15;
@@ -60,9 +67,11 @@ export function validateRfq(data,catalog,now=new Date()) {
       const product=catalog.items.find(item=>item.id===catalogId);
       if(catalogId && !product) throw new Error('invalid_catalog_item');
       const category=product?.category || choice(row.category,Object.keys(CATEGORY_LABELS));
+      const description=text(row.description,200,true);
+      if(!validItemDescription(description)) throw new Error('invalid_item_description');
       const quantity=Number(row.quantity);
       if(!['string','number'].includes(typeof row.quantity) || !Number.isFinite(quantity) || quantity<=0 || quantity>1e9) throw new Error('invalid_quantity');
-      return {catalog_item_id:product?.id||null,category,description:text(row.description,200,true),specification:text(row.specification,600),quantity,unit:choice(row.unit,UNITS)};
+      return {catalog_item_id:product?.id||null,category,description,specification:text(row.specification,600),quantity,unit:choice(row.unit,UNITS)};
     });
     const buyerType=choice(data.buyer_type,['company','individual','institution']);
     const organisationRequired=buyerType!=='individual';
