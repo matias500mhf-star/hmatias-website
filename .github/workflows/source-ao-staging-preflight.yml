@@ -37,6 +37,7 @@ jobs:
       SOURCE_AO_STAGING_WEB_ORIGIN: ${{ vars.SOURCE_AO_STAGING_WEB_ORIGIN || secrets.SOURCE_AO_STAGING_WEB_ORIGIN }}
       WEBSITE_LEADS_TURNSTILE_SITE_KEY: ${{ vars.WEBSITE_LEADS_TURNSTILE_SITE_KEY }}
       SOURCE_AO_API_BASE: ${{ vars.SOURCE_AO_STAGING_API_BASE || secrets.SOURCE_AO_STAGING_API_BASE }}
+      SOURCE_AO_STAGING_ADDITIONAL_ORIGINS: https://pr-327.hmatias-pr316-preview.pages.dev
 
     steps:
       - name: Checkout reviewed QA branch
