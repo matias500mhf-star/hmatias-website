@@ -1,4 +1,4 @@
-import {MAX_ITEMS,UNITS,CATEGORY_LABELS,SECTOR_LABELS,INCOTERMS,REQUIRED_CERTIFICATIONS,categoryLabel,itemLabel,validateRfq,validContact} from './rfq-model.js';
+import {MAX_ITEMS,UNITS,CATEGORY_LABELS,SECTOR_LABELS,INCOTERMS,REQUIRED_CERTIFICATIONS,categoryLabel,itemLabel,validateRfq,validContact,validItemDescription} from './rfq-model.js';
 const CERTIFICATION_LABELS={
   origin_certificate:['Certificado de origem','Certificate of origin'],
   quality_mtr:['Certificado de qualidade / MTR','Quality certificate / MTR'],
@@ -203,11 +203,16 @@ function addItem(initial={}){
   row.innerHTML=`<div class="item-heading"><h2></h2><button class="item-remove" type="button" aria-label="${copy('Remover artigo','Remove item')}">${copy('Remover','Remove')}</button></div><div class="field-grid">
     <label>${copy('Categoria *','Category *')}<select class="item-category" required aria-label="${copy('Categoria do artigo','Item category')}"></select></label>
     <label>${copy('Família de fornecimento','Supply family')}<select class="item-product" aria-label="${copy('Família de fornecimento','Supply family')}"></select></label>
-    <label class="full">${copy('Artigo / material / serviço *','Item / material / service *')}<input class="item-description" required maxlength="200" placeholder="${copy('Ex.: marca, modelo, referência ou especificação','Ex.: brand, model, reference or specification')}" aria-label="${copy('Descrição do artigo','Item description')}" /></label>
+    <label class="full">${copy('Artigo / material / serviço *','Item / material / service *')}<input class="item-description" required minlength="2" maxlength="200" placeholder="${copy('Ex.: marca, modelo, referência ou especificação','Ex.: brand, model, reference or specification')}" aria-label="${copy('Descrição do artigo','Item description')}" /></label>
     <label>${copy('Quantidade *','Quantity *')}<input class="item-quantity" type="number" required min="0.000001" max="1000000000" step="any" inputmode="decimal" aria-label="${copy('Quantidade','Quantity')}" /></label>
     <label>${copy('Unidade *','Unit *')}<select class="item-unit" required aria-label="${copy('Unidade','Unit')}"></select></label>
     <label class="full">${copy('Especificação / referência (opcional)','Specification / reference (optional)')}<textarea class="item-specification" rows="2" maxlength="600" placeholder="${copy('Ex.: referência, norma, cor, dimensão','Ex.: reference, standard, colour, size')}" aria-label="${copy('Especificação ou referência','Specification or reference')}"></textarea></label>
   </div>`;
+  const descriptionField=row.querySelector('.item-description');
+  descriptionField.addEventListener('input',()=>{
+    descriptionField.setCustomValidity('');
+    descriptionField.removeAttribute('aria-invalid');
+  });
   const category=row.querySelector('.item-category');
   options(category,[['',copy('Selecionar categoria','Select category')],...Object.keys(CATEGORY_LABELS).map(key=>[key,categoryLabel(key,en)])]);
   options(row.querySelector('.item-unit'),UNITS.map(unit=>[unit,unit==='serviço'?copy('serviço','service'):unit]));
@@ -218,7 +223,10 @@ function addItem(initial={}){
   row.querySelector('.item-product').addEventListener('change',event=>{
     const product=catalog.items.find(item=>item.id===event.target.value);
     if(product){
-      row.querySelector('.item-description').value=itemLabel(product,en);
+      const descriptionField=row.querySelector('.item-description');
+      descriptionField.value=itemLabel(product,en);
+      descriptionField.setCustomValidity('');
+      descriptionField.removeAttribute('aria-invalid');
       const productSpecification=en?product.specification:product.specification_pt;
       const specificationField=row.querySelector('.item-specification');
       if(!specificationField.value.trim()&&typeof productSpecification==='string'){
@@ -293,6 +301,15 @@ function review(){
   if(value('rfqNotes')){const note=document.createElement('p');note.textContent=value('rfqNotes');box.append(note);}
 }
 function validateStep(index){
+  if(index===0){
+    rows().forEach(row=>{
+      const field=row.querySelector('.item-description');
+      const valid=validItemDescription(field.value);
+      field.setCustomValidity(valid?'':copy('Descreva o artigo com pelo menos duas letras ou números.','Describe the item using at least two letters or numbers.'));
+      if(valid)field.removeAttribute('aria-invalid');
+      else field.setAttribute('aria-invalid','true');
+    });
+  }
   if(index===2){const contact=$('#rfqContact');contact.setCustomValidity(validContact(contact.value.trim(),value('rfqChannel'))?'':copy('Introduza um contacto válido.','Enter a valid contact.'));}
   for(const field of document.querySelectorAll(`[data-step="${index}"] input,[data-step="${index}"] select,[data-step="${index}"] textarea`)){
     if(!field.checkValidity()){field.reportValidity();return false;}
