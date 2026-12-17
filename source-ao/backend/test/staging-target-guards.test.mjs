@@ -105,7 +105,7 @@ test('an explicitly configured staging web Worker origin is retained after valid
 test('staging web Worker origin refuses unknown API hostnames without an explicit origin',()=>{
   assert.throws(
     ()=>resolveStagingWebOrigin({apiBase:'https://api-staging.example.org'}),
-    /does not use the standard source-ao-api-staging/
+    /must use the isolated source-ao-api-staging/
   );
 });
 
