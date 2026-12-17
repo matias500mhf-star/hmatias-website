@@ -119,7 +119,9 @@ export function resolveSourceAoRuntime(
 
   const apiHostname = parsed.hostname.toLowerCase();
   const isStagingApi =
-    /^source-ao-api-staging\\.[a-z0-9-]+\\.workers\\.dev$/.test(apiHostname);
+    /^source-ao-api-staging\.[a-z0-9-]+\.workers\.dev$/.test(apiHostname);
+  const isDevelopmentApi =
+    /^ais-dev-[a-z0-9-]+(?:\.[a-z0-9-]+)*\.run\.app$/.test(apiHostname);
   const hasUnsafeUrlParts =
     Boolean(parsed.username || parsed.password || parsed.port) ||
     parsed.pathname !== "/" || Boolean(parsed.search || parsed.hash);
@@ -127,6 +129,7 @@ export function resolveSourceAoRuntime(
   if (
     parsed.protocol !== "https:" ||
     hasUnsafeUrlParts ||
+    isDevelopmentApi ||
     (!productionBuild && !isStagingApi) ||
     (productionBuild && isStagingApi)
   ) {
