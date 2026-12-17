@@ -1,12 +1,12 @@
 ---
-import { company, isPublicProductionBuild, resolveSourceAoRuntime } from "../data/site";
+import { company, resolveSourceAoRuntime } from "../data/site";
 
 const isEnglish = Astro.url.pathname.startsWith("/en/");
-const isPreview = !isPublicProductionBuild(Astro.site?.hostname);
 const sourceAoRuntime = resolveSourceAoRuntime(
   String(import.meta.env.PUBLIC_SOURCE_AO_API_BASE ?? ""),
   Astro.site?.hostname,
 );
+const isPreview = sourceAoRuntime.environment === "preview";
 const privacyHref = isEnglish ? "/en/privacy/" : "/privacidade/";
 ---
 
