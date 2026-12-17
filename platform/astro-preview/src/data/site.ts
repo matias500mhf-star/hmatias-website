@@ -89,9 +89,9 @@ export interface SourceAoRuntimeConfig {
 
 /**
  * Selects the SOURCE AO API for the current build.
- * Preview builds may only use a HTTPS staging Worker. The official indexed
- * production build may only use a HTTPS non-staging Worker. A missing or
- * mismatched production API is a build error rather than a silent fallback.
+ * The API hostname may be a dedicated development/staging service; HTTPS is
+ * required for every configured endpoint. A missing or invalid API on the
+ * official indexed production build is a build error, never a silent fallback.
  */
 export function resolveSourceAoRuntime(
   candidateApiBase: string | undefined,
@@ -117,11 +117,9 @@ export function resolveSourceAoRuntime(
     return { apiBase: "", environment: "preview" };
   }
 
-  const isStagingApi = parsed.hostname.toLowerCase().includes("staging");
-  const environmentMatches = productionBuild ? !isStagingApi : isStagingApi;
-  if (parsed.protocol !== "https:" || !environmentMatches) {
+  if (parsed.protocol !== "https:") {
     if (productionBuild) {
-      throw new Error("Production SOURCE AO pages must use a HTTPS production API, never a staging API.");
+      throw new Error("Production SOURCE AO pages must use a HTTPS API.");
     }
     return { apiBase: "", environment: "preview" };
   }
