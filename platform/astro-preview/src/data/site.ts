@@ -120,7 +120,7 @@ export function resolveSourceAoRuntime(
   const apiHostname = parsed.hostname.toLowerCase();
   const isStagingApi = apiHostname.includes("staging");
   const isDevelopmentApi =
-    /^ais-dev-[a-z0-9-]+(?:\\.[a-z0-9-]+)*\\.run\\.app$/.test(apiHostname);
+    apiHostname.startsWith("ais-dev-") && apiHostname.endsWith(".run.app");
   if (parsed.protocol !== "https:" || (productionBuild && (isStagingApi || isDevelopmentApi))) {
     if (productionBuild) {
       throw new Error("Production SOURCE AO pages must use a HTTPS production API, never a staging or development API.");
