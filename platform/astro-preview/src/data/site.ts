@@ -117,9 +117,13 @@ export function resolveSourceAoRuntime(
     return { apiBase: "", environment: "preview" };
   }
 
-  if (parsed.protocol !== "https:") {
+  const apiHostname = parsed.hostname.toLowerCase();
+  const isStagingApi = apiHostname.includes("staging");
+  const isDevelopmentApi =
+    /^ais-dev-[a-z0-9-]+(?:\\.[a-z0-9-]+)*\\.run\\.app$/.test(apiHostname);
+  if (parsed.protocol !== "https:" || (productionBuild && (isStagingApi || isDevelopmentApi))) {
     if (productionBuild) {
-      throw new Error("Production SOURCE AO pages must use a HTTPS API.");
+      throw new Error("Production SOURCE AO pages must use a HTTPS production API, never a staging or development API.");
     }
     return { apiBase: "", environment: "preview" };
   }
