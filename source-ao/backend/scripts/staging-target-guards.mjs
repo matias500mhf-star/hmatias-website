@@ -50,6 +50,23 @@ export function assertStagingApiTarget(value, label = 'SOURCE_AO_API_BASE') {
   return url;
 }
 
+export function parseStagingAdditionalOrigins(value) {
+  const source=String(value||'').trim();
+  if(!source)return [];
+  const entries=source.split(',').map(entry=>entry.trim());
+  if(entries.some(entry=>!entry))throw new Error('SOURCE_AO_STAGING_ADDITIONAL_ORIGINS contains an empty origin');
+
+  const origins=entries.map((entry,index)=>{
+    const url=assertNonProductionHttpsTarget(entry,'SOURCE_AO_STAGING_ADDITIONAL_ORIGINS['+index+']');
+    if(url.port||url.pathname!=='/'||url.search||url.hash||url.origin!==entry){
+      throw new Error('SOURCE_AO_STAGING_ADDITIONAL_ORIGINS['+index+'] must be an exact HTTPS origin without path, port, credentials, query or fragment');
+    }
+    return url.origin;
+  });
+  if(new Set(origins).size!==origins.length)throw new Error('SOURCE_AO_STAGING_ADDITIONAL_ORIGINS must not contain duplicate origins');
+  return origins;
+}
+
 export function assertStagingReadiness(readiness) {
   if (
     readiness?.ok !== true ||
