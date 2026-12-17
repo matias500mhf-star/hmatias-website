@@ -79,7 +79,7 @@ async function createSupplierVerificationFixture({available=true,quantity=25}={}
 }
 
 test('public RFQ preflight allows only the configured origin and JSON POST contract',async()=>{
-  const env={PUBLIC_ORIGIN:'https://preview.example',SOURCE_AO_ENV:'staging',SOURCE_AO_STAGING_WEB_ORIGIN:'https://web-staging.example.workers.dev'};
+  const env={PUBLIC_ORIGIN:'https://preview.example',SOURCE_AO_ENV:'staging',SOURCE_AO_STAGING_WEB_ORIGIN:'https://web-staging.example.workers.dev',SOURCE_AO_STAGING_ADDITIONAL_ORIGINS:'https://pr-327.hmatias-pr316-preview.pages.dev'};
   const request=new Request('https://api.example/api/sourcing-requests',{
     method:'OPTIONS',
     headers:{
@@ -92,6 +92,13 @@ test('public RFQ preflight allows only the configured origin and JSON POST contr
   assert.equal(response.status,204);
   assert.equal(response.headers.get('access-control-allow-origin'),'https://preview.example');
   assert.match(response.headers.get('access-control-allow-methods')||'',/POST/);
+
+  const astroPreviewOrigin='https://pr-327.hmatias-pr316-preview.pages.dev';
+  const astroPreview=await router.fetch(new Request('https://api.example/api/sourcing-requests',{
+    method:'OPTIONS',headers:{origin:astroPreviewOrigin,'access-control-request-method':'POST','access-control-request-headers':'content-type'}
+  }),env);
+  assert.equal(astroPreview.status,204);
+  assert.equal(astroPreview.headers.get('access-control-allow-origin'),astroPreviewOrigin);
   assert.match(response.headers.get('access-control-allow-headers')||'',/content-type/i);
 
   const webOrigin='https://web-staging.example.workers.dev';
