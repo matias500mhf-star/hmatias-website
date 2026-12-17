@@ -130,6 +130,27 @@ test('public RFQ preflight allows only the configured origin and JSON POST contr
   assert.equal(unsupportedHeader.status,403);
 });
 
+test('staging additional CORS origins are disabled outside staging and reject path entries',async()=>{
+  const origin='https://pr-327.hmatias-pr316-preview.pages.dev';
+  const requestFor=(env)=>router.fetch(new Request('https://api.example/api/sourcing-requests',{
+    method:'OPTIONS',headers:{origin,'access-control-request-method':'POST','access-control-request-headers':'content-type'}
+  }),env);
+  const outsideStaging=await requestFor({
+    PUBLIC_ORIGIN:'https://api.example',
+    SOURCE_AO_STAGING_ADDITIONAL_ORIGINS:origin
+  });
+  assert.equal(outsideStaging.status,403);
+  assert.equal(outsideStaging.headers.get('access-control-allow-origin'),null);
+
+  const malformed=await requestFor({
+    PUBLIC_ORIGIN:'https://api.example',
+    SOURCE_AO_ENV:'staging',
+    SOURCE_AO_STAGING_ADDITIONAL_ORIGINS:origin+'/unexpected-path'
+  });
+  assert.equal(malformed.status,403);
+  assert.equal(malformed.headers.get('access-control-allow-origin'),null);
+});
+
 test('RFQ validates catalog identity, strict quantities, contact, consent and dates',()=>{
   const input=rfqFixture();const result=validateRfq(input,catalog);
   assert.equal(result.ok,true);assert.equal(result.value.items[0].category,'industrial-supply');
