@@ -52,6 +52,23 @@ test.describe("SOURCE AO Smart RFQ", () => {
   });
 
 
+  test("RFQ blocks a one-character item description before advancing", async ({ page }) => {
+    await page.goto("/source-ao/smart-rfq/");
+    const item = page.locator(".rfq-item").first();
+    await item.locator(".item-category").selectOption("industrial-supply");
+    await item.locator(".item-description").fill("g");
+    await item.locator(".item-quantity").fill("4");
+    await item.locator(".item-unit").selectOption("un");
+
+    await page.locator("#rfqNext").click();
+    await expect(item.locator(".item-description")).toHaveAttribute("aria-invalid", "true");
+    await expect(page.locator('[data-step="0"]')).toBeVisible();
+
+    await item.locator(".item-description").fill("Luvas EPI");
+    await page.locator("#rfqNext").click();
+    await expect(page.locator('[data-step="1"]')).toBeVisible();
+  });
+
   test("Portuguese catalogue selection pre-fills the published technical specification", async ({ page }) => {
     await page.goto("/source-ao/smart-rfq/");
     await expect(page.locator("#rfqForm")).toBeVisible();
