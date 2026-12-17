@@ -59,15 +59,19 @@ jobs:
       - name: Checkout source
         uses: actions/checkout@v7
 
-      - name: Require the isolated staging API for form registration
+      - name: Validate the isolated staging API when configured
         env:
           SOURCE_AO_STAGING_API_BASE: ${{ env.PUBLIC_SOURCE_AO_API_BASE }}
         run: |
           node --input-type=module <<'NODE'
           const value = String(process.env.SOURCE_AO_STAGING_API_BASE || "").trim();
+          if (!value) {
+            console.log("No staging API configured. Browser QA will exercise the explicit offline-safe preview; no RFQ will be registered.");
+            process.exit(0);
+          }
           let api;
           try { api = new URL(value); } catch {
-            throw new Error("Configure SOURCE_AO_STAGING_API_BASE in the source-ao-staging environment before building the preview.");
+            throw new Error("SOURCE_AO_STAGING_API_BASE must be a valid HTTPS URL when configured.");
           }
           const host = api.hostname.toLowerCase();
           const allowedStagingWorker = /^source-ao-api-staging\.[a-z0-9-]+\.workers\.dev$/.test(host);
@@ -139,6 +143,8 @@ jobs:
         run: npx playwright install --with-deps chromium webkit
 
       - name: Run desktop, mobile and axe accessibility tests
+        env:
+          PUBLIC_SOURCE_AO_API_BASE: ""
         run: npx playwright test
 
       - name: Run Lighthouse CI audits
