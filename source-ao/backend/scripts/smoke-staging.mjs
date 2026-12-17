@@ -33,7 +33,8 @@ const leadConfigResponse=await fetch(base+'/api/website-leads/config',{
   cache:'no-store',
   signal:AbortSignal.timeout(10000)
 });
-if(!leadConfigResponse.ok) fail('/api/website-leads/config: HTTP '+leadConfigResponse.status);\nassertJsonResponse(leadConfigResponse,'/api/website-leads/config');
+if(!leadConfigResponse.ok) fail('/api/website-leads/config: HTTP '+leadConfigResponse.status);
+assertJsonResponse(leadConfigResponse,'/api/website-leads/config');
 const leadConfig=await leadConfigResponse.json().catch(()=>fail('/api/website-leads/config: invalid JSON'));
 if(leadConfig?.ok!==true||leadConfig?.enabled!==true||
   typeof leadConfig.turnstileSiteKey!=='string'||
@@ -46,7 +47,8 @@ const publicIntakeResponse=await fetch(base+'/api/public-intake/config',{
   cache:'no-store',
   signal:AbortSignal.timeout(10000)
 });
-if(!publicIntakeResponse.ok) fail('/api/public-intake/config: HTTP '+publicIntakeResponse.status);\nassertJsonResponse(publicIntakeResponse,'/api/public-intake/config');
+if(!publicIntakeResponse.ok) fail('/api/public-intake/config: HTTP '+publicIntakeResponse.status);
+assertJsonResponse(publicIntakeResponse,'/api/public-intake/config');
 const publicIntake=await publicIntakeResponse.json().catch(()=>fail('/api/public-intake/config: invalid JSON'));
 if(publicIntake?.ok!==true||publicIntake?.enabled!==true||
   publicIntake.turnstileSiteKey!==leadConfig.turnstileSiteKey) {
