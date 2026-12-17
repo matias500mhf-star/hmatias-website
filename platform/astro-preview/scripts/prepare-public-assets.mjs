@@ -107,13 +107,18 @@ if (candidateOperationsApi) {
   } catch {
     throw new Error("SOURCE AO private operations require PUBLIC_SOURCE_AO_API_BASE to be a valid HTTPS URL.");
   }
-  const stagingApi = parsedApi.hostname.toLowerCase().includes("staging");
-  const environmentMatches = officialProductionBuild ? !stagingApi : stagingApi;
+  const apiHostname = parsedApi.hostname.toLowerCase();
+  const stagingApi = apiHostname.includes("staging");
+  const approvedDevelopmentApi =
+    /^ais-dev-[a-z0-9-]+(?:\\.[a-z0-9-]+)*\\.run\\.app$/.test(apiHostname);
+  const environmentMatches = officialProductionBuild
+    ? !stagingApi && !approvedDevelopmentApi
+    : stagingApi || approvedDevelopmentApi;
   if (parsedApi.protocol !== "https:" || !environmentMatches) {
     if (officialProductionBuild) {
-      throw new Error("Official SOURCE AO operations must use a HTTPS production API and must never target staging.");
+      throw new Error("Official SOURCE AO operations must use a HTTPS production API and must never target staging or development.");
     }
-    throw new Error("Preview SOURCE AO operations may only use a HTTPS staging API.");
+    throw new Error("Preview SOURCE AO operations must use a HTTPS staging API or the approved ais-dev Cloud Run API.");
   }
   operationsApiBase = parsedApi.origin;
   operationsEnvironment = officialProductionBuild ? "production" : "staging";
