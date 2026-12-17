@@ -2,6 +2,6 @@
   'use strict';
   window.SOURCE_AO_RUNTIME=Object.freeze({
     environment:'production',
-    apiBase:"https://source-ao-api.matias500-mhf.workers.dev"
+    apiBase:"https://ais-dev-klp6jziehsza4z3z7zv267-909690239559.europe-west2.run.app"
   });
 })();
