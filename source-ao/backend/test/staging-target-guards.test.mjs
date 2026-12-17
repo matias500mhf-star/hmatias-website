@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {
   assertNonProductionHttpsTarget,
   assertStagingApiTarget,
+  parseStagingAdditionalOrigins,
   assertStagingReadiness
 } from '../scripts/staging-target-guards.mjs';
 import {resolveStagingWebOrigin} from '../scripts/resolve-staging-web-origin.mjs';
@@ -59,6 +60,25 @@ test('staging API rejects Cloud Run, AI Studio and non-staging Worker hosts',()=
     'https://source-ao-api-staging.example-account.workers.dev?x=1'
   ]) {
     assert.throws(()=>assertStagingApiTarget(value),/isolated source-ao-api-staging/);
+  }
+});
+
+test('staging additional origins accept exact HTTPS origins and reject unsafe values',()=>{
+  assert.deepEqual(
+    parseStagingAdditionalOrigins('https://pr-327.hmatias-pr316-preview.pages.dev'),
+    ['https://pr-327.hmatias-pr316-preview.pages.dev']
+  );
+  for(const value of [
+    'http://preview.example',
+    'https://user:pass@preview.example',
+    'https://preview.example:8443',
+    'https://preview.example/path',
+    'https://preview.example?x=1',
+    'https://preview.example/#hash',
+    'https://preview.example,',
+    'https://preview.example,https://preview.example'
+  ]){
+    assert.throws(()=>parseStagingAdditionalOrigins(value));
   }
 });
 
