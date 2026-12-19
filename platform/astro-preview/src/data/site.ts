@@ -121,12 +121,10 @@ export function resolveSourceAoRuntime(
   const isProductionApi =
     apiHostname === "source-ao-api.matias500-mhf.workers.dev";
   const isStagingApi =
-    /^source-ao-api-staging\.[a-z0-9-]+\.workers\.dev$/.test(apiHostname);
-  const isApprovedDevelopmentApi =
-    apiHostname === "ais-dev-klp6jziehsza4z3z7zv267-909690239559.europe-west2.run.app";
+    apiHostname === "source-ao-api-staging.matias500-mhf.workers.dev";
   const allowedEnvironmentApi = productionBuild
     ? isProductionApi
-    : isStagingApi || isApprovedDevelopmentApi;
+    : isStagingApi;
   const hasUnsafeUrlParts =
     Boolean(parsed.username || parsed.password || parsed.port) ||
     parsed.pathname !== "/" || Boolean(parsed.search || parsed.hash);
