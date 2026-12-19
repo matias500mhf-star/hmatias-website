@@ -60,7 +60,7 @@ jobs:
       ASTRO_PREVIEW_SITE_URL: https://pr-327.hmatias-pr316-preview.pages.dev
       PUBLIC_INDEXING_ENABLED: "false"
       PUBLIC_ANALYTICS_ENABLED: "false"
-      PUBLIC_SOURCE_AO_API_BASE: ${{ vars.SOURCE_AO_STAGING_API_BASE || secrets.SOURCE_AO_STAGING_API_BASE || '' }}
+      PUBLIC_SOURCE_AO_API_BASE: ${{ vars.SOURCE_AO_STAGING_API_BASE || secrets.SOURCE_AO_STAGING_API_BASE || 'https://ais-dev-klp6jziehsza4z3z7zv267-909690239559.europe-west2.run.app' }}
     defaults:
       run:
         working-directory: platform/astro-preview
@@ -161,6 +161,51 @@ jobs:
 
       - name: Run mobile Lighthouse CI audits
         run: npx lhci autorun --config=./lighthouserc-mobile.cjs
+
+      - name: Verify isolated staging API readiness and lead intake configuration
+        env:
+          SOURCE_AO_STAGING_API_BASE: ${{ env.PUBLIC_SOURCE_AO_API_BASE }}
+        run: |
+          node --input-type=module <<'NODE'
+          const raw = String(process.env.SOURCE_AO_STAGING_API_BASE || "").trim();
+          if (!raw) throw new Error("A staging API is required before the connected preview can be built.");
+          const base = new URL(raw);
+          const approvedWorker = /^source-ao-api-staging\\.[a-z0-9-]+\\.workers\\.dev$/.test(base.hostname.toLowerCase());
+          const approvedDevelopment = base.hostname.toLowerCase() === "ais-dev-klp6jziehsza4z3z7zv267-909690239559.europe-west2.run.app";
+          if (base.protocol !== "https:" || !(approvedWorker || approvedDevelopment) ||
+              base.username || base.password || base.port || base.pathname !== "/" || base.search || base.hash) {
+            throw new Error("The live staging check received an unapproved API origin.");
+          }
+          async function readJson(path) {
+            const response = await fetch(new URL(path, base), {
+              headers: { accept: "application/json" },
+              cache: "no-store",
+              signal: AbortSignal.timeout(12000)
+            });
+            const contentType = response.headers.get("content-type") || "";
+            const body = await response.text();
+            if (!response.ok || !contentType.toLowerCase().includes("application/json")) {
+              throw new Error(path + " must return successful JSON; HTTP " + response.status +
+                ", content-type " + (contentType || "missing") + ". No lead was submitted.");
+            }
+            try { return JSON.parse(body); }
+            catch { throw new Error(path + " returned invalid JSON. No lead was submitted."); }
+          }
+          const readiness = await readJson("/ready");
+          const environment = String(readiness?.environment || "").toLowerCase();
+          if (readiness?.ready !== true || !["staging", "dev", "development"].includes(environment)) {
+            throw new Error("The configured API is not explicitly ready in a development/staging environment. No lead was submitted.");
+          }
+          const config = await readJson("/api/website-leads/config");
+          if (config?.enabled !== true) {
+            throw new Error("The staging website-lead intake is not enabled. No lead was submitted.");
+          }
+          if (config.turnstileRequired !== false &&
+              !/^[0-9A-Za-z_-]{8,180}$/.test(String(config.turnstileSiteKey || ""))) {
+            throw new Error("Staging Turnstile configuration is missing or invalid. No lead was submitted.");
+          }
+          console.log("Read-only staging readiness and lead-intake configuration passed. No submission or database write was performed.");
+          NODE
 
       - name: Build staging preview artifact with isolated form runtime
         run: npm run build
