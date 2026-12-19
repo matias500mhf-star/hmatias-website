@@ -3,7 +3,6 @@ import { Image } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import logo from "../../../../../logo-hmatias.png";
 
-const cardUrl = "https://comercialhmatiasps.com/cartao-digital/";
 ---
 
 <BaseLayout
@@ -229,10 +228,10 @@ const cardUrl = "https://comercialhmatiasps.com/cartao-digital/";
   const feedback = document.querySelector("#card-feedback");
   const shareButton = document.querySelector("#share-card");
   const saveButton = document.querySelector("#save-contact");
-  const langButtons = document.querySelectorAll("[data-lang]");
+  const langButtons = document.querySelectorAll<HTMLButtonElement>("[data-lang]");
   let language = "pt";
 
-  function setFeedback(pt, en) {
+  function setFeedback(pt: string, en: string) {
     if (feedback) feedback.textContent = language === "en" ? en : pt;
   }
 
