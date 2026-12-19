@@ -84,10 +84,11 @@ jobs:
           }
           const host = api.hostname.toLowerCase();
           const allowedStagingWorker = /^source-ao-api-staging\.[a-z0-9-]+\.workers\.dev$/.test(host);
+          const approvedDevelopmentApi = host === "ais-dev-klp6jziehsza4z3z7zv267-909690239559.europe-west2.run.app";
           const safeOrigin = !api.username && !api.password && !api.port &&
             api.pathname === "/" && !api.search && !api.hash;
-          if (api.protocol !== "https:" || !allowedStagingWorker || !safeOrigin) {
-            throw new Error("The Astro preview may only register forms through the isolated HTTPS source-ao-api-staging Cloudflare Worker origin.");
+          if (api.protocol !== "https:" || !(allowedStagingWorker || approvedDevelopmentApi) || !safeOrigin) {
+            throw new Error("The Astro preview may only use the isolated staging Worker or the explicitly approved HTTPS development API.");
           }
           console.log("Preview forms are configured for the isolated staging API.");
           NODE
@@ -170,7 +171,7 @@ jobs:
           const raw = String(process.env.SOURCE_AO_STAGING_API_BASE || "").trim();
           if (!raw) throw new Error("A staging API is required before the connected preview can be built.");
           const base = new URL(raw);
-          const approvedWorker = /^source-ao-api-staging\\.[a-z0-9-]+\\.workers\\.dev$/.test(base.hostname.toLowerCase());
+          const approvedWorker = /^source-ao-api-staging\.[a-z0-9-]+\.workers\.dev$/.test(base.hostname.toLowerCase());
           const approvedDevelopment = base.hostname.toLowerCase() === "ais-dev-klp6jziehsza4z3z7zv267-909690239559.europe-west2.run.app";
           if (base.protocol !== "https:" || !(approvedWorker || approvedDevelopment) ||
               base.username || base.password || base.port || base.pathname !== "/" || base.search || base.hash) {
