@@ -120,8 +120,8 @@ export function resolveSourceAoRuntime(
   const apiHostname = parsed.hostname.toLowerCase();
   const isStagingApi =
     /^source-ao-api-staging\.[a-z0-9-]+\.workers\.dev$/.test(apiHostname);
-  const isDevelopmentApi =
-    /^ais-dev-[a-z0-9-]+(?:\.[a-z0-9-]+)*\.run\.app$/.test(apiHostname);
+  const isApprovedDevelopmentApi =
+    apiHostname === "ais-dev-klp6jziehsza4z3z7zv267-909690239559.europe-west2.run.app";
   const hasUnsafeUrlParts =
     Boolean(parsed.username || parsed.password || parsed.port) ||
     parsed.pathname !== "/" || Boolean(parsed.search || parsed.hash);
