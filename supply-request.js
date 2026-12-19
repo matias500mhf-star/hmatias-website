@@ -35,7 +35,7 @@
     qty: 'Quantity / unit *',
     remove: 'Remove item',
     notes: 'Logistics or additional notes',
-    consent: 'I confirm that HMATIAS may use the information above to assess and respond to this commercial request.',
+    consent: 'I consent to HMATIAS registering and using this information to assess and respond to my commercial request, under the <a href="privacy.html">Privacy Policy</a>.',
     submit: 'Prepare sourcing request →',
     status: 'Request prepared. Review the details and choose WhatsApp or e-mail to complete sending.',
     required: 'Please complete the required fields before preparing the request.',
@@ -66,7 +66,7 @@
     qty: 'Quantidade / unidade *',
     remove: 'Remover item',
     notes: 'Logística ou observações adicionais',
-    consent: 'Confirmo que a HMATIAS pode utilizar as informações acima para avaliar e responder a este pedido comercial.',
+    consent: 'Autorizo a HMATIAS a registar e utilizar estas informações para avaliar e responder ao pedido comercial, nos termos da <a href="privacidade.html">Política de Privacidade</a>.',
     submit: 'Preparar pedido de sourcing →',
     status: 'Pedido preparado. Reveja os dados e escolha WhatsApp ou e-mail para concluir o envio.',
     required: 'Preencha os campos obrigatórios antes de preparar o pedido.',
@@ -107,7 +107,7 @@
             <div class="supply-items-head"><strong>${copy.items}</strong><button class="supply-add-item" type="button" id="supplyAddItem">${copy.add}</button></div>
           </div>
           <div class="supply-request-field full"><label for="supply-notes">${copy.notes}</label><textarea id="supply-notes" name="notes" maxlength="1200" placeholder="${copy.notesPlaceholder}"></textarea></div>
-          <label class="supply-request-consent"><input type="checkbox" id="supply-consent" required><span>${copy.consent}</span></label>
+          <label class="supply-request-consent"><input type="checkbox" id="supply-consent" name="privacy_consent" required><span>${copy.consent}</span></label>
           <div class="supply-request-actions"><button class="btn btn-primary" type="submit">${copy.submit}</button><p class="supply-request-status" id="supplyRequestStatus" aria-live="polite"></p></div>
         </div>
       </form>
@@ -191,6 +191,10 @@
   };
 
   const addItem = (preset = {}) => {
+    if(itemsWrap.querySelectorAll('.supply-item').length>=10){
+      status.textContent=isEn?'A request can contain up to 10 items.':'Cada pedido pode conter no máximo 10 itens.';
+      return;
+    }
     sequence += 1;
     const row = document.createElement('div');
     row.className = 'supply-item';
@@ -259,6 +263,9 @@
       ? `${copy.messageTitle}\n\nName / Company: ${name}\nPhone / WhatsApp: ${phone}\nE-mail: ${email}\nDelivery / project location: ${locationValue}\nTarget date: ${targetDate}\n\nITEMS\n${itemLines}\n\nLogistics / additional notes: ${notes}\n\nI understand that price, availability, lead time, origin and logistics are subject to HMATIAS commercial confirmation.`
       : `${copy.messageTitle}\n\nNome / Empresa: ${name}\nTelefone / WhatsApp: ${phone}\nE-mail: ${email}\nLocal de entrega / projeto: ${locationValue}\nPrazo pretendido: ${targetDate}\n\nITENS\n${itemLines}\n\nLogística / observações adicionais: ${notes}\n\nCompreendo que preço, disponibilidade, prazo, origem e logística ficam sujeitos a confirmação comercial da HMATIAS.`;
 
+    // The secure lead handler owns submission and its own manual fallback.
+    // Avoid opening a duplicate WhatsApp/email handoff when it is active.
+    if (form.dataset.hmatiasWebsiteIntake === 'true') return;
     presentDelivery(message);
   });
 })();

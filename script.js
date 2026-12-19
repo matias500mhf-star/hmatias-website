@@ -4,7 +4,7 @@
   // Shared UI/bootstrap must remain independent from analytics/ad-blocking rules.
   if(!document.querySelector('script[data-hmatias-site-bootstrap]')){
     const bootstrap=document.createElement('script');
-    bootstrap.src='site-bootstrap.js?v=20261029-email-icon-preserve1';
+    bootstrap.src='site-bootstrap.js?v=20261216-lead-loader3';
     bootstrap.defer=true;
     bootstrap.dataset.hmatiasSiteBootstrap='true';
     document.head.appendChild(bootstrap);
@@ -18,11 +18,12 @@
     ?(homePage?'#contact':'en.html#contact')
     :(homePage?'#contacto':'/#contacto');
 
-  // Route legacy HMATIAS Clean links to the current canonical pages.
-  document.querySelectorAll('a[href]').forEach(a=>{
+  // Route only known legacy HMATIAS Clean links to their canonical pages.
+  document.querySelectorAll(
+    'a[href="hmatias-clean.html"],a[href="/hmatias-clean.html"],a[href="hmatias-clean-en.html"],a[href="/hmatias-clean-en.html"]'
+  ).forEach(a=>{
     const href=a.getAttribute('href')||'';
-    if(href==='hmatias-clean.html'||href==='/hmatias-clean.html')a.setAttribute('href','clean.html');
-    if(href==='hmatias-clean-en.html'||href==='/hmatias-clean-en.html')a.setAttribute('href','clean-en.html');
+    a.setAttribute('href',href.endsWith('-en.html')?'clean-en.html':'clean.html');
   });
 
   // Keep quotation CTAs direct: homepage requests go straight to the contact form,
@@ -330,19 +331,7 @@
     if(!existing){
       link.classList.add('btn','btn-outline');
       link.href='mailto:geral@comercialhmatiasps.com';
-      const icon=document.createElement('img');
-      icon.className='contact-icon';
-      icon.src='images/contact-email.svg?v=20261214-smoke1';
-      icon.width=16;
-      icon.height=16;
-      icon.alt='';
-      icon.setAttribute('aria-hidden','true');
-      const label=document.createElement('span');
-      label.textContent=pageEnglish?'Prepare email instead':'Preparar por e-mail';
-      link.replaceChildren(icon,label);
-      link.style.display='inline-flex';
-      link.style.alignItems='center';
-      link.style.gap='7px';
+      link.textContent=pageEnglish?'Prepare email instead':'Preparar por e-mail';
       link.style.margin='8px 0 0 10px';
     }
     link.setAttribute('aria-label',link.textContent.trim()+(pageEnglish?' (opens your email application)':' (abre a aplicação de e-mail)'));

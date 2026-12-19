@@ -5,6 +5,7 @@ import {
   listWebsiteLeads,websiteDeliveryReady,deliverWebsiteLeadAlerts
 } from '../src/website-leads.js';
 import {rateLimitPolicy} from '../src/security.js';
+import {encryptPrivateText} from '../src/sourcing.js';
 import {websiteLeadDesk} from '../src/website-lead-desk.js';
 
 const body={
@@ -32,8 +33,10 @@ test('accepts only explicit consent and valid business contact fields',()=>{
   assert.equal(validateWebsiteLead({...body,email:'not-an-email'}),null);
   assert.equal(validateWebsiteLead({...body,nonce:'too short'}),null);
 });
-test('Clean and Smart RFQ are accepted as explicit business lead types',()=>{
+test('Clean, Supply and Smart RFQ are accepted as explicit business lead types',()=>{
   assert.equal(validateWebsiteLead({...body,kind:'clean',service:'HMATIAS Clean'})?.kind,'clean');
+  assert.equal(validateWebsiteLead({...body,kind:'supply',service:'HMATIAS Supply'})?.kind,'supply');
+  assert.equal(validateWebsiteLead({...body,kind:'supply',service:'HMATIAS Supply',details:'x'.repeat(2401)}),null);
   assert.equal(validateWebsiteLead({...body,kind:'rfq',service:'Supply & Procurement'})?.kind,'rfq');
   assert.equal(validateWebsiteLead({...body,kind:'unknown'}),null);
 });
@@ -71,6 +74,155 @@ test('blocks cross-origin preflights and production writes',async()=>{
   assert.equal(res.status,503);
   assert.equal((await res.json()).error.code,'website_intake_disabled');
 });
+test('isolated PR preview and staging web Worker origins are accepted only by the staging API Worker',async()=>{
+  const stageOrigin='https://pr-327.hmatias-pr316-preview.pages.dev';
+  const webOrigin='https://source-ao-web-staging.matias500-mhf.workers.dev';
+  const stageEnv={SOURCE_AO_ENV:'staging',PUBLIC_ORIGIN:stageOrigin,SOURCE_AO_STAGING_WEB_ORIGIN:webOrigin};
+  const stageRequest=new Request('https://source-ao-api-staging.matias500-mhf.workers.dev/api/website-leads',{
+    method:'OPTIONS',headers:{origin:stageOrigin}
+  });
+  const preflight=websiteLeadCors(stageRequest,stageEnv);
+  assert.equal(preflight.status,204);
+  assert.equal(preflight.headers.get('access-control-allow-origin'),stageOrigin);
+
+  const webPreflight=websiteLeadCors(new Request('https://source-ao-api-staging.matias500-mhf.workers.dev/api/website-leads',{method:'OPTIONS',headers:{origin:webOrigin}}),stageEnv);
+  assert.equal(webPreflight.status,204);
+
+  const configRequest=new Request('https://source-ao-api-staging.matias500-mhf.workers.dev/api/website-leads/config',{
+    headers:{origin:stageOrigin}
+  });
+  const config=await websiteLeadConfig(configRequest,{...stageEnv,WEBSITE_LEAD_INTAKE_ENABLED:'false'}).json();
+  assert.equal(config.ok,true);
+  assert.equal(config.enabled,false);
+
+  const wrongStageOrigin=new Request('https://source-ao-api-staging.matias500-mhf.workers.dev/api/website-leads',{
+    method:'OPTIONS',headers:{origin:'https://attacker.example'}
+  });
+  assert.equal(websiteLeadCors(wrongStageOrigin,stageEnv).status,403);
+
+  const productionWorkerRequest=new Request('https://source-ao-api.matias500-mhf.workers.dev/api/website-leads',{
+    method:'OPTIONS',headers:{origin:stageOrigin}
+  });
+  assert.equal(websiteLeadCors(productionWorkerRequest,{SOURCE_AO_ENV:'production',SOURCE_AO_STAGING_WEB_ORIGIN:webOrigin}).status,403);
+
+  const stageChallenge=await verifyWebsiteLeadChallenge(
+    new Request('https://source-ao-api-staging.matias500-mhf.workers.dev/api/website-leads',{
+      method:'POST',headers:{origin:stageOrigin,'content-type':'application/json'},body:JSON.stringify(body)
+    }),
+    {...stageEnv,WEBSITE_LEADS_TURNSTILE_SECRET:'staging-secret'},
+    {turnstileToken:'valid-stage-token'},
+    {fetchFn:async()=>new Response(JSON.stringify({success:true,hostname:'pr-327.hmatias-pr316-preview.pages.dev'}),{status:200})}
+  );
+  assert.equal(stageChallenge,true);
+
+  const webStageChallenge=await verifyWebsiteLeadChallenge(
+    new Request('https://source-ao-api-staging.matias500-mhf.workers.dev/api/website-leads',{
+      method:'POST',headers:{origin:webOrigin,'content-type':'application/json'},body:JSON.stringify(body)
+    }),
+    {...stageEnv,WEBSITE_LEADS_TURNSTILE_SECRET:'staging-secret'},
+    {turnstileToken:'valid-web-stage-token'},
+    {fetchFn:async()=>new Response(JSON.stringify({success:true,hostname:'source-ao-web-staging.matias500-mhf.workers.dev'}),{status:200})}
+  );
+  assert.equal(webStageChallenge,true);
+});
+
+test('public intake config never advertises registration without encryption, storage and Turnstile',async()=>{
+  const {publicIntakeConfig}=await import('../src/public-intake-security.js');
+  const request=new Request('https://worker.example/api/public-intake/config',{
+    headers:{origin:'https://comercialhmatiasps.com'}
+  });
+  const base={PUBLIC_ORIGIN:'https://comercialhmatiasps.com',SOURCE_AO_DB:{},
+    PII_ENCRYPTION_KEY:'synthetic-key',WEBSITE_LEADS_TURNSTILE_SECRET:'synthetic-secret',
+    WEBSITE_LEADS_TURNSTILE_SITE_KEY:'0x4AAAAA-test-key'};
+  for(const env of [
+    {...base,SOURCE_AO_DB:null},
+    {...base,PII_ENCRYPTION_KEY:''},
+    {...base,WEBSITE_LEADS_TURNSTILE_SECRET:''},
+    {...base,WEBSITE_LEADS_TURNSTILE_SITE_KEY:'invalid key'}
+  ]){
+    const data=await publicIntakeConfig(request,env).json();
+    assert.equal(data.enabled,false);
+    assert.equal(Object.hasOwn(data,'turnstileSiteKey'),false);
+  }
+});
+
+test('public intake accepts the official www origin as well as the canonical apex',async()=>{
+  const {publicIntakeConfig}=await import('../src/public-intake-security.js');
+  const response=publicIntakeConfig(new Request('https://worker.example/api/public-intake/config',{
+    headers:{origin:'https://www.comercialhmatiasps.com'}
+  }),{
+    PUBLIC_ORIGIN:'https://comercialhmatiasps.com',
+    SOURCE_AO_DB:{},PII_ENCRYPTION_KEY:'synthetic-key',
+    WEBSITE_LEADS_TURNSTILE_SECRET:'synthetic-secret',
+    WEBSITE_LEADS_TURNSTILE_SITE_KEY:'0x4AAAAA-test-key'
+  });
+  assert.equal(response.status,200);
+  assert.equal(response.headers.get('access-control-allow-origin'),'https://www.comercialhmatiasps.com');
+  assert.equal((await response.json()).enabled,true);
+});
+
+test('public intake config is independent from website-lead feature toggle and never exposes secrets',async()=>{
+  const {publicIntakeConfig}=await import('../src/public-intake-security.js');
+  const request=new Request('https://worker.example/api/public-intake/config',{
+    headers:{origin:'https://comercialhmatiasps.com'}
+  });
+  const env={
+    PUBLIC_ORIGIN:'https://comercialhmatiasps.com',
+    SOURCE_AO_DB:{},
+    PII_ENCRYPTION_KEY:'synthetic-private-key',
+    WEBSITE_LEADS_TURNSTILE_SECRET:'synthetic-turnstile-secret',
+    WEBSITE_LEADS_TURNSTILE_SITE_KEY:'0x4AAAAA-test-site-key',
+    WEBSITE_LEAD_INTAKE_ENABLED:'false'
+  };
+  const response=publicIntakeConfig(request,env);
+  assert.equal(response.status,200);
+  assert.equal(response.headers.get('access-control-allow-origin'),'https://comercialhmatiasps.com');
+  const config=await response.json();
+  assert.equal(config.ok,true);
+  assert.equal(config.enabled,true);
+  assert.equal(config.turnstileSiteKey,env.WEBSITE_LEADS_TURNSTILE_SITE_KEY);
+  assert.equal(Object.hasOwn(config,'secret'),false);
+  assert.equal(JSON.stringify(config).includes(env.WEBSITE_LEADS_TURNSTILE_SECRET),false);
+  assert.equal(publicIntakeConfig(new Request('https://worker.example/api/public-intake/config',{
+    headers:{origin:'https://attacker.example'}
+  }),env).status,403);
+  const incomplete=publicIntakeConfig(request,{...env,WEBSITE_LEADS_TURNSTILE_SECRET:''});
+  const disabled=await incomplete.json();
+  assert.equal(disabled.enabled,false);
+  assert.equal(Object.hasOwn(disabled,'turnstileSiteKey'),false);
+});
+
+test('shared Turnstile intake security rejects missing tokens and mismatched hostnames',async()=>{
+  const {verifyPublicTurnstile,publicIntakeOriginAllowed}=await import('../src/public-intake-security.js');
+  const request=new Request('https://api.test/api/sourcing-requests',{
+    method:'POST',headers:{origin:'https://comercialhmatiasps.com','content-type':'application/json'},body:'{}'
+  });
+  const env={WEBSITE_LEADS_TURNSTILE_SECRET:'synthetic-secret'};
+  assert.equal(publicIntakeOriginAllowed(request,{}),true);
+  assert.equal(await verifyPublicTurnstile(request,env,'',{fetchFn:async()=>{throw new Error('must not fetch')}}),false);
+  assert.equal(await verifyPublicTurnstile(request,env,'valid-token',{
+    fetchFn:async(url,init)=>{
+      assert.equal(url,'https://challenges.cloudflare.com/turnstile/v0/siteverify');
+      assert.match(String(init.body),/secret=synthetic-secret/);
+      return new Response(JSON.stringify({success:true,hostname:'attacker.example'}),{status:200});
+    }
+  }),false);
+  assert.equal(await verifyPublicTurnstile(request,env,'valid-token',{
+    fetchFn:async()=>new Response(JSON.stringify({success:true,hostname:'comercialhmatiasps.com'}),{status:200})
+  }),true);
+  const stageOrigin='https://pr-327.hmatias-pr316-preview.pages.dev';
+  const webOrigin='https://source-ao-web-staging.matias500-mhf.workers.dev';
+  const staging=new Request('https://api.test/api/sourcing-requests',{
+    method:'POST',headers:{origin:stageOrigin},body:'{}'
+  });
+  const stagingEnv={SOURCE_AO_ENV:'staging',PUBLIC_ORIGIN:stageOrigin,SOURCE_AO_STAGING_WEB_ORIGIN:webOrigin};
+  assert.equal(publicIntakeOriginAllowed(staging,stagingEnv),true);
+  const webStaging=new Request('https://api.test/api/sourcing-requests',{
+    method:'POST',headers:{origin:webOrigin},body:'{}'
+  });
+  assert.equal(publicIntakeOriginAllowed(webStaging,stagingEnv),true);
+});
+
 test('route has stricter creation rate limit than public searches',()=>{
   const p=rateLimitPolicy(submit(),'/api/website-leads');
   assert.equal(p.bucket,'website-lead-create');
@@ -130,6 +282,63 @@ test('preserves idempotent submissions and stores only ciphertext',async()=>{
   assert.equal(conflict.status,409);
 });
 
+
+
+test('sends a stored website lead notification through Resend and marks it accepted only after provider success',async()=>{
+  const key='test-only-website-lead-encryption-key';
+  const details={
+    name:'Cliente Teste',company:'Empresa Teste',phone:'+244900000000',
+    email:'teste@example.invalid',location:'Viana, Luanda',
+    details:'Pedido de avaliação técnica.',preferred:'',
+    attribution:{source:'',medium:'',campaign:'',landing_path:'/',referrer_host:''}
+  };
+  const row={
+    id:'wl_550e8400-e29b-41d4-a716-446655440000',
+    reference:'HM-20261212-AB12CD34',kind:'contact',service:'Construção civil',
+    encrypted_payload:await encryptPrivateText(JSON.stringify(details),key),alert_attempts:0
+  };
+  const state={alertState:'pending',attempts:0,acceptedAt:null};
+  const db={prepare(sql){
+    let args=[];
+    return {
+      bind(...values){args=values;return this;},
+      async all(){
+        if(sql.includes("FROM website_leads WHERE alert_state='pending'"))
+          return {results:state.alertState==='pending'?[row]:[]};
+        return {results:[]};
+      },
+      async run(){
+        if(sql.includes("SET alert_state='accepted'")){
+          state.alertState='accepted';state.acceptedAt=args[0];
+        }else if(sql.includes("SET alert_attempts=?")){
+          state.attempts=args[0];state.nextAttempt=args[1];
+        }
+        return {success:true,meta:{changes:1}};
+      }
+    };
+  }};
+  const env={
+    SOURCE_AO_DB:db,PII_ENCRYPTION_KEY:key,RESEND_API_KEY:'test-resend-key',
+    SOURCE_AO_ALERT_FROM:'website@comercialhmatiasps.com',
+    SOURCE_AO_ALERT_TO:'geral@comercialhmatiasps.com'
+  };
+  const sent=[];
+  const fetchFn=async(url,init)=>{
+    sent.push({url,init,body:JSON.parse(init.body)});
+    return new Response(JSON.stringify({id:'resend-test-message'}),{status:200});
+  };
+  const now=new Date('2026-12-12T10:00:00.000Z');
+  const result=await deliverWebsiteLeadAlerts(env,{limit:1,now,fetchFn});
+  assert.deepEqual(result,{configured:true,processed:1,accepted:1,failed:0});
+  assert.equal(sent.length,1);
+  assert.equal(sent[0].url,'https://api.resend.com/emails');
+  assert.deepEqual(sent[0].body.to,['geral@comercialhmatiasps.com']);
+  assert.match(sent[0].body.subject,/HM-20261212-AB12CD34/);
+  assert.match(sent[0].body.text,/Cliente Teste/);
+  assert.match(sent[0].body.text,/Pedido de avaliação técnica/);
+  assert.equal(state.alertState,'accepted');
+  assert.equal(state.acceptedAt,now.toISOString());
+});
 
 test('internal review shell exposes no private data or credentials',async()=>{
   const response=websiteLeadDesk();

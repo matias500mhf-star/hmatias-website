@@ -1,0 +1,67 @@
+---
+import { company } from "../data/site";
+import ContactForm from "./ContactForm.astro";
+
+interface Props { standalone?: boolean }
+const { standalone = false } = Astro.props;
+const isEnglish = Astro.url.pathname.startsWith("/en/");
+const supplyRequestUrl = isEnglish ? company.sourceAoRfqEnUrl : company.sourceAoRfqUrl;
+const sectionId = isEnglish ? "contact" : "contacto";
+const headingId = standalone ? "commercial-contact-page-heading" : "components-contactsection-section-1-heading";
+---
+
+<section class="contact section-pad" id={sectionId} aria-labelledby={headingId}>
+  <div class="section-kicker">{standalone ? (isEnglish ? "COMMERCIAL CONTACT" : "CONTACTO COMERCIAL") : (isEnglish ? "05 / CONTACT" : "05 / CONTACTO")}</div>
+  <div class="contact-grid">
+    <div class="contact-copy">
+      {standalone
+        ? <h1 id={headingId}>{isEnglish ? <>Contact<br /><em>HMATIAS.</em></> : <>Contacto<br /><em>comercial.</em></>}</h1>
+        : <h2 id={headingId}>{isEnglish ? <>Speak with<br /><em>our commercial team.</em></> : <>Fale com a<br /><em>equipa comercial.</em></>}</h2>}
+      <p>{isEnglish
+        ? "Describe the work, service or supply required, the project location and the target date. For materials, include the manufacturer reference, technical specification, quantity and unit."
+        : "Descreva a obra, o serviço ou o fornecimento pretendido, a localização e o prazo. Para materiais, indique a referência do fabricante, a especificação técnica, a quantidade e a unidade."}</p>
+      <div class="contact-details">
+        <a href={company.telephoneUri}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7" /></svg>
+          <span>{company.phone}</span>
+        </a>
+        <a href={"mailto:" + company.commercialEmail}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" /><path d="m3 7 9 6 9-6" /></svg>
+          <span>{company.commercialEmail}</span>
+        </a>
+        <a href={company.whatsappUri} target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.6A8.5 8.5 0 1 1 20.5 11.5Z" /><path d="M8.5 8.5c.4 2.4 2.2 4.2 4.7 4.9" /></svg>
+          <span>{isEnglish ? "Commercial WhatsApp" : "WhatsApp comercial"}</span>
+        </a>
+        <a href={"mailto:" + company.institutionalEmail}>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9" /><path d="M12 11v5M12 8h.01" /></svg>
+          <span>{company.institutionalEmail} · {isEnglish ? "Institutional information" : "Informação institucional"}</span>
+        </a>
+        <span class="contact-address">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" /><circle cx="12" cy="10" r="2.5" /></svg>
+          <span>{company.address}</span>
+        </span>
+      </div>
+    </div>
+    <div class="contact-form-column">
+      <ContactForm />
+      <div class="contact-rfq-note">
+        <span>{isEnglish ? "TECHNICAL SUPPLY REQUEST" : "PEDIDO TÉCNICO DE FORNECIMENTO"}</span>
+        <p>{isEnglish ? "Need to quote several items with quantities, units and specifications?" : "Precisa de cotar vários artigos com quantidades, unidades e especificações?"}</p>
+        <a href={supplyRequestUrl}>{isEnglish ? "Open SOURCE AO Smart RFQ" : "Abrir o Smart RFQ do SOURCE AO"} ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.contact-grid{margin-left:0;grid-template-columns:minmax(230px,.72fr) minmax(340px,1.28fr);align-items:start;gap:clamp(30px,5vw,70px)}
+.contact h1{margin:20px 0 25px;font-size:clamp(38px,4.6vw,63px);line-height:1.07;font-weight:520;letter-spacing:-.06em}
+.contact h1 em{color:var(--hm-blue-accessible);font-family:var(--hm-serif);font-weight:400;letter-spacing:-.055em}
+.contact-form-column{min-width:0}
+.contact-rfq-note{margin-top:18px;padding:17px 19px;border-left:2px solid var(--hm-blue);background:var(--hm-light)}
+.contact-rfq-note>span{color:var(--hm-blue-accessible);font-size:8px;font-weight:750;letter-spacing:.14em}
+.contact-rfq-note p{margin:7px 0;color:var(--hm-muted);font-size:10px;line-height:1.6}
+.contact-rfq-note a{font-size:10px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:900px){.contact-grid{grid-template-columns:1fr;gap:34px}}
+</style>

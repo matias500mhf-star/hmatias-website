@@ -3,7 +3,35 @@
  */
 (()=>{
   'use strict';
-  const base='https://source-ao-api.matias500-mhf.workers.dev';
+  const hostname=location.hostname.toLowerCase();
+  const officialHosts=['comercialhmatiasps.com','www.comercialhmatiasps.com'];
+  const isOfficial=officialHosts.includes(hostname)&&!document.body?.classList.contains('site-preview');
+  const runtime=window.HMATIAS_WEBSITE_LEADS_RUNTIME||{};
+  const stagingPreviewHosts=new Set([
+    'hmatias-pr327-validation.onrender.com',
+    'pr-327.hmatias-pr316-preview.pages.dev'
+  ]);
+  let stagingBase='';
+  try{
+    const candidate=new URL(String(runtime.apiBase||''));
+    const candidateHost=candidate.hostname.toLowerCase();
+    const approvedPreviewApi =
+      candidateHost === 'source-ao-api-staging.matias500-mhf.workers.dev' &&
+      !candidate.port && candidate.pathname === '/' && !candidate.search && !candidate.hash &&
+      !candidate.username && !candidate.password;
+    if(runtime.environment==='staging'&&
+       location.protocol==='https:'&&
+       stagingPreviewHosts.has(hostname)&&
+       document.body?.classList.contains('site-preview')&&
+       candidate.protocol==='https:'&&
+       approvedPreviewApi){
+      stagingBase=candidate.origin;
+    }
+  }catch{}
+  // Preview intake is limited to the dedicated PR preview host and approved HTTPS API.
+  // Institutional production traffic continues to use the production Worker.
+  if(location.protocol!=='https:'||(!isOfficial&&!stagingBase))return;
+  const base=stagingBase||'https://source-ao-api.matias500-mhf.workers.dev';
   const endpoint=base+'/api/website-leads';
   const en=(document.documentElement.lang||'').toLowerCase().startsWith('en');
   if(document.documentElement.dataset.hmatiasLeadsEndpoint)return; // legacy integration is separately gated
@@ -16,8 +44,7 @@
       email:'email',service:'service_type',details:'notes',location:'location',
       date:'preferred_date',channel:'meeting_mode',window:'time_window'},
     {id:'cleanQuoteForm',kind:'clean',name:'name',phone:'phone',location:'location'},
-    {id:'smartRfqForm',kind:'rfq',name:'requester_name',company:'company',
-      phone:'phone',email:'email',service:'service',location:'location'}
+    {id:'supplyRequestForm',kind:'supply',name:'client_name',phone:'phone',email:'email',location:'location'},
   ];
   const text=(pt,english)=>en?english:pt;
   // Campaign information is read only when the visitor submits a lead form.
@@ -39,9 +66,52 @@
     return {source:code('utm_source',60),medium:code('utm_medium',60),
       campaign:code('utm_campaign',80),landing_path,referrer_host};
   }
-  function detail(form,config,fd){
+  function detail(config,fd){
     const get=key=>String(fd.get(key)||'').trim();
     const baseDetails=get(config.details);
+    if(config.kind==='contact'&&get('supply_item')){
+      const alternative=get('supply_alternative');
+      const alternativeLabel=alternative==='yes'?text('Sim','Yes'):
+        alternative==='no'?text('Não — exige referência exacta','No — exact reference required'):
+        alternative==='approval'?text('Sujeito a aprovação técnica','Subject to technical approval'):'';
+      const unitLabels={
+        unit:text('unidade','unit'),set:text('conjunto','set'),box:text('caixa','box'),
+        metre:text('metro','metre'),m2:'m²',kg:'kg',tonne:text('tonelada','tonne'),
+        litre:text('litro','litre'),roll:text('rolo','roll'),pack:text('embalagem','pack'),
+        other:text('outra','other')
+      };
+      const supplyUnit=unitLabels[get('supply_unit')]||get('supply_unit');
+      return [
+        baseDetails,
+        text('DADOS DO FORNECIMENTO','SUPPLY DETAILS'),
+        text('Produto / material / equipamento: ','Product / material / equipment: ')+get('supply_item'),
+        get('supply_reference')&&text('Fabricante / referência: ','Manufacturer / reference: ')+get('supply_reference'),
+        get('supply_quantity')&&text('Quantidade: ','Quantity: ')+[get('supply_quantity'),supplyUnit].filter(Boolean).join(' '),
+        get('supply_target_date')&&text('Prazo pretendido para entrega: ','Required delivery date: ')+get('supply_target_date'),
+        alternativeLabel&&text('Alternativa equivalente: ','Equivalent alternative: ')+alternativeLabel,
+        get('supply_specification')&&text('Especificações técnicas / norma: ','Technical specifications / standard: ')+get('supply_specification')
+      ].filter(Boolean).join('\n').slice(0,2400);
+    }
+    if(config.kind==='supply'){
+      const keys=Array.from(fd.keys());
+      const indices=[...new Set(keys.map(key=>key.match(/^item_(\d+)$/)?.[1]).filter(Boolean))].slice(0,10);
+      const items=indices.map(index=>({
+        item:get('item_'+index).slice(0,180),
+        spec:get('spec_'+index).slice(0,220),
+        qty:get('qty_'+index).slice(0,80)
+      })).filter(item=>item.item&&item.qty);
+      const lines=[
+        text('PEDIDO DE FORNECIMENTO / SOURCING','SUPPLY / SOURCING REQUEST'),
+        get('target_date')&&text('Prazo pretendido: ','Target date: ')+get('target_date').slice(0,100),
+        ...items.map((item,index)=>[
+          (index+1)+'. '+item.item,
+          (item.spec?text('Referência / especificação: ','Reference / specification: ')+item.spec:''),
+          text('Quantidade / unidade: ','Quantity / unit: ')+item.qty
+        ].filter(Boolean).join('\n')),
+        get('notes')&&text('Logística / observações: ','Logistics / notes: ')+get('notes').slice(0,1200)
+      ].filter(Boolean);
+      return lines.join('\n\n').slice(0,2400);
+    }
     if(config.kind==='clean'){
       let items=[];
       try{
@@ -56,10 +126,6 @@
         'Produtos: '+(items.length?items.join('; '):get('product')+' · Qtd: '+get('quantity')),
         'Local: '+get('location'),'Observações: '+get('note')
       ].join('\n').slice(0,2400);
-    }
-    if(config.kind==='rfq'){
-      const preview=document.getElementById('rfqSummary');
-      return (preview?.textContent||'').trim().slice(0,2400);
     }
     if(config.kind!=='appointment')return baseDetails;
     return [
@@ -97,29 +163,15 @@
     });
     return turnstilePromise;
   }
-  function setup(form,config,siteKey,turnstile){
+  function setup(form,config,{turnstileRequired=true,siteKey='',turnstile=null}={}){
     if(form.dataset.hmatiasWebsiteIntake)return;
     // A late capability response must preserve a manual request already prepared.
     if(form.querySelector('[data-hmatias-send-actions],[data-hmatias-clean-handoff]'))return;
     form.dataset.hmatiasWebsiteIntake='true';
-    const isRfq=config.kind==='rfq';
     let submit=form.querySelector('button[type="submit"]');
     if(!submit)return;
-    if(isRfq){
-      const previewPanel=document.querySelector('.rfq-preview');
-      if(!previewPanel)return;
-      const register=document.createElement('button');
-      register.type='button';
-      register.className='btn btn-primary';
-      register.dataset.hmatiasRfqRegister='true';
-      register.textContent=text('Registar RFQ na HMATIAS','Register RFQ with HMATIAS');
-      register.style.cssText='display:block;margin:18px 0 12px;width:100%';
-      previewPanel.appendChild(register);
-      submit=register;
-    }else{
-      submit.textContent=text('Registar pedido na HMATIAS','Register request with HMATIAS');
-    }
-    const parent=isRfq?submit:submit.closest('.form-actions,.booking-actions')||submit.parentElement;
+    submit.textContent=text('Registar pedido na HMATIAS','Register request with HMATIAS');
+    const parent=submit.closest('.form-actions,.booking-actions')||submit.parentElement;
     const existingConsent=form.querySelector('input[name="privacy_consent"]');
     let input=existingConsent;
     if(!input){
@@ -148,36 +200,30 @@
     parent.insertAdjacentElement('beforebegin',consent);
     }
     const status=notice(form);
-    if(isRfq)submit.insertAdjacentElement('afterend',status);
-    const verification=document.createElement('div');
-    verification.className='hmatias-turnstile';
-    verification.style.gridColumn='1 / -1';
-    verification.style.margin='10px 0';
-    parent.insertAdjacentElement('beforebegin',verification);
     let challengeToken='';
-    const widget=turnstile.render(verification,{
-      sitekey:siteKey,
-      callback:value=>{challengeToken=value;},
-      'expired-callback':()=>{challengeToken='';},
-      'error-callback':()=>{challengeToken='';}
-    });
+    let widget=null;
+    if(turnstileRequired){
+      const verification=document.createElement('div');
+      verification.className='hmatias-turnstile';
+      verification.style.gridColumn='1 / -1';
+      verification.style.margin='10px 0';
+      parent.insertAdjacentElement('beforebegin',verification);
+      widget=turnstile.render(verification,{
+        sitekey:siteKey,
+        callback:value=>{challengeToken=value;},
+        'expired-callback':()=>{challengeToken='';},
+        'error-callback':()=>{challengeToken='';}
+      });
+    }
     let nonce=crypto.randomUUID();
     const submitRequest=async event=>{
       event.preventDefault();
-      if(!isRfq)event.stopImmediatePropagation();
+      event.stopImmediatePropagation();
       if(!form.reportValidity()||!input.checked){
         status.textContent=text('Preencha os campos obrigatórios e aceite a política de privacidade.','Complete the required fields and accept the privacy policy.');
         return;
       }
-      if(isRfq){
-        const preview=document.getElementById('rfqSummary');
-        if(!preview||!preview.textContent.trim()||
-           preview.textContent.trim()===(preview.dataset.placeholder||'').trim()){
-          status.textContent=text('Gere primeiro o briefing RFQ para revisão.','Generate and review the RFQ brief first.');
-          return;
-        }
-      }
-      if(!challengeToken){
+      if(turnstileRequired&&!challengeToken){
         status.textContent=text('Conclua a verificação de segurança antes de enviar.','Complete the security check before submitting.');
         return;
       }
@@ -187,11 +233,10 @@
         kind:config.kind,nonce,consent:input.checked,website:'',turnstileToken:challengeToken,
         attribution:campaignAttribution(),
         name:get(config.name),company:get(config.company),phone:get(config.phone),
-        email:get(config.email),service:config.kind==='clean'?'HMATIAS Clean':
-          (config.kind==='rfq'?({construction:'Construção e Remodelação',facilities:'Facilities e Manutenção',supply:'Supply e Procurement'}[get(config.service)]||'Smart RFQ')
-            :get(config.service)||text('Contacto comercial','Business enquiry')),
+        email:get(config.email),service:config.kind==='clean'?'HMATIAS Clean':config.kind==='supply'?'HMATIAS Supply':
+          get(config.service)||text('Contacto comercial','Business enquiry'),
         location:get(config.location),
-        details:detail(form,config,fd)
+        details:detail(config,fd)
       };
       if(config.kind==='appointment')payload.preferred_date=get(config.date);
       submit.disabled=true;
@@ -216,7 +261,7 @@
         nonce=crypto.randomUUID();
         // Consent-gated GA4 tracking receives no contact details or lead references.
         const leadTypes={contact:'general_quote',business:'business_services_request',
-          appointment:'appointment_request',clean:'clean_quote_request',rfq:'smart_rfq_request'};
+          appointment:'appointment_request',clean:'clean_quote_request',supply:'supply_quote_request'};
         window.hmatiasAnalytics?.confirmLead?.(leadTypes[config.kind]||'general_quote','website');
       }catch{
         status.textContent=text(
@@ -225,7 +270,7 @@
         );
         const fd=new FormData(form),get=key=>key?String(fd.get(key)||'').trim():'';
         const body=['HMATIAS · '+config.kind,get(config.name),
-          get(config.service),get(config.location),detail(form,config,fd),
+          get(config.service),get(config.location),detail(config,fd),
           'Telefone: '+get(config.phone),'Email: '+get(config.email)].filter(Boolean).join('\n');
         let fallback=status.parentElement.querySelector('[data-website-lead-fallback]');
         if(!fallback){
@@ -245,31 +290,43 @@
         fallback.querySelector('[data-channel="mail"]').href='mailto:geral@comercialhmatiasps.com?subject='+encodeURIComponent('Pedido HMATIAS')+'&body='+encodeURIComponent(body.slice(0,3400));
       }finally{
         challengeToken='';
-        try{turnstile.reset(widget);}catch{}
+        if(turnstileRequired)try{turnstile.reset(widget);}catch{}
         submit.disabled=false;
       }
     };
-    if(isRfq)submit.addEventListener('click',submitRequest);
-    else form.addEventListener('submit',submitRequest,true);
-    if(isRfq)form.addEventListener('input',()=>{
-      const status=submit.parentElement.querySelector('[data-hmatias-website-lead-status]');
-      if(status)status.textContent='';
-    });
+    form.addEventListener('submit',submitRequest,true);
   }
   async function boot(){
     const available=configs.map(x=>({config:x,form:document.getElementById(x.id)}))
       .filter(x=>Boolean(x.form));
     if(!available.length)return;
     try{
+      const allowedPreviewEnvironments=['staging','dev','development'];
+      const healthResponse=await fetch(base+'/ready',{
+        headers:{accept:'application/json'},cache:'no-store',signal:AbortSignal.timeout(6500)
+      });
+      const health=await healthResponse.json().catch(()=>null);
+      const healthEnvironment=String(health?.environment||'').toLowerCase();
+      const environmentMismatch=healthEnvironment&&(
+        stagingBase
+          ? !allowedPreviewEnvironments.includes(healthEnvironment)
+          : healthEnvironment!=='production'
+      );
+      if(!healthResponse.ok||health?.ready!==true||environmentMismatch)return;
       const response=await fetch(endpoint+'/config',{headers:{accept:'application/json'},cache:'no-store',signal:AbortSignal.timeout(6500)});
       if(!response.ok)return;
       const data=await response.json();
-      if(data?.enabled!==true||
-        typeof data.turnstileSiteKey!=='string'||
-        !/^[0-9A-Za-z_-]{8,180}$/.test(data.turnstileSiteKey))return;
-      let verifier;
-      try{verifier=await turnstileApi();}catch{return;}
-      for(const item of available)setup(item.form,item.config,data.turnstileSiteKey,verifier);
+      if(data?.enabled!==true)return;
+      const turnstileRequired=data.turnstileRequired!==false;
+      const siteKey=typeof data.turnstileSiteKey==='string'?data.turnstileSiteKey:'';
+      let verifier=null;
+      if(turnstileRequired){
+        if(!/^[0-9A-Za-z_-]{8,180}$/.test(siteKey))return;
+        try{verifier=await turnstileApi();}catch{return;}
+      }
+      for(const item of available)setup(item.form,item.config,{
+        turnstileRequired,siteKey,turnstile:verifier
+      });
     }catch{
       // The original WhatsApp/email flows are unaffected when the API is unavailable.
     }
