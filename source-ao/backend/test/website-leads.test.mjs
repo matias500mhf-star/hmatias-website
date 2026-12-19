@@ -109,7 +109,7 @@ test('isolated PR preview and staging web Worker origins are accepted only by th
     new Request('https://source-ao-api-staging.matias500-mhf.workers.dev/api/website-leads',{
       method:'POST',headers:{origin:stageOrigin,'content-type':'application/json'},body:JSON.stringify(body)
     }),
-    {WEBSITE_LEADS_TURNSTILE_SECRET:'staging-secret'},
+    {...stageEnv,WEBSITE_LEADS_TURNSTILE_SECRET:'staging-secret'},
     {turnstileToken:'valid-stage-token'},
     {fetchFn:async()=>new Response(JSON.stringify({success:true,hostname:'pr-327.hmatias-pr316-preview.pages.dev'}),{status:200})}
   );
