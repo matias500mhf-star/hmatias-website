@@ -1156,6 +1156,24 @@ for (const pagePath of generatedPages) {
   assert.match(pageHtml, /<meta property="og:title" content="[^"]+"/, "Every generated page must have an Open Graph title: " + relativePagePath);
   assert.match(pageHtml, /<meta property="og:description" content="[^"]+"/, "Every generated page must have an Open Graph description: " + relativePagePath);
   assert.match(pageHtml, /<meta name="twitter:card" content="summary_large_image"/, "Every generated page must have a Twitter card: " + relativePagePath);
+  // The digital business card is an intentional standalone, share-first corporate route.
+  // Validate its specific contact and QR features instead of imposing the full site shell.
+  if (relativePagePath === "cartao-digital/index.html") {
+    assert.match(pageHtml, /<html lang="pt-AO"/, "Digital business card must default to Portuguese (Angola)");
+    assert.match(pageHtml, /id="save-contact"/, "Digital business card must provide a save-contact action");
+    assert.match(pageHtml, /id="share-card"/, "Digital business card must provide a share action");
+    assert.match(pageHtml, /data-lang="en"/, "Digital business card must provide an English language option");
+    assert.match(pageHtml, /href="https:\/\/wa\.me\/244948806673"/, "Digital business card must provide the approved WhatsApp contact");
+    assert.match(pageHtml, /href="mailto:geral@comercialhmatiasps\.com"/, "Digital business card must provide the commercial email");
+    assert.match(pageHtml, /hmatias-card-qr\.svg/, "Digital business card must include its QR asset");
+    assert.match(pageHtml, /Viana/, "Digital business card must identify the operational base");
+    assert.match(pageHtml, /Talatona/, "Digital business card must identify the meeting address");
+    const digitalCardQrPath = join(outDir, "hmatias-card-qr.svg");
+    assert.ok(existsSync(digitalCardQrPath), "Digital business card QR asset must be emitted to the public build");
+    assert.match(readFileSync(digitalCardQrPath, "utf8"), /<svg[\s\S]*<path[\s\S]*<\/svg>/, "Digital business card QR asset must be a valid SVG");
+    continue;
+  }
+
   // SOURCE AO standalone product routes use dedicated footers, not the corporate footer.
   const isSourceAoLanding = relativePagePath === "source-ao/index.html" || relativePagePath === "en/source-ao/index.html";
   const isSourceAoPartner = relativePagePath === "source-ao/parceiros/index.html" || relativePagePath === "en/source-ao/partners/index.html";
