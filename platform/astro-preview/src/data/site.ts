@@ -129,8 +129,8 @@ export function resolveSourceAoRuntime(
   if (
     parsed.protocol !== "https:" ||
     hasUnsafeUrlParts ||
-    isDevelopmentApi ||
-    (!productionBuild && !isStagingApi) ||
+    (productionBuild && !isStagingApi) ||
+    (!productionBuild && !isStagingApi && !isApprovedDevelopmentApi) ||
     (productionBuild && isStagingApi)
   ) {
     if (productionBuild) {
