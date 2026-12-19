@@ -60,6 +60,7 @@ jobs:
       ASTRO_PREVIEW_SITE_URL: https://pr-327.hmatias-pr316-preview.pages.dev
       PUBLIC_INDEXING_ENABLED: "false"
       PUBLIC_ANALYTICS_ENABLED: "false"
+      # Only the dedicated SOURCE AO staging Worker is valid for this isolated preview.
       PUBLIC_SOURCE_AO_API_BASE: ${{ vars.SOURCE_AO_STAGING_API_BASE || secrets.SOURCE_AO_STAGING_API_BASE || 'https://source-ao-api-staging.matias500-mhf.workers.dev' }}
     defaults:
       run:
