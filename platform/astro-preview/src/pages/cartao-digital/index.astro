@@ -291,7 +291,8 @@ const cardUrl = "https://comercialhmatiasps.com/cartao-digital/";
         setFeedback("Copie o endereço desta página para partilhar.", "Copy this page address to share.");
       }
     } catch (error) {
-      if (error?.name !== "AbortError") setFeedback("Não foi possível partilhar automaticamente. Copie o endereço desta página.", "Automatic sharing is unavailable. Copy this page address.");
+      if (error instanceof DOMException && error.name === "AbortError") return;
+      setFeedback("Não foi possível partilhar automaticamente. Copie o endereço desta página.", "Automatic sharing is unavailable. Copy this page address.");
     }
   });
 </script>
