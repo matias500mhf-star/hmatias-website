@@ -111,20 +111,18 @@ if (candidateOperationsApi) {
   const productionApi =
     apiHostname === "source-ao-api.matias500-mhf.workers.dev";
   const stagingApi =
-    /^source-ao-api-staging\.[a-z0-9-]+\.workers\.dev$/.test(apiHostname);
-  const developmentApi =
-    apiHostname === "ais-dev-klp6jziehsza4z3z7zv267-909690239559.europe-west2.run.app";
+    apiHostname === "source-ao-api-staging.matias500-mhf.workers.dev";
   const safeApiOrigin =
     !parsedApi.username && !parsedApi.password && !parsedApi.port &&
     parsedApi.pathname === "/" && !parsedApi.search && !parsedApi.hash;
   const environmentMatches = officialProductionBuild
     ? productionApi
-    : stagingApi || developmentApi;
+    : stagingApi;
   if (parsedApi.protocol !== "https:" || !safeApiOrigin || !environmentMatches) {
     if (officialProductionBuild) {
       throw new Error("Official SOURCE AO operations must use a HTTPS production API and must never target staging or development.");
     }
-    throw new Error("Preview SOURCE AO operations must use the isolated staging Worker or the explicitly approved development API.");
+    throw new Error("Preview SOURCE AO operations must use the dedicated isolated staging Worker.");
   }
   operationsApiBase = parsedApi.origin;
   operationsEnvironment = officialProductionBuild ? "production" : "staging";
