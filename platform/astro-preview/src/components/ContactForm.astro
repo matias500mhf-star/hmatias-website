@@ -4,10 +4,7 @@ import { company, resolveSourceAoRuntime } from "../data/site";
 const isEnglish = Astro.url.pathname.startsWith("/en/");
 const configuredSourceAoApiBase = String(import.meta.env.PUBLIC_SOURCE_AO_API_BASE ?? "");
 const sourceAoRuntime = resolveSourceAoRuntime(
-  configuredSourceAoApiBase ||
-    (import.meta.env.PUBLIC_INDEXING_ENABLED === "true"
-      ? ""
-      : "https://ais-dev-klp6jziehsza4z3z7zv267-909690239559.europe-west2.run.app"),
+  configuredSourceAoApiBase,
   Astro.site?.hostname,
 );
 const isPreview = !(
