@@ -7,10 +7,7 @@ const sourceAoRuntime = resolveSourceAoRuntime(
   configuredSourceAoApiBase,
   Astro.site?.hostname,
 );
-const isPreview = !(
-  sourceAoRuntime.environment === "staging" &&
-  Boolean(sourceAoRuntime.apiBase)
-);
+const isPreview = sourceAoRuntime.environment === "preview" || !sourceAoRuntime.apiBase;
 const privacyHref = isEnglish ? "/en/privacy/" : "/privacidade/";
 ---
 
