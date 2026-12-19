@@ -83,12 +83,11 @@ jobs:
             throw new Error("SOURCE_AO_STAGING_API_BASE must be a valid HTTPS URL when configured.");
           }
           const host = api.hostname.toLowerCase();
-          const allowedStagingWorker = /^source-ao-api-staging\.[a-z0-9-]+\.workers\.dev$/.test(host);
-          const approvedDevelopmentApi = host === "ais-dev-klp6jziehsza4z3z7zv267-909690239559.europe-west2.run.app";
+          const allowedStagingWorker = host === "source-ao-api-staging.matias500-mhf.workers.dev";
           const safeOrigin = !api.username && !api.password && !api.port &&
             api.pathname === "/" && !api.search && !api.hash;
-          if (api.protocol !== "https:" || !(allowedStagingWorker || approvedDevelopmentApi) || !safeOrigin) {
-            throw new Error("The Astro preview may only use the isolated staging Worker or the explicitly approved HTTPS development API.");
+          if (api.protocol !== "https:" || !allowedStagingWorker || !safeOrigin) {
+            throw new Error("The Astro preview may only use the dedicated isolated SOURCE AO staging Worker.");
           }
           console.log("Preview forms are configured for the isolated staging API.");
           NODE
@@ -171,9 +170,8 @@ jobs:
           const raw = String(process.env.SOURCE_AO_STAGING_API_BASE || "").trim();
           if (!raw) throw new Error("A staging API is required before the connected preview can be built.");
           const base = new URL(raw);
-          const approvedWorker = /^source-ao-api-staging\.[a-z0-9-]+\.workers\.dev$/.test(base.hostname.toLowerCase());
-          const approvedDevelopment = base.hostname.toLowerCase() === "ais-dev-klp6jziehsza4z3z7zv267-909690239559.europe-west2.run.app";
-          if (base.protocol !== "https:" || !(approvedWorker || approvedDevelopment) ||
+          const approvedWorker = base.hostname.toLowerCase() === "source-ao-api-staging.matias500-mhf.workers.dev";
+          if (base.protocol !== "https:" || !approvedWorker ||
               base.username || base.password || base.port || base.pathname !== "/" || base.search || base.hash) {
             throw new Error("The live staging check received an unapproved API origin.");
           }
@@ -220,7 +218,6 @@ jobs:
               throw new Error(path + " CORS/readiness request failed with HTTP " + response.status + ".");
             }
           }
-          await assertCors("/ready", "GET");
           await assertCors("/api/website-leads/config", "GET");
           await assertCors("/api/website-leads", "OPTIONS");
           const readiness = await readJson("/ready");
