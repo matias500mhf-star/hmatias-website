@@ -7,7 +7,10 @@
   const officialHosts=['comercialhmatiasps.com','www.comercialhmatiasps.com'];
   const isOfficial=officialHosts.includes(hostname)&&!document.body?.classList.contains('site-preview');
   const runtime=window.HMATIAS_WEBSITE_LEADS_RUNTIME||{};
-  const stagingPreviewHost='hmatias-pr327-validation.onrender.com';
+  const stagingPreviewHosts=new Set([
+    'hmatias-pr327-validation.onrender.com',
+    'pr-327.hmatias-pr316-preview.pages.dev'
+  ]);
   let stagingBase='';
   try{
     const candidate=new URL(String(runtime.apiBase||''));
@@ -19,7 +22,7 @@
       !candidate.username && !candidate.password;
     if(runtime.environment==='staging'&&
        location.protocol==='https:'&&
-       hostname===stagingPreviewHost&&
+       stagingPreviewHosts.has(hostname)&&
        document.body?.classList.contains('site-preview')&&
        candidate.protocol==='https:'&&
        approvedPreviewApi){
