@@ -6,7 +6,10 @@ const sourceAoRuntime = resolveSourceAoRuntime(
   String(import.meta.env.PUBLIC_SOURCE_AO_API_BASE ?? ""),
   Astro.site?.hostname,
 );
-const isPreview = sourceAoRuntime.environment === "preview";
+const isPreview = !(
+  sourceAoRuntime.environment === "staging" &&
+  Boolean(sourceAoRuntime.apiBase)
+);
 const privacyHref = isEnglish ? "/en/privacy/" : "/privacidade/";
 ---
 
