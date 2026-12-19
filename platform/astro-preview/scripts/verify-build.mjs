@@ -10,6 +10,26 @@ const indexPath = join(outDir, "index.html");
 assert.ok(existsSync(indexPath), "Astro build must generate dist/index.html");
 
 const html = readFileSync(indexPath, "utf8");
+const configuredLeadApiBase = String(process.env.PUBLIC_SOURCE_AO_API_BASE ?? "").trim();
+const expectedContactPreviewAttribute = configuredLeadApiBase
+  ? 'data-preview="false"'
+  : 'data-preview="true"';
+for (const route of [
+  "index.html",
+  "contacto/index.html",
+  "en/index.html",
+  "en/contact/index.html",
+]) {
+  const pagePath = join(outDir, route);
+  assert.ok(existsSync(pagePath), "Commercial contact page must exist: " + route);
+  const page = readFileSync(pagePath, "utf8");
+  assert.ok(page.includes("data-hm-contact-panel"), "Contact form must render on " + route);
+  assert.ok(
+    page.includes(expectedContactPreviewAttribute),
+    "Contact form must reflect whether a validated API is configured on " + route,
+  );
+}
+
 
 const epiCataloguePath = join(outDir, "catalogos", "ady-ferraz-catalogo-epi.pdf");
 assert.ok(existsSync(epiCataloguePath), "Approved EPI catalogue PDF must be copied into the public static output");
