@@ -108,21 +108,23 @@ if (candidateOperationsApi) {
     throw new Error("SOURCE AO private operations require PUBLIC_SOURCE_AO_API_BASE to be a valid HTTPS URL.");
   }
   const apiHostname = parsedApi.hostname.toLowerCase();
+  const productionApi =
+    apiHostname === "source-ao-api.matias500-mhf.workers.dev";
   const stagingApi =
     /^source-ao-api-staging\.[a-z0-9-]+\.workers\.dev$/.test(apiHostname);
   const developmentApi =
-    /^ais-dev-[a-z0-9-]+(?:\.[a-z0-9-]+)*\.run\.app$/.test(apiHostname);
+    apiHostname === "ais-dev-klp6jziehsza4z3z7zv267-909690239559.europe-west2.run.app";
   const safeApiOrigin =
     !parsedApi.username && !parsedApi.password && !parsedApi.port &&
     parsedApi.pathname === "/" && !parsedApi.search && !parsedApi.hash;
   const environmentMatches = officialProductionBuild
-    ? !stagingApi && !developmentApi
-    : stagingApi;
+    ? productionApi
+    : stagingApi || developmentApi;
   if (parsedApi.protocol !== "https:" || !safeApiOrigin || !environmentMatches) {
     if (officialProductionBuild) {
       throw new Error("Official SOURCE AO operations must use a HTTPS production API and must never target staging or development.");
     }
-    throw new Error("Preview SOURCE AO operations must use the isolated HTTPS source-ao-api-staging Cloudflare Worker.");
+    throw new Error("Preview SOURCE AO operations must use the isolated staging Worker or the explicitly approved development API.");
   }
   operationsApiBase = parsedApi.origin;
   operationsEnvironment = officialProductionBuild ? "production" : "staging";
