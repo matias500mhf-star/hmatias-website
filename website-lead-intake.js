@@ -16,8 +16,7 @@
     const candidate=new URL(String(runtime.apiBase||''));
     const candidateHost=candidate.hostname.toLowerCase();
     const approvedPreviewApi =
-      (/^source-ao-api-staging\.[a-z0-9-]+\.workers\.dev$/.test(candidateHost) ||
-       candidateHost === 'ais-dev-klp6jziehsza4z3z7zv267-909690239559.europe-west2.run.app') &&
+      candidateHost === 'source-ao-api-staging.matias500-mhf.workers.dev' &&
       !candidate.port && candidate.pathname === '/' && !candidate.search && !candidate.hash &&
       !candidate.username && !candidate.password;
     if(runtime.environment==='staging'&&
