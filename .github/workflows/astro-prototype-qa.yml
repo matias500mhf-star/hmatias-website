@@ -192,6 +192,37 @@ jobs:
             try { return JSON.parse(body); }
             catch { throw new Error(path + " returned invalid JSON. No lead was submitted."); }
           }
+          const previewOrigin = "https://pr-327.hmatias-pr316-preview.pages.dev";
+          async function assertCors(path, method) {
+            const options = method === "OPTIONS";
+            const response = await fetch(new URL(path, base), {
+              method: options ? "OPTIONS" : "GET",
+              headers: options
+                ? {
+                    origin: previewOrigin,
+                    "access-control-request-method": "POST",
+                    "access-control-request-headers": "content-type"
+                  }
+                : { accept: "application/json", origin: previewOrigin },
+              cache: "no-store",
+              signal: AbortSignal.timeout(12000)
+            });
+            if (response.headers.get("access-control-allow-origin") !== previewOrigin) {
+              throw new Error(path + " must allow the exact Astro PR preview origin; no lead was submitted.");
+            }
+            if (options) {
+              const methods = (response.headers.get("access-control-allow-methods") || "").toUpperCase();
+              const headers = (response.headers.get("access-control-allow-headers") || "").toLowerCase();
+              if (!response.ok || !methods.split(/[,\s]+/).includes("POST") || !headers.includes("content-type")) {
+                throw new Error("The staging API CORS preflight does not allow JSON POST from the Astro preview.");
+              }
+            } else if (!response.ok) {
+              throw new Error(path + " CORS/readiness request failed with HTTP " + response.status + ".");
+            }
+          }
+          await assertCors("/ready", "GET");
+          await assertCors("/api/website-leads/config", "GET");
+          await assertCors("/api/website-leads", "OPTIONS");
           const readiness = await readJson("/ready");
           const environment = String(readiness?.environment || "").toLowerCase();
           if (readiness?.ready !== true || !["staging", "dev", "development"].includes(environment)) {
