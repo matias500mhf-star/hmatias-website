@@ -60,7 +60,7 @@ jobs:
       ASTRO_PREVIEW_SITE_URL: https://pr-327.hmatias-pr316-preview.pages.dev
       PUBLIC_INDEXING_ENABLED: "false"
       PUBLIC_ANALYTICS_ENABLED: "false"
-      PUBLIC_SOURCE_AO_API_BASE: ${{ vars.SOURCE_AO_STAGING_API_BASE || secrets.SOURCE_AO_STAGING_API_BASE || 'https://ais-dev-klp6jziehsza4z3z7zv267-909690239559.europe-west2.run.app' }}
+      PUBLIC_SOURCE_AO_API_BASE: ${{ vars.SOURCE_AO_STAGING_API_BASE || secrets.SOURCE_AO_STAGING_API_BASE || 'https://source-ao-api-staging.matias500-mhf.workers.dev' }}
     defaults:
       run:
         working-directory: platform/astro-preview
