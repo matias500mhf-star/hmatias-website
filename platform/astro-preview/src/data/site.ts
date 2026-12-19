@@ -118,10 +118,15 @@ export function resolveSourceAoRuntime(
   }
 
   const apiHostname = parsed.hostname.toLowerCase();
+  const isProductionApi =
+    apiHostname === "source-ao-api.matias500-mhf.workers.dev";
   const isStagingApi =
     /^source-ao-api-staging\.[a-z0-9-]+\.workers\.dev$/.test(apiHostname);
   const isApprovedDevelopmentApi =
     apiHostname === "ais-dev-klp6jziehsza4z3z7zv267-909690239559.europe-west2.run.app";
+  const allowedEnvironmentApi = productionBuild
+    ? isProductionApi
+    : isStagingApi || isApprovedDevelopmentApi;
   const hasUnsafeUrlParts =
     Boolean(parsed.username || parsed.password || parsed.port) ||
     parsed.pathname !== "/" || Boolean(parsed.search || parsed.hash);
@@ -129,9 +134,7 @@ export function resolveSourceAoRuntime(
   if (
     parsed.protocol !== "https:" ||
     hasUnsafeUrlParts ||
-    (productionBuild && !isStagingApi) ||
-    (!productionBuild && !isStagingApi && !isApprovedDevelopmentApi) ||
-    (productionBuild && isStagingApi)
+    !allowedEnvironmentApi
   ) {
     if (productionBuild) {
       throw new Error("Production SOURCE AO pages must use a HTTPS production API, never a staging or development API.");
