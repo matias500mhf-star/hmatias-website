@@ -287,7 +287,14 @@
           status.insertAdjacentElement('afterend',fallback);
         }
         fallback.querySelector('[data-channel="wa"]').href='https://wa.me/244948806673?text='+encodeURIComponent(body.slice(0,3400));
-        fallback.querySelector('[data-channel="mail"]').href='mailto:geral@comercialhmatiasps.com?subject='+encodeURIComponent('Pedido HMATIAS')+'&body='+encodeURIComponent(body.slice(0,3400));
+        const selectedService=get(config.service).toLowerCase();
+        const supplyRequest=config.kind==='supply'||config.kind==='rfq'||
+          /aquisição|fornecimento|supply|procurement/.test(selectedService);
+        const contactPanel=form.closest('[data-hm-contact-panel]');
+        const supplyInbox=contactPanel?.dataset.supplyEmail||'info@comercialhmatiasps.com';
+        const generalInbox=contactPanel?.dataset.email||'geral@comercialhmatiasps.com';
+        const recipient=supplyRequest?supplyInbox:generalInbox;
+        fallback.querySelector('[data-channel="mail"]').href='mailto:'+recipient+'?subject='+encodeURIComponent('Pedido HMATIAS')+'&body='+encodeURIComponent(body.slice(0,3400));
       }finally{
         challengeToken='';
         if(turnstileRequired)try{turnstile.reset(widget);}catch{}
