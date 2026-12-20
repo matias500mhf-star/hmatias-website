@@ -202,6 +202,14 @@ export async function updateWebsiteLeadStatus(request,env,id){
 export function websiteDeliveryReady(env){
   return Boolean(env.SOURCE_AO_DB&&env.PII_ENCRYPTION_KEY&&env.RESEND_API_KEY&&env.SOURCE_AO_ALERT_FROM&&env.SOURCE_AO_ALERT_TO);
 }
+
+export function websiteLeadNotificationRecipient(lead,env){
+  const service=String(lead?.service||'').toLowerCase();
+  const isSupply=lead?.kind==='supply'||lead?.kind==='rfq'||
+    /aquisição|fornecimento|supply|procurement/.test(service);
+  return isSupply?'info@comercialhmatiasps.com':env.SOURCE_AO_ALERT_TO;
+}
+
 export async function deliverWebsiteLeadAlerts(env,{limit=5,now=new Date(),fetchFn=fetch}={}){
   if(!websiteDeliveryReady(env))return {configured:false,processed:0,accepted:0,failed:0};
   const rows=await env.SOURCE_AO_DB.prepare(
@@ -232,7 +240,7 @@ export async function deliverWebsiteLeadAlerts(env,{limit=5,now=new Date(),fetch
           'content-type':'application/json','Idempotency-Key':'hmatias-website-'+row.reference
         },
         body:JSON.stringify({
-          from:env.SOURCE_AO_ALERT_FROM,to:[env.SOURCE_AO_ALERT_TO],
+          from:env.SOURCE_AO_ALERT_FROM,to:[websiteLeadNotificationRecipient(row,env)],
           subject:'Novo pedido HMATIAS · '+row.reference,text:lines.join('\n')
         }),signal:AbortSignal.timeout(10000)
       });
