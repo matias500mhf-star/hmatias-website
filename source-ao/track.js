@@ -155,7 +155,7 @@
       await loadPublicProposal();
       feedback.textContent=decision==='accepted'?copy('Aceitação registada. A HMATIAS dará seguimento às verificações para emissão da Ordem de Compra.','Acceptance recorded. HMATIAS will proceed with purchase-order checks.'):copy('Recusa registada. A equipa HMATIAS foi informada.','Decline recorded. The HMATIAS team has been informed.');
     }catch{feedback.textContent=copy('Falha de ligação. A decisão não foi confirmada. Tente novamente.','Connection failed. The decision was not confirmed. Please try again.');}
-    finally{const active=['sent','revised'].includes($('#proposalStatus').textContent);accept.disabled=!active;reject.disabled=!active;}
+    finally{const active=!$('#proposalDecisionActions').hidden;accept.disabled=!active;reject.disabled=!active;}
   }
   async function load(){
     const link=readLink();
