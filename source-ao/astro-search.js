@@ -241,6 +241,23 @@
     moreWrap.hidden=true;
     missionSummary.hidden=true;
     try{
+      let missionPayload=null;
+      if(window.SourceAOAPI.isConfigured()){
+        const deadline=priorityInput.value==='urgent'?'urgent':deadlineValue();
+        missionPayload=await window.SourceAOAPI.procurementMission(query,locationValue,{neededBy:deadline,quantity:quantity||null});
+        if(current!==sequence)return;
+        if(!missionPayload?.ok||!missionPayload.mission)throw new Error('procurement_mission_unavailable');
+        if(missionPayload.mission.status==='manual_compliance_review_required'){
+          resultsNode.hidden=true;
+          moreWrap.hidden=true;
+          statusNode.textContent=isEn
+            ?'This requirement needs manual compliance review. Catalogue search is paused; contact HMATIAS for review.'
+            :'Esta necessidade exige revisão manual de conformidade. A pesquisa do catálogo fica suspensa; contacte a HMATIAS para avaliação.';
+          renderMissionSummary(missionPayload.mission);
+          return;
+        }
+      }
+
       const payload=await window.SourceAOAPI.search(query,locationValue);
       if(current!==sequence)return;
       if(!payload?.ok||!Array.isArray(payload.results))throw new Error('invalid_search_response');
@@ -249,21 +266,8 @@
       statusNode.textContent=isEn
         ?(count+' public references · Source: '+sourceNotice(payload.source)+'. Supplier, stock, price and delivery require commercial confirmation.')
         :(count+' referências públicas · Fonte: '+sourceNotice(payload.source)+'. Fornecedor, stock, preço e entrega exigem confirmação comercial.');
-      if(window.SourceAOAPI.isConfigured()){
-        const deadline=priorityInput.value==='urgent'?'urgent':deadlineValue();
-        try{
-          const missionPayload=await window.SourceAOAPI.procurementMission(query,locationValue,{neededBy:deadline,quantity:quantity||null});
-          if(current!==sequence)return;
-          if(missionPayload?.ok&&missionPayload.mission){
-            renderMissionSummary(missionPayload.mission);
-          }
-        }catch{
-          if(current!==sequence)return;
-          missionSummary.hidden=false;
-          missionSummary.textContent=isEn
-            ?'The catalogue search worked, but structured mission analysis is temporarily unavailable. Continue through Smart RFQ.'
-            :'A pesquisa do catálogo funcionou, mas a análise estruturada está temporariamente indisponível. Continue através do Smart RFQ.';
-        }
+      if(missionPayload){
+        renderMissionSummary(missionPayload.mission);
       }else{
         missionSummary.hidden=false;
         missionSummary.textContent=isEn
@@ -275,8 +279,12 @@
       resultsNode.hidden=true;
       moreWrap.hidden=true;
       statusNode.textContent=isEn
-        ?'The catalogue search is temporarily unavailable. Submit the exact requirement through Smart RFQ.'
-        :'A pesquisa do catálogo está temporariamente indisponível. Envie a necessidade exacta através do Smart RFQ.';
+        ?'The catalogue search or structured review is temporarily unavailable. Submit the exact requirement through Smart RFQ.'
+        :'A pesquisa do catálogo ou a análise estruturada está temporariamente indisponível. Envie a necessidade exacta através do Smart RFQ.';
+      missionSummary.hidden=false;
+      missionSummary.textContent=isEn
+        ?'The public search has been paused because the structured review could not be completed.'
+        :'A pesquisa pública foi suspensa porque não foi possível concluir a análise estruturada.';
     }
   });
 

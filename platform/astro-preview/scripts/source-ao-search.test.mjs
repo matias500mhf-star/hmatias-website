@@ -27,6 +27,7 @@ test("configured SOURCE AO search uses the public procurement mission endpoint",
   assert.match(search, /SourceAOAPI.procurementMission/);
   assert.match(search, /manual_compliance_review_required/);
   assert.match(search, /does not register a request/i);
+  assert.ok(search.indexOf("SourceAOAPI.procurementMission") < search.indexOf("SourceAOAPI.search("), "structured review must run before public catalogue search");
 });
 
 test("HMATIAS PT/EN navigation uses the same Supply & Procurement label without literal quotation marks", () => {
