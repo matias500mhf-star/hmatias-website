@@ -10,8 +10,11 @@ const homeUrl = isEnglish ? "/en/" : "/";
 const servicesHref = isEnglish ? "/en/#services" : "/#servicos";
 const projectsHref = isEnglish ? "/en/#projects" : "/#projetos";
 const siteHostname = Astro.site?.hostname;
+const isHomePage = pathname === "/" || pathname === "/en/";
 const isContactPage = isEnglish ? Astro.url.pathname === "/en/contact/" : Astro.url.pathname === "/contacto/";
-const contactHref = isContactPage ? (isEnglish ? "#contact" : "#contacto") : getContactHref(isEnglish, siteHostname);
+const contactHref = isHomePage || isContactPage
+  ? (isEnglish ? "#contact" : "#contacto")
+  : getContactHref(isEnglish, siteHostname);
 const contactTarget = getContactTarget(siteHostname);
 const contactRel = getContactRel(siteHostname);
 const contactLabel = isEnglish ? "Request a commercial quotation" : "Solicitar proposta comercial";
