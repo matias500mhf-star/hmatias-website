@@ -25,43 +25,46 @@ const ready=await get('/ready');
 if(!ready||ready.ready!==true||ready.ok!==true) fail('/ready did not confirm staging readiness');
 assertStagingReadiness(ready);
 if(!ready.checks?.configuration||!ready.checks?.database||!ready.checks?.rate_limits||!ready.checks?.contact_retention) fail('/ready security/database/retention checks did not all pass');
-const configuredPreviewOrigin='https://pr-327.hmatias-pr316-preview.pages.dev';
-const additionalOrigins=parseStagingAdditionalOrigins(process.env.SOURCE_AO_STAGING_ADDITIONAL_ORIGINS||'');
-const leadOrigin=additionalOrigins.includes(configuredPreviewOrigin)
-  ?configuredPreviewOrigin
-  :(process.env.SOURCE_AO_STAGING_PUBLIC_ORIGIN||'').trim();
-if(!leadOrigin) fail('An approved SOURCE AO staging public origin is required for secure website lead intake smoke');
-assertNonProductionHttpsTarget(leadOrigin,'SOURCE_AO staging smoke origin');
-assertNonProductionHttpsTarget(leadOrigin,'SOURCE_AO_STAGING_PUBLIC_ORIGIN');
-const leadConfigResponse=await fetch(base+'/api/website-leads/config',{
-  headers:{accept:'application/json',origin:new URL(leadOrigin).origin},
-  cache:'no-store',
-  signal:AbortSignal.timeout(10000)
-});
-if(!leadConfigResponse.ok) {
-  const error=await leadConfigResponse.clone().json().catch(()=>({}));
-  const code=typeof error?.error?.code==='string'?(' ('+error.error.code+')'):'';
-  fail('/api/website-leads/config: HTTP '+leadConfigResponse.status+code);
-}
-assertJsonResponse(leadConfigResponse,'/api/website-leads/config');
-const leadConfig=await leadConfigResponse.json().catch(()=>fail('/api/website-leads/config: invalid JSON'));
-if(leadConfig?.ok!==true||leadConfig?.enabled!==true||
-  typeof leadConfig.turnstileSiteKey!=='string'||
-  !/^[0-9A-Za-z_-]{8,180}$/.test(leadConfig.turnstileSiteKey)) {
-  fail('secure website lead intake is not enabled with a valid Turnstile site key in staging');
-}
-
-const publicIntakeResponse=await fetch(base+'/api/public-intake/config',{
-  headers:{accept:'application/json',origin:new URL(leadOrigin).origin},
-  cache:'no-store',
-  signal:AbortSignal.timeout(10000)
-});
-if(!publicIntakeResponse.ok) fail('/api/public-intake/config: HTTP '+publicIntakeResponse.status);
-assertJsonResponse(publicIntakeResponse,'/api/public-intake/config');
-const publicIntake=await publicIntakeResponse.json().catch(()=>fail('/api/public-intake/config: invalid JSON'));
-if(publicIntake?.ok!==true||publicIntake?.enabled!==true||
-  publicIntake.turnstileSiteKey!==leadConfig.turnstileSiteKey) {
-  fail('shared public intake is not ready with the same staging Turnstile site key');
+if(process.env.SOURCE_AO_SMOKE_SKIP_INTAKE_CONFIG==='true') {
+  console.log('Lead-intake endpoint smoke deferred until after the reviewed staging API Worker deploy; the full check remains mandatory post-deploy.');
+} else {
+  const configuredPreviewOrigin='https://pr-327.hmatias-pr316-preview.pages.dev';
+  const additionalOrigins=parseStagingAdditionalOrigins(process.env.SOURCE_AO_STAGING_ADDITIONAL_ORIGINS||'');
+  const leadOrigin=additionalOrigins.includes(configuredPreviewOrigin)
+    ?configuredPreviewOrigin
+    :(process.env.SOURCE_AO_STAGING_PUBLIC_ORIGIN||'').trim();
+  if(!leadOrigin) fail('An approved SOURCE AO staging public origin is required for secure website lead intake smoke');
+  assertNonProductionHttpsTarget(leadOrigin,'SOURCE_AO staging smoke origin');
+  const leadConfigResponse=await fetch(base+'/api/website-leads/config',{
+    headers:{accept:'application/json',origin:new URL(leadOrigin).origin},
+    cache:'no-store',
+    signal:AbortSignal.timeout(10000)
+  });
+  if(!leadConfigResponse.ok) {
+    const error=await leadConfigResponse.clone().json().catch(()=>({}));
+    const code=typeof error?.error?.code==='string'?(' ('+error.error.code+')'):'';
+    fail('/api/website-leads/config: HTTP '+leadConfigResponse.status+code);
+  }
+  assertJsonResponse(leadConfigResponse,'/api/website-leads/config');
+  const leadConfig=await leadConfigResponse.json().catch(()=>fail('/api/website-leads/config: invalid JSON'));
+  if(leadConfig?.ok!==true||leadConfig?.enabled!==true||
+    typeof leadConfig.turnstileSiteKey!=='string'||
+    !/^[0-9A-Za-z_-]{8,180}$/.test(leadConfig.turnstileSiteKey)) {
+    fail('secure website lead intake is not enabled with a valid Turnstile site key in staging');
+  }
+  
+  const publicIntakeResponse=await fetch(base+'/api/public-intake/config',{
+    headers:{accept:'application/json',origin:new URL(leadOrigin).origin},
+    cache:'no-store',
+    signal:AbortSignal.timeout(10000)
+  });
+  if(!publicIntakeResponse.ok) fail('/api/public-intake/config: HTTP '+publicIntakeResponse.status);
+  assertJsonResponse(publicIntakeResponse,'/api/public-intake/config');
+  const publicIntake=await publicIntakeResponse.json().catch(()=>fail('/api/public-intake/config: invalid JSON'));
+  if(publicIntake?.ok!==true||publicIntake?.enabled!==true||
+    publicIntake.turnstileSiteKey!==leadConfig.turnstileSiteKey) {
+    fail('shared public intake is not ready with the same staging Turnstile site key');
+  }
 }
 
 
