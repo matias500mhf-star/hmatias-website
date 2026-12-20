@@ -108,6 +108,13 @@ test('isolated PR preview and staging web Worker origins are accepted only by th
   assert.equal(config.ok,true);
   assert.equal(config.enabled,false);
 
+  const accountSpecificStageRequest=new Request('https://source-ao-api-staging.alternate-account.workers.dev/api/website-leads/config',{
+    headers:{origin:stageOrigin}
+  });
+  const accountSpecificConfig=await websiteLeadConfig(accountSpecificStageRequest,{...stageEnv,WEBSITE_LEAD_INTAKE_ENABLED:'false'}).json();
+  assert.equal(accountSpecificConfig.ok,true,'staging Worker host must be account-subdomain agnostic');
+  assert.equal(accountSpecificConfig.enabled,false);
+
   const wrongStageOrigin=new Request('https://source-ao-api-staging.matias500-mhf.workers.dev/api/website-leads',{
     method:'OPTIONS',headers:{origin:'https://attacker.example'}
   });
