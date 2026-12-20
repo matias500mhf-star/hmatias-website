@@ -157,3 +157,13 @@ test('Turnstile staging secret sync is manual, isolated and verifies secure lead
   assert.ok(!stagingSecretSync.includes("wrangler deploy --config wrangler.jsonc"));
   assert.ok(!stagingSecretSync.includes("DEPLOY-PRODUCTION"));
 });
+
+test('secure intake manual email fallback routes Supply separately from general enquiries',()=>{
+  assert.match(intake,/const supplyRequest=config\.kind==='supply'\|\|config\.kind==='rfq'\|\|/);
+  assert.match(intake,/aquisi[cç][aã]o\|fornecimento\|supply\|procurement/);
+  assert.match(intake,/const supplyInbox=contactPanel\?\.dataset\.supplyEmail\|\|'info@comercialhmatiasps\.com'/);
+  assert.match(intake,/const generalInbox=contactPanel\?\.dataset\.email\|\|'geral@comercialhmatiasps\.com'/);
+  assert.match(intake,/const recipient=supplyRequest\?supplyInbox:generalInbox/);
+  assert.match(intake,/mailto:'\+recipient/);
+});
+
