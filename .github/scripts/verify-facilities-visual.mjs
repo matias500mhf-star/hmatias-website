@@ -22,7 +22,7 @@ try {
         const width=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,inner:window.innerWidth}));
         if(width.scroll-width.inner>8)throw Error('Horizontal page overflow: '+JSON.stringify(width));
         const productCards=path.startsWith('facilities')?'.facilities-clean-card':'.clean-feature-card';
-        if(await page.locator(productCards).count()!==2)throw Error('Two product reference cards missing');
+        if(await page.locator(productCards).count()!==1)throw Error('Expected one verified Taurus reference card');
         const file='facilities-previews/'+path.replace('.html','')+'-'+view.name+'.png';
         await page.screenshot({path:file,fullPage:true,animations:'disabled',timeout:25000});
         console.log('PASS',path,view.name,actual.width+'x'+actual.height,'overflow=',width.scroll-width.inner,'screenshot',file);

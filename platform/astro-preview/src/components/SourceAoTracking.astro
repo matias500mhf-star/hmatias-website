@@ -1,0 +1,145 @@
+---
+import sourceLogo from "../../../../images/source-ao-logo.svg";
+
+interface Props {
+  apiBase?: string;
+  lang?: "pt-AO" | "en";
+  environment?: "preview" | "staging" | "production";
+}
+
+const { apiBase = "", lang = "pt-AO", environment = "preview" } = Astro.props;
+const english = lang === "en";
+const homeHref = english ? "/en/source-ao/" : "/source-ao/";
+const languageHref = english ? "/source-ao/track/" : "/en/source-ao/track/";
+const privacyHref = english ? "/en/source-ao/privacy.html" : "/source-ao/privacy.html";
+const termsHref = english ? "/en/source-ao/terms.html" : "/source-ao/terms.html";
+---
+
+<main class="track-shell" aria-label={english ? "SOURCE AO private request tracking" : "Acompanhamento privado de pedidos SOURCE AO"}>
+  <header class="track-header">
+    <a class="brand" href={homeHref} aria-label="SOURCE AO by HMATIAS">
+      <img class="brand-logo" src={sourceLogo.src} width="190" height="90" alt="SOURCE AO by HMATIAS" />
+    </a>
+    <div class="track-header-actions">
+      <span class="private-label">{english ? "Private tracking" : "Acompanhamento privado"}</span>
+      <a class="language-switch" href={languageHref} aria-label={english ? "Switch to Portuguese" : "Mudar para inglês"}>{english ? "PT" : "EN"}</a>
+    </div>
+  </header>
+
+  <section class="track-intro" aria-label={english ? "Private request information" : "Informação do pedido privado"}>
+    <span class="eyebrow">{english ? "SOURCING REQUEST" : "PEDIDO DE APROVISIONAMENTO"}</span>
+    <h1>{english ? "Track your request without exposing your details." : "Acompanhe o pedido sem expor os seus dados."}</h1>
+    <p>{english
+      ? "This private link shows the status and essential commercial details of your request. Your submitted contact information is not displayed here."
+      : "Este link privado apresenta o estado e os dados comerciais essenciais do pedido. Os contactos enviados não são apresentados nesta página."}</p>
+  </section>
+
+  <section id="loadingState" class="state-card" aria-live="polite" aria-label={english ? "Loading request" : "A carregar pedido"}>
+    <span class="spinner" aria-hidden="true"></span>
+    <div>
+      <strong>{english ? "Loading request…" : "A carregar pedido…"}</strong>
+      <p>{english ? "Validating the private reference." : "A validar a referência privada."}</p>
+    </div>
+  </section>
+
+  <section id="errorState" class="state-card error" hidden aria-live="assertive" aria-label={english ? "Unable to open request" : "Não foi possível abrir o pedido"}>
+    <span aria-hidden="true">!</span>
+    <div>
+      <strong id="errorTitle">{english ? "Unable to open the request." : "Não foi possível abrir o pedido."}</strong>
+      <p id="errorMessage">{english ? "The link may be invalid or expired." : "O link pode ser inválido ou ter expirado."}</p>
+    </div>
+  </section>
+
+  <section id="poPanel" hidden aria-label={english ? "Purchase order tracking" : "Acompanhamento da Ordem de Compra"}>
+    <article class="request-card" aria-label={english ? "Purchase order summary" : "Resumo da Ordem de Compra"}>
+      <div class="request-top"><span>{english ? "Purchase Order" : "Ordem de Compra"}</span><strong id="poPublicCode">—</strong></div>
+      <h2 id="poStatusTitle">—</h2>
+      <div class="status-row"><span id="poStatusBadge">—</span><small id="poUpdatedAt">—</small></div>
+      <dl>
+        <div><dt>{english ? "Estimated delivery" : "Entrega estimada"}</dt><dd id="poEstimatedDelivery">—</dd></div>
+        <div><dt>{english ? "Document compliance" : "Conformidade documental"}</dt><dd id="poCompliance">—</dd></div>
+        <div><dt>{english ? "Last updated" : "Última atualização"}</dt><dd id="poLastUpdate">—</dd></div>
+      </dl>
+    </article>
+    <article class="timeline-card" aria-label={english ? "Purchase order logistics status" : "Estado logístico da Ordem de Compra"}>
+      <h3>{english ? "Purchase order journey" : "Percurso da Ordem de Compra"}</h3>
+      <ol id="poTimeline">
+        <li data-po-stage="PO_EMITIDA"><span></span><div><strong>{english ? "PO issued" : "PO emitida"}</strong><small>{english ? "Purchase order recorded." : "Ordem de Compra registada."}</small></div></li>
+        <li data-po-stage="CONFIRMADA"><span></span><div><strong>{english ? "Confirmed" : "Confirmada"}</strong><small>{english ? "Order confirmed for processing." : "Ordem confirmada para execução."}</small></div></li>
+        <li data-po-stage="EM_PREPARACAO"><span></span><div><strong>{english ? "In preparation" : "Em preparação"}</strong><small>{english ? "Preparation and dispatch underway." : "Preparação e expedição em curso."}</small></div></li>
+        <li data-po-stage="EM_TRANSITO"><span></span><div><strong>{english ? "In transit" : "Em trânsito"}</strong><small>{english ? "Transport to the delivery location." : "Transporte para o local de entrega."}</small></div></li>
+        <li data-po-stage="DESEMBARACO"><span></span><div><strong>{english ? "Customs clearance" : "Desembaraço"}</strong><small>{english ? "Import formalities underway." : "Formalidades de entrada em curso."}</small></div></li>
+        <li data-po-stage="ENTREGUE"><span></span><div><strong>{english ? "Delivered" : "Entregue"}</strong><small>{english ? "Delivery recorded." : "Entrega registada."}</small></div></li>
+      </ol>
+      <p id="poCancelledNote" hidden>{english ? "This purchase order has been cancelled." : "Esta Ordem de Compra foi cancelada."}</p>
+    </article>
+  </section>
+
+  <section id="requestPanel" hidden aria-label={english ? "Registered request details" : "Detalhes do pedido registado"}>
+    <article class="request-card" aria-label={english ? "Request summary" : "Resumo do pedido"}>
+      <div class="request-top"><span>{english ? "Reference" : "Referência"}</span><strong id="publicRef">—</strong></div>
+      <h2 id="requirement">—</h2>
+      <div class="status-row"><span id="statusBadge">—</span><small id="updatedAt">—</small></div>
+      <dl>
+        <div><dt>{english ? "Category" : "Categoria"}</dt><dd id="category">—</dd></div>
+        <div><dt>{english ? "Specification" : "Especificação"}</dt><dd id="specification">—</dd></div>
+        <div><dt>{english ? "Quantity" : "Quantidade"}</dt><dd id="quantity">—</dd></div>
+        <div><dt>{english ? "Location" : "Local"}</dt><dd id="location">—</dd></div>
+        <div><dt>{english ? "Required by" : "Necessário até"}</dt><dd id="neededBy">—</dd></div>
+        <div><dt>{english ? "Created" : "Criado"}</dt><dd id="createdAt">—</dd></div>
+      </dl>
+      <div id="trackedItems" hidden>
+        <h3>{english ? "Requested items" : "Artigos do pedido"}</h3>
+        <ul id="trackedItemList"></ul>
+      </div>
+    </article>
+
+    <article class="timeline-card" aria-label={english ? "Request process status" : "Estado do processo do pedido"}>
+      <h3>{english ? "Request progress" : "Estado do processo"}</h3>
+      <ol id="timeline">
+        <li data-stage="received"><span></span><div><strong>{english ? "Received" : "Recebido"}</strong><small>{english ? "Request registered in SOURCE AO." : "Pedido registado no SOURCE AO."}</small></div></li>
+        <li data-stage="triage"><span></span><div><strong>{english ? "Triage" : "Triagem"}</strong><small>{english ? "Requirement organised for review." : "Necessidade organizada e preparada."}</small></div></li>
+        <li data-stage="sourcing"><span></span><div><strong>{english ? "Sourcing" : "Aprovisionamento"}</strong><small>{english ? "Supply options and suppliers being researched." : "Pesquisa de opções de fornecimento e fornecedores."}</small></div></li>
+        <li data-stage="verifying"><span></span><div><strong>{english ? "Verification" : "Verificação"}</strong><small>{english ? "Commercial information being confirmed." : "Informação comercial em confirmação."}</small></div></li>
+        <li data-stage="verified"><span></span><div><strong>{english ? "Verified" : "Verificado"}</strong><small>{english ? "Relevant details confirmed." : "Dados relevantes confirmados."}</small></div></li>
+        <li data-stage="quoted"><span></span><div><strong>{english ? "Quotation" : "Cotação"}</strong><small>{english ? "Commercial terms prepared." : "Condições comerciais preparadas."}</small></div></li>
+        <li data-stage="awarded"><span></span><div><strong>{english ? "Awarded" : "Adjudicado"}</strong><small>{english ? "Proposal accepted by the client." : "Proposta aceite pelo cliente."}</small></div></li>
+        <li data-stage="purchased"><span></span><div><strong>{english ? "Being purchased" : "Em aquisição"}</strong><small>{english ? "Purchase proceeding after award." : "Compra em curso após adjudicação."}</small></div></li>
+        <li data-stage="delivered"><span></span><div><strong>{english ? "Delivered" : "Entregue"}</strong><small>{english ? "Delivery recorded by HMATIAS." : "Entrega registada pela HMATIAS."}</small></div></li>
+        <li data-stage="completed"><span></span><div><strong>{english ? "Completed" : "Concluído"}</strong><small>{english ? "Process completed." : "Processo finalizado."}</small></div></li>
+      </ol>
+    </article>
+    <p class="privacy-note"><strong>{english ? "Privacy:" : "Privacidade:"}</strong> {english ? "This address contains a private access key. Do not publish or share it in public groups." : "Este endereço contém uma chave privada. Não o publique nem o partilhe em grupos públicos."}</p>
+  </section>
+
+  <footer class="track-footer">
+    <span>SOURCE AO · {english ? "Search. Verify. Source." : "Pesquisar. Verificar. Fornecer."}</span>
+    <div>
+      <a href={privacyHref}>{english ? "Privacy" : "Privacidade"}</a>
+      <a href={termsHref}>{english ? "Terms" : "Termos"}</a>
+      <a href="mailto:geral@comercialhmatiasps.com">{english ? "Commercial contact" : "Contacto comercial"}</a>
+    </div>
+    <span>HMATIAS</span>
+  </footer>
+</main>
+
+<script is:inline define:vars={{ apiBase, environment }}>
+  window.SOURCE_AO_RUNTIME = Object.freeze({
+    apiBase: typeof apiBase === "string" ? apiBase : "",
+    environment: typeof environment === "string" ? environment : "preview"
+  });
+</script>
+<script>
+  import "../../../../source-ao/track.js";
+</script>
+<style>
+  @import "../../../../source-ao/track.css";
+  .brand-logo{display:block;width:142px;height:auto;object-fit:contain}
+  .track-header-actions{display:flex;align-items:center;gap:14px}
+  .track-header-actions .language-switch{display:inline-flex;align-items:center;justify-content:center;min-width:42px;min-height:40px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;color:var(--navy);font-size:11px;font-weight:750;text-decoration:none}
+  .track-footer{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-top:26px;color:var(--muted);font-size:11px;flex-wrap:wrap}
+  .track-footer div{display:flex;gap:18px;flex-wrap:wrap}
+  .track-footer a{color:var(--blue);text-decoration:none}
+  .track-footer a:hover{text-decoration:underline}
+  @media(max-width:620px){.track-shell{padding-top:18px}.brand-logo{width:116px}.track-header-actions{gap:8px}.private-label{display:none}.track-footer{align-items:flex-start;flex-direction:column;gap:10px}}
+</style>

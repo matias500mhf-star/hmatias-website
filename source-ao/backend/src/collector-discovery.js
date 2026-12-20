@@ -121,7 +121,7 @@ async function getRun(env,runId){
 }
 
 async function getSupplier(env,supplierId){
-  return env.SOURCE_AO_DB.prepare('SELECT * FROM suppliers WHERE id=?').bind(supplierId).first();
+  return env.SOURCE_AO_DB.prepare('SELECT s.id,s.name,s.location,s.website,s.categories_json,s.capabilities_json,p.private_contact_encrypted FROM suppliers s LEFT JOIN private_sourcing_suppliers p ON p.id=s.id WHERE s.id=?').bind(supplierId).first();
 }
 
 async function refreshCandidateCount(env,runId){
@@ -138,10 +138,8 @@ async function upsertDiscoveredCandidate(env,run,supplier,sourceUrl,evidenceText
     source_url:sourceUrl,
     source_type:'supplier_website',
     location:supplier.location,
-    phone:supplier.phone||null,
-    whatsapp:supplier.whatsapp||null,
-    email:supplier.email||null,
     website:supplier.website||null,
+    private_contact_encrypted:supplier.private_contact_encrypted||null,
     matched_variant:run.query,
     evidence_text:evidenceText
   };
@@ -150,20 +148,18 @@ async function upsertDiscoveredCandidate(env,run,supplier,sourceUrl,evidenceText
   await env.SOURCE_AO_DB.prepare(`
     INSERT INTO search_candidates(
       id,search_run_id,supplier_name,normalized_supplier_name,source_url,source_type,location,
-      phone,whatsapp,email,website,matched_variant,evidence_text,relevance_score
-    ) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+      website,matched_variant,evidence_text,relevance_score,private_contact_encrypted
+    ) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)
     ON CONFLICT(search_run_id,source_url,normalized_supplier_name)
     DO UPDATE SET
-      phone=coalesce(excluded.phone,search_candidates.phone),
-      whatsapp=coalesce(excluded.whatsapp,search_candidates.whatsapp),
-      email=coalesce(excluded.email,search_candidates.email),
+      phone=NULL,whatsapp=NULL,email=NULL,
+      private_contact_encrypted=COALESCE(excluded.private_contact_encrypted,search_candidates.private_contact_encrypted),
       website=coalesce(excluded.website,search_candidates.website),
       evidence_text=excluded.evidence_text,
       relevance_score=max(search_candidates.relevance_score,excluded.relevance_score)
   `).bind(
     id,run.id,candidate.supplier_name,candidate.normalized_supplier_name,candidate.source_url,candidate.source_type,
-    candidate.location,candidate.phone,candidate.whatsapp,candidate.email,candidate.website,
-    candidate.matched_variant,candidate.evidence_text,score
+    candidate.location,candidate.website,candidate.matched_variant,candidate.evidence_text,score,candidate.private_contact_encrypted
   ).run();
 }
 
@@ -201,7 +197,26 @@ export async function queueKnownSourceDiscovery(env,runId){
 async function processJob(env,job){
   const run=await getRun(env,job.search_run_id);
   const supplier=await getSupplier(env,job.supplier_id);
-  if(!run||!supplier) throw new Error('discovery_context_missing');
+  if(!run||!supplier){
+    const missingContext=[
+      ...(!run?['search_run']:[]),
+      ...(!supplier?['supplier']:[])
+    ];
+    const lastError='discovery_context_missing:'+missingContext.join(',');
+    await env.SOURCE_AO_DB.prepare(`
+      UPDATE discovery_jobs
+      SET status='failed',attempts=attempts+1,
+          started_at=COALESCE(started_at,CURRENT_TIMESTAMP),
+          completed_at=CURRENT_TIMESTAMP,last_error=?
+      WHERE id=? AND status IN ('pending','running')
+    `).bind(lastError,job.id).run();
+    return {
+      job_id:job.id,
+      status:'failed',
+      error:'discovery_context_missing',
+      missing_context:missingContext
+    };
+  }
 
   await env.SOURCE_AO_DB.prepare(
     "UPDATE discovery_jobs SET status='running',attempts=attempts+1,started_at=CURRENT_TIMESTAMP,last_error=NULL WHERE id=?"

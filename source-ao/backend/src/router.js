@@ -9,6 +9,7 @@ import {
 import {enforceRateLimit,hardenResponse,safeRequestLog} from './security.js';
 import {readinessResponse,readinessDiagnostics} from './health.js';
 import {automationStatusResponse} from './automation-status.js';
+import {listPublicCatalog,listAdminCatalog,updateCatalogItem} from './catalog.js';
 import {runMaintenance} from './maintenance.js';
 import {sendPendingIntakeAlerts,intakeAlertStatus} from './intake-alerts.js';
 import {websiteLeadDesk} from './website-lead-desk.js';
@@ -29,11 +30,12 @@ import {
   scanOpportunitySources
 } from './opportunity-pipeline.js';
 import {listCommercialPartners,upsertCommercialPartner} from './partner-network.js';
-import {createPartnerApplication,listPartnerApplications,getPartnerApplication,reviewPartnerApplication} from './partner-applications.js';
+import {createPartnerApplication,partnerApplicationCors,listPartnerApplications,getPartnerApplication,reviewPartnerApplication} from './partner-applications.js';
 import {
   listPrivateSourcingSuppliers,
   upsertPrivateSourcingSupplier,
-  getPrivateSourcingSupplierContact
+  getPrivateSourcingSupplierContact,
+  migrateLegacySupplierContacts
 } from './private-sourcing-suppliers.js';
 import {getCommercialCase,upsertCostOption,updateCommercialCase,getProposalDraft} from './commercial-case.js';
 import {getFulfillmentCase,updateFulfillmentCase} from './fulfillment.js';
@@ -41,6 +43,9 @@ import {getCommercialDashboard} from './commercial-dashboard.js';
 import {getCollectionsCase,upsertInvoice,addPayment,voidPayment} from './collections.js';
 import {getCommercialActions} from './commercial-actions.js';
 import {listOpportunityPursuits,upsertOpportunityPursuit} from './opportunity-pursuits.js';
+import {createPurchaseOrder,listPurchaseOrders,updatePurchaseOrder,updatePurchaseOrderCompliance,getPublicPurchaseOrder} from './purchase-orders.js';
+import {allowedConfiguredPublicOrigin,applyPublicApiCors} from './public-cors.js';
+import {publicIntakeConfig} from './public-intake-security.js';
 
 function securityFailure(env,requestId){
   return new Response(JSON.stringify({
@@ -55,6 +60,51 @@ function securityFailure(env,requestId){
       'x-request-id':requestId
     }
   });
+}
+
+function sourcingRequestCors(request,env){
+  const allowedOrigin=allowedConfiguredPublicOrigin(request,env);
+  const origin=request.headers.get('origin')||'';
+  const requestedMethod=(request.headers.get('access-control-request-method')||'').toUpperCase();
+  const requestedHeaders=(request.headers.get('access-control-request-headers')||'')
+    .split(',').map(value=>value.trim().toLowerCase()).filter(Boolean);
+  const allowedHeaders=new Set(['content-type']);
+
+  if(!allowedOrigin||origin!==allowedOrigin||requestedMethod!=='POST'||requestedHeaders.some(value=>!allowedHeaders.has(value))){
+    return new Response(null,{status:403,headers:{'cache-control':'no-store','vary':'Origin'}});
+  }
+
+  return new Response(null,{status:204,headers:{
+    'access-control-allow-origin':allowedOrigin,
+    'access-control-allow-methods':'POST, OPTIONS',
+    'access-control-allow-headers':'content-type',
+    'access-control-max-age':'600',
+    'cache-control':'no-store',
+    'vary':'Origin'
+  }});
+}
+
+function adminApiCors(request,env){
+  const allowedOrigin=env.PUBLIC_ORIGIN||'https://comercialhmatiasps.com';
+  const origin=request.headers.get('origin')||'';
+  const requestedMethod=(request.headers.get('access-control-request-method')||'').toUpperCase();
+  const requestedHeaders=(request.headers.get('access-control-request-headers')||'')
+    .split(',').map(value=>value.trim().toLowerCase()).filter(Boolean);
+  const allowedMethods=new Set(['GET','POST','PATCH']);
+  const allowedHeaders=new Set(['authorization','content-type']);
+
+  if(origin!==allowedOrigin||!allowedMethods.has(requestedMethod)||requestedHeaders.some(value=>!allowedHeaders.has(value))){
+    return new Response(null,{status:403,headers:{'cache-control':'no-store','vary':'Origin'}});
+  }
+
+  return new Response(null,{status:204,headers:{
+    'access-control-allow-origin':allowedOrigin,
+    'access-control-allow-methods':'GET, POST, PATCH, OPTIONS',
+    'access-control-allow-headers':'authorization,content-type',
+    'access-control-max-age':'600',
+    'cache-control':'no-store',
+    'vary':'Origin'
+  }});
 }
 
 export default {
@@ -75,17 +125,12 @@ export default {
         const collectorResponse=await collectorRoute(request,env,url.pathname);
         if(collectorResponse){
           response=collectorResponse;
+        }else if(request.method==='OPTIONS' && url.pathname.startsWith('/api/admin/')){
+          response=adminApiCors(request,env);
         }else if(request.method==='GET' && url.pathname==='/ready'){
           response=await readinessResponse(env);
         }else if(request.method==='GET' && url.pathname==='/api/automation/status'){
           response=await automationStatusResponse(env);
-        }else if(request.method==='OPTIONS' && url.pathname==='/api/admin/readiness'){
-          response=new Response(null,{status:204,headers:{
-            'cache-control':'no-store',
-            'access-control-allow-origin':env.PUBLIC_ORIGIN||'https://comercialhmatiasps.com',
-            'access-control-allow-methods':'GET,OPTIONS',
-            'access-control-allow-headers':'authorization,content-type'
-          }});
         }else if(request.method==='GET' && url.pathname==='/api/admin/readiness'){
           const diagnosticHeaders={
             'content-type':'application/json; charset=utf-8',
@@ -104,6 +149,12 @@ export default {
               status:200,headers:diagnosticHeaders
             });
           }
+        }else if(request.method==='GET' && url.pathname==='/api/catalog'){
+          response=await listPublicCatalog(request,env);
+        }else if(request.method==='GET' && url.pathname==='/api/admin/catalog/items'){
+          response=await listAdminCatalog(request,env);
+        }else if(/^\/api\/admin\/catalog\/items\/[A-Za-z0-9_-]+$/.test(url.pathname) && request.method==='PATCH'){
+          response=await updateCatalogItem(request,env,url.pathname.split('/').pop());
         }else if(request.method==='GET' && url.pathname==='/internal/website-leads'){
           response=websiteLeadDesk();
         }else if(request.method==='GET' && url.pathname==='/api/admin/intake-alerts/status'){
@@ -123,10 +174,12 @@ export default {
               status:200,headers:alertHeaders
             });
           }
+        }else if(request.method==='GET' && url.pathname==='/api/public-intake/config'){
+          response=publicIntakeConfig(request,env);
         }else if(request.method==='GET' && url.pathname==='/api/website-leads/config'){
           response=websiteLeadConfig(request,env);
         }else if(request.method==='OPTIONS' && url.pathname==='/api/website-leads'){
-          response=websiteLeadCors(request);
+          response=websiteLeadCors(request,env);
         }else if(request.method==='POST' && url.pathname==='/api/website-leads'){
           response=await createWebsiteLead(request,env);
         }else if(request.method==='GET' && url.pathname==='/api/admin/website-leads'){
@@ -145,10 +198,24 @@ export default {
           response=await procurementMission(request,env);
         }else if(request.method==='GET' && url.pathname==='/api/admin/procurement-mission'){
           response=await procurementMission(request,env,{privateView:true});
+        }else if(request.method==='OPTIONS' && url.pathname==='/api/sourcing-requests'){
+          response=sourcingRequestCors(request,env);
         }else if(request.method==='POST' && url.pathname==='/api/sourcing-requests'){
           response=await createSourcingRequest(request,env);
+        }else if(request.method==='OPTIONS' && url.pathname==='/api/partner-applications'){
+          response=partnerApplicationCors(request,env);
         }else if(request.method==='POST' && url.pathname==='/api/partner-applications'){
           response=await createPartnerApplication(request,env);
+        }else if(request.method==='GET' && /^\/api\/purchase-orders\/po_[0-9a-f-]{36}$/.test(url.pathname)){
+          response=await getPublicPurchaseOrder(request,env,url.pathname.split('/').pop());
+        }else if(request.method==='POST' && /^\/api\/admin\/sourcing-requests\/sr_[0-9a-f-]{36}\/purchase-orders$/.test(url.pathname)){
+          response=await createPurchaseOrder(request,env,url.pathname.split('/').at(-2));
+        }else if(request.method==='GET' && /^\/api\/admin\/sourcing-requests\/sr_[0-9a-f-]{36}\/purchase-orders$/.test(url.pathname)){
+          response=await listPurchaseOrders(request,env,url.pathname.split('/').at(-2));
+        }else if(request.method==='POST' && /^\/api\/admin\/purchase-orders\/po_[0-9a-f-]{36}\/status$/.test(url.pathname)){
+          response=await updatePurchaseOrder(request,env,url.pathname.split('/').at(-2));
+        }else if(request.method==='POST' && /^\/api\/admin\/purchase-orders\/po_[0-9a-f-]{36}\/compliance$/.test(url.pathname)){
+          response=await updatePurchaseOrderCompliance(request,env,url.pathname.split('/').at(-2));
         }else{
           const publicRequest=url.pathname.match(/^\/api\/sourcing-requests\/([^/]+)$/);
           if(publicRequest && request.method==='GET'){
@@ -233,7 +300,9 @@ export default {
             }else{
               const partnerApplication=url.pathname.match(/^\/api\/admin\/partner-applications\/([^/]+)$/);
               const partnerApplicationReview=url.pathname.match(/^\/api\/admin\/partner-applications\/([^/]+)\/review$/);
-              if(partnerApplication && request.method==='GET'){
+              if(url.pathname==='/api/admin/sourcing-suppliers/migrate-legacy-contacts' && request.method==='POST'){
+                response=await migrateLegacySupplierContacts(request,env);
+              }else if(partnerApplication && request.method==='GET'){
                 response=await getPartnerApplication(request,env,partnerApplication[1]);
               }else if(partnerApplicationReview && request.method==='POST'){
                 response=await reviewPartnerApplication(request,env,partnerApplicationReview[1]);
@@ -277,6 +346,29 @@ export default {
       response=securityFailure(env,requestId);
     }
 
+    const sourcingTrackingId=url.pathname.startsWith('/api/sourcing-requests/')
+      ?url.pathname.slice('/api/sourcing-requests/'.length):'';
+    const purchaseOrderId=url.pathname.startsWith('/api/purchase-orders/po_')
+      ?url.pathname.slice('/api/purchase-orders/'.length):'';
+    const publicReadRoute=url.pathname==='/ready'||
+      url.pathname==='/api/automation/status'||
+      url.pathname==='/api/catalog'||
+      url.pathname==='/api/public-intake/config'||
+      url.pathname==='/api/search'||
+      url.pathname==='/api/search-intelligence'||
+      url.pathname==='/api/procurement-mission'||
+      Boolean(sourcingTrackingId&&!sourcingTrackingId.includes('/'))||
+      Boolean(purchaseOrderId&&!purchaseOrderId.includes('/'));
+    const publicWriteRoute=url.pathname==='/api/sourcing-requests'||
+      url.pathname==='/api/partner-applications'||
+      url.pathname==='/api/website-leads'||
+      url.pathname==='/api/website-leads/config';
+    if(publicReadRoute||publicWriteRoute) {
+      response=applyPublicApiCors(response,request,env,{
+        methods:request.method==='GET'?'GET, OPTIONS':'POST, OPTIONS',
+        headers:'content-type'
+      });
+    }
     const hardened=hardenResponse(response,requestId,rateMeta);
     console.log(safeRequestLog({
       requestId,

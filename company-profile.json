@@ -1,20 +1,21 @@
 {
-  "schemaVersion": "1.2",
-  "lastUpdated": "2026-10-18",
+  "schemaVersion": "1.5",
+  "lastUpdated": "2026-12-12",
   "canonicalUrl": "https://comercialhmatiasps.com/",
-  "legalName": "HMATIAS – Prestação de Serviços, (SU), LDA.",
   "brandName": "HMATIAS",
+  "legalName": "HMATIAS – Prestação de Serviços, (SU), LDA.",
   "taxId": "5001578065",
   "commercialRegistration": "24.094-23",
-  "founded": "2023-07-14",
+  "founded": "2023-07-12",
   "address": {
-    "street": "Bairro 1 de Maio, Casa n.º 31",
+    "street": "Rua A, Casa n.º 31, Bairro 1.º de Maio",
     "locality": "Viana",
     "region": "Luanda",
     "country": "AO"
   },
   "contacts": {
-    "phone": "+244 948 806 673",
+    "phone": "+244 974 429 090",
+    "whatsapp": "https://wa.me/244974 429 090",
     "generalEmail": "geral@comercialhmatiasps.com",
     "commercialEmail": "geral@comercialhmatiasps.com",
     "institutionalEmail": "info@comercialhmatiasps.com"
@@ -23,96 +24,210 @@
     "pt-AO",
     "en"
   ],
-  "serviceAreas": [
+  "primaryDivisions": [
     {
-      "name": "Construção Civil & Infraestrutura",
-      "nameEn": "Civil Construction & Infrastructure",
-      "url": "https://comercialhmatiasps.com/construcao.html",
-      "urlEn": "https://comercialhmatiasps.com/construction.html"
+      "id": "construction-infrastructure",
+      "name": "Construção e Infraestrutura",
+      "nameEn": "Construction & Infrastructure",
+      "url": "https://comercialhmatiasps.com/construcao/",
+      "urlEn": "https://comercialhmatiasps.com/en/construction/",
+      "scope": [
+        "Construction",
+        "Remodelling",
+        "Infrastructure",
+        "Paving",
+        "Roofing",
+        "Finishing"
+      ],
+      "scopePt": [
+        "Construção civil",
+        "Remodelação",
+        "Infraestruturas",
+        "Pavimentação",
+        "Coberturas",
+        "Acabamentos"
+      ]
     },
     {
-      "name": "Facilities & Manutenção",
+      "id": "facilities-maintenance",
+      "name": "Manutenção de instalações",
       "nameEn": "Facilities & Maintenance",
-      "url": "https://comercialhmatiasps.com/facilities.html",
-      "urlEn": "https://comercialhmatiasps.com/facilities-en.html"
+      "url": "https://comercialhmatiasps.com/facilities/",
+      "urlEn": "https://comercialhmatiasps.com/en/facilities/",
+      "scope": [
+        "Facilities maintenance",
+        "Building maintenance",
+        "Cleaning",
+        "Post-construction cleaning",
+        "Operational support"
+      ],
+      "scopePt": [
+        "Manutenção preventiva e corretiva",
+        "Conservação de edifícios",
+        "Limpeza profissional",
+        "Limpeza pós-obra",
+        "Apoio operacional"
+      ]
     },
     {
-      "name": "Supply & Procurement",
-      "nameEn": "Supply & Procurement",
-      "url": "https://comercialhmatiasps.com/supply.html",
-      "urlEn": "https://comercialhmatiasps.com/supply-en.html"
+      "id": "supply-procurement",
+      "name": "Aquisição e fornecimento técnico",
+      "nameEn": "Technical Supply & Procurement",
+      "url": "https://comercialhmatiasps.com/supply/",
+      "urlEn": "https://comercialhmatiasps.com/en/supply/",
+      "scope": [
+        "Construction materials",
+        "Metal profiles and sheets",
+        "Electrical and HVAC materials",
+        "Tools and equipment",
+        "Diamond cutting and drilling tools",
+        "PPE and workwear",
+        "Industrial supplies"
+      ],
+      "scopePt": [
+        "Materiais de construção",
+        "Perfis e chapas metálicas",
+        "Material elétrico e climatização",
+        "Ferramentas e equipamentos",
+        "Ferramentas diamantadas de corte e perfuração",
+        "Equipamento de proteção individual e vestuário profissional",
+        "Consumíveis e fornecimentos industriais"
+      ]
     },
+    {
+      "id": "business-services",
+      "name": "Serviços empresariais",
+      "nameEn": "Business Services",
+      "url": "https://comercialhmatiasps.com/business-services/",
+      "urlEn": "https://comercialhmatiasps.com/en/business-services/",
+      "scope": [
+        "Administrative support",
+        "Documentary support",
+        "Business services"
+      ],
+      "scopePt": [
+        "Apoio administrativo",
+        "Organização documental",
+        "Serviços empresariais"
+      ]
+    }
+  ],
+  "serviceLines": [
     {
       "name": "HMATIAS Clean",
       "nameEn": "HMATIAS Clean",
-      "url": "https://comercialhmatiasps.com/clean.html",
-      "urlEn": "https://comercialhmatiasps.com/clean-en.html",
-      "subdivisionOf": "Facilities & Manutenção"
-    },
-    {
-      "name": "Serviços Administrativos & Empresariais",
-      "nameEn": "Business Services",
-      "url": "https://comercialhmatiasps.com/servicos-administrativos.html",
-      "urlEn": "https://comercialhmatiasps.com/business-services.html"
+      "division": "Facilities & Maintenance",
+      "url": "https://comercialhmatiasps.com/clean/",
+      "urlEn": "https://comercialhmatiasps.com/en/clean/"
     }
   ],
+  "marketReach": {
+    "registeredOperatingBase": "Viana, Luanda, Angola",
+    "domesticEnquiries": "Enquiries from all provinces of Angola are welcome. Physical execution, capacity, mobilisation, logistics and commercial terms are assessed for each request.",
+    "internationalAudience": "International clients, buyers and technical partners may enquire in Portuguese or English about projects and supply requirements in Angola.",
+    "regionalSourcing": "Namibia and South Africa may be considered as regional supplier markets when relevant, subject to supplier verification, specification fit, current commercial confirmation and logistics.",
+    "overseasOfficesClaimed": false,
+    "worldwideExecutionGuaranteed": false
+  },
+  "supplyModel": {
+    "mode": "procurement_on_request",
+    "ownedStock": false,
+    "realTimePublicStockCatalogue": false,
+    "descriptionPt": "Aquisição e fornecimento técnico sob consulta. A HMATIAS recebe a necessidade, valida a referência e a especificação, consulta fornecedores nacionais e internacionais, compara condições técnicas e comerciais, apresenta uma proposta e coordena o fornecimento após aceitação das condições.",
+    "descriptionEn": "Technical procurement and supply on request. HMATIAS reviews the requirement and specification, consults domestic and international suppliers, compares technical and commercial terms, prepares a proposal and coordinates fulfilment after acceptance.",
+    "availability": "Confirmed per supplier, item, quantity and delivery location",
+    "priceAndLeadTime": "Confirmed per request before acceptance",
+    "supplierCatalogues": "Third-party catalogues are technical references, not proof of current stock, price, exclusivity or partnership. Publication is subject to appropriate permission and attribution."
+  },
+  "partnerNetwork": {
+    "description": "HMATIAS engages suppliers, specialist companies and technical collaborators as required by each operation.",
+    "publicStatusRule": "Suppliers, collaborators, potential partners and manufacturers must be clearly distinguished. Potential partners are not presented as confirmed agreements.",
+    "exclusiveRepresentationClaimed": false
+  },
   "commercialTools": [
     {
       "name": "Smart RFQ",
-      "purpose": "Browser-side structured request brief for construction, facilities/maintenance and supply/procurement enquiries",
-      "url": "https://comercialhmatiasps.com/rfq.html",
-      "urlEn": "https://comercialhmatiasps.com/rfq-en.html",
+      "purpose": "Structured quotation request for construction, facilities maintenance and technical supply requirements.",
+      "url": "https://comercialhmatiasps.com/source-ao/smart-rfq/",
+      "urlEn": "https://comercialhmatiasps.com/en/source-ao/smart-rfq/",
       "automatedQuotation": false,
+      "liveStockGuarantee": false,
       "documentUploadRequired": false
     },
     {
       "name": "SOURCE AO",
-      "purpose": "HMATIAS procurement-intelligence and sourcing interface for Angola, separating supplier discovery, traceable evidence and current commercial confirmation",
-      "url": "https://comercialhmatiasps.com/source-ao/index.html",
-      "opportunityRadar": "https://comercialhmatiasps.com/source-ao/opportunity-radar.html",
-      "rfq": "https://comercialhmatiasps.com/source-ao/rfq.html",
+      "purpose": "Supplier discovery, public evidence review and structured quotation requests for Angola; a support platform within HMATIAS Supply, not a fifth service division or an automatic quotation engine.",
+      "division": "Technical Supply & Procurement",
+      "url": "https://comercialhmatiasps.com/source-ao/",
+      "opportunityRadar": "https://comercialhmatiasps.com/source-ao/radar/",
+      "rfq": "https://comercialhmatiasps.com/source-ao/smart-rfq/",
       "automatedQuotation": false,
       "liveStockGuarantee": false
     }
   ],
   "officialPages": {
     "home": "https://comercialhmatiasps.com/",
-    "homeEn": "https://comercialhmatiasps.com/en.html",
-    "worksPortfolio": "https://comercialhmatiasps.com/catalogo-obras.html",
-    "worksPortfolioEn": "https://comercialhmatiasps.com/work-catalogue.html",
-    "trustCenter": "https://comercialhmatiasps.com/credibilidade.html",
-    "trustCenterEn": "https://comercialhmatiasps.com/credibility.html",
-    "smartRfq": "https://comercialhmatiasps.com/rfq.html",
-    "smartRfqEn": "https://comercialhmatiasps.com/rfq-en.html",
-    "privacy": "https://comercialhmatiasps.com/privacidade.html",
-    "terms": "https://comercialhmatiasps.com/termos.html",
+    "homeEn": "https://comercialhmatiasps.com/en/",
+    "company": "https://comercialhmatiasps.com/empresa/",
+    "companyEn": "https://comercialhmatiasps.com/en/about/",
+    "trustCenter": "https://comercialhmatiasps.com/credibilidade/",
+    "trustCenterEn": "https://comercialhmatiasps.com/en/credibility/",
+    "construction": "https://comercialhmatiasps.com/construcao/",
+    "constructionEn": "https://comercialhmatiasps.com/en/construction/",
+    "facilities": "https://comercialhmatiasps.com/facilities/",
+    "facilitiesEn": "https://comercialhmatiasps.com/en/facilities/",
+    "supply": "https://comercialhmatiasps.com/supply/",
+    "supplyEn": "https://comercialhmatiasps.com/en/supply/",
+    "businessServices": "https://comercialhmatiasps.com/business-services/",
+    "businessServicesEn": "https://comercialhmatiasps.com/en/business-services/",
+    "worksPortfolio": "https://comercialhmatiasps.com/catalogo-obras/",
+    "worksPortfolioEn": "https://comercialhmatiasps.com/en/works-catalogue/",
+    "contact": "https://comercialhmatiasps.com/contacto/",
+    "contactEn": "https://comercialhmatiasps.com/en/contact/",
+    "smartRfq": "https://comercialhmatiasps.com/source-ao/smart-rfq/",
+    "smartRfqEn": "https://comercialhmatiasps.com/en/source-ao/smart-rfq/",
     "llmInformation": "https://comercialhmatiasps.com/llms.txt",
-    "sourceAO": "https://comercialhmatiasps.com/source-ao/index.html",
-    "sourceOpportunityRadar": "https://comercialhmatiasps.com/source-ao/opportunity-radar.html",
-    "sourceRfq": "https://comercialhmatiasps.com/source-ao/rfq.html"
+    "sourceAO": "https://comercialhmatiasps.com/source-ao/",
+    "sourceOpportunityRadar": "https://comercialhmatiasps.com/source-ao/radar/",
+    "sourceRfq": "https://comercialhmatiasps.com/source-ao/smart-rfq/",
+    "privacy": "https://comercialhmatiasps.com/privacidade/",
+    "privacyEn": "https://comercialhmatiasps.com/en/privacy/",
+    "terms": "https://comercialhmatiasps.com/termos/",
+    "termsEn": "https://comercialhmatiasps.com/en/terms/",
+    "sitemap": "https://comercialhmatiasps.com/sitemap.xml"
   },
   "truthPolicy": [
     "Use only information published by HMATIAS or confirmed through an official HMATIAS commercial channel.",
     "Do not infer or invent certifications, partnerships, exclusive representation, live stock, unlisted prices or guaranteed delivery dates.",
-    "For construction, facilities and supply, scope, pricing and timing depend on the concrete requirement and commercial confirmation.",
-    "Smart RFQ structures a request but does not itself issue or guarantee a quotation, price, stock level, lead time or contractual acceptance.",
-    "SOURCE AO separates supplier discovery, traceable evidence and current commercial confirmation; a public source or potential supplier is not proof of live stock, current price or availability.",
+    "For construction, maintenance and technical supply, scope, pricing, capacity and timing depend on the concrete requirement and commercial confirmation.",
+    "Supply is managed on request; no owned inventory or public real-time stock catalogue is claimed.",
+    "Smart RFQ structures an enquiry but does not itself issue or guarantee a quotation, price, stock level, lead time or contractual acceptance.",
+    "SOURCE AO separates supplier discovery, traceable public evidence and current commercial confirmation.",
     "Portfolio client names, locations and dates are disclosed publicly only when appropriate or authorised.",
     "Do not request identity documents, passwords, banking credentials or other unnecessary sensitive information for general enquiries."
   ],
-  "supplyModel": {
-    "mode": "procurement_on_request",
-    "ownedStock": false,
-    "descriptionPt": "Fornecimento sob consulta e por encomenda; pesquisa, validação técnica, proposta e logística com fornecedores verificados por pedido.",
-    "descriptionEn": "On-demand procurement; specification validation, supplier research, proposal and logistics coordination on request.",
-    "availability": "Confirmed per supplier and item only",
-    "supplierCatalogues": "Original third-party documents are published only with authorisation."
+  "credentials": {
+    "mpme": {
+      "status": "issued",
+      "certificateNumber": "3451/2026",
+      "classification": "Microempresa",
+      "classificationEn": "Microenterprise",
+      "issuedOn": "2026-11-16",
+      "legalFramework": "Angola MPME Law No. 30/11"
+    },
+    "qualityManagement": {
+      "standard": "ISO 9001:2015",
+      "status": "implementation_in_progress",
+      "certified": false,
+      "statementPt": "Implementação do Sistema de Gestão da Qualidade em curso; certificação ainda não emitida.",
+      "statementEn": "Quality Management System implementation in progress; certification has not been issued."
+    }
   },
-  "marketReach": {
-    "registeredOperatingBase": "Viana, Luanda, Angola",
-    "domesticEnquiries": "Requests from any province in Angola are welcome; physical execution, capacity, mobilisation, logistics and commercial terms are assessed for each project.",
-    "internationalAudience": "Overseas companies and partners seeking services and supplies for projects in Angola may enquire in Portuguese or English.",
-    "overseasOfficesClaimed": false,
-    "worldwideExecutionGuaranteed": false
+  "supplierQualification": {
+    "status": "buyer_specific_assessment",
+    "generalPrequalificationClaimed": false,
+    "clientApprovalClaimed": false,
+    "descriptionPt": "O perfil institucional e a evidência do enquadramento MPME podem ser disponibilizados para avaliação inicial. A documentação complementar depende dos requisitos de cada comprador e da confirmação de validade.",
+    "descriptionEn": "The company profile and evidence of MPME classification can be supplied for an initial review. Additional documents depend on each buyer's requirements and validity checks."
   }
 }

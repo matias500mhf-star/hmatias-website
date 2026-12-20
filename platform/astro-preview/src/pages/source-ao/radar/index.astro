@@ -1,0 +1,18 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import SourceAoAssistant from "../../../components/SourceAoAssistant.astro";
+import SourceAoOpportunityRadar from "../../../components/SourceAoOpportunityRadar.astro";
+import { resolveSourceAoRuntime } from "../../../data/site";
+
+const sourceAoRuntime = resolveSourceAoRuntime(
+  String(import.meta.env.PUBLIC_SOURCE_AO_API_BASE ?? ""),
+  Astro.site?.hostname,
+);
+---
+<BaseLayout
+  title="Radar de Oportunidades · SOURCE AO"
+  description="Oportunidades públicas de contratação e fornecimento em Angola, filtradas por área, prazo, fonte e adequação comercial. A publicação depende de revisão."
+>
+  <SourceAoOpportunityRadar apiBase={sourceAoRuntime.apiBase} environment={sourceAoRuntime.environment} lang="pt-AO" />
+  <SourceAoAssistant />
+</BaseLayout>

@@ -1,15 +1,37 @@
 import {encryptPrivateText,decryptPrivateText,sha256Hex,isAdmin} from './sourcing.js';
+import {allowedConfiguredPublicOrigin} from './public-cors.js';
+import {verifyPublicTurnstile} from './public-intake-security.js';
 
 const ALLOWED_ORIGINS=new Set(['https://comercialhmatiasps.com','https://www.comercialhmatiasps.com']);
-const KINDS=new Set(['contact','business','appointment','clean','rfq']);
+const STAGING_PREVIEW_ORIGIN='https://pr-327.hmatias-pr316-preview.pages.dev';
+const STAGING_API_HOST='source-ao-api-staging.matias500-mhf.workers.dev';
+const KINDS=new Set(['contact','business','appointment','clean','supply','rfq']);
 const STATUSES=new Set(['received','triage','responded','closed']);
 const iso=()=>new Date().toISOString();
+
+// The temporary PR form origin is accepted only by the isolated staging Worker.
+// Production keeps the two institutional origins and never trusts Origin alone.
+function isStagingWorker(request){
+  try{return new URL(request.url).hostname.toLowerCase()===STAGING_API_HOST;}
+  catch{return false;}
+}
+function allowedPublicOrigin(request,env={}){
+  const origin=request.headers.get('origin')||'';
+  if(isStagingWorker(request)) {
+    if(env.SOURCE_AO_ENV!=='staging')return false;
+    return origin===STAGING_PREVIEW_ORIGIN||allowedConfiguredPublicOrigin(request,env)===origin;
+  }
+  return ALLOWED_ORIGINS.has(origin);
+}
 function headers(request){
   const origin=request.headers.get('origin')||'';
+  const allowed=isStagingWorker(request)
+    ? origin===STAGING_PREVIEW_ORIGIN
+    : ALLOWED_ORIGINS.has(origin);
   return {
     'content-type':'application/json; charset=utf-8','cache-control':'no-store',
     'vary':'Origin','x-content-type-options':'nosniff',
-    ...(ALLOWED_ORIGINS.has(origin)?{
+    ...(allowed?{
       'access-control-allow-origin':origin,
       'access-control-allow-methods':'GET,POST,OPTIONS',
       'access-control-allow-headers':'authorization,content-type'
@@ -74,17 +96,14 @@ export function validateWebsiteLead(value){
 }
 
 export function websiteLeadConfig(request,env){
-  if(!allowedPublicOrigin(request))return fail(request,403,'origin_not_allowed');
+  if(!allowedPublicOrigin(request,env))return fail(request,403,'origin_not_allowed');
   const active=enabled(env);
   return result(request,{ok:true,enabled:active,
     ...(active?{turnstileSiteKey:env.WEBSITE_LEADS_TURNSTILE_SITE_KEY}:{})});
 }
-export function websiteLeadCors(request){
-  if(!ALLOWED_ORIGINS.has(request.headers.get('origin')||''))return fail(request,403,'origin_not_allowed');
+export function websiteLeadCors(request,env={}){
+  if(!allowedPublicOrigin(request,env))return fail(request,403,'origin_not_allowed');
   return new Response(null,{status:204,headers:headers(request)});
-}
-function allowedPublicOrigin(request){
-  return ALLOWED_ORIGINS.has(request.headers.get('origin')||'');
 }
 function enabled(env){
   return env.WEBSITE_LEAD_INTAKE_ENABLED==='true'&&Boolean(
@@ -95,30 +114,15 @@ function enabled(env){
   );
 }
 
-export async function verifyWebsiteLeadChallenge(request,env,raw,{fetchFn=fetch}={}){
-  const token=typeof raw?.turnstileToken==='string'?raw.turnstileToken.trim():'';
-  if(!token||token.length>2048||!env.WEBSITE_LEADS_TURNSTILE_SECRET)return false;
-  const challenge=new URLSearchParams({secret:env.WEBSITE_LEADS_TURNSTILE_SECRET,response:token});
-  const ip=request.headers.get('CF-Connecting-IP')||'';
-  if(ip)challenge.set('remoteip',ip);
-  try{
-    const response=await fetchFn('https://challenges.cloudflare.com/turnstile/v0/siteverify',{
-      method:'POST',
-      headers:{'content-type':'application/x-www-form-urlencoded'},
-      body:challenge,
-      signal:AbortSignal.timeout(10000)
-    });
-    if(!response.ok)return false;
-    const confirmation=await response.json();
-    return confirmation?.success===true&&
-      ['comercialhmatiasps.com','www.comercialhmatiasps.com'].includes(confirmation.hostname);
-  }catch{return false;}
+export async function verifyWebsiteLeadChallenge(request,env,raw,{fetchFn=fetch}={}) {
+  if(!allowedPublicOrigin(request,env))return false;
+  return verifyPublicTurnstile(request,env,raw?.turnstileToken,{fetchFn});
 }
 
 const ref=()=> 'HM-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-'+crypto.randomUUID().replace(/-/g,'').slice(0,8).toUpperCase();
 
 export async function createWebsiteLead(request,env,{fetchFn=fetch}={}){
-  if(!allowedPublicOrigin(request))return fail(request,403,'origin_not_allowed');
+  if(!allowedPublicOrigin(request,env))return fail(request,403,'origin_not_allowed');
   if(!enabled(env))return fail(request,503,'website_intake_disabled');
   if(!(request.headers.get('content-type')||'').startsWith('application/json'))return fail(request,415,'json_required');
   if(Number(request.headers.get('content-length')||0)>6500)return fail(request,413,'payload_too_large');

@@ -29,6 +29,9 @@ export function rateLimitPolicy(request, pathname='') {
   if (request.method === 'GET' && /^\/api\/sourcing-requests\/[^/]+$/.test(pathname)) {
     return {bucket:'private-tracking', limit:45, windowSeconds:600};
   }
+  if (request.method === 'GET' && /^\/api\/purchase-orders\/po_[0-9a-f-]{36}$/.test(pathname)) {
+    return {bucket:'private-po-tracking', limit:45, windowSeconds:600};
+  }
   if (request.method === 'POST' && pathname === '/api/admin/supplier-discovery') {
     return {bucket:'admin-external-discovery', limit:6, windowSeconds:3600};
   }

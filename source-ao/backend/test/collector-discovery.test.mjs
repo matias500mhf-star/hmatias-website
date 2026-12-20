@@ -3,7 +3,8 @@ import assert from 'node:assert/strict';
 import {
   isSafeDiscoveryUrl,
   htmlToText,
-  scoreDiscoveryEvidence
+  scoreDiscoveryEvidence,
+  processPendingDiscoveryJobs
 } from '../src/collector-discovery.js';
 
 test('discovery URL guard blocks local and private network targets',()=>{
@@ -41,4 +42,60 @@ test('discovery evidence ranking rewards query and curated capability overlap',(
   const weak=scoreDiscoveryEvidence(run,supplier,'Empresa de serviços administrativos e mobiliário.');
   assert.ok(strong>weak);
   assert.ok(strong>=14);
+});
+
+
+test('orphan discovery jobs are failed individually instead of aborting the scheduled batch',async()=>{
+  const calls=[];
+  const job={
+    id:'discover_orphan',
+    search_run_id:'search_existing',
+    supplier_id:'supplier_deleted',
+    provider:'known_supplier_web',
+    source_url:'https://supplier.example/',
+    status:'pending'
+  };
+  const run={
+    id:'search_existing',
+    query:'cinta PP 9mm',
+    query_variants_json:'[]',
+    location:'Luanda'
+  };
+  const db={
+    prepare(sql){
+      return {
+        bind(...args){
+          return {
+            async all(){
+              if(sql.includes("FROM discovery_jobs WHERE status='pending'")){
+                return {results:[job]};
+              }
+              throw new Error('Unexpected all() query in test: '+sql);
+            },
+            async first(){
+              if(sql.includes('SELECT * FROM search_runs')) return run;
+              if(sql.includes('SELECT s.id')) return null;
+              if(sql.includes('SELECT count(*) total FROM search_candidates')) return {total:0};
+              throw new Error('Unexpected first() query in test: '+sql);
+            },
+            async run(){
+              calls.push({sql,args});
+              return {meta:{changes:1}};
+            }
+          };
+        }
+      };
+    }
+  };
+
+  const result=await processPendingDiscoveryJobs({SOURCE_AO_DB:db},{limit:4});
+  assert.equal(result.processed,1);
+  assert.equal(result.results[0].job_id,'discover_orphan');
+  assert.equal(result.results[0].status,'failed');
+  assert.equal(result.results[0].error,'discovery_context_missing');
+  assert.deepEqual(result.results[0].missing_context,['supplier']);
+  const failedUpdate=calls.find(call=>call.sql.includes("SET status='failed'"));
+  assert.ok(failedUpdate);
+  assert.equal(failedUpdate.args[0],'discovery_context_missing:supplier');
+  assert.equal(failedUpdate.args[1],'discover_orphan');
 });
