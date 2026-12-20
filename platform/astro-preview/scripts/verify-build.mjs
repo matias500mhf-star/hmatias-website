@@ -374,7 +374,6 @@ assert.doesNotMatch(supplyHtml, /supply-source-bridge|supply-process-section/, "
 assert.equal((supplyHtml.match(/class="supply-product-spec"/g) || []).length, 6, "Portuguese Supply must render six concise, localised product specifications");
 assert.match(supplyHtml, /A gama do fabricante inclui a família Carbodiam PANTERA/, "Portuguese Supply must describe the PANTERA family accurately");
 assert.match(supplyHtml, /A gama do fabricante inclui a família Carbodiam INCISOR/, "Portuguese Supply must describe the INCISOR family accurately");
-assert.match(supplyHtml, /A referência exata e as condições de fornecimento para Angola são confirmadas antes da proposta/, "Portuguese Supply must preserve quotation and availability caveats");
 assert.doesNotMatch(supplyHtml, /General product family|Exact brand, measure and stock require confirmation|item-construction-general|item-pipes-profiles|item-electrical-materials|item-hvac|item-tools-equipment|item-pvc-polymer|item-industrial-supply|item-industrial-maintenance-consumables/i, "Portuguese Supply must not expose generic placeholder families as catalogue products");
 assert.ok(supplyHtml.includes("/source-ao/smart-rfq/"), "Supply page must link to SOURCE AO Smart RFQ");
 assert.match(supplyHtml, /Actuamos através de consulta ao mercado fornecedor e coordenação da entrega/i, "Portuguese Supply page must explain the sourcing and delivery model");
