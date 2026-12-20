@@ -62,7 +62,8 @@ const links = isEnglish
 
     <section class="footer-column footer-contacts" aria-labelledby="footer-contact-heading">
       <h2 id="footer-contact-heading">{isEnglish ? "Contact and location" : "Contacto e localização"}</h2>
-      <a href={company.telephoneUri}>{company.phone}</a>
+      <a href={company.telephoneUri}>{company.phone} · {isEnglish ? "Official" : "Oficial"}</a>
+      <a href={company.alternateTelephoneUri}>{company.alternatePhone} · {isEnglish ? "Alternative" : "Alternativo"}</a>
       <a href={"mailto:" + company.commercialEmail}>{company.commercialEmail}</a>
       <a href={"mailto:" + company.institutionalEmail}>{company.institutionalEmail}</a>
       <address>{company.address}</address>
