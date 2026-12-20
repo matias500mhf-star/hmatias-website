@@ -40,7 +40,7 @@ test("HMATIAS PT/EN navigation uses the same Supply & Procurement label without 
 test("HMATIAS PT/EN homepages use Supply & Procurement as the service name", () => {
   assert.match(homePt, /Construção civil, manutenção e Supply & Procurement/);
   assert.match(homePt, /Consultar serviços de Supply & Procurement/);
-  assert.doesNotMatch(homePt, /fornecimento técnico<\\/br>/i);
+  assert.equal(homePt.includes("fornecimento técnico"), false);
   assert.match(homeEn, /Civil construction, maintenance and Supply & Procurement/);
   assert.match(homeEn, /Review Supply & Procurement services/);
 });
