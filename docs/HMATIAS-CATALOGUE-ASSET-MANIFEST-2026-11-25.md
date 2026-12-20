@@ -1,5 +1,5 @@
 # Inventário de activos visuais do Catálogo HMATIAS
-**Data da revisão:** 25 de Novembro de 2026  
+**Data da revisão:** 20 de Dezembro de 2026  
 **Âmbito:** ficheiros em `images/catalogue/` utilizados no protótipo Astro PR #316.
 
 ## Critério da revisão
@@ -46,6 +46,7 @@ Os três ficheiros abaixo foram convertidos a partir das fotografias originais n
 **Dados autorizados para exibição:** Luanda, Angola; cliente privado com identidade confidencial, a pedido do cliente. Não publicar nome, morada exacta, coordenadas ou outros elementos identificativos.
 
 ## Exclusões
+- Os ficheiros WebP antigos em `images/catalogue/pavilhao-industrial/` falharam a leitura de metadados e não são utilizados nas páginas publicadas; as duas fotografias correspondentes foram recuperadas do catálogo PDF original e exportadas para ficheiros WebP válidos com os nomes listados acima.
 - A reconstrução por IA e composições Gemini constantes do arquivo de imagens seleccionadas não são usadas como prova de obra.
 - Não utilizar imagens genéricas, stock ou geradas por IA no Catálogo, homepage ou páginas de serviços.
 - O Blog é a única excepção para imagens editoriais genéricas; cada imagem deve estar identificada como ilustrativa e incluir crédito e ligação à fonte.
