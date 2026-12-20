@@ -17,7 +17,7 @@
   const note = q('#clean-note');
   const status = q('#clean-form-status');
   const isEn = (document.documentElement.lang || '').toLowerCase().startsWith('en');
-  const wa = '244948806673';
+  const wa = '244974 429 090';
   const storageKey = 'hmatiasCleanQuoteCartV1';
 
   const copy = isEn ? {
