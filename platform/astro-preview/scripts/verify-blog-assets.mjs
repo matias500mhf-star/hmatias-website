@@ -8,6 +8,7 @@ const contentRoot = resolve(scriptDir, "../src/content/blog");
 const distRoot = resolve(scriptDir, "../dist");
 const files = readdirSync(contentRoot).filter((name) => name.endsWith(".md"));
 const imageCounts = new Map();
+const languageCounts = { pt: 0, en: 0 };
 
 function figuresWithClass(html, className) {
   return [...html.matchAll(/<figure\b([^>]*)>([\s\S]*?)<\/figure>/gi)]
@@ -17,7 +18,7 @@ function figuresWithClass(html, className) {
     })
     .map(([, , figureContent]) => figureContent);
 }
-assert.equal(files.length, 12, "The bilingual blog must contain six PT/EN article pairs.");
+assert.equal(files.length, 14, "The bilingual blog must contain seven PT/EN article pairs.");
 
 for (const filename of files) {
   const source = readFileSync(resolve(contentRoot, filename), "utf8");
@@ -41,6 +42,7 @@ for (const filename of files) {
   imageCounts.set(cover.pathname, (imageCounts.get(cover.pathname) ?? 0) + 1);
 
   const language = /language: "en"/.test(metadata) ? "en" : "pt-AO";
+  languageCounts[language === "en" ? "en" : "pt"] += 1;
   const slug = filename.replace(/\.md$/, "");
   const htmlPath = language === "en"
     ? resolve(distRoot, "en", "blog", slug, "index.html")
@@ -60,7 +62,8 @@ for (const filename of files) {
   assert.ok(ogImage && new URL(ogImage).hostname === "images.unsplash.com", "Article social preview must use the assigned Unsplash image: " + filename);
 }
 
-assert.equal(imageCounts.size, 6, "Each bilingual article pair must use a distinct editorial image.");
+assert.deepEqual(languageCounts, { pt: 7, en: 7 }, "The blog must contain seven articles in each language.");
+assert.equal(imageCounts.size, 7, "Each bilingual article pair must use a distinct editorial image.");
 for (const [imagePath, count] of imageCounts) assert.equal(count, 2, "Each editorial image must be reused only by its PT/EN pair: " + imagePath);
 
 for (const languagePath of ["blog/index.html", "en/blog/index.html"]) {
@@ -80,4 +83,4 @@ for (const languagePath of ["blog/index.html", "en/blog/index.html"]) {
   assert.match(html, /illustrative|ilustrativas/i, "Blog index must label stock images as illustrative: " + languagePath);
 }
 
-console.log("PASS: the 12 bilingual blog articles use six distinct, credited illustrative images with responsive variants.");
+console.log("PASS: the 14 bilingual blog articles use seven distinct, credited illustrative images with responsive variants.");
