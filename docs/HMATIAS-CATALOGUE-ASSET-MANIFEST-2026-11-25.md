@@ -23,8 +23,8 @@ A classificação abaixo descreve o conteúdo visual observável nos ficheiros l
 | `caixilharia-vidro-fumado.webp` | Vãos com perfis de alumínio, painéis de vidro fumado e porta de correr | Não afirmar espessura, desempenho térmico/acústico ou certificação |
 | `instalacoes-embutidas-construcao.webp` | Interior em construção com paredes de bloco, tubagens e caixas técnicas visíveis | Não inferir ensaios, ligações finais ou funcionamento das instalações |
 
-| `pavilhao-industrial-estrutura-metalica-interior-20220903.webp` | Interior de espaço coberto, com estrutura metálica de cobertura e muretes perimetrais visíveis | Não inferir uso, dimensão, capacidade ou conclusão da instalação |
-| `pavilhao-industrial-cofragem-fundacoes-20220702.webp` | Linhas de fundação com cofragem instalada e trabalhos de alinhamento antes da betonagem | Não inferir dimensões, volume, classe de betão, data de execução ou conclusão |
+| `obra-cofragem-preparacao-fundacoes.webp` | Preparação de linhas de fundação, com cofragem instalada e trabalhos de alinhamento antes da betonagem | Não inferir dimensões, volume, classe de betão, data de execução ou conclusão |
+| `obra-alvenaria-zona-fundacao.webp` | Paredes em blocos de betão na zona de fundação, com assentamento e juntas de argamassa visíveis | Não inferir dimensões, profundidade, armaduras ocultas, impermeabilização ou conclusão |
 
 ## Materiais e logística — 3 imagens no catálogo
 
