@@ -44,7 +44,7 @@
       emailLink.setAttribute('aria-disabled', 'true');
     }
     if (whatsappLink) {
-      whatsappLink.href = 'https://wa.me/244974 429 090';
+      whatsappLink.href = 'https://wa.me/244974429090';
       whatsappLink.setAttribute('aria-disabled', 'true');
     }
     if (copyStatus) copyStatus.textContent = '';
@@ -120,7 +120,7 @@
       emailLink.removeAttribute('aria-disabled');
     }
     if (whatsappLink) {
-      whatsappLink.href = `https://wa.me/244974 429 090?text=${encodeURIComponent(summary)}`;
+      whatsappLink.href = `https://wa.me/244974429090?text=${encodeURIComponent(summary)}`;
       whatsappLink.removeAttribute('aria-disabled');
     }
   };
