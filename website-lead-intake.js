@@ -286,7 +286,7 @@
           }
           status.insertAdjacentElement('afterend',fallback);
         }
-        fallback.querySelector('[data-channel="wa"]').href='https://wa.me/244948806673?text='+encodeURIComponent(body.slice(0,3400));
+        fallback.querySelector('[data-channel="wa"]').href='https://wa.me/244974 429 090?text='+encodeURIComponent(body.slice(0,3400));
         fallback.querySelector('[data-channel="mail"]').href='mailto:geral@comercialhmatiasps.com?subject='+encodeURIComponent('Pedido HMATIAS')+'&body='+encodeURIComponent(body.slice(0,3400));
       }finally{
         challengeToken='';
