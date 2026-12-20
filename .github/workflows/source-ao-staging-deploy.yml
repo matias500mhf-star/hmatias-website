@@ -163,12 +163,14 @@ jobs:
 
       - name: Verify staging API and frontend targets before any writes
         shell: bash
+        env:
+          SOURCE_AO_SMOKE_SKIP_INTAKE_CONFIG: "true"
         run: |
           set -euo pipefail
           echo "Confirming the existing API and frontend endpoints are isolated staging targets before any deployment or D1 migration."
           npm run smoke:staging
           npm run smoke:web:staging
-          echo "Staging API environment identity and frontend privacy checks passed before any writes."
+          echo "Staging readiness and frontend privacy checks passed before any writes; candidate intake configuration will be verified after deployment."
 
       - name: Install Turnstile secret on isolated staging API Worker
         # Only the isolated staging Worker is changed. The secret value is never logged.
@@ -450,7 +452,7 @@ jobs:
 
           echo "Rolling staging API back to the selected latest 100% baseline using Cloudflare's deployments API."
           node scripts/deploy-worker-version.mjs source-ao-api-staging "$SOURCE_AO_BASELINE_API_VERSION" "Source AO staging rollback rehearsal: verified baseline API"
-          npm run smoke:staging
+          SOURCE_AO_SMOKE_SKIP_INTAKE_CONFIG=true npm run smoke:staging
 
           echo "Rolling staging frontend back to the selected latest 100% baseline using Cloudflare's deployments API."
           node scripts/deploy-worker-version.mjs source-ao-web-staging "$SOURCE_AO_BASELINE_WEB_VERSION" "Source AO staging rollback rehearsal: verified baseline web"
