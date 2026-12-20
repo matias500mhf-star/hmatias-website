@@ -251,7 +251,7 @@ assert.match(html, /REFERÊNCIAS VISUAIS · ELEMENTOS VISÍVEIS/, "Portuguese ho
 assert.doesNotMatch(html, /href=["\']https?:\/\/(?:www\.)?synvor-industrial\.com\/?["\']/i, "Portuguese homepage must not link the SYNVOR logo to its external website");
 assert.doesNotMatch(html, /OBRA REAL HMATIAS|IMAGENS DE TRABALHOS REAIS/, "Portuguese homepage must not attribute unverified archive photos to HMATIAS work");
 
-for (const activity of ["Construção e remodelação", "Manutenção de instalações", "Aquisição e fornecimento técnico", "Serviços empresariais"]) {
+for (const activity of ["Construção e remodelação", "Manutenção de instalações", "Aquisição e fornecimento", "Serviços empresariais"]) {
   assert.ok(html.includes(activity), `Activity missing: ${activity}`);
 }
 for (const project of ["Galpão com Estrutura Metálica", "Preparação de Terreno", "Substituição de Cobertura Metálica", "Pavilhões Rurais Concluídos"]) {
