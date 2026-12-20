@@ -45,6 +45,9 @@ if(process.env.SOURCE_AO_SMOKE_SKIP_INTAKE_CONFIG==='true') {
     const code=typeof error?.error?.code==='string'?(' ('+error.error.code+')'):'';
     fail('/api/website-leads/config: HTTP '+leadConfigResponse.status+code);
   }
+  if(leadConfigResponse.headers.get('access-control-allow-origin')!==leadOrigin) {
+    fail('/api/website-leads/config did not return the exact staging CORS origin');
+  }
   assertJsonResponse(leadConfigResponse,'/api/website-leads/config');
   const leadConfig=await leadConfigResponse.json().catch(()=>fail('/api/website-leads/config: invalid JSON'));
   if(leadConfig?.ok!==true||leadConfig?.enabled!==true||
@@ -59,6 +62,9 @@ if(process.env.SOURCE_AO_SMOKE_SKIP_INTAKE_CONFIG==='true') {
     signal:AbortSignal.timeout(10000)
   });
   if(!publicIntakeResponse.ok) fail('/api/public-intake/config: HTTP '+publicIntakeResponse.status);
+  if(publicIntakeResponse.headers.get('access-control-allow-origin')!==leadOrigin) {
+    fail('/api/public-intake/config did not return the exact staging CORS origin');
+  }
   assertJsonResponse(publicIntakeResponse,'/api/public-intake/config');
   const publicIntake=await publicIntakeResponse.json().catch(()=>fail('/api/public-intake/config: invalid JSON'));
   if(publicIntake?.ok!==true||publicIntake?.enabled!==true||
