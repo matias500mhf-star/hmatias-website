@@ -127,7 +127,7 @@
     feedback.textContent=proposal.decision_at?copy('Decisão registada em ','Decision recorded on ')+fmtDate(proposal.decision_at):
       status==='expired'?copy('O prazo de validade desta proposta terminou.','This proposal has expired.'):
       status==='accepted'?copy('Proposta aceite. A HMATIAS dará seguimento às verificações para emissão da Ordem de Compra.','Proposal accepted. HMATIAS will proceed with purchase-order checks.'):
-      status==='rejected'?copy('Esta proposta foi recusada. Contacte a HMATIAS para rever as condições.','This proposal was declined. Contact HMATIAS to discuss the terms.'):'';
+      status==='rejected'?copy('Esta proposta foi recusada. Contacte a HMATIAS para discutir os próximos passos.','This proposal was declined. Contact HMATIAS to discuss the next steps.'):'';
   }
   async function loadPublicProposal(){
     if(!requestId||purchaseOrderId||!token||!apiBase())return;
