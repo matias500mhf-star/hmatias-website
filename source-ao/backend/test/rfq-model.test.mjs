@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { validateRfq, MAX_ITEMS } from '../rfq-model.js';
+import { validateRfq, MAX_ITEMS } from '../../rfq-model.js';
 
 const validPayload = (overrides = {}) => ({
   rfq_version: 1,
