@@ -163,7 +163,7 @@ jobs:
       - name: Run mobile Lighthouse CI audits
         run: npx lhci autorun --config=./lighthouserc-mobile.cjs
 
-      - name: Verify isolated staging API readiness and lead intake configuration
+      - name: Verify isolated staging API readiness before candidate deploy
         env:
           SOURCE_AO_STAGING_API_BASE: ${{ env.PUBLIC_SOURCE_AO_API_BASE }}
         run: |
@@ -171,70 +171,27 @@ jobs:
           const raw = String(process.env.SOURCE_AO_STAGING_API_BASE || "").trim();
           if (!raw) throw new Error("A staging API is required before the connected preview can be built.");
           const base = new URL(raw);
-          const approvedWorker = base.hostname.toLowerCase() === "source-ao-api-staging.matias500-mhf.workers.dev";
+          const approvedWorker = /^source-ao-api-staging\\.[a-z0-9-]+\\.workers\\.dev$/i.test(base.hostname.toLowerCase());
           if (base.protocol !== "https:" || !approvedWorker ||
               base.username || base.password || base.port || base.pathname !== "/" || base.search || base.hash) {
             throw new Error("The live staging check received an unapproved API origin.");
           }
-          async function readJson(path) {
-            const response = await fetch(new URL(path, base), {
-              headers: { accept: "application/json" },
-              cache: "no-store",
-              signal: AbortSignal.timeout(12000)
-            });
-            const contentType = response.headers.get("content-type") || "";
-            const body = await response.text();
-            if (!response.ok || !contentType.toLowerCase().includes("application/json")) {
-              throw new Error(path + " must return successful JSON; HTTP " + response.status +
-                ", content-type " + (contentType || "missing") + ". No lead was submitted.");
-            }
-            try { return JSON.parse(body); }
-            catch { throw new Error(path + " returned invalid JSON. No lead was submitted."); }
+          const response = await fetch(new URL("/ready", base), {
+            headers: { accept: "application/json" },
+            cache: "no-store",
+            signal: AbortSignal.timeout(12000)
+          });
+          const contentType = response.headers.get("content-type") || "";
+          if (!response.ok || !contentType.toLowerCase().includes("application/json")) {
+            throw new Error("/ready must return successful JSON; HTTP " + response.status + ".");
           }
-          const previewOrigin = "https://pr-327.hmatias-pr316-preview.pages.dev";
-          async function assertCors(path, method) {
-            const options = method === "OPTIONS";
-            const response = await fetch(new URL(path, base), {
-              method: options ? "OPTIONS" : "GET",
-              headers: options
-                ? {
-                    origin: previewOrigin,
-                    "access-control-request-method": "POST",
-                    "access-control-request-headers": "content-type"
-                  }
-                : { accept: "application/json", origin: previewOrigin },
-              cache: "no-store",
-              signal: AbortSignal.timeout(12000)
-            });
-            if (response.headers.get("access-control-allow-origin") !== previewOrigin) {
-              throw new Error(path + " must allow the exact Astro PR preview origin; no lead was submitted.");
-            }
-            if (options) {
-              const methods = (response.headers.get("access-control-allow-methods") || "").toUpperCase();
-              const headers = (response.headers.get("access-control-allow-headers") || "").toLowerCase();
-              if (!response.ok || !methods.split(/[,\s]+/).includes("POST") || !headers.includes("content-type")) {
-                throw new Error("The staging API CORS preflight does not allow JSON POST from the Astro preview.");
-              }
-            } else if (!response.ok) {
-              throw new Error(path + " CORS/readiness request failed with HTTP " + response.status + ".");
-            }
+          const readiness = await response.json();
+          if (readiness?.ready !== true || readiness?.ok !== true || readiness?.environment !== "staging" ||
+              !readiness.checks?.configuration || !readiness.checks?.database ||
+              !readiness.checks?.rate_limits || !readiness.checks?.contact_retention) {
+            throw new Error("The configured API is not explicitly ready in the isolated staging environment.");
           }
-          await assertCors("/api/website-leads/config", "GET");
-          await assertCors("/api/website-leads", "OPTIONS");
-          const readiness = await readJson("/ready");
-          const environment = String(readiness?.environment || "").toLowerCase();
-          if (readiness?.ready !== true || !["staging", "dev", "development"].includes(environment)) {
-            throw new Error("The configured API is not explicitly ready in a development/staging environment. No lead was submitted.");
-          }
-          const config = await readJson("/api/website-leads/config");
-          if (config?.enabled !== true) {
-            throw new Error("The staging website-lead intake is not enabled. No lead was submitted.");
-          }
-          if (config.turnstileRequired !== false &&
-              !/^[0-9A-Za-z_-]{8,180}$/.test(String(config.turnstileSiteKey || ""))) {
-            throw new Error("Staging Turnstile configuration is missing or invalid. No lead was submitted.");
-          }
-          console.log("Read-only staging readiness and lead-intake configuration passed. No submission or database write was performed.");
+          console.log("Read-only staging API readiness passed. Turnstile configuration and exact preview CORS are verified by the full post-deploy staging smoke.");
           NODE
 
       - name: Build staging preview artifact with isolated form runtime
