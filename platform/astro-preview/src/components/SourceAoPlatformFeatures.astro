@@ -5,12 +5,14 @@ const links = isEnglish
       radar: "/en/source-ao/radar/",
       rfq: "/en/source-ao/smart-rfq/",
       partners: "/en/source-ao/partners/",
+      track: "/en/source-ao/track/",
       search: "#source-catalogue-search",
     }
   : {
       radar: "/source-ao/radar/",
       rfq: "/source-ao/smart-rfq/",
       partners: "/source-ao/parceiros/",
+      track: "/source-ao/track/",
       search: "#source-catalogue-search",
     };
 const copy = isEnglish
@@ -30,6 +32,9 @@ const copy = isEnglish
       partnerTitle: "Partner network",
       partnerText: "Submit a company profile and verifiable capabilities for review by the HMATIAS team.",
       partnerAction: "Apply as a partner",
+      trackTitle: "Request tracking",
+      trackText: "Follow an RFQ or purchase order through its private tracking link. Contact details are not exposed on the tracking page.",
+      trackAction: "Track a request",
       statusKicker: "EVIDENCE AND VERIFICATION",
       status1: "Potential supplier",
       status1Text: "A candidate or market reference has been identified. Availability is not confirmed.",
@@ -55,6 +60,9 @@ const copy = isEnglish
       partnerTitle: "Rede de parceiros",
       partnerText: "Submeta o perfil da empresa e as capacidades comprováveis para avaliação pela equipa HMATIAS.",
       partnerAction: "Candidatar-se como parceiro",
+      trackTitle: "Acompanhamento de pedidos",
+      trackText: "Consulte o estado de um pedido de cotação ou de uma Ordem de Compra através do link privado. Os contactos não são apresentados nesta página.",
+      trackAction: "Acompanhar pedido",
       statusKicker: "ESTADOS DE EVIDÊNCIA E VERIFICAÇÃO",
       status1: "Fornecedor potencial",
       status1Text: "Foi identificada uma entidade candidata ou referência de mercado. A disponibilidade não está confirmada.",
@@ -90,8 +98,14 @@ const copy = isEnglish
       <p>{copy.rfqText}</p>
       <strong>{copy.rfqAction} <span aria-hidden="true">↗</span></strong>
     </a>
+    <a class="source-platform-tool" href={links.track}>
+      <span class="source-platform-tool-index">04 / TRACKING</span>
+      <h3>{copy.trackTitle}</h3>
+      <p>{copy.trackText}</p>
+      <strong>{copy.trackAction} <span aria-hidden="true">↗</span></strong>
+    </a>
     <a class="source-platform-tool" href={links.partners}>
-      <span class="source-platform-tool-index">04 / NETWORK</span>
+      <span class="source-platform-tool-index">05 / NETWORK</span>
       <h3>{copy.partnerTitle}</h3>
       <p>{copy.partnerText}</p>
       <strong>{copy.partnerAction} <span aria-hidden="true">↗</span></strong>
@@ -115,7 +129,7 @@ const copy = isEnglish
 .source-platform-tools-heading .source-kicker{grid-column:1/-1;margin:0 0 14px;color:#1265a5;font-size:9px;font-weight:750;letter-spacing:.16em}
 .source-platform-tools-heading h2{max-width:760px;margin:0;font-size:clamp(32px,4.4vw,54px);line-height:1.06;letter-spacing:-.055em;font-weight:540}
 .source-platform-tools-heading>p:last-child{margin:0;color:#5d6d7d;font-size:12px;line-height:1.85}
-.source-platform-tools-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:38px;border-top:1px solid #d7e0e8;border-left:1px solid #d7e0e8}
+.source-platform-tools-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:38px;border-top:1px solid #d7e0e8;border-left:1px solid #d7e0e8}
 .source-platform-tool{display:flex;min-width:0;flex-direction:column;align-items:flex-start;min-height:236px;padding:22px 20px;border-right:1px solid #d7e0e8;border-bottom:1px solid #d7e0e8;color:inherit;text-decoration:none;transition:background .18s ease}
 .source-platform-tool:hover{background:#f3f7fa}
 .source-platform-tool:focus-visible{outline:2px solid #1265a5;outline-offset:-3px}
