@@ -246,6 +246,7 @@ assert.match(html, /Termos e Condições/, "Terms footer link is missing");
 assert.match(html, /Acessibilidade/, "Accessibility footer link is missing");
 assert.match(html, /5001578065/, "Company tax number is missing");
 assert.match(html, /24\.094-23/, "Company commercial registration is missing");
+assert.match(html, /"contactType":"Aquisição e fornecimento"/, "Portuguese structured contact metadata must identify the Supply inbox correctly");
 assert.match(html, /Instagram/, "Instagram footer link is missing");
 assert.match(html, /REFERÊNCIAS VISUAIS · ELEMENTOS VISÍVEIS/, "Portuguese homepage project gallery must use evidence-safe visual-reference wording");
 assert.doesNotMatch(html, /href=["\']https?:\/\/(?:www\.)?synvor-industrial\.com\/?["\']/i, "Portuguese homepage must not link the SYNVOR logo to its external website");
@@ -427,6 +428,7 @@ const contactEnPath = join(outDir, "en", "contact", "index.html");
 assert.ok(existsSync(contactEnPath), "English commercial contact page must be generated");
 const contactEnHtml = readFileSync(contactEnPath, "utf8");
 const englishHomepageHtml = readFileSync(join(outDir, "en", "index.html"), "utf8");
+assert.match(englishHomepageHtml, /"contactType":"Supply & Procurement"/, "English structured contact metadata must identify the Supply inbox correctly");
 for (const [label, pageHtml] of [
   ["Portuguese homepage", html],
   ["Portuguese contact page", contactPtHtml],
@@ -438,8 +440,10 @@ for (const [label, pageHtml] of [
   assert.match(pageHtml, /hm-contact-details/, label + " must collect a structured request description");
   assert.doesNotMatch(pageHtml, /http-equiv=["']refresh["']/i, label + " must not redirect the visitor through a meta refresh");
 }
-assert.ok(html.includes('href="/contacto/"'), "Portuguese homepage navigation must lead to the dedicated contact page");
-assert.ok(englishHomepageHtml.includes('href="/en/contact/"'), "English homepage navigation must lead to the dedicated contact page");
+assert.match(html, /<a class="nav-quote" href="#contacto"/, "Portuguese homepage navigation CTA must remain on the homepage contact section");
+assert.match(html, /<a class="header-cta" href="#contacto"/, "Portuguese homepage header CTA must remain on the homepage contact section");
+assert.match(englishHomepageHtml, /<a class="nav-quote" href="#contact"/, "English homepage navigation CTA must remain on the homepage contact section");
+assert.match(englishHomepageHtml, /<a class="header-cta" href="#contact"/, "English homepage header CTA must remain on the homepage contact section");
 const privacyPtHtml = readFileSync(join(outDir, "privacidade", "index.html"), "utf8");
 const privacyEnHtml = readFileSync(join(outDir, "en", "privacy", "index.html"), "utf8");
 assert.doesNotMatch(privacyPtHtml, /Nota sobre esta pré-visualização|protótipo Astro em avaliação/i, "Portuguese privacy copy must not expose preview-only notices");
