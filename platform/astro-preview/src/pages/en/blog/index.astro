@@ -11,7 +11,7 @@ const categories = [...new Set(posts.map((post)=>post.data.category))];
 const categoryGroups = categories.map((category)=>({name:category,id:"category-"+category.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),items:posts.filter((post)=>post.data.category===category&&post.id!==featured?.id)})).filter((group)=>group.items.length>0);
 ---
 <BaseLayout title="HMATIAS Blog | Business Perspectives and Practical Guides" description="Technical guides and procurement notes on construction, maintenance, supply and operations in Angola, focused on practical methods and activities within the HMATIAS service areas." lang="en">
-  <div class="preview-bar"><span><i aria-hidden="true"></i> HMATIAS PUBLICATIONS</span><span>WORKS · PROCUREMENT · OPERATIONS</span></div>
+  <div class="preview-bar"><span><i aria-hidden="true"></i> HMATIAS PUBLICATIONS</span><span>WORKS · SUPPLY & PROCUREMENT · OPERATIONS</span></div>
   <SiteHeader />
   <main class="editorial-page">
     <section class="editorial-hero" aria-labelledby="pages-en-blog-index-section-1-heading">
