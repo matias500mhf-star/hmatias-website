@@ -3,6 +3,7 @@
 FROM node:26-bookworm-slim AS site-build
 
 WORKDIR /workspace/platform/astro-preview
+ENV PUBLIC_INDEXING_ENABLED=false
 COPY platform/astro-preview/package.json platform/astro-preview/package-lock.json ./
 RUN --mount=type=cache,target=/root/.npm npm ci
 
