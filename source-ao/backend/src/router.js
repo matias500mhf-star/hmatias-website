@@ -37,7 +37,7 @@ import {
   getPrivateSourcingSupplierContact,
   migrateLegacySupplierContacts
 } from './private-sourcing-suppliers.js';
-import {getCommercialCase,upsertCostOption,updateCommercialCase,getProposalDraft} from './commercial-case.js';
+import {getCommercialCase,upsertCostOption,updateCommercialCase,getProposalDraft,getPublicProposal,respondToPublicProposal} from './commercial-case.js';
 import {getFulfillmentCase,updateFulfillmentCase} from './fulfillment.js';
 import {getCommercialDashboard} from './commercial-dashboard.js';
 import {getCollectionsCase,upsertInvoice,addPayment,voidPayment} from './collections.js';
@@ -202,6 +202,8 @@ export default {
           response=sourcingRequestCors(request,env);
         }else if(request.method==='POST' && url.pathname==='/api/sourcing-requests'){
           response=await createSourcingRequest(request,env);
+        }else if(request.method==='OPTIONS' && /^\/api\/sourcing-requests\/sr_[0-9a-f-]{36}\/proposal\/decision$/.test(url.pathname)){
+          response=sourcingRequestCors(request,env);
         }else if(request.method==='OPTIONS' && url.pathname==='/api/partner-applications'){
           response=partnerApplicationCors(request,env);
         }else if(request.method==='POST' && url.pathname==='/api/partner-applications'){
@@ -220,6 +222,12 @@ export default {
           const publicRequest=url.pathname.match(/^\/api\/sourcing-requests\/([^/]+)$/);
           if(publicRequest && request.method==='GET'){
             response=await getSourcingRequest(request,env,publicRequest[1]);
+          const publicProposal=url.pathname.match(/^\/api\/sourcing-requests\/(sr_[0-9a-f-]{36})\/proposal$/);
+          const proposalDecision=url.pathname.match(/^\/api\/sourcing-requests\/(sr_[0-9a-f-]{36})\/proposal\/decision$/);
+          if(publicProposal && request.method==='GET'){
+            response=await getPublicProposal(request,env,publicProposal[1]);
+          }else if(proposalDecision && request.method==='POST'){
+            response=await respondToPublicProposal(request,env,proposalDecision[1]);
           }else if(url.pathname==='/api/admin/sourcing-requests' && request.method==='GET'){
             response=await listSourcingRequests(request,env);
           }else if(url.pathname==='/api/admin/commercial-dashboard' && request.method==='GET'){
@@ -350,7 +358,8 @@ export default {
       ?url.pathname.slice('/api/sourcing-requests/'.length):'';
     const purchaseOrderId=url.pathname.startsWith('/api/purchase-orders/po_')
       ?url.pathname.slice('/api/purchase-orders/'.length):'';
-    const publicReadRoute=url.pathname==='/ready'||
+    const publicProposalReadRoute=request.method==='GET' && /^\/api\/sourcing-requests\/sr_[0-9a-f-]{36}\/proposal$/.test(url.pathname);
+    const publicReadRoute=publicProposalReadRoute||url.pathname==='/ready'||
       url.pathname==='/api/automation/status'||
       url.pathname==='/api/catalog'||
       url.pathname==='/api/public-intake/config'||
@@ -359,7 +368,8 @@ export default {
       url.pathname==='/api/procurement-mission'||
       Boolean(sourcingTrackingId&&!sourcingTrackingId.includes('/'))||
       Boolean(purchaseOrderId&&!purchaseOrderId.includes('/'));
-    const publicWriteRoute=url.pathname==='/api/sourcing-requests'||
+    const publicProposalWriteRoute=request.method==='POST' && /^\/api\/sourcing-requests\/sr_[0-9a-f-]{36}\/proposal\/decision$/.test(url.pathname);
+    const publicWriteRoute=publicProposalWriteRoute||url.pathname==='/api/sourcing-requests'||
       url.pathname==='/api/partner-applications'||
       url.pathname==='/api/website-leads'||
       url.pathname==='/api/website-leads/config';

@@ -4,7 +4,9 @@ import {
   calculateLandedCost,
   calculateCommercialSummary,
   validateCostOptionInput,
-  buildProposalDraft
+  buildProposalDraft,
+  evaluatePublicProposalDecision,
+  proposalExpiry
 } from '../src/commercial-case.js';
 
 test('AOA commercial cost uses explicit entered costs without inventing extras',()=>{
@@ -128,4 +130,25 @@ test('proposal draft remains non-issuable when commercial or contractual terms a
   assert.ok(result.missing_requirements.includes('proposal_reference_required'));
   assert.ok(result.missing_requirements.includes('payment_terms_required'));
   assert.ok(result.missing_requirements.includes('delivery_terms_required'));
+});
+
+test('public proposal decision is accepted only while a sent proposal is valid',()=>{
+ const sentAt='2026-12-01T09:00:00.000Z';
+ const result=evaluatePublicProposalDecision({currentStatus:'sent',sentAt,validityDays:15,decision:'accepted',now:Date.parse('2026-12-10T09:00:00.000Z')});
+ assert.equal(result.ok,true);assert.equal(result.status,'accepted');assert.equal(result.idempotent,false);
+ assert.equal(result.expires_at,proposalExpiry(sentAt,15));
+});
+
+test('public proposal decision rejects expired, unsent and invalid decisions',()=>{
+ const sentAt='2026-12-01T09:00:00.000Z';
+ assert.equal(evaluatePublicProposalDecision({currentStatus:'revised',sentAt,validityDays:7,decision:'accepted',now:Date.parse('2026-12-09T09:00:00.000Z')}).code,'proposal_expired');
+ assert.equal(evaluatePublicProposalDecision({currentStatus:'ready',sentAt,validityDays:7,decision:'accepted'}).code,'proposal_not_open');
+ assert.equal(evaluatePublicProposalDecision({currentStatus:'sent',sentAt,validityDays:7,decision:'approved'}).code,'invalid_proposal_decision');
+ assert.equal(proposalExpiry('not-a-date',7),null);
+});
+
+test('public proposal decisions are idempotent and cannot overwrite the opposite decision',()=>{
+ const sentAt='2026-12-01T09:00:00.000Z';
+ assert.equal(evaluatePublicProposalDecision({currentStatus:'accepted',sentAt,validityDays:7,decision:'accepted'}).idempotent,true);
+ assert.equal(evaluatePublicProposalDecision({currentStatus:'accepted',sentAt,validityDays:7,decision:'rejected'}).code,'proposal_already_decided');
 });

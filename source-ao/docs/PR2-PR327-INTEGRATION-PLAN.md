@@ -1,7 +1,7 @@
 # SOURCE AO — Plano de consolidação PR #2 / PR #327
 
 Data: 2026-12-20
-Estado: análise técnica inicial; sem alterações ao runtime nem deploy.
+Estado: integração funcional em PR #327; staging e aceitação end-to-end continuam por validar.
 
 ## Decisão de arquitetura
 
@@ -73,6 +73,14 @@ Backend e segurança existentes:
 - Testar RFQ real de ponta a ponta com dados de teste: cliente → RFQ → triagem → fornecedor → proposta → aprovação → PO → entrega → fecho.
 - Testar permissões por papel, tentativas sem sessão, duplicação, expiração e eliminação de dados.
 - Fazer revisão desktop/mobile e só então preparar recomendação de merge.
+
+## Integração funcional executada neste ciclo
+
+- O acompanhamento privado SOURCE AO apresenta uma proposta bilingue quando a equipa HMATIAS a marca como enviada ou revista.
+- A API Workers usa o token privado do RFQ e expõe apenas preço de venda, artigos e condições; não revela fornecedor, custos, margens ou notas internas.
+- O cliente pode aceitar ou recusar dentro da validade; a decisão é idempotente e não pode ser invertida pelo link.
+- A aceitação marca o pedido como adjudicado. A Ordem de Compra continua a ser emitida pela equipa HMATIAS no fluxo administrativo.
+- O servidor Express/Upstash e as sessões Redis do PR #2 não foram copiados.
 
 ## Critérios de conclusão
 

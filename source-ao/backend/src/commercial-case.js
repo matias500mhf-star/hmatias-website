@@ -1,4 +1,5 @@
-import {isAdmin,normalizeRequirement,decryptPrivateText} from './sourcing.js';
+import {isAdmin,normalizeRequirement,decryptPrivateText,sha256Hex} from './sourcing.js';
+import {allowedConfiguredPublicOrigin} from './public-cors.js';
 import {scorePrivateSupplierMatch} from './private-sourcing-suppliers.js';
 
 const QUALIFICATION_STATUSES=new Set(['pending','qualified','needs_info','declined']);
@@ -18,6 +19,28 @@ function headers(env){
 function json(env,data,status=200){return new Response(JSON.stringify(data),{status,headers:headers(env)});}
 function fail(env,status,code,message){return json(env,{ok:false,error:{code,message}},status);}
 function nowIso(){return new Date().toISOString();}
+
+function secureEqual(a,b){
+  if(typeof a!=='string'||typeof b!=='string'||a.length!==b.length)return false;
+  let diff=0;
+  for(let i=0;i<a.length;i++)diff|=a.charCodeAt(i)^b.charCodeAt(i);
+  return diff===0;
+}
+export function proposalExpiry(sentAt,validityDays){
+  const start=Date.parse(String(sentAt||''));const days=Number(validityDays);
+  if(!Number.isFinite(start)||!Number.isInteger(days)||days<1||days>365)return null;
+  return new Date(start+days*86400000).toISOString();
+}
+export function evaluatePublicProposalDecision({currentStatus,sentAt,validityDays,decision,now=Date.now()}={}){
+  if(!['accepted','rejected'].includes(decision))return {ok:false,code:'invalid_proposal_decision'};
+  if(currentStatus===decision)return {ok:true,idempotent:true,status:decision};
+  if(['accepted','rejected'].includes(currentStatus))return {ok:false,code:'proposal_already_decided'};
+  if(!['sent','revised'].includes(currentStatus))return {ok:false,code:'proposal_not_open'};
+  const expiresAt=proposalExpiry(sentAt,validityDays);if(!expiresAt)return {ok:false,code:'proposal_expiry_unavailable'};
+  const nowMs=typeof now==='number'?now:Date.parse(String(now));if(!Number.isFinite(nowMs))return {ok:false,code:'invalid_decision_time'};
+  if(nowMs>Date.parse(expiresAt))return {ok:false,code:'proposal_expired',expires_at:expiresAt};
+  return {ok:true,idempotent:false,status:decision,expires_at:expiresAt};
+}
 function id(prefix){return prefix+'_'+crypto.randomUUID().replaceAll('-','').slice(0,24);}
 
 function clean(value,max=500,{allowNull=true}={}){
@@ -218,6 +241,8 @@ function hydrateCase(row){
     proposal_delivery_terms:row.proposal_delivery_terms,
     proposal_tax_treatment:row.proposal_tax_treatment,
     proposal_customer_notes:row.proposal_customer_notes,
+    proposal_sent_at:row.proposal_sent_at||null,
+    proposal_decision_at:row.proposal_decision_at||null,
     internal_notes:row.internal_notes,
     created_at:row.created_at,
     updated_at:row.updated_at
@@ -233,6 +258,8 @@ function hydrateCase(row){
     proposal_delivery_terms:null,
     proposal_tax_treatment:null,
     proposal_customer_notes:null,
+    proposal_sent_at:null,
+    proposal_decision_at:null,
     internal_notes:null
   };
 }
@@ -438,13 +465,19 @@ export async function updateCommercialCase(request,env,requestId){
     return fail(env,409,'proposal_not_ready','Qualification, verified cost, sale price and complete proposal terms are required before proposal progression.');
   }
 
+  const proposalContentChanged=existing.proposal_ref!==proposalRef||existing.sale_price_aoa!==salePrice||
+    existing.proposal_validity_days!==validityDays||existing.proposal_payment_terms!==paymentTerms||
+    existing.proposal_delivery_terms!==deliveryTerms||existing.proposal_tax_treatment!==taxTreatment||existing.proposal_customer_notes!==customerNotes;
   const timestamp=nowIso();
+  const proposalSentAt=['sent','revised'].includes(proposalStatus)
+    ?(!['sent','revised'].includes(existing.proposal_status)||proposalContentChanged||!existing.proposal_sent_at?timestamp:existing.proposal_sent_at):null;
+  const proposalDecisionAt=['accepted','rejected'].includes(proposalStatus)&&existing.proposal_status===proposalStatus?existing.proposal_decision_at:null;
   await env.SOURCE_AO_DB.prepare(`
     INSERT INTO sourcing_commercial_cases(
       request_id,qualification_status,selected_supplier_id,selected_cost_option_id,sale_price_aoa,
       proposal_status,proposal_ref,proposal_validity_days,proposal_payment_terms,proposal_delivery_terms,
-      proposal_tax_treatment,proposal_customer_notes,internal_notes,created_at,updated_at
-    ) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+      proposal_tax_treatment,proposal_customer_notes,proposal_sent_at,proposal_decision_at,internal_notes,created_at,updated_at
+    ) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
     ON CONFLICT(request_id) DO UPDATE SET
       qualification_status=excluded.qualification_status,
       selected_supplier_id=excluded.selected_supplier_id,
@@ -457,11 +490,13 @@ export async function updateCommercialCase(request,env,requestId){
       proposal_delivery_terms=excluded.proposal_delivery_terms,
       proposal_tax_treatment=excluded.proposal_tax_treatment,
       proposal_customer_notes=excluded.proposal_customer_notes,
+      proposal_sent_at=excluded.proposal_sent_at,
+      proposal_decision_at=excluded.proposal_decision_at,
       internal_notes=excluded.internal_notes,
       updated_at=excluded.updated_at
   `).bind(
     requestId,qualification,selectedSupplier,selectedCost,salePrice,proposalStatus,proposalRef,validityDays,
-    paymentTerms,deliveryTerms,taxTreatment,customerNotes,notes,timestamp,timestamp
+    paymentTerms,deliveryTerms,taxTreatment,customerNotes,proposalSentAt,proposalDecisionAt,notes,timestamp,timestamp
   ).run();
 
   if(selectedCost&&['verified','selected'].includes(selectedCostStatus)){
@@ -491,4 +526,61 @@ export async function getProposalDraft(request,env,requestId){
     rfq
   });
   return json(env,{ok:true,confidential:true,...proposal});
+}
+
+// Public proposal access is bound to the existing private RFQ token.
+// Never return private supplier, acquisition-cost, margin or internal-note fields.
+async function publicProposalContext(request,env,requestId){
+  if(!/^sr_[0-9a-f-]{36}$/.test(requestId||''))return {response:fail(env,404,'request_not_found','Sourcing request does not exist.')};
+  const token=new URL(request.url).searchParams.get('token')||'';
+  if(!/^[A-Za-z0-9_-]{32,200}$/.test(token))return {response:fail(env,401,'access_token_required','Private request token is required.')};
+  const source=await env.SOURCE_AO_DB.prepare('SELECT id,public_ref,access_token_hash,requirement_text,category,specification,location,needed_by,status,created_at,updated_at,rfq_details_encrypted FROM sourcing_requests WHERE id=?').bind(requestId).first();
+  if(!source)return {response:fail(env,404,'request_not_found','Sourcing request does not exist.')};
+  if(!secureEqual(await sha256Hex(token),source.access_token_hash))return {response:fail(env,403,'invalid_access_token','Private request token is invalid.')};
+  const caseRow=await env.SOURCE_AO_DB.prepare('SELECT * FROM sourcing_commercial_cases WHERE request_id=?').bind(requestId).first();
+  if(!caseRow)return {source,caseRow:null,proposal:null};
+  const commercialCase={request_id:requestId,...hydrateCase(caseRow)},status=commercialCase.proposal_status;
+  if(!['sent','revised','accepted','rejected','expired'].includes(status))return {source,caseRow,commercialCase,proposal:null};
+  let rfq=null;
+  if(source.rfq_details_encrypted&&source.rfq_details_encrypted!=='PURGED'){
+    try{if(!env.PII_ENCRYPTION_KEY)return {response:fail(env,503,'proposal_data_unavailable','Proposal data is temporarily unavailable.')};rfq=JSON.parse(await decryptPrivateText(source.rfq_details_encrypted,env.PII_ENCRYPTION_KEY));}
+    catch{return {response:fail(env,503,'proposal_data_unavailable','Proposal data is temporarily unavailable.')}}
+  }
+  const costs=await readCostOptions(env,requestId),summary=calculateCommercialSummary(commercialCase,costs);
+  const pack=buildProposalDraft({request:source,commercialCase,summary,rfq});
+  if(!pack.issuance_ready)return {response:fail(env,409,'proposal_not_ready','The proposal is not ready for client review.')};
+  const sentAt=commercialCase.proposal_sent_at||commercialCase.updated_at||commercialCase.created_at;
+  const expiresAt=proposalExpiry(sentAt,commercialCase.proposal_validity_days);
+  const visibleStatus=['sent','revised'].includes(status)&&(!expiresAt||Date.now()>Date.parse(expiresAt))?'expired':status;
+  const draft=pack.draft;
+  return {source,caseRow,commercialCase,proposal:{status:visibleStatus,proposal_reference:draft.proposal_reference,
+    source_request_reference:draft.source_request_reference,items:draft.items,delivery_location:draft.delivery_location,
+    requested_by:draft.requested_by,currency:draft.currency,total_price_aoa:draft.total_price_aoa,terms:draft.terms,
+    customer_notes:draft.customer_notes,sent_at:sentAt,expires_at:expiresAt,decision_at:commercialCase.proposal_decision_at||null}};
+}
+export async function getPublicProposal(request,env,requestId){
+  const context=await publicProposalContext(request,env,requestId);if(context.response)return context.response;
+  return json(env,{ok:true,available:Boolean(context.proposal),proposal:context.proposal});
+}
+export async function respondToPublicProposal(request,env,requestId){
+  if(!allowedConfiguredPublicOrigin(request,env))return fail(env,403,'origin_not_allowed','This request origin is not allowed.');
+  if(!(request.headers.get('content-type')||'').includes('application/json'))return fail(env,415,'json_required','A JSON body is required.');
+  let data;try{data=await request.json();}catch{return fail(env,400,'invalid_json','Invalid JSON body.');}
+  if(!data||typeof data!=='object'||Array.isArray(data))return fail(env,400,'invalid_request','Invalid proposal decision.');
+  const decision=String(data.decision||'').trim().toLowerCase(),context=await publicProposalContext(request,env,requestId);
+  if(context.response)return context.response;if(!context.caseRow||!context.proposal)return fail(env,409,'proposal_not_available','There is no proposal available for this request.');
+  const c=context.commercialCase,result=evaluatePublicProposalDecision({currentStatus:c.proposal_status,sentAt:c.proposal_sent_at||c.updated_at||c.created_at,validityDays:c.proposal_validity_days,decision,now:Date.now()});
+  if(!result.ok){
+    if(result.code==='proposal_expired'){await env.SOURCE_AO_DB.prepare("UPDATE sourcing_commercial_cases SET proposal_status='expired',updated_at=? WHERE request_id=? AND proposal_status IN ('sent','revised')").bind(nowIso(),requestId).run();return fail(env,410,'proposal_expired','The proposal validity period has ended.');}
+    return fail(env,result.code==='invalid_proposal_decision'?400:409,result.code,'The proposal can no longer be changed. Refresh the private tracking link.');
+  }
+  if(!result.idempotent){
+    const timestamp=nowIso();
+    await env.SOURCE_AO_DB.prepare("UPDATE sourcing_commercial_cases SET proposal_status=?,proposal_decision_at=?,updated_at=? WHERE request_id=? AND proposal_status IN ('sent','revised') AND proposal_decision_at IS NULL").bind(decision,timestamp,timestamp,requestId).run();
+    const latest=await env.SOURCE_AO_DB.prepare('SELECT proposal_status,proposal_decision_at FROM sourcing_commercial_cases WHERE request_id=?').bind(requestId).first();
+    if(latest?.proposal_status!==decision)return fail(env,409,'proposal_already_decided','The proposal has already received a decision.');
+  }
+  const latest=await env.SOURCE_AO_DB.prepare('SELECT proposal_status,proposal_decision_at FROM sourcing_commercial_cases WHERE request_id=?').bind(requestId).first();
+  if(decision==='accepted')await env.SOURCE_AO_DB.prepare("UPDATE sourcing_requests SET status='awarded',updated_at=? WHERE id=? AND status NOT IN ('delivered','completed','closed')").bind(nowIso(),requestId).run();
+  return json(env,{ok:true,decision:latest?.proposal_status||decision,decision_at:latest?.proposal_decision_at||null,idempotent:Boolean(result.idempotent)});
 }
