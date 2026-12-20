@@ -6,6 +6,8 @@ const component = readFileSync(new URL("../src/components/SourceAoSearch.astro",
 const search = readFileSync(new URL("../../../source-ao/astro-search.js", import.meta.url), "utf8");
 const rfq = readFileSync(new URL("../../../source-ao/rfq.js", import.meta.url), "utf8");
 const header = readFileSync(new URL("../src/components/SiteHeader.astro", import.meta.url), "utf8");
+const homePt = readFileSync(new URL("../src/pages/index.astro", import.meta.url), "utf8");
+const homeEn = readFileSync(new URL("../src/pages/en/index.astro", import.meta.url), "utf8");
 
 test("SOURCE AO public search captures quantity and priority in PT/EN", () => {
   assert.match(component, /id="sourceAoSearchQuantity"/);
@@ -33,4 +35,12 @@ test("configured SOURCE AO search uses the public procurement mission endpoint",
 test("HMATIAS PT/EN navigation uses the same Supply & Procurement label without literal quotation marks", () => {
   assert.match(header, /isEnglish \? "Supply & Procurement" : "Supply & Procurement"/);
   assert.equal(header.includes('>"Supply & Procurement"</a>'), false);
+});
+
+test("HMATIAS PT/EN homepages use Supply & Procurement as the service name", () => {
+  assert.match(homePt, /Construção civil, manutenção e Supply & Procurement/);
+  assert.match(homePt, /Consultar serviços de Supply & Procurement/);
+  assert.doesNotMatch(homePt, /fornecimento técnico<\\/br>/i);
+  assert.match(homeEn, /Civil construction, maintenance and Supply & Procurement/);
+  assert.match(homeEn, /Review Supply & Procurement services/);
 });
