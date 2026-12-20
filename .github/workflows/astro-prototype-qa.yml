@@ -171,7 +171,7 @@ jobs:
           const raw = String(process.env.SOURCE_AO_STAGING_API_BASE || "").trim();
           if (!raw) throw new Error("A staging API is required before the connected preview can be built.");
           const base = new URL(raw);
-          const approvedWorker = /^source-ao-api-staging\\.[a-z0-9-]+\\.workers\\.dev$/i.test(base.hostname.toLowerCase());
+          const approvedWorker = /^source-ao-api-staging\.[a-z0-9-]+\.workers\.dev$/i.test(base.hostname.toLowerCase());
           if (base.protocol !== "https:" || !approvedWorker ||
               base.username || base.password || base.port || base.pathname !== "/" || base.search || base.hash) {
             throw new Error("The live staging check received an unapproved API origin.");
