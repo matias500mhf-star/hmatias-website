@@ -6,6 +6,7 @@ const component = readFileSync(new URL("../src/components/SourceAoSearch.astro",
 const search = readFileSync(new URL("../../../source-ao/astro-search.js", import.meta.url), "utf8");
 const rfq = readFileSync(new URL("../../../source-ao/rfq.js", import.meta.url), "utf8");
 const header = readFileSync(new URL("../src/components/SiteHeader.astro", import.meta.url), "utf8");
+const contactForm = readFileSync(new URL("../src/components/ContactForm.astro", import.meta.url), "utf8");
 const homePt = readFileSync(new URL("../src/pages/index.astro", import.meta.url), "utf8");
 const homeEn = readFileSync(new URL("../src/pages/en/index.astro", import.meta.url), "utf8");
 
@@ -37,10 +38,16 @@ test("HMATIAS PT/EN navigation uses the same Supply & Procurement label without 
   assert.equal(header.includes('>"Supply & Procurement"</a>'), false);
 });
 
-test("HMATIAS PT/EN homepages use Supply & Procurement as the service name", () => {
+test("HMATIAS PT/EN homepages and contact form use Supply & Procurement as the service name", () => {
   assert.match(homePt, /Construção civil, manutenção e Supply & Procurement/);
-  assert.match(homePt, /Consultar serviços de Supply & Procurement/);
-  assert.equal(homePt.includes("fornecimento técnico"), false);
+  assert.ok(homePt.includes('id="supply-home-heading">Supply & Procurement'));
+  assert.ok(homePt.includes("Consultar catálogo Supply & Procurement"));
+  assert.equal(homePt.includes("Technical Procurement"), false);
   assert.match(homeEn, /Civil construction, maintenance and Supply & Procurement/);
-  assert.match(homeEn, /Review Supply & Procurement services/);
+  assert.ok(homeEn.includes('id="supply-home-heading">Supply & Procurement'));
+  assert.ok(homeEn.includes("Explore the Supply & Procurement catalogue"));
+  assert.equal(homeEn.includes("Technical Procurement"), false);
+  assert.ok(contactForm.includes('<option data-service-key="supply" value="Supply & Procurement">Supply & Procurement</option>'));
+  assert.ok(contactForm.includes('supply: "Supply & Procurement"'));
+  assert.equal(contactForm.includes("Technical Procurement"), false);
 });
