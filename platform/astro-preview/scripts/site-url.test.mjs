@@ -13,6 +13,18 @@ test("uses the explicit Astro site URL before deployment-specific defaults", () 
   );
 });
 
+test("uses the unique Cloudflare Pages deployment URL for preview canonicals", () => {
+  assert.equal(
+    resolveSiteUrl({
+      ASTRO_SITE_URL: "https://comercialhmatiasps.com",
+      CF_PAGES: "1",
+      CF_PAGES_BRANCH: "qa-base/hmatias-astro-20261111",
+      CF_PAGES_URL: "https://abc123.hmatias-astro-preview.pages.dev",
+    }),
+    "https://abc123.hmatias-astro-preview.pages.dev",
+  );
+});
+
 test("Vercel preview host overrides a shared production ASTRO_SITE_URL", () => {
   assert.equal(
     resolveSiteUrl({
