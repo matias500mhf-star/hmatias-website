@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   validateWebsiteLead,websiteLeadCors,websiteLeadConfig,verifyWebsiteLeadChallenge,createWebsiteLead,
-  listWebsiteLeads,websiteDeliveryReady,deliverWebsiteLeadAlerts
+  listWebsiteLeads,websiteDeliveryReady,deliverWebsiteLeadAlerts,websiteLeadNotificationRecipient
 } from '../src/website-leads.js';
 import {rateLimitPolicy} from '../src/security.js';
 import {encryptPrivateText} from '../src/sourcing.js';
@@ -40,6 +40,19 @@ test('Clean, Supply and Smart RFQ are accepted as explicit business lead types',
   assert.equal(validateWebsiteLead({...body,kind:'rfq',service:'Supply & Procurement'})?.kind,'rfq');
   assert.equal(validateWebsiteLead({...body,kind:'unknown'}),null);
 });
+test('supply and RFQ notifications route to the procurement inbox while other leads remain commercial',()=>{
+  const env={SOURCE_AO_ALERT_TO:'geral@comercialhmatiasps.com'};
+  assert.equal(websiteLeadNotificationRecipient({
+    kind:'contact',service:'Aquisição e fornecimento'
+  },env),'info@comercialhmatiasps.com');
+  assert.equal(websiteLeadNotificationRecipient({
+    kind:'rfq',service:'Technical procurement'
+  },env),'info@comercialhmatiasps.com');
+  assert.equal(websiteLeadNotificationRecipient({
+    kind:'contact',service:'Construção civil'
+  },env),'geral@comercialhmatiasps.com');
+});
+
 test('campaign attribution is strictly limited to public paths and non-identifying codes',()=>{
   const value=validateWebsiteLead({...body,attribution:{
     source:'Google',medium:'CPC',campaign:'facilities_luanda_2026',
