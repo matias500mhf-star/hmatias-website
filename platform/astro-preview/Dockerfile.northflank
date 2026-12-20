@@ -1,0 +1,19 @@
+# Northflank QA preview: build the Astro static site from the repository root
+# so imports from /images and /source-ao remain available.
+FROM node:26-bookworm-slim AS site-build
+
+WORKDIR /workspace
+COPY . .
+
+WORKDIR /workspace/platform/astro-preview
+RUN npm ci \
+    && npm run build \
+    && npm run verify
+
+# Serve only the generated static output; no application API or database is hosted here.
+FROM nginx:alpine
+
+COPY --from=site-build /workspace/platform/astro-preview/dist/ /usr/share/nginx/html/
+COPY northflank.nginx.conf /etc/nginx/conf.d/default.conf
+
+EXPOSE 8080
