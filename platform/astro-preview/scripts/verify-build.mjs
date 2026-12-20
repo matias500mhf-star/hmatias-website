@@ -377,7 +377,8 @@ assert.match(supplyHtml, /A gama do fabricante inclui a família Carbodiam INCIS
 assert.match(supplyHtml, /A referência exata e as condições de fornecimento para Angola são confirmadas antes da proposta/, "Portuguese Supply must preserve quotation and availability caveats");
 assert.doesNotMatch(supplyHtml, /General product family|Exact brand, measure and stock require confirmation|item-construction-general|item-pipes-profiles|item-electrical-materials|item-hvac|item-tools-equipment|item-pvc-polymer|item-industrial-supply|item-industrial-maintenance-consumables/i, "Portuguese Supply must not expose generic placeholder families as catalogue products");
 assert.ok(supplyHtml.includes("/source-ao/smart-rfq/"), "Supply page must link to SOURCE AO Smart RFQ");
-assert.match(supplyHtml, /A HMATIAS não declara existências próprias em armazém/i, "Portuguese Supply page must state that HMATIAS does not claim owned warehouse stock");
+assert.match(supplyHtml, /Actuamos através de consulta ao mercado fornecedor e coordenação da entrega/i, "Portuguese Supply page must explain the sourcing and delivery model");
+assert.match(supplyHtml, /Confirmamos disponibilidade, origem, preço, validade da proposta, transporte e prazo com o fornecedor antes da adjudicação/i, "Portuguese Supply page must state when commercial conditions are confirmed");
 const supplyImgCount = supplyHtml.split("<img").length - 1;
 const supplyImgWithAltCount = (supplyHtml.match(/<img[^>]*alt=/g) || []).length;
 assert.equal(supplyImgWithAltCount, supplyImgCount, "Every Supply page image must have an alt attribute");
@@ -395,7 +396,8 @@ assert.match(englishSupplyHtml, /id="supplyQuoteCart"/, "English Supply must ren
 assert.match(englishSupplyHtml, /data-supply-add-item=/, "English Supply catalogue products must be addable to the quotation list");
 assert.match(englishSupplyHtml, /Up to 20 items per request/, "English Supply must disclose the multi-item request limit");
 assert.doesNotMatch(englishSupplyHtml, /supply-request-checklist|Gather the details before requesting a quote|data-checklist-item=/, "English Supply must not rely on the local-only checklist");
-assert.match(englishSupplyHtml, /HMATIAS does not advertise owned stock/i, "English Supply page must avoid implying owned stock");
+assert.match(englishSupplyHtml, /We source through supplier enquiries and coordinate delivery/i, "English Supply page must explain the sourcing and delivery model");
+assert.match(englishSupplyHtml, /Availability, origin, price, quotation validity, transport and lead time are confirmed with the supplier before order approval/i, "English Supply page must state when commercial conditions are confirmed");
 assert.match(englishSupplyHtml, /supplySearchInput/, "English Supply page must provide product and reference search");
 assert.match(englishSupplyHtml, /supplyCatalogData/, "English Supply page must embed the public SOURCE AO catalogue index");
 const englishSupplyIndexMatch = englishSupplyHtml.match(/<script type="application\/json" id="supplyCatalogData">([\s\S]*?)<\/script>/);
