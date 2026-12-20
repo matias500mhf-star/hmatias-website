@@ -98,6 +98,65 @@
     $('#poPanel').hidden=false;
   }
 
+  function formatProposalAmount(value){
+    const amount=Number(value);if(!Number.isFinite(amount))return '—';
+    try{return new Intl.NumberFormat(english?'en-GB':'pt-AO',{minimumFractionDigits:2,maximumFractionDigits:2}).format(amount)+' Kz';}catch{return String(value)+' Kz';}
+  }
+  function renderPublicProposal(payload){
+    const panel=$('#proposalPanel');if(!panel)return;
+    const proposal=payload?.proposal;if(!payload?.available||!proposal){panel.hidden=true;return;}
+    panel.hidden=false;
+    const status=proposal.status||'sent';
+    const labels=english?{sent:'Sent',revised:'Revised',accepted:'Accepted',rejected:'Declined',expired:'Expired'}:{sent:'Enviada',revised:'Revista',accepted:'Aceite',rejected:'Recusada',expired:'Expirada'};
+    $('#proposalStatus').textContent=labels[status]||status;
+    $('#proposalReference').textContent=proposal.proposal_reference||'—';
+    $('#proposalTotal').textContent=formatProposalAmount(proposal.total_price_aoa);
+    $('#proposalValidity').textContent=proposal.expires_at?fmtDate(proposal.expires_at):copy('Não indicada','Not specified');
+    $('#proposalDelivery').textContent=proposal.delivery_location||'—';
+    $('#proposalRequiredBy').textContent=proposal.requested_by||copy('Não indicado','Not specified');
+    $('#proposalPayment').textContent=proposal.terms?.payment_terms||'—';
+    $('#proposalDeliveryTerms').textContent=proposal.terms?.delivery_terms||'—';
+    $('#proposalTax').textContent=proposal.terms?.tax_treatment||'—';
+    const list=$('#proposalItems');list.replaceChildren();
+    for(const item of proposal.items||[]){const li=document.createElement('li');li.textContent=[item.description,item.quantity==null?'':(item.quantity+' '+(item.unit||'')).trim(),item.specification||''].filter(Boolean).join(' · ');list.append(li);}
+    const notes=$('#proposalCustomerNotes');notes.textContent=proposal.customer_notes||'';notes.hidden=!proposal.customer_notes;
+    const actionsAllowed=['sent','revised'].includes(status);
+    $('#proposalDecisionActions').hidden=!actionsAllowed;
+    $('#proposalAccept').disabled=!actionsAllowed;$('#proposalReject').disabled=!actionsAllowed;
+    const feedback=$('#proposalFeedback');
+    feedback.textContent=proposal.decision_at?copy('Decisão registada em ','Decision recorded on ')+fmtDate(proposal.decision_at):
+      status==='expired'?copy('O prazo de validade desta proposta terminou.','This proposal has expired.'):
+      status==='accepted'?copy('Proposta aceite. A HMATIAS dará seguimento às verificações para emissão da Ordem de Compra.','Proposal accepted. HMATIAS will proceed with purchase-order checks.'):
+      status==='rejected'?copy('Esta proposta foi recusada. Contacte a HMATIAS para rever as condições.','This proposal was declined. Contact HMATIAS to discuss the terms.'):'';
+  }
+  async function loadPublicProposal(){
+    if(!requestId||purchaseOrderId||!token||!apiBase())return;
+    try{
+      const response=await fetch(apiBase()+'/api/sourcing-requests/'+encodeURIComponent(requestId)+'/proposal?token='+encodeURIComponent(token),{cache:'no-store',headers:{accept:'application/json'}});
+      const payload=await response.json().catch(()=>null);
+      if(response.ok&&payload?.ok===true)renderPublicProposal(payload);
+      else if(response.status===401||response.status===403||response.status===404)renderPublicProposal({available:false});
+    }catch{renderPublicProposal({available:false});}
+  }
+  async function submitProposalDecision(decision){
+    if(!requestId||!token||!apiBase())return;
+    const prompt=decision==='accepted'?copy('Confirma a aceitação desta proposta?','Do you confirm acceptance of this proposal?'):copy('Confirma a recusa desta proposta?','Do you confirm declining this proposal?');
+    if(!window.confirm(prompt))return;
+    const accept=$('#proposalAccept'),reject=$('#proposalReject'),feedback=$('#proposalFeedback');
+    accept.disabled=true;reject.disabled=true;feedback.textContent=copy('A registar a decisão…','Recording your decision…');
+    try{
+      const response=await fetch(apiBase()+'/api/sourcing-requests/'+encodeURIComponent(requestId)+'/proposal/decision?token='+encodeURIComponent(token),{method:'POST',cache:'no-store',headers:{'content-type':'application/json',accept:'application/json'},body:JSON.stringify({decision})});
+      const payload=await response.json().catch(()=>null);
+      if(!response.ok||payload?.ok!==true){
+        const code=payload?.error?.code||'decision_failed';
+        feedback.textContent=code==='proposal_expired'?copy('O prazo de validade terminou. Contacte a HMATIAS.','The proposal has expired. Contact HMATIAS.'):code==='proposal_already_decided'?copy('Esta proposta já recebeu uma decisão. Actualize a página.','This proposal already has a decision. Refresh the page.'):copy('Não foi possível registar a decisão. Actualize a página e tente novamente.','The decision could not be recorded. Refresh the page and try again.');
+        return;
+      }
+      await loadPublicProposal();
+      feedback.textContent=decision==='accepted'?copy('Aceitação registada. A HMATIAS dará seguimento às verificações para emissão da Ordem de Compra.','Acceptance recorded. HMATIAS will proceed with purchase-order checks.'):copy('Recusa registada. A equipa HMATIAS foi informada.','Decline recorded. The HMATIAS team has been informed.');
+    }catch{feedback.textContent=copy('Falha de ligação. A decisão não foi confirmada. Tente novamente.','Connection failed. The decision was not confirmed. Please try again.');}
+    finally{const active=['sent','revised'].includes($('#proposalStatus').textContent);accept.disabled=!active;reject.disabled=!active;}
+  }
   async function load(){
     const link=readLink();
     requestId=link.id;
@@ -136,6 +195,7 @@
       }else{
         if(!payload?.request)throw new Error('invalid_response');
         render(payload.request);
+        await loadPublicProposal();
       }
     }catch(error){
       if(error.status===403||error.status===401) showError(copy('Link privado inválido.','Invalid private link.'),copy('A chave deste endereço não corresponde ao pedido.','The key in this link does not match the request.'));
@@ -144,6 +204,8 @@
     }finally{clearTimeout(timeout);}
   }
 
+  $('#proposalAccept')?.addEventListener('click',()=>void submitProposalDecision('accepted'));
+  $('#proposalReject')?.addEventListener('click',()=>void submitProposalDecision('rejected'));
   window.addEventListener('pagehide',()=>{requestId='';purchaseOrderId='';token='';});
   document.addEventListener('DOMContentLoaded',load,{once:true});
 })();

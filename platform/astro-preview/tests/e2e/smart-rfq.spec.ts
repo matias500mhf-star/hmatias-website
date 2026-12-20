@@ -165,6 +165,15 @@ test.describe("SOURCE AO Smart RFQ", () => {
     }
   });
 
+  test("private tracking contains a hidden proposal panel until a verified proposal is available", async ({ page }) => {
+    for (const route of ["/source-ao/track/", "/en/source-ao/track/"]) {
+      await page.goto(route);
+      await expect(page.locator("#proposalPanel")).toHaveCount(1);
+      await expect(page.locator("#proposalPanel")).toBeHidden();
+      await expect(page.locator("#proposalAccept")).toBeDisabled();
+      await expect(page.locator("#proposalReject")).toBeDisabled();
+    }
+  });
   test("private tracking keeps access keys in the URL fragment, not the query string", async ({ page }) => {
     const accessToken = "a".repeat(64);
     await page.goto("/source-ao/track/#id=sr_0123456789abcdef&token=" + accessToken);
