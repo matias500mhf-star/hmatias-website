@@ -31,5 +31,5 @@ test("configured SOURCE AO search uses the public procurement mission endpoint",
 
 test("HMATIAS PT/EN navigation uses the same Supply & Procurement label without literal quotation marks", () => {
   assert.match(header, /isEnglish \? "Supply & Procurement" : "Supply & Procurement"/);
-  assert.doesNotMatch(header, />"Supply & Procurement"<\\/a>/);
+  assert.equal(header.includes('>"Supply & Procurement"</a>'), false);
 });
