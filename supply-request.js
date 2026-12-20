@@ -183,7 +183,7 @@
       form.appendChild(deliveryPanel);
     }
     deliveryPanel.querySelector('[data-supply-whatsapp]').href = 'https://wa.me/244948806673?text=' + encodeURIComponent(message);
-    deliveryPanel.querySelector('[data-supply-email]').href = 'mailto:geral@comercialhmatiasps.com?subject=' + encodeURIComponent(copy.messageTitle) + '&body=' + encodeURIComponent(message);
+    deliveryPanel.querySelector('[data-supply-email]').href = 'mailto:info@comercialhmatiasps.com?subject=' + encodeURIComponent(copy.messageTitle) + '&body=' + encodeURIComponent(message);
     deliveryPanel.querySelector('[data-supply-preview]').textContent = message;
     deliveryPanel.hidden = false;
     status.textContent = copy.status;
