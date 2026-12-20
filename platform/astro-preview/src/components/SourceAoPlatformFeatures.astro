@@ -1,0 +1,138 @@
+---
+const isEnglish = Astro.url.pathname.startsWith("/en/");
+const links = isEnglish
+  ? {
+      radar: "/en/source-ao/radar/",
+      rfq: "/en/source-ao/smart-rfq/",
+      partners: "/en/source-ao/partners/",
+      search: "#source-catalogue-search",
+    }
+  : {
+      radar: "/source-ao/radar/",
+      rfq: "/source-ao/smart-rfq/",
+      partners: "/source-ao/parceiros/",
+      search: "#source-catalogue-search",
+    };
+const copy = isEnglish
+  ? {
+      kicker: "02 / PUBLIC WORKSPACE",
+      title: "One workflow for research, verification and sourcing requests.",
+      intro: "Use the public tools to move from an incomplete requirement to a structured request. Internal supplier, review and commercial desks remain separate.",
+      searchTitle: "Catalogue search",
+      searchText: "Find published materials, equipment and service references by product name, category or technical specification.",
+      searchAction: "Search the catalogue",
+      radarTitle: "Opportunity Radar",
+      radarText: "Follow public commercial opportunities in Angola. Namibia and South Africa are used for material and equipment sourcing, not foreign tender monitoring.",
+      radarAction: "Open Opportunity Radar",
+      rfqTitle: "Smart RFQ",
+      rfqText: "Prepare a structured quotation request with item details, specifications, quantities, delivery location and timing.",
+      rfqAction: "Prepare a quotation request",
+      partnerTitle: "Partner network",
+      partnerText: "Submit a company profile and verifiable capabilities for review by the HMATIAS team.",
+      partnerAction: "Apply as a partner",
+      statusKicker: "EVIDENCE AND VERIFICATION",
+      status1: "Potential supplier",
+      status1Text: "A candidate or market reference has been identified. Availability is not confirmed.",
+      status2: "Source checked",
+      status2Text: "A public source has been reviewed and recorded. Current stock and price still require confirmation.",
+      status3: "Commercially confirmed",
+      status3Text: "The supplier has confirmed the relevant availability and terms for the specific request.",
+      note: "Search results and public references are not stock, price or delivery guarantees. Commercial claims require dated evidence and human review."
+    }
+  : {
+      kicker: "02 / ESPAÇO PÚBLICO",
+      title: "Um percurso comum para pesquisar, verificar e pedir cotação.",
+      intro: "Use as ferramentas públicas para transformar uma necessidade incompleta num pedido estruturado. As áreas internas de fornecedores, revisão e gestão comercial mantêm-se separadas.",
+      searchTitle: "Pesquisa de catálogo",
+      searchText: "Consulte referências publicadas de materiais, equipamentos e serviços por designação, categoria ou especificação técnica.",
+      searchAction: "Pesquisar catálogo",
+      radarTitle: "Radar de Oportunidades",
+      radarText: "Acompanhe oportunidades comerciais públicas em Angola. Namíbia e África do Sul são mercados de pesquisa de materiais e equipamentos, não de concursos estrangeiros.",
+      radarAction: "Abrir Radar de Oportunidades",
+      rfqTitle: "Smart RFQ",
+      rfqText: "Prepare um pedido de cotação estruturado com artigos, especificações, quantidades, local de entrega e prazo.",
+      rfqAction: "Preparar pedido de cotação",
+      partnerTitle: "Rede de parceiros",
+      partnerText: "Submeta o perfil da empresa e as capacidades comprováveis para avaliação pela equipa HMATIAS.",
+      partnerAction: "Candidatar-se como parceiro",
+      statusKicker: "ESTADOS DE EVIDÊNCIA E VERIFICAÇÃO",
+      status1: "Fornecedor potencial",
+      status1Text: "Foi identificada uma entidade candidata ou referência de mercado. A disponibilidade não está confirmada.",
+      status2: "Fonte verificada",
+      status2Text: "Uma fonte pública foi analisada e registada. O stock e o preço actuais continuam sujeitos a confirmação.",
+      status3: "Confirmação comercial",
+      status3Text: "O fornecedor confirmou a disponibilidade e as condições relevantes para o pedido concreto.",
+      note: "Resultados de pesquisa e referências públicas não garantem stock, preço nem entrega. As afirmações comerciais exigem evidência datada e revisão humana."
+    };
+---
+<section class="source-platform-tools" aria-labelledby="source-platform-tools-title">
+  <div class="source-platform-tools-heading">
+    <p class="source-kicker">{copy.kicker}</p>
+    <h2 id="source-platform-tools-title">{copy.title}</h2>
+    <p>{copy.intro}</p>
+  </div>
+  <div class="source-platform-tools-grid">
+    <a class="source-platform-tool source-platform-tool-search" href={links.search}>
+      <span class="source-platform-tool-index">01 / SEARCH</span>
+      <h3>{copy.searchTitle}</h3>
+      <p>{copy.searchText}</p>
+      <strong>{copy.searchAction} <span aria-hidden="true">↗</span></strong>
+    </a>
+    <a class="source-platform-tool" href={links.radar}>
+      <span class="source-platform-tool-index">02 / RADAR</span>
+      <h3>{copy.radarTitle}</h3>
+      <p>{copy.radarText}</p>
+      <strong>{copy.radarAction} <span aria-hidden="true">↗</span></strong>
+    </a>
+    <a class="source-platform-tool" href={links.rfq}>
+      <span class="source-platform-tool-index">03 / RFQ</span>
+      <h3>{copy.rfqTitle}</h3>
+      <p>{copy.rfqText}</p>
+      <strong>{copy.rfqAction} <span aria-hidden="true">↗</span></strong>
+    </a>
+    <a class="source-platform-tool" href={links.partners}>
+      <span class="source-platform-tool-index">04 / NETWORK</span>
+      <h3>{copy.partnerTitle}</h3>
+      <p>{copy.partnerText}</p>
+      <strong>{copy.partnerAction} <span aria-hidden="true">↗</span></strong>
+    </a>
+  </div>
+  <div class="source-verification">
+    <div class="source-verification-heading">
+      <p class="source-kicker">{copy.statusKicker}</p>
+      <p>{copy.note}</p>
+    </div>
+    <div class="source-verification-states">
+      <article><span>01</span><div><h3>{copy.status1}</h3><p>{copy.status1Text}</p></div></article>
+      <article><span>02</span><div><h3>{copy.status2}</h3><p>{copy.status2Text}</p></div></article>
+      <article><span>03</span><div><h3>{copy.status3}</h3><p>{copy.status3Text}</p></div></article>
+    </div>
+  </div>
+</section>
+<style>
+.source-platform-tools{padding:72px clamp(20px,8vw,120px);background:#fff;color:#10283b}
+.source-platform-tools-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,.62fr);column-gap:44px;align-items:end}
+.source-platform-tools-heading .source-kicker{grid-column:1/-1;margin:0 0 14px;color:#1265a5;font-size:9px;font-weight:750;letter-spacing:.16em}
+.source-platform-tools-heading h2{max-width:760px;margin:0;font-size:clamp(32px,4.4vw,54px);line-height:1.06;letter-spacing:-.055em;font-weight:540}
+.source-platform-tools-heading>p:last-child{margin:0;color:#5d6d7d;font-size:12px;line-height:1.85}
+.source-platform-tools-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:38px;border-top:1px solid #d7e0e8;border-left:1px solid #d7e0e8}
+.source-platform-tool{display:flex;min-width:0;flex-direction:column;align-items:flex-start;min-height:236px;padding:22px 20px;border-right:1px solid #d7e0e8;border-bottom:1px solid #d7e0e8;color:inherit;text-decoration:none;transition:background .18s ease}
+.source-platform-tool:hover{background:#f3f7fa}
+.source-platform-tool:focus-visible{outline:2px solid #1265a5;outline-offset:-3px}
+.source-platform-tool-index{color:#1265a5;font-size:9px;font-weight:750;letter-spacing:.13em}
+.source-platform-tool h3{margin:28px 0 9px;font-size:17px;letter-spacing:-.025em}
+.source-platform-tool p{margin:0;color:#5d6d7d;font-size:11px;line-height:1.8}
+.source-platform-tool strong{display:flex;gap:12px;align-items:center;margin-top:auto;padding-top:22px;color:#1265a5;font-size:10px}
+.source-verification{display:grid;grid-template-columns:minmax(220px,.7fr) minmax(0,1.3fr);gap:40px;margin-top:56px;padding:28px;background:#edf3f7}
+.source-verification-heading .source-kicker{margin:0 0 12px;color:#1265a5;font-size:9px;font-weight:750;letter-spacing:.14em}
+.source-verification-heading>p:last-child{margin:0;color:#5d6d7d;font-size:10px;line-height:1.8}
+.source-verification-states{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.source-verification-states article{display:flex;gap:12px;align-items:flex-start}
+.source-verification-states article>span{display:grid;place-items:center;flex:0 0 28px;width:28px;height:28px;border:1px solid #9bb4c9;color:#1265a5;font-size:9px;font-weight:750}
+.source-verification-states h3{margin:2px 0 7px;font-size:11px}
+.source-verification-states p{margin:0;color:#5d6d7d;font-size:10px;line-height:1.7}
+@media(max-width:1000px){.source-platform-tools-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.source-verification{grid-template-columns:1fr;gap:22px}}
+@media(max-width:720px){.source-platform-tools-heading{grid-template-columns:1fr;gap:14px}.source-platform-tools-heading .source-kicker{grid-column:auto}.source-platform-tools-grid{margin-top:28px}.source-platform-tool{min-height:210px;padding:18px}.source-verification-states{grid-template-columns:1fr}}
+@media(max-width:420px){.source-platform-tools-grid{grid-template-columns:1fr}.source-platform-tool{min-height:0}.source-platform-tool h3{margin-top:18px}}
+@media(prefers-reduced-motion:reduce){.source-platform-tool{transition:none}}
+</style>

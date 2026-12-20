@@ -8,7 +8,7 @@ const { apiBase = "", lang = "pt-AO", environment = "preview" } = Astro.props;
 const english = lang === "en";
 const apiConfigured = Boolean(apiBase);
 ---
-<section class="source-live-search" aria-labelledby="source-live-search-title">
+<section id="source-catalogue-search" class="source-live-search" aria-labelledby="source-live-search-title">
   <div class="source-live-search-head">
     <span class="source-search-kicker">{english ? "01 / PUBLIC CATALOGUE SEARCH" : "01 / PESQUISA DE CATÁLOGO"}</span>
     <h2 id="source-live-search-title">{english ? "Search materials, equipment and supply families." : "Pesquise materiais, equipamentos e famílias de fornecimento."}</h2>
