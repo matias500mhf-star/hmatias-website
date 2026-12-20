@@ -4,7 +4,7 @@ import {verifyPublicTurnstile} from './public-intake-security.js';
 
 const ALLOWED_ORIGINS=new Set(['https://comercialhmatiasps.com','https://www.comercialhmatiasps.com']);
 const STAGING_PREVIEW_ORIGIN='https://pr-327.hmatias-pr316-preview.pages.dev';
-const STAGING_API_HOST=/^source-ao-api-staging\\.[a-z0-9-]+\\.workers\\.dev$/i;
+const STAGING_API_HOST=/^source-ao-api-staging\.[a-z0-9-]+\.workers\.dev$/i;
 const KINDS=new Set(['contact','business','appointment','clean','supply','rfq']);
 const STATUSES=new Set(['received','triage','responded','closed']);
 const iso=()=>new Date().toISOString();
