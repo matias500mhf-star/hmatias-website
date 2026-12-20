@@ -3,12 +3,15 @@
   const form=document.getElementById('sourceAoSearchForm');
   const queryInput=document.getElementById('sourceAoSearchQuery');
   const locationInput=document.getElementById('sourceAoSearchLocation');
+  const quantityInput=document.getElementById('sourceAoSearchQuantity');
+  const priorityInput=document.getElementById('sourceAoSearchPriority');
+  const missionSummary=document.getElementById('sourceAoMissionSummary');
   const statusNode=document.getElementById('sourceAoSearchStatus');
   const categoriesNode=document.getElementById('sourceAoSearchCategories');
   const resultsNode=document.getElementById('sourceAoSearchResults');
   const moreWrap=document.getElementById('sourceAoSearchMoreWrap');
   const moreButton=document.getElementById('sourceAoSearchMore');
-  if(!form||!queryInput||!locationInput||!statusNode||!categoriesNode||!resultsNode||!moreWrap||!moreButton)return;
+  if(!form||!queryInput||!locationInput||!quantityInput||!priorityInput||!missionSummary||!statusNode||!categoriesNode||!resultsNode||!moreWrap||!moreButton)return;
 
   const isEn=String(document.documentElement.lang||'').toLowerCase().startsWith('en');
   const runtime=()=>window.SOURCE_AO_RUNTIME||{};
@@ -55,11 +58,33 @@
   let visibleCount=0;
   const pageSize=12;
 
+  function deadlineValue(){
+    if(priorityInput.value==='urgent')return 'urgent';
+    if(priorityInput.value==='this-week'){
+      const date=new Date();
+      date.setDate(date.getDate()+6);
+      const year=date.getFullYear();
+      const month=String(date.getMonth()+1).padStart(2,'0');
+      const day=String(date.getDate()).padStart(2,'0');
+      return year+'-'+month+'-'+day;
+    }
+    return '';
+  }
+
   function quotationUrl(row){
     const destination=new URL(isEn?'/en/source-ao/smart-rfq/':'/source-ao/smart-rfq/',window.location.origin);
     destination.searchParams.set('request',safeText(row.name));
     destination.searchParams.set('location',safeText(locationInput.value)||'Luanda');
     destination.searchParams.set('lang',isEn?'en':'pt');
+    const quantity=safeText(quantityInput.value);
+    if(quantity && Number.isFinite(Number(quantity)) && Number(quantity)>0){
+      destination.searchParams.set('quantity',quantity);
+    }
+    if(priorityInput.value==='urgent')destination.searchParams.set('urgency','urgent');
+    if(priorityInput.value==='this-week'){
+      const deadline=deadlineValue();
+      if(deadline)destination.searchParams.set('needed_by',deadline);
+    }
     if(row.type==='item'&&row.id){
       destination.searchParams.set('item',row.id);
       if(row.category)destination.searchParams.set('category',row.category);
@@ -69,6 +94,27 @@
       destination.searchParams.set('category','services-contractors');
     }
     return destination.pathname+destination.search;
+  }
+
+  function renderMissionSummary(mission){
+    missionSummary.replaceChildren();
+    missionSummary.hidden=false;
+    const interpretation=mission?.interpretation||{};
+    const heading=make('strong','',isEn?'Structured requirement':'Necessidade estruturada');
+    const category=interpretation[isEn?'label_en':'label_pt']||interpretation.category|| (isEn?'General sourcing':'Sourcing geral');
+    const details=make('p','',isEn
+      ?'Category: '+category+'. Priority: '+(mission.urgency==='urgent'?'urgent':'standard')+'. The request is not registered by this search.'
+      :'Categoria: '+category+'. Prioridade: '+(mission.urgency==='urgent'?'urgente':'normal')+'. Esta pesquisa não regista o pedido.');
+    const truth=make('p','',isEn
+      ?'Supplier, stock, price and delivery remain subject to direct commercial verification.'
+      :'Fornecedor, disponibilidade, preço e entrega continuam sujeitos a validação comercial directa.');
+    missionSummary.append(heading,details,truth);
+    if(mission.status==='manual_compliance_review_required'){
+      const review=make('p','',isEn
+        ?'This requirement needs a manual compliance review before supplier discovery.'
+        :'Este requisito necessita de revisão manual de conformidade antes de qualquer pesquisa de fornecedores.');
+      missionSummary.appendChild(review);
+    }
   }
 
   function renderRows(rows){
@@ -124,6 +170,7 @@
 
   function showCategory(category){
     if(!catalogue)return;
+    missionSummary.hidden=true;
     selectedCategory=category;
     updateCategoryButtons();
     queryInput.value='';
@@ -178,13 +225,21 @@
     event.preventDefault();
     const query=safeText(queryInput.value);
     const locationValue=safeText(locationInput.value)||'Luanda';
+    const quantity=safeText(quantityInput.value);
     if(query.length<2)return;
+    if(quantity && (!Number.isFinite(Number(quantity))||Number(quantity)<=0||Number(quantity)>1e9)){
+      quantityInput.setCustomValidity(isEn?'Enter a quantity greater than zero.':'Indique uma quantidade superior a zero.');
+      quantityInput.reportValidity();
+      return;
+    }
+    quantityInput.setCustomValidity('');
     const current=++sequence;
     selectedCategory='all';
     updateCategoryButtons();
     statusNode.textContent=isEn?'Searching the published catalogue…':'A pesquisar no catálogo publicado…';
     resultsNode.hidden=true;
     moreWrap.hidden=true;
+    missionSummary.hidden=true;
     try{
       const payload=await window.SourceAOAPI.search(query,locationValue);
       if(current!==sequence)return;
@@ -194,6 +249,27 @@
       statusNode.textContent=isEn
         ?(count+' public references · Source: '+sourceNotice(payload.source)+'. Supplier, stock, price and delivery require commercial confirmation.')
         :(count+' referências públicas · Fonte: '+sourceNotice(payload.source)+'. Fornecedor, stock, preço e entrega exigem confirmação comercial.');
+      if(window.SourceAOAPI.isConfigured()){
+        const deadline=priorityInput.value==='urgent'?'urgent':deadlineValue();
+        try{
+          const missionPayload=await window.SourceAOAPI.procurementMission(query,locationValue,{neededBy:deadline,quantity:quantity||null});
+          if(current!==sequence)return;
+          if(missionPayload?.ok&&missionPayload.mission){
+            renderMissionSummary(missionPayload.mission);
+          }
+        }catch{
+          if(current!==sequence)return;
+          missionSummary.hidden=false;
+          missionSummary.textContent=isEn
+            ?'The catalogue search worked, but structured mission analysis is temporarily unavailable. Continue through Smart RFQ.'
+            :'A pesquisa do catálogo funcionou, mas a análise estruturada está temporariamente indisponível. Continue através do Smart RFQ.';
+        }
+      }else{
+        missionSummary.hidden=false;
+        missionSummary.textContent=isEn
+          ?'Preview mode: quantity and priority will be carried into Smart RFQ. This search does not register a request or confirm stock.'
+          :'Modo de pré-visualização: quantidade e prioridade seguem para o Smart RFQ. Esta pesquisa não regista o pedido nem confirma disponibilidade.';
+      }
     }catch{
       if(current!==sequence)return;
       resultsNode.hidden=true;
