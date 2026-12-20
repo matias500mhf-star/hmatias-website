@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 const component = readFileSync(new URL("../src/components/SourceAoSearch.astro", import.meta.url), "utf8");
 const search = readFileSync(new URL("../../../../source-ao/astro-search.js", import.meta.url), "utf8");
 const rfq = readFileSync(new URL("../../../../source-ao/rfq.js", import.meta.url), "utf8");
+const header = readFileSync(new URL("../src/components/SiteHeader.astro", import.meta.url), "utf8");
 
 test("SOURCE AO public search captures quantity and priority in PT/EN", () => {
   assert.match(component, /id="sourceAoSearchQuantity"/);
@@ -26,4 +27,9 @@ test("configured SOURCE AO search uses the public procurement mission endpoint",
   assert.match(search, /SourceAOAPI.procurementMission/);
   assert.match(search, /manual_compliance_review_required/);
   assert.match(search, /does not register a request/i);
+});
+
+test("HMATIAS PT/EN navigation uses the same Supply & Procurement label without literal quotation marks", () => {
+  assert.match(header, /isEnglish \? "Supply & Procurement" : "Supply & Procurement"/);
+  assert.doesNotMatch(header, />"Supply & Procurement"<\\/a>/);
 });
