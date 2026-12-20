@@ -150,7 +150,7 @@ function trackingUrl(path){
 }
 function link(label,href,primary=false){const a=document.createElement('a');a.textContent=label;a.href=href;a.className=primary?'primary':'secondary';return a;}
 function paragraph(parent,text){const p=document.createElement('p');p.textContent=text;parent.append(p);return p;}
-function whatsapp(message){return 'https://wa.me/244974 429 090?text='+encodeURIComponent(message);}
+function whatsapp(message){return 'https://wa.me/244974429090?text='+encodeURIComponent(message);}
 function message(data){
   return ['SOURCE AO · Pedido de cotação / RFQ',...data.items.map((item,i)=>`${i+1}. ${item.description} | ${item.quantity} ${item.unit}${item.specification?' | '+item.specification:''}`),`Local: ${data.location}`,`Necessário até: ${data.needed_by||copy('a confirmar','to confirm')}`].join('\n');
 }
