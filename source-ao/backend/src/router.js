@@ -220,11 +220,11 @@ export default {
           response=await updatePurchaseOrderCompliance(request,env,url.pathname.split('/').at(-2));
         }else{
           const publicRequest=url.pathname.match(/^\/api\/sourcing-requests\/([^/]+)$/);
-          if(publicRequest && request.method==='GET'){
-            response=await getSourcingRequest(request,env,publicRequest[1]);
           const publicProposal=url.pathname.match(/^\/api\/sourcing-requests\/(sr_[0-9a-f-]{36})\/proposal$/);
           const proposalDecision=url.pathname.match(/^\/api\/sourcing-requests\/(sr_[0-9a-f-]{36})\/proposal\/decision$/);
-          if(publicProposal && request.method==='GET'){
+          if(publicRequest && request.method==='GET'){
+            response=await getSourcingRequest(request,env,publicRequest[1]);
+          }else if(publicProposal && request.method==='GET'){
             response=await getPublicProposal(request,env,publicProposal[1]);
           }else if(proposalDecision && request.method==='POST'){
             response=await respondToPublicProposal(request,env,proposalDecision[1]);
