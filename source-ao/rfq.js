@@ -335,7 +335,7 @@ function trackingUrl(path){
 }
 function link(label,href,primary=false){const a=document.createElement('a');a.textContent=label;a.href=href;a.className=primary?'primary':'secondary';return a;}
 function paragraph(parent,text){const p=document.createElement('p');p.textContent=text;parent.append(p);return p;}
-function whatsapp(message){return 'https://wa.me/244948806673?text='+encodeURIComponent(message);}
+function whatsapp(message){return 'https://wa.me/244974 429 090?text='+encodeURIComponent(message);}
 function message(data){
   const buyer=data.buyer_type==='individual'?copy('Particular','Individual'):data.buyer_type==='institution'?copy('Instituição pública / estatal','Public institution / authority'):copy('Empresa','Company');
   const channel=data.contact_channel==='email'?'E-mail':data.contact_channel==='phone'?copy('Telefone','Phone'):'WhatsApp';
