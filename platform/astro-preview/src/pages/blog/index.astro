@@ -11,8 +11,8 @@ const featuredDate = featured?.data.pubDate.toLocaleDateString("pt-AO",{day:"2-d
 const categories = [...new Set(posts.map((post)=>post.data.category))];
 const categoryGroups = categories.map((category)=>({name:category,id:"categoria-"+category.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),items:posts.filter((post)=>post.data.category===category&&post.id!==featured?.id)})).filter((group)=>group.items.length>0);
 ---
-<BaseLayout title="Blog HMATIAS | Perspetivas empresariais e guias práticos" description="Guias técnicos e notas sobre aquisição e fornecimento, construção, manutenção e operações em Angola, com enfoque em critérios de avaliação e métodos de trabalho aplicáveis à atividade da HMATIAS.">
-  <div class="preview-bar"><span><i aria-hidden="true"></i> PUBLICAÇÕES HMATIAS</span><span>OBRAS · AQUISIÇÃO E FORNECIMENTO · OPERAÇÕES</span></div>
+<BaseLayout title="Blog HMATIAS | Perspetivas empresariais e guias práticos" description="Guias técnicos e notas sobre Supply & Procurement, construção, manutenção e operações em Angola, com enfoque em critérios de avaliação e métodos de trabalho aplicáveis à atividade da HMATIAS.">
+  <div class="preview-bar"><span><i aria-hidden="true"></i> PUBLICAÇÕES HMATIAS</span><span>OBRAS · SUPPLY & PROCUREMENT · OPERAÇÕES</span></div>
   <SiteHeader />
   <main class="editorial-page">
     <section class="editorial-hero" aria-labelledby="pages-blog-index-section-1-heading">
