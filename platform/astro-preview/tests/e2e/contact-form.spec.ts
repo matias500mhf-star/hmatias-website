@@ -2,9 +2,9 @@ import { expect, test } from "@playwright/test";
 
 const contactRoutes = [
   { route: "/", language: "pt", service: "Aquisição e fornecimento", previewMessage: "Ambiente de pré-visualização" },
-  { route: "/contacto/", language: "pt", service: "Aquisição e fornecimento técnico", previewMessage: "Ambiente de pré-visualização" },
+  { route: "/contacto/", language: "pt", service: "Aquisição e fornecimento", previewMessage: "Ambiente de pré-visualização" },
   { route: "/en/", language: "en", service: "Supply & Procurement", previewMessage: "Preview environment" },
-  { route: "/en/contact/", language: "en", service: "Technical procurement and supply", previewMessage: "Preview environment" },
+  { route: "/en/contact/", language: "en", service: "Supply & Procurement", previewMessage: "Preview environment" },
 ];
 
 test.describe("HMATIAS general contact intake", () => {
