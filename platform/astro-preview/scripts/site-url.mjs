@@ -13,6 +13,17 @@ export function resolveSiteUrl(env = process.env) {
     return previewUrl.origin;
   }
 
+  // Cloudflare Pages supplies a unique HTTPS URL for each deployment.
+  // Prefer it to shared project URLs so preview canonicals remain isolated.
+  const cloudflarePagesUrl = String(env.CF_PAGES_URL ?? "").trim();
+  if (cloudflarePagesUrl) {
+    const pagesUrl = new URL(cloudflarePagesUrl);
+    if (pagesUrl.protocol !== "https:") {
+      throw new Error("CF_PAGES_URL must use HTTPS.");
+    }
+    return pagesUrl.origin;
+  }
+
   const explicitSiteUrl = String(env.ASTRO_SITE_URL ?? env.ASTRO_PREVIEW_SITE_URL ?? "").trim();
   if (explicitSiteUrl) {
     const explicitUrl = new URL(explicitSiteUrl);
