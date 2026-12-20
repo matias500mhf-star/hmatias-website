@@ -24,7 +24,7 @@ function manualLink(node,payload,reference=''){
  const text=(reference?'Referência: '+reference+'\n':'')+
   'HMATIAS - Pedido '+payload.kind+'\nNome: '+payload.name+'\nTelefone: '+payload.phone+'\nEmail: '+payload.email+
   '\nServiço: '+payload.service+'\nLocal: '+payload.location+'\nDetalhes: '+payload.details;
- const a=document.createElement('a');a.href='https://wa.me/244974 429 090?text='+encodeURIComponent(text.slice(0,3400));
+ const a=document.createElement('a');a.href='https://wa.me/244974429090?text='+encodeURIComponent(text.slice(0,3400));
  a.target='_blank';a.rel='noopener noreferrer';
  a.textContent=en?'Continue via WhatsApp':'Continuar pelo WhatsApp';
  a.className='btn btn-outline';a.dataset.hmatiasFallback='true';a.style.marginTop='12px';node.insertAdjacentElement('afterend',a);
