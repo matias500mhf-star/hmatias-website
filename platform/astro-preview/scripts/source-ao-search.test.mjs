@@ -3,8 +3,8 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 
 const component = readFileSync(new URL("../src/components/SourceAoSearch.astro", import.meta.url), "utf8");
-const search = readFileSync(new URL("../../../../source-ao/astro-search.js", import.meta.url), "utf8");
-const rfq = readFileSync(new URL("../../../../source-ao/rfq.js", import.meta.url), "utf8");
+const search = readFileSync(new URL("../../../source-ao/astro-search.js", import.meta.url), "utf8");
+const rfq = readFileSync(new URL("../../../source-ao/rfq.js", import.meta.url), "utf8");
 const header = readFileSync(new URL("../src/components/SiteHeader.astro", import.meta.url), "utf8");
 
 test("SOURCE AO public search captures quantity and priority in PT/EN", () => {
