@@ -97,16 +97,54 @@ test.describe("HMATIAS general contact intake", () => {
     await expect(page.locator("#contactForm")).toBeVisible();
     await expect(page.locator(".header-cta")).toHaveAttribute("href", "#contact");
   });
+  test("manual fallback routes supply and general requests to the correct inbox", async ({ page }) => {
+    await page.route("**/website-lead-intake.js*", (route) => route.abort());
+    await page.goto("/");
+    const panel = page.locator("[data-hm-contact-panel]");
+    await panel.evaluate((node) => { (node as HTMLElement).dataset.preview = "false"; });
+    const form = page.locator("#contactForm");
+
+    await form.locator("#hm-contact-name").fill("Teste de encaminhamento");
+    await form.locator("#hm-contact-company").fill("Empresa de Teste");
+    await form.locator("#hm-contact-email").fill("teste@example.com");
+    await form.locator("#hm-contact-phone").fill("+244900000000");
+    await form.locator("#hm-contact-service").selectOption({ label: "Aquisição e fornecimento" });
+    await form.locator("#hm-contact-supply-item").fill("Perfil tubular de aço");
+    await form.locator("#hm-contact-supply-quantity").fill("12");
+    await form.locator("#hm-contact-supply-unit").selectOption("unit");
+    await form.locator("#hm-contact-supply-specification").fill("Aço S235JR, secção 40 × 40 mm.");
+    await form.locator("#hm-contact-location").fill("Viana, Luanda");
+    await form.locator("#hm-contact-details").fill("Pedido de cotação para material de construção.");
+    await form.locator("#hm-contact-consent").check();
+    await form.locator('button[type="submit"]').click();
+    const supplyEmail = page.locator('[data-hm-contact-fallback-actions] a[href^="mailto:"]');
+    await expect(supplyEmail).toHaveAttribute("href", /^mailto:info@comercialhmatiasps\.com/);
+
+    await page.goto("/");
+    const generalPanel = page.locator("[data-hm-contact-panel]");
+    await generalPanel.evaluate((node) => { (node as HTMLElement).dataset.preview = "false"; });
+    const generalForm = page.locator("#contactForm");
+    await generalForm.locator("#hm-contact-name").fill("Teste de encaminhamento");
+    await generalForm.locator("#hm-contact-phone").fill("+244900000000");
+    await generalForm.locator("#hm-contact-service").selectOption({ label: "Construção civil e remodelação" });
+    await generalForm.locator("#hm-contact-location").fill("Viana, Luanda");
+    await generalForm.locator("#hm-contact-details").fill("Pedido geral de avaliação de obra.");
+    await generalForm.locator("#hm-contact-consent").check();
+    await generalForm.locator('button[type="submit"]').click();
+    const generalEmail = page.locator('[data-hm-contact-fallback-actions] a[href^="mailto:"]');
+    await expect(generalEmail).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\.com/);
+  });
+
   test("homepage reveals structured supply fields only for technical supply requests", async ({ page }) => {
     const languages = [
       {
         route: "/",
-        service: "Aquisição e fornecimento técnico",
+        service: "Aquisição e fornecimento",
         otherService: "Construção civil e remodelação"
       },
       {
         route: "/en/",
-        service: "Technical procurement and supply",
+        service: "Supply & Procurement",
         otherService: "Civil construction and remodelling"
       }
     ];
