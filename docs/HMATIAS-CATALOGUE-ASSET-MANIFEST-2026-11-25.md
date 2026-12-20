@@ -9,7 +9,7 @@ A classificação abaixo descreve o conteúdo visual observável nos ficheiros l
 - **Material/logística:** a imagem mostra material armazenado ou transportado; não prova disponibilidade actual nem stock.
 - **Associação de obra:** pendente enquanto não existir ligação a contrato, relatório, ordem de serviço, registo fotográfico original ou outro arquivo interno aprovado.
 
-## Registos de execução — 9 imagens do arquivo anterior
+## Registos de execução — 11 imagens do arquivo anterior
 
 | Ficheiro | O que a imagem permite descrever | Limite editorial |
 |---|---|---|
@@ -22,6 +22,9 @@ A classificação abaixo descreve o conteúdo visual observável nos ficheiros l
 | `anexo-coberto-estrutura-metalica.webp` | Área coberta junto a uma edificação, com estrutura metálica e cobertura | Não afirmar dimensões, desempenho ou conclusão integral |
 | `caixilharia-vidro-fumado.webp` | Vãos com perfis de alumínio, painéis de vidro fumado e porta de correr | Não afirmar espessura, desempenho térmico/acústico ou certificação |
 | `instalacoes-embutidas-construcao.webp` | Interior em construção com paredes de bloco, tubagens e caixas técnicas visíveis | Não inferir ensaios, ligações finais ou funcionamento das instalações |
+
+| `pavilhao-industrial-estrutura-metalica-interior-20220903.webp` | Interior de espaço coberto, com estrutura metálica de cobertura e muretes perimetrais visíveis | Não inferir uso, dimensão, capacidade ou conclusão da instalação |
+| `pavilhao-industrial-cofragem-fundacoes-20220702.webp` | Linhas de fundação com cofragem instalada e trabalhos de alinhamento antes da betonagem | Não inferir dimensões, volume, classe de betão, data de execução ou conclusão |
 
 ## Materiais e logística — 3 imagens no catálogo
 
@@ -54,4 +57,4 @@ Os três ficheiros abaixo foram convertidos a partir das fotografias originais n
 4. Rever as legendas com base no documento interno; não acrescentar quantidades, datas, dimensões, normas, desempenho ou estado de conclusão sem prova.
 5. Preservar a distinção entre execução, materiais e logística.
 
-**Estado:** revisão visual concluída; a associação documental e a autorização individual dos 12 activos preexistentes devem ser confirmadas no arquivo interno antes de qualquer publicação no domínio oficial.
+**Estado:** revisão visual concluída para os 14 activos preexistentes e os 3 registos privados de Luanda; a associação documental e a autorização individual de cada fotografia antiga devem ser confirmadas no arquivo interno antes de qualquer publicação no domínio oficial.
