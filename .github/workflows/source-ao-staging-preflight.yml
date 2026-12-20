@@ -214,10 +214,11 @@ jobs:
           console.log('All six required staging API Worker secret names are present; values were not read.');
           NODE
 
-      - name: Verify staging API and database acceptance checks
+      - name: Verify staging readiness and procurement acceptance (intake config is checked post-deploy)
         if: steps.config.outputs.ready == 'true'
         env:
           SOURCE_AO_API_BASE: ${{ env.SOURCE_AO_API_BASE }}
+          SOURCE_AO_SMOKE_SKIP_INTAKE_CONFIG: "true"
         run: npm run smoke:staging
 
       - name: Verify public staging frontend isolation
