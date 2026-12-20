@@ -43,7 +43,7 @@ for (const route of generatedRoutes) {
     let routeReady = true;
     for (const viewport of viewports) {
       await page.setViewportSize({ width: viewport.width, height: viewport.height });
-      const response = await page.goto(route, { waitUntil: "domcontentloaded" });
+      const response = await page.goto(route, { waitUntil: "load" });
       if (response?.status() !== 200) {
         issues.push("HTTP " + (response?.status() ?? "sem resposta") + " em " + viewport.name);
         routeReady = false;
