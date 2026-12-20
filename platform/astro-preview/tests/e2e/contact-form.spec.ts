@@ -1,13 +1,28 @@
 import { expect, test } from "@playwright/test";
 
 const contactRoutes = [
-  { route: "/", language: "pt", service: "Aquisição e fornecimento técnico", previewMessage: "Ambiente de pré-visualização" },
+  { route: "/", language: "pt", service: "Aquisição e fornecimento", previewMessage: "Ambiente de pré-visualização" },
   { route: "/contacto/", language: "pt", service: "Aquisição e fornecimento técnico", previewMessage: "Ambiente de pré-visualização" },
-  { route: "/en/", language: "en", service: "Technical procurement and supply", previewMessage: "Preview environment" },
+  { route: "/en/", language: "en", service: "Supply & Procurement", previewMessage: "Preview environment" },
   { route: "/en/contact/", language: "en", service: "Technical procurement and supply", previewMessage: "Preview environment" },
 ];
 
 test.describe("HMATIAS general contact intake", () => {
+  test("homepage quotation CTA scrolls to the contact form in the same page", async ({ page }) => {
+    await page.goto("/");
+    const portugueseCta = page.locator(".header-cta");
+    await expect(portugueseCta).toHaveAttribute("href", "#contacto");
+    await portugueseCta.evaluate((link) => (link as HTMLAnchorElement).click());
+    await expect(page).toHaveURL(/#contacto$/);
+    await expect(page.locator("#contactForm")).toBeVisible();
+
+    await page.goto("/en/");
+    const englishCta = page.locator(".header-cta");
+    await expect(englishCta).toHaveAttribute("href", "#contact");
+    await englishCta.evaluate((link) => (link as HTMLAnchorElement).click());
+    await expect(page).toHaveURL(/#contact$/);
+    await expect(page.locator("#contactForm")).toBeVisible();
+  });
   for (const entry of contactRoutes) {
     test(entry.route + " exposes a complete, preview-safe contact form", async ({ page }) => {
       const intakeRequests: string[] = [];
