@@ -1,8 +1,10 @@
 name: Astro prototype QA
 
 on:
-  # The PR is the single source of truth for this QA branch. Avoid running
-  # duplicate expensive builds for both push and pull_request on each commit.
+  # Run the full release checks for commits pushed to the dedicated QA branch.
+  push:
+    branches:
+      - qa-base/hmatias-astro-20261111
   pull_request:
     types: [opened, synchronize, reopened]
     paths:
@@ -40,7 +42,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: astro-prototype-${{ github.event.pull_request.number || github.ref }}
+  group: astro-prototype-${{ github.event.pull_request.head.ref || github.ref_name }}
   cancel-in-progress: true
 
 jobs:
