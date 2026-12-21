@@ -131,12 +131,10 @@ test.describe("HMATIAS Supply catalogue search", () => {
 
   test("product search ignores accents and punctuation", async ({ page }) => {
     await page.goto("/supply/");
-    await page.locator("#supplySearchInput").fill("ferramentas perfuracao");
-    await expect(
-      page.locator("#supplyProductGrid article").filter({
-        hasText: "Ferramentas diamantadas para corte, perfuração e desbaste"
-      }).first()
-    ).toBeVisible();
+    await page.locator("#supplySearchInput").fill("diametro 15454");
+    const product = page.locator("#supplyProductGrid article").filter({ hasText: "15454" }).first();
+    await expect(product).toBeVisible();
+    await expect(product.locator(".supply-product-spec")).toContainText("Diâmetro: Ø350 mm.");
   });
 
   test("family search shortcuts filter the catalogue without leaving Supply", async ({ page }) => {
