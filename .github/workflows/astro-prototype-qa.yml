@@ -1,15 +1,8 @@
 name: Astro prototype QA
 
 on:
-  push:
-    branches:
-      - "qa-base/hmatias-astro-20261111"
-    paths:
-      - "platform/astro-preview/**"
-      - "source-ao/rfq.js"
-      - "source-ao/rfq-model.js"
-      - "source-ao/backend/**"
-      - ".github/workflows/astro-prototype-qa.yml"
+  # The PR is the single source of truth for this QA branch. Avoid running
+  # duplicate expensive builds for both push and pull_request on each commit.
   pull_request:
     types: [opened, synchronize, reopened]
     paths:
