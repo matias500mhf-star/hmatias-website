@@ -186,7 +186,7 @@ for (const homepage of homepageRoutes) {
     const quotationLink = page.locator(".footer-contacts a[data-analytics-event='quote_cta_click']");
     await expect(quotationLink).toBeVisible();
     await expect(quotationLink).toContainText(homepage.language === "en" ? "Request a commercial quotation" : "Solicitar proposta comercial");
-    await expect(quotationLink).toHaveAttribute("href", homepage.language === "en" ? "#contact" : "#contacto");
+    await expect(quotationLink).toHaveAttribute("href", homepage.language === "en" ? "/en/contact/" : "/contacto/");
     await expect(quotationLink).not.toHaveAttribute("target");
     await expect(quotationLink).not.toHaveAttribute("rel", /noopener noreferrer/);
 
@@ -331,7 +331,7 @@ for (const route of [
     await expect(covers).toHaveCount(7);
     const missingCredits = await page.locator(".editorial-feature-visual, .editorial-card-cover").evaluateAll((figures) =>
       figures.filter((figure) => !figure.querySelector("img[alt]")?.getAttribute("alt")?.trim() ||
-        !figure.querySelector("figcaption a[href*='unsplash.com/photos/']"))
+        !figure.querySelector("figcaption a[href^='https://unsplash.com/']"))
         .map((figure) => figure.textContent?.trim() || "Uncredited editorial image")
     );
     expect(missingCredits).toEqual([]);
