@@ -57,7 +57,7 @@ for (const homepage of homepageRoutes) {
     await expect(page.locator(".partner-section")).toContainText(homepage.language === "en" ? "REFERENCED COMPANIES" : "EMPRESAS REFERENCIADAS");
     await expect(page.locator("#partner-section-heading")).toContainText(homepage.language === "en" ? "Suppliers and specialist" : "Fornecedores e colaboradores");
     await expect(page.locator(".partner-section")).not.toContainText(/AfriNex Technologies|NEXORA|FORMICASA/i);
-    await expect(page.locator(".header-actions .header-cta")).toHaveAttribute("href", homepage.language === "en" ? "/en/contact/" : "/contacto/");
+    await expect(page.locator(".header-actions .header-cta")).toHaveAttribute("href", homepage.language === "en" ? "#contact" : "#contacto");
     await expect(page.locator("a[href*='synvor-industrial.com']")).toHaveCount(0);
     const hero = page.locator(".hero");
     await expect(hero.locator("h1")).toContainText(homepage.language === "en" ? "Civil construction, maintenance and procurement" : "Construção civil, manutenção e fornecimento técnico");
@@ -144,7 +144,7 @@ for (const homepage of homepageRoutes) {
     const sourceTargets = await nav.locator(".nav-item").nth(3).locator(".nav-submenu a").evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).getAttribute("href")));
     expect(sourceTargets).toEqual(expectedSourceTargets);
     const quoteLink = nav.locator(".nav-quote");
-    await expect(quoteLink).toHaveAttribute("href", homepage.language === "en" ? "/en/contact/" : "/contacto/");
+    await expect(quoteLink).toHaveAttribute("href", homepage.language === "en" ? "#contact" : "#contacto");
     await expect(quoteLink).not.toHaveAttribute("target");
     await expect(quoteLink).not.toHaveAttribute("rel", /noopener noreferrer/);
 
@@ -186,7 +186,7 @@ for (const homepage of homepageRoutes) {
     const quotationLink = page.locator(".footer-contacts a[data-analytics-event='quote_cta_click']");
     await expect(quotationLink).toBeVisible();
     await expect(quotationLink).toContainText(homepage.language === "en" ? "Request a commercial quotation" : "Solicitar proposta comercial");
-    await expect(quotationLink).toHaveAttribute("href", homepage.language === "en" ? "/en/contact/" : "/contacto/");
+    await expect(quotationLink).toHaveAttribute("href", homepage.language === "en" ? "#contact" : "#contacto");
     await expect(quotationLink).not.toHaveAttribute("target");
     await expect(quotationLink).not.toHaveAttribute("rel", /noopener noreferrer/);
 
@@ -328,7 +328,7 @@ for (const route of [
     expect(response?.status()).toBe(200);
     await expect(page.locator("html")).toHaveAttribute("lang", route.language);
     const covers = page.locator(".editorial-feature-visual img, .editorial-card-cover img");
-    await expect(covers).toHaveCount(6);
+    await expect(covers).toHaveCount(7);
     const missingCredits = await page.locator(".editorial-feature-visual, .editorial-card-cover").evaluateAll((figures) =>
       figures.filter((figure) => !figure.querySelector("img[alt]")?.getAttribute("alt")?.trim() ||
         !figure.querySelector("figcaption a[href*='unsplash.com/photos/']"))
