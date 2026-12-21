@@ -3,200 +3,78 @@ name: HMATIAS Lighthouse Quality
 on:
   pull_request:
     branches: ["main"]
+    paths:
+      - "platform/astro-preview/**"
+      - "images/**"
+      - "company-profile.json"
+      - "source-ao/data/public-catalog.json"
+      - ".github/workflows/site-quality.yml"
+      - ".github/workflows/jekyll-docker.yml"
   workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: astro-site-quality-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
 
 jobs:
   lighthouse:
     runs-on: ubuntu-latest
+    timeout-minutes: 40
+    defaults:
+      run:
+        working-directory: platform/astro-preview
+    env:
+      ASTRO_PREVIEW_SITE_URL: https://pr-327.hmatias-pr316-preview.pages.dev
+      PUBLIC_INDEXING_ENABLED: "false"
+      PUBLIC_ANALYTICS_ENABLED: "false"
+      PUBLIC_SOURCE_AO_API_BASE: ""
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+
+      - name: Set up Node.js from the Astro project pin
+        uses: actions/setup-node@v7
         with:
-          node-version: "22"
-      - name: Start local site
-        shell: bash
-        run: |
-          python3 -m http.server 8080 --bind 127.0.0.1 >/tmp/hmatias-http.log 2>&1 &
-          for i in {1..20}; do
-            if curl -fsS http://127.0.0.1:8080/ >/dev/null; then exit 0; fi
-            sleep 1
-          done
-          cat /tmp/hmatias-http.log
-          exit 1
-      - name: Audit homepages and credibility pages
-        shell: bash
-        run: |
-          set -euo pipefail
-          chrome_flags="--headless --no-sandbox --disable-dev-shm-usage --disable-gpu"
-          # Keep this regression gate deterministic and focused on first-party code.
-          # Consent/analytics integrations are validated separately by integrity/privacy checks.
-          blocked_external=(
-            '--blocked-url-patterns=*://consent.cookiebot.com/*'
-            '--blocked-url-patterns=*://consentcdn.cookiebot.com/*'
-            '--blocked-url-patterns=*://www.googletagmanager.com/*'
-            '--blocked-url-patterns=*://www.google-analytics.com/*'
-          )
+          node-version-file: platform/astro-preview/.node-version
+          cache: npm
+          cache-dependency-path: platform/astro-preview/package-lock.json
 
-          run_lighthouse() {
-            local url="$1"
-            local output="$2"
-            local preset="${3:-}"
-            local attempt
-            rm -f "$output"
-            for attempt in 1 2 3; do
-              echo "Lighthouse attempt $attempt/3: $url"
-              if [ "$preset" = "desktop" ]; then
-                if npx --yes lighthouse@13.5.0 "$url" \
-                  --quiet --preset=desktop --chrome-flags="$chrome_flags" \
-                  "${blocked_external[@]}" \
-                  --only-categories=performance,accessibility,best-practices,seo \
-                  --output=json --output-path="$output"; then
-                  test -s "$output"
-                  return 0
-                fi
-              else
-                if npx --yes lighthouse@13.5.0 "$url" \
-                  --quiet --chrome-flags="$chrome_flags" \
-                  "${blocked_external[@]}" \
-                  --only-categories=performance,accessibility,best-practices,seo \
-                  --output=json --output-path="$output"; then
-                  test -s "$output"
-                  return 0
-                fi
-              fi
-              rm -f "$output"
-              pkill -f 'chrome|chromium' 2>/dev/null || true
-              sleep $((attempt * 2))
-            done
-            echo "::error title=Lighthouse launch failed::Unable to complete Lighthouse audit for $url after 3 attempts." >&2
-            return 1
-          }
+      - name: Regenerate dependency lockfile for the pinned Node runtime
+        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
 
-          run_lighthouse http://127.0.0.1:8080/ ./lighthouse-pt-mobile.json
-          run_lighthouse http://127.0.0.1:8080/en.html ./lighthouse-en-mobile.json
-          run_lighthouse http://127.0.0.1:8080/ ./lighthouse-pt-desktop.json desktop
-          run_lighthouse http://127.0.0.1:8080/en.html ./lighthouse-en-desktop.json desktop
-          # Pre-launch regression baseline: audit every public commercial surface that
-          # can generate trust, RFQs or supplier/client enquiries. Keep both mobile and
-          # desktop so a future visual change cannot silently regress one viewport.
-          for page in \
-            credibilidade credibility \
-            construcao construction \
-            facilities facilities-en \
-            supply supply-en \
-            clean clean-en \
-            servicos-administrativos business-services \
-            rfq rfq-en \
-            coberturas-industriais limpeza-pos-obra \
-            catalogo-obras work-catalogue \
-            source-ao/index source-ao/opportunity-radar source-ao/rfq
-          do
-            safe_name="${page//\//-}"
-            run_lighthouse "http://127.0.0.1:8080/$page.html" "./lighthouse-$safe_name-mobile.json"
-            run_lighthouse "http://127.0.0.1:8080/$page.html" "./lighthouse-$safe_name-desktop.json" desktop
-          done
-      - name: Report and enforce quality floor
-        shell: bash
-        run: |
-          python3 - <<'PY'
-          import json
-          from pathlib import Path
+      - name: Install Astro dependencies
+        run: npm ci --no-audit --no-fund
 
-          floors = {
-              'performance': 0.70,
-              'accessibility': 0.90,
-              'best-practices': 0.90,
-              'seo': 0.90,
-          }
-          perf_metrics = [
-              ('first-contentful-paint', 'FCP'),
-              ('largest-contentful-paint', 'LCP'),
-              ('speed-index', 'Speed Index'),
-              ('total-blocking-time', 'TBT'),
-              ('cumulative-layout-shift', 'CLS'),
-          ]
-          failures = []
-          for path in sorted(Path('.').glob('lighthouse-*.json')):
-              data = json.loads(path.read_text())
-              cats = data['categories']
-              scores = {key: cats[key]['score'] for key in floors}
-              rendered = ' | '.join(f"{key}={round(value * 100)}" for key, value in scores.items())
-              print(f"{path.name}: {rendered}")
+      - name: Type-check Astro and TypeScript
+        run: npm run check
 
-              metric_parts = []
-              for audit_id, label in perf_metrics:
-                  audit = data.get('audits', {}).get(audit_id, {})
-                  display = audit.get('displayValue')
-                  numeric = audit.get('numericValue')
-                  score = audit.get('score')
-                  value = display if display is not None else numeric
-                  metric_parts.append(f"{label}={value} (score={score})")
-              print('Performance metrics: ' + ' | '.join(metric_parts))
+      - name: Build the same Astro application used for production
+        run: npm run build
 
-              print(f"Accessibility findings for {path.name}:")
-              seen = set()
-              for ref in cats['accessibility'].get('auditRefs', []):
-                  audit_id = ref.get('id')
-                  if not audit_id or audit_id in seen:
-                      continue
-                  seen.add(audit_id)
-                  audit = data.get('audits', {}).get(audit_id, {})
-                  score = audit.get('score')
-                  if score is not None and score < 1:
-                      title = audit.get('title', audit_id)
-                      display = audit.get('displayValue', '')
-                      detail = f" | {display}" if display else ''
-                      print(f" - {audit_id}: score={score} | {title}{detail}")
-                      items = (audit.get('details') or {}).get('items') or []
-                      for item in items[:12]:
-                          node = item.get('node') if isinstance(item, dict) else None
-                          if isinstance(node, dict):
-                              selector = node.get('selector', '')
-                              snippet = node.get('snippet', '')
-                              explanation = node.get('explanation', '')
-                              print(f"   selector: {selector}")
-                              print(f"   snippet: {snippet}")
-                              if explanation:
-                                  print(f"   explanation: {explanation}")
-                          elif isinstance(item, dict):
-                              print('   item:', json.dumps(item, ensure_ascii=False)[:1200])
+      - name: Verify generated routes, content, privacy and migration readiness
+        run: npm run verify
 
-              for key, floor in floors.items():
-                  if scores[key] < floor:
-                      failures.append(f"{path.name}: {key} {scores[key]:.2f} < {floor:.2f}")
-          if failures:
-              print('Quality floor FAILED:')
-              for item in failures:
-                  print(' -', item)
-              raise SystemExit(1)
-          print('HMATIAS Lighthouse quality floor OK.')
-          PY
-      - name: Extract visual evidence
+      - name: Install pinned Lighthouse CI
+        run: npm install --no-save --no-package-lock @lhci/cli@0.16.0
+
+      - name: Audit representative desktop routes
+        run: npx lhci autorun --config=./lighthouserc.cjs
+
+      - name: Audit representative mobile routes
+        run: npx lhci autorun --config=./lighthouserc-mobile.cjs
+
+      - name: Check dependency security
         if: always()
-        run: |
-          python3 - <<'PY'
-          import base64
-          import json
-          from pathlib import Path
-          for path in Path('.').glob('lighthouse-*.json'):
-              report = json.loads(path.read_text())
-              shots = {
-                  'viewport': report.get('audits', {}).get('final-screenshot', {}).get('details', {}).get('data'),
-                  'full': report.get('fullPageScreenshot', {}).get('screenshot', {}).get('data'),
-              }
-              for kind, data in shots.items():
-                  if data and ',' in data:
-                      ext = 'jpg' if 'image/jpeg' in data.split(',', 1)[0] else 'png'
-                      Path(f'{path.stem}-{kind}.{ext}').write_bytes(base64.b64decode(data.split(',', 1)[1]))
-                      if path.stem in ('lighthouse-pt-mobile', 'lighthouse-pt-desktop', 'lighthouse-credibilidade-mobile', 'lighthouse-credibilidade-desktop') and kind == 'full':
-                          print(f'HMATIAS_VISUAL:{path.stem}:{data}')
-          PY
-      - uses: actions/upload-artifact@v7
+        run: npm audit --audit-level=high
+
+      - name: Upload Lighthouse reports
         if: always()
+        uses: actions/upload-artifact@v7
         with:
-          name: visual-review-${{ github.sha }}
-          path: |
-            lighthouse-*.json
-            lighthouse-*.jpg
-            lighthouse-*.png
+          name: astro-site-quality-reports
+          path: platform/astro-preview/.lighthouseci/
+          if-no-files-found: ignore
           retention-days: 14
+          include-hidden-files: true
