@@ -111,7 +111,7 @@
   if(navMenu&&!navMenu.querySelector('.mobile-whatsapp-link')){
     const mobileWhatsApp=document.createElement('a');
     mobileWhatsApp.className='mobile-whatsapp-link';
-    mobileWhatsApp.href='https://wa.me/244974429090';
+    mobileWhatsApp.href='https://wa.me/244948806673';
     mobileWhatsApp.target='_blank';
     mobileWhatsApp.rel='noopener noreferrer';
     mobileWhatsApp.textContent=pageEnglish?'WhatsApp — Contact HMATIAS':'WhatsApp — Falar com a HMATIAS';
@@ -190,7 +190,7 @@
       panel.append(heading,guidance,actions,details,feedback);
       form.appendChild(panel);
     }
-    panel.querySelector('[data-hmatias-send-whatsapp]').href='https://wa.me/244974429090?text='+encodeURIComponent(body.slice(0,3400));
+    panel.querySelector('[data-hmatias-send-whatsapp]').href='https://wa.me/244948806673?text='+encodeURIComponent(body.slice(0,3400));
     panel.querySelector('[data-hmatias-send-email]').href='mailto:geral@comercialhmatiasps.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body.slice(0,3500));
     panel.querySelector('[data-hmatias-request-preview]').textContent=body;
     panel.querySelector('[data-hmatias-handoff-feedback]').textContent='';
