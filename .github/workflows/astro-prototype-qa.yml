@@ -1,10 +1,6 @@
 name: Astro prototype QA
 
 on:
-  # Run the full release checks for commits pushed to the dedicated QA branch.
-  push:
-    branches:
-      - qa-base/hmatias-astro-20261111
   pull_request:
     types: [opened, synchronize, reopened]
     paths:
@@ -42,7 +38,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: astro-prototype-${{ github.event.pull_request.head.ref || github.ref_name }}
+  group: astro-prototype-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
