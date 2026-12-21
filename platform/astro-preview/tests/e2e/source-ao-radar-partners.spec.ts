@@ -11,6 +11,87 @@ const partnerRoutes = [
 ];
 
 test.describe("SOURCE AO — Radar e candidaturas de parceiros", () => {
+
+  test("staging catalogue remains searchable from the public snapshot when the staging API is temporarily unavailable", async ({ page }) => {
+    const apiBase = "https://source-ao-api-staging.matias500-mhf.workers.dev";
+    await page.addInitScript((base) => {
+      Object.defineProperty(window, "SOURCE_AO_RUNTIME", {
+        configurable: false,
+        writable: false,
+        value: Object.freeze({
+          environment: "staging",
+          apiBase: base,
+          catalogUrl: "/api/source-ao/catalog.json",
+          language: "pt-AO",
+        }),
+      });
+    }, apiBase);
+    await page.route(apiBase + "/**", route => route.fulfill({
+      status: 503,
+      contentType: "application/json",
+      headers: { "access-control-allow-origin": "*" },
+      body: JSON.stringify({ ok: false, error: { code: "temporarily_unavailable" } }),
+    }));
+
+    const response = await page.goto("/source-ao/");
+    expect(response?.status()).toBe(200);
+    const categories = page.locator("#sourceAoSearchCategories");
+    await expect(categories).toHaveAttribute("aria-busy", "false");
+    await expect(categories.getByRole("button", { name: /Ferramentas diamantadas/i })).toBeVisible();
+    await expect(page.locator("#sourceAoSearchStatus")).toContainText(/snapshot estático de staging/i);
+
+    await page.locator("#sourceAoSearchQuery").fill("discos diamantados 115 mm");
+    await page.locator("#sourceAoSearchForm button[type='submit']").click();
+    const results = page.locator("#sourceAoSearchResults");
+    await expect(results.locator("article").first()).toBeVisible();
+    await expect(results).toContainText("Carbodiam");
+    await expect(results.locator(".source-search-result-status").first()).toContainText("Requer verificação");
+    await expect(page.locator("#sourceAoMissionSummary")).toContainText(/não regista o pedido nem confirma fornecedor, stock, preço ou entrega/i);
+  });
+
+  test("Radar shows a connected but empty feed and flags overdue source checks", async ({ page }) => {
+    const apiBase = "https://source-ao-api-staging.matias500-mhf.workers.dev";
+    await page.addInitScript((base) => {
+      Object.defineProperty(window, "SOURCE_AO_RUNTIME", {
+        configurable: false,
+        writable: false,
+        value: Object.freeze({
+          environment: "staging",
+          apiBase: base,
+          language: "pt-AO",
+        }),
+      });
+    }, apiBase);
+    await page.route(apiBase + "/**", async route => {
+      const url = new URL(route.request().url());
+      if (url.pathname === "/api/opportunities") {
+        await route.fulfill({ status: 200, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify({ ok: true, results: [] }) });
+        return;
+      }
+      if (url.pathname === "/api/automation/status") {
+        await route.fulfill({
+          status: 200,
+          contentType: "application/json",
+          headers: { "access-control-allow-origin": "*" },
+          body: JSON.stringify({
+            ok: true,
+            status: "attention",
+            sources: { active_sources: 4, overdue_sources: 4, sources_with_last_error: 0, last_checked_at: null, last_success_at: null },
+            public_opportunities: { active_angola: 0, last_source_checked_at: null },
+          }),
+        });
+        return;
+      }
+      await route.fulfill({ status: 503, contentType: "application/json", headers: { "access-control-allow-origin": "*" }, body: JSON.stringify({ ok: false }) });
+    });
+
+    const response = await page.goto("/source-ao/radar/");
+    expect(response?.status()).toBe(200);
+    await expect(page.locator("#syncStatus")).not.toContainText(/indisponível|unavailable/i);
+    await expect(page.locator("#opList")).toContainText("Nenhuma oportunidade ativa neste filtro.");
+    await expect(page.locator("#syncMeta")).toContainText("4 fontes com verificação em atraso");
+    await expect(page.locator("#syncMeta")).toContainText("sem oportunidades activas no feed");
+  });
   test("SOURCE AO landing page exposes the real Radar, RFQ and partner routes", async ({ page }) => {
     await page.goto("/source-ao/");
     await expect(page.locator(".source-rfq .source-button")).toHaveAttribute("href", "/source-ao/smart-rfq/");

@@ -149,7 +149,13 @@
         ?(lang==='pt'?'Automação ativa':'Automation active')
         :(lang==='pt'?'Automação a verificar':'Automation needs attention');
       const checkedLabel=checked?(lang==='pt'?'última verificação':'last check')+' '+clock(checked):'';
-      meta.textContent=[meta.textContent,automationLabel,checkedLabel].filter(Boolean).join(' · ');
+      const overdue=Number(backendAutomation.sources?.overdue_sources||0);
+      const overdueLabel=overdue>0
+        ?(lang==='pt'?overdue+' fontes com verificação em atraso':overdue+' sources overdue for checking'):'';
+      const active=Number(backendAutomation.public_opportunities?.active_angola);
+      const feedLabel=Number.isFinite(active)&&active===0
+        ?(lang==='pt'?'sem oportunidades activas no feed':'no active opportunities in the feed'):'';
+      meta.textContent=[meta.textContent,automationLabel,checkedLabel,overdueLabel,feedLabel].filter(Boolean).join(' · ');
     }
 
     if(button){

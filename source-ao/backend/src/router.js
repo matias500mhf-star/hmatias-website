@@ -362,6 +362,7 @@ export default {
     const publicReadRoute=publicProposalReadRoute||url.pathname==='/ready'||
       url.pathname==='/api/automation/status'||
       url.pathname==='/api/catalog'||
+      url.pathname==='/api/opportunities'||
       url.pathname==='/api/public-intake/config'||
       url.pathname==='/api/search'||
       url.pathname==='/api/search-intelligence'||

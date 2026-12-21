@@ -25,7 +25,7 @@ if (root) {
         maxReached: "The request list is limited to 20 items.",
         resultsSingular: "reference found",
         resultsPlural: "references found",
-        featured: "featured first",
+        featured: "featured items first",
         more: "Show",
         moreTail: "more entries",
         noMore: "No more references"
@@ -210,7 +210,9 @@ if (root) {
 
     resultsCount.textContent = hasQuery || activeCategory !== "all"
       ? filtered.length + " " + (filtered.length === 1 ? copy.resultsSingular : copy.resultsPlural)
-      : visibleItems.length + " de " + allResults.length + " referências · " + copy.featured;
+      : english
+        ? visibleItems.length + " of " + allResults.length + " references · " + copy.featured
+        : visibleItems.length + " de " + allResults.length + " referências · " + copy.featured;
 
     emptyResults.hidden = allResults.length > 0;
     productGrid.hidden = allResults.length === 0;

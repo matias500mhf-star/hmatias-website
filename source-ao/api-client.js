@@ -72,7 +72,7 @@
         id:item.id,
         name:displayName,
         category:item.category,
-        specification:item.specification,
+        specification:english?(item.specification||''):(item.specification_pt||item.specification||''),
         status:'discovered',
         score:phraseMatch+leadingMatch
       };
@@ -91,12 +91,18 @@
 
   async function catalogue(){
     if(isConfigured()){
-      const payload=await request('/api/catalog');
-      if(payload?.ok!==true||!Array.isArray(payload.items)||!Array.isArray(payload.taxonomy)){
-        throw new Error('Invalid public catalogue response');
-      }
       const environment=String(config().environment||'preview');
-      return {...payload,source:environment==='production'?'production-api':'staging-api'};
+      try{
+        const payload=await request('/api/catalog');
+        if(payload?.ok!==true||!Array.isArray(payload.items)||!Array.isArray(payload.taxonomy)){
+          throw new Error('Invalid public catalogue response');
+        }
+        return {...payload,source:environment==='production'?'production-api':'staging-api'};
+      }catch(error){
+        if(environment==='production')throw error;
+        const snapshot=await loadPublicCatalog();
+        return {...snapshot,ok:true,source:environment==='staging'?'staging-static-fallback':'static-preview'};
+      }
     }
     const payload=await loadPublicCatalog();
     return {...payload,ok:true,source:'static-preview'};
@@ -104,9 +110,16 @@
 
   async function search(query,location='Luanda'){
     if(isConfigured()){
-      const payload=await request('/api/search?q='+encodeURIComponent(query)+'&location='+encodeURIComponent(location)+'&limit=200');
       const environment=String(config().environment||'preview');
-      return {...payload,source:environment==='production'?'production-api':'staging-api'};
+      try{
+        const payload=await request('/api/search?q='+encodeURIComponent(query)+'&location='+encodeURIComponent(location)+'&limit=200');
+        if(payload?.ok!==true||!Array.isArray(payload.results))throw new Error('Invalid public search response');
+        return {...payload,source:environment==='production'?'production-api':'staging-api'};
+      }catch(error){
+        if(environment==='production')throw error;
+        const snapshot=await searchStaticCatalog(query,location);
+        return {...snapshot,source:environment==='staging'?'staging-static-fallback':'static-preview'};
+      }
     }
     return searchStaticCatalog(query,location);
   }

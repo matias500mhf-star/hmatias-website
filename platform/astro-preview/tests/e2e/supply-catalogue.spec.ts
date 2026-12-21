@@ -18,6 +18,11 @@ test.describe("HMATIAS Supply catalogue search", () => {
 
       const featuredCards = page.locator("#supplyProductGrid article");
       await expect(featuredCards).toHaveCount(6);
+      await expect(page.locator("#supplyResultsCount")).toHaveText(
+        route.language === "en"
+          ? "6 of 108 references · featured items first"
+          : "6 de 108 referências · em destaque"
+      );
       await expect(featuredCards.nth(0).locator(".supply-product-visual img"))
         .toHaveAttribute("alt", /Carbodiam PANTERA/);
       await expect(featuredCards.nth(1).locator(".supply-product-visual img"))

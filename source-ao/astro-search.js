@@ -39,11 +39,18 @@
   const sourceDescription=source=>{
     if(source==='production-api')return isEn?'Official production catalogue':'Catálogo oficial de produção';
     if(source==='staging-api')return isEn?'Staging catalogue':'Catálogo de staging';
+    if(source==='staging-static-fallback')return isEn?'Published staging snapshot':'Snapshot público de staging';
     return isEn?'Static preview catalogue':'Catálogo estático de pré-visualização';
   };
-  const sourceNotice=source=>source==='static-preview'
-    ?(isEn?'static preview catalogue (not a D1 search)':'catálogo estático de pré-visualização (não consulta a D1)')
-    :sourceDescription(source);
+  const sourceNotice=source=>{
+    if(source==='static-preview')return isEn
+      ?'static preview catalogue (not a D1 search)'
+      :'catálogo estático de pré-visualização (não consulta a D1)';
+    if(source==='staging-static-fallback')return isEn
+      ?'staging static snapshot (live API unavailable; not a D1 search)'
+      :'snapshot estático de staging (API indisponível; não consulta a D1)';
+    return sourceDescription(source);
+  };
   const safeText=value=>String(value||'').trim();
   const make=(tag,className,text)=>{
     const node=document.createElement(tag);
@@ -242,19 +249,26 @@
     missionSummary.hidden=true;
     try{
       let missionPayload=null;
+      let missionUnavailable=false;
       if(window.SourceAOAPI.isConfigured()){
         const deadline=priorityInput.value==='urgent'?'urgent':deadlineValue();
-        missionPayload=await window.SourceAOAPI.procurementMission(query,locationValue,{neededBy:deadline,quantity:quantity||null});
-        if(current!==sequence)return;
-        if(!missionPayload?.ok||!missionPayload.mission)throw new Error('procurement_mission_unavailable');
-        if(missionPayload.mission.status==='manual_compliance_review_required'){
-          resultsNode.hidden=true;
-          moreWrap.hidden=true;
-          statusNode.textContent=isEn
-            ?'This requirement needs manual compliance review. Catalogue search is paused; contact HMATIAS for review.'
-            :'Esta necessidade exige revisão manual de conformidade. A pesquisa do catálogo fica suspensa; contacte a HMATIAS para avaliação.';
-          renderMissionSummary(missionPayload.mission);
-          return;
+        try{
+          missionPayload=await window.SourceAOAPI.procurementMission(query,locationValue,{neededBy:deadline,quantity:quantity||null});
+          if(current!==sequence)return;
+          if(!missionPayload?.ok||!missionPayload.mission)throw new Error('procurement_mission_unavailable');
+          if(missionPayload.mission.status==='manual_compliance_review_required'){
+            resultsNode.hidden=true;
+            moreWrap.hidden=true;
+            statusNode.textContent=isEn
+              ?'This requirement needs manual compliance review. Catalogue search is paused; contact HMATIAS for review.'
+              :'Esta necessidade exige revisão manual de conformidade. A pesquisa do catálogo fica suspensa; contacte a HMATIAS para avaliação.';
+            renderMissionSummary(missionPayload.mission);
+            return;
+          }
+        }catch(error){
+          if(String(runtime().environment||'preview')==='production')throw error;
+          missionPayload=null;
+          missionUnavailable=true;
         }
       }
 
@@ -268,6 +282,11 @@
         :(count+' referências públicas · Fonte: '+sourceNotice(payload.source)+'. Fornecedor, stock, preço e entrega exigem confirmação comercial.');
       if(missionPayload){
         renderMissionSummary(missionPayload.mission);
+      }else if(missionUnavailable||payload.source==='staging-static-fallback'){
+        missionSummary.hidden=false;
+        missionSummary.textContent=isEn
+          ?'Staging fallback: the public catalogue snapshot was searched, but live screening is unavailable. This search does not register a request or confirm supplier, stock, price or delivery.'
+          :'Alternativa de staging: foi pesquisado o snapshot público do catálogo, mas a análise live está indisponível. Esta pesquisa não regista o pedido nem confirma fornecedor, stock, preço ou entrega.';
       }else{
         missionSummary.hidden=false;
         missionSummary.textContent=isEn
