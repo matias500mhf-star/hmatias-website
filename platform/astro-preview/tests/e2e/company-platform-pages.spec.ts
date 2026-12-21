@@ -49,11 +49,11 @@ test.describe("HMATIAS company and platform pages", () => {
     await page.goto("/");
     await page.goto("/");
     await expect(page.locator("#contactForm")).toBeVisible();
-    await expect(page.locator(".header-cta")).toHaveAttribute("href", "/contacto/");
+    await expect(page.locator(".header-cta")).toHaveAttribute("href", "#contacto");
 
     await page.goto("/en/");
     await expect(page.locator("#contactForm")).toBeVisible();
-    await expect(page.locator(".header-cta")).toHaveAttribute("href", "/en/contact/");
+    await expect(page.locator(".header-cta")).toHaveAttribute("href", "#contact");
   });
 
   test("homepage preserves the approved four-area service sequence and routes Business Services internally", async ({ page }) => {
@@ -66,7 +66,7 @@ test.describe("HMATIAS company and platform pages", () => {
     expect(serviceTitles).toEqual([
       "Construção civil e remodelação",
       "Manutenção técnica de instalações",
-      "Aquisição e fornecimento técnico",
+      "Aquisição e fornecimento",
       "Serviços empresariais",
     ]);
     const businessLink = page.locator('.service-row[href="/business-services/"]');
@@ -153,10 +153,10 @@ test.describe("HMATIAS company and platform pages", () => {
     const cases = [
       { route: "/contacto/?service=construction&request=project", service: "Construção civil e remodelação", placeholder: /Descreva a obra/ },
       { route: "/contacto/?service=facilities&request=maintenance", service: "Manutenção de instalações", placeholder: /Descreva a instalação/ },
-      { route: "/contacto/?service=supply&request=supply", service: "Aquisição e fornecimento técnico", placeholder: /Indique condições de entrega, aplicação e enquadramento do pedido/ },
+      { route: "/contacto/?service=supply&request=supply", service: "Aquisição e fornecimento", placeholder: /Indique condições de entrega, aplicação e enquadramento do pedido/ },
       { route: "/en/contact/?service=construction&request=project", service: "Civil construction and remodelling", placeholder: /Describe the work/ },
       { route: "/en/contact/?service=facilities&request=maintenance", service: "Facilities maintenance", placeholder: /Describe the facility/ },
-      { route: "/en/contact/?service=supply&request=supply", service: "Technical procurement and supply", placeholder: /Add delivery, application and commercial context/ },
+      { route: "/en/contact/?service=supply&request=supply", service: "Supply & Procurement", placeholder: /Add delivery, application and commercial context/ },
     ];
     for (const item of cases) {
       await page.goto(item.route);
@@ -271,7 +271,7 @@ test.describe("HMATIAS company and platform pages", () => {
     expect(serviceTitles).toEqual([
       "Civil construction and remodelling",
       "Facilities maintenance",
-      "Technical procurement and supply",
+      "Supply & Procurement",
       "Business support services",
     ]);
   });
