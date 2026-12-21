@@ -106,7 +106,7 @@ const familyQuoteUrl = (request:string) => {
     <section class="supply-families" aria-labelledby="supply-families-heading">
       <div class="supply-section-heading">
         <div><p class="supply-kicker">O QUE FORNECEMOS</p><h2 id="supply-families-heading">Famílias de fornecimento.</h2></div>
-        <p>Escolha uma família ou envie directamente a sua lista de materiais.</p>
+        <p>Escolha uma família ou envie diretamente a sua lista de materiais.</p>
       </div>
       <div class="supply-family-grid">
         <a class="supply-family-card" href={familyQuoteUrl("Materiais de construção e acabamentos")}><span>01 / CONSTRUÇÃO</span><h3>Materiais de construção e acabamentos</h3><p>Aço, cimento, argamassas, chapas e materiais definidos por norma, classe e dimensão.</p><b>Pedir cotação ↗</b></a>
@@ -156,7 +156,7 @@ const familyQuoteUrl = (request:string) => {
         </div>
       </div>
       <div class="supply-quote-cart" id="supplyQuoteCart" hidden>
-        <div><p class="supply-kicker">LISTA DE COTAÇÃO</p><strong id="supplyQuoteCartCount" role="status" aria-live="polite">0 / 20 artigos seleccionados</strong><ul id="supplyQuoteCartItems"></ul></div>
+        <div><p class="supply-kicker">LISTA DE COTAÇÃO</p><strong id="supplyQuoteCartCount" role="status" aria-live="polite">0 / 20 artigos selecionados</strong><ul id="supplyQuoteCartItems"></ul></div>
         <div class="supply-quote-cart-actions"><a id="supplyQuotePrepare" class="supply-button supply-button-primary" href="/source-ao/smart-rfq/?from=supply">Continuar no SOURCE AO ↗</a><button id="supplyQuoteClear" type="button">Limpar lista</button><small>Até 20 referências por pedido. Quantidades e condições são completadas no Smart RFQ.</small></div>
       </div>
       <script type="application/json" id="supplyCatalogData" set:html={JSON.stringify(searchIndex)}></script>
