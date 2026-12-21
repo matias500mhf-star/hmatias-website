@@ -79,7 +79,7 @@ const familyQuoteUrl = (request:string) => {
         <p class="supply-eyebrow">HMATIAS · SUPPLY & PROCUREMENT</p>
         <h1 id="supply-main-heading">Materials, tools and technical equipment. <em>Supply by enquiry.</em></h1>
         <p class="supply-hero-lead">We consult suppliers and prepare proposals for construction, facilities and industrial operations. Enquiries are structured by reference, specification, quantity, destination and required date — for businesses, institutions and private clients.</p>
-        <div class="supply-hero-actions"><a class="supply-button supply-button-primary" href="/en/source-ao/smart-rfq/?from=supply">Request a SOURCE AO quotation ↗</a><a class="supply-button supply-button-secondary" href="#catalogue">Search references ↓</a></div>
+        <div class="supply-hero-actions"><a class="supply-button supply-button-primary" href="/en/source-ao/smart-rfq/?from=supply">Request a SOURCE AO quotation ↗</a><a class="supply-button supply-button-secondary" href="#catalogue">Search references ↓</a><a class="supply-text-link" href={company.whatsappUri} data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="whatsapp">Ask for information on WhatsApp ↗</a></div>
         <p class="supply-commercial-truth">HMATIAS works by enquiry and does not advertise its own stock. Price, availability, origin, transport and lead time are confirmed with the supplier before a proposal is issued.</p>
       </div>
       <figure class="supply-hero-image">
@@ -93,7 +93,7 @@ const familyQuoteUrl = (request:string) => {
       <div class="supply-family-grid">
         <a class="supply-family-card" href={familyQuoteUrl("Construction materials and finishes")}><span>01 / CONSTRUCTION</span><h3>Construction materials and finishes</h3><p>Steel, cement, mortar, roofing sheets and finishes by grade, standard and dimensions.</p><b>Request a quotation ↗</b></a>
         <a class="supply-family-card" href={familyQuoteUrl("Pipes, metal profiles and sheets")}><span>02 / STRUCTURES</span><h3>Pipes, metal profiles and sheets</h3><p>Section, diameter, thickness, length, finish and quantity.</p><b>Request a quotation ↗</b></a>
-        <a class="supply-family-card" href="#catalogue" data-supply-search="Carbodiam"><span>03 / CUTTING AND DRILLING</span><h3>Diamond tools</h3><p>Discs, core bits, grinding and polishing. References by manufacturer and application.</p><b>Browse references ↗</b></a>
+        <a class="supply-family-card" href="#catalogue" data-supply-search="Carbodiam" data-analytics-event="catalogue_open" data-analytics-catalogue="diamond_tools"><span>03 / CUTTING AND DRILLING</span><h3>Diamond tools</h3><p>Discs, core bits, grinding and polishing. References by manufacturer and application.</p><b>Browse references ↗</b></a>
         <a class="supply-family-card" href="#catalogue" data-supply-search="WEKA"><span>04 / EQUIPMENT</span><h3>Tools and technical equipment</h3><p>Cutting, core-drilling and surface-preparation equipment by specification.</p><b>Browse references ↗</b></a>
         <a class="supply-family-card" href="/en/source-ao/smart-rfq/?from=supply&category=other&request=Shakti%20Pumps%20water%20pumping%20system"><span>05 / PUMPING</span><h3>Solar pumping and Shakti Pumps</h3><p>Submersible pumps, solar sets, motors and controllers. Sizing depends on site data.</p><b>Request a technical review ↗</b></a>
         <a class="supply-family-card" href="/en/ppe-workwear/"><span>06 / PROTECTION</span><h3>PPE and professional workwear</h3><p>Protective equipment and uniforms by protection class, standard, size and quantity.</p><b>Review quotation requirements ↗</b></a>
@@ -154,7 +154,7 @@ const familyQuoteUrl = (request:string) => {
     </section>
 
     <section class="supply-qr-panel" aria-labelledby="supply-qr-heading">
-      <div class="supply-qr-copy"><p class="supply-kicker">CATALOGUES AND DOCUMENTS</p><h2 id="supply-qr-heading">Open the catalogues on your phone.</h2><p>Scan the QR code to open the catalogue library and available technical documents. The library brings together the digital reference catalogue and verified PDFs.</p><a class="supply-button supply-button-primary" href="/en/supply/catalogues/">Open catalogue library ↗</a></div>
+      <div class="supply-qr-copy"><p class="supply-kicker">CATALOGUES AND DOCUMENTS</p><h2 id="supply-qr-heading">Open the catalogues on your phone.</h2><p>Scan the QR code to open the catalogue library and available technical documents. The library brings together the digital reference catalogue and verified PDFs.</p><a class="supply-button supply-button-primary" href="/en/supply/catalogues/">Open catalogue library ↗</a><a class="supply-text-link" data-analytics-event="catalogue_open" data-analytics-catalogue="ppe_workwear" href="/catalogos/ady-ferraz-catalogo-epi.pdf" target="_blank" rel="noopener noreferrer">Open PPE catalogue PDF ↗</a></div>
       <a class="supply-qr-image" href="/en/supply/catalogues/" aria-label="Open the HMATIAS catalogue library"><img src="/supply-catalogues-qr.svg" width="180" height="180" alt="QR code for the HMATIAS catalogue library" loading="lazy" decoding="async" /><span>SCAN WITH YOUR PHONE CAMERA</span></a>
     </section>
   </main>

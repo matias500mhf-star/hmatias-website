@@ -93,6 +93,7 @@ const familyQuoteUrl = (request:string) => {
         <div class="supply-hero-actions">
           <a class="supply-button supply-button-primary" href="/source-ao/smart-rfq/?from=supply">Pedir cotação no SOURCE AO <span aria-hidden="true">↗</span></a>
           <a class="supply-button supply-button-secondary" href="#catalogo">Pesquisar referências <span aria-hidden="true">↓</span></a>
+          <a class="supply-text-link" href={company.whatsappUri} data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="whatsapp">Pedir informações pelo WhatsApp ↗</a>
         </div>
         <p class="supply-commercial-truth">A HMATIAS trabalha sob consulta e não anuncia stock próprio. Preço, disponibilidade, origem, transporte e prazo são confirmados com o fornecedor antes da proposta.</p>
       </div>
@@ -110,7 +111,7 @@ const familyQuoteUrl = (request:string) => {
       <div class="supply-family-grid">
         <a class="supply-family-card" href={familyQuoteUrl("Materiais de construção e acabamentos")}><span>01 / CONSTRUÇÃO</span><h3>Materiais de construção e acabamentos</h3><p>Aço, cimento, argamassas, chapas e materiais definidos por norma, classe e dimensão.</p><b>Pedir cotação ↗</b></a>
         <a class="supply-family-card" href={familyQuoteUrl("Tubos, perfis e chapas metálicas")}><span>02 / ESTRUTURAS</span><h3>Tubos, perfis e chapas metálicas</h3><p>Secção, diâmetro, espessura, comprimento, acabamento e quantidade.</p><b>Pedir cotação ↗</b></a>
-        <a class="supply-family-card" href="#catalogo" data-supply-search="Carbodiam"><span>03 / CORTE E PERFURAÇÃO</span><h3>Ferramentas diamantadas</h3><p>Discos, coroas, desbaste e polimento. Referências por fabricante e aplicação.</p><b>Consultar referências ↗</b></a>
+        <a class="supply-family-card" href="#catalogo" data-supply-search="Carbodiam" data-analytics-event="catalogue_open" data-analytics-catalogue="diamond_tools"><span>03 / CORTE E PERFURAÇÃO</span><h3>Ferramentas diamantadas</h3><p>Discos, coroas, desbaste e polimento. Referências por fabricante e aplicação.</p><b>Consultar referências ↗</b></a>
         <a class="supply-family-card" href="#catalogo" data-supply-search="WEKA"><span>04 / EQUIPAMENTO</span><h3>Ferramentas e equipamento técnico</h3><p>Equipamentos de corte, carotagem e preparação de superfícies, mediante especificação.</p><b>Consultar referências ↗</b></a>
         <a class="supply-family-card" href="/source-ao/smart-rfq/?from=supply&category=other&request=Sistema%20de%20bombagem%20Shakti%20Pumps"><span>05 / BOMBAGEM</span><h3>Sistemas solares e bombas Shakti Pumps</h3><p>Bombas submersíveis, conjuntos solares, motores e controladores. Dimensionamento sujeito a dados do local.</p><b>Solicitar avaliação ↗</b></a>
         <a class="supply-family-card" href="/fornecimento-de-epi-e-fardamento/"><span>06 / PROTECÇÃO</span><h3>EPI e fardamento profissional</h3><p>Equipamentos de protecção e uniformes por classe, norma, tamanho e quantidade.</p><b>Ver requisitos de cotação ↗</b></a>
@@ -172,7 +173,7 @@ const familyQuoteUrl = (request:string) => {
     </section>
 
     <section class="supply-qr-panel" aria-labelledby="supply-qr-heading">
-      <div class="supply-qr-copy"><p class="supply-kicker">CATÁLOGOS E DOCUMENTOS</p><h2 id="supply-qr-heading">Aceda aos catálogos pelo telemóvel.</h2><p>Digitalize o QR para abrir a biblioteca de catálogos e documentos técnicos disponíveis. A biblioteca reúne o catálogo digital de referências e os PDFs validados.</p><a class="supply-button supply-button-primary" href="/supply/catalogos/">Abrir biblioteca de catálogos ↗</a></div>
+      <div class="supply-qr-copy"><p class="supply-kicker">CATÁLOGOS E DOCUMENTOS</p><h2 id="supply-qr-heading">Aceda aos catálogos pelo telemóvel.</h2><p>Digitalize o QR para abrir a biblioteca de catálogos e documentos técnicos disponíveis. A biblioteca reúne o catálogo digital de referências e os PDFs validados.</p><a class="supply-button supply-button-primary" href="/supply/catalogos/">Abrir biblioteca de catálogos ↗</a><a class="supply-text-link" data-analytics-event="catalogue_open" data-analytics-catalogue="ppe_workwear" href="/catalogos/ady-ferraz-catalogo-epi.pdf" target="_blank" rel="noopener noreferrer">Abrir catálogo PDF de EPI ↗</a></div>
       <a class="supply-qr-image" href="/supply/catalogos/" aria-label="Abrir a biblioteca de catálogos HMATIAS"><img src="/supply-catalogues-qr.svg" width="180" height="180" alt="Código QR para abrir a biblioteca de catálogos HMATIAS" loading="lazy" decoding="async" /><span>APONTE A CÂMARA DO TELEMÓVEL</span></a>
     </section>
   </main>
