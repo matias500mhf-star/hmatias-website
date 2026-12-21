@@ -102,7 +102,7 @@ Se faltarem dados, o pedido deve assinalar o que é conhecido, estimado ou ainda
 
 ## Como a HMATIAS pode apoiar o projeto?
 
-A HMATIAS integra a avaliação comercial e técnica, a consulta a fornecedores, a análise de especificações, a coordenação de fornecimento e os trabalhos complementares de construção e instalações. No âmbito de **Supply & Procurement**, a consulta pode abranger bombas, motores, controladores, painéis e acessórios, sempre sujeita à confirmação de modelo, disponibilidade, documentação, prazo e condições comerciais.
+A HMATIAS integra a avaliação comercial e técnica, a consulta a fornecedores, a análise de especificações, a coordenação de fornecimento e os trabalhos complementares de construção e instalações. No âmbito da **aquisição e fornecimento**, a consulta pode abranger bombas, motores, controladores, painéis e acessórios, sempre sujeita à confirmação de modelo, disponibilidade, documentação, prazo e condições comerciais.
 
 A componente de construção e instalações pode incluir bases, suportes, pequenas infraestruturas, tubagem, reservatórios e trabalhos de reabilitação, de acordo com o projeto e as competências contratadas. A manutenção deve ser planeada desde o início, com tarefas, periodicidade, peças críticas e responsabilidades definidas.
 
@@ -132,4 +132,4 @@ Modelo e curva da bomba, compatibilidade entre motor e controlador, potência fo
 
 ## Próximo passo
 
-Para preparar uma consulta, envie a localização, tipo de fonte, profundidade e níveis conhecidos, volume diário pretendido, altura de elevação e finalidade de utilização. A HMATIAS pode então estruturar o levantamento de informação e o pedido de cotação através do [SOURCE AO Smart RFQ](/source-ao/smart-rfq/) ou da [página Supply & Procurement](/supply/).
+Para preparar uma consulta, envie a localização, tipo de fonte, profundidade e níveis conhecidos, volume diário pretendido, altura de elevação e finalidade de utilização. A HMATIAS pode então estruturar o levantamento de informação e o pedido de cotação através do [SOURCE AO Smart RFQ](/source-ao/smart-rfq/) ou da [página de aquisição e fornecimento](/supply/).
