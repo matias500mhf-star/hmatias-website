@@ -819,7 +819,7 @@ const englishRoutes = [
   ["en/office-remodelling", /Office and commercial premises remodelling/, /Proposal after site assessment/],
   ["en/facilities", /Facilities and/, /Building maintenance/],
   ["en/clean", /Cleaning and hygiene products for business supply/, /Identify the item, required quantity, format and delivery location to request a quotation/],
-  ["en/supply", /Supply (?:&|&amp;) Procurement for projects, facilities and industrial operations/, /Availability, origin, price, quotation validity, transport and lead time are confirmed with the supplier before order approval/i],
+  ["en/supply", /Materials, tools and technical equipment\./, /Price, availability, origin, transport and lead time are confirmed with the supplier before a proposal is issued/i],
   ["en/business-services", /Administrative,/, /Professional CV structuring/],
   ["en/works-catalogue", /Works and projects/, /Pavilions with metal roofing/],
   ["en/blog", /Practical Guides/, /FEATURED/],
