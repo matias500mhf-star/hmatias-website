@@ -1,4 +1,5 @@
 /* HMATIAS Supply — a direct path from product families to verified references and SOURCE AO. */
+.catalogue-library{--supply-ink:#102d4d;--supply-navy:#092846;--supply-blue:#0d5e9e;--supply-gold:#c5a15b;--supply-muted:#5d6d7d;--supply-line:#dce6f0}
 .supply-page{--supply-ink:#102d4d;--supply-navy:#092846;--supply-blue:#0d5e9e;--supply-gold:#c5a15b;--supply-muted:#5d6d7d;--supply-line:#dce6f0;max-width:1500px;margin:0 auto;color:var(--supply-ink);background:#fff}
 .supply-page a,.catalogue-library a{color:inherit;text-decoration:none}
 .supply-breadcrumb{display:flex;gap:9px;align-items:center;margin-bottom:30px;color:#9eb4c6;font-size:11px}.supply-breadcrumb a{color:#fff;text-decoration:underline;text-underline-offset:3px}

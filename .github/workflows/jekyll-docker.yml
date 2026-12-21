@@ -125,6 +125,9 @@ jobs:
           test -f "$out/en/contact/index.html"
           test -f "$out/supply/index.html"
           test -f "$out/en/supply/index.html"
+          test -f "$out/supply/catalogos/index.html"
+          test -f "$out/en/supply/catalogues/index.html"
+          test -f "$out/supply-catalogues-qr.svg"
           test -f "$out/source-ao/index.html"
           test -f "$out/source-ao/smart-rfq/index.html"
           test -f "$out/en/source-ao/smart-rfq/index.html"
@@ -199,6 +202,10 @@ jobs:
             /en/contact/
             /supply/
             /en/supply/
+            /supply/catalogos/
+            /en/supply/catalogues/
+            /supply-catalogues-qr.svg
+            /catalogos/ady-ferraz-catalogo-epi.pdf
             /construcao/
             /en/construction/
             /facilities/
