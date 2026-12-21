@@ -104,7 +104,7 @@ test("retired KARTA URLs redirect to the SOURCE AO institutional pages", async (
 
   await page.goto("/en/karta/");
   await expect(page).toHaveURL(/\/en\/source-ao\/$/);
-  await expect(page.locator("h1")).toContainText(/From a buying need/);
+  await expect(page.locator("h1")).toContainText(/Turn a purchasing need/);
 });
 
 test("retired business-area overview URLs redirect to the homepage service sections", async ({ page }) => {
