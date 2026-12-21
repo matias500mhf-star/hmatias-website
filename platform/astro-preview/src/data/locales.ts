@@ -13,6 +13,7 @@ const ptToEn: Record<string, string> = {
   "/fornecimento-de-epi-e-fardamento/": "/en/ppe-workwear/",
   "/remodelacao-de-escritorios/": "/en/office-remodelling/",
   "/supply/": "/en/supply/",
+  "/supply/catalogos/": "/en/supply/catalogues/",
   "/business-services/": "/en/business-services/",
   "/catalogo-obras/": "/en/works-catalogue/",
   "/blog/": "/en/blog/",
