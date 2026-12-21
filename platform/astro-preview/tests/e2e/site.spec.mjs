@@ -8,7 +8,7 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     const response = await page.goto("/");
     expect(response?.status()).toBe(200);
     await expect(page).toHaveTitle(/HMATIAS/);
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Construção civil, manutenção e fornecimento técnico");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Construção, remodelação, manutenção");
     await expect(page.locator("#main-nav")).toBeAttached();
     await expect(page.locator(".contact-details a[href^='https://wa.me/']")).toBeVisible();
     await expect(page.getByText("geral@comercialhmatiasps.com").first()).toBeAttached();
@@ -128,38 +128,38 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     }
   });
 
-  test("página Supply apresenta categorias reais, condições comerciais e pedidos estruturados", async ({ page }) => {
+  test("página Supply apresenta famílias reais, catálogo pesquisável e pedidos estruturados", async ({ page }) => {
     const response = await page.goto("/supply/");
     expect(response?.status()).toBe(200);
-    await expect(page).toHaveTitle(/Aquisição e fornecimento em Angola/);
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Aquisição e fornecimento de materiais, equipamentos e consumíveis");
-    await expect(page.locator(".supply-category-tile")).toHaveCount(7);
-    for (const label of ["Ferramentas diamantadas", "Tubos e perfis metálicos", "Chapas metálicas perfiladas para cobertura", "Perfis metálicos e logística", "Equipamento de proteção individual (EPI) e vestuário profissional", "Climatização e material elétrico", "Fornecimento industrial"]) {
-      await expect(page.locator(".supply-category-tile").filter({ hasText: label })).toBeVisible();
+    await expect(page).toHaveTitle(/Aquisição e fornecimento técnico em Angola/);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Materiais, ferramentas e equipamento técnico.");
+    await expect(page.locator(".supply-family-card")).toHaveCount(6);
+    for (const label of [
+      "Materiais de construção e acabamentos",
+      "Tubos, perfis e chapas metálicas",
+      "Ferramentas diamantadas",
+      "Ferramentas e equipamento técnico",
+      "Sistemas solares e bombas Shakti Pumps",
+      "EPI e fardamento profissional"
+    ]) {
+      await expect(page.locator(".supply-family-card").filter({ hasText: label })).toBeVisible();
     }
-    await expect(page.locator(".supply-commercial-note")).toContainText("FORNECIMENTO POR CONSULTA");
-    await expect(page.locator(".supply-commercial-note")).toContainText("Confirmamos disponibilidade, origem, preço");
-    await expect(page.locator(".supply-source-bridge, .supply-process-section")).toHaveCount(0);
-    await expect(page.locator(".supply-product-visual")).toHaveCount(3);
-    await expect(page.locator(".supply-product-visual img")).toHaveCount(3);
-    const featuredImageAlts = await page.locator(".supply-product-visual img").evaluateAll((images) => images.map((image) => image.getAttribute("alt") || ""));
-    expect(featuredImageAlts.every((alt) => alt.trim().length > 0)).toBe(true);
-    await expect(page.locator(".supply-product-spec")).toHaveCount(6);
-    const visibleSupplyCopy = await page.locator("main").innerText();
-    expect(visibleSupplyCopy).not.toMatch(/General product family|Exact brand, measure and stock require confirmation/i);
-    expect(featuredImageAlts.some((alt) => /Carbodiam PANTERA/i.test(alt))).toBe(true);
-    expect(featuredImageAlts.some((alt) => /Carbodiam INCISOR/i.test(alt))).toBe(true);
-    await expect(page.locator(".supply-product-card").first()).toBeVisible();
-    await expect(page.locator(".supply-hero-quote")).toHaveAttribute("href", "/source-ao/smart-rfq/?from=supply");
-    await expect(page.locator(".supply-request-strip .supply-request-primary")).toHaveAttribute("href", "/source-ao/smart-rfq/?from=supply");
-    await expect(page.locator(".supply-product-cta").first()).toHaveAttribute("href", /from=supply&item=/);
-    const roofingTile = page.locator(".supply-category-tile").filter({ hasText: "Chapas metálicas perfiladas para cobertura" });
-    const roofingRequest = new URL(await roofingTile.getAttribute("href"), page.url());
-    expect(roofingRequest.pathname).toBe("/source-ao/smart-rfq/");
-    expect(roofingRequest.searchParams.get("from")).toBe("supply");
-    expect(roofingRequest.searchParams.get("category")).toBe("construction");
-    expect(roofingRequest.searchParams.get("request")?.toLowerCase()).toContain("chapas metálicas perfiladas para cobertura");
-    await expect(page.getByRole("link", { name: "Voltar ao topo" })).toHaveAttribute("href", "/#inicio");
+    await expect(page.locator(".supply-commercial-truth")).toContainText("não anuncia stock próprio");
+    await expect(page.locator(".supply-source-panel")).toContainText("Um pedido estruturado");
+    await expect(page.locator(".supply-hero-actions .supply-button-primary"))
+      .toHaveAttribute("href", "/source-ao/smart-rfq/?from=supply");
+    await expect(page.locator(".supply-qr-image"))
+      .toHaveAttribute("aria-label", /APONTE A CÂMARA DO TELEMÓVEL/);
+    await expect(page.locator("#supplySearchInput")).toBeVisible();
+    await expect(page.locator("#supplyProductGrid article")).toHaveCount(6);
+
+    await page.locator("#supplySearchInput").fill("9193 PANTERA");
+    const product = page.locator("#supplyProductGrid article").filter({ hasText: "9193" }).first();
+    await expect(product).toBeVisible();
+    await expect(product.locator("h3")).toContainText("Carbodiam PANTERA");
+    const quotationUrl = new URL(await product.locator("a.supply-product-cta").getAttribute("href"), page.url());
+    expect(quotationUrl.pathname).toBe("/source-ao/smart-rfq/");
+    expect(quotationUrl.searchParams.get("item")).toBe("item-carbodiam-pantera-115");
   });
 
   test("Política de Cookies apresenta informação de consentimento e liga à Política de Privacidade", async ({ page }) => {
@@ -372,9 +372,9 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
       await expect(page.locator('meta[name="twitter:card"]')).toHaveAttribute("content", "summary_large_image");
 
       if (route === "/supply/") {
-        await expect(page.locator(".supply-hero-quote"))
+        await expect(page.locator(".supply-hero-actions .supply-button-primary"))
           .toHaveAttribute("href", "/source-ao/smart-rfq/?from=supply");
-        await expect(page.locator(".supply-request-strip .supply-request-primary"))
+        await expect(page.locator(".supply-source-panel .supply-button-light"))
           .toHaveAttribute("href", "/source-ao/smart-rfq/?from=supply");
       }
       if (route === "/source-ao/smart-rfq/") {

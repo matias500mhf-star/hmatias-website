@@ -12,7 +12,7 @@ type SupplySearchItem = {
   imageFit?: "contain" | "cover";
 };
 
-const root = document.querySelector<HTMLElement>(".supply-premium");
+const root = document.querySelector<HTMLElement>(".supply-page");
 if (root) {
   const english = root.dataset.language === "en";
   const copy = english
@@ -83,10 +83,10 @@ if (root) {
   const featuredIds = [
     "item-disc-family-carbodiam-pantera",
     "item-disc-family-carbodiam-incisor",
-    "item-diamond-tools",
+    "item-carbodiam-pantera-115",
     "item-weka-ts40",
-    "item-packaging-strapping",
-    "item-vci-corrosion-protection"
+    "item-weka-dk17",
+    "item-weka-sr38"
   ];
 
   function normalizeSearchText(value: string): string {

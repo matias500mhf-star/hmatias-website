@@ -45,15 +45,11 @@ test.describe("SOURCE AO — private Procurement Operations directory", () => {
     }
   });
 
-  test("Portuguese and English public SOURCE AO pages expose the protected admin sign-in entry", async ({ page }) => {
+  test("public SOURCE AO pages do not expose internal administration links", async ({ page }) => {
     for (const route of ["/source-ao/", "/en/source-ao/"]) {
       await page.goto(route);
-      const adminLink = page.locator(".source-admin-link");
-      await expect(adminLink).toBeVisible();
-      await expect(adminLink).toHaveAttribute("href", "https://admin.comercialhmatiasps.com/");
-      await expect(adminLink).toHaveAttribute("target", "_blank");
-      await expect(adminLink).toHaveAttribute("rel", "noopener noreferrer");
-      await expect(adminLink).toHaveAttribute("referrerpolicy", "no-referrer");
+      await expect(page.locator(".source-admin-link")).toHaveCount(0);
+      await expect(page.locator('a[href="https://admin.comercialhmatiasps.com/"]')).toHaveCount(0);
     }
   });
 

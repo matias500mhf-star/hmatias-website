@@ -99,23 +99,24 @@ test.describe("HMATIAS company and platform pages", () => {
       .toHaveAttribute("href", "/privacidade/");
   });
 
-  test("Supply keeps Smart RFQ as the primary route and offers a general contact form", async ({ page }) => {
+  test("Supply keeps Smart RFQ as the primary route in Portuguese and English", async ({ page }) => {
     await page.goto("/supply/");
-    await expect(page.getByRole("link", { name: "Enviar pedido de cotação" })).toHaveAttribute("href", "/source-ao/smart-rfq/?from=supply");
-    const ptEnquiryLinks = page.getByRole("link", { name: "Enviar consulta comercial" });
-    await expect(ptEnquiryLinks).toHaveCount(2);
-    await expect(ptEnquiryLinks.nth(0)).toHaveAttribute("href", "/contacto/?service=supply&request=supply");
-    await expect(ptEnquiryLinks.nth(1)).toHaveAttribute("href", "/contacto/?service=supply&request=supply");
+    await expect(page.locator(".supply-hero-actions .supply-button-primary"))
+      .toHaveAttribute("href", "/source-ao/smart-rfq/?from=supply");
+    await expect(page.locator(".supply-source-panel .supply-button-light"))
+      .toHaveAttribute("href", "/source-ao/smart-rfq/?from=supply");
+    await expect(page.locator(".supply-family-card")).toHaveCount(6);
+    await expect(page.locator(".supply-hero-actions .supply-text-link"))
+      .toHaveAttribute("href", /^https:\/\/wa\.me\/244948806673/);
 
     await page.goto("/en/supply/");
-    const enPrimaryRfqLinks = page.locator(".supply-hero-quote, .supply-request-strip .supply-request-primary");
-    await expect(enPrimaryRfqLinks).toHaveCount(2);
-    await expect(enPrimaryRfqLinks.nth(0)).toHaveAttribute("href", "/en/source-ao/smart-rfq/?from=supply");
-    await expect(enPrimaryRfqLinks.nth(1)).toHaveAttribute("href", "/en/source-ao/smart-rfq/?from=supply");
-    const enEnquiryLinks = page.getByRole("link", { name: "Send a commercial enquiry" });
-    await expect(enEnquiryLinks).toHaveCount(2);
-    await expect(enEnquiryLinks.nth(0)).toHaveAttribute("href", "/en/contact/?service=supply&request=supply");
-    await expect(enEnquiryLinks.nth(1)).toHaveAttribute("href", "/en/contact/?service=supply&request=supply");
+    await expect(page.locator(".supply-hero-actions .supply-button-primary"))
+      .toHaveAttribute("href", "/en/source-ao/smart-rfq/?from=supply");
+    await expect(page.locator(".supply-source-panel .supply-button-light"))
+      .toHaveAttribute("href", "/en/source-ao/smart-rfq/?from=supply");
+    await expect(page.locator(".supply-family-card")).toHaveCount(6);
+    await expect(page.locator(".supply-hero-actions .supply-text-link"))
+      .toHaveAttribute("href", /^https:\/\/wa\.me\/244948806673/);
   });
 
   test("construction and facilities service pages route to the shared contact form", async ({ page }) => {
@@ -620,86 +621,29 @@ test.describe("HMATIAS company and platform pages", () => {
     }
   });
 
-  test("Supply presents supplier-neutral references and quotation paths in Portuguese and English", async ({ page }) => {
-    const cases = [
-      {
-        route: "/supply/",
-        productName: /Ferramentas diamantadas para corte, perfuração e desbaste/,
-        diamondPdf: "/catalogos/hmatias-ferramentas-diamantadas-2026.pdf",
-        diamondLabel: "Ferramentas diamantadas",
-        categoryLabels: ["Ferramentas diamantadas", "Tubos e perfis metálicos", "Chapas metálicas perfiladas para cobertura", "Perfis metálicos e logística", "Equipamento de proteção individual (EPI) e vestuário profissional", "Climatização e material elétrico", "Fornecimento industrial"],
-        ppeLabel: /EPI e fardamento/,
-        specialistRoute: "/fornecimento-de-epi-e-fardamento/",
-      },
-      {
-        route: "/en/supply/",
-        productName: /Diamond cutting, drilling and grinding tools/,
-        diamondPdf: "/catalogos/hmatias-diamond-tools-2026.pdf",
-        diamondLabel: "Diamond tools",
-        categoryLabels: ["Diamond tools", "Pipes and metal profiles", "Profiled metal roofing sheets", "Metal profiles and logistics", "Personal protective equipment (PPE) and workwear", "Air conditioning and electrical components", "Industrial supply"],
-        ppeLabel: /PPE and workwear/,
-        specialistRoute: "/en/ppe-workwear/",
-      },
-    ];
-    for (const item of cases) {
-      await page.goto(item.route);
+  test("Supply catalogue search and quotation list work in Portuguese and English", async ({ page }) => {
+    for (const route of ["/supply/", "/en/supply/"]) {
+      await page.goto(route);
       await expect(page.locator("#supplyQuoteCart")).toBeHidden();
-      await expect(page.locator("[data-quick-rfq-form]")).toBeVisible();
-      await expect(page.locator("#quick-rfq-category option[value='construction']")).toHaveCount(1);
-      await expect(page.locator("[data-quick-rfq-whatsapp]")).toBeVisible();
-      await expect(page.locator(".supply-product-add").first()).toBeVisible();
-      const productGrid = page.locator(".supply-product-grid");
-      const diamondProduct = productGrid.locator(".supply-product-card").filter({ hasText: item.productName }).first();
-      await expect(diamondProduct).toBeVisible();
-      await expect(diamondProduct.getByRole("heading", { level: 3 })).toContainText(item.productName);
-      const productQuote = diamondProduct.getByRole("link", { name: /Pedir cotação|Request a quote/ });
-      await expect(productQuote).toHaveAttribute("href", /smart-rfq\/\?from=supply&item=item-diamond-tools/);
-      await expect(page.locator(".supply-category-tile")).toHaveCount(7);
-      const roofingTile = page.locator(".supply-category-tile").filter({ hasText: item.route === "/supply/" ? "Chapas metálicas perfiladas para cobertura" : "Profiled metal roofing sheets" });
-      expect(await roofingTile.getAttribute("href")).toContain("smart-rfq/?from=supply&category=construction&request=");
-      for (const label of item.categoryLabels) {
-        await expect(page.locator(".supply-category-tile").filter({ hasText: label })).toBeVisible();
-      }
-      await expect(page.locator(".supply-source-bridge, .supply-process-section")).toHaveCount(0);
-      await expect(page.locator(".supply-product-visual")).toHaveCount(3);
-      await expect(page.locator(".supply-product-visual img")).toHaveCount(3);
-      const featuredImageAlts = await page.locator(".supply-product-visual img").evaluateAll((images) => images.map((image) => image.getAttribute("alt") || ""));
-      expect(featuredImageAlts.every((alt) => alt.trim().length > 0)).toBe(true);
-      expect(featuredImageAlts.some((alt) => /Carbodiam PANTERA/i.test(alt))).toBe(true);
-      expect(featuredImageAlts.some((alt) => /Carbodiam INCISOR/i.test(alt))).toBe(true);
-      await expect(page.locator(".supply-document-card")).toHaveCount(2);
-      const industrialFilter = page.locator('[data-category-filter="industrial-supply"]');
-      await expect(industrialFilter).toBeVisible();
-      await industrialFilter.click();
-      const textOnlyProduct = productGrid.locator(".supply-product-card--text").first();
-      await expect(textOnlyProduct).toBeVisible();
-      await expect(textOnlyProduct.locator(".supply-product-visual")).toHaveCount(0);
-      await page.locator('[data-category-filter="all"]').click();
-      const diamondDocument = page.locator(".supply-document-card").filter({ hasText: item.diamondLabel });
-      await expect(diamondDocument).toHaveCount(1);
-      await expect(diamondDocument.locator('a[href$=".pdf"]')).toHaveAttribute("href", item.diamondPdf);
-      const ppeDocument = page.locator(".supply-document-card").filter({ hasText: item.ppeLabel });
-      await expect(ppeDocument).toHaveCount(1);
-      await expect(ppeDocument).toContainText(/parceiro|partner/i);
-      await expect(ppeDocument.getByRole("link", { name: /Consultar PDF|View PDF/ }))
-        .toHaveAttribute("href", "/catalogos/ady-ferraz-catalogo-epi.pdf");
-      await expect(page.locator(".supply-document-route")).toHaveAttribute("href", item.specialistRoute);
-      await expect(page.locator(".supply-partner")).toHaveCount(0);
-      const visibleText = await page.locator("main").innerText();
-      expect(visibleText).not.toMatch(/General product family|Exact brand, measure and stock require confirmation/i);
-      await expect(page.locator(".supply-product-spec")).toHaveCount(6);
-      expect(visibleText).not.toMatch(/(^|[^\p{L}\p{N}_])(?:MAT|ELE|EQP|IND)(?=$|[^\p{L}\p{N}_])/iu);
-      expect(visibleText).not.toContain("HMATIAS Supply");
-      const pdfLinks = page.locator(".supply-document-card a[href$='.pdf']");
-      await expect(pdfLinks).toHaveCount(2);
-      const pdfPaths = await pdfLinks.evaluateAll((links) => links.map((link) => link.getAttribute("href")));
-      for (const pdfPath of pdfPaths) {
-        const response = await page.request.get(new URL(pdfPath, page.url()).toString());
-        expect(response.ok()).toBeTruthy();
-        expect(response.headers()["content-type"]).toContain("application/pdf");
-        const bytes = await response.body();
-        expect(bytes.subarray(0, 5).toString("ascii")).toBe("%PDF-");
-      }
+      await expect(page.locator("#supplySearchInput")).toBeVisible();
+      await expect(page.locator(".supply-family-card")).toHaveCount(6);
+      await expect(page.locator('[data-category-filter="diamond-tools"]')).toBeVisible();
+      await expect(page.locator('[data-category-filter="tools-equipment"]')).toBeVisible();
+      await expect(page.locator("[data-quick-rfq-form]")).toHaveCount(0);
+
+      await page.locator("#supplySearchInput").fill("9193 PANTERA");
+      const pantera = page.locator("#supplyProductGrid article").filter({ hasText: "9193" }).first();
+      await expect(pantera).toBeVisible();
+      await expect(pantera.getByRole("heading", { level: 3 })).toContainText("PANTERA");
+      await pantera.locator(".supply-product-add").click();
+      await expect(page.locator("#supplyQuoteCart")).toBeVisible();
+      await expect(page.locator("#supplyQuoteCartCount")).toContainText("1 / 20");
+      const prepared = new URL(await page.locator("#supplyQuotePrepare").getAttribute("href") || "", page.url());
+      expect(prepared.pathname).toBe(route.startsWith("/en/") ? "/en/source-ao/smart-rfq/" : "/source-ao/smart-rfq/");
+      expect(JSON.parse(prepared.searchParams.get("items") || "[]")).toEqual([
+        { catalog_item_id: "item-carbodiam-pantera-115", category: "diamond-tools" }
+      ]);
     }
   });
+
 });

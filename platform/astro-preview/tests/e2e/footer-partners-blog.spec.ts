@@ -60,7 +60,7 @@ for (const homepage of homepageRoutes) {
     await expect(page.locator(".header-actions .header-cta")).toHaveAttribute("href", homepage.language === "en" ? "#contact" : "#contacto");
     await expect(page.locator("a[href*='synvor-industrial.com']")).toHaveCount(0);
     const hero = page.locator(".hero");
-    await expect(hero.locator("h1")).toContainText(homepage.language === "en" ? "Civil construction, maintenance and Supply & Procurement" : "Construção civil, manutenção e fornecimento técnico");
+    await expect(hero.locator("h1")).toContainText(homepage.language === "en" ? "Construction, remodelling and maintenance" : "Construção, remodelação, manutenção");
     const heroExplore = hero.locator(".hero-actions .button");
     await expect(heroExplore).toContainText(homepage.language === "en" ? "Request a commercial proposal" : "Pedir avaliação comercial");
     await expect(heroExplore).toHaveAttribute("href", homepage.language === "en" ? "#contact" : "#contacto");
