@@ -173,7 +173,7 @@ test.describe("HMATIAS Supply catalogue search", () => {
     await page.locator("#supplySearchInput").fill("WEKA TS40");
     const product = page.locator("#supplyProductGrid article").filter({ hasText: "WEKA TS40" }).first();
     await expect(product).toBeVisible();
-    await expect(product).toContainText("3700 W");
+    await expect(product).toContainText("3 700 W");
   });
 
   test("Portuguese Supply shows exact manufacturer data for reference 15454", async ({ page }) => {

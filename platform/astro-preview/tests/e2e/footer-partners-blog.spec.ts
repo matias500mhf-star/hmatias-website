@@ -62,7 +62,7 @@ for (const homepage of homepageRoutes) {
     const hero = page.locator(".hero");
     await expect(hero.locator("h1")).toContainText(homepage.language === "en" ? "Construction, remodelling and maintenance" : "Construção, remodelação, manutenção");
     const heroExplore = hero.locator(".hero-actions .button");
-    await expect(heroExplore).toContainText(homepage.language === "en" ? "Request a commercial proposal" : "Pedir avaliação comercial");
+    await expect(heroExplore).toContainText(homepage.language === "en" ? "Request an assessment and quotation" : "Solicitar avaliação e orçamento");
     await expect(heroExplore).toHaveAttribute("href", homepage.language === "en" ? "#contact" : "#contacto");
     await expect(hero.locator(".hero-actions .text-link")).toContainText(homepage.language === "en" ? "Review our service areas" : "Ver áreas de serviço");
     await expect(hero.locator(".hero-actions .text-link")).toHaveAttribute("href", homepage.language === "en" ? "#services" : "#servicos");
