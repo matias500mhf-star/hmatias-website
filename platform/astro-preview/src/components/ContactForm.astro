@@ -27,11 +27,11 @@ const privacyHref = isEnglish ? "/en/privacy/" : "/privacidade/";
         <input id="hm-contact-name" name="nome" type="text" autocomplete="name" maxlength="120" placeholder={isEnglish ? "Your full name" : "Nome e apelido"} required />
       </label>
       <label for="hm-contact-company">
-        <span>{isEnglish ? "Company" : "Empresa"}</span>
+        <span>{isEnglish ? "Company / institution (optional)" : "Empresa / instituição (opcional)"}</span>
         <input id="hm-contact-company" name="empresa" type="text" autocomplete="organization" maxlength="160" placeholder={isEnglish ? "Company or institution" : "Empresa ou instituição"} />
       </label>
       <label for="hm-contact-email">
-        <span>{isEnglish ? "Business e-mail" : "E-mail profissional"}</span>
+        <span>{isEnglish ? "Contact e-mail" : "E-mail de contacto"}</span>
         <input id="hm-contact-email" name="email" type="email" autocomplete="email" maxlength="180" placeholder={isEnglish ? "name@company.com" : "nome@empresa.com"} />
       </label>
       <label for="hm-contact-phone">
