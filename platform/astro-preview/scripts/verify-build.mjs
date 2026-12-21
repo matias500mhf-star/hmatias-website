@@ -1241,7 +1241,7 @@ for (const pagePath of generatedPages) {
     assert.equal(sourceFooterMatches.length, 1, "SOURCE AO standalone page must render exactly one product footer: " + relativePagePath);
     const sourceFooter = sourceFooterMatches[0][0];
     if (isSourceAoLanding) {
-      assert.match(sourceFooter, isEnglishPage ? /A supplier-market research and quotation platform operated by HMATIAS/ : /Uma plataforma de consulta ao mercado fornecedor, operada pela HMATIAS/,
+      assert.match(sourceFooter, isEnglishPage ? /A procurement intelligence, market research and quotation platform operated by HMATIAS/ : /Plataforma de aquisição, fornecimento, pesquisa de mercado e pedidos de cotação, operada pela HMATIAS/,
         "SOURCE AO footer description must match the page language: " + relativePagePath);
       assert.match(sourceFooter, /href="[^"]*(?:privacy|privacidade)[^"]*"/i, "SOURCE AO footer must provide a privacy link: " + relativePagePath);
       assert.match(sourceFooter, /href="[^"]*(?:terms|termos)[^"]*"/i, "SOURCE AO footer must provide a terms link: " + relativePagePath);
