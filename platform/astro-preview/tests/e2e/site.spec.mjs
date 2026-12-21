@@ -213,7 +213,7 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     expect(englishAlts.join(" ")).toContain("concrete-block");
     expect(englishAlts.join(" ")).toContain("access opening");
     await expect(page.locator("#works .works-catalogue-card")).toHaveCount(13);
-    for (const title of ["Foundation formwork and execution", "Floor preparation in a covered area", "Concrete placement in a covered area", "Masonry wall with access opening"]) {
+    for (const title of ["Foundation formwork and preparation", "Ground preparation and earthmoving", "Pavilions with metal roofing", "Masonry and wall openings"]) {
       await expect(page.locator("#works .works-catalogue-card").filter({ hasText: title })).toHaveCount(1);
     }
     await expect(page.locator("#works")).toContainText("Compartmented concrete structure");
