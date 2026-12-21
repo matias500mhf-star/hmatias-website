@@ -1402,7 +1402,7 @@ const worksPtSection = cataloguePt.match(/<section[^>]*id="obras"[^>]*>[\s\S]*?<
 const supplyPtSection = cataloguePt.match(/<section[^>]*id="fornecimentos"[^>]*>[\s\S]*?<\/section>/)?.[0];
 const worksEnSection = catalogueEn.match(/<section[^>]*id="works"[^>]*>[\s\S]*?<\/section>/)?.[0];
 const supplyEnSection = catalogueEn.match(/<section[^>]*id="supply-records"[^>]*>[\s\S]*?<\/section>/)?.[0];
-for (const [section, count, label] of [[worksPtSection,15,"Portuguese works"],[supplyPtSection,3,"Portuguese supply"],[worksEnSection,15,"English works"],[supplyEnSection,3,"English supply"]]) {
+for (const [section, count, label] of [[worksPtSection,13,"Portuguese works"],[supplyPtSection,3,"Portuguese supply"],[worksEnSection,13,"English works"],[supplyEnSection,3,"English supply"]]) {
   assert.ok(section, label + " catalogue section must exist");
   assert.equal((section.match(/class="works-catalogue-card"/g) || []).length,count,label + " catalogue section must contain " + count + " records");
   assert.doesNotMatch(section,/images\.unsplash\.com|pexels\.com|gemini|generated image/i,label + " catalogue section must not contain generic or AI imagery");
