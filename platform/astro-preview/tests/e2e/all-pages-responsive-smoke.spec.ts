@@ -16,6 +16,11 @@ function collectHtmlFiles(directory: string): string[] {
       "en/business-areas/index.html",
       "karta/index.html",
       "en/karta/index.html",
+      "en/source-ao/partner-application.html/index.html",
+      "rfq-en.html/index.html",
+      "rfq.html/index.html",
+      "source-ao/partner-application.html/index.html",
+      "source-ao/rfq.html/index.html",
     ].includes(rel)) return [];
     return [fullPath];
   });
