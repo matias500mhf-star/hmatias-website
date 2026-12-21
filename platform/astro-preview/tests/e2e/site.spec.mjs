@@ -35,7 +35,7 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.locator("#contactForm [name='nome']")).toBeVisible();
     await expect(page.locator("#contactForm [name='telefone']")).toHaveAttribute("required", "");
     await expect(page.locator("#contactForm [name='privacy_consent']")).toBeVisible();
-    await expect(page.locator(".header-cta")).toHaveAttribute("href", "/contacto/");
+    await expect(page.locator(".header-cta")).toHaveAttribute("href", "#contacto");
 
     await page.goto("/contacto/");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Contacto");
@@ -131,14 +131,14 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
   test("página Supply apresenta categorias reais, condições comerciais e pedidos estruturados", async ({ page }) => {
     const response = await page.goto("/supply/");
     expect(response?.status()).toBe(200);
-    await expect(page).toHaveTitle(/Aquisição e Fornecimento Técnico em Angola/);
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Aquisição e fornecimento técnico para obras");
+    await expect(page).toHaveTitle(/Aquisição e fornecimento em Angola/);
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Aquisição e fornecimento de materiais, equipamentos e consumíveis");
     await expect(page.locator(".supply-category-tile")).toHaveCount(7);
     for (const label of ["Ferramentas diamantadas", "Tubos e perfis metálicos", "Chapas metálicas perfiladas para cobertura", "Perfis metálicos e logística", "Equipamento de proteção individual (EPI) e vestuário profissional", "Climatização e material elétrico", "Fornecimento industrial"]) {
       await expect(page.locator(".supply-category-tile").filter({ hasText: label })).toBeVisible();
     }
-    await expect(page.locator(".supply-commercial-note")).toContainText("não declara existências próprias em armazém");
-    await expect(page.locator(".supply-commercial-note")).toContainText("A disponibilidade, origem, preço");
+    await expect(page.locator(".supply-commercial-note")).toContainText("FORNECIMENTO POR CONSULTA");
+    await expect(page.locator(".supply-commercial-note")).toContainText("Confirmamos disponibilidade, origem, preço");
     await expect(page.locator(".supply-source-bridge, .supply-process-section")).toHaveCount(0);
     await expect(page.locator(".supply-product-visual")).toHaveCount(3);
     await expect(page.locator(".supply-product-visual img")).toHaveCount(3);
@@ -179,14 +179,14 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     const privateWork = page.locator("#obra-privada-luanda");
     await expect(privateWork.getByRole("heading", { level: 2 })).toContainText("Fundações e alvenaria");
     await expect(privateWork).toContainText("Luanda, Angola");
-    await expect(privateWork).toContainText("identidade confidencial");
+    await expect(privateWork).toContainText("A identificação do cliente é omitida a seu pedido.");
     await expect(privateWork.locator("img")).toHaveCount(3);
     const portugueseAlts = await privateWork.locator("img").evaluateAll(images => images.map(image => image.alt));
     expect(portugueseAlts.join(" ").toLowerCase()).toContain("cofragem");
     expect(portugueseAlts.join(" ")).toContain("blocos de betão");
     expect(portugueseAlts.join(" ")).toContain("vão de acesso");
     await expect(page.locator("#obras .works-catalogue-card")).toHaveCount(13);
-    for (const title of ["Cofragem e execução de fundações", "Preparação de pavimento em área coberta", "Betonagem em área coberta", "Alvenaria com vão de acesso"]) {
+    for (const title of ["Cofragem e preparação de fundações", "Movimentação e preparação de terreno", "Pavilhões com cobertura metálica", "Alvenaria com vão de acesso"]) {
       await expect(page.locator("#obras .works-catalogue-card").filter({ hasText: title })).toHaveCount(1);
     }
     await expect(page.locator("#obras")).toContainText("Estrutura de betão compartimentada");
