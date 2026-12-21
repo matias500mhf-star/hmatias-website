@@ -40,7 +40,7 @@ test('public opportunity feed allows the exact configured staging preview origin
   const response=await getOpportunities(previewOrigin);
   assert.equal(response.status,200);
   assert.equal(response.headers.get('access-control-allow-origin'),previewOrigin);
-  assert.match(response.headers.get('vary')||'','Origin');
+  assert.equal(response.headers.get('vary'),'Origin');
   const body=await response.json();
   assert.equal(body.ok,true);
   assert.deepEqual(body.results,[]);

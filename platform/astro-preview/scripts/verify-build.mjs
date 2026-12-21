@@ -256,9 +256,10 @@ assert.doesNotMatch(html, /OBRA REAL HMATIAS|IMAGENS DE TRABALHOS REAIS/, "Portu
 for (const activity of ["Construção e remodelação", "Manutenção de instalações", "Aquisição e fornecimento", "Serviços empresariais"]) {
   assert.ok(html.includes(activity), `Activity missing: ${activity}`);
 }
-for (const project of ["Galpão com Estrutura Metálica", "Preparação de Terreno", "Substituição de Cobertura Metálica", "Pavilhões Rurais Concluídos"]) {
-  assert.ok(html.includes(project), `Project missing: ${project}`);
+for (const project of ["Preparação de Terreno", "Pavilhões com Cobertura Metálica", "Instalações Técnicas Embutidas"]) {
+  assert.ok(html.includes(project), `Selected homepage project missing: ${project}`);
 }
+assert.equal((html.match(/class="project-card"/g) || []).length, 3, "Portuguese homepage must show exactly three selected project cards");
 
 const blogPath = join(outDir, "blog", "index.html");
 assert.ok(existsSync(blogPath), "Blog page must be generated");
