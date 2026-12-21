@@ -1,0 +1,33 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import SiteHeader from "../../../../components/SiteHeader.astro";
+import SiteFooter from "../../../../components/SiteFooter.astro";
+import "../../../../styles/supply-enhancements.css";
+---
+<BaseLayout title="Catalogue library and technical documents | HMATIAS Supply" description="Access the HMATIAS digital technical reference catalogue and the verified PPE and workwear PDF catalogue." lang="en">
+  <SiteHeader />
+  <main class="catalogue-library">
+    <section class="catalogue-library-hero">
+      <p class="supply-kicker">HMATIAS · SUPPLY</p>
+      <h1>Technical catalogues and documents.</h1>
+      <p>One page to search product references and open the technical documents currently available. Published PDFs are checked before release.</p>
+    </section>
+    <div class="catalogue-resource-grid">
+      <article class="catalogue-resource">
+        <span>DIGITAL CATALOGUE · 108 REFERENCES</span>
+        <h2>Diamond tools and technical equipment</h2>
+        <p>Search Carbodiam models and technical equipment by manufacturer, reference, application and specification. Select items and send a quotation list through SOURCE AO.</p>
+        <a href="/en/supply/#catalogue">Open digital catalogue ↗</a>
+      </article>
+      <article class="catalogue-resource" id="ppe">
+        <span>PDF · PPE AND WORKWEAR</span>
+        <h2>ADY-FERRAZ catalogue</h2>
+        <p>Partner document for personal protective equipment and professional workwear. Exact references and availability are confirmed in the enquiry.</p>
+        <a href="/catalogos/ady-ferraz-catalogo-epi.pdf" target="_blank" rel="noopener noreferrer">Open PDF catalogue ↗</a>
+      </article>
+    </div>
+    <p class="catalogue-library-note">This is the document inventory currently approved for publication. Further catalogues will be added only after they are received, checked and assigned to the correct supply family.</p>
+    <div class="supply-source-actions"><a class="supply-button supply-button-primary" href="/en/source-ao/smart-rfq/?from=supply">Prepare a quotation request ↗</a><a class="supply-text-link" href="/en/supply/">Back to Supply</a></div>
+  </main>
+  <SiteFooter />
+</BaseLayout>
