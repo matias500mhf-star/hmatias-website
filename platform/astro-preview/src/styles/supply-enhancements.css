@@ -216,9 +216,9 @@
 .supply-shakti-data-heading p{margin:6px 0 16px;color:#627487;font-size:10px}
 .supply-shakti-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .supply-shakti-metrics article{display:flex;flex-direction:column;gap:7px;padding:14px;background:#f3f6f8}
-.supply-shakti-metrics span{color:#637486;font:600 8px/1.5 var(--hm-mono);letter-spacing:.06em}
+.supply-shakti-metrics span{color:#526273;font:600 8px/1.5 var(--hm-mono);letter-spacing:.06em}
 .supply-shakti-metrics strong{color:#103c60;font-size:clamp(18px,2vw,25px);letter-spacing:-.03em}
-.supply-shakti-metrics small{color:#647587;font-size:9px;line-height:1.5}
+.supply-shakti-metrics small{color:#526273;font-size:9px;line-height:1.5}
 .supply-shakti-examples{margin-top:20px}
 .supply-shakti-table-wrap{overflow-x:auto}
 .supply-shakti-table{width:100%;border-collapse:collapse;font-size:10px}
