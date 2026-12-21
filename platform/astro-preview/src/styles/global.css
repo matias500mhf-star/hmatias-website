@@ -2639,3 +2639,13 @@ main.specialist-page .specialist-cta {
     transform: none;
   }
 }
+
+/* WCAG 2.2 AA: keep compact contact and legal links within the minimum target size. */
+.contact-details a,
+.footer-legal-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 24px;
+  padding-block: 3px;
+  box-sizing: border-box;
+}
