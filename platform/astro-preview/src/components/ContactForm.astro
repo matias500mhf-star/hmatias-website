@@ -94,7 +94,7 @@ const privacyHref = isEnglish ? "/en/privacy/" : "/privacidade/";
             <select id="hm-contact-supply-alternative" name="supply_alternative" disabled>
               <option value="">{isEnglish ? "Select an option" : "Seleccione uma opção"}</option>
               <option value="yes">{isEnglish ? "Yes" : "Sim"}</option>
-              <option value="no">{isEnglish ? "No — exact reference required" : "Não — exige referência exacta"}</option>
+              <option value="no">{isEnglish ? "No — exact reference required" : "Não — exige referência exata"}</option>
               <option value="approval">{isEnglish ? "Subject to technical approval" : "Sujeito a aprovação técnica"}</option>
             </select>
           </label>
@@ -230,7 +230,7 @@ window.HMATIAS_WEBSITE_LEADS_RUNTIME = Object.freeze({
     const alternativeValue = clean(data.get("supply_alternative"));
     const alternativeLabels = {
       yes: isEnglish ? "Yes" : "Sim",
-      no: isEnglish ? "No — exact reference required" : "Não — exige referência exacta",
+      no: isEnglish ? "No — exact reference required" : "Não — exige referência exata",
       approval: isEnglish ? "Subject to technical approval" : "Sujeito a aprovação técnica"
     };
     const payload = {
