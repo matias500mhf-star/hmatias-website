@@ -436,7 +436,9 @@ assert.match(llmsText, /https:\/\/comercialhmatiasps\.com\/contacto\//, "The dep
 assert.match(llmsText, /https:\/\/comercialhmatiasps\.com\/source-ao\/smart-rfq\//, "The deployed llms.txt must use the canonical Smart RFQ route");
 assert.doesNotMatch(llmsText, /(?:rfq|supply|facilities|construction|credibilidade|contacto)\.html|karta/i, "The deployed llms.txt must not advertise retired HTML routes or KARTA");
 const machineProfile = JSON.parse(readFileSync(join(outDir, "company-profile.json"), "utf8"));
-assert.equal(machineProfile.lastUpdated, "2026-12-12", "The machine-readable HMATIAS profile must be current");
+const sourceMachineProfile = JSON.parse(readFileSync(join(repoRoot, "company-profile.json"), "utf8"));
+assert.match(machineProfile.lastUpdated, /^\\d{4}-\\d{2}-\\d{2}$/, "The machine-readable HMATIAS profile must use a valid ISO update date");
+assert.equal(machineProfile.lastUpdated, sourceMachineProfile.lastUpdated, "The generated machine-readable HMATIAS profile must match the reviewed source profile");
 assert.equal(machineProfile.officialPages.contact, "https://comercialhmatiasps.com/contacto/", "The machine-readable profile must point to the canonical contact route");
 assert.equal(machineProfile.officialPages.smartRfq, "https://comercialhmatiasps.com/source-ao/smart-rfq/", "The machine-readable profile must point to the canonical Smart RFQ route");
 assert.doesNotMatch(JSON.stringify(machineProfile), /KARTA|karta|rfq\.html|supply\.html/i, "The machine-readable profile must not advertise retired products or legacy URLs");
