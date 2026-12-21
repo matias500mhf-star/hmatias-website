@@ -1,6 +1,6 @@
 {
   "schemaVersion": "1.5",
-  "lastUpdated": "2026-12-12",
+  "lastUpdated": "2026-12-21",
   "canonicalUrl": "https://comercialhmatiasps.com/",
   "brandName": "HMATIAS",
   "legalName": "HMATIAS – Prestação de Serviços, (SU), LDA.",
@@ -14,11 +14,13 @@
     "country": "AO"
   },
   "contacts": {
-    "phone": "+244 974 429 090",
-    "whatsapp": "https://wa.me/244974 429 090",
+    "phone": "+244 948 806 673",
+    "whatsapp": "https://wa.me/244948806673",
     "generalEmail": "geral@comercialhmatiasps.com",
     "commercialEmail": "geral@comercialhmatiasps.com",
-    "institutionalEmail": "info@comercialhmatiasps.com"
+    "institutionalEmail": "info@comercialhmatiasps.com",
+    "alternatePhone": "+244 974 429 090",
+    "alternateWhatsapp": "https://wa.me/244974429090"
   },
   "languages": [
     "pt-AO",
@@ -229,5 +231,17 @@
     "clientApprovalClaimed": false,
     "descriptionPt": "O perfil institucional e a evidência do enquadramento MPME podem ser disponibilizados para avaliação inicial. A documentação complementar depende dos requisitos de cada comprador e da confirmação de validade.",
     "descriptionEn": "The company profile and evidence of MPME classification can be supplied for an initial review. Additional documents depend on each buyer's requirements and validity checks."
+  },
+  "clientSegments": {
+    "pt": [
+      "Empresas",
+      "Instituições",
+      "Clientes particulares"
+    ],
+    "en": [
+      "Businesses",
+      "Institutions",
+      "Private clients"
+    ]
   }
 }
