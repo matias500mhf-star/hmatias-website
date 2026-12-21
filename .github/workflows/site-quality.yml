@@ -65,6 +65,47 @@ jobs:
       - name: Audit representative mobile routes
         run: npx lhci autorun --config=./lighthouserc-mobile.cjs
 
+      - name: Enforce Lighthouse quality floor
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+
+          # The production site is built from this Astro application. Preview SEO
+          # remains noindex by design, so its SEO floor is verified separately
+          # from the production sitemap, robots and canonical checks.
+          floors = {
+              "performance": 0.70,
+              "accessibility": 0.90,
+              "best-practices": 0.90,
+              "seo": 0.65,
+          }
+          reports = sorted(Path(".lighthouseci").glob("lhr-*.json"))
+          if not reports:
+              raise SystemExit("Lighthouse CI produced no JSON reports.")
+          failures = []
+          for path in reports:
+              report = json.loads(path.read_text())
+              categories = report.get("categories", {})
+              scores = {name: categories.get(name, {}).get("score") for name in floors}
+              rendered = " | ".join(
+                  f"{name}={round(score * 100) if score is not None else 'missing'}"
+                  for name, score in scores.items()
+              )
+              print(f"{path.name}: {rendered}")
+              for name, floor in floors.items():
+                  score = scores[name]
+                  if score is None or score < floor:
+                      actual = "missing" if score is None else f"{score:.2f}"
+                      failures.append(f"{path.name}: {name} {actual} < {floor:.2f}")
+          if failures:
+              print("Astro Lighthouse quality floor FAILED:")
+              for failure in failures:
+                  print(" -", failure)
+              raise SystemExit(1)
+          print(f"Astro Lighthouse quality floor OK ({len(reports)} reports).")
+          PY
+
       - name: Check dependency security
         if: always()
         run: npm audit --audit-level=high
