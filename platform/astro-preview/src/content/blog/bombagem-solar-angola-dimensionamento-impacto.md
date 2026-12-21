@@ -16,13 +16,13 @@ draft: false
 
 # Bombagem solar em Angola: onde cria valor e como dimensionar um sistema
 
-A bombagem solar pode reduzir a dependência de geradores e da rede eléctrica em locais onde a energia é cara, instável ou inexistente. Mas um sistema fotovoltaico não é, por si só, uma solução adequada para qualquer furo ou exploração agrícola. O resultado depende da água disponível, da altura a vencer, do caudal necessário, do perfil de consumo e da configuração hidráulica.
+A bombagem solar pode reduzir a dependência de geradores e da rede elétrica em locais onde a energia é cara, instável ou inexistente. Mas um sistema fotovoltaico não é, por si só, uma solução adequada para qualquer furo ou exploração agrícola. O resultado depende da água disponível, da altura a vencer, do caudal necessário, do perfil de consumo e da configuração hidráulica.
 
 Para Angola, a oportunidade é relevante em explorações agrícolas, pecuárias, comunidades rurais, escolas, unidades de saúde, estaleiros e instalações afastadas de redes estáveis. A decisão deve começar por um levantamento técnico, não pela escolha de uma bomba apenas com base na potência anunciada.
 
 ## Que problema pode resolver uma bomba solar?
 
-Um sistema de bombagem solar converte a energia dos painéis fotovoltaicos em energia eléctrica para accionar uma bomba. Dependendo da solução, pode incluir controlador, motor, protecções, cablagem, estrutura, tubagem e armazenamento de água.
+Um sistema de bombagem solar converte a energia dos painéis fotovoltaicos em energia elétrica para acionar uma bomba. Dependendo da solução, pode incluir controlador, motor, proteções, cablagem, estrutura, tubagem e armazenamento de água.
 
 As aplicações mais comuns incluem:
 
@@ -30,7 +30,7 @@ As aplicações mais comuns incluem:
 - **Pecuária:** abastecimento de bebedouros e pontos de água, com reserva dimensionada para períodos sem produção solar.
 - **Comunidades:** elevação de água para tanques e pontos de distribuição, quando a fonte e a qualidade da água são adequadas.
 - **Equipamentos sociais:** escolas e unidades de saúde que necessitam de abastecimento mais previsível.
-- **Instalações empresariais:** apoio a operações, limpeza, construção e serviços em locais sem fornecimento eléctrico fiável.
+- **Instalações empresariais:** apoio a operações, limpeza, construção e serviços em locais sem fornecimento elétrico fiável.
 
 A energia solar pode diminuir o consumo de combustível e a necessidade de deslocações para abastecimento de geradores. Não elimina, porém, os custos de investimento, limpeza dos painéis, manutenção da bomba, substituição de componentes ou gestão da água.
 
@@ -46,7 +46,7 @@ O impacto potencial deve ser avaliado em termos concretos:
 4. **Serviços comunitários:** reservatórios e distribuição organizada podem melhorar o acesso, desde que exista gestão local, manutenção e controlo da qualidade da água.
 5. **Resiliência energética:** a solução pode funcionar em locais isolados, desde que o dimensionamento considere períodos de menor radiação, sazonalidade e necessidades reais.
 
-## Como se dimensiona correctamente?
+## Como se dimensiona corretamente?
 
 A pergunta “quantos painéis e que potência de bomba preciso?” só pode ser respondida depois de recolher os dados do local. Os principais elementos são:
 
@@ -62,24 +62,24 @@ A curva característica da bomba deve ser compatível com o ponto de funcionamen
 
 ### 3. Energia e configuração fotovoltaica
 
-A potência dos módulos, o controlador, o motor e a bomba têm de ser compatíveis. O projecto deve considerar orientação e inclinação dos painéis, sombreamento, temperatura, poeira, perdas eléctricas e variação sazonal da radiação. A potência nominal dos painéis não equivale à energia útil diária garantida.
+A potência dos módulos, o controlador, o motor e a bomba têm de ser compatíveis. O projeto deve considerar orientação e inclinação dos painéis, sombreamento, temperatura, poeira, perdas elétricas e variação sazonal da radiação. A potência nominal dos painéis não equivale à energia útil diária garantida.
 
 ### 4. Armazenamento e distribuição
 
-Em muitas aplicações, armazenar água num tanque é mais simples do que armazenar electricidade em baterias. O volume do reservatório deve ser calculado com base no consumo, no perfil de bombagem, nos dias de autonomia pretendidos e na capacidade sustentável da fonte. A distribuição deve considerar diâmetros, pressão, válvulas, protecção contra funcionamento a seco e controlo de nível.
+Em muitas aplicações, armazenar água num tanque é mais simples do que armazenar eletricidade em baterias. O volume do reservatório deve ser calculado com base no consumo, no perfil de bombagem, nos dias de autonomia pretendidos e na capacidade sustentável da fonte. A distribuição deve considerar diâmetros, pressão, válvulas, proteção contra funcionamento a seco e controlo de nível.
 
 ### 5. Instalação, segurança e manutenção
 
-A instalação inclui base e fixação, protecção eléctrica, aterramento, cabos adequados, protecção contra sobretensões, tubagem e acessibilidade para manutenção. O plano de operação deve prever limpeza dos painéis, inspecção de cabos e ligações, verificação de fugas, filtros, válvulas, protecções e desempenho da bomba.
+A instalação inclui base e fixação, proteção elétrica, aterramento, cabos adequados, proteção contra sobretensões, tubagem e acessibilidade para manutenção. O plano de operação deve prever limpeza dos painéis, inspeção de cabos e ligações, verificação de fugas, filtros, válvulas, proteções e desempenho da bomba.
 
 ## Quais são os erros mais comuns?
 
 - Seleccionar a bomba apenas pela potência do motor ou pelo preço.
-- Usar a profundidade total do furo como se fosse a altura manométrica de projecto.
+- Usar a profundidade total do furo como se fosse a altura manométrica de projeto.
 - Ignorar o nível dinâmico e a recuperação da fonte.
 - Comparar caudais de catálogo sem verificar a altura correspondente.
 - Subdimensionar tubagem, reservatório ou estrutura dos painéis.
-- Não prever protecção contra funcionamento a seco, sobretensão e condições ambientais.
+- Não prever proteção contra funcionamento a seco, sobretensão e condições ambientais.
 - Comprar equipamentos sem confirmar compatibilidade, documentação, garantia, peças e assistência.
 - Não definir quem opera o sistema, quem paga a manutenção e quem responde por avarias.
 
@@ -100,19 +100,19 @@ Para uma consulta tecnicamente útil, reunir, sempre que possível:
 
 Se faltarem dados, o pedido deve assinalar o que é conhecido, estimado ou ainda por levantar. Uma proposta séria não deve transformar estimativas em garantias.
 
-## Como a HMATIAS pode apoiar o projecto?
+## Como a HMATIAS pode apoiar o projeto?
 
 A HMATIAS integra a avaliação comercial e técnica, a consulta a fornecedores, a análise de especificações, a coordenação de fornecimento e os trabalhos complementares de construção e instalações. No âmbito de **Supply & Procurement**, a consulta pode abranger bombas, motores, controladores, painéis e acessórios, sempre sujeita à confirmação de modelo, disponibilidade, documentação, prazo e condições comerciais.
 
-A componente de construção e instalações pode incluir bases, suportes, pequenas infraestruturas, tubagem, reservatórios e trabalhos de reabilitação, de acordo com o projecto e as competências contratadas. A manutenção deve ser planeada desde o início, com tarefas, periodicidade, peças críticas e responsabilidades definidas.
+A componente de construção e instalações pode incluir bases, suportes, pequenas infraestruturas, tubagem, reservatórios e trabalhos de reabilitação, de acordo com o projeto e as competências contratadas. A manutenção deve ser planeada desde o início, com tarefas, periodicidade, peças críticas e responsabilidades definidas.
 
-A HMATIAS não deve prometer um caudal, uma poupança ou um resultado agrícola sem os dados do local e a validação da configuração. O objectivo é apresentar uma solução tecnicamente coerente, com âmbito, materiais, exclusões, prazo e condições claramente identificados.
+A HMATIAS não deve prometer um caudal, uma poupança ou um resultado agrícola sem os dados do local e a validação da configuração. O objetivo é apresentar uma solução tecnicamente coerente, com âmbito, materiais, exclusões, prazo e condições claramente identificados.
 
 ## Perguntas frequentes
 
 ### Uma bomba solar funciona à noite?
 
-Sem armazenamento eléctrico ou outra fonte de energia, a bombagem depende da energia solar disponível. Uma solução comum é bombear durante o dia para um reservatório que abastece os utilizadores mais tarde. A autonomia depende do volume armazenado e do consumo.
+Sem armazenamento elétrico ou outra fonte de energia, a bombagem depende da energia solar disponível. Uma solução comum é bombear durante o dia para um reservatório que abastece os utilizadores mais tarde. A autonomia depende do volume armazenado e do consumo.
 
 ### É sempre necessário usar baterias?
 
