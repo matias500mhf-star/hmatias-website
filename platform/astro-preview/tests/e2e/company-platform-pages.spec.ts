@@ -637,11 +637,15 @@ test.describe("HMATIAS company and platform pages", () => {
   });
 
   test("Supply catalogue search and quotation list work in Portuguese and English", async ({ page }) => {
-    for (const route of ["/supply/", "/en/supply/"]) {
-      await page.goto(route);
+    const catalogues = [
+      { path: "/supply/catalogos/ferramentas-tecnicas/", quotationPath: "/source-ao/smart-rfq/" },
+      { path: "/en/supply/catalogues/technical-tools/", quotationPath: "/en/source-ao/smart-rfq/" }
+    ];
+    for (const route of catalogues) {
+      await page.goto(route.path);
       await expect(page.locator("#supplyQuoteCart")).toBeHidden();
       await expect(page.locator("#supplySearchInput")).toBeVisible();
-      await expect(page.locator(".supply-family-card")).toHaveCount(4);
+      await expect(page.locator("#supplyProductGrid article").first()).toBeVisible();
       await expect(page.locator('[data-category-filter="diamond-tools"]')).toBeVisible();
       await expect(page.locator('[data-category-filter="tools-equipment"]')).toBeVisible();
       await expect(page.locator("[data-quick-rfq-form]")).toHaveCount(0);
@@ -654,7 +658,7 @@ test.describe("HMATIAS company and platform pages", () => {
       await expect(page.locator("#supplyQuoteCart")).toBeVisible();
       await expect(page.locator("#supplyQuoteCartCount")).toContainText("1 / 20");
       const prepared = new URL(await page.locator("#supplyQuotePrepare").getAttribute("href") || "", page.url());
-      expect(prepared.pathname).toBe(route.startsWith("/en/") ? "/en/source-ao/smart-rfq/" : "/source-ao/smart-rfq/");
+      expect(prepared.pathname).toBe(route.quotationPath);
       expect(JSON.parse(prepared.searchParams.get("items") || "[]")).toEqual([
         { catalog_item_id: "item-carbodiam-pantera-115", category: "diamond-tools" }
       ]);
