@@ -26,3 +26,7 @@
 
 /* Honour semantic hidden states for search results, load-more and quotation UI. */
 .supply-page [hidden]{display:none!important}
+
+/* The catalogue QR cards use the full Supply section width, not the old two-column promo layout. */
+.supply-qr-panel--catalogues{grid-template-columns:minmax(0,1fr);align-items:start}
+.supply-qr-panel--catalogues .catalogue-library-note{grid-column:1/-1;margin-top:0}

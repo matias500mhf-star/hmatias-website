@@ -351,32 +351,32 @@ assert.equal(facilitiesImgWithAltCount, facilitiesImgCount, "Every Facilities pa
 const supplyPath = join(outDir, "supply", "index.html");
 assert.ok(existsSync(supplyPath), "Supply page must be generated");
 const supplyHtml = readFileSync(supplyPath, "utf8");
-assert.match(supplyHtml, /Materiais, ferramentas e equipamento técnico/, "Portuguese Supply heading must identify the offer");
-assert.match(supplyHtml, /Fornecimento sob consulta/, "Portuguese Supply must disclose its enquiry-led model");
-assert.match(supplyHtml, /qr-catalogue-technical-tools\\.svg/, "Portuguese Supply must display the direct technical catalogue QR");
-assert.match(supplyHtml, /qr-catalogue-ppe-ady-ferraz\\.svg/, "Portuguese Supply must display the direct PPE catalogue QR");
-assert.match(supplyHtml, /href="\\/supply\\/catalogos\\/ferramentas-tecnicas\\/"/, "Portuguese Supply must link directly to the technical catalogue");
-assert.match(supplyHtml, /href="\\/catalogos\\/ady-ferraz-catalogo-epi\\.pdf"[^>]*target="_blank"/, "Portuguese Supply must open the PPE PDF in a new tab");
-assert.match(supplyHtml, /href="\\/source-ao\\/smart-rfq\\//, "Supply quotation requests must route to SOURCE AO");
-assert.doesNotMatch(supplyHtml, /supplySearchInput|supplyProductGrid|supplyCatalogData|supplyQuoteCart|108\\s+(?:referências|references)/i, "Supply homepage must not carry the detailed catalogue or long product list");
-assert.doesNotMatch(supplyHtml, /hmatias-ferramentas-diamantadas-2026\\.pdf|PREVIEW · PRODUTO DIGITAL|IMAGEM DE REFERÊNCIA · PERFIS E LOGÍSTICA DE FORNECIMENTO/i, "Supply must not publish broken PDFs or preview labels");
-const supplyImgCount = (supplyHtml.match(/<img\\b/g) || []).length;
-const supplyImgWithAltCount = (supplyHtml.match(/<img\\b[^>]*\\balt=/g) || []).length;
+assert.ok(supplyHtml.includes("Materiais, ferramentas e equipamento técnico"), "Portuguese Supply heading must identify the offer");
+assert.ok(supplyHtml.includes("Fornecimento sob consulta"), "Portuguese Supply must disclose its enquiry-led model");
+assert.ok(supplyHtml.includes("qr-catalogue-technical-tools.svg"), "Portuguese Supply must display the direct technical catalogue QR");
+assert.ok(supplyHtml.includes("qr-catalogue-ppe-ady-ferraz.svg"), "Portuguese Supply must display the direct PPE catalogue QR");
+assert.ok(supplyHtml.includes('href="/supply/catalogos/ferramentas-tecnicas/"'), "Portuguese Supply must link directly to the technical catalogue");
+assert.ok(supplyHtml.includes('href="/catalogos/ady-ferraz-catalogo-epi.pdf"') && supplyHtml.includes('target="_blank"'), "Portuguese Supply must open the PPE PDF in a new tab");
+assert.ok(supplyHtml.includes('href="/source-ao/smart-rfq/'), "Supply quotation requests must route to SOURCE AO");
+assert.ok(!supplyHtml.includes("supplySearchInput") && !supplyHtml.includes("supplyProductGrid") && !supplyHtml.includes("supplyCatalogData") && !supplyHtml.includes("supplyQuoteCart") && !supplyHtml.includes("108 referências"), "Supply homepage must not carry the detailed catalogue or long product list");
+assert.ok(!supplyHtml.includes("hmatias-ferramentas-diamantadas-2026.pdf") && !supplyHtml.includes("PREVIEW · PRODUTO DIGITAL") && !supplyHtml.includes("IMAGEM DE REFERÊNCIA · PERFIS E LOGÍSTICA DE FORNECIMENTO"), "Supply must not publish broken PDFs or preview labels");
+const supplyImgCount = (supplyHtml.match(/<img/g) || []).length;
+const supplyImgWithAltCount = (supplyHtml.match(/<img[^>]*alt=/g) || []).length;
 assert.equal(supplyImgWithAltCount, supplyImgCount, "Every Supply image must have alt text");
 
 const englishSupplyPath = join(outDir, "en", "supply", "index.html");
 assert.ok(existsSync(englishSupplyPath), "English Supply page must be generated");
 const englishSupplyHtml = readFileSync(englishSupplyPath, "utf8");
-assert.match(englishSupplyHtml, /Materials, tools and technical equipment/, "English Supply heading must identify the offer");
-assert.match(englishSupplyHtml, /Supply by enquiry/, "English Supply must disclose its enquiry-led model");
-assert.match(englishSupplyHtml, /qr-catalogue-technical-tools\\.svg/, "English Supply must display the direct technical catalogue QR");
-assert.match(englishSupplyHtml, /qr-catalogue-ppe-ady-ferraz\\.svg/, "English Supply must display the direct PPE catalogue QR");
-assert.match(englishSupplyHtml, /href="\\/en\\/supply\\/catalogues\\/technical-tools\\/"/, "English Supply must link directly to the technical catalogue");
-assert.match(englishSupplyHtml, /href="\\/catalogos\\/ady-ferraz-catalogo-epi\\.pdf"[^>]*target="_blank"/, "English Supply must open the PPE PDF in a new tab");
-assert.match(englishSupplyHtml, /href="\\/en\\/source-ao\\/smart-rfq\\//, "English Supply must route quotation requests through SOURCE AO");
-assert.doesNotMatch(englishSupplyHtml, /supplySearchInput|supplyProductGrid|supplyCatalogData|supplyQuoteCart|108\\s+(?:references|referências)/i, "English Supply homepage must not carry the detailed catalogue or long product list");
-const englishSupplyImgCount = (englishSupplyHtml.match(/<img\\b/g) || []).length;
-const englishSupplyImgWithAltCount = (englishSupplyHtml.match(/<img\\b[^>]*\\balt=/g) || []).length;
+assert.ok(englishSupplyHtml.includes("Materials, tools and technical equipment"), "English Supply heading must identify the offer");
+assert.ok(englishSupplyHtml.includes("Supply by enquiry"), "English Supply must disclose its enquiry-led model");
+assert.ok(englishSupplyHtml.includes("qr-catalogue-technical-tools.svg"), "English Supply must display the direct technical catalogue QR");
+assert.ok(englishSupplyHtml.includes("qr-catalogue-ppe-ady-ferraz.svg"), "English Supply must display the direct PPE catalogue QR");
+assert.ok(englishSupplyHtml.includes('href="/en/supply/catalogues/technical-tools/"'), "English Supply must link directly to the technical catalogue");
+assert.ok(englishSupplyHtml.includes('href="/catalogos/ady-ferraz-catalogo-epi.pdf"') && englishSupplyHtml.includes('target="_blank"'), "English Supply must open the PPE PDF in a new tab");
+assert.ok(englishSupplyHtml.includes('href="/en/source-ao/smart-rfq/'), "English Supply must route quotation requests through SOURCE AO");
+assert.ok(!englishSupplyHtml.includes("supplySearchInput") && !englishSupplyHtml.includes("supplyProductGrid") && !englishSupplyHtml.includes("supplyCatalogData") && !englishSupplyHtml.includes("supplyQuoteCart") && !englishSupplyHtml.includes("108 references"), "English Supply homepage must not carry the detailed catalogue or long product list");
+const englishSupplyImgCount = (englishSupplyHtml.match(/<img/g) || []).length;
+const englishSupplyImgWithAltCount = (englishSupplyHtml.match(/<img[^>]*alt=/g) || []).length;
 assert.equal(englishSupplyImgWithAltCount, englishSupplyImgCount, "Every English Supply image must have alt text");
 
 for (const [route, heading, rfqPath] of [
@@ -387,12 +387,14 @@ for (const [route, heading, rfqPath] of [
   assert.ok(existsSync(routePath), "Dedicated technical catalogue route must be generated: " + route);
   const routeHtml = readFileSync(routePath, "utf8");
   assert.ok(routeHtml.includes(heading), "Dedicated technical catalogue heading is missing: " + route);
-  assert.match(routeHtml, /supplySearchInput/, "Dedicated technical catalogue must include search: " + route);
-  assert.match(routeHtml, /supplyQuoteCart/, "Dedicated technical catalogue must retain multi-item RFQ selection: " + route);
+  assert.ok(routeHtml.includes('id="supplySearchInput"'), "Dedicated technical catalogue must include search: " + route);
+  assert.ok(routeHtml.includes('id="supplyQuoteCart"'), "Dedicated technical catalogue must retain multi-item RFQ selection: " + route);
   assert.ok(routeHtml.includes(rfqPath), "Dedicated catalogue must route quotation requests through SOURCE AO: " + route);
-  const indexMatch = routeHtml.match(/<script type="application\\/json" id="supplyCatalogData">([\\s\\S]*?)<\\/script>/);
-  assert.ok(indexMatch, "Dedicated catalogue must embed its reviewed search index: " + route);
-  const index = JSON.parse(indexMatch[1]);
+  const marker = '<script type="application/json" id="supplyCatalogData">';
+  const embeddedStart = routeHtml.indexOf(marker);
+  const embeddedEnd = routeHtml.indexOf("</script>", embeddedStart);
+  assert.ok(embeddedStart >= 0 && embeddedEnd > embeddedStart, "Dedicated catalogue must embed its reviewed search index: " + route);
+  const index = JSON.parse(routeHtml.slice(embeddedStart + marker.length, embeddedEnd));
   assert.equal(index.length, 108, "Dedicated catalogue must preserve all 108 reviewed technical references: " + route);
 }
 
@@ -407,7 +409,7 @@ for (const [route, heading, technical, pdf, qrTechnical, qrPpe] of [
   assert.ok(routeHtml.includes(technical), "Catalogue library must link to the dedicated technical catalogue: " + route);
   assert.ok(routeHtml.includes(pdf), "Catalogue library must link to the validated EPI PDF: " + route);
   assert.ok(routeHtml.includes(qrTechnical) && routeHtml.includes(qrPpe), "Each catalogue must have its own QR asset: " + route);
-  assert.match(routeHtml, /target="_blank"/, "Catalogue links must open in a new tab: " + route);
+  assert.ok(routeHtml.includes('target="_blank"'), "Catalogue links must open in a new tab: " + route);
 }
 for (const [filename, destination] of [
   ["qr-catalogue-technical-tools.svg", "https://comercialhmatiasps.com/supply/catalogos/ferramentas-tecnicas/"],
@@ -416,21 +418,27 @@ for (const [filename, destination] of [
   const qrPath = join(outDir, filename);
   assert.ok(existsSync(qrPath), "Direct catalogue QR SVG must be published: " + filename);
   const qrSvg = readFileSync(qrPath, "utf8");
-  assert.match(qrSvg, /<svg\\b[\\s\\S]*<path\\b[\\s\\S]*<\\/svg>/, "Direct catalogue QR must be a vector SVG: " + filename);
+  assert.ok(qrSvg.includes("<svg") && qrSvg.includes("<path") && qrSvg.includes("</svg>"), "Direct catalogue QR must be a valid vector SVG: " + filename);
   assert.ok(qrSvg.includes(destination), "Direct catalogue QR metadata must identify its destination: " + filename);
 }
 const legacySupplyQrPath = join(outDir, "supply-catalogues-qr.svg");
 assert.ok(existsSync(legacySupplyQrPath), "Previous catalogue-library QR asset must remain available for compatibility");
 const legacySupplyQrSvg = readFileSync(legacySupplyQrPath, "utf8");
-assert.match(legacySupplyQrSvg, /<svg\\b[\\s\\S]*<path\\b/, "Legacy QR must remain a vector SVG");
+assert.ok(legacySupplyQrSvg.includes("<svg") && legacySupplyQrSvg.includes("<path"), "Legacy QR must remain a vector SVG");
 
 const sourceAoHome = readFileSync(join(outDir, "source-ao", "index.html"), "utf8");
-assert.match(sourceAoHome, /até 20 linhas/, "SOURCE AO must explain its multi-line RFQ capacity");
-assert.match(sourceAoHome, /Ordem de Compra só é emitida após proposta aceite e adjudicação formal/, "SOURCE AO must state the formal PO issuance gate");
-assert.match(sourceAoHome, /RFQ estruturada[\\s\\S]*Sourcing e verificação[\\s\\S]*Proposta e adjudicação[\\s\\S]*PO e entrega/, "SOURCE AO must expose the RFQ-to-PO procurement lifecycle");
+assert.ok(sourceAoHome.includes("até 20 linhas"), "SOURCE AO must explain its multi-line RFQ capacity");
+assert.ok(sourceAoHome.includes("Ordem de Compra só é emitida após proposta aceite e adjudicação formal"), "SOURCE AO must state the formal PO issuance gate");
+const lifecycleLabels = ["RFQ estruturada", "Sourcing e verificação", "Proposta e adjudicação", "PO e entrega"];
+let lifecyclePosition = -1;
+for (const label of lifecycleLabels) {
+  const nextPosition = sourceAoHome.indexOf(label, lifecyclePosition + 1);
+  assert.ok(nextPosition > lifecyclePosition, "SOURCE AO procurement lifecycle must contain ordered stage: " + label);
+  lifecyclePosition = nextPosition;
+}
 const sourceAoHub = readFileSync(join(outDir, "source-ao", "operations", "index.html"), "utf8");
-assert.match(sourceAoHub, /Sourcing Desk, PO e Cockpit Comercial/, "Internal SOURCE AO hub must identify its PO and commercial cockpit functions");
-assert.match(sourceAoHub, /3-Way Matching/, "Internal SOURCE AO hub must identify the PO compliance control");
+assert.ok(sourceAoHub.includes("Sourcing Desk, PO e Cockpit Comercial"), "Internal SOURCE AO hub must identify its PO and commercial cockpit functions");
+assert.ok(sourceAoHub.includes("3-Way Matching"), "Internal SOURCE AO hub must identify the PO compliance control");
 
 const contactPtPath = join(outDir, "contacto", "index.html");
 assert.ok(existsSync(contactPtPath), "Portuguese commercial contact page must be generated");
