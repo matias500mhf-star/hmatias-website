@@ -15,11 +15,11 @@ const routes = [
   }
 ];
 
-const expectedCatalogues = [
-  { id: "technical-tools", path: "/supply/catalogos/ferramentas-tecnicas/" },
-  { id: "shakti-pumps", href: "https://shaktipumps.com/submersible-pumps-qf-series/" },
+const expectedCatalogues = (route: typeof routes[number]) => [
+  { id: "technical-tools", href: route.technicalCatalogue },
+  { id: "shakti-pumps", href: "https://shaktipumps.com/all-products/" },
   { id: "synvor-industrial", href: "https://synvor-industrial.com/" },
-  { id: "ppe", path: "/catalogos/ady-ferraz-catalogo-epi.pdf" }
+  { id: "ppe", href: "/catalogos/ady-ferraz-catalogo-epi.pdf" }
 ];
 
 test.describe("HMATIAS Supply QR catalogue access", () => {
@@ -35,12 +35,12 @@ test.describe("HMATIAS Supply QR catalogue access", () => {
       await expect(page.locator(".supply-family-grid")).toHaveCount(0);
       await expect(page.locator("#supplyProductGrid")).toHaveCount(0);
 
-      for (const catalogue of expectedCatalogues) {
+      for (const catalogue of expectedCatalogues(route)) {
         const card = page.locator(`[data-catalogue-id="${catalogue.id}"]`);
         await expect(card).toBeVisible();
         const qrLink = card.locator("a.supply-catalogue-qr-code");
         const actionLink = card.locator(".supply-catalogue-qr-copy > a");
-        const expectedHref = catalogue.href ?? catalogue.path;
+        const expectedHref = catalogue.href;
         await expect(qrLink).toHaveAttribute("href", expectedHref);
         await expect(actionLink).toHaveAttribute("href", expectedHref);
         await expect(qrLink).toHaveAttribute("target", "_blank");
@@ -62,7 +62,7 @@ test.describe("HMATIAS Supply QR catalogue access", () => {
       const popupPromise = page.waitForEvent("popup");
       await technicalQr.click();
       const popup = await popupPromise;
-      await expect(popup).toHaveURL(new RegExp(route.technicalCatalogue.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "$"));
+      await expect(popup).toHaveURL(new URL(route.technicalCatalogue, page.url()).href);
       await popup.close();
     });
 
