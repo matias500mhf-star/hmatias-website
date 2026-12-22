@@ -241,10 +241,10 @@
     {
       "source_url": "/coberturas-industriais.html",
       "preview_target": "/construcao/#coberturas-industriais",
-      "treatment": "preview_route_pending_redirect_approval",
+      "treatment": "preview_route_consolidated",
       "in_legacy_sitemap": true,
       "preserve_until_approved": true,
-      "notes": "A oferta foi integrada na página principal Construção, numa secção técnica de coberturas industriais. No preview, encaminhar para essa secção. Manter a URL oficial até rever Search Console, backlinks e aprovar a migração."
+      "notes": "A página autónoma foi retirada. O artefacto de publicação encaminha este URL para a secção de coberturas industriais em Construção; a implementação oficial entra em vigor apenas com a revisão e aprovação da release."
     },
     {
       "source_url": "/limpeza-pos-obra.html",
@@ -257,10 +257,10 @@
     {
       "source_url": "/fornecimento-de-epi-e-fardamento.html",
       "preview_target": "/supply/#epi-fardamento",
-      "treatment": "preview_route_pending_redirect_approval",
+      "treatment": "preview_route_consolidated",
       "in_legacy_sitemap": true,
       "preserve_until_approved": true,
-      "notes": "EPI e fardamento foram integrados como família da página principal Supply, com catálogo ADY-FERRAZ e cotação SOURCE AO. No preview, encaminhar para essa secção. Manter a URL oficial até rever Search Console, backlinks e aprovar a migração."
+      "notes": "A página autónoma foi retirada. O artefacto de publicação encaminha este URL para a família EPI e fardamento em Supply, com catálogo ADY-FERRAZ e cotação SOURCE AO; a implementação oficial entra em vigor apenas com a revisão e aprovação da release."
     },
     {
       "source_url": "/remodelacao-de-escritorios.html",
