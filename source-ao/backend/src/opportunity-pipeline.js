@@ -718,12 +718,17 @@ export async function runOpportunityScanResponse(request,env){
 export async function listOpportunityCandidates(request,env){
   if(!isAdmin(request,env))return fail(env,401,'unauthorized','Admin authorization required.');
   const url=new URL(request.url),status=clean(url.searchParams.get('status'),30)||'pending';
+  const sourceId=clean(url.searchParams.get('source_id'),120);
   const limit=Math.max(1,Math.min(100,Number(url.searchParams.get('limit'))||50));
   if(!new Set(['pending','reviewed','rejected','promoted','duplicate','all']).has(status))return fail(env,400,'invalid_status','Unsupported candidate status.');
-  const q=status==='all'
-    ?env.SOURCE_AO_DB.prepare('SELECT c.*,s.name source_name FROM opportunity_candidates c LEFT JOIN opportunity_sources s ON s.id=c.source_id ORDER BY c.fit_score DESC,c.discovered_at DESC LIMIT ?').bind(limit)
-    :env.SOURCE_AO_DB.prepare('SELECT c.*,s.name source_name FROM opportunity_candidates c LEFT JOIN opportunity_sources s ON s.id=c.source_id WHERE c.status=? ORDER BY c.fit_score DESC,c.discovered_at DESC LIMIT ?').bind(status,limit);
-  const rows=await q.all();
+  const filters=[],values=[];
+  if(status!=='all'){filters.push('c.status=?');values.push(status);}
+  if(sourceId){filters.push('c.source_id=?');values.push(sourceId);}
+  values.push(limit);
+  const sql='SELECT c.*,s.name source_name FROM opportunity_candidates c LEFT JOIN opportunity_sources s ON s.id=c.source_id'
+    +(filters.length?' WHERE '+filters.join(' AND '):'')
+    +' ORDER BY c.fit_score DESC,c.discovered_at DESC LIMIT ?';
+  const rows=await env.SOURCE_AO_DB.prepare(sql).bind(...values).all();
   return json(env,{ok:true,candidates:(rows.results||[]).map(r=>({...r,fit_tags:parse(r.fit_tags_json,[])}))});
 }
 
