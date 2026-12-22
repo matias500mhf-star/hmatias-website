@@ -881,7 +881,7 @@ for (const route of ["construcao", "facilities", "coberturas-industriais", "limp
 
 // English routes must exist as independently translated pages, not as Portuguese pages with a changed label.
 const englishRoutes = [
-  ["en", /Construction, remodelling and maintenance/, /We start by understanding what needs to be built, maintained or supplied/],
+  ["en", /Construction, remodelling, maintenance and technical supply/, /We start by understanding what needs to be built, maintained or supplied/],
   ["en/about", /Before quoting, we confirm what the work includes/, /Each proposal sets out the service, resources, timing and commercial terms/],
   ["en/credibility", /HMATIAS CREDIBILITY/, /COMPANY IDENTIFICATION/],
   ["en/construction", /Construction and/, /Metal-frame building/],
