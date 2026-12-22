@@ -1403,9 +1403,7 @@ for (const asset of ["website-lead-client.js", "website-lead-intake.js"]) {
 }
 
 const specialistRoutes = [
-  ["coberturas-industriais", /Coberturas industriais: avaliação, reparação e manutenção/, "construction"],
   ["limpeza-pos-obra", /Limpeza pós-obra para espaços empresariais/, "cleaning-facilities"],
-  ["fornecimento-de-epi-e-fardamento", /Fornecimento de equipamento de proteção individual \(EPI\) e fardamento para empresas\./, "industrial-supply"],
   ["remodelacao-de-escritorios", /Remodelação de escritórios e espaços comerciais/, "construction"],
 ];
 for (const [route, heading, category] of specialistRoutes) {
