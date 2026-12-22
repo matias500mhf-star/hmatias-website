@@ -1,7 +1,8 @@
 import assert from 'node:assert/strict';
 import {
   buildSncpAngolaRequestBody,
-  normalizeSncpAngolaNotice
+  normalizeSncpAngolaNotice,
+  parseSncpAngolaDate
 } from '../src/opportunity-pipeline.js';
 
 const endpoint = 'https://compraspublicas.minfin.gov.ao/ComprasPublicas/servicos/anunciopublico/listar';
@@ -54,6 +55,14 @@ const candidates = data.lista
   .filter(Boolean);
 
 assert.ok(candidates.length > 0, 'SNCP page must contain at least one current, published notice with a valid deadline');
+const publicationDates = data.lista
+  .map(row => parseSncpAngolaDate(row.publicacao || row.inicio))
+  .filter(Boolean)
+  .map(value => Date.parse(value));
+assert.ok(publicationDates.length >= 2, 'SNCP page must expose publication dates for a recency-order check');
+for (let index=1; index<publicationDates.length; index++) {
+  assert.ok(publicationDates[index-1] >= publicationDates[index], 'SNCP records are not ordered by publication date newest-first');
+}
 for (const candidate of candidates) {
   assert.equal(candidate.country_code, 'AO');
   assert.equal(candidate.currency_code, 'AOA');
@@ -70,6 +79,7 @@ console.log(JSON.stringify({
   total_records: Number(data.totalRegistros),
   page_records: data.lista.length,
   current_published_candidates: candidates.length,
+  publication_order: 'newest_first_verified',
   sample_references: candidates.slice(0, 5).map(item => item.reference),
   checked_at: new Date().toISOString()
 }, null, 2));
