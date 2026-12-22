@@ -40,7 +40,7 @@ test.describe("HMATIAS Supply QR catalogue access", () => {
       }
       await expect(page.locator('[data-catalogue-id="shakti-pumps"] .supply-catalogue-qr-copy > p')).toContainText("SHAKTI PUMPS");
       await expect(page.locator('[data-catalogue-id="synvor-industrial"] .supply-catalogue-qr-copy > p')).toContainText("SYNVOR INDUSTRIAL");
-      await expect(page.locator('[data-catalogue-id="ppe"] .supply-catalogue-qr-copy > p')).toContainText("ADY-FERRAZ");
+      await expect(page.locator('[data-catalogue-id="ppe"] .supply-catalogue-qr-copy > h3')).toContainText("ADY-FERRAZ");
       await expect(page.locator(".supply-family-grid")).toHaveCount(0);
       await expect(page.locator("#supplyProductGrid")).toHaveCount(0);
 
