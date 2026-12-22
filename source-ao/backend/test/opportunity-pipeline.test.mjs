@@ -18,6 +18,7 @@ import {
   buildSncpAngolaRequestBody,
   normalizeSncpAngolaNotice,
   scanOpportunitySources,
+  listOpportunityCandidates,
   buildSourceFetchUrl
 } from '../src/opportunity-pipeline.js';
 
@@ -280,4 +281,31 @@ test('SNCP scanner performs a read-only public POST, maps live records and persi
   assert.equal(result.results[0].candidates_seen,1);
   assert.ok(statements.some(x=>x.sql.includes('INSERT INTO opportunity_candidates')));
   assert.ok(statements.some(x=>x.sql.includes('UPDATE opportunity_sources SET last_checked_at')));
+});
+
+
+test('admin candidate listing supports a source filter for staging persistence verification',async()=>{
+  let sql='',values=[];
+  const env={
+    ADMIN_API_TOKEN:'test-admin-token',
+    SOURCE_AO_DB:{
+      prepare(statement){
+        sql=statement;
+        return {
+          bind(...params){values=params;return this;},
+          async all(){return {results:[]};}
+        };
+      }
+    }
+  };
+  const request=new Request('https://source-ao.example.test/api/admin/opportunity-pipeline/candidates?status=all&source_id=sncp-public-procurement&limit=25',{
+    headers:{authorization:'Bearer test-admin-token'}
+  });
+  const response=await listOpportunityCandidates(request,env);
+  const payload=await response.json();
+  assert.equal(response.status,200);
+  assert.equal(payload.ok,true);
+  assert.match(sql,/WHERE c\.source_id=\?/);
+  assert.match(sql,/ORDER BY c\.fit_score DESC,c\.discovered_at DESC LIMIT \?/);
+  assert.deepEqual(values,['sncp-public-procurement',25]);
 });
