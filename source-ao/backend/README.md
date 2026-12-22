@@ -119,6 +119,7 @@ The Radar includes a read-only adapter for the public listing service used by th
 
 - Public endpoint: `POST https://compraspublicas.minfin.gov.ao/ComprasPublicas/servicos/anunciopublico/listar`.
 - The request is a public search/list operation with bounded pagination; it does not authenticate a supplier, submit a bid, register a supplier, or change a procurement record.
+- Every scan queries the most recent 90 days, ordered by publication date descending. It refreshes page 1 on every scan and uses a persisted D1 cursor to rotate through up to two additional pages (50 records each), so older notices in the 90-day window are not permanently starved by repeated reads of the first page.
 - The adapter accepts only the exact official SNCP host and listing path. It validates the response envelope, reads the public reference, contracting entity, procedure type, contract object, publication date, deadline, execution location and status, and drops expired/cancelled notices.
 - Original notice evidence is linked to the public SNCP announcement mirror: `AnuncioPdfServlet` for SNCP-origin notices and `EspelhoProcedimentoEletronicoServlet` for electronic-procedure notices. Both link patterns have been checked against public notices.
 - Public procurement contact emails and telephone numbers are deliberately not copied into the Source AO candidate summary or public opportunity projection.
