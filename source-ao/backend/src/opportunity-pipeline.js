@@ -404,7 +404,7 @@ const SNCP_HOST='compraspublicas.minfin.gov.ao';
 const SNCP_API_PATH='/ComprasPublicas/servicos/anunciopublico/listar';
 const SNCP_PORTAL_ROOT='https://compraspublicas.minfin.gov.ao/ComprasPublicas/';
 const SNCP_PAGE_SIZE=50;
-const SNCP_MAX_PAGES=2;
+const SNCP_MAX_PAGES=3;
 
 export function parseSncpAngolaDate(value,{endOfDay=false}={}){
   if(!value)return null;
@@ -621,24 +621,66 @@ async function scanJson(env,source,raw){
 }
 
 
+export function buildSncpScanPagePlan({nextPage=2,totalPages=1,maxPages=SNCP_MAX_PAGES}={}){
+  const total=Math.max(1,Math.floor(Number(totalPages)||1));
+  const limit=Math.max(1,Math.min(10,Math.floor(Number(maxPages)||SNCP_MAX_PAGES)));
+  const pages=[1];
+  if(total===1)return {pages,nextPage:2};
+  let current=Math.floor(Number(nextPage)||2);
+  if(current<2||current>total)current=2;
+  let visited=0;
+  while(pages.length<limit&&visited<total-1){
+    if(current>total)current=2;
+    pages.push(current);
+    current++;
+    visited++;
+  }
+  if(current>total)current=2;
+  return {pages,nextPage:current};
+}
+
 async function scanSncpAngola(env,source){
-  let rowsFetched=0,candidatesSeen=0,pagesScanned=0,totalRecords=0;
-  for(let page=1;page<=SNCP_MAX_PAGES;page++){
-    const result=await fetchSncpAngolaPage(source,page);
-    pagesScanned++;
+  let rowsFetched=0,candidatesSeen=0,totalRecords=0;
+  let cursor={};
+  try{cursor=JSON.parse(source.scan_cursor_json||'{}')}catch{}
+  const first=await fetchSncpAngolaPage(source,1);
+  totalRecords=first.totalRecords;
+  const totalPages=Math.max(1,Math.ceil(totalRecords/SNCP_PAGE_SIZE));
+  const plan=buildSncpScanPagePlan({
+    nextPage:cursor.next_page,
+    totalPages,
+    maxPages:SNCP_MAX_PAGES
+  });
+  const pages=new Map([[1,first]]);
+  for(const page of plan.pages.slice(1)){
+    pages.set(page,await fetchSncpAngolaPage(source,page));
+  }
+  for(const page of plan.pages){
+    const result=pages.get(page);
     rowsFetched+=result.rows.length;
-    totalRecords=result.totalRecords;
     for(const row of result.rows){
       const candidate=normalizeSncpAngolaNotice(row,source);
       if(!candidate)continue;
       await upsert(env,source,candidate);
       candidatesSeen++;
     }
-    if(result.rows.length===0||page*SNCP_PAGE_SIZE>=totalRecords)break;
   }
+  const nextCursor={
+    next_page:plan.nextPage,
+    total_pages:totalPages,
+    total_records:totalRecords,
+    last_scan_at:now(),
+    lookback_days:90
+  };
+  await env.SOURCE_AO_DB.prepare(
+    'UPDATE opportunity_sources SET scan_cursor_json=? WHERE id=?'
+  ).bind(JSON.stringify(nextCursor),source.id).run();
   return {
     adapter:'sncp_angola',
-    pages_scanned:pagesScanned,
+    pages_scanned:plan.pages.length,
+    pages:plan.pages,
+    next_page:plan.nextPage,
+    total_pages:totalPages,
     records_fetched:rowsFetched,
     total_records:totalRecords,
     candidates_seen:candidatesSeen
