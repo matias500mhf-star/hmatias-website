@@ -9,48 +9,92 @@ const items = english
       {
         id: "technical-tools",
         analyticsCatalogue: "diamond_tools",
-        eyebrow: "DIGITAL CATALOGUE · TECHNICAL REFERENCES",
+        eyebrow: "HMATIAS · DIGITAL CATALOGUE",
         title: "Diamond tools and technical equipment",
-        description: "Search published references by manufacturer, model and application. Add selected items to one SOURCE AO quotation request.",
+        description: "108 searchable references. Select items for one quotation request in SOURCE AO.",
         href: "/en/supply/catalogues/technical-tools/",
         qr: "/qr-catalogue-technical-tools.svg",
         alt: "QR code opening the HMATIAS digital catalogue for diamond tools and technical equipment",
         action: "Open technical catalogue"
       },
       {
+        id: "shakti-pumps",
+        analyticsCatalogue: "shakti_pumps",
+        eyebrow: "MANUFACTURER · SHAKTI PUMPS",
+        title: "Submersible pumps · QF series",
+        description: "Official manufacturer catalogue page with QF models, technical data and available catalogue downloads.",
+        href: "https://shaktipumps.com/submersible-pumps-qf-series/",
+        qr: "/qr-catalogue-shakti-pumps.svg",
+        alt: "QR code opening the official Shakti Pumps QF series submersible pump catalogue",
+        action: "Open Shakti Pumps catalogue"
+      },
+      {
+        id: "synvor-industrial",
+        analyticsCatalogue: "synvor_industrial",
+        eyebrow: "MANUFACTURER · SYNVOR INDUSTRIAL",
+        title: "Diamond discs, crowns and drilling tools",
+        description: "Official digital catalogue and product finder for Carbodiam and SAMEDIA tools, with technical variants.",
+        href: "https://synvor-industrial.com/",
+        qr: "/qr-catalogue-synvor-industrial.svg",
+        alt: "QR code opening the official SYNVOR Industrial digital catalogue for diamond discs and core-drilling crowns",
+        action: "Open SYNVOR digital catalogue"
+      },
+      {
         id: "ppe",
         analyticsCatalogue: "ppe_workwear",
-        eyebrow: "PDF · PPE AND WORKWEAR",
+        eyebrow: "PARTNER PDF · PPE AND WORKWEAR",
         title: "ADY-FERRAZ catalogue",
         description: "Partner document for personal protective equipment and professional workwear. Availability is confirmed on request.",
         href: "/catalogos/ady-ferraz-catalogo-epi.pdf",
         qr: "/qr-catalogue-ppe-ady-ferraz.svg",
         alt: "QR code opening the ADY-FERRAZ PPE and workwear PDF catalogue",
-        action: "Open PDF catalogue"
+        action: "Open ADY-FERRAZ PDF"
       }
     ]
   : [
       {
         id: "technical-tools",
         analyticsCatalogue: "diamond_tools",
-        eyebrow: "CATÁLOGO DIGITAL · REFERÊNCIAS TÉCNICAS",
+        eyebrow: "HMATIAS · CATÁLOGO DIGITAL",
         title: "Ferramentas diamantadas e equipamento técnico",
-        description: "Pesquise referências publicadas por fabricante, modelo e aplicação. Adicione artigos seleccionados a um único pedido de cotação no SOURCE AO.",
+        description: "108 referências pesquisáveis. Seleccione artigos para um único pedido de cotação no SOURCE AO.",
         href: "/supply/catalogos/ferramentas-tecnicas/",
         qr: "/qr-catalogue-technical-tools.svg",
         alt: "Código QR para abrir o catálogo digital HMATIAS de ferramentas diamantadas e equipamento técnico",
         action: "Abrir catálogo técnico"
       },
       {
+        id: "shakti-pumps",
+        analyticsCatalogue: "shakti_pumps",
+        eyebrow: "FABRICANTE · SHAKTI PUMPS",
+        title: "Bombas submersíveis · Série QF",
+        description: "Página oficial do fabricante com modelos QF, dados técnicos e ligações para os catálogos disponíveis.",
+        href: "https://shaktipumps.com/submersible-pumps-qf-series/",
+        qr: "/qr-catalogue-shakti-pumps.svg",
+        alt: "Código QR para abrir o catálogo oficial Shakti Pumps da série QF de bombas submersíveis",
+        action: "Abrir catálogo Shakti Pumps"
+      },
+      {
+        id: "synvor-industrial",
+        analyticsCatalogue: "synvor_industrial",
+        eyebrow: "FABRICANTE · SYNVOR INDUSTRIAL",
+        title: "Discos, coroas diamantadas e ferramentas de perfuração",
+        description: "Catálogo digital e localizador oficial de produtos Carbodiam e SAMEDIA, com variantes técnicas.",
+        href: "https://synvor-industrial.com/",
+        qr: "/qr-catalogue-synvor-industrial.svg",
+        alt: "Código QR para abrir o catálogo digital oficial da SYNVOR Industrial de discos e coroas diamantadas",
+        action: "Abrir catálogo digital SYNVOR"
+      },
+      {
         id: "ppe",
         analyticsCatalogue: "ppe_workwear",
-        eyebrow: "PDF · EPI E FARDAMENTO",
+        eyebrow: "PDF DE PARCEIRO · EPI E FARDAMENTO",
         title: "Catálogo ADY-FERRAZ",
         description: "Documento do parceiro para consulta de equipamentos de protecção individual e fardamento profissional. A disponibilidade é confirmada no pedido.",
         href: "/catalogos/ady-ferraz-catalogo-epi.pdf",
         qr: "/qr-catalogue-ppe-ady-ferraz.svg",
         alt: "Código QR para abrir o catálogo PDF ADY-FERRAZ de EPI e fardamento",
-        action: "Abrir catálogo PDF"
+        action: "Abrir catálogo ADY-FERRAZ"
       }
     ];
 ---
@@ -58,8 +102,8 @@ const items = english
   {items.map((item) => (
     <article class="supply-catalogue-qr-card" data-catalogue-id={item.id}>
       <a class="supply-catalogue-qr-code" href={item.href} target="_blank" rel="noopener noreferrer" data-analytics-event="catalogue_open" data-analytics-catalogue={item.analyticsCatalogue} aria-label={item.action + " — " + item.title}>
-        <img src={item.qr} width="168" height="168" alt={item.alt} loading="lazy" decoding="async" />
-        <span>{english ? "SCAN OR OPEN" : "DIGITALIZAR OU ABRIR"}</span>
+        <img src={item.qr} width="112" height="112" alt={item.alt} loading="lazy" decoding="async" />
+        <span>{english ? "SCAN OR CLICK" : "DIGITALIZAR OU CLICAR"}</span>
       </a>
       <div class="supply-catalogue-qr-copy">
         <p>{item.eyebrow}</p>
@@ -71,16 +115,18 @@ const items = english
   ))}
 </div>
 <style>
-.supply-catalogue-qr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%;margin-top:22px}
-.supply-catalogue-qr-card{display:grid;grid-template-columns:164px minmax(0,1fr);gap:20px;align-items:center;min-width:0;padding:18px;border:1px solid #dce6f0;background:#fff}
-.supply-catalogue-qr-code{display:grid;justify-items:center;gap:7px;width:164px;padding:8px;border:1px solid #dce6f0;background:#fff;text-decoration:none}
-.supply-catalogue-qr-code img{display:block;width:146px;height:146px;object-fit:contain;image-rendering:pixelated}
-.supply-catalogue-qr-code span{color:#806027;font:700 8px/1.5 var(--hm-mono);letter-spacing:.1em;text-align:center}
+.supply-catalogue-qr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;margin-top:20px}
+.supply-catalogue-qr-card{display:grid;grid-template-columns:112px minmax(0,1fr);gap:15px;align-items:center;min-width:0;padding:13px;border:1px solid #dce6f0;background:#fff;transition:border-color .18s ease,box-shadow .18s ease}
+.supply-catalogue-qr-card:hover{border-color:#9db6cc;box-shadow:0 8px 22px #0928460c}
+.supply-catalogue-qr-code{display:grid;justify-items:center;gap:5px;width:112px;padding:5px;border:1px solid #dce6f0;background:#fff;text-decoration:none}
+.supply-catalogue-qr-code img{display:block;width:100px;height:100px;object-fit:contain;image-rendering:pixelated}
+.supply-catalogue-qr-code span{color:#806027;font:700 7px/1.5 var(--hm-mono);letter-spacing:.08em;text-align:center}
 .supply-catalogue-qr-copy{display:flex;min-width:0;flex-direction:column;align-items:flex-start}
-.supply-catalogue-qr-copy p{margin:0 0 9px;color:#806027;font:700 8px/1.5 var(--hm-mono);letter-spacing:.1em}
-.supply-catalogue-qr-copy h3{margin:0 0 8px;color:#102d4d;font-size:17px;line-height:1.3;letter-spacing:-.025em}
-.supply-catalogue-qr-copy>span{color:#5d6d7d;font-size:10px;line-height:1.7}
-.supply-catalogue-qr-copy>a{margin-top:15px;color:#0b568f;font-size:10px;font-weight:750;text-decoration:underline;text-underline-offset:3px}
-@media(max-width:980px){.supply-catalogue-qr-grid{grid-template-columns:1fr}}
-@media(max-width:540px){.supply-catalogue-qr-card{grid-template-columns:112px minmax(0,1fr);gap:12px;padding:12px}.supply-catalogue-qr-code{width:112px;padding:5px}.supply-catalogue-qr-code img{width:100px;height:100px}.supply-catalogue-qr-copy h3{font-size:14px}.supply-catalogue-qr-copy>span{font-size:9px}}
+.supply-catalogue-qr-copy p{margin:0 0 6px;color:#806027;font:700 7px/1.5 var(--hm-mono);letter-spacing:.1em}
+.supply-catalogue-qr-copy h3{margin:0 0 6px;color:#102d4d;font-size:15px;line-height:1.25;letter-spacing:-.025em}
+.supply-catalogue-qr-copy>span{color:#5d6d7d;font-size:10px;line-height:1.55}
+.supply-catalogue-qr-copy>a{margin-top:9px;color:#0b568f;font-size:9px;font-weight:750;text-decoration:underline;text-underline-offset:3px}
+.supply-catalogue-qr-card a:focus-visible{outline:3px solid #c5a15b;outline-offset:3px}
+@media(max-width:760px){.supply-catalogue-qr-grid{grid-template-columns:1fr;gap:9px}.supply-catalogue-qr-card{grid-template-columns:94px minmax(0,1fr);gap:12px;padding:10px}.supply-catalogue-qr-code{width:94px}.supply-catalogue-qr-code img{width:82px;height:82px}.supply-catalogue-qr-copy h3{font-size:13px}.supply-catalogue-qr-copy>span{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.supply-catalogue-qr-card{transition:none}}
 </style>
