@@ -45,15 +45,20 @@ test.describe("HMATIAS company and platform pages", () => {
     }
   });
 
-  test("homepage keeps enquiry CTAs inside the isolated preview in both languages", async ({ page }) => {
-    await page.goto("/");
+  test("homepage keeps enquiry CTAs and core-service routing inside the isolated preview", async ({ page }) => {
     await page.goto("/");
     await expect(page.locator("#contactForm")).toBeVisible();
     await expect(page.locator(".header-cta")).toHaveAttribute("href", "#contacto");
+    await expect(page.locator('a[href="/coberturas-industriais/"]')).toHaveCount(0);
+    await expect(page.locator('a[href="/fornecimento-de-epi-e-fardamento/"]')).toHaveCount(0);
+    await expect(page.locator('a[href="/supply/#epi-fardamento"]')).toBeVisible();
 
     await page.goto("/en/");
     await expect(page.locator("#contactForm")).toBeVisible();
     await expect(page.locator(".header-cta")).toHaveAttribute("href", "#contact");
+    await expect(page.locator('a[href="/en/industrial-roofing/"]')).toHaveCount(0);
+    await expect(page.locator('a[href="/en/ppe-workwear/"]')).toHaveCount(0);
+    await expect(page.locator('a[href="/en/supply/#ppe-workwear"]')).toBeVisible();
   });
 
   test("homepage preserves the approved four-area service sequence and routes Business Services internally", async ({ page }) => {
@@ -500,7 +505,7 @@ test.describe("HMATIAS company and platform pages", () => {
     await expect(page.locator('a[href="/limpeza-pos-obra/"]')).toBeVisible();
     await page.goto("/en/facilities/");
     await expect(page.locator('a[href="/en/post-construction-cleaning/"]')).toBeVisible();
-  });;
+  });
 
   test("institutional brochure discloses MPME status and ISO implementation accurately in both languages", async ({ page }) => {
     const routes = [
