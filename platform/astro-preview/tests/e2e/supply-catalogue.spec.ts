@@ -47,6 +47,22 @@ test.describe("HMATIAS Supply QR catalogue access", () => {
         await expect(actionLink).toHaveAttribute("target", "_blank");
         await expect(qrLink.locator("img")).toBeVisible();
         await expect(qrLink.locator("img")).not.toHaveAttribute("alt", "");
+        const imageSrc = await qrLink.locator("img").getAttribute("src");
+        expect(imageSrc).toBeTruthy();
+        const svgResponse = await page.request.get(new URL(imageSrc!, page.url()).href);
+        expect(svgResponse.ok()).toBeTruthy();
+        const svg = await svgResponse.text();
+        const metadataStart = svg.indexOf("<metadata>") + "<metadata>".length;
+        const metadataEnd = svg.indexOf("</metadata>");
+        expect(metadataStart).toBeGreaterThan("<metadata>".length - 1);
+        expect(metadataEnd).toBeGreaterThan(metadataStart);
+        const scanTarget = new URL(svg.slice(metadataStart, metadataEnd));
+        const clickTarget = new URL(expectedHref, page.url());
+        if (expectedHref.startsWith("http")) {
+          expect(scanTarget.href).toBe(expectedHref);
+        } else {
+          expect(scanTarget.pathname).toBe(clickTarget.pathname);
+        }
         await expect(qrLink).toHaveAttribute("data-analytics-event", "catalogue_open");
         await expect(qrLink).toHaveAttribute("data-analytics-catalogue", /.+/);
       }
