@@ -365,7 +365,7 @@ assert.equal(facilitiesImgWithAltCount, facilitiesImgCount, "Every Facilities pa
 const supplyPath = join(outDir, "supply", "index.html");
 assert.ok(existsSync(supplyPath), "Supply page must be generated");
 const supplyHtml = readFileSync(supplyPath, "utf8");
-assert.ok(supplyHtml.includes("Materiais, ferramentas e equipamento técnico"), "Portuguese Supply heading must identify the offer");
+assert.ok(supplyHtml.includes("Catálogos técnicos."), "Portuguese Supply heading must identify the technical catalogue offer");
 assert.ok(supplyHtml.includes("Fornecimento sob consulta"), "Portuguese Supply must disclose its enquiry-led model");
 assert.ok(supplyHtml.includes("qr-catalogue-technical-tools.svg"), "Portuguese Supply must display the direct technical catalogue QR");
 assert.ok(supplyHtml.includes("qr-catalogue-ppe-ady-ferraz.svg"), "Portuguese Supply must display the direct PPE catalogue QR");
@@ -381,7 +381,7 @@ assert.equal(supplyImgWithAltCount, supplyImgCount, "Every Supply image must hav
 const englishSupplyPath = join(outDir, "en", "supply", "index.html");
 assert.ok(existsSync(englishSupplyPath), "English Supply page must be generated");
 const englishSupplyHtml = readFileSync(englishSupplyPath, "utf8");
-assert.ok(englishSupplyHtml.includes("Materials, tools and technical equipment"), "English Supply heading must identify the offer");
+assert.ok(englishSupplyHtml.includes("Technical catalogues."), "English Supply heading must identify the technical catalogue offer");
 assert.ok(englishSupplyHtml.includes("Supply by enquiry"), "English Supply must disclose its enquiry-led model");
 assert.ok(englishSupplyHtml.includes("qr-catalogue-technical-tools.svg"), "English Supply must display the direct technical catalogue QR");
 assert.ok(englishSupplyHtml.includes("qr-catalogue-ppe-ady-ferraz.svg"), "English Supply must display the direct PPE catalogue QR");
