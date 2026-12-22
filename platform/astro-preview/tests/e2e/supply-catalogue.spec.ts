@@ -32,6 +32,15 @@ test.describe("HMATIAS Supply QR catalogue access", () => {
       expect(response?.status()).toBe(200);
       await expect(page.locator("html")).toHaveAttribute("lang", route.language);
       await expect(page.locator(".supply-catalogue-qr-card")).toHaveCount(4);
+      await expect(page.locator(".supply-catalogue-brand")).toHaveCount(4);
+      for (const catalogue of expectedCatalogues(route)) {
+        const brand = page.locator(`[data-catalogue-id="${catalogue.id}"] .supply-catalogue-brand`);
+        await expect(brand).toContainText("HMATIAS");
+        await expect(brand.locator("svg")).toBeVisible();
+      }
+      await expect(page.locator('[data-catalogue-id="shakti-pumps"] .supply-catalogue-qr-copy > p')).toContainText("SHAKTI PUMPS");
+      await expect(page.locator('[data-catalogue-id="synvor-industrial"] .supply-catalogue-qr-copy > p')).toContainText("SYNVOR INDUSTRIAL");
+      await expect(page.locator('[data-catalogue-id="ppe"] .supply-catalogue-qr-copy > p')).toContainText("ADY-FERRAZ");
       await expect(page.locator(".supply-family-grid")).toHaveCount(0);
       await expect(page.locator("#supplyProductGrid")).toHaveCount(0);
 
