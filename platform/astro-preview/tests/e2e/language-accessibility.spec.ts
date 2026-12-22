@@ -104,7 +104,7 @@ test("retired KARTA URLs redirect to the SOURCE AO institutional pages", async (
 
   await page.goto("/en/karta/");
   await expect(page).toHaveURL(/\/en\/source-ao\/$/);
-  await expect(page.locator("h1")).toContainText(/Turn a purchasing need/);
+  await expect(page.locator("h1")).toContainText(/From a purchasing need to a tracked acquisition/);
 });
 
 test("retired business-area overview URLs redirect to the homepage service sections", async ({ page }) => {
@@ -135,9 +135,9 @@ test("all English routes expose matching language, brand descriptions and recipr
     ["/en/credibility/", "/credibilidade/"],
     ["/en/construction/", "/construcao/"],
     ["/en/facilities/", "/facilities/"],
-    ["/en/industrial-roofing/", "/coberturas-industriais/"],
+    ["/en/industrial-roofing/", "/construcao/"],
     ["/en/post-construction-cleaning/", "/limpeza-pos-obra/"],
-    ["/en/ppe-workwear/", "/fornecimento-de-epi-e-fardamento/"],
+    ["/en/ppe-workwear/", "/supply/"],
     ["/en/office-remodelling/", "/remodelacao-de-escritorios/"],
     ["/en/clean/", "/clean/"],
     ["/en/supply/", "/supply/"],
