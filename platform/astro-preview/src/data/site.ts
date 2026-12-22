@@ -12,7 +12,7 @@ export const services: Service[] = [
   {
     number: "01",
     title: "Construção civil e remodelação",
-    description: "Edifícios · Infraestruturas · Coberturas · Pavimentação e acabamentos",
+    description: "Edifícios · Infraestruturas · Coberturas industriais · Pavimentação e acabamentos",
     href: "/construcao/",
     icon: "building"
   },
@@ -26,7 +26,7 @@ export const services: Service[] = [
   {
     number: "03",
     title: "Aquisição e fornecimento",
-    description: "Materiais de construção · Bombas e sistemas solares · Equipamentos · EPI · Consumíveis industriais",
+    description: "Materiais de construção · Bombas e sistemas solares · Ferramentas e equipamento técnico · EPI e fardamento profissional · Consumíveis industriais",
     href: "/supply/",
     icon: "supply"
   },
