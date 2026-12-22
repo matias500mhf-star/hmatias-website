@@ -22,6 +22,7 @@ const intentionallyPrivatePaths = new Set([
 ]);
 
 let updated = 0;
+let redirected = 0;
 let skipped = 0;
 
 for (const route of manifest.routes || []) {
@@ -52,6 +53,47 @@ for (const route of manifest.routes || []) {
     continue;
   }
 
+  if (isConsolidatedRoute) {
+    const destination = new URL(route.preview_target, siteUrl);
+    if (destination.origin !== new URL(siteUrl).origin) {
+      throw new Error("A consolidated route cannot redirect outside the HMATIAS site: " + route.preview_target);
+    }
+
+    const isEnglish = sourcePath.startsWith("/en/");
+    const language = isEnglish ? "en" : "pt-AO";
+    const title = isEnglish ? "Integrated service area | HMATIAS" : "Página integrada nas áreas HMATIAS";
+    const message = isEnglish
+      ? "This service is now part of a main HMATIAS business area. Continue to the relevant section:"
+      : "Este serviço passou a integrar uma das áreas principais da HMATIAS. Continue para a secção correspondente:";
+    const destinationPath = destination.pathname + destination.search + destination.hash;
+    const canonical = destination.origin + destination.pathname;
+    const escapeAttribute = (value) => String(value)
+      .replaceAll("&", "&amp;")
+      .replaceAll('"', "&quot;")
+      .replaceAll("<", "&lt;")
+      .replaceAll(">", "&gt;");
+    const redirectHtml = [
+      "<!doctype html>",
+      '<html lang="' + language + '">',
+      "<head>",
+      '<meta charset="utf-8">',
+      '<meta name="robots" content="noindex, follow">',
+      '<link rel="canonical" href="' + escapeAttribute(canonical) + '">',
+      '<meta http-equiv="refresh" content="0;url=' + escapeAttribute(destinationPath) + '">',
+      "<title>" + title + "</title>",
+      "</head>",
+      "<body>",
+      "<main><p>" + message + ' <a href="' + escapeAttribute(destinationPath) + '">' + (isEnglish ? "Continue" : "Continuar") + "</a></p></main>",
+      "</body>",
+      "</html>",
+      ""
+    ].join("\n");
+    writeFileSync(filePath, redirectHtml, "utf8");
+    updated += 1;
+    redirected += 1;
+    continue;
+  }
+
   let html = readFileSync(filePath, "utf8");
   if (!/<head\b[^>]*>/i.test(html) || !/<\/head>/i.test(html)) {
     throw new Error("Legacy HTML page has no complete head element: " + sourcePath);
@@ -71,4 +113,4 @@ for (const route of manifest.routes || []) {
   updated += 1;
 }
 
-console.log(`Legacy compatibility pages prepared: ${updated} noindex pages; ${skipped} canonical or unavailable entries skipped. No redirects were created.`);
+console.log(`Legacy compatibility pages prepared: ${redirected} consolidated redirects; ${updated} noindex pages; ${skipped} canonical or unavailable entries skipped.`);
