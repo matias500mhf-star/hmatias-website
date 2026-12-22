@@ -112,13 +112,14 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
   });
 
   test("catalogue EPI opens as a public PDF in Portuguese and English", async ({ page }) => {
-    for (const [route, linkName] of [["/supply/", "Abrir catálogo PDF"], ["/en/supply/", "Open PDF catalogue"]]) {
+    for (const route of ["/supply/", "/en/supply/"]) {
       await page.goto(route);
-      const catalogueLink = page.locator('a[href="/catalogos/ady-ferraz-catalogo-epi.pdf"]');
-      await expect(catalogueLink).toHaveCount(1);
-      await expect(catalogueLink).toHaveAttribute("href", "/catalogos/ady-ferraz-catalogo-epi.pdf");
-      await expect(catalogueLink).toHaveAttribute("target", "_blank");
-      await expect(catalogueLink).toHaveAttribute("rel", "noopener noreferrer");
+      const catalogueLinks = page.locator('a[href="/catalogos/ady-ferraz-catalogo-epi.pdf"]');
+      await expect(catalogueLinks).toHaveCount(3);
+      for (let index = 0; index < 3; index += 1) {
+        await expect(catalogueLinks.nth(index)).toHaveAttribute("target", "_blank");
+        await expect(catalogueLinks.nth(index)).toHaveAttribute("rel", "noopener noreferrer");
+      }
       const response = await page.request.get(new URL("/catalogos/ady-ferraz-catalogo-epi.pdf", page.url()).href);
       expect(response.status()).toBe(200);
       expect(response.headers()["content-type"]).toContain("application/pdf");
@@ -127,38 +128,72 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     }
   });
 
-  test("página Supply apresenta famílias reais, catálogo pesquisável e pedidos estruturados", async ({ page }) => {
-    const response = await page.goto("/supply/");
-    expect(response?.status()).toBe(200);
-    await expect(page).toHaveTitle(/Aquisição e fornecimento técnico em Angola/);
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Materiais, ferramentas e equipamento técnico.");
-    await expect(page.locator(".supply-family-card")).toHaveCount(6);
-    for (const label of [
-      "Materiais de construção e acabamentos",
-      "Tubos, perfis e chapas metálicas",
-      "Ferramentas diamantadas",
-      "Ferramentas e equipamento técnico",
-      "Sistemas solares e bombas Shakti Pumps",
-      "EPI e fardamento profissional"
-    ]) {
-      await expect(page.locator(".supply-family-card").filter({ hasText: label })).toBeVisible();
-    }
-    await expect(page.locator(".supply-commercial-truth")).toContainText("não anuncia stock próprio");
-    await expect(page.locator(".supply-source-panel")).toContainText("Um pedido estruturado");
-    await expect(page.locator(".supply-hero-actions .supply-button-primary"))
-      .toHaveAttribute("href", "/source-ao/smart-rfq/?from=supply");
-    await expect(page.locator(".supply-qr-image"))
-      .toHaveAttribute("aria-label", /APONTE A CÂMARA DO TELEMÓVEL/);
-    await expect(page.locator("#supplySearchInput")).toBeVisible();
-    await expect(page.locator("#supplyProductGrid article")).toHaveCount(6);
+  test("página Supply apresenta quatro famílias, catálogos QR e encaminhamento para cotação", async ({ page }) => {
+    const routes = [
+      {
+        landing: "/supply/",
+        catalogue: "/supply/catalogos/ferramentas-tecnicas/",
+        language: "pt-AO",
+        heading: /Catálogos técnicos/,
+        families: [
+          "Materiais e estruturas",
+          "Ferramentas e equipamento técnico",
+          "Sistemas de bombagem e água",
+          "EPI e fardamento profissional"
+        ],
+        truth: /não confirma stock, preço ou prazo/,
+        quotePath: "/source-ao/smart-rfq/?from=supply"
+      },
+      {
+        landing: "/en/supply/",
+        catalogue: "/en/supply/catalogues/technical-tools/",
+        language: "en",
+        heading: /Technical catalogues/,
+        families: [
+          "Materials and structures",
+          "Technical tools and equipment",
+          "Pumping and water systems",
+          "PPE and professional workwear"
+        ],
+        truth: /does not confirm stock, price or lead time/,
+        quotePath: "/en/source-ao/smart-rfq/?from=supply"
+      }
+    ];
 
-    await page.locator("#supplySearchInput").fill("9193 PANTERA");
-    const product = page.locator("#supplyProductGrid article").filter({ hasText: "9193" }).first();
-    await expect(product).toBeVisible();
-    await expect(product.locator("h3")).toContainText("Carbodiam PANTERA");
-    const quotationUrl = new URL(await product.locator("a.supply-product-cta").getAttribute("href"), page.url());
-    expect(quotationUrl.pathname).toBe("/source-ao/smart-rfq/");
-    expect(quotationUrl.searchParams.get("item")).toBe("item-carbodiam-pantera-115");
+    for (const route of routes) {
+      const response = await page.goto(route.landing);
+      expect(response?.status()).toBe(200);
+      await expect(page.locator("html")).toHaveAttribute("lang", route.language);
+      await expect(page).toHaveTitle(/HMATIAS Supply/);
+      await expect(page.getByRole("heading", { level: 1 })).toContainText(route.heading);
+      await expect(page.locator(".supply-family-card")).toHaveCount(4);
+      for (const label of route.families) {
+        await expect(page.locator(".supply-family-card").filter({ hasText: label })).toBeVisible();
+      }
+      await expect(page.locator(".supply-commercial-truth")).toContainText(route.truth);
+      await expect(page.locator(".supply-catalogue-qr-card")).toHaveCount(4);
+      await expect(page.locator(".supply-hero-actions .supply-button-primary"))
+        .toHaveAttribute("href", route.quotePath);
+      await expect(page.locator("#supplySearchInput, #supplyProductGrid")).toHaveCount(0);
+
+      const pdfLinks = page.locator('a[href="/catalogos/ady-ferraz-catalogo-epi.pdf"]');
+      await expect(pdfLinks).toHaveCount(3);
+      const technicalCatalogueLink = page.locator(
+        '[data-catalogue-id="technical-tools"] a.supply-catalogue-qr-code'
+      );
+      await expect(technicalCatalogueLink).toHaveAttribute("href", route.catalogue);
+      await expect(technicalCatalogueLink).toHaveAttribute("target", "_blank");
+
+      await page.goto(route.catalogue);
+      await expect(page.locator("#supplySearchInput")).toBeVisible();
+      await page.locator("#supplySearchInput").fill("9193 PANTERA");
+      const product = page.locator("#supplyProductGrid article").filter({ hasText: "9193" }).first();
+      await expect(product).toBeVisible();
+      await expect(product.locator("h3")).toContainText("PANTERA");
+      const quotationUrl = new URL(await product.locator("a.supply-product-cta").getAttribute("href") || "", page.url());
+      expect(quotationUrl.pathname).toBe(route.language === "en" ? "/en/source-ao/smart-rfq/" : "/source-ao/smart-rfq/");
+      expect(quotationUrl.searchParams.get("item")).toBe("item-carbodiam-pantera-115");
+    }
   });
 
   test("Política de Cookies apresenta informação de consentimento e liga à Política de Privacidade", async ({ page }) => {
