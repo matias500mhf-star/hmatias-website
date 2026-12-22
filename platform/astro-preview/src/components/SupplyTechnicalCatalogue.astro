@@ -63,6 +63,16 @@ const productVisuals: Record<string,{imageUrl:string;imageAlt:string;imageFit:"c
   }
 };
 const featuredProducts = featuredIds.map((id) => publicCatalogueItems.find((item) => item.id === id)).filter((item): item is SupplyProduct => item !== undefined);
+const quoteHref = (item: SupplyProduct) => {
+  const params = new URLSearchParams({
+    from: "supply",
+    item: item.id,
+    category: item.category,
+    request: english ? item.name : (item.name_pt || item.name),
+    specification: english ? (item.specification || "") : specificationForPt(item)
+  });
+  return (english ? "/en/source-ao/smart-rfq/" : "/source-ao/smart-rfq/") + "?" + params.toString();
+};
 const categoryNames = Object.fromEntries(categories.map((category) => [category.id, english ? category.name_en : category.name_pt]));
 const searchIndex = publicCatalogueItems.map((item) => ({
   id:item.id,
@@ -101,7 +111,7 @@ const searchIndex = publicCatalogueItems.map((item) => ({
         <div class="supply-filter-note">
           <b>{english ? "Cannot find the item?" : "Não encontrou o artigo?"}</b>
           <span>{english ? "Send the exact reference, specification, quantity, destination and timing through Smart RFQ." : "Envie a referência exacta, especificação, quantidade, destino e prazo através do Smart RFQ."}</span>
-          <a href={english ? "/en/source-ao/smart-rfq/?from=supply" : "/source-ao/smart-rfq/?from=supply"}>{english ? "Submit a request ↗" : "Enviar pedido ↗"}</a>
+          <a href={quoteHref(item)}>{english ? "Submit a request ↗" : "Enviar pedido ↗"}</a>
         </div>
       </aside>
       <div class="supply-products-area">
