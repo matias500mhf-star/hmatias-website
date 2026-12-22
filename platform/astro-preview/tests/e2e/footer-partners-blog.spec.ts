@@ -82,7 +82,7 @@ for (const homepage of homepageRoutes) {
     await expect(workSection).toContainText(homepage.language === "en" ? "Selected work" : "Trabalhos selecionados");
     await expect(page.locator(".hero-image-wrap img")).toHaveAttribute(
       "alt",
-      homepage.language === "en" ? /industrial building with a metal frame/i : /Pavilhão com estrutura metálica/i
+      homepage.language === "en" ? /embedded service boxes/i : /caixas técnicas embutidas/i
     );
     await expect(page.locator(".supply-home-points > div")).toHaveCount(4);
     const commercialCommitments = page.locator(".home-delivery-grid article");
