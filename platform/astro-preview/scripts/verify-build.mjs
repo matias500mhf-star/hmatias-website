@@ -134,6 +134,12 @@ for (const [relativePath, destination] of [
   ["en/business-areas/index.html", "/en/#services"],
   ["karta/index.html", "/source-ao/"],
   ["en/karta/index.html", "/en/source-ao/"],
+  ["coberturas-industriais/index.html", "/construcao/#coberturas-industriais"],
+  ["fornecimento-de-epi-e-fardamento/index.html", "/supply/#epi-fardamento"],
+  ["en/industrial-roofing/index.html", "/en/construction/#industrial-roofing"],
+  ["en/ppe-workwear/index.html", "/en/supply/#ppe-workwear"],
+  ["coberturas-industriais.html/index.html", "/construcao/#coberturas-industriais"],
+  ["fornecimento-de-epi-e-fardamento.html/index.html", "/supply/#epi-fardamento"],
 ]) {
   const redirectPath = join(outDir, relativePath);
   assert.ok(existsSync(redirectPath), `Retired business-area URL must remain available as a redirect: /${relativePath}`);
@@ -141,6 +147,21 @@ for (const [relativePath, destination] of [
   assert.match(redirectHtml, /http-equiv=["']refresh["']/i, `Retired route must redirect automatically: /${relativePath}`);
   assert.ok(redirectHtml.includes(destination), `Retired route must lead to ${destination}: /${relativePath}`);
 }
+
+const constructionPt = readFileSync(join(outDir, "construcao", "index.html"), "utf8");
+assert.ok(constructionPt.includes('id="coberturas-industriais"'), "Construction must contain the consolidated industrial-roofing section");
+assert.ok(constructionPt.includes('href="/contacto/?service=construction&request=project"'), "Industrial-roofing CTA must route to the construction contact form");
+const constructionEn = readFileSync(join(outDir, "en", "construction", "index.html"), "utf8");
+assert.ok(constructionEn.includes('id="industrial-roofing"'), "English Construction must contain the consolidated industrial-roofing section");
+assert.ok(constructionEn.includes('href="/en/contact/?service=construction&request=project"'), "English industrial-roofing CTA must route to the construction contact form");
+const supplyPt = readFileSync(join(outDir, "supply", "index.html"), "utf8");
+assert.ok(supplyPt.includes('id="epi-fardamento"'), "Supply must contain the consolidated EPI and workwear family");
+assert.ok(supplyPt.includes('href="/source-ao/smart-rfq/?category=industrial-supply&request=EPI%20e%20fardamento%20profissional"'), "EPI and workwear must prefill the Portuguese SOURCE AO quotation");
+assert.ok(supplyPt.includes('href="/catalogos/ady-ferraz-catalogo-epi.pdf"'), "Supply must link the approved ADY-FERRAZ EPI catalogue");
+const supplyEn = readFileSync(join(outDir, "en", "supply", "index.html"), "utf8");
+assert.ok(supplyEn.includes('id="ppe-workwear"'), "English Supply must contain the consolidated PPE and workwear family");
+assert.ok(supplyEn.includes('href="/en/source-ao/smart-rfq/?category=industrial-supply&request=PPE%20and%20professional%20workwear"'), "PPE and workwear must prefill the English SOURCE AO quotation");
+assert.ok(supplyEn.includes('href="/catalogos/ady-ferraz-catalogo-epi.pdf"'), "English Supply must link the approved ADY-FERRAZ EPI catalogue");
 
 const publicSourceAoCatalogPath = join(outDir, "api", "source-ao", "catalog.json");
 assert.ok(existsSync(publicSourceAoCatalogPath), "Sanitised static SOURCE AO catalogue endpoint must be generated");
