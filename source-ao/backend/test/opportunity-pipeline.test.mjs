@@ -16,6 +16,7 @@ import {
   normalizeOcdsRelease,
   parseSncpAngolaDate,
   buildSncpAngolaRequestBody,
+  buildSncpScanPagePlan,
   normalizeSncpAngolaNotice,
   scanOpportunitySources,
   listOpportunityCandidates,
@@ -201,6 +202,14 @@ test('SNCP Angola request follows the public read-only listing contract, priorit
   assert.equal(body.ivOrder,'5 desc');
 });
 
+
+test('SNCP scan plan refreshes the newest page and rotates through older pages without repeats',()=>{
+  assert.deepEqual(buildSncpScanPagePlan({nextPage:2,totalPages:100}),{pages:[1,2,3],nextPage:4});
+  assert.deepEqual(buildSncpScanPagePlan({nextPage:99,totalPages:100}),{pages:[1,99,100],nextPage:2});
+  assert.deepEqual(buildSncpScanPagePlan({nextPage:2,totalPages:3}),{pages:[1,2,3],nextPage:2});
+  assert.deepEqual(buildSncpScanPagePlan({nextPage:9,totalPages:1}),{pages:[1],nextPage:2});
+});
+
 test('official SNCP notice maps to a candidate with an original public document link and no contact details',()=>{
   const row={
     numeroPcp:'202628513',codigo:'27065',cdAnuncioSncp:28513,flOrigem:'M',
@@ -245,16 +254,21 @@ test('SNCP expired or cancelled notices are not admitted to the live opportunity
   assert.equal(normalizeSncpAngolaNotice(cancelled,sncpSource,clock),null);
 });
 
-test('SNCP scanner performs a read-only public POST, maps live records and persists only current notices',async t=>{
+test('SNCP scanner refreshes page one, rotates through older notices and persists candidates plus cursor',async t=>{
   const previousFetch=globalThis.fetch;
   t.after(()=>{globalThis.fetch=previousFetch});
-  let requestBody=null,requestUrl=null,requestMethod=null;
+  const requestPages=[];
+  let requestUrl=null,requestMethod=null;
   globalThis.fetch=async(url,init)=>{
-    requestUrl=String(url);requestMethod=init?.method;requestBody=JSON.parse(init?.body||'{}');
+    requestUrl=String(url);requestMethod=init?.method;
+    const requestBody=JSON.parse(init?.body||'{}');
+    requestPages.push(requestBody.paginaAtual);
+    const page=requestBody.paginaAtual;
     return new Response(JSON.stringify({
       codigoRetorno:200,
-      objetoRetorno:{data:{totalRegistros:1,lista:[{
-        numeroPcp:'2027/TESTE/001',codigo:'27065',cdAnuncioSncp:28513,flOrigem:'M',
+      objetoRetorno:{data:{totalRegistros:151,lista:[{
+        numeroPcp:'2027/TESTE/'+String(page).padStart(3,'0'),codigo:String(27065+page),
+        cdAnuncioSncp:28500+page,flOrigem:'M',
         epc:'Entidade Pública de Teste',tipoProcedimento:'Contratação Simplificada',
         tipoContrato:'Aquisição de Consumíveis',descricao:'Aquisição de materiais técnicos para manutenção',
         publicacao:'22/12/2026',dtContadorFim:'21/02/2027 23:59:59',
@@ -277,12 +291,22 @@ test('SNCP scanner performs a read-only public POST, maps live records and persi
   const result=await scanOpportunitySources(env,{limitSources:1});
   assert.equal(requestUrl,sncpSource.source_url);
   assert.equal(requestMethod,'POST');
-  assert.equal(requestBody.itensPorPagina,50);
+  assert.deepEqual(requestPages,[1,2,3]);
   assert.equal(result.sources_processed,1);
   assert.equal(result.results[0].status,'completed');
-  assert.equal(result.results[0].candidates_seen,1);
-  assert.ok(statements.some(x=>x.sql.includes('INSERT INTO opportunity_candidates')));
+  assert.equal(result.results[0].pages_scanned,3);
+  assert.equal(result.results[0].next_page,4);
+  assert.equal(result.results[0].total_records,151);
+  assert.equal(result.results[0].candidates_seen,3);
+  assert.equal(statements.filter(x=>x.sql.includes('INSERT INTO opportunity_candidates')).length,3);
   assert.ok(statements.some(x=>x.sql.includes('UPDATE opportunity_sources SET last_checked_at')));
+  const cursorWrite=statements.find(x=>x.sql.includes('UPDATE opportunity_sources SET scan_cursor_json=? WHERE id=?'));
+  assert.ok(cursorWrite,'SNCP page cursor must be persisted in D1');
+  const cursor=JSON.parse(cursorWrite.values[0]);
+  assert.equal(cursor.next_page,4);
+  assert.equal(cursor.total_pages,4);
+  assert.equal(cursor.lookback_days,90);
+  assert.equal(cursorWrite.values[1],sncpSource.id);
 });
 
 
