@@ -43,7 +43,7 @@ const links = isEnglish
 
     <nav class="footer-column footer-explore" aria-label={isEnglish ? "Explore HMATIAS" : "Explorar HMATIAS"}>
       <h2>{isEnglish ? "Explore" : "Explorar"}</h2>
-      <a href={links.about}>{isEnglish ? "About HMATIAS" : "Sobre a HMATIAS"}</a>
+      <a href={isEnglish ? "/en/about/" : "/empresa/"}>{isEnglish ? "About HMATIAS" : "Sobre a HMATIAS"}</a>
       <a class="footer-source-link" href={isEnglish ? "/en/source-ao/" : company.sourceAoUrl}>SOURCE AO</a>
       <a href={links.blog}>{isEnglish ? "Blog · Business perspectives" : "Blog · Perspetivas empresariais"}</a>
     </nav>
@@ -84,7 +84,7 @@ const links = isEnglish
     <p class="footer-legal-id">© {new Date().getFullYear()} {company.legalName} · {isEnglish ? "Tax ID" : "NIF"} {company.taxNumber} · {isEnglish ? "Commercial Registration" : "Registo Comercial"} {company.commercialRegistration}. {isEnglish ? "All rights reserved." : "Todos os direitos reservados."}</p>
     <nav class="footer-legal-links" aria-label={isEnglish ? "Legal information" : "Informação legal"}>
       <a href={isEnglish ? company.partnerApplicationEnUrl : company.partnerApplicationUrl}>{isEnglish ? "Partnerships" : "Parcerias"}</a>
-      <a href={links.credibility}>{isEnglish ? "Company information" : "Credibilidade"}</a>
+      <a href={isEnglish ? "/en/credibility/" : "/credibilidade/"}>{isEnglish ? "Company information" : "Credibilidade"}</a>
       <a href={links.privacy}>{isEnglish ? "Privacy Policy" : "Política de Privacidade"}</a>
       <a href={links.cookies}>{isEnglish ? "Cookie Policy" : "Política de Cookies"}</a>
       <a href={links.terms}>{isEnglish ? "Terms and Conditions" : "Termos e Condições"}</a>
@@ -93,6 +93,3 @@ const links = isEnglish
     <a class="footer-back-top" href={homeUrl + "#inicio"}>{isEnglish ? "Back to top" : "Voltar ao topo"} <span aria-hidden="true">↑</span></a>
   </div>
 </footer>
-<style>
-.footer-slogan { margin: 7px 0 10px; color: var(--hm-sky); font-family: var(--hm-serif); font-size: 14px; line-height: 1.4; font-weight: 500; letter-spacing: -.01em; }
-</style>

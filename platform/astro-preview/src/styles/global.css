@@ -222,6 +222,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 .footer-logo { width: 82px; min-height: 66px; padding: 5px 9px; display: inline-flex; align-items: center; justify-content: center; background: #fff; }
 .footer-logo img { width: 100%; height: 55px; object-fit: contain; }
 .footer-company { margin: 13px 0 0; color: #fff; font-size: 11.5px; font-weight: 650; line-height: 1.6; }
+.footer-slogan { margin: 7px 0 10px; color: var(--hm-sky); font-family: var(--hm-serif); font-size: 14px; line-height: 1.4; font-weight: 500; letter-spacing: -.01em; }
 .footer-summary { max-width: 265px; margin: 0 0 5px; color: var(--hm-muted-on-dark); font-size: 11px; line-height: 1.75; }
 .footer-platform-link { margin-top: 2px; color: var(--hm-sky) !important; font-size: 11px; font-weight: 700; letter-spacing: .08em; }
 .footer-icon-link { align-self: flex-end; flex: 0 0 42px; width: 42px; height: 42px; display: inline-flex; align-items: center; justify-content: center; border: 1px solid #ffffff40; border-radius: 50%; }
@@ -748,7 +749,7 @@ main li {
 .contact-details { font-size: 13px; line-height: 1.7; }
 .contact-action { font-size: 14px; }
 .footer-column a, .footer-column address { font-size: 12px; line-height: 1.7; }
-.footer-company, .footer-summary, .footer-platform-link { font-size: 12px; line-height: 1.75; }
+.footer-company, .footer-slogan, .footer-summary, .footer-platform-link { font-size: 12px; line-height: 1.75; }
 .footer-socials a { font-size: 11px; }
 .footer-legal-links a, .footer-back-top { font-size: 11px; line-height: 1.7; }
 .editorial-feature p, .accessibility-report p, .editorial-contact p { font-size: 15px; line-height: 1.8; }
@@ -770,7 +771,7 @@ main li {
   .project-caption p { font-size: 14px; line-height: 1.75; }
   .contact-details { font-size: 14px; }
   .footer-column a, .footer-column address, .footer-summary,
-  .footer-company, .footer-platform-link { font-size: 13px; line-height: 1.75; }
+  .footer-company, .footer-slogan, .footer-platform-link { font-size: 13px; line-height: 1.75; }
   .footer-legal-links a, .footer-back-top { font-size: 12px; }
   .preview-bar { font-size: 9px; line-height: 1.6; }
   .eyebrow, .section-kicker, .editorial-label, .editorial-meta { font-size: 10px; line-height: 1.6; }

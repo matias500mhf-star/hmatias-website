@@ -239,8 +239,12 @@ const englishContextualSupplyRfq = englishHomepageMain.match(/<div class=["']con
 assert.match(englishContextualSupplyRfq, /href=["']\/en\/source-ao\/smart-rfq\//,
   "The English commercial contact section must retain its contextual multi-item supply RFQ route");
 assert.doesNotMatch(englishHomeHtml, /<section class="karta-feature"/, "KARTA must not be an English homepage section");
-assert.ok(html.includes('href="/empresa/">Sobre a HMATIAS'), "Footer About link must point to the About page");
-assert.ok(html.includes('href="/credibilidade/">Credibilidade'), "Footer credibility link must point to the credibility page");
+assert.match(html, /class="hero-slogan"[^>]*>\s*Construímos confiança\. Entregamos soluções\./, "Portuguese homepage institutional slogan is missing");
+assert.match(footerHtml ?? "", /class="footer-slogan"[^>]*>\s*Construímos confiança\. Entregamos soluções\./, "Portuguese footer institutional slogan is missing");
+assert.match(englishHomeHtml, /class="hero-slogan"[^>]*>\s*We build trust\. We deliver solutions\./, "English homepage institutional slogan is missing");
+assert.match(englishFooterHtml ?? "", /class="footer-slogan"[^>]*>\s*We build trust\. We deliver solutions\./, "English footer institutional slogan is missing");
+assert.match(footerHtml ?? "", /<a\b[^>]*href="\/empresa\/"[^>]*>\s*Sobre a HMATIAS\s*<\/a>/, "Footer About link must point to the About page");
+assert.match(footerHtml ?? "", /<a\b[^>]*href="\/credibilidade\/"[^>]*>\s*Credibilidade\s*<\/a>/, "Footer credibility link must point to the credibility page");
 assert.match(html, /Política de Privacidade/, "Privacy Policy footer link is missing");
 assert.match(html, /Política de Cookies/, "Cookie Policy footer link is missing");
 assert.match(html, /Termos e Condições/, "Terms footer link is missing");
