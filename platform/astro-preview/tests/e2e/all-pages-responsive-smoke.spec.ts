@@ -12,6 +12,12 @@ function collectHtmlFiles(directory: string): string[] {
     const rel = relative(distRoot, fullPath).replaceAll("\\", "/");
     if (rel === "404.html" || rel.endsWith("/404.html")) return [];
     if ([
+      "coberturas-industriais/index.html",
+      "fornecimento-de-epi-e-fardamento/index.html",
+      "en/industrial-roofing/index.html",
+      "en/ppe-workwear/index.html",
+      "coberturas-industriais.html/index.html",
+      "fornecimento-de-epi-e-fardamento.html/index.html",
       "areas-de-negocio/index.html",
       "en/business-areas/index.html",
       "karta/index.html",
