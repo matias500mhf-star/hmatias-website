@@ -112,6 +112,21 @@ node --test test/*.test.mjs
 The Source AO GitHub workflow runs these checks together with the static data validator.
 
 
+
+## Official Angola public procurement notices (SNCP)
+
+The Radar includes a read-only adapter for the public listing service used by the official [Portal de Compras Públicas](https://compraspublicas.minfin.gov.ao/ComprasPublicas/).
+
+- Public endpoint: `POST https://compraspublicas.minfin.gov.ao/ComprasPublicas/servicos/anunciopublico/listar`.
+- The request is a public search/list operation with bounded pagination; it does not authenticate a supplier, submit a bid, register a supplier, or change a procurement record.
+- The adapter accepts only the exact official SNCP host and listing path. It validates the response envelope, reads the public reference, contracting entity, procedure type, contract object, publication date, deadline, execution location and status, and drops expired/cancelled notices.
+- Original notice evidence is linked to the public SNCP announcement mirror: `AnuncioPdfServlet` for SNCP-origin notices and `EspelhoProcedimentoEletronicoServlet` for electronic-procedure notices. Both link patterns have been checked against public notices.
+- Public procurement contact emails and telephone numbers are deliberately not copied into the Source AO candidate summary or public opportunity projection.
+- Candidates remain private and unverified until HMATIAS reviews the original notice and approves publication. A published notice is not evidence that HMATIAS is eligible, shortlisted, or has won the procedure.
+- The source is registered by migration `0032_sncp_angola_official_source.sql` at a 15-minute interval. A source scan records the result and last-success/last-error state; operational readiness still depends on successful Worker deployment, scheduled execution and persisted candidate checks.
+
+The Portal page is a JavaScript application; scraping its rendered HTML alone is not a reliable integration. Source AO calls the public listing service and validates the JSON result instead of treating the page shell as a notice feed.
+
 ## External supplier discovery — Brave Search pilot (staging only)
 
 The administrative endpoint `POST /api/admin/supplier-discovery` can query Brave Search for public supplier leads in Angola (AO), Namibia (NA) and South Africa (ZA). It is deliberately restricted to `SOURCE_AO_ENV=staging`; production returns `404` even if the feature flag is accidentally enabled.
