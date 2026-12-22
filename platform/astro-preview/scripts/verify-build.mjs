@@ -243,6 +243,8 @@ assert.match(html, /class="hero-slogan"[^>]*>\s*Construímos confiança\. Entreg
 assert.match(footerHtml ?? "", /class="footer-slogan"[^>]*>\s*Construímos confiança\. Entregamos soluções\./, "Portuguese footer institutional slogan is missing");
 assert.match(englishHomeHtml, /class="hero-slogan"[^>]*>\s*We build trust\. We deliver solutions\./, "English homepage institutional slogan is missing");
 assert.match(englishFooterHtml ?? "", /class="footer-slogan"[^>]*>\s*We build trust\. We deliver solutions\./, "English footer institutional slogan is missing");
+assert.match(html, /instalacoes-embutidas-construcao/i, "Portuguese homepage cover must use the approved embedded-installations photograph");
+assert.match(englishHomeHtml, /instalacoes-embutidas-construcao/i, "English homepage cover must use the approved embedded-installations photograph");
 assert.match(footerHtml ?? "", /<a\b[^>]*href="\/empresa\/"[^>]*>\s*Sobre a HMATIAS\s*<\/a>/, "Footer About link must point to the About page");
 assert.match(footerHtml ?? "", /<a\b[^>]*href="\/credibilidade\/"[^>]*>\s*Credibilidade\s*<\/a>/, "Footer credibility link must point to the credibility page");
 assert.match(html, /Política de Privacidade/, "Privacy Policy footer link is missing");
