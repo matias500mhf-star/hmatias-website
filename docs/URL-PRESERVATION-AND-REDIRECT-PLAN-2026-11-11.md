@@ -24,9 +24,9 @@ Nenhuma URL histórica deve ser removida, desindexada ou redirecionada antes de:
 | `/clean.html`, `/clean-en.html` | HMATIAS Clean, referências de produtos, catálogo técnico e pedido de cotação multiartigo | Manter as duas versões | Criar destino específico para catálogo/linha de produtos e testar o pedido multiartigo; não reduzir automaticamente à página geral Supply |
 | `/karta.html`, `/karta-en.html` | Apresentação do produto/projeto KARTA | Preservar as URLs oficiais; o preview recria `/karta/` e `/en/karta/` | Confirmar estado Alpha, conteúdo aprovado, identidade e decisão de migração antes de qualquer redirect |
 | `/agendamento.html`, `/booking.html` | Pedido de atendimento/agendamento Business Services | Manter no domínio oficial | Migrar apenas com formulário, disponibilidade, notificações e confirmação testados |
-| `/coberturas-industriais.html` | Página especializada de coberturas industriais | Preservar | Integrar em Construção apenas se a página de destino mantiver o conteúdo específico e a intenção da consulta |
+| `/coberturas-industriais.html` | Página especializada de coberturas industriais | Preview: consolidada em `/construcao/#coberturas-industriais` | A secção técnica de coberturas industriais está integrada na página principal de Construção; redirect oficial continua condicionado a GSC, backlinks e aprovação |
 | `/limpeza-pos-obra.html` | Página especializada de limpeza pós-obra | Preservar | Integrar em Facilities apenas se mantiver escopo, condições e conteúdo específico |
-| `/fornecimento-de-epi-e-fardamento.html` | Página especializada de EPI e fardamento | Preservar | Integrar em Supply apenas com conteúdo e encaminhamento de cotação equivalentes |
+| `/fornecimento-de-epi-e-fardamento.html` | Página especializada de EPI e fardamento | Preview: consolidada em `/supply/#epi-fardamento` | EPI e fardamento passam a família da página principal Supply, com catálogo ADY-FERRAZ e CTA para SOURCE AO; redirect oficial continua condicionado a GSC, backlinks e aprovação |
 | `/remodelacao-de-escritorios.html` | Página especializada de remodelação de escritórios | Preservar | Integrar em Construção apenas se a página de destino cobrir a intenção específica |
 | `/estaleiro-integrado.html`, `/integrated-yard.html` | Projeto em desenvolvimento recriado no preview em `/estaleiro/` e `/en/integrated-yard/` | Preservar URLs oficiais até aprovação | Não classificar como obra executada; preservar o estudo preliminar, as ressalvas técnicas e as duas plantas dimensionadas; não aplicar redirects nesta fase |
 
@@ -123,3 +123,15 @@ O relatório separado “Performance on Search Generative AI Features” apresen
 ### Próxima verificação obrigatória
 
 Antes de qualquer alteração de indexação ou redirect, obter leitura atual do GSC por URL (indexação, canonical escolhido pelo Google, último rastreio), verificar backlinks e testar HTTP/destino/formulários no domínio oficial. Os 11 pedidos de indexação aceites em 12/10/2026 não devem ser repetidos sem esta verificação.
+
+## Atualização de arquitectura — 22 de dezembro de 2026
+
+No PR #327, as rotas autónomas de **Coberturas Industriais** e **EPI e Fardamento** foram consolidadas nas áreas principais, em português e inglês:
+
+- `/coberturas-industriais/` e `/en/industrial-roofing/` encaminham no preview para a secção de coberturas da página Construção.
+- `/fornecimento-de-epi-e-fardamento/` e `/en/ppe-workwear/` encaminham no preview para a família EPI e fardamento da página Supply.
+- As antigas extensões `.html` correspondentes ficam mapeadas para as mesmas secções.
+- O conteúdo técnico de coberturas, o CTA de avaliação e a família de EPI com ligação ao catálogo ADY-FERRAZ e cotação SOURCE AO passam a residir nas páginas principais.
+- As páginas de Limpeza Pós-Obra e Remodelação de Escritórios mantêm-se como páginas especializadas, pois cobrem serviços operacionais distintos e têm conteúdo e pedidos próprios.
+
+Estes encaminhamentos são apenas do **preview**. Não alteram o domínio oficial, DNS, indexação nem as URLs publicadas. Antes de qualquer 301 no domínio oficial continuam obrigatórias a consulta actual do Search Console, a revisão de backlinks, o teste dos destinos e a aprovação da migração.
