@@ -8,6 +8,9 @@ import { company } from "../../data/site";
 const constructionWhatsapp = company.whatsappUri + "?text=" + encodeURIComponent(
   "Olá, HMATIAS. Pretendo solicitar uma avaliação de construção ou remodelação. Localização da obra, tipo de intervenção, dimensões ou quantidades, prazo pretendido e fotografias ou plantas disponíveis:"
 );
+const roofingWhatsapp = company.whatsappUri + "?text=" + encodeURIComponent(
+  "Olá, HMATIAS. Pretendo solicitar uma avaliação de cobertura industrial. Localização e tipo de instalação, tipo e área aproximada da cobertura, problemas observados, fotografias tiradas a partir de um local seguro, condições de acesso e prazo pretendido:"
+);
 
 import heroPhoto from "../../../../../images/catalogue/anexo-coberto-estrutura-metalica.webp";
 import metalStructure from "../../../../../images/catalogue/galpao-estrutura-metalica.webp";
@@ -112,8 +115,41 @@ const workRecords = [
           <p>Intervenções em coberturas, estruturas metálicas e elementos de proteção e fecho de edifícios.</p>
         </article>
       </div>
+      <section class="construction-roofing-detail" id="coberturas-industriais" aria-labelledby="construction-roofing-heading">
+        <div class="construction-roofing-copy">
+          <p class="section-kicker">COBERTURAS · ESTRUTURAS METÁLICAS</p>
+          <h3 id="construction-roofing-heading">Avaliação, reparação e manutenção de coberturas industriais.</h3>
+          <p>A HMATIAS integra as intervenções em coberturas na sua área de Construção e Remodelação. Cada pedido é enquadrado após análise do tipo de cobertura, das anomalias observadas, das condições de acesso e dos requisitos de segurança do local.</p>
+          <div class="construction-roofing-columns">
+            <div>
+              <h4>Âmbito a avaliar</h4>
+              <ul>
+                <li>Levantamento visual de chapas, remates, fixações e elementos de fecho.</li>
+                <li>Avaliação de infiltrações, danos aparentes e reparações localizadas.</li>
+                <li>Definição de prioridades e plano de manutenção preventiva.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Dados para o pedido</h4>
+              <ul>
+                <li>Localização, tipo de instalação e condições de acesso à cobertura.</li>
+                <li>Tipo de cobertura, área aproximada e descrição dos problemas.</li>
+                <li>Fotografias obtidas a partir de um local seguro, urgência e horário permitido.</li>
+              </ul>
+            </div>
+          </div>
+          <p class="construction-roofing-condition">A avaliação inicial não confirma preço, disponibilidade nem execução. Materiais, meios de acesso, segurança, quantidades, mobilização e prazo são verificados antes da proposta.</p>
+          <div class="construction-roofing-actions">
+            <a class="button button-dark" href="/contacto/?service=construction&request=project">Pedir avaliação da cobertura ↗</a>
+            <a href={roofingWhatsapp} target="_blank" rel="noopener noreferrer">Enviar detalhes por WhatsApp ↗</a>
+          </div>
+        </div>
+        <figure class="construction-roofing-photo">
+          <Picture src={roofWorks} alt="Chapas perfiladas novas junto a chapas existentes numa cobertura em intervenção" widths={[480,720,960]} sizes="(max-width:850px) 100vw, 38vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={88} loading="lazy" decoding="async" />
+          <figcaption>COBERTURA METÁLICA · REGISTO DE INTERVENÇÃO</figcaption>
+        </figure>
+      </section>
       <div class="specialist-inline-links">
-        <a href="/coberturas-industriais/">Coberturas industriais: avaliação e manutenção ↗</a>
         <a href="/remodelacao-de-escritorios/">Remodelação de escritórios ↗</a>
       </div>
     </section>
@@ -179,5 +215,23 @@ const workRecords = [
   </main>
 
   <SiteFooter />
+  <style>
+    .construction-roofing-detail{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:clamp(24px,4vw,52px);align-items:center;margin-top:clamp(28px,4vw,46px);padding:clamp(22px,3vw,38px);background:#fff;border:1px solid var(--hm-line);scroll-margin-top:100px}
+    .construction-roofing-copy>p.section-kicker{margin:0 0 12px}
+    .construction-roofing-copy h3{max-width:720px;margin:0;font-size:clamp(24px,3.2vw,36px);line-height:1.15;letter-spacing:-.04em}
+    .construction-roofing-copy>p:not(.section-kicker){color:var(--hm-muted);font-size:12px;line-height:1.8}
+    .construction-roofing-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+    .construction-roofing-columns h4{margin:0 0 10px;font-size:12px}
+    .construction-roofing-columns ul{margin:0;padding-left:18px;color:var(--hm-muted);font-size:11px;line-height:1.8}
+    .construction-roofing-columns li+li{margin-top:7px}
+    .construction-roofing-condition{padding:12px 14px;border-left:3px solid var(--hm-gold);background:var(--hm-light)}
+    .construction-roofing-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:18px}
+    .construction-roofing-actions>a:not(.button){color:var(--hm-blue);font-size:10px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+    .construction-roofing-photo{margin:0;min-width:0}
+    .construction-roofing-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+    .construction-roofing-photo figcaption{margin-top:9px;color:var(--hm-muted);font:700 8px/1.5 var(--hm-mono);letter-spacing:.1em}
+    @media(max-width:850px){.construction-roofing-detail{grid-template-columns:1fr}.construction-roofing-photo{max-width:680px}}
+    @media(max-width:560px){.construction-roofing-columns{grid-template-columns:1fr}.construction-roofing-actions{align-items:flex-start;flex-direction:column}}
+  </style>
   <style>.construction-record-link{margin:22px 0 0}.construction-record-link a{font-size:11px}</style>
 </BaseLayout>
