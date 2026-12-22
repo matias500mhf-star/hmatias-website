@@ -885,9 +885,7 @@ const englishRoutes = [
   ["en/about", /Before quoting, we confirm what the work includes/, /Each proposal sets out the service, resources, timing and commercial terms/],
   ["en/credibility", /HMATIAS CREDIBILITY/, /COMPANY IDENTIFICATION/],
   ["en/construction", /Construction and/, /Metal-frame building/],
-  ["en/industrial-roofing", /Industrial roofing:/, /Execution subject to assessment/],
   ["en/post-construction-cleaning", /Post-construction cleaning/, /Scope agreed before execution/],
-  ["en/ppe-workwear", /Personal protective equipment \(PPE\) and workwear supply for businesses\./, /Supply subject to confirmation/],
   ["en/office-remodelling", /Office and commercial premises remodelling/, /Proposal after site assessment/],
   ["en/facilities", /Facilities and/, /Building maintenance/],
   ["en/clean", /Cleaning and hygiene products for business supply/, /Identify the item, required quantity, format and delivery location to request a quotation/],
@@ -1035,9 +1033,7 @@ const languagePairs = [
   ["credibilidade", "en/credibility", "/credibilidade/", "/en/credibility/"],
   ["construcao", "en/construction", "/construcao/", "/en/construction/"],
   ["facilities", "en/facilities", "/facilities/", "/en/facilities/"],
-  ["coberturas-industriais", "en/industrial-roofing", "/coberturas-industriais/", "/en/industrial-roofing/"],
   ["limpeza-pos-obra", "en/post-construction-cleaning", "/limpeza-pos-obra/", "/en/post-construction-cleaning/"],
-  ["fornecimento-de-epi-e-fardamento", "en/ppe-workwear", "/fornecimento-de-epi-e-fardamento/", "/en/ppe-workwear/"],
   ["remodelacao-de-escritorios", "en/office-remodelling", "/remodelacao-de-escritorios/", "/en/office-remodelling/"],
   ["clean", "en/clean", "/clean/", "/en/clean/"],
   ["supply", "en/supply", "/supply/", "/en/supply/"],
@@ -1421,9 +1417,7 @@ for (const [route, heading, category] of specialistRoutes) {
 }
 
 const englishSpecialistRoutes = [
-  ["en/industrial-roofing", /Industrial roofing: assessment, repair and maintenance/, "construction"],
   ["en/post-construction-cleaning", /Post-construction cleaning for business premises/, "cleaning-facilities"],
-  ["en/ppe-workwear", /Personal protective equipment \(PPE\) and workwear supply for businesses\./, "industrial-supply"],
   ["en/office-remodelling", /Office and commercial premises remodelling/, "construction"],
 ];
 for (const [route, heading, category] of englishSpecialistRoutes) {
