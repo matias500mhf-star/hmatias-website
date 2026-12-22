@@ -464,7 +464,7 @@ assert.ok(legacySupplyQrSvg.includes("<svg") && legacySupplyQrSvg.includes("<pat
 const sourceAoHome = readFileSync(join(outDir, "source-ao", "index.html"), "utf8");
 assert.ok(sourceAoHome.includes("até 20 linhas"), "SOURCE AO must explain its multi-line RFQ capacity");
 assert.ok(sourceAoHome.includes("Ordem de Compra só é emitida após proposta aceite e adjudicação formal"), "SOURCE AO must state the formal PO issuance gate");
-const lifecycleLabels = ["RFQ estruturada", "Sourcing e verificação", "Proposta e adjudicação", "PO e entrega"];
+const lifecycleLabels = ["RFQ estruturada", "Pesquisa e verificação de fornecedores", "Proposta e adjudicação", "PO e entrega"];
 let lifecyclePosition = -1;
 for (const label of lifecycleLabels) {
   const nextPosition = sourceAoHome.indexOf(label, lifecyclePosition + 1);
