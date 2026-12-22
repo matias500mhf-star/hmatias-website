@@ -177,7 +177,7 @@ test('UNGM link discovery accepts only notice detail URLs',()=>{
 
 
 const sncpSource={
-  id:'sncp-angola-public-notices',
+  id:'sncp-public-procurement',
   name:'SNCP — Portal de Compras Públicas de Angola',
   source_url:'https://compraspublicas.minfin.gov.ao/ComprasPublicas/servicos/anunciopublico/listar',
   source_kind:'json_feed',country_code:'AO',currency_code:'AOA',adapter:'sncp_angola',
