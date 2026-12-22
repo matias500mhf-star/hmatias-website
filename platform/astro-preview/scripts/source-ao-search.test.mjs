@@ -48,7 +48,7 @@ test("Supply labels are localised in Portuguese and retained in English across h
   assert.ok(homePt.includes("AQUISIÇÃO E FORNECIMENTO"));
   assert.ok(homePt.includes('id="supply-home-heading">Materiais e equipamentos'));
   assert.ok(homePt.includes("Consultar catálogos por QR"));
-  assert.ok(homeEn.includes("Construction, remodelling and maintenance"));
+  assert.ok(homeEn.includes("Construction, remodelling, maintenance and technical supply"));
   assert.ok(homeEn.includes("private clients in Angola"));
   assert.ok(homeEn.includes('id="supply-home-heading">Supply & Procurement'));
   assert.ok(homeEn.includes("Open catalogues by QR"));
