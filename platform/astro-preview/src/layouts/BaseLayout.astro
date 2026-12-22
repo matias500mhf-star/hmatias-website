@@ -43,19 +43,19 @@ const pageService = (() => {
   const serviceMap: Record<string, { name: string; serviceType: string[] }> = {
     "/supply/": {
       name: isEnglish ? "Materials supply" : "Fornecimento de materiais",
-      serviceType: isEnglish ? ["Materials supply", "Supplier research", "Construction materials"] : ["Fornecimento de materiais", "Pesquisa de fornecedores", "Materiais de construção"],
+      serviceType: isEnglish ? ["Materials supply", "Supplier research", "Construction materials", "Personal protective equipment (PPE)", "Professional workwear", "Pumping systems", "Technical equipment"] : ["Fornecimento de materiais", "Pesquisa de fornecedores", "Materiais de construção", "Equipamentos de proteção individual (EPI)", "Fardamento profissional", "Sistemas de bombagem", "Equipamento técnico"],
     },
     "/en/supply/": {
       name: "Materials and equipment supply",
-      serviceType: ["Materials supply", "Supplier research", "Construction materials"],
+      serviceType: ["Materials supply", "Supplier research", "Construction materials", "Personal protective equipment (PPE)", "Professional workwear", "Pumping systems", "Technical equipment"],
     },
     "/construcao/": {
       name: "Construção e Infraestrutura",
-      serviceType: ["Construção civil", "Remodelação", "Infraestrutura"],
+      serviceType: ["Construção civil", "Remodelação", "Infraestrutura", "Coberturas industriais", "Reparação e manutenção de coberturas", "Estruturas metálicas"],
     },
     "/en/construction/": {
       name: "Construction & Infrastructure",
-      serviceType: ["Civil construction", "Remodelling", "Infrastructure"],
+      serviceType: ["Civil construction", "Remodelling", "Infrastructure", "Industrial roofing", "Roof repair and maintenance", "Metal structures"],
     },
     "/facilities/": {
       name: "Manutenção de instalações",
