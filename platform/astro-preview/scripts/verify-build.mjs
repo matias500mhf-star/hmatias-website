@@ -404,7 +404,7 @@ assert.ok(existsSync(englishSupplyPath), "English Supply page must be generated"
 const englishSupplyHtml = readFileSync(englishSupplyPath, "utf8");
 assert.ok(englishSupplyHtml.includes("Technical catalogues."), "English Supply heading must identify the technical catalogue offer");
 assert.ok(englishSupplyHtml.includes("Supply by enquiry"), "English Supply must disclose its enquiry-led model");
-assert.ok(englishSupplyHtml.includes("qr-catalogue-technical-tools.svg"), "English Supply must display the direct technical catalogue QR");
+assert.ok(englishSupplyHtml.includes("qr-catalogue-technical-tools-en.svg"), "English Supply must display the direct technical catalogue QR");
 assert.ok(englishSupplyHtml.includes("qr-catalogue-ppe-ady-ferraz.svg"), "English Supply must display the direct PPE catalogue QR");
 assert.ok(englishSupplyHtml.includes('href="/en/supply/catalogues/technical-tools/"'), "English Supply must link directly to the technical catalogue");
 assert.ok(englishSupplyHtml.includes('href="/catalogos/ady-ferraz-catalogo-epi.pdf"') && englishSupplyHtml.includes('target="_blank"'), "English Supply must open the PPE PDF in a new tab");
