@@ -419,7 +419,16 @@ export function parseSncpAngolaDate(value,{endOfDay=false}={}){
   return date(`${year}-${month.padStart(2,'0')}-${day.padStart(2,'0')}T${time}+01:00`);
 }
 
-export function buildSncpAngolaRequestBody({page=1,pageSize=SNCP_PAGE_SIZE}={}){
+export function buildSncpAngolaRequestBody({page=1,pageSize=SNCP_PAGE_SIZE,nowMs=Date.now(),lookbackDays=90}={}){
+  const todayInLuanda=new Date(Number(nowMs)+60*60*1000);
+  todayInLuanda.setUTCHours(0,0,0,0);
+  const days=Math.max(1,Math.min(365,Math.floor(Number(lookbackDays)||90)));
+  const start=new Date(todayInLuanda.getTime()-days*86400000);
+  const asInputDate=value=>{
+    const day=String(value.getUTCDate()).padStart(2,'0');
+    const month=String(value.getUTCMonth()+1).padStart(2,'0');
+    return day+'/'+month+'/'+value.getUTCFullYear();
+  };
   return {
     nuReferencia:null,
     idVpdOd:null,
@@ -427,12 +436,12 @@ export function buildSncpAngolaRequestBody({page=1,pageSize=SNCP_PAGE_SIZE}={}){
     objetoContrato:null,
     noProvincia:null,
     dsAnuncio:null,
-    dtPublicacaoInicio:null,
-    dtPublicacaoFim:null,
+    dtPublicacaoInicio:asInputDate(start),
+    dtPublicacaoFim:asInputDate(todayInLuanda),
     dtApresInicio:null,
     dtApresFim:null,
     situacao:null,
-    ivOrder:null,
+    ivOrder:'5 desc',
     paginaAtual:Math.max(1,Math.floor(Number(page)||1)),
     itensPorPagina:Math.max(1,Math.min(100,Math.floor(Number(pageSize)||SNCP_PAGE_SIZE)))
   };
