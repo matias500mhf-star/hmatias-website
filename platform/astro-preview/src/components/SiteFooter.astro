@@ -35,6 +35,7 @@ const links = isEnglish
         <Image src={logo} alt={isEnglish ? "HMATIAS — Construction, maintenance and materials supply" : "HMATIAS — Construção, manutenção e fornecimento de materiais"} widths={[96, 128]} sizes="64px" format="webp" quality={82} />
       </a>
       <p class="footer-company">{company.legalName}</p>
+      <p class="footer-slogan">{isEnglish ? "We build trust. We deliver solutions." : "Construímos confiança. Entregamos soluções."}</p>
       <p class="footer-summary">{isEnglish
         ? "Construction, remodelling, maintenance, materials supply and business support for businesses, institutions and private clients in Angola."
         : "Construção civil, remodelação, manutenção, fornecimento de materiais e apoio administrativo a empresas, instituições e clientes particulares em Angola."}</p>
@@ -92,3 +93,6 @@ const links = isEnglish
     <a class="footer-back-top" href={homeUrl + "#inicio"}>{isEnglish ? "Back to top" : "Voltar ao topo"} <span aria-hidden="true">↑</span></a>
   </div>
 </footer>
+<style>
+.footer-slogan { margin: 7px 0 10px; color: var(--hm-sky); font-family: var(--hm-serif); font-size: 14px; line-height: 1.4; font-weight: 500; letter-spacing: -.01em; }
+</style>
