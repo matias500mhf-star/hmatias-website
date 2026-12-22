@@ -13,6 +13,23 @@ The source scanner only checks active Angola opportunity sources that are due ac
 
 The SOURCE AO Radar requests live opportunities from the API and refreshes its visible data every five minutes while the page is active. It removes expired deadlines from the visible list. The page also requests `GET /api/automation/status`, a read-only aggregate endpoint that exposes no source names, source URLs, supplier identities, contacts, internal notes or failure messages.
 
+
+## Official Angola procurement source — SNCP
+
+The active Angola source registry includes the public listing service behind the official Portal de Compras Públicas:
+`https://compraspublicas.minfin.gov.ao/ComprasPublicas/servicos/anunciopublico/listar`.
+
+The Worker uses a bounded, read-only POST search request and validates the JSON response envelope before processing records. This is not a supplier login and does not submit or modify any procurement procedure. The adapter:
+- reads published reference, contracting authority, description, procedure and contract type, publication date, deadline, execution location and publication status;
+- rejects expired and explicitly cancelled/revoked/closed notices;
+- links candidates to the public announcement mirror/PDF based on the notice origin;
+- excludes notice contact emails and phone numbers from candidate summaries;
+- stores only private candidates for HMATIAS review; no notice is promoted automatically.
+
+The Portal uses a JavaScript frontend. The Radar must call the listing service, not parse the rendered portal shell or assume the homepage's “Anúncios Recentes” table is a complete feed. The source is seeded by migration `0032_sncp_angola_official_source.sql`, with a 15-minute scan interval and priority ahead of secondary Angola sources.
+
+Acceptance for this adapter is operational, not merely a successful HTTP response: verify a scheduled Worker scan, inspect the source's last_success_at and last_error through the authenticated Ops view, confirm candidates persisted in D1 with the official original link and deadline, then review/approve a sample before it appears publicly.
+
 ## What remains release-driven
 
 The HMATIAS institutional pages and product imagery remain release assets. The SOURCE AO product-family catalogue now has a live database-backed path: the homepage and RFQ prefer `GET /api/catalog` and fall back to the parity-checked `source-ao/data/public-catalog.json` projection if the API is unavailable. The homepage refreshes the catalogue every five minutes while visible, retains the last-known-good live copy during a temporary API outage, and uses the local projection only when no live copy is available. The backend validates each RFQ against the same public-visible D1 records, so a newly published family is accepted without a website rebuild. This catalogue is not a stock or supplier inventory.
