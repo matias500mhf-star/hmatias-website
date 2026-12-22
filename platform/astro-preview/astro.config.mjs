@@ -18,7 +18,13 @@ export default defineConfig({
     "/rfq-en.html": "/en/source-ao/smart-rfq/",
     "/source-ao/rfq.html": "/source-ao/smart-rfq/",
     "/source-ao/partner-application.html": "/source-ao/parceiros/",
-    "/en/source-ao/partner-application.html": "/en/source-ao/partners/"
+    "/en/source-ao/partner-application.html": "/en/source-ao/partners/",
+    "/coberturas-industriais/": "/construcao/#coberturas-industriais",
+    "/fornecimento-de-epi-e-fardamento/": "/supply/#epi-fardamento",
+    "/en/industrial-roofing/": "/en/construction/#industrial-roofing",
+    "/en/ppe-workwear/": "/en/supply/#ppe-workwear",
+    "/coberturas-industriais.html": "/construcao/#coberturas-industriais",
+    "/fornecimento-de-epi-e-fardamento.html": "/supply/#epi-fardamento"
   },
   build: {
     format: "directory",
