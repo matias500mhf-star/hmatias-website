@@ -19,7 +19,7 @@ The SOURCE AO Radar requests live opportunities from the API and refreshes its v
 The active Angola source registry includes the public listing service behind the official Portal de Compras Públicas:
 `https://compraspublicas.minfin.gov.ao/ComprasPublicas/servicos/anunciopublico/listar`.
 
-The Worker uses a bounded, read-only POST search request and validates the JSON response envelope before processing records. This is not a supplier login and does not submit or modify any procurement procedure. The adapter:
+The Worker uses a bounded, read-only POST search request for the latest 90 days, ordered by publication date descending, and validates the JSON response envelope before processing records. Each 15-minute scan refreshes page 1 and uses the D1-persisted `scan_cursor_json` to rotate through up to two additional 50-record pages. This ensures the Radar does not repeatedly read only the first 100 notices while older open procedures remain undiscovered. The request is not a supplier login and does not submit or modify any procurement procedure. The adapter:
 - reads published reference, contracting authority, description, procedure and contract type, publication date, deadline, execution location and publication status;
 - rejects expired and explicitly cancelled/revoked/closed notices;
 - links candidates to the public announcement mirror/PDF based on the notice origin;
