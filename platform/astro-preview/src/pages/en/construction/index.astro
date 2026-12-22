@@ -8,6 +8,9 @@ import { company } from "../../../data/site";
 const constructionWhatsapp = company.whatsappUri + "?text=" + encodeURIComponent(
   "Hello HMATIAS. I would like to request an assessment for construction or remodelling. Project location, type of work, dimensions or quantities, target timing, and available photographs or drawings:"
 );
+const roofingWhatsapp = company.whatsappUri + "?text=" + encodeURIComponent(
+  "Hello HMATIAS. I would like to request an industrial roofing assessment. Facility location and type, roof type and approximate area, observed issues, photographs taken from a safe position, access conditions and target timing:"
+);
 import heroPhoto from "../../../../../../images/catalogue/anexo-coberto-estrutura-metalica.webp";
 import metalStructure from "../../../../../../images/catalogue/galpao-estrutura-metalica.webp";
 import sitePreparation from "../../../../../../images/catalogue/terraplanagem-preparacao-terreno.webp";
@@ -53,8 +56,41 @@ import waterTank from "../../../../../../images/catalogue/reservatorio-compartim
         <article class="construction-scope-card"><span>03</span><h3>Site preparation and paving</h3><p>Ground preparation, earthmoving, surface levelling and paving works.</p></article>
         <article class="construction-scope-card"><span>04</span><h3>Roofing and metal structures</h3><p>Roof coverings, metal structures and supporting construction elements.</p></article>
       </div>
+      <section class="construction-roofing-detail" id="industrial-roofing" aria-labelledby="construction-roofing-heading">
+        <div class="construction-roofing-copy">
+          <p class="section-kicker">ROOFING · METAL STRUCTURES</p>
+          <h3 id="construction-roofing-heading">Industrial roofing assessment, repair and maintenance.</h3>
+          <p>HMATIAS includes roofing work within its Construction and Remodelling service area. Each enquiry is reviewed against the roof type, reported condition, access requirements and site safety constraints.</p>
+          <div class="construction-roofing-columns">
+            <div>
+              <h4>Scope for assessment</h4>
+              <ul>
+                <li>Visual survey of roof sheets, flashings, fixings and closure elements.</li>
+                <li>Assessment of leaks, visible damage and localised repairs.</li>
+                <li>Maintenance priorities and preventive work planning.</li>
+              </ul>
+            </div>
+            <div>
+              <h4>Information to provide</h4>
+              <ul>
+                <li>Location, facility type and known roof-access conditions.</li>
+                <li>Roof type, approximate area and description of observed issues.</li>
+                <li>Photographs taken from a safe position, urgency and permitted work hours.</li>
+              </ul>
+            </div>
+          </div>
+          <p class="construction-roofing-condition">An initial assessment does not confirm price, availability or execution. Materials, access equipment, safety, quantities, mobilisation and timing are checked before a proposal.</p>
+          <div class="construction-roofing-actions">
+            <a class="button button-dark" href="/en/contact/?service=construction&request=project">Request a roofing assessment ↗</a>
+            <a href={roofingWhatsapp} target="_blank" rel="noopener noreferrer">Send details via WhatsApp ↗</a>
+          </div>
+        </div>
+        <figure class="construction-roofing-photo">
+          <Picture src={roofWorks} alt="New profiled sheets beside existing sheets on a roof under intervention" widths={[480,720,960]} sizes="(max-width:850px) 100vw, 38vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={88} loading="lazy" decoding="async" />
+          <figcaption>METAL ROOFING · INTERVENTION RECORD</figcaption>
+        </figure>
+      </section>
       <div class="specialist-inline-links">
-        <a href="/en/industrial-roofing/">Industrial roofing assessment and maintenance ↗</a>
         <a href="/en/office-remodelling/">Office remodelling ↗</a>
       </div>
     </section>
@@ -80,5 +116,23 @@ import waterTank from "../../../../../../images/catalogue/reservatorio-compartim
     </section>
   </main>
   <SiteFooter />
+  <style>
+    .construction-roofing-detail{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(260px,.75fr);gap:clamp(24px,4vw,52px);align-items:center;margin-top:clamp(28px,4vw,46px);padding:clamp(22px,3vw,38px);background:#fff;border:1px solid var(--hm-line);scroll-margin-top:100px}
+    .construction-roofing-copy>p.section-kicker{margin:0 0 12px}
+    .construction-roofing-copy h3{max-width:720px;margin:0;font-size:clamp(24px,3.2vw,36px);line-height:1.15;letter-spacing:-.04em}
+    .construction-roofing-copy>p:not(.section-kicker){color:var(--hm-muted);font-size:12px;line-height:1.8}
+    .construction-roofing-columns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+    .construction-roofing-columns h4{margin:0 0 10px;font-size:12px}
+    .construction-roofing-columns ul{margin:0;padding-left:18px;color:var(--hm-muted);font-size:11px;line-height:1.8}
+    .construction-roofing-columns li+li{margin-top:7px}
+    .construction-roofing-condition{padding:12px 14px;border-left:3px solid var(--hm-gold);background:var(--hm-light)}
+    .construction-roofing-actions{display:flex;flex-wrap:wrap;align-items:center;gap:16px;margin-top:18px}
+    .construction-roofing-actions>a:not(.button){color:var(--hm-blue);font-size:10px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+    .construction-roofing-photo{margin:0;min-width:0}
+    .construction-roofing-photo img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+    .construction-roofing-photo figcaption{margin-top:9px;color:var(--hm-muted);font:700 8px/1.5 var(--hm-mono);letter-spacing:.1em}
+    @media(max-width:850px){.construction-roofing-detail{grid-template-columns:1fr}.construction-roofing-photo{max-width:680px}}
+    @media(max-width:560px){.construction-roofing-columns{grid-template-columns:1fr}.construction-roofing-actions{align-items:flex-start;flex-direction:column}}
+  </style>
   <style>.construction-record-link{margin:22px 0 0}.construction-record-link a{font-size:11px}</style>
 </BaseLayout>
