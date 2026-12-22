@@ -34,6 +34,24 @@ import "../../styles/supply-enhancements.css";
       </figure>
     </section>
 
+    <section class="supply-families" aria-labelledby="supply-families-heading">
+      <div class="supply-families-intro">
+        <p class="supply-kicker">FAMÍLIAS DE FORNECIMENTO</p>
+        <h2 id="supply-families-heading">Uma área de fornecimento. Várias famílias técnicas.</h2>
+        <p>Os pedidos são tratados por referência, especificação, quantidade e destino. A disponibilidade, conformidade documental, preço e prazo são confirmados antes da proposta.</p>
+      </div>
+      <div class="supply-family-grid">
+        <article class="supply-family-card"><span>01 / MATERIAIS</span><h3>Materiais e estruturas</h3><p>Aço, cimento, argamassas, chapas, tubos, perfis, elementos de construção e acabamentos por especificação.</p><a href="/source-ao/smart-rfq/?category=construction&request=Materiais%20e%20estruturas">Preparar pedido ↗</a></article>
+        <article class="supply-family-card"><span>02 / EQUIPAMENTO</span><h3>Ferramentas e equipamento técnico</h3><p>Ferramentas de corte e perfuração, equipamento técnico e referências de fabricantes presentes nos catálogos publicados.</p><a href="/source-ao/smart-rfq/?category=industrial-supply&request=Ferramentas%20e%20equipamento%20t%C3%A9cnico">Preparar pedido ↗</a></article>
+        <article class="supply-family-card"><span>03 / BOMBAGEM</span><h3>Sistemas de bombagem e água</h3><p>Bombas, motores, controlos e componentes. O dimensionamento depende da aplicação, caudal, altura manométrica e condições de serviço.</p><a href="/source-ao/smart-rfq/?category=industrial-supply&request=Sistemas%20de%20bombagem%20e%20%C3%A1gua">Preparar pedido ↗</a></article>
+        <article class="supply-family-card supply-family-card-featured" id="epi-fardamento">
+          <span>04 / SEGURANÇA E VESTUÁRIO</span><h3>EPI e fardamento profissional</h3>
+          <p>Equipamentos de protecção individual e vestuário de trabalho. Indique o tipo de artigo, referência ou marca, norma exigida, tamanhos, material, personalização e quantidades.</p>
+          <div class="supply-family-actions"><a href="/source-ao/smart-rfq/?category=industrial-supply&request=EPI%20e%20fardamento%20profissional">Solicitar cotação de EPI e fardamento ↗</a><a href="/catalogos/ady-ferraz-catalogo-epi.pdf" target="_blank" rel="noopener noreferrer">Consultar catálogo ADY-FERRAZ ↗</a></div>
+        </article>
+      </div>
+    </section>
+
     <section class="supply-qr-panel supply-qr-panel--catalogues" id="catalogo" aria-labelledby="supply-qr-heading">
       <div class="supply-qr-copy">
         <p class="supply-kicker">CATÁLOGOS DISPONÍVEIS</p>
@@ -68,4 +86,21 @@ import "../../styles/supply-enhancements.css";
     </section>
   </main>
   <SiteFooter />
+  <style>
+    .supply-families{padding:clamp(42px,6vw,76px) var(--hm-gutter);background:#f0f4f7}
+    .supply-families-intro{max-width:760px;margin:0 auto 28px;text-align:center}
+    .supply-families-intro .supply-kicker{margin:0 0 12px}
+    .supply-families-intro h2{margin:0;font-size:clamp(28px,4vw,44px);line-height:1.12;letter-spacing:-.045em}
+    .supply-families-intro>p:last-child{max-width:650px;margin:13px auto 0;color:var(--hm-muted);font-size:12px;line-height:1.8}
+    .supply-family-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:1280px;margin:0 auto}
+    .supply-family-card{display:flex;min-width:0;flex-direction:column;align-items:flex-start;padding:24px;background:#fff;border:1px solid var(--hm-line)}
+    .supply-family-card>span{color:#806027;font:700 8px/1.5 var(--hm-mono);letter-spacing:.1em}
+    .supply-family-card h3{margin:15px 0 8px;font-size:18px;line-height:1.3;letter-spacing:-.025em}
+    .supply-family-card>p{margin:0;color:var(--hm-muted);font-size:11px;line-height:1.8}
+    .supply-family-card>a,.supply-family-actions>a{margin-top:16px;color:var(--hm-blue);font-size:10px;font-weight:750;text-decoration:underline;text-underline-offset:3px}
+    .supply-family-card-featured{border-color:#b8a06f;background:#fffdf8;scroll-margin-top:100px}
+    .supply-family-actions{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:auto;padding-top:12px}
+    .supply-family-actions>a{margin-top:10px}
+    @media(max-width:640px){.supply-family-grid{grid-template-columns:1fr}.supply-family-card{padding:20px}.supply-families-intro{text-align:left}}
+  </style>
 </BaseLayout>
