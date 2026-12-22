@@ -434,8 +434,8 @@ for (const [route, heading, rfqPath] of [
 }
 
 for (const [route, heading, technical, pdf, qrTechnical, qrPpe] of [
-  ["supply/catalogos/index.html", "Catálogos e documentos técnicos", "/supply/catalogos/ferramentas-tecnicas/", "/catalogos/ady-ferraz-catalogo-epi.pdf", "qr-catalogue-technical-tools.svg", "qr-catalogue-ppe-ady-ferraz.svg"],
-  ["en/supply/catalogues/index.html", "Technical catalogues and documents", "/en/supply/catalogues/technical-tools/", "/catalogos/ady-ferraz-catalogo-epi.pdf", "qr-catalogue-technical-tools.svg", "qr-catalogue-ppe-ady-ferraz.svg"]
+  ["supply/catalogos/index.html", "Catálogos técnicos por QR.", "/supply/catalogos/ferramentas-tecnicas/", "/catalogos/ady-ferraz-catalogo-epi.pdf", "qr-catalogue-technical-tools.svg", "qr-catalogue-ppe-ady-ferraz.svg"],
+  ["en/supply/catalogues/index.html", "Technical catalogues by QR.", "/en/supply/catalogues/technical-tools/", "/catalogos/ady-ferraz-catalogo-epi.pdf", "qr-catalogue-technical-tools-en.svg", "qr-catalogue-ppe-ady-ferraz.svg"]
 ]) {
   const routePath = join(outDir, route);
   assert.ok(existsSync(routePath), "Catalogue library route must be generated: " + route);
