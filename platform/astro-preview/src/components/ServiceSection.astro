@@ -4,9 +4,9 @@ import { services } from "../data/site";
 const isEnglish = Astro.url.pathname.startsWith("/en/");
 const serviceItems = isEnglish
   ? [
-      { number: "01", title: "Civil construction and remodelling", description: "Buildings · Infrastructure · Roofing · Paving and finishes", href: "/en/construction/", icon: "building" },
+      { number: "01", title: "Civil construction and remodelling", description: "Buildings · Infrastructure · Industrial roofing · Paving and finishes", href: "/en/construction/", icon: "building" },
       { number: "02", title: "Facilities maintenance", description: "Preventive and corrective maintenance · Cleaning · Site support", href: "/en/facilities/", icon: "maintenance" },
-      { number: "03", title: "Supply & Procurement", description: "Construction materials · Solar pumping systems · Equipment · Personal protective equipment (PPE) · Industrial consumables", href: "/en/supply/", icon: "supply" },
+      { number: "03", title: "Supply & Procurement", description: "Construction materials · Pumping systems · Technical tools and equipment · Personal protective equipment (PPE) · Professional workwear · Industrial consumables", href: "/en/supply/", icon: "supply" },
       { number: "04", title: "Business support services", description: "Administrative support · Document management · Operational assistance", href: "/en/business-services/", icon: "business" }
     ]
   : services;
