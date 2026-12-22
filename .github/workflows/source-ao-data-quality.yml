@@ -370,3 +370,5 @@ jobs:
           ! grep -Eq '"(phone|whatsapp|email|private_contact|internal_notes)"[[:space:]]*:' source-ao/data/suppliers.json
       - name: Run backend trust tests
         run: node --test source-ao/backend/test/*.test.mjs
+      - name: Live read-only official SNCP feed smoke
+        run: node source-ao/backend/scripts/smoke-sncp-public-feed.mjs
