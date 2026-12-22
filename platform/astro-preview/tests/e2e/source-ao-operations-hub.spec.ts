@@ -17,14 +17,14 @@ test.describe("SOURCE AO — private Procurement Operations directory", () => {
         "pt-AO",
         "/source-ao/",
         "/source-ao/radar/",
-        ["Sourcing Desk e Cockpit Comercial", "Verification Desk", "Human Review Desk", "Pesquisa de Fornecedores", "Pedidos do Website"],
+        ["Sourcing Desk, PO e Cockpit Comercial", "Verification Desk", "Human Review Desk", "Pesquisa de Fornecedores", "Pedidos do Website"],
       ],
       [
         "/en/source-ao/operations/",
         "en",
         "/en/source-ao/",
         "/en/source-ao/radar/",
-        ["Sourcing Desk & Commercial Cockpit", "Verification Desk", "Human Review Desk", "Supplier Discovery", "Website Leads"],
+        ["Sourcing Desk, PO & Commercial Cockpit", "Verification Desk", "Human Review Desk", "Supplier Discovery", "Website Leads"],
       ],
     ] as const) {
       await page.goto(route);
