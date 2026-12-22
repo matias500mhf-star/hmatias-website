@@ -11,7 +11,7 @@ test.describe("HMATIAS homepage visual selection",()=>{
       await expect(page.locator("html")).toHaveAttribute("lang",route.lang);
       await expect(page.locator(".hero-image-wrap img")).toHaveAttribute("alt",route.hero);
       await expect(page.locator(".hero-image-wrap img")).toHaveAttribute("src",new RegExp(route.image,"i"));
-      await expect(page.locator(".hero-slogan")).toBeVisible();
+      await expect(page.locator("main > .hero + .services")).toHaveCount(1);\n      await expect(page.locator(".hero-slogan")).toBeVisible();
       await expect(page.locator(".hero-slogan")).toHaveText(route.slogan);
       await expect(page.locator(".footer-slogan")).toHaveText(route.slogan);
       const cards=page.locator(".project-grid .project-card");
