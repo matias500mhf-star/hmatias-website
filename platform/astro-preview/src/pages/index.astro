@@ -48,6 +48,39 @@ import heroPhoto from "../../../../images/catalogue/instalacoes-embutidas-constr
     </section>
 
     <ServiceSection />
+    <section class="home-specialist-services section-pad" aria-labelledby="home-specialist-heading">
+      <div class="home-specialist-intro">
+        <p class="section-kicker">SERVIÇOS ESPECIALIZADOS</p>
+        <h2 id="home-specialist-heading">Intervenções específicas.<br /><em>Aceda directamente à área certa.</em></h2>
+        <p>Para necessidades concretas, consulte a página dedicada e envie os dados relevantes para avaliação comercial.</p>
+      </div>
+      <div class="home-specialist-grid">
+        <a class="home-specialist-card" href="/coberturas-industriais/" data-astro-prefetch="hover">
+          <span class="home-specialist-category">CONSTRUÇÃO · COBERTURAS</span>
+          <strong>Coberturas industriais</strong>
+          <small>Avaliação, reparação e manutenção de coberturas e estruturas associadas.</small>
+          <span class="home-specialist-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="home-specialist-card" href="/remodelacao-de-escritorios/" data-astro-prefetch="hover">
+          <span class="home-specialist-category">CONSTRUÇÃO · ESPAÇOS</span>
+          <strong>Remodelação de escritórios</strong>
+          <small>Renovação e adaptação de escritórios e espaços comerciais.</small>
+          <span class="home-specialist-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="home-specialist-card" href="/limpeza-pos-obra/" data-astro-prefetch="hover">
+          <span class="home-specialist-category">FACILITIES · LIMPEZA</span>
+          <strong>Limpeza pós-obra</strong>
+          <small>Preparação e limpeza de instalações após construção ou remodelação.</small>
+          <span class="home-specialist-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="home-specialist-card" href="/fornecimento-de-epi-e-fardamento/" data-astro-prefetch="hover">
+          <span class="home-specialist-category">SUPPLY · SEGURANÇA</span>
+          <strong>EPI e fardamento</strong>
+          <small>Equipamento de protecção e vestuário profissional por especificação e quantidade.</small>
+          <span class="home-specialist-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
     <section class="home-delivery-model section-pad" aria-labelledby="home-delivery-heading">
       <div class="home-delivery-intro">
         <p class="section-kicker">MÉTODO DE TRABALHO</p>
@@ -84,6 +117,22 @@ import heroPhoto from "../../../../images/catalogue/instalacoes-embutidas-constr
 <style>
 .hero-welcome{display:inline-flex;align-items:center;gap:10px;margin:0 0 15px;padding:8px 12px;border:1px solid rgb(226 191 112 / 46%);border-radius:999px;background:rgb(255 255 255 / 5%);color:#efdba9;font-family:var(--hm-mono);font-size:9px;font-weight:700;letter-spacing:.14em;line-height:1;text-transform:uppercase}
 .hero-welcome:before{width:6px;height:6px;flex:0 0 6px;content:"";border-radius:50%;background:#dfbd75;box-shadow:0 0 0 4px rgb(223 189 117 / 12%)}
+
+.home-specialist-services{display:grid;grid-template-columns:minmax(230px,.78fr) minmax(0,1.22fr);gap:clamp(32px,6vw,84px);align-items:start;background:var(--hm-light)}
+.home-specialist-intro h2{margin:18px 0 20px;font-family:var(--hm-serif);font-size:clamp(34px,4.6vw,58px);font-weight:450;line-height:1.05;letter-spacing:-.045em}
+.home-specialist-intro h2 em{font-weight:400;color:var(--hm-blue-accessible)}
+.home-specialist-intro>p:last-child{max-width:430px;color:var(--hm-muted);font-size:13px;line-height:1.8}
+.home-specialist-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--hm-line);border-left:1px solid var(--hm-line)}
+.home-specialist-card{position:relative;display:flex;min-height:176px;flex-direction:column;gap:11px;padding:21px 22px 20px;border-right:1px solid var(--hm-line);border-bottom:1px solid var(--hm-line);color:var(--hm-ink);text-decoration:none;transition:background .18s ease}
+.home-specialist-card:hover{background:rgb(255 255 255 / 72%)}
+.home-specialist-card:focus-visible{z-index:1;outline:3px solid var(--hm-blue-accessible);outline-offset:-3px}
+.home-specialist-category{color:var(--hm-blue-accessible);font-family:var(--hm-mono);font-size:9px;font-weight:700;letter-spacing:.09em}
+.home-specialist-card strong{font-size:16px;font-weight:680;letter-spacing:-.025em}
+.home-specialist-card small{max-width:340px;color:var(--hm-muted);font-size:11px;line-height:1.7}
+.home-specialist-arrow{align-self:flex-end;margin-top:auto;color:var(--hm-blue-accessible);font-size:17px}
+@media(max-width:760px){.home-specialist-services{grid-template-columns:1fr;gap:24px}.home-specialist-grid{grid-template-columns:1fr}.home-specialist-card{min-height:145px;padding:18px}}
+@media(prefers-reduced-motion:reduce){.home-specialist-card{transition:none}}
+
 .home-delivery-model{display:grid;grid-template-columns:minmax(240px,.82fr) minmax(0,1.18fr);gap:clamp(34px,6vw,88px);align-items:start;background:var(--hm-paper)}
 .home-delivery-intro h2{margin:18px 0 22px;font-family:var(--hm-serif);font-size:clamp(36px,4.8vw,60px);font-weight:450;line-height:1.04;letter-spacing:-.045em}
 .home-delivery-intro h2 em{font-weight:400;color:var(--hm-blue-accessible)}
