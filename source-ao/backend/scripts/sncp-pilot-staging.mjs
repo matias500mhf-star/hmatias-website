@@ -65,6 +65,8 @@ const result=(scan.results||[]).find(item=>item.source_id===sourceId);
 assert.ok(result,'The scan did not process the canonical SNCP source');
 assert.equal(result.status,'completed',`SNCP scan failed: ${result.error||'unknown'}`);
 assert.ok(Number(result.records_fetched)>0,'SNCP returned no notice records');
+assert.ok(Number(result.pages_scanned)>=1,'SNCP scan did not report scanned pages');
+assert.ok(Number(result.next_page)>=2,'SNCP pagination cursor was not advanced or reset safely');
 assert.ok(Number(result.candidates_seen)>0,'SNCP produced no current reviewable candidates');
 
 console.log('SNCP 4/5 — verify source health and candidate persistence through authenticated D1 projections');
@@ -100,6 +102,8 @@ console.log(JSON.stringify({
   source_id:sourceId,
   source_last_success_at:updatedSource.last_success_at,
   portal_records_fetched:Number(result.records_fetched),
+  pages_scanned:Number(result.pages_scanned),
+  next_page:Number(result.next_page),
   candidates_seen_by_scan:Number(result.candidates_seen),
   fresh_candidates_read_back:fresh.length,
   no_contact_details_in_candidate_summaries:true,
