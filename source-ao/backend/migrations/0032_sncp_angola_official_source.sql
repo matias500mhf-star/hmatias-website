@@ -1,6 +1,8 @@
 -- Upgrade the SNCP source seeded by migration 0009/0010.
 -- Replace the old HTML-homepage scan with the verified public JSON listing endpoint.
 -- Do not create a second competing SNCP registry row.
+ALTER TABLE opportunity_sources ADD COLUMN scan_cursor_json TEXT;
+
 UPDATE opportunity_sources
 SET
   name='SNCP — Portal de Compras Públicas de Angola',
@@ -15,5 +17,6 @@ SET
   last_checked_at=NULL,
   last_success_at=NULL,
   last_error=NULL,
+  scan_cursor_json=NULL,
   updated_at=CURRENT_TIMESTAMP
 WHERE id='sncp-public-procurement';
