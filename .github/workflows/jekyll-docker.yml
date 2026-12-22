@@ -163,7 +163,7 @@ jobs:
           test ! -e "$out/.github"
           test ! -e "$out/platform"
           test ! -e "$out/README.md"
-          echo "Astro production artifact assembled; legacy routes remain accessible without redirects."
+          echo "Astro production artifact assembled; consolidated roofing and PPE aliases redirect to their main service sections, while other legacy routes retain their reviewed treatment."
       - name: Upload static site
         uses: actions/upload-pages-artifact@v5
         with:
