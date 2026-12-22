@@ -88,11 +88,19 @@ test("commercial service pages expose measurable, service-specific quotation act
     "Business Services assessment CTA must be tracked as the website enquiry form used in preview and production");
 });
 
-test("Supply catalogue search and public catalogues expose privacy-safe measurement hooks", async () => {
+test("Supply catalogue search and direct catalogue QR codes expose privacy-safe measurement hooks", async () => {
   const supply = await readFile(new URL("../src/pages/supply/index.astro", import.meta.url), "utf8");
-  assert.match(supply, /data-analytics-form="supply_catalogue_search"/);
-  assert.match(supply, /data-analytics-event="catalogue_open" data-analytics-catalogue="diamond_tools"/);
-  assert.match(supply, /data-analytics-event="catalogue_open" data-analytics-catalogue="ppe_workwear"/);
+  const technicalCatalogue = await readFile(new URL("../src/components/SupplyTechnicalCatalogue.astro", import.meta.url), "utf8");
+  const catalogueCards = await readFile(new URL("../src/components/SupplyCatalogueQrCards.astro", import.meta.url), "utf8");
+  assert.doesNotMatch(supply, /supplySearchInput|supplyProductGrid|supplyQuoteCart/,
+    "The main Supply page must stay free of the detailed product catalogue.");
+  assert.match(technicalCatalogue, /data-analytics-form="supply_catalogue_search"/,
+    "The dedicated technical catalogue must retain measurable catalogue search.");
+  assert.match(catalogueCards, /analyticsCatalogue: "diamond_tools"/);
+  assert.match(catalogueCards, /analyticsCatalogue: "ppe_workwear"/);
+  assert.match(catalogueCards, /data-analytics-event="catalogue_open" data-analytics-catalogue=\{item\.analyticsCatalogue\}/);
+  assert.match(catalogueCards, /target="_blank" rel="noopener noreferrer"/,
+    "Each QR and direct catalogue link must open separately.");
   assert.match(supply, /data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq"/);
   assert.match(analytics, /form_id: formId/);
   assert.doesNotMatch(analytics, /form\.elements|FormData\(/);
