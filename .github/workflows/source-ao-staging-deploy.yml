@@ -355,6 +355,9 @@ jobs:
       - name: Run live Brave supplier-discovery persistence pilot
         run: ADMIN_API_TOKEN="$SOURCE_AO_PILOT_TOKEN" npm run brave:staging
 
+      - name: Run official SNCP opportunity scan and D1 persistence pilot
+        run: ADMIN_API_TOKEN="$SOURCE_AO_PILOT_TOKEN" npm run sncp:staging
+
       - name: Seed synthetic supplier for optional pilot
         if: ${{ inputs.run_pilot }}
         run: npx wrangler d1 execute source-ao-staging --remote --file=staging/seed.sql --config wrangler.staging.runtime.jsonc
