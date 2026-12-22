@@ -190,13 +190,15 @@ test('SNCP Angola parses its local date/time as Africa/Luanda and keeps a date-o
   assert.equal(parseSncpAngolaDate('23/12/2026',{endOfDay:true}),'2026-12-23T22:59:59.000Z');
 });
 
-test('SNCP Angola request follows the public read-only listing contract and is bounded',()=>{
-  const body=buildSncpAngolaRequestBody({page:2,pageSize:500});
+test('SNCP Angola request follows the public read-only listing contract, prioritizes recent publications and is bounded',()=>{
+  const body=buildSncpAngolaRequestBody({page:2,pageSize:500,nowMs:Date.UTC(2026,11,22,18),lookbackDays:90});
   assert.equal(body.paginaAtual,2);
   assert.equal(body.itensPorPagina,100);
   assert.equal(body.nuReferencia,null);
   assert.equal(body.situacao,null);
-  assert.equal(body.ivOrder,null);
+  assert.equal(body.dtPublicacaoInicio,'23/09/2026');
+  assert.equal(body.dtPublicacaoFim,'22/12/2026');
+  assert.equal(body.ivOrder,'5 desc');
 });
 
 test('official SNCP notice maps to a candidate with an original public document link and no contact details',()=>{
