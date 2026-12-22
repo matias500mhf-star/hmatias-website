@@ -240,11 +240,11 @@
     },
     {
       "source_url": "/coberturas-industriais.html",
-      "preview_target": "/coberturas-industriais/",
+      "preview_target": "/construcao/#coberturas-industriais",
       "treatment": "preview_route_pending_redirect_approval",
       "in_legacy_sitemap": true,
       "preserve_until_approved": true,
-      "notes": "Página especializada recriada no preview em PT/EN; manter URL oficial até validar equivalência, Search Console, backlinks e aprovar a migração."
+      "notes": "A oferta foi integrada na página principal Construção, numa secção técnica de coberturas industriais. No preview, encaminhar para essa secção. Manter a URL oficial até rever Search Console, backlinks e aprovar a migração."
     },
     {
       "source_url": "/limpeza-pos-obra.html",
@@ -256,11 +256,11 @@
     },
     {
       "source_url": "/fornecimento-de-epi-e-fardamento.html",
-      "preview_target": "/fornecimento-de-epi-e-fardamento/",
+      "preview_target": "/supply/#epi-fardamento",
       "treatment": "preview_route_pending_redirect_approval",
       "in_legacy_sitemap": true,
       "preserve_until_approved": true,
-      "notes": "Página especializada recriada no preview em PT/EN; manter URL oficial até validar equivalência, Search Console, backlinks e aprovar a migração."
+      "notes": "EPI e fardamento foram integrados como família da página principal Supply, com catálogo ADY-FERRAZ e cotação SOURCE AO. No preview, encaminhar para essa secção. Manter a URL oficial até rever Search Console, backlinks e aprovar a migração."
     },
     {
       "source_url": "/remodelacao-de-escritorios.html",
@@ -413,6 +413,38 @@
       "in_legacy_sitemap": false,
       "preserve_until_approved": true,
       "notes": "Página tokenizada de confirmação de fornecedor; preservar até migrar o percurso com as validações backend equivalentes."
+    },
+    {
+      "source_url": "/coberturas-industriais/",
+      "preview_target": "/construcao/#coberturas-industriais",
+      "treatment": "preview_route_consolidated",
+      "in_legacy_sitemap": false,
+      "preserve_until_approved": true,
+      "notes": "Rota autónoma removida no preview; redirecciona para a secção de coberturas industriais em Construção."
+    },
+    {
+      "source_url": "/fornecimento-de-epi-e-fardamento/",
+      "preview_target": "/supply/#epi-fardamento",
+      "treatment": "preview_route_consolidated",
+      "in_legacy_sitemap": false,
+      "preserve_until_approved": true,
+      "notes": "Rota autónoma removida no preview; redirecciona para a família EPI e fardamento em Supply."
+    },
+    {
+      "source_url": "/en/industrial-roofing/",
+      "preview_target": "/en/construction/#industrial-roofing",
+      "treatment": "preview_route_consolidated",
+      "in_legacy_sitemap": false,
+      "preserve_until_approved": true,
+      "notes": "Standalone English route removed in preview; redirects to the industrial-roofing section under Construction."
+    },
+    {
+      "source_url": "/en/ppe-workwear/",
+      "preview_target": "/en/supply/#ppe-workwear",
+      "treatment": "preview_route_consolidated",
+      "in_legacy_sitemap": false,
+      "preserve_until_approved": true,
+      "notes": "Standalone English route removed in preview; redirects to the PPE and workwear family under Supply."
     }
   ],
   "launch_gates": [
