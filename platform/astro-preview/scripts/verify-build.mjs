@@ -245,8 +245,14 @@ assert.match(englishHomeHtml, /class="hero-slogan"[^>]*>\s*We build trust\. We d
 assert.match(englishFooterHtml ?? "", /class="footer-slogan"[^>]*>\s*We build trust\. We deliver solutions\./, "English footer institutional slogan is missing");
 assert.match(html, /instalacoes-embutidas-construcao/i, "Portuguese homepage cover must use the approved embedded-installations photograph");
 assert.match(englishHomeHtml, /instalacoes-embutidas-construcao/i, "English homepage cover must use the approved embedded-installations photograph");
-assert.match(html, /<section class="hero"[\\s\\S]*?<\\/section>[\\s\\S]*?<section class="services[^"]*" id="servicos"/, "Portuguese homepage must proceed directly from its hero to the service areas");
-assert.match(englishHomeHtml, /<section class="hero"[\\s\\S]*?<\\/section>[\\s\\S]*?<section class="services[^"]*" id="services"/, "English homepage must proceed directly from its hero to the service areas");
+const ptHeroStart = html.indexOf('<section class="hero"');
+const ptHeroEnd = html.indexOf("</section>", ptHeroStart);
+const ptServicesStart = html.indexOf('<section class="services');
+assert.ok(ptHeroStart >= 0 && ptHeroEnd > ptHeroStart && ptServicesStart > ptHeroEnd, "Portuguese homepage must proceed directly from its hero to the service areas");
+const enHeroStart = englishHomeHtml.indexOf('<section class="hero"');
+const enHeroEnd = englishHomeHtml.indexOf("</section>", enHeroStart);
+const enServicesStart = englishHomeHtml.indexOf('<section class="services');
+assert.ok(enHeroStart >= 0 && enHeroEnd > enHeroStart && enServicesStart > enHeroEnd, "English homepage must proceed directly from its hero to the service areas");
 assert.match(html, /Sistemas de bombagem e água/, "Portuguese homepage supply summary must match the Supply page");
 assert.match(html, /EPI e fardamento profissional/, "Portuguese homepage supply summary must include PPE and workwear");
 assert.match(englishHomeHtml, /Pumping and water systems/, "English homepage supply summary must match the Supply page");
