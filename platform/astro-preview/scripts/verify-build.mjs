@@ -264,8 +264,8 @@ assert.match(html, /class="hero-slogan"[^>]*>\s*Construímos confiança\. Entreg
 assert.match(footerHtml ?? "", /class="footer-slogan"[^>]*>\s*Construímos confiança\. Entregamos soluções\./, "Portuguese footer institutional slogan is missing");
 assert.match(englishHomeHtml, /class="hero-slogan"[^>]*>\s*We build trust\. We deliver solutions\./, "English homepage institutional slogan is missing");
 assert.match(englishFooterHtml ?? "", /class="footer-slogan"[^>]*>\s*We build trust\. We deliver solutions\./, "English footer institutional slogan is missing");
-assert.match(html, /Pavilhão com estrutura metálica em montagem sobre alvenaria de apoio/i, "Portuguese homepage cover must use the approved original metal-structure photograph");
-assert.match(englishHomeHtml, /Industrial building with a metal roof frame under assembly above masonry support/i, "English homepage cover must use the approved original metal-structure photograph");
+assert.match(html, /Interior em construção com alvenaria, tubagens e caixas técnicas embutidas/i, "Portuguese homepage cover must restore the approved embedded-installations photograph");
+assert.match(englishHomeHtml, /Building interior under construction with masonry, pipework and embedded service boxes/i, "English homepage cover must restore the approved embedded-installations photograph");
 const ptHeroStart = html.indexOf('<section class="hero"');
 const ptHeroEnd = html.indexOf("</section>", ptHeroStart);
 const ptServicesStart = html.indexOf('<section class="services');
