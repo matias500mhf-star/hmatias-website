@@ -1,0 +1,82 @@
+---
+interface Props {
+  lang?: "pt-AO" | "en";
+}
+const { lang = "pt-AO" } = Astro.props;
+const english = lang === "en";
+const items = english
+  ? [
+      {
+        id: "technical-tools",
+        eyebrow: "DIGITAL CATALOGUE · TECHNICAL REFERENCES",
+        title: "Diamond tools and technical equipment",
+        description: "Search published references by manufacturer, model and application. Add selected items to one SOURCE AO quotation request.",
+        href: "/en/supply/catalogues/technical-tools/",
+        qr: "/qr-catalogue-technical-tools.svg",
+        alt: "QR code opening the HMATIAS digital catalogue for diamond tools and technical equipment",
+        action: "Open technical catalogue"
+      },
+      {
+        id: "ppe",
+        eyebrow: "PDF · PPE AND WORKWEAR",
+        title: "ADY-FERRAZ catalogue",
+        description: "Partner document for personal protective equipment and professional workwear. Availability is confirmed on request.",
+        href: "/catalogos/ady-ferraz-catalogo-epi.pdf",
+        qr: "/qr-catalogue-ppe-ady-ferraz.svg",
+        alt: "QR code opening the ADY-FERRAZ PPE and workwear PDF catalogue",
+        action: "Open PDF catalogue"
+      }
+    ]
+  : [
+      {
+        id: "technical-tools",
+        eyebrow: "CATÁLOGO DIGITAL · REFERÊNCIAS TÉCNICAS",
+        title: "Ferramentas diamantadas e equipamento técnico",
+        description: "Pesquise referências publicadas por fabricante, modelo e aplicação. Adicione artigos seleccionados a um único pedido de cotação no SOURCE AO.",
+        href: "/supply/catalogos/ferramentas-tecnicas/",
+        qr: "/qr-catalogue-technical-tools.svg",
+        alt: "Código QR para abrir o catálogo digital HMATIAS de ferramentas diamantadas e equipamento técnico",
+        action: "Abrir catálogo técnico"
+      },
+      {
+        id: "ppe",
+        eyebrow: "PDF · EPI E FARDAMENTO",
+        title: "Catálogo ADY-FERRAZ",
+        description: "Documento do parceiro para consulta de equipamentos de protecção individual e fardamento profissional. A disponibilidade é confirmada no pedido.",
+        href: "/catalogos/ady-ferraz-catalogo-epi.pdf",
+        qr: "/qr-catalogue-ppe-ady-ferraz.svg",
+        alt: "Código QR para abrir o catálogo PDF ADY-FERRAZ de EPI e fardamento",
+        action: "Abrir catálogo PDF"
+      }
+    ];
+---
+<div class="supply-catalogue-qr-grid" aria-label={english ? "Direct catalogue QR codes" : "Códigos QR directos dos catálogos"}>
+  {items.map((item) => (
+    <article class="supply-catalogue-qr-card" data-catalogue-id={item.id}>
+      <a class="supply-catalogue-qr-code" href={item.href} target="_blank" rel="noopener noreferrer" aria-label={item.action + " — " + item.title}>
+        <img src={item.qr} width="168" height="168" alt={item.alt} loading="lazy" decoding="async" />
+        <span>{english ? "SCAN OR OPEN" : "DIGITALIZAR OU ABRIR"}</span>
+      </a>
+      <div class="supply-catalogue-qr-copy">
+        <p>{item.eyebrow}</p>
+        <h3>{item.title}</h3>
+        <span>{item.description}</span>
+        <a href={item.href} target="_blank" rel="noopener noreferrer">{item.action} ↗</a>
+      </div>
+    </article>
+  ))}
+</div>
+<style>
+.supply-catalogue-qr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;width:100%;margin-top:22px}
+.supply-catalogue-qr-card{display:grid;grid-template-columns:164px minmax(0,1fr);gap:20px;align-items:center;min-width:0;padding:18px;border:1px solid #dce6f0;background:#fff}
+.supply-catalogue-qr-code{display:grid;justify-items:center;gap:7px;width:164px;padding:8px;border:1px solid #dce6f0;background:#fff;text-decoration:none}
+.supply-catalogue-qr-code img{display:block;width:146px;height:146px;object-fit:contain;image-rendering:pixelated}
+.supply-catalogue-qr-code span{color:#806027;font:700 8px/1.5 var(--hm-mono);letter-spacing:.1em;text-align:center}
+.supply-catalogue-qr-copy{display:flex;min-width:0;flex-direction:column;align-items:flex-start}
+.supply-catalogue-qr-copy p{margin:0 0 9px;color:#806027;font:700 8px/1.5 var(--hm-mono);letter-spacing:.1em}
+.supply-catalogue-qr-copy h3{margin:0 0 8px;color:#102d4d;font-size:17px;line-height:1.3;letter-spacing:-.025em}
+.supply-catalogue-qr-copy>span{color:#5d6d7d;font-size:10px;line-height:1.7}
+.supply-catalogue-qr-copy>a{margin-top:15px;color:#0b568f;font-size:10px;font-weight:750;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:980px){.supply-catalogue-qr-grid{grid-template-columns:1fr}}
+@media(max-width:540px){.supply-catalogue-qr-card{grid-template-columns:112px minmax(0,1fr);gap:12px;padding:12px}.supply-catalogue-qr-code{width:112px;padding:5px}.supply-catalogue-qr-code img{width:100px;height:100px}.supply-catalogue-qr-copy h3{font-size:14px}.supply-catalogue-qr-copy>span{font-size:9px}}
+</style>

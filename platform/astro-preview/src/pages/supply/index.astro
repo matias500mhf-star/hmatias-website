@@ -3,84 +3,15 @@ import { Picture } from "astro:assets";
 import BaseLayout from "../../layouts/BaseLayout.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
+import SupplyCatalogueQrCards from "../../components/SupplyCatalogueQrCards.astro";
 import { company } from "../../data/site";
-import { referenceOf, specificationForPt } from "../../data/supply-specifications.mjs";
-import "../../styles/supply-enhancements.css";
-import publicCatalog from "../../../../../source-ao/data/public-catalog.json";
 import roofingSheets from "../../../../../images/catalogue/chapas-cobertura-fornecimento.webp";
-import diamondToolsPhoto from "../../../../../images/catalogue/ferramentas-diamantadas-referencias.webp";
-
-type SupplyProduct = {
-  id: string; name: string; name_pt?: string; category: string; subcategory: string;
-  specification: string; specification_pt?: string; aliases?: string[]; keywords?: string[];
-};
-type SupplyCategory = { id: string; name_pt: string; name_en: string };
-type PublicSupplyCatalog = { items: SupplyProduct[]; taxonomy: SupplyCategory[] };
-const catalogue = publicCatalog as PublicSupplyCatalog;
-const excludedFamilyIds = new Set([
-  "item-construction-general","item-pipes-profiles","item-electrical-materials","item-hvac",
-  "item-tools-equipment","item-pvc-polymer","item-industrial-supply","item-industrial-maintenance-consumables",
-  "item-diamond-tools","item-packaging-strapping","item-vci-corrosion-protection","item-industrial-protective-coatings",
-  "item-flange-piping-protection","item-hydrotest-corrosion-treatment","item-rust-preventive-storage",
-  "item-industrial-cleaner-flash-rust","item-ppe-workplace-safety","item-professional-workwear-uniforms",
-  "item-furniture-workspaces","item-partition-systems","item-floor-coverings","item-acoustic-solutions",
-  "item-metal-ceilings-technical-floors","item-decorative-surfaces","item-custom-kitchens-wardrobes",
-  "item-blinds-curtains","item-smart-home"
-]);
-const publicCatalogueItems = catalogue.items.filter((item) => !excludedFamilyIds.has(item.id));
-const categoryLabels: Record<string,string> = {
-  "diamond-tools": "Ferramentas diamantadas",
-  "tools-equipment": "Ferramentas e equipamento técnico"
-};
-const categories = catalogue.taxonomy.map((category) => ({
-  ...category,
-  name_pt: categoryLabels[category.id] || category.name_pt,
-  count: publicCatalogueItems.filter((item) => item.category === category.id).length
-})).filter((category) => category.count > 0);
-const featuredIds = [
-  "item-carbodiam-pantera-115",
-  "item-disc-family-carbodiam-pantera",
-  "item-disc-family-carbodiam-incisor",
-  "item-weka-ts40",
-  "item-weka-dk17",
-  "item-weka-sr38"
-];
-const productVisuals: Record<string,{imageUrl:string;imageAlt:string;imageFit:"contain"|"cover"}> = {
-  "item-carbodiam-pantera-115": {
-    imageUrl: diamondToolsPhoto.src,
-    imageAlt: "Ferramentas diamantadas apresentadas como referência visual de catálogo",
-    imageFit: "contain"
-  },
-  "item-disc-family-carbodiam-pantera": {
-    imageUrl: diamondToolsPhoto.src,
-    imageAlt: "Ferramentas diamantadas Carbodiam PANTERA — referência visual de catálogo",
-    imageFit: "contain"
-  },
-  "item-disc-family-carbodiam-incisor": {
-    imageUrl: diamondToolsPhoto.src,
-    imageAlt: "Ferramentas diamantadas Carbodiam INCISOR — referência visual de catálogo",
-    imageFit: "contain"
-  }
-};
-const featuredProducts = featuredIds.map((id) => publicCatalogueItems.find((item) => item.id === id)).filter((item): item is SupplyProduct => item !== undefined);
-const categoryNames = Object.fromEntries(categories.map((category) => [category.id,category.name_pt]));
-const searchIndex = publicCatalogueItems.map((item) => ({
-  id:item.id, name:item.name, name_pt:item.name_pt || item.name, category:item.category, subcategory:item.subcategory,
-  specification:specificationForPt(item), aliases:item.aliases || [], keywords:item.keywords || [],
-  ...(productVisuals[item.id] || {})
-}));
-const quoteUrl = (item:SupplyProduct) => {
-  const params = new URLSearchParams({from:"supply",item:item.id,category:item.category,request:item.name_pt || item.name,specification:specificationForPt(item)});
-  return "/source-ao/smart-rfq/?" + params.toString();
-};
-const familyQuoteUrl = (request:string) => {
-  const params = new URLSearchParams({from:"supply",category:"construction",request});
-  return "/source-ao/smart-rfq/?" + params.toString();
-};
+import "../../styles/supply-enhancements.css";
 ---
 <BaseLayout
   title="Aquisição e fornecimento técnico em Angola | HMATIAS"
-  description="Fornecimento sob consulta de materiais de construção, chapas e perfis, ferramentas diamantadas, equipamento técnico, bombagem, EPI e consumíveis. Pedidos estruturados através do SOURCE AO."
+  description="Fornecimento sob consulta de materiais de construção, ferramentas e equipamento técnico, sistemas de bombagem e EPI. Consulte os catálogos por QR e envie pedidos estruturados através do SOURCE AO."
+  lang="pt-AO"
 >
   <SiteHeader />
   <main class="supply-page" data-language="pt" data-rfq-path="/source-ao/smart-rfq/" data-whatsapp-base={company.whatsappUri}>
@@ -89,13 +20,13 @@ const familyQuoteUrl = (request:string) => {
         <nav class="supply-breadcrumb" aria-label="Navegação estrutural"><a href="/">Início</a><span>/</span><span>Supply</span></nav>
         <p class="supply-eyebrow">HMATIAS · AQUISIÇÃO E FORNECIMENTO</p>
         <h1 id="supply-main-heading">Materiais, ferramentas e equipamento técnico. <em>Fornecimento sob consulta.</em></h1>
-        <p class="supply-hero-lead">Consultamos fornecedores e preparamos propostas para construção, instalações e operações industriais. Trabalhamos por referência, especificação, quantidade, destino e prazo — para empresas, instituições e clientes particulares.</p>
+        <p class="supply-hero-lead">Apoiamos empresas, instituições e clientes particulares na identificação e aquisição de materiais, equipamentos e soluções técnicas. Consulte os catálogos disponíveis por QR ou envie directamente a sua necessidade.</p>
         <div class="supply-hero-actions">
           <a class="supply-button supply-button-primary" href="/source-ao/smart-rfq/?from=supply">Pedir cotação no SOURCE AO <span aria-hidden="true">↗</span></a>
-          <a class="supply-button supply-button-secondary" href="#catalogo">Pesquisar referências <span aria-hidden="true">↓</span></a>
-          <a class="supply-text-link" href={company.whatsappUri} data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="whatsapp">Pedir informações pelo WhatsApp ↗</a>
+          <a class="supply-button supply-button-secondary" href="#catalogo">Abrir catálogos por QR <span aria-hidden="true">↓</span></a>
+          <a class="supply-text-link" href={company.whatsappUri} data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="whatsapp">Contacto pelo WhatsApp ↗</a>
         </div>
-        <p class="supply-commercial-truth">A HMATIAS trabalha sob consulta e não anuncia stock próprio. Preço, disponibilidade, origem, transporte e prazo são confirmados com o fornecedor antes da proposta.</p>
+        <p class="supply-commercial-truth">Transparência comercial: a publicação de um catálogo não significa stock disponível. Referência, preço, origem, disponibilidade, transporte e prazo são confirmados antes de qualquer proposta.</p>
       </div>
       <figure class="supply-hero-image">
         <Picture src={roofingSheets} alt="Chapas metálicas perfiladas organizadas para fornecimento e aplicação em cobertura" widths={[480,720,960,1200]} sizes="(max-width:760px) 100vw, 38vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={90} loading="eager" decoding="async" />
@@ -105,78 +36,52 @@ const familyQuoteUrl = (request:string) => {
 
     <section class="supply-families" aria-labelledby="supply-families-heading">
       <div class="supply-section-heading">
-        <div><p class="supply-kicker">O QUE FORNECEMOS</p><h2 id="supply-families-heading">Famílias de fornecimento.</h2></div>
-        <p>Escolha uma família ou envie diretamente a sua lista de materiais.</p>
+        <div><p class="supply-kicker">ÁREAS DE FORNECIMENTO</p><h2 id="supply-families-heading">Uma entrada clara para cada necessidade.</h2></div>
+        <p>Sem listas extensas na página principal. Os catálogos técnicos abrem separadamente; necessidades fora do catálogo seguem por cotação.</p>
       </div>
       <div class="supply-family-grid">
-        <a class="supply-family-card" href={familyQuoteUrl("Materiais de construção e acabamentos")}><span>01 / CONSTRUÇÃO</span><h3>Materiais de construção e acabamentos</h3><p>Aço, cimento, argamassas, chapas e materiais definidos por norma, classe e dimensão.</p><b>Pedir cotação ↗</b></a>
-        <a class="supply-family-card" href={familyQuoteUrl("Tubos, perfis e chapas metálicas")}><span>02 / ESTRUTURAS</span><h3>Tubos, perfis e chapas metálicas</h3><p>Secção, diâmetro, espessura, comprimento, acabamento e quantidade.</p><b>Pedir cotação ↗</b></a>
-        <a class="supply-family-card" href="#catalogo" data-supply-search="Carbodiam" data-analytics-event="catalogue_open" data-analytics-catalogue="diamond_tools"><span>03 / CORTE E PERFURAÇÃO</span><h3>Ferramentas diamantadas</h3><p>Discos, coroas, desbaste e polimento. Referências por fabricante e aplicação.</p><b>Consultar referências ↗</b></a>
-        <a class="supply-family-card" href="#catalogo" data-supply-search="WEKA"><span>04 / EQUIPAMENTO</span><h3>Ferramentas e equipamento técnico</h3><p>Equipamentos de corte, carotagem e preparação de superfícies, mediante especificação.</p><b>Consultar referências ↗</b></a>
-        <a class="supply-family-card" href="/source-ao/smart-rfq/?from=supply&category=other&request=Sistema%20de%20bombagem%20Shakti%20Pumps"><span>05 / BOMBAGEM</span><h3>Sistemas solares e bombas Shakti Pumps</h3><p>Bombas submersíveis, conjuntos solares, motores e controladores. Dimensionamento sujeito a dados do local.</p><b>Solicitar avaliação ↗</b></a>
-        <a class="supply-family-card" href="/fornecimento-de-epi-e-fardamento/"><span>06 / PROTEÇÃO</span><h3>EPI e fardamento profissional</h3><p>Equipamentos de proteção e uniformes por classe, norma, tamanho e quantidade.</p><b>Ver requisitos de cotação ↗</b></a>
+        <a class="supply-family-card" href="/source-ao/smart-rfq/?from=supply&category=construction&request=Materiais%20de%20constru%C3%A7%C3%A3o%20e%20estruturas">
+          <span>01 / CONSTRUÇÃO</span><h3>Materiais e estruturas</h3>
+          <p>Aço, cimento, argamassas, chapas, tubos, perfis e materiais de acabamento.</p><b>Descrever necessidade ↗</b>
+        </a>
+        <a class="supply-family-card" href="/supply/catalogos/ferramentas-tecnicas/" target="_blank" rel="noopener noreferrer">
+          <span>02 / FERRAMENTAS</span><h3>Ferramentas diamantadas e equipamento técnico</h3>
+          <p>Catálogo pesquisável por fabricante, modelo, referência e aplicação.</p><b>Abrir catálogo técnico ↗</b>
+        </a>
+        <a class="supply-family-card" href="/source-ao/smart-rfq/?from=supply&category=other&request=Sistema%20de%20bombagem%20e%20equipamento%20de%20%C3%A1gua">
+          <span>03 / BOMBAGEM</span><h3>Sistemas de bombagem e água</h3>
+          <p>Bombas, conjuntos solares, motores e controladores. O dimensionamento depende dos dados do local.</p><b>Solicitar avaliação técnica ↗</b>
+        </a>
+        <a class="supply-family-card" href="/catalogos/ady-ferraz-catalogo-epi.pdf" target="_blank" rel="noopener noreferrer">
+          <span>04 / PROTECÇÃO</span><h3>EPI e fardamento profissional</h3>
+          <p>Consulte o documento ADY-FERRAZ. As referências e quantidades são confirmadas no pedido.</p><b>Abrir catálogo PDF ↗</b>
+        </a>
       </div>
     </section>
 
-    <section class="supply-catalogue" id="catalogo" aria-labelledby="supply-catalogue-heading">
-      <div class="supply-section-heading supply-catalogue-heading">
-        <div><p class="supply-kicker">CATÁLOGO DIGITAL</p><h2 id="supply-catalogue-heading">Referências técnicas pesquisáveis.</h2><p>O índice contém referências específicas de ferramentas diamantadas e equipamento técnico. Famílias sem modelo ou referência são tratadas por pedido, não apresentadas como produtos confirmados.</p></div>
-        <div class="supply-catalogue-count"><strong>{publicCatalogueItems.length}</strong><span>referências publicadas</span></div>
+    <section class="supply-qr-panel supply-qr-panel--catalogues" id="catalogo" aria-labelledby="supply-qr-heading">
+      <div class="supply-qr-copy">
+        <p class="supply-kicker">CATÁLOGOS DISPONÍVEIS</p>
+        <h2 id="supply-qr-heading">Cada catálogo tem o seu QR directo.</h2>
+        <p>Clique no código para abrir o catálogo numa nova aba ou digitalize-o com a câmara do telemóvel. Cada QR conduz directamente ao documento ou catálogo correspondente.</p>
       </div>
-      <form class="supply-search" id="supplySearchForm" role="search" data-analytics-form="supply_catalogue_search">
-        <label class="visually-hidden" for="supplySearchInput">Pesquisar por referência, fabricante ou aplicação</label>
-        <input id="supplySearchInput" type="search" autocomplete="off" placeholder="Pesquisar fabricante, modelo, referência ou aplicação" />
-        <button type="submit">Pesquisar</button>
-      </form>
-      <div class="supply-catalogue-layout">
-        <aside class="supply-filter-rail" aria-label="Filtrar catálogo">
-          <p>FILTRAR POR FAMÍLIA</p>
-          <button type="button" class="is-active" data-category-filter="all" aria-pressed="true">Todas as referências <span>{publicCatalogueItems.length}</span></button>
-          {categories.map((category) => <button type="button" data-category-filter={category.id} aria-pressed="false">{categoryNames[category.id]} <span>{category.count}</span></button>)}
-          <div class="supply-filter-note"><b>Não encontrou o artigo?</b><span>Envie a referência, ficha técnica, quantidade, destino e prazo no Smart RFQ.</span><a href="/source-ao/smart-rfq/?from=supply">Enviar pedido ↗</a></div>
-        </aside>
-        <div class="supply-products-area">
-          <p class="supply-results-toolbar" id="supplyResultsCount" role="status">{featuredProducts.length} referências em destaque</p>
-          <div class="supply-product-grid" id="supplyProductGrid">
-            {featuredProducts.map((item) => (
-              <article class={"supply-product-card " + (productVisuals[item.id] ? "supply-product-card--visual" : "supply-product-card--text")}>
-                {productVisuals[item.id] && <div class="supply-product-visual"><img src={productVisuals[item.id].imageUrl} alt={productVisuals[item.id].imageAlt} width="640" height="480" loading="lazy" decoding="async" /></div>}
-                <div class="supply-product-info">
-                  <p class="supply-product-category">{categoryNames[item.category] || item.category}</p>
-                  <h3>{item.name_pt || item.name}</h3>
-                  <p class="supply-product-spec">{specificationForPt(item)}</p>
-                  {referenceOf(item) && <span class="supply-product-reference">REF. {referenceOf(item)}</span>}
-                  <div class="supply-product-actions"><a class="supply-product-cta" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href={quoteUrl(item)}>Pedir cotação ↗</a><button class="supply-product-add" type="button" data-supply-add-item={item.id}>Adicionar à lista</button></div>
-                </div>
-              </article>
-            ))}
-          </div>
-          <button class="supply-load-more" id="supplyLoadMore" type="button" hidden>Mostrar mais referências</button>
-          <div class="supply-empty-results" id="supplyEmptyResults" hidden><b>Sem resultados para esta pesquisa.</b><span>Envie a descrição técnica pelo SOURCE AO e a equipa confirma a possibilidade de fornecimento.</span><a href="/source-ao/smart-rfq/">Abrir Smart RFQ ↗</a></div>
-        </div>
-      </div>
-      <div class="supply-quote-cart" id="supplyQuoteCart" hidden>
-        <div><p class="supply-kicker">LISTA DE COTAÇÃO</p><strong id="supplyQuoteCartCount" role="status" aria-live="polite">0 / 20 artigos selecionados</strong><ul id="supplyQuoteCartItems"></ul></div>
-        <div class="supply-quote-cart-actions"><a id="supplyQuotePrepare" class="supply-button supply-button-primary" href="/source-ao/smart-rfq/?from=supply">Continuar no SOURCE AO ↗</a><button id="supplyQuoteClear" type="button">Limpar lista</button><small>Até 20 referências por pedido. Quantidades e condições são completadas no Smart RFQ.</small></div>
-      </div>
-      <script type="application/json" id="supplyCatalogData" set:html={JSON.stringify(searchIndex)}></script>
-    </section>
-
-    <section class="supply-shakti" id="bombagem" aria-labelledby="supply-shakti-heading">
-      <div><p class="supply-kicker">BOMBAGEM · SHAKTI PUMPS</p><h2 id="supply-shakti-heading">Equipamento de bombagem para água.</h2><p>Recebemos pedidos de bombas submersíveis, conjuntos solares, motores e controladores. Para avaliar o modelo, indique profundidade, caudal pretendido, altura de elevação, fonte de energia, aplicação e localização.</p></div>
-      <a class="supply-button supply-button-primary" href="/source-ao/smart-rfq/?from=supply&category=other&request=Sistema%20de%20bombagem%20Shakti%20Pumps">Solicitar avaliação técnica ↗</a>
+      <SupplyCatalogueQrCards lang="pt-AO" />
+      <p class="catalogue-library-note">Só publicamos documentos recebidos e verificados. Neste momento, estão disponíveis o catálogo técnico digital e o PDF ADY-FERRAZ de EPI. Outros catálogos serão acrescentados quando estiverem validados.</p>
     </section>
 
     <section class="supply-source-panel" aria-labelledby="supply-source-heading">
-      <div><p class="supply-kicker">PEDIDOS DE COTAÇÃO · SOURCE AO</p><h2 id="supply-source-heading">Um pedido estruturado. Uma resposta comercial verificável.</h2><p>O SOURCE AO recebe listas de vários artigos, organiza referências, quantidades, unidades, especificações, destino e prazo, e encaminha o pedido para validação comercial pela HMATIAS.</p><div class="supply-source-actions"><a class="supply-button supply-button-light" href="/source-ao/smart-rfq/?from=supply">Abrir Smart RFQ ↗</a><a class="supply-text-link" href="/source-ao/">Conhecer o SOURCE AO</a><a class="supply-text-link" href="/source-ao/radar/">Consultar Radar de Oportunidades</a></div></div>
-      <ol><li><b>01</b><span>Registe os requisitos</span></li><li><b>02</b><span>A HMATIAS consulta e verifica opções</span></li><li><b>03</b><span>Recebe proposta com condições confirmadas</span></li></ol>
-    </section>
-
-    <section class="supply-qr-panel" aria-labelledby="supply-qr-heading">
-      <div class="supply-qr-copy"><p class="supply-kicker">CATÁLOGOS E DOCUMENTOS</p><h2 id="supply-qr-heading">Aceda aos catálogos pelo telemóvel.</h2><p>Digitalize o QR para abrir a biblioteca de catálogos e documentos técnicos disponíveis. A biblioteca reúne o catálogo digital de referências e os PDFs validados.</p><a class="supply-button supply-button-primary" href="/supply/catalogos/">Abrir biblioteca de catálogos ↗</a><a class="supply-text-link" data-analytics-event="catalogue_open" data-analytics-catalogue="ppe_workwear" href="/catalogos/ady-ferraz-catalogo-epi.pdf" target="_blank" rel="noopener noreferrer">Abrir catálogo PDF de EPI ↗</a></div>
-      <a class="supply-qr-image" href="/supply/catalogos/" aria-label="Abrir a biblioteca de catálogos HMATIAS — APONTE A CÂMARA DO TELEMÓVEL"><img src="/supply-catalogues-qr.svg" width="180" height="180" alt="Código QR para abrir a biblioteca de catálogos HMATIAS" loading="lazy" decoding="async" /><span>APONTE A CÂMARA DO TELEMÓVEL</span></a>
+      <div>
+        <p class="supply-kicker">PEDIDOS DE COTAÇÃO · SOURCE AO</p>
+        <h2 id="supply-source-heading">Da referência à aquisição acompanhada.</h2>
+        <p>O SOURCE AO recebe pedidos com vários artigos, especificações, quantidades, local e prazo. A HMATIAS consulta fornecedores, confirma condições, prepara uma proposta e, após adjudicação formal, emite e acompanha a Ordem de Compra.</p>
+        <div class="supply-source-actions">
+          <a class="supply-button supply-button-light" href="/source-ao/smart-rfq/?from=supply">Criar pedido de cotação ↗</a>
+          <a class="supply-text-link" href="/source-ao/">Conhecer o SOURCE AO</a>
+          <a class="supply-text-link" href="/source-ao/track/">Acompanhar RFQ ou PO</a>
+        </div>
+      </div>
+      <ol><li><b>01</b><span>Registe os requisitos</span></li><li><b>02</b><span>Validamos fornecedor e condições</span></li><li><b>03</b><span>Proposta, adjudicação e PO</span></li></ol>
     </section>
   </main>
   <SiteFooter />
-  <script>import "../../scripts/supply-catalogue";</script>
 </BaseLayout>

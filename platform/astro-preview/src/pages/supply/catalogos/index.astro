@@ -2,31 +2,19 @@
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import SiteHeader from "../../../components/SiteHeader.astro";
 import SiteFooter from "../../../components/SiteFooter.astro";
+import SupplyCatalogueQrCards from "../../../components/SupplyCatalogueQrCards.astro";
 import "../../../styles/supply-enhancements.css";
 ---
-<BaseLayout title="Biblioteca de catálogos e documentos | HMATIAS Supply" description="Aceda ao catálogo digital de referências técnicas HMATIAS e ao catálogo PDF validado de EPI e fardamento.">
+<BaseLayout title="Biblioteca de catálogos e documentos | HMATIAS Supply" description="Abra directamente por QR o catálogo técnico digital HMATIAS e o catálogo PDF validado de EPI ADY-FERRAZ." lang="pt-AO">
   <SiteHeader />
   <main class="catalogue-library">
     <section class="catalogue-library-hero">
       <p class="supply-kicker">HMATIAS · SUPPLY</p>
       <h1>Catálogos e documentos técnicos.</h1>
-      <p>Uma única página para consultar referências de produtos e abrir os documentos técnicos disponíveis. Os PDFs publicados são verificados antes de serem disponibilizados.</p>
+      <p>Cada documento tem o seu próprio QR e ligação directa. Clique para abrir numa nova aba ou digitalize o código com o telemóvel.</p>
     </section>
-    <div class="catalogue-resource-grid">
-      <article class="catalogue-resource">
-        <span>CATÁLOGO DIGITAL · 108 REFERÊNCIAS</span>
-        <h2>Ferramentas diamantadas e equipamento técnico</h2>
-        <p>Pesquise modelos Carbodiam e equipamentos técnicos por fabricante, referência, aplicação e especificação. Selecione artigos e envie uma lista de cotação pelo SOURCE AO.</p>
-        <a href="/supply/#catalogo">Abrir catálogo digital ↗</a>
-      </article>
-      <article class="catalogue-resource" id="epi">
-        <span>PDF · EPI E FARDAMENTO</span>
-        <h2>Catálogo ADY-FERRAZ</h2>
-        <p>Documento do parceiro para consulta de equipamentos de proteção individual e fardamento profissional. A referência e a disponibilidade são confirmadas no pedido.</p>
-        <a href="/catalogos/ady-ferraz-catalogo-epi.pdf" target="_blank" rel="noopener noreferrer">Abrir catálogo PDF ↗</a>
-      </article>
-    </div>
-    <p class="catalogue-library-note">Este é o inventário de documentos atualmente validado para publicação. Outros catálogos só serão adicionados depois de recebidos, verificados e associados à família de fornecimento correta.</p>
+    <SupplyCatalogueQrCards lang="pt-AO" />
+    <p class="catalogue-library-note">Inventário validado para publicação. O catálogo técnico digital reúne referências pesquisáveis; o documento ADY-FERRAZ é um PDF de parceiro. Não apresentamos catálogos ou stock que não tenham sido confirmados.</p>
     <div class="supply-source-actions"><a class="supply-button supply-button-primary" href="/source-ao/smart-rfq/?from=supply">Preparar pedido de cotação ↗</a><a class="supply-text-link" href="/supply/">Voltar a Supply</a></div>
   </main>
   <SiteFooter />

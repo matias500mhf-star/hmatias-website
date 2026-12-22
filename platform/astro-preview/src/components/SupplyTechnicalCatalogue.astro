@@ -1,0 +1,147 @@
+---
+import publicCatalog from "../../../../source-ao/data/public-catalog.json";
+import { referenceOf, specificationForPt } from "../data/supply-specifications.mjs";
+import diamondToolsPhoto from "../../../../images/catalogue/ferramentas-diamantadas-referencias.webp";
+import "../styles/supply-enhancements.css";
+
+interface Props {
+  lang?: "pt-AO" | "en";
+}
+const { lang = "pt-AO" } = Astro.props;
+const english = lang === "en";
+
+type SupplyProduct = {
+  id: string; name: string; name_pt?: string; category: string; subcategory: string;
+  specification: string; specification_pt?: string; aliases?: string[]; keywords?: string[];
+};
+type SupplyCategory = { id: string; name_pt: string; name_en: string };
+type PublicSupplyCatalog = { items: SupplyProduct[]; taxonomy: SupplyCategory[] };
+const catalogue = publicCatalog as PublicSupplyCatalog;
+const excludedFamilyIds = new Set([
+  "item-construction-general","item-pipes-profiles","item-electrical-materials","item-hvac",
+  "item-tools-equipment","item-pvc-polymer","item-industrial-supply","item-industrial-maintenance-consumables",
+  "item-diamond-tools","item-packaging-strapping","item-vci-corrosion-protection","item-industrial-protective-coatings",
+  "item-flange-piping-protection","item-hydrotest-corrosion-treatment","item-rust-preventive-storage",
+  "item-industrial-cleaner-flash-rust","item-ppe-workplace-safety","item-professional-workwear-uniforms",
+  "item-furniture-workspaces","item-partition-systems","item-floor-coverings","item-acoustic-solutions",
+  "item-metal-ceilings-technical-floors","item-decorative-surfaces","item-custom-kitchens-wardrobes",
+  "item-blinds-curtains","item-smart-home"
+]);
+const publicCatalogueItems = catalogue.items.filter((item) => !excludedFamilyIds.has(item.id));
+const categoryLabels: Record<string,string> = english
+  ? { "diamond-tools":"Diamond tools", "tools-equipment":"Technical tools and equipment" }
+  : { "diamond-tools":"Ferramentas diamantadas", "tools-equipment":"Ferramentas e equipamento técnico" };
+const categories = catalogue.taxonomy.map((category) => ({
+  ...category,
+  name_pt: categoryLabels[category.id] || category.name_pt,
+  name_en: categoryLabels[category.id] || category.name_en,
+  count: publicCatalogueItems.filter((item) => item.category === category.id).length
+})).filter((category) => category.count > 0);
+const featuredIds = [
+  "item-carbodiam-pantera-115",
+  "item-disc-family-carbodiam-pantera",
+  "item-disc-family-carbodiam-incisor",
+  "item-weka-ts40",
+  "item-weka-dk17",
+  "item-weka-sr38"
+];
+const productVisuals: Record<string,{imageUrl:string;imageAlt:string;imageFit:"contain"|"cover"}> = {
+  "item-carbodiam-pantera-115": {
+    imageUrl: diamondToolsPhoto.src,
+    imageAlt: english ? "Diamond tools — catalogue reference image" : "Ferramentas diamantadas — imagem de referência do catálogo",
+    imageFit: "contain"
+  },
+  "item-disc-family-carbodiam-pantera": {
+    imageUrl: diamondToolsPhoto.src,
+    imageAlt: "Carbodiam PANTERA — catalogue reference image",
+    imageFit: "contain"
+  },
+  "item-disc-family-carbodiam-incisor": {
+    imageUrl: diamondToolsPhoto.src,
+    imageAlt: "Carbodiam INCISOR — catalogue reference image",
+    imageFit: "contain"
+  }
+};
+const featuredProducts = featuredIds.map((id) => publicCatalogueItems.find((item) => item.id === id)).filter((item): item is SupplyProduct => item !== undefined);
+const categoryNames = Object.fromEntries(categories.map((category) => [category.id, english ? category.name_en : category.name_pt]));
+const searchIndex = publicCatalogueItems.map((item) => ({
+  id:item.id,
+  name:item.name,
+  name_pt:item.name_pt || item.name,
+  category:item.category,
+  subcategory:item.subcategory,
+  specification:english ? (item.specification || "") : specificationForPt(item),
+  aliases:item.aliases || [],
+  keywords:item.keywords || [],
+  ...(productVisuals[item.id] || {})
+}));
+---
+<main class="supply-page" data-language={english ? "en" : "pt"} data-rfq-path={english ? "/en/source-ao/smart-rfq/" : "/source-ao/smart-rfq/"}>
+  <section class="supply-catalogue" id={english ? "catalogue" : "catalogo"} aria-labelledby="supply-catalogue-heading">
+    <div class="supply-section-heading supply-catalogue-heading">
+      <div>
+        <p class="supply-kicker">{english ? "DIGITAL TECHNICAL CATALOGUE" : "CATÁLOGO TÉCNICO DIGITAL"}</p>
+        <h1 id="supply-catalogue-heading">{english ? "Diamond tools and technical equipment." : "Ferramentas diamantadas e equipamento técnico."}</h1>
+        <p>{english
+          ? "Search the published references by manufacturer, model, reference or application. Availability and final terms are confirmed for each request."
+          : "Pesquise referências publicadas por fabricante, modelo, referência ou aplicação. A disponibilidade e as condições finais são confirmadas em cada pedido."}</p>
+      </div>
+      <div class="supply-catalogue-count"><strong>{publicCatalogueItems.length}</strong><span>{english ? "published references" : "referências publicadas"}</span></div>
+    </div>
+    <form class="supply-search" id="supplySearchForm" role="search" data-analytics-form="supply_catalogue_search">
+      <label class="visually-hidden" for="supplySearchInput">{english ? "Search by reference, manufacturer or application" : "Pesquisar por referência, fabricante ou aplicação"}</label>
+      <input id="supplySearchInput" type="search" autocomplete="off" placeholder={english ? "Manufacturer, model, reference or application" : "Fabricante, modelo, referência ou aplicação"} />
+      <button type="submit">{english ? "Search" : "Pesquisar"}</button>
+    </form>
+    <div class="supply-catalogue-layout">
+      <aside class="supply-filter-rail" aria-label={english ? "Filter catalogue" : "Filtrar catálogo"}>
+        <p>{english ? "FILTER BY FAMILY" : "FILTRAR POR FAMÍLIA"}</p>
+        <button type="button" class="is-active" data-category-filter="all" aria-pressed="true">{english ? "All references" : "Todas as referências"} <span>{publicCatalogueItems.length}</span></button>
+        {categories.map((category) => <button type="button" data-category-filter={category.id} aria-pressed="false">{english ? category.name_en : category.name_pt} <span>{category.count}</span></button>)}
+        <div class="supply-filter-note">
+          <b>{english ? "Cannot find the item?" : "Não encontrou o artigo?"}</b>
+          <span>{english ? "Send the exact reference, specification, quantity, destination and timing through Smart RFQ." : "Envie a referência exacta, especificação, quantidade, destino e prazo através do Smart RFQ."}</span>
+          <a href={english ? "/en/source-ao/smart-rfq/?from=supply" : "/source-ao/smart-rfq/?from=supply"}>{english ? "Submit a request ↗" : "Enviar pedido ↗"}</a>
+        </div>
+      </aside>
+      <div class="supply-products-area">
+        <p class="supply-results-toolbar" id="supplyResultsCount" role="status">{english ? featuredProducts.length + " featured references" : featuredProducts.length + " referências em destaque"}</p>
+        <div class="supply-product-grid" id="supplyProductGrid">
+          {featuredProducts.map((item) => (
+            <article class={"supply-product-card " + (productVisuals[item.id] ? "supply-product-card--visual" : "supply-product-card--text")}>
+              {productVisuals[item.id] && <div class="supply-product-visual"><img src={productVisuals[item.id].imageUrl} alt={productVisuals[item.id].imageAlt} width="640" height="480" loading="lazy" decoding="async" /></div>}
+              <div class="supply-product-info">
+                <p class="supply-product-category">{categoryNames[item.category] || item.category}</p>
+                <h3>{english ? item.name : (item.name_pt || item.name)}</h3>
+                <p class="supply-product-spec">{english ? (item.specification || "") : specificationForPt(item)}</p>
+                {referenceOf(item) && <span class="supply-product-reference">REF. {referenceOf(item)}</span>}
+                <div class="supply-product-actions">
+                  <a class="supply-product-cta" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href={english ? "/en/source-ao/smart-rfq/?from=supply" : "/source-ao/smart-rfq/?from=supply"}>{english ? "Request a quote ↗" : "Pedir cotação ↗"}</a>
+                  <button class="supply-product-add" type="button" data-supply-add-item={item.id}>{english ? "Add to request list" : "Adicionar à lista"}</button>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+        <button class="supply-load-more" id="supplyLoadMore" type="button" hidden>{english ? "Show more references" : "Mostrar mais referências"}</button>
+        <div class="supply-empty-results" id="supplyEmptyResults" hidden>
+          <b>{english ? "No matching references." : "Sem referências correspondentes."}</b>
+          <span>{english ? "Send the technical details through SOURCE AO for review." : "Envie os dados técnicos através do SOURCE AO para análise."}</span>
+          <a href={english ? "/en/source-ao/smart-rfq/" : "/source-ao/smart-rfq/"}>{english ? "Open Smart RFQ ↗" : "Abrir Smart RFQ ↗"}</a>
+        </div>
+      </div>
+    </div>
+    <div class="supply-quote-cart" id="supplyQuoteCart" hidden>
+      <div><p class="supply-kicker">{english ? "QUOTATION LIST" : "LISTA DE COTAÇÃO"}</p><strong id="supplyQuoteCartCount" role="status" aria-live="polite">{english ? "0 / 20 items selected" : "0 / 20 artigos seleccionados"}</strong><ul id="supplyQuoteCartItems"></ul></div>
+      <div class="supply-quote-cart-actions">
+        <a id="supplyQuotePrepare" class="supply-button supply-button-primary" href={english ? "/en/source-ao/smart-rfq/?from=supply" : "/source-ao/smart-rfq/?from=supply"}>{english ? "Continue in SOURCE AO ↗" : "Continuar no SOURCE AO ↗"}</a>
+        <button id="supplyQuoteClear" type="button">{english ? "Clear list" : "Limpar lista"}</button>
+        <small>{english ? "Up to 20 items per request. Quantities and terms are completed in Smart RFQ." : "Até 20 artigos por pedido. Quantidades e condições são completadas no Smart RFQ."}</small>
+      </div>
+    </div>
+    <script type="application/json" id="supplyCatalogData" set:html={JSON.stringify(searchIndex)}></script>
+  </section>
+</main>
+<script>
+  import "../scripts/supply-catalogue";
+</script>

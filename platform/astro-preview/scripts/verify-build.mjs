@@ -353,24 +353,15 @@ assert.ok(existsSync(supplyPath), "Supply page must be generated");
 const supplyHtml = readFileSync(supplyPath, "utf8");
 assert.match(supplyHtml, /Materiais, ferramentas e equipamento técnico/, "Portuguese Supply heading must identify the offer");
 assert.match(supplyHtml, /Fornecimento sob consulta/, "Portuguese Supply must disclose its enquiry-led model");
-assert.match(supplyHtml, /supply-catalogues-qr\.svg/, "Portuguese Supply must display the catalogue QR");
-assert.match(supplyHtml, /href="\/supply\/catalogos\//, "Portuguese Supply QR must open its catalogue library");
-assert.match(supplyHtml, /href="\/source-ao\/smart-rfq\//, "Supply quotation requests must route to SOURCE AO");
-assert.match(supplyHtml, /supplySearchInput/, "Portuguese Supply must provide catalogue search");
-assert.match(supplyHtml, /supplyQuoteCart/, "Portuguese Supply must retain the multi-item quotation list");
-assert.match(supplyHtml, /data-supply-add-item=/, "Supply products must be addable to the quotation list");
-assert.doesNotMatch(supplyHtml, /hmatias-ferramentas-diamantadas-2026\.pdf|PREVIEW · PRODUTO DIGITAL|IMAGEM DE REFERÊNCIA · PERFIS E LOGÍSTICA DE FORNECIMENTO/i, "Supply must not publish broken PDFs or preview labels");
-const supplyIndexMatch = supplyHtml.match(/<script type="application\/json" id="supplyCatalogData">([\s\S]*?)<\/script>/);
-assert.ok(supplyIndexMatch, "Portuguese Supply catalogue index must be valid embedded JSON");
-const supplyIndex = JSON.parse(supplyIndexMatch[1]);
-assert.equal(supplyIndex.length, 108, "Portuguese Supply must publish 108 specific references");
-const excludedSupplyFamilyIds = ["item-construction-general","item-pipes-profiles","item-electrical-materials","item-hvac","item-tools-equipment","item-pvc-polymer","item-industrial-supply","item-industrial-maintenance-consumables","item-diamond-tools","item-packaging-strapping","item-vci-corrosion-protection","item-industrial-protective-coatings","item-flange-piping-protection","item-hydrotest-corrosion-treatment","item-rust-preventive-storage","item-industrial-cleaner-flash-rust","item-ppe-workplace-safety","item-professional-workwear-uniforms","item-furniture-workspaces","item-partition-systems","item-floor-coverings","item-acoustic-solutions","item-metal-ceilings-technical-floors","item-decorative-surfaces","item-custom-kitchens-wardrobes","item-blinds-curtains","item-smart-home"];
-assert.ok(supplyIndex.every((item) => !excludedSupplyFamilyIds.includes(item.id)), "Generic and broad family placeholders must not appear as products");
-assert.match(supplyHtml, /item-carbodiam-pantera-115/, "Supply must expose specific diamond-tool references");
-assert.match(supplyHtml, /item-weka-ts40/, "Supply must expose technical-equipment references");
-assert.equal((supplyHtml.match(/class="supply-product-spec"/g) || []).length, 6, "Portuguese Supply must render six featured product specifications");
-const supplyImgCount = (supplyHtml.match(/<img\b/g) || []).length;
-const supplyImgWithAltCount = (supplyHtml.match(/<img\b[^>]*\balt=/g) || []).length;
+assert.match(supplyHtml, /qr-catalogue-technical-tools\\.svg/, "Portuguese Supply must display the direct technical catalogue QR");
+assert.match(supplyHtml, /qr-catalogue-ppe-ady-ferraz\\.svg/, "Portuguese Supply must display the direct PPE catalogue QR");
+assert.match(supplyHtml, /href="\\/supply\\/catalogos\\/ferramentas-tecnicas\\/"/, "Portuguese Supply must link directly to the technical catalogue");
+assert.match(supplyHtml, /href="\\/catalogos\\/ady-ferraz-catalogo-epi\\.pdf"[^>]*target="_blank"/, "Portuguese Supply must open the PPE PDF in a new tab");
+assert.match(supplyHtml, /href="\\/source-ao\\/smart-rfq\\//, "Supply quotation requests must route to SOURCE AO");
+assert.doesNotMatch(supplyHtml, /supplySearchInput|supplyProductGrid|supplyCatalogData|supplyQuoteCart|108\\s+(?:referências|references)/i, "Supply homepage must not carry the detailed catalogue or long product list");
+assert.doesNotMatch(supplyHtml, /hmatias-ferramentas-diamantadas-2026\\.pdf|PREVIEW · PRODUTO DIGITAL|IMAGEM DE REFERÊNCIA · PERFIS E LOGÍSTICA DE FORNECIMENTO/i, "Supply must not publish broken PDFs or preview labels");
+const supplyImgCount = (supplyHtml.match(/<img\\b/g) || []).length;
+const supplyImgWithAltCount = (supplyHtml.match(/<img\\b[^>]*\\balt=/g) || []).length;
 assert.equal(supplyImgWithAltCount, supplyImgCount, "Every Supply image must have alt text");
 
 const englishSupplyPath = join(outDir, "en", "supply", "index.html");
@@ -378,35 +369,68 @@ assert.ok(existsSync(englishSupplyPath), "English Supply page must be generated"
 const englishSupplyHtml = readFileSync(englishSupplyPath, "utf8");
 assert.match(englishSupplyHtml, /Materials, tools and technical equipment/, "English Supply heading must identify the offer");
 assert.match(englishSupplyHtml, /Supply by enquiry/, "English Supply must disclose its enquiry-led model");
-assert.match(englishSupplyHtml, /supply-catalogues-qr\.svg/, "English Supply must display the catalogue QR");
-assert.match(englishSupplyHtml, /href="\/en\/supply\/catalogues\//, "English Supply QR must open its catalogue library");
-assert.match(englishSupplyHtml, /href="\/en\/source-ao\/smart-rfq\//, "English Supply must route quotation requests through SOURCE AO");
-assert.match(englishSupplyHtml, /supplySearchInput/, "English Supply must provide catalogue search");
-assert.match(englishSupplyHtml, /supplyQuoteCart/, "English Supply must retain the multi-item quotation list");
-const englishSupplyIndexMatch = englishSupplyHtml.match(/<script type="application\/json" id="supplyCatalogData">([\s\S]*?)<\/script>/);
-assert.ok(englishSupplyIndexMatch, "English Supply catalogue index must be valid embedded JSON");
-const englishSupplyIndex = JSON.parse(englishSupplyIndexMatch[1]);
-assert.equal(englishSupplyIndex.length, 108, "English Supply must publish 108 specific references");
-assert.ok(englishSupplyIndex.every((item) => !excludedSupplyFamilyIds.includes(item.id)), "English Supply must exclude generic family placeholders");
-assert.equal((englishSupplyHtml.match(/class="supply-product-spec"/g) || []).length, 6, "English Supply must render six featured product specifications");
-const englishSupplyImgCount = (englishSupplyHtml.match(/<img\b/g) || []).length;
-const englishSupplyImgWithAltCount = (englishSupplyHtml.match(/<img\b[^>]*\balt=/g) || []).length;
+assert.match(englishSupplyHtml, /qr-catalogue-technical-tools\\.svg/, "English Supply must display the direct technical catalogue QR");
+assert.match(englishSupplyHtml, /qr-catalogue-ppe-ady-ferraz\\.svg/, "English Supply must display the direct PPE catalogue QR");
+assert.match(englishSupplyHtml, /href="\\/en\\/supply\\/catalogues\\/technical-tools\\/"/, "English Supply must link directly to the technical catalogue");
+assert.match(englishSupplyHtml, /href="\\/catalogos\\/ady-ferraz-catalogo-epi\\.pdf"[^>]*target="_blank"/, "English Supply must open the PPE PDF in a new tab");
+assert.match(englishSupplyHtml, /href="\\/en\\/source-ao\\/smart-rfq\\//, "English Supply must route quotation requests through SOURCE AO");
+assert.doesNotMatch(englishSupplyHtml, /supplySearchInput|supplyProductGrid|supplyCatalogData|supplyQuoteCart|108\\s+(?:references|referências)/i, "English Supply homepage must not carry the detailed catalogue or long product list");
+const englishSupplyImgCount = (englishSupplyHtml.match(/<img\\b/g) || []).length;
+const englishSupplyImgWithAltCount = (englishSupplyHtml.match(/<img\\b[^>]*\\balt=/g) || []).length;
 assert.equal(englishSupplyImgWithAltCount, englishSupplyImgCount, "Every English Supply image must have alt text");
 
-for (const [route, heading, pdf] of [
-  ["supply/catalogos/index.html", "Catálogos e documentos técnicos", "/catalogos/ady-ferraz-catalogo-epi.pdf"],
-  ["en/supply/catalogues/index.html", "Technical catalogues and documents", "/catalogos/ady-ferraz-catalogo-epi.pdf"]
+for (const [route, heading, rfqPath] of [
+  ["supply/catalogos/ferramentas-tecnicas/index.html", "Ferramentas diamantadas e equipamento técnico.", "/source-ao/smart-rfq/"],
+  ["en/supply/catalogues/technical-tools/index.html", "Diamond tools and technical equipment.", "/en/source-ao/smart-rfq/"]
+]) {
+  const routePath = join(outDir, route);
+  assert.ok(existsSync(routePath), "Dedicated technical catalogue route must be generated: " + route);
+  const routeHtml = readFileSync(routePath, "utf8");
+  assert.ok(routeHtml.includes(heading), "Dedicated technical catalogue heading is missing: " + route);
+  assert.match(routeHtml, /supplySearchInput/, "Dedicated technical catalogue must include search: " + route);
+  assert.match(routeHtml, /supplyQuoteCart/, "Dedicated technical catalogue must retain multi-item RFQ selection: " + route);
+  assert.ok(routeHtml.includes(rfqPath), "Dedicated catalogue must route quotation requests through SOURCE AO: " + route);
+  const indexMatch = routeHtml.match(/<script type="application\\/json" id="supplyCatalogData">([\\s\\S]*?)<\\/script>/);
+  assert.ok(indexMatch, "Dedicated catalogue must embed its reviewed search index: " + route);
+  const index = JSON.parse(indexMatch[1]);
+  assert.equal(index.length, 108, "Dedicated catalogue must preserve all 108 reviewed technical references: " + route);
+}
+
+for (const [route, heading, technical, pdf, qrTechnical, qrPpe] of [
+  ["supply/catalogos/index.html", "Catálogos e documentos técnicos", "/supply/catalogos/ferramentas-tecnicas/", "/catalogos/ady-ferraz-catalogo-epi.pdf", "qr-catalogue-technical-tools.svg", "qr-catalogue-ppe-ady-ferraz.svg"],
+  ["en/supply/catalogues/index.html", "Technical catalogues and documents", "/en/supply/catalogues/technical-tools/", "/catalogos/ady-ferraz-catalogo-epi.pdf", "qr-catalogue-technical-tools.svg", "qr-catalogue-ppe-ady-ferraz.svg"]
 ]) {
   const routePath = join(outDir, route);
   assert.ok(existsSync(routePath), "Catalogue library route must be generated: " + route);
   const routeHtml = readFileSync(routePath, "utf8");
   assert.ok(routeHtml.includes(heading), "Catalogue library heading is missing: " + route);
+  assert.ok(routeHtml.includes(technical), "Catalogue library must link to the dedicated technical catalogue: " + route);
   assert.ok(routeHtml.includes(pdf), "Catalogue library must link to the validated EPI PDF: " + route);
+  assert.ok(routeHtml.includes(qrTechnical) && routeHtml.includes(qrPpe), "Each catalogue must have its own QR asset: " + route);
+  assert.match(routeHtml, /target="_blank"/, "Catalogue links must open in a new tab: " + route);
 }
-const supplyQrPath = join(outDir, "supply-catalogues-qr.svg");
-assert.ok(existsSync(supplyQrPath), "Supply catalogue QR SVG must be published");
-const supplyQrSvg = readFileSync(supplyQrPath, "utf8");
-assert.match(supplyQrSvg, /<svg\b[\s\S]*<path\b/, "Supply QR must be a vector SVG");
+for (const [filename, destination] of [
+  ["qr-catalogue-technical-tools.svg", "https://comercialhmatiasps.com/supply/catalogos/ferramentas-tecnicas/"],
+  ["qr-catalogue-ppe-ady-ferraz.svg", "https://comercialhmatiasps.com/catalogos/ady-ferraz-catalogo-epi.pdf"]
+]) {
+  const qrPath = join(outDir, filename);
+  assert.ok(existsSync(qrPath), "Direct catalogue QR SVG must be published: " + filename);
+  const qrSvg = readFileSync(qrPath, "utf8");
+  assert.match(qrSvg, /<svg\\b[\\s\\S]*<path\\b[\\s\\S]*<\\/svg>/, "Direct catalogue QR must be a vector SVG: " + filename);
+  assert.ok(qrSvg.includes(destination), "Direct catalogue QR metadata must identify its destination: " + filename);
+}
+const legacySupplyQrPath = join(outDir, "supply-catalogues-qr.svg");
+assert.ok(existsSync(legacySupplyQrPath), "Previous catalogue-library QR asset must remain available for compatibility");
+const legacySupplyQrSvg = readFileSync(legacySupplyQrPath, "utf8");
+assert.match(legacySupplyQrSvg, /<svg\\b[\\s\\S]*<path\\b/, "Legacy QR must remain a vector SVG");
+
+const sourceAoHome = readFileSync(join(outDir, "source-ao", "index.html"), "utf8");
+assert.match(sourceAoHome, /até 20 linhas/, "SOURCE AO must explain its multi-line RFQ capacity");
+assert.match(sourceAoHome, /Ordem de Compra só é emitida após proposta aceite e adjudicação formal/, "SOURCE AO must state the formal PO issuance gate");
+assert.match(sourceAoHome, /RFQ estruturada[\\s\\S]*Sourcing e verificação[\\s\\S]*Proposta e adjudicação[\\s\\S]*PO e entrega/, "SOURCE AO must expose the RFQ-to-PO procurement lifecycle");
+const sourceAoHub = readFileSync(join(outDir, "source-ao", "operations", "index.html"), "utf8");
+assert.match(sourceAoHub, /Sourcing Desk, PO e Cockpit Comercial/, "Internal SOURCE AO hub must identify its PO and commercial cockpit functions");
+assert.match(sourceAoHub, /3-Way Matching/, "Internal SOURCE AO hub must identify the PO compliance control");
 
 const contactPtPath = join(outDir, "contacto", "index.html");
 assert.ok(existsSync(contactPtPath), "Portuguese commercial contact page must be generated");
@@ -797,7 +821,7 @@ assert.match(compiledCss, /HMATIAS IBM Plex Mono/, "Local IBM Plex Mono utility 
 assert.ok(existsSync(join(outDir, "fonts", "manrope-latin-variable.woff2")), "Manrope font asset must be copied to the public fonts directory");
 assert.ok(existsSync(join(outDir, "fonts", "ibm-plex-mono-latin-600.woff2")), "IBM Plex Mono font asset must be copied to the public fonts directory");
 
-for (const route of ["construcao", "facilities", "coberturas-industriais", "limpeza-pos-obra", "fornecimento-de-epi-e-fardamento", "remodelacao-de-escritorios", "supply", "business-services", "catalogo-obras", "empresa", "credibilidade", "blog", "blog/como-preparar-um-pedido-de-cotacao", "acessibilidade", "privacidade", "termos", "source-ao/smart-rfq", "source-ao/radar", "source-ao/parceiros", "source-ao/track", "source-ao/operations"]) {
+for (const route of ["construcao", "facilities", "coberturas-industriais", "limpeza-pos-obra", "fornecimento-de-epi-e-fardamento", "remodelacao-de-escritorios", "supply", "business-services", "catalogo-obras", "empresa", "credibilidade", "blog", "blog/como-preparar-um-pedido-de-cotacao", "acessibilidade", "privacidade", "termos", "source-ao/smart-rfq", "source-ao/radar", "source-ao/parceiros", "source-ao/track", "source-ao/operations", "supply/catalogos", "supply/catalogos/ferramentas-tecnicas", "en/supply/catalogues", "en/supply/catalogues/technical-tools"]) {
   const content = readFileSync(join(outDir, route, "index.html"), "utf8");
   const visibleText = content
     .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
