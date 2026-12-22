@@ -128,10 +128,11 @@ Antes de qualquer alteração de indexação ou redirect, obter leitura atual do
 
 No PR #327, as rotas autónomas de **Coberturas Industriais** e **EPI e Fardamento** foram consolidadas nas áreas principais, em português e inglês:
 
-- `/coberturas-industriais/` e `/en/industrial-roofing/` encaminham no preview para a secção de coberturas da página Construção.
-- `/fornecimento-de-epi-e-fardamento/` e `/en/ppe-workwear/` encaminham no preview para a família EPI e fardamento da página Supply.
-- As antigas extensões `.html` correspondentes ficam mapeadas para as mesmas secções.
+- `/coberturas-industriais/` e `/en/industrial-roofing/` são produzidos como encaminhamentos para a secção de coberturas da página Construção.
+- `/fornecimento-de-epi-e-fardamento/` e `/en/ppe-workwear/` são produzidos como encaminhamentos para a família EPI e fardamento da página Supply.
+- As antigas extensões `.html` correspondentes também são convertidas em páginas mínimas de encaminhamento pelo processo de montagem do artefacto; os ficheiros HTML históricos já não são publicados como conteúdo autónomo.
+- Os encaminhamentos incluem meta refresh imediato, `noindex, follow`, canonical para a página principal e ligação de contingência para o visitante.
 - O conteúdo técnico de coberturas, o CTA de avaliação e a família de EPI com ligação ao catálogo ADY-FERRAZ e cotação SOURCE AO passam a residir nas páginas principais.
 - As páginas de Limpeza Pós-Obra e Remodelação de Escritórios mantêm-se como páginas especializadas, pois cobrem serviços operacionais distintos e têm conteúdo e pedidos próprios.
 
-Estes encaminhamentos são apenas do **preview**. Não alteram o domínio oficial, DNS, indexação nem as URLs publicadas. Antes de qualquer 301 no domínio oficial continuam obrigatórias a consulta actual do Search Console, a revisão de backlinks, o teste dos destinos e a aprovação da migração.
+Estas alterações estão apenas no código do PR #327 e ainda não foram publicadas no domínio oficial. O fluxo de release preparado transforma os URLs consolidados em páginas mínimas de encaminhamento quando a release aprovada for executada; não houve alteração de DNS nem publicação no domínio. Antes de integrar e publicar, continuam obrigatórias a consulta actual do Search Console, a revisão de backlinks, o teste dos destinos e a aprovação da migração. A compatibilidade dos restantes URLs históricos mantém-se segundo o inventário.
