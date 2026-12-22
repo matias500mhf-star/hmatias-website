@@ -103,7 +103,7 @@ Fonte: exportação do Google Search Console recebida em 15/11/2026, filtro **Pe
 | `/estaleiro-integrado.html` | 0 | 3 | `/estaleiro/` | Não migrar sem preservar ressalvas de projeto em desenvolvimento e plantas |
 | `/privacidade.html` | 0 | 1 | `/privacidade/` | Rever conteúdo legal PT |
 | `/limpeza-pos-obra.html` | 0 | 1 | `/limpeza-pos-obra/` | Preservar escopo e condições específicos |
-| `/coberturas-industriais.html` | 0 | 1 | `/coberturas-industriais/` | Preservar conteúdo técnico específico |
+| `/coberturas-industriais.html` | 0 | 1 | `/construcao/#coberturas-industriais` | Preview: conteúdo técnico integrado em Construção; redirect oficial ainda sujeito a GSC, backlinks e aprovação |
 | `/remodelacao-de-escritorios.html` | 0 | 1 | `/remodelacao-de-escritorios/` | Preservar conteúdo e intenção específicos |
 
 **Importante:** “Destino candidato” é correspondência de trabalho entre URL antiga e rota existente no preview; não é autorização nem instrução para aplicar redirect. A exportação GSC não contém backlinks, estado atual de indexação por URL, nem prova de equivalência funcional.
