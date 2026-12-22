@@ -14,6 +14,10 @@ import {
   normalizeUngmNoticePage,
   normalizeWorldBankNotice,
   normalizeOcdsRelease,
+  parseSncpAngolaDate,
+  buildSncpAngolaRequestBody,
+  normalizeSncpAngolaNotice,
+  scanOpportunitySources,
   buildSourceFetchUrl
 } from '../src/opportunity-pipeline.js';
 
@@ -169,4 +173,111 @@ test('UNGM link discovery accepts only notice detail URLs',()=>{
   const links=extractUngmNoticeLinks(html,'https://www.ungm.org/');
   assert.equal(links.length,1);
   assert.match(links[0].url,/312134/);
+});
+
+
+const sncpSource={
+  id:'sncp-angola-public-notices',
+  name:'SNCP — Portal de Compras Públicas de Angola',
+  source_url:'https://compraspublicas.minfin.gov.ao/ComprasPublicas/servicos/anunciopublico/listar',
+  source_kind:'json_feed',country_code:'AO',currency_code:'AOA',adapter:'sncp_angola',
+  scan_interval_minutes:15,last_checked_at:null
+};
+
+test('SNCP Angola parses its local date/time as Africa/Luanda and keeps a date-only deadline open to end of day',()=>{
+  assert.equal(parseSncpAngolaDate('22/12/2026 14:00:00'),'2026-12-22T13:00:00.000Z');
+  assert.equal(parseSncpAngolaDate('23/12/2026',{endOfDay:true}),'2026-12-23T22:59:59.000Z');
+});
+
+test('SNCP Angola request follows the public read-only listing contract and is bounded',()=>{
+  const body=buildSncpAngolaRequestBody({page:2,pageSize:500});
+  assert.equal(body.paginaAtual,2);
+  assert.equal(body.itensPorPagina,100);
+  assert.equal(body.nuReferencia,null);
+  assert.equal(body.situacao,null);
+  assert.equal(body.ivOrder,null);
+});
+
+test('official SNCP notice maps to a candidate with an original public document link and no contact details',()=>{
+  const row={
+    numeroPcp:'202628513',codigo:'27065',cdAnuncioSncp:28513,flOrigem:'M',
+    epc:'AGÊNCIA PÚBLICA DE TESTE',tipoProcedimento:'Contratação Simplificada',
+    tipoContrato:'Aquisição de Consumíveis',descricao:'Aquisição de materiais e consumíveis para manutenção de instalações',
+    referenciaDoc:'Procedimento de aquisição pública',publicacao:'22/12/2026',
+    dtContadorFim:'21/02/2027 23:59:59',situacaoPcp:'Publicado',
+    provinciaExecucao:'LUANDA',dsCriterioAdjudicacao:'Preço mais baixo',
+    email:'private-contact@example.invalid',telefone:'+244 900 000 000'
+  };
+  const candidate=normalizeSncpAngolaNotice(row,sncpSource,Date.parse('2026-12-22T12:00:00Z'));
+  assert.ok(candidate);
+  assert.equal(candidate.country_code,'AO');
+  assert.equal(candidate.currency_code,'AOA');
+  assert.equal(candidate.reference,'202628513');
+  assert.equal(candidate.issuer,'AGÊNCIA PÚBLICA DE TESTE');
+  assert.match(candidate.deadline,/2027-02-21T22:59:59\.000Z/);
+  assert.match(candidate.source_url,/AnuncioPdfServlet\?cdAnuncioSncp=28513/);
+  assert.match(candidate.scope_summary,/Contratação Simplificada/);
+  assert.match(candidate.scope_summary,/LUANDA/);
+  assert.doesNotMatch(candidate.scope_summary,/private-contact|900 000 000/);
+  assert.doesNotMatch(candidate.evidence_excerpt,/private-contact|900 000 000/);
+});
+
+test('official SNCP electronic-procedure notices link to the matching public procedure mirror',()=>{
+  const candidate=normalizeSncpAngolaNotice({
+    numeroPcp:'PDE/TESTE/2026',codigo:'1369',flOrigem:'E',epc:'Administração Municipal de Teste',
+    descricao:'Aquisição de equipamento técnico',tipoProcedimento:'Dinâmico Electrónico',
+    tipoContrato:'Aquisição de Bens Móveis',publicacao:'22/12/2026',
+    dtContadorFim:'23/12/2026 14:00:00',situacaoPcp:'Publicado',provinciaExecucao:'CABINDA'
+  },sncpSource,Date.parse('2026-12-22T12:00:00Z'));
+  assert.ok(candidate);
+  assert.match(candidate.source_url,/EspelhoProcedimentoEletronicoServlet\?inCdConcursoPublico=1369/);
+  assert.equal(candidate.deadline,'2026-12-23T13:00:00.000Z');
+});
+
+test('SNCP expired or cancelled notices are not admitted to the live opportunity queue',()=>{
+  const expired={numeroPcp:'OLD/2026',codigo:'1',flOrigem:'E',descricao:'Aquisição de material',publicacao:'01/11/2026',dtContadorFim:'02/11/2026 12:00:00',situacaoPcp:'Publicado'};
+  const cancelled={...expired,numeroPcp:'CANCEL/2026',dtContadorFim:'23/12/2026 12:00:00',situacaoPcp:'Cancelado'};
+  const clock=Date.parse('2026-12-22T12:00:00Z');
+  assert.equal(normalizeSncpAngolaNotice(expired,sncpSource,clock),null);
+  assert.equal(normalizeSncpAngolaNotice(cancelled,sncpSource,clock),null);
+});
+
+test('SNCP scanner performs a read-only public POST, maps live records and persists only current notices',async t=>{
+  const previousFetch=globalThis.fetch;
+  t.after(()=>{globalThis.fetch=previousFetch});
+  let requestBody=null,requestUrl=null,requestMethod=null;
+  globalThis.fetch=async(url,init)=>{
+    requestUrl=String(url);requestMethod=init?.method;requestBody=JSON.parse(init?.body||'{}');
+    return new Response(JSON.stringify({
+      codigoRetorno:200,
+      objetoRetorno:{data:{totalRegistros:1,lista:[{
+        numeroPcp:'2027/TESTE/001',codigo:'27065',cdAnuncioSncp:28513,flOrigem:'M',
+        epc:'Entidade Pública de Teste',tipoProcedimento:'Contratação Simplificada',
+        tipoContrato:'Aquisição de Consumíveis',descricao:'Aquisição de materiais técnicos para manutenção',
+        publicacao:'22/12/2026',dtContadorFim:'21/02/2027 23:59:59',
+        situacaoPcp:'Publicado',provinciaExecucao:'LUANDA'
+      }]}}
+    }),{status:200,headers:{'content-type':'application/json'}});
+  };
+  const statements=[];
+  const env={SOURCE_AO_DB:{
+    prepare(sql){
+      const call={sql,values:[]};
+      return {
+        bind(...values){call.values=values;return this;},
+        async all(){return sql.includes('SELECT * FROM opportunity_sources')?{results:[sncpSource]}:{results:[]};},
+        async first(){return null;},
+        async run(){statements.push(call);return {success:true};}
+      };
+    }
+  }};
+  const result=await scanOpportunitySources(env,{limitSources:1});
+  assert.equal(requestUrl,sncpSource.source_url);
+  assert.equal(requestMethod,'POST');
+  assert.equal(requestBody.itensPorPagina,50);
+  assert.equal(result.sources_processed,1);
+  assert.equal(result.results[0].status,'completed');
+  assert.equal(result.results[0].candidates_seen,1);
+  assert.ok(statements.some(x=>x.sql.includes('INSERT INTO opportunity_candidates')));
+  assert.ok(statements.some(x=>x.sql.includes('UPDATE opportunity_sources SET last_checked_at')));
 });
