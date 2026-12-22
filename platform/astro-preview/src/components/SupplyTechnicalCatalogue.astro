@@ -110,7 +110,7 @@ const searchIndex = publicCatalogueItems.map((item) => ({
         {categories.map((category) => <button type="button" data-category-filter={category.id} aria-pressed="false">{english ? category.name_en : category.name_pt} <span>{category.count}</span></button>)}
         <div class="supply-filter-note">
           <b>{english ? "Cannot find the item?" : "Não encontrou o artigo?"}</b>
-          <span>{english ? "Send the exact reference, specification, quantity, destination and timing through Smart RFQ." : "Envie a referência exacta, especificação, quantidade, destino e prazo através do Smart RFQ."}</span>
+          <span>{english ? "Send the exact reference, specification, quantity, destination and timing through Smart RFQ." : "Envie a referência exata, especificação, quantidade, destino e prazo através do Smart RFQ."}</span>
           <a href={english ? "/en/source-ao/smart-rfq/?from=supply" : "/source-ao/smart-rfq/?from=supply"}>{english ? "Submit a request ↗" : "Enviar pedido ↗"}</a>
         </div>
       </aside>
@@ -142,7 +142,7 @@ const searchIndex = publicCatalogueItems.map((item) => ({
       </div>
     </div>
     <div class="supply-quote-cart" id="supplyQuoteCart" hidden>
-      <div><p class="supply-kicker">{english ? "QUOTATION LIST" : "LISTA DE COTAÇÃO"}</p><strong id="supplyQuoteCartCount" role="status" aria-live="polite">{english ? "0 / 20 items selected" : "0 / 20 artigos seleccionados"}</strong><ul id="supplyQuoteCartItems"></ul></div>
+      <div><p class="supply-kicker">{english ? "QUOTATION LIST" : "LISTA DE COTAÇÃO"}</p><strong id="supplyQuoteCartCount" role="status" aria-live="polite">{english ? "0 / 20 items selected" : "0 / 20 artigos selecionados"}</strong><ul id="supplyQuoteCartItems"></ul></div>
       <div class="supply-quote-cart-actions">
         <a id="supplyQuotePrepare" class="supply-button supply-button-primary" href={english ? "/en/source-ao/smart-rfq/?from=supply" : "/source-ao/smart-rfq/?from=supply"}>{english ? "Continue in SOURCE AO ↗" : "Continuar no SOURCE AO ↗"}</a>
         <button id="supplyQuoteClear" type="button">{english ? "Clear list" : "Limpar lista"}</button>
