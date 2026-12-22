@@ -13,21 +13,6 @@ const items = english
         title: "Diamond tools and technical equipment",
         description: "108 searchable references. Select items for one quotation request in SOURCE AO.",
         href: "/en/supply/catalogues/technical-tools/",
-        ---
-interface Props {
-  lang?: "pt-AO" | "en";
-}
-const { lang = "pt-AO" } = Astro.props;
-const english = lang === "en";
-const items = english
-  ? [
-      {
-        id: "technical-tools",
-        analyticsCatalogue: "diamond_tools",
-        eyebrow: "HMATIAS · DIGITAL CATALOGUE",
-        title: "Diamond tools and technical equipment",
-        description: "108 searchable references. Select items for one quotation request in SOURCE AO.",
-        href: "/en/supply/catalogues/technical-tools/",
         qr: "/qr-catalogue-technical-tools-en.svg",
         alt: "QR code opening the HMATIAS digital catalogue for diamond tools and technical equipment",
         action: "Open technical catalogue"
