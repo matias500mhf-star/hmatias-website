@@ -420,7 +420,7 @@
       "treatment": "preview_route_consolidated",
       "in_legacy_sitemap": false,
       "preserve_until_approved": true,
-      "notes": "Rota autónoma removida no preview; redirecciona para a secção de coberturas industriais em Construção."
+      "notes": "Rota autónoma removida; o artefacto de release encaminha para a secção de coberturas industriais em Construção."
     },
     {
       "source_url": "/fornecimento-de-epi-e-fardamento/",
@@ -428,7 +428,7 @@
       "treatment": "preview_route_consolidated",
       "in_legacy_sitemap": false,
       "preserve_until_approved": true,
-      "notes": "Rota autónoma removida no preview; redirecciona para a família EPI e fardamento em Supply."
+      "notes": "Rota autónoma removida; o artefacto de release encaminha para a família EPI e fardamento em Supply."
     },
     {
       "source_url": "/en/industrial-roofing/",
@@ -436,7 +436,7 @@
       "treatment": "preview_route_consolidated",
       "in_legacy_sitemap": false,
       "preserve_until_approved": true,
-      "notes": "Standalone English route removed in preview; redirects to the industrial-roofing section under Construction."
+      "notes": "Standalone route removed; the release artifact redirects to the industrial-roofing section under Construction."
     },
     {
       "source_url": "/en/ppe-workwear/",
@@ -444,7 +444,7 @@
       "treatment": "preview_route_consolidated",
       "in_legacy_sitemap": false,
       "preserve_until_approved": true,
-      "notes": "Standalone English route removed in preview; redirects to the PPE and workwear family under Supply."
+      "notes": "Standalone route removed; the release artifact redirects to the PPE and workwear family under Supply."
     }
   ],
   "launch_gates": [
