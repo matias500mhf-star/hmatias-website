@@ -98,7 +98,7 @@ const items = english
       }
     ];
 ---
-<div class="supply-catalogue-qr-grid" aria-label={english ? "Direct catalogue QR codes" : "Códigos QR directos dos catálogos"}>
+<div class="supply-catalogue-qr-grid" aria-label={english ? "Direct catalogue QR codes" : "Códigos QR diretos dos catálogos"}>
   {items.map((item) => (
     <article class="supply-catalogue-qr-card" data-catalogue-id={item.id}>
       <a class="supply-catalogue-qr-code" href={item.href} target="_blank" rel="noopener noreferrer" data-analytics-event="catalogue_open" data-analytics-catalogue={item.analyticsCatalogue} aria-label={item.action + " — " + item.title}>
