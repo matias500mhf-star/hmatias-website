@@ -7,7 +7,7 @@ import ProjectGallery from "../../components/ProjectGallery.astro";
 import PartnerSection from "../../components/PartnerSection.astro";
 import ContactSection from "../../components/ContactSection.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
-import heroPhoto from "../../../../../projeto-2.jpg";
+import heroPhoto from "../../../../../images/catalogue/instalacoes-embutidas-construcao.webp";
 ---
 
 <BaseLayout
@@ -36,14 +36,14 @@ import heroPhoto from "../../../../../projeto-2.jpg";
       <div class="hero-image-wrap">
         <Picture
           src={heroPhoto}
-          alt="Industrial building with a metal roof frame under assembly above masonry support"
+          alt="Building interior under construction with masonry, pipework and embedded service boxes"
           widths={[480, 720, 960, 1280, 1600]}
           sizes="(max-width: 900px) 100vw, 50vw"
           formats={["avif", "webp"]} fallbackFormat="jpg"
           quality={92}
           loading="eager"
           fetchpriority="high" decoding="async" />
-        <div class="image-index"><span>01</span><span>METAL STRUCTURE · ASSEMBLY ABOVE MASONRY</span></div>
+        <div class="image-index"><span>01</span><span>TECHNICAL INSTALLATIONS · PIPEWORK AND EMBEDDED SERVICE BOXES</span></div>
       </div>
       <div class="hero-side-note">CIVIL CONSTRUCTION · TECHNICAL INSTALLATIONS</div>
     </section>
