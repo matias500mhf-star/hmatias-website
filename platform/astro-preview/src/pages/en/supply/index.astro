@@ -9,8 +9,8 @@ import roofingSheets from "../../../../../../images/catalogue/chapas-cobertura-f
 import "../../../styles/supply-enhancements.css";
 ---
 <BaseLayout
-  title="Technical supply and procurement in Angola | HMATIAS"
-  description="Enquiry-led supply of construction materials, technical tools and equipment, pumping systems, PPE and workwear. Open verified catalogues by QR and submit structured requests through SOURCE AO."
+  title="HMATIAS Supply | Technical catalogues and procurement in Angola"
+  description="Open technical catalogues by QR, including Shakti Pumps, SYNVOR Industrial, diamond tools and PPE. Request quotations and tracked supply through SOURCE AO."
   lang="en"
 >
   <SiteHeader />
@@ -18,69 +18,53 @@ import "../../../styles/supply-enhancements.css";
     <section class="supply-hero" aria-labelledby="supply-main-heading">
       <div class="supply-hero-copy">
         <nav class="supply-breadcrumb" aria-label="Breadcrumb"><a href="/en/">Home</a><span>/</span><span>Supply</span></nav>
-        <p class="supply-eyebrow">HMATIAS · SUPPLY & PROCUREMENT</p>
-        <h1 id="supply-main-heading">Materials, tools and technical equipment. <em>Supply by enquiry.</em></h1>
-        <p class="supply-hero-lead">We support businesses, institutions and private clients with the identification and sourcing of materials, equipment and technical solutions. Open the available catalogues by QR or submit your requirement directly.</p>
+        <p class="supply-eyebrow">HMATIAS · PROCUREMENT & SUPPLY</p>
+        <h1 id="supply-main-heading">Technical catalogues. <em>Supply by enquiry.</em></h1>
+        <p class="supply-hero-lead">Access manufacturer catalogues and HMATIAS technical references directly. Scan a QR code with your phone camera or click the code itself to open its catalogue in a new tab.</p>
         <div class="supply-hero-actions">
           <a class="supply-button supply-button-primary" href="/en/source-ao/smart-rfq/?from=supply" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq">Request a SOURCE AO quotation <span aria-hidden="true">↗</span></a>
-          <a class="supply-button supply-button-secondary" href="#catalogue-access">Open catalogues by QR <span aria-hidden="true">↓</span></a>
-          <a class="supply-text-link" href={company.whatsappUri} data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="whatsapp">Contact via WhatsApp ↗</a>
+          <a class="supply-button supply-button-secondary" href="#catalogue-access">View catalogues by QR <span aria-hidden="true">↓</span></a>
+          <a class="supply-text-link" href={company.whatsappUri} data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="whatsapp">Contact HMATIAS ↗</a>
         </div>
-        <p class="supply-commercial-truth">Commercial transparency: a published catalogue does not mean stock is available. Exact reference, price, origin, availability, transport and lead time are checked before any proposal.</p>
+        <p class="supply-commercial-truth">Commercial transparency: opening a catalogue does not confirm stock, price or lead time. HMATIAS checks the exact reference, supplier availability, origin, transport and terms before submitting a proposal.</p>
       </div>
       <figure class="supply-hero-image">
         <Picture src={roofingSheets} alt="Profiled metal sheets prepared for roofing supply and installation" widths={[480,720,960,1200]} sizes="(max-width:760px) 100vw, 38vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={90} loading="eager" decoding="async" />
-        <figcaption>PROFILED METAL SHEETS · MATERIAL REFERENCE</figcaption>
+        <figcaption>MATERIALS AND EQUIPMENT · SUPPLY BY ENQUIRY</figcaption>
       </figure>
-    </section>
-
-    <section class="supply-families" aria-labelledby="supply-families-heading">
-      <div class="supply-section-heading">
-        <div><p class="supply-kicker">SUPPLY AREAS</p><h2 id="supply-families-heading">A clear entry point for each requirement.</h2></div>
-        <p>No long product lists on the main page. Technical catalogues open separately; unlisted requirements are handled through a quotation request.</p>
-      </div>
-      <div class="supply-family-grid">
-        <a class="supply-family-card" href="/en/source-ao/smart-rfq/?from=supply&category=construction&request=Construction%20materials%20and%20structures">
-          <span>01 / CONSTRUCTION</span><h3>Materials and structures</h3>
-          <p>Steel, cement, mortars, sheets, pipes, profiles and finishing materials.</p><b>Describe your requirement ↗</b>
-        </a>
-        <a class="supply-family-card" href="/en/supply/catalogues/technical-tools/" target="_blank" rel="noopener noreferrer">
-          <span>02 / TECHNICAL TOOLS</span><h3>Diamond tools and technical equipment</h3>
-          <p>Searchable catalogue by manufacturer, model, reference and application.</p><b>Open technical catalogue ↗</b>
-        </a>
-        <a class="supply-family-card" href="/en/source-ao/smart-rfq/?from=supply&category=other&request=Pumping%20system%20and%20water%20equipment">
-          <span>03 / PUMPING</span><h3>Pumping and water systems</h3>
-          <p>Pumps, solar sets, motors and controllers. Sizing depends on site data.</p><b>Request a technical review ↗</b>
-        </a>
-        <a class="supply-family-card" href="/catalogos/ady-ferraz-catalogo-epi.pdf" target="_blank" rel="noopener noreferrer">
-          <span>04 / PROTECTION</span><h3>PPE and professional workwear</h3>
-          <p>Open the ADY-FERRAZ document. Exact references and quantities are confirmed in the request.</p><b>Open PDF catalogue ↗</b>
-        </a>
-      </div>
     </section>
 
     <section class="supply-qr-panel supply-qr-panel--catalogues" id="catalogue-access" aria-labelledby="supply-qr-heading">
       <div class="supply-qr-copy">
         <p class="supply-kicker">AVAILABLE CATALOGUES</p>
-        <h2 id="supply-qr-heading">Each catalogue has its own direct QR.</h2>
-        <p>Click a code to open the catalogue in a new tab, or scan it with your phone camera. Each QR goes directly to its corresponding document or catalogue.</p>
+        <h2 id="supply-qr-heading">One QR per catalogue. One click to open.</h2>
+        <p>Each code is independent and opens its corresponding catalogue. Manufacturer catalogues open on their official websites; HMATIAS and partner documents open directly.</p>
       </div>
       <SupplyCatalogueQrCards lang="en" />
-      <p class="catalogue-library-note">Only received and checked documents are published. The current inventory contains the digital technical catalogue and the ADY-FERRAZ PPE PDF. Further catalogues will be added after validation.</p>
+      <p class="catalogue-library-note">QR codes provide access to published documents and catalogues; they do not indicate stock availability. To confirm price, compatibility, certification, availability and delivery, submit a structured enquiry.</p>
+    </section>
+
+    <section class="supply-other-needs" aria-labelledby="supply-other-needs-heading">
+      <div>
+        <p class="supply-kicker">OTHER REQUIREMENTS</p>
+        <h2 id="supply-other-needs-heading">Could not find the item?</h2>
+        <p>Send the specification, quantity, delivery location and target date. HMATIAS researches suppliers and prepares a comparable proposal.</p>
+      </div>
+      <a class="supply-button supply-button-primary" href="/en/source-ao/smart-rfq/?from=supply" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq">Describe your requirement ↗</a>
     </section>
 
     <section class="supply-source-panel" aria-labelledby="supply-source-heading">
       <div>
-        <p class="supply-kicker">QUOTATION REQUESTS · SOURCE AO</p>
-        <h2 id="supply-source-heading">From reference to a tracked purchase.</h2>
-        <p>SOURCE AO accepts multi-item requests with specifications, quantities, delivery location and timing. HMATIAS researches suppliers, confirms terms, prepares a proposal and, after formal award, issues and tracks the Purchase Order.</p>
+        <p class="supply-kicker">PROCUREMENT · SOURCE AO</p>
+        <h2 id="supply-source-heading">From quotation to tracked acquisition.</h2>
+        <p>SOURCE AO organises multi-item requests with specifications, quantities, destination and timing. HMATIAS researches and verifies suppliers, submits a proposal and follows the Purchase Order after formal award.</p>
         <div class="supply-source-actions">
           <a class="supply-button supply-button-light" href="/en/source-ao/smart-rfq/?from=supply">Create a quotation request ↗</a>
           <a class="supply-text-link" href="/en/source-ao/">Explore SOURCE AO</a>
           <a class="supply-text-link" href="/en/source-ao/track/">Track an RFQ or PO</a>
         </div>
       </div>
-      <ol><li><b>01</b><span>Record the requirements</span></li><li><b>02</b><span>We verify suppliers and terms</span></li><li><b>03</b><span>Proposal, award and PO</span></li></ol>
+      <ol><li><b>01</b><span>Structured request</span></li><li><b>02</b><span>Sourcing and verification</span></li><li><b>03</b><span>Proposal, award and PO</span></li></ol>
     </section>
   </main>
   <SiteFooter />
