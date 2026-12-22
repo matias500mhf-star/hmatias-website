@@ -3,64 +3,12 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteHeader from "./SiteHeader.astro";
 import SiteFooter from "./SiteFooter.astro";
 
-type ServiceKey = "industrial-roofing" | "post-construction-cleaning" | "ppe-workwear" | "office-remodelling";
+type ServiceKey = "post-construction-cleaning" | "office-remodelling";
 interface Props { service: ServiceKey; lang?: "pt-AO" | "en"; }
 const { service, lang = "pt-AO" } = Astro.props;
 const en = lang === "en";
 
 const content = {
-  "industrial-roofing": {
-    pt: {
-      parent: "Construção e Remodelação", parentHref: "/construcao/", area: "construction",
-      eyebrow: "HMATIAS · CONSTRUÇÃO CIVIL",
-      title: "Coberturas industriais: avaliação, reparação e manutenção.",
-      description: "Uma cobertura em mau estado pode afetar a continuidade da operação, os equipamentos e as áreas de trabalho. A HMATIAS recebe pedidos para avaliação de intervenções em coberturas industriais e estruturas associadas, com definição do âmbito após análise do local e das condições técnicas.",
-      conditionTitle: "Execução sujeita a avaliação",
-      condition: "Materiais, acessos, segurança, mobilização, quantidades e prazo são verificados antes da proposta e da confirmação do serviço.",
-      scopeTitle: "O que pode ser avaliado",
-      scopeLead: "O âmbito final depende da inspeção, das condições de acesso e da necessidade técnica identificada.",
-      scope: [
-        ["Inspeção visual e levantamento", "Registo das condições observáveis, identificação preliminar de infiltrações, danos aparentes e informação necessária para preparar a proposta."],
-        ["Reparação localizada", "Avaliação de chapas, remates, fixações e outros elementos da cobertura que possam exigir intervenção, conforme o diagnóstico e os materiais adequados."],
-        ["Manutenção programada", "Definição de intervenções preventivas e prioridades de manutenção, quando tecnicamente viáveis e acordadas com o cliente."]
-      ],
-      requestTitle: "Informação que ajuda a acelerar a avaliação",
-      requestLead: "Para uma análise inicial mais rigorosa, inclua os dados disponíveis, sem substituir o levantamento técnico.",
-      request: [
-        ["Localização e acesso", "Província, município, tipo de instalação e condições conhecidas de acesso à cobertura."],
-        ["Condição atual", "Fotografias à distância segura, descrição das anomalias observadas e indicação de infiltrações ou danos visíveis."],
-        ["Dimensão e prazo", "Área aproximada, tipo de cobertura, urgência, horário permitido para os trabalhos e eventuais restrições operacionais."]
-      ],
-      ctaTitle: "Solicite uma avaliação da cobertura.",
-      ctaText: "A HMATIAS confirma o âmbito, as condições de execução e a proposta após analisar a informação do pedido. A submissão não confirma disponibilidade nem preço.",
-      cta: "Preparar pedido técnico"
-    },
-    en: {
-      parent: "Construction and Remodelling", parentHref: "/en/construction/", area: "construction",
-      eyebrow: "HMATIAS · CIVIL CONSTRUCTION",
-      title: "Industrial roofing: assessment, repair and maintenance.",
-      description: "A roof in poor condition can affect operations, equipment and work areas. HMATIAS receives requests to assess industrial roofing and related structures. The scope is defined after reviewing the site and its technical conditions.",
-      conditionTitle: "Execution subject to assessment",
-      condition: "Materials, access, safety, mobilisation, quantities and timing are checked before a proposal and service confirmation.",
-      scopeTitle: "What can be assessed",
-      scopeLead: "The final scope depends on the inspection, access conditions and identified technical requirements.",
-      scope: [
-        ["Visual inspection and survey", "Record observable conditions, make a preliminary identification of leaks and visible damage, and gather information required for a proposal."],
-        ["Localised repairs", "Assess roof sheets, flashings, fixings and other elements that may require intervention, according to the diagnosis and suitable materials."],
-        ["Scheduled maintenance", "Define preventive interventions and maintenance priorities where technically feasible and agreed with the client."]
-      ],
-      requestTitle: "Information that helps the initial assessment",
-      requestLead: "Provide the available details for an initial review; these do not replace a technical survey.",
-      request: [
-        ["Location and access", "Province, municipality, facility type and known access conditions for the roof."],
-        ["Current condition", "Photographs taken from a safe distance, a description of observed issues and any visible leaks or damage."],
-        ["Size and timing", "Approximate area, roof type, urgency, permitted work hours and any operational restrictions."]
-      ],
-      ctaTitle: "Request a roofing assessment.",
-      ctaText: "HMATIAS confirms scope, execution conditions and the proposal after reviewing the request. Submitting a brief does not confirm availability or price.",
-      cta: "Prepare a technical request"
-    }
-  },
   "post-construction-cleaning": {
     pt: {
       parent: "Manutenção de instalações", parentHref: "/facilities/", area: "facilities",
@@ -111,58 +59,6 @@ const content = {
       ctaTitle: "Prepare a post-construction cleaning request.",
       ctaText: "Share the location, photographs of the premises and approximate area. Quotation and availability are confirmed after assessment; a request does not constitute an award.",
       cta: "Prepare a cleaning request"
-    }
-  },
-  "ppe-workwear": {
-    pt: {
-      parent: "Aquisição e fornecimento técnico", parentHref: "/supply/", area: "supply",
-      eyebrow: "HMATIAS · AQUISIÇÃO E FORNECIMENTO TÉCNICO",
-      title: "Fornecimento de equipamento de proteção individual (EPI) e fardamento para empresas.",
-      description: "A HMATIAS recebe pedidos empresariais de equipamento de proteção individual e fardamento, com análise das especificações, quantidades, condições de entrega e prazo pretendido antes da apresentação de proposta.",
-      conditionTitle: "Fornecimento sujeito a confirmação",
-      condition: "Marca, modelo, normas exigidas, tamanhos, disponibilidade, transporte e prazo são verificados para cada pedido. A solicitação não confirma stock nem preço.",
-      scopeTitle: "O que deve constar do pedido",
-      scopeLead: "Uma especificação clara reduz ambiguidades na cotação e na comparação de alternativas.",
-      scope: [
-        ["Equipamento de proteção individual", "Indique o tipo de equipamento, aplicação, marca ou referência, norma exigida e características técnicas relevantes."],
-        ["Fardamento profissional", "Identifique o tipo de vestuário, composição ou material, tamanhos, cores e requisitos de personalização, quando aplicável."],
-        ["Quantidades e entrega", "Indique quantidades por referência ou tamanho, local de entrega e prazo pretendido."]
-      ],
-      requestTitle: "Como é preparada a cotação",
-      requestLead: "A proposta é preparada com base na informação disponível e nas confirmações obtidas para o pedido.",
-      request: [
-        ["Especificação", "São verificados os requisitos técnicos, tamanhos e quantidades indicadas."],
-        ["Verificação comercial", "Preço, disponibilidade, transporte e prazo são confirmados antes da proposta final."],
-        ["Proposta e fornecimento", "A compra e a entrega avançam apenas após aprovação das condições acordadas."]
-      ],
-      ctaTitle: "Solicite uma cotação de EPI ou fardamento.",
-      ctaText: "Envie a lista de artigos, especificações, quantidades e local de entrega. A HMATIAS analisará o pedido e confirmará as condições antes de assumir qualquer compromisso.",
-      cta: "Preparar pedido de fornecimento"
-    },
-    en: {
-      parent: "Supply and Procurement", parentHref: "/en/supply/", area: "supply",
-      eyebrow: "HMATIAS · PROCUREMENT & SUPPLY",
-      title: "Personal protective equipment (PPE) and workwear supply for businesses.",
-      description: "HMATIAS receives business requests for personal protective equipment and workwear. Specifications, quantities, delivery conditions and requested timing are reviewed before a proposal is presented.",
-      conditionTitle: "Supply subject to confirmation",
-      condition: "Brand, model, required standards, sizes, availability, transport and timing are checked for each request. A request does not confirm stock or price.",
-      scopeTitle: "What to include in the request",
-      scopeLead: "A clear specification reduces ambiguity in quotation and comparison of alternatives.",
-      scope: [
-        ["Personal protective equipment", "Specify the equipment type, application, brand or reference, required standard and relevant technical characteristics."],
-        ["Professional workwear", "Identify garment type, composition or material, sizes, colours and personalisation requirements where applicable."],
-        ["Quantities and delivery", "Provide quantities by reference or size, delivery location and requested timing."]
-      ],
-      requestTitle: "How the quotation is prepared",
-      requestLead: "The proposal is prepared using the available information and confirmations obtained for the request.",
-      request: [
-        ["Specification", "Technical requirements, sizes and quantities are checked."],
-        ["Commercial verification", "Price, availability, transport and timing are confirmed before the final proposal."],
-        ["Proposal and supply", "Purchasing and delivery proceed only after the agreed conditions are approved."]
-      ],
-      ctaTitle: "Request a personal protective equipment (PPE) or workwear quotation.",
-      ctaText: "Send the item list, specifications, quantities and delivery location. HMATIAS will review the request and confirm conditions before making a commitment.",
-      cta: "Prepare a supply request"
     }
   },
   "office-remodelling": {
@@ -227,8 +123,8 @@ const whatsappText = en
 const whatsappUrl = "https://wa.me/244948806673?text=" + encodeURIComponent(whatsappText);
 const rfqCategory = item.area === "construction" ? "construction" : item.area === "facilities" ? "cleaning-facilities" : "industrial-supply";
 const rfqUrl = smartRfq + "?category=" + encodeURIComponent(rfqCategory) + "&request=" + encodeURIComponent(item.title);
-const contactServiceKey = service === "ppe-workwear" ? "supply" : service === "post-construction-cleaning" ? "facilities" : "construction";
-const contactRequestKey = service === "ppe-workwear" ? "supply" : service === "post-construction-cleaning" ? "maintenance" : "project";
+const contactServiceKey = service === "post-construction-cleaning" ? "facilities" : "construction";
+const contactRequestKey = service === "post-construction-cleaning" ? "maintenance" : "project";
 const contactUrl = (en ? "/en/contact/" : "/contacto/") + "?service=" + contactServiceKey + "&request=" + contactRequestKey;
 const title = item.title + " | HMATIAS";
 ---
