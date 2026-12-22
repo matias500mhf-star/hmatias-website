@@ -52,15 +52,9 @@ import heroPhoto from "../../../../images/catalogue/instalacoes-embutidas-constr
       <div class="home-specialist-intro">
         <p class="section-kicker">SERVIÇOS ESPECIALIZADOS</p>
         <h2 id="home-specialist-heading">Intervenções específicas.<br /><em>Aceda directamente à área certa.</em></h2>
-        <p>Para necessidades concretas, consulte a página dedicada e envie os dados relevantes para avaliação comercial.</p>
+        <p>Consulte as páginas especializadas de remodelação de escritórios e limpeza pós-obra; os restantes serviços estão organizados nas suas áreas principais.</p>
       </div>
       <div class="home-specialist-grid">
-        <a class="home-specialist-card" href="/coberturas-industriais/" data-astro-prefetch="hover">
-          <span class="home-specialist-category">CONSTRUÇÃO · COBERTURAS</span>
-          <strong>Coberturas industriais</strong>
-          <small>Avaliação, reparação e manutenção de coberturas e estruturas associadas.</small>
-          <span class="home-specialist-arrow" aria-hidden="true">↗</span>
-        </a>
         <a class="home-specialist-card" href="/remodelacao-de-escritorios/" data-astro-prefetch="hover">
           <span class="home-specialist-category">CONSTRUÇÃO · ESPAÇOS</span>
           <strong>Remodelação de escritórios</strong>
@@ -71,12 +65,6 @@ import heroPhoto from "../../../../images/catalogue/instalacoes-embutidas-constr
           <span class="home-specialist-category">FACILITIES · LIMPEZA</span>
           <strong>Limpeza pós-obra</strong>
           <small>Preparação e limpeza de instalações após construção ou remodelação.</small>
-          <span class="home-specialist-arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="home-specialist-card" href="/fornecimento-de-epi-e-fardamento/" data-astro-prefetch="hover">
-          <span class="home-specialist-category">SUPPLY · SEGURANÇA</span>
-          <strong>EPI e fardamento</strong>
-          <small>Equipamento de protecção e vestuário profissional por especificação e quantidade.</small>
           <span class="home-specialist-arrow" aria-hidden="true">↗</span>
         </a>
       </div>
@@ -106,7 +94,7 @@ import heroPhoto from "../../../../images/catalogue/instalacoes-embutidas-constr
         <div><span>01</span><p><strong>Materiais e estruturas</strong><small>Aço, cimento, argamassas, chapas, tubos, perfis e acabamentos conforme especificação.</small></p></div>
         <div><span>02</span><p><strong>Ferramentas e equipamento técnico</strong><small>Referências, fabricantes, modelos e aplicações consultados no catálogo digital.</small></p></div>
         <div><span>03</span><p><strong>Sistemas de bombagem e água</strong><small>Bombas, motores e componentes sujeitos a avaliação e dimensionamento.</small></p></div>
-        <div><span>04</span><p><strong>EPI e fardamento profissional</strong><small>Equipamentos de protecção, vestuário profissional e quantidades sob consulta.</small></p></div>
+        <div><span>04</span><p><strong>EPI e fardamento profissional</strong><small>Equipamentos de protecção, vestuário profissional e quantidades sob consulta.</small><a href="/supply/#epi-fardamento">Consultar na área Supply ↗</a></p></div>
       </div>
     </section>
 
@@ -153,6 +141,7 @@ import heroPhoto from "../../../../images/catalogue/instalacoes-embutidas-constr
 .supply-home-points p{display:grid;gap:5px;margin:0}
 .supply-home-points strong{color:var(--hm-ink);font-size:13px;font-weight:650}
 .supply-home-points small{color:var(--hm-muted);font-size:11px;line-height:1.65}
+.supply-home-points p a{width:max-content;max-width:100%;color:var(--hm-blue);font-size:10px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:760px){.home-delivery-model{grid-template-columns:1fr;gap:26px}.home-delivery-grid{grid-template-columns:1fr}.home-delivery-grid article{min-height:0;padding:18px}.supply-home-highlight{grid-template-columns:1fr;gap:26px}}
 @media(min-width:761px){.hero-image-wrap{aspect-ratio:3/2}.hero-image-wrap :global(img){object-fit:cover}}
 @media(max-width:760px){.hero-image-wrap :global(img){object-fit:cover}}
