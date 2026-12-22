@@ -105,7 +105,7 @@ test.describe("HMATIAS company and platform pages", () => {
       .toHaveAttribute("href", "/source-ao/smart-rfq/?from=supply");
     await expect(page.locator(".supply-source-panel .supply-button-light"))
       .toHaveAttribute("href", "/source-ao/smart-rfq/?from=supply");
-    await expect(page.locator(".supply-family-card")).toHaveCount(6);
+    await expect(page.locator(".supply-family-card")).toHaveCount(4);
     await expect(page.locator(".supply-hero-actions .supply-text-link"))
       .toHaveAttribute("href", /^https:\/\/wa\.me\/244948806673/);
 
@@ -114,7 +114,7 @@ test.describe("HMATIAS company and platform pages", () => {
       .toHaveAttribute("href", "/en/source-ao/smart-rfq/?from=supply");
     await expect(page.locator(".supply-source-panel .supply-button-light"))
       .toHaveAttribute("href", "/en/source-ao/smart-rfq/?from=supply");
-    await expect(page.locator(".supply-family-card")).toHaveCount(6);
+    await expect(page.locator(".supply-family-card")).toHaveCount(4);
     await expect(page.locator(".supply-hero-actions .supply-text-link"))
       .toHaveAttribute("href", /^https:\/\/wa\.me\/244948806673/);
   });
@@ -135,13 +135,9 @@ test.describe("HMATIAS company and platform pages", () => {
 
   test("specialist service pages route to the shared contact form", async ({ page }) => {
     const cases = [
-      { route: "/coberturas-industriais/", href: "/contacto/?service=construction&request=project" },
       { route: "/limpeza-pos-obra/", href: "/contacto/?service=facilities&request=maintenance" },
-      { route: "/fornecimento-de-epi-e-fardamento/", href: "/contacto/?service=supply&request=supply" },
       { route: "/remodelacao-de-escritorios/", href: "/contacto/?service=construction&request=project" },
-      { route: "/en/industrial-roofing/", href: "/en/contact/?service=construction&request=project" },
       { route: "/en/post-construction-cleaning/", href: "/en/contact/?service=facilities&request=maintenance" },
-      { route: "/en/ppe-workwear/", href: "/en/contact/?service=supply&request=supply" },
       { route: "/en/office-remodelling/", href: "/en/contact/?service=construction&request=project" },
     ];
     for (const item of cases) {
@@ -444,9 +440,7 @@ test.describe("HMATIAS company and platform pages", () => {
 
   test("specialist service pages prefill the SOURCE AO request category and description", async ({ page }) => {
     const pages = [
-      ["/coberturas-industriais/", /Coberturas industriais: avaliação/, "construction", "Coberturas industriais: avaliação, reparação e manutenção."],
       ["/limpeza-pos-obra/", /Limpeza pós-obra para espaços empresariais/, "cleaning-facilities", "Limpeza pós-obra para espaços empresariais."],
-      ["/fornecimento-de-epi-e-fardamento/", /Fornecimento de equipamento de proteção individual \(EPI\) e fardamento/, "industrial-supply", "Fornecimento de equipamento de proteção individual (EPI) e fardamento para empresas."],
       ["/remodelacao-de-escritorios/", /Remodelação de escritórios e espaços comerciais/, "construction", "Remodelação de escritórios e espaços comerciais."],
     ] as const;
     for (const [route, heading, category, description] of pages) {
@@ -462,9 +456,7 @@ test.describe("HMATIAS company and platform pages", () => {
 
   test("specialist English pages prefill the English SOURCE AO request", async ({ page }) => {
     const pages = [
-      ["/en/industrial-roofing/", /Industrial roofing/, "/coberturas-industriais/", "construction", "Industrial roofing: assessment, repair and maintenance."],
       ["/en/post-construction-cleaning/", /Post-construction cleaning/, "/limpeza-pos-obra/", "cleaning-facilities", "Post-construction cleaning for business premises."],
-      ["/en/ppe-workwear/", /Personal protective equipment \(PPE\) and workwear supply/, "/fornecimento-de-epi-e-fardamento/", "industrial-supply", "Personal protective equipment (PPE) and workwear supply for businesses."],
       ["/en/office-remodelling/", /Office and commercial premises remodelling/, "/remodelacao-de-escritorios/", "construction", "Office and commercial premises remodelling."],
     ] as const;
     for (const [route, heading, portugueseRoute, category, description] of pages) {
@@ -479,25 +471,36 @@ test.describe("HMATIAS company and platform pages", () => {
     }
   });
 
-  test("parent service pages link to their specialist service routes", async ({ page }) => {
+  test("construction and supply group roofing and PPE inside their main business areas", async ({ page }) => {
     await page.goto("/construcao/");
-    await expect(page.locator('a[href="/coberturas-industriais/"]')).toBeVisible();
+    await expect(page.locator("#coberturas-industriais")).toBeVisible();
+    await expect(page.locator("#coberturas-industriais h3")).toContainText(/coberturas industriais/i);
+    await expect(page.locator('#coberturas-industriais a[href="/contacto/?service=construction&request=project"]')).toBeVisible();
     await expect(page.locator('a[href="/remodelacao-de-escritorios/"]')).toBeVisible();
+
+    await page.goto("/en/construction/");
+    await expect(page.locator("#industrial-roofing")).toBeVisible();
+    await expect(page.locator("#industrial-roofing h3")).toContainText(/industrial roofing/i);
+    await expect(page.locator('#industrial-roofing a[href="/en/contact/?service=construction&request=project"]')).toBeVisible();
+    await expect(page.locator('a[href="/en/office-remodelling/"]')).toBeVisible();
+
+    await page.goto("/supply/");
+    await expect(page.locator("#epi-fardamento")).toBeVisible();
+    await expect(page.locator("#epi-fardamento h3")).toContainText(/EPI e fardamento/i);
+    await expect(page.locator('#epi-fardamento a[href^="/source-ao/smart-rfq/?category=industrial-supply&request="]')).toBeVisible();
+    await expect(page.locator('#epi-fardamento a[href="/catalogos/ady-ferraz-catalogo-epi.pdf"]')).toBeVisible();
+
+    await page.goto("/en/supply/");
+    await expect(page.locator("#ppe-workwear")).toBeVisible();
+    await expect(page.locator("#ppe-workwear h3")).toContainText(/PPE and professional workwear/i);
+    await expect(page.locator('#ppe-workwear a[href^="/en/source-ao/smart-rfq/?category=industrial-supply&request="]')).toBeVisible();
+    await expect(page.locator('#ppe-workwear a[href="/catalogos/ady-ferraz-catalogo-epi.pdf"]')).toBeVisible();
+
     await page.goto("/facilities/");
     await expect(page.locator('a[href="/limpeza-pos-obra/"]')).toBeVisible();
-    await page.goto("/supply/");
-    await expect(page.locator('a[href="/fornecimento-de-epi-e-fardamento/"]')).toBeVisible();
-    await page.goto("/en/supply/");
-    await expect(page.locator('a[href="/en/ppe-workwear/"]')).toBeVisible();
     await page.goto("/en/facilities/");
-    await expect(page.locator('a[href="/en/clean/"]')).toBeVisible();
     await expect(page.locator('a[href="/en/post-construction-cleaning/"]')).toBeVisible();
-    await page.goto("/en/construction/");
-    await expect(page.locator('a[href="/en/industrial-roofing/"]')).toBeVisible();
-    await expect(page.locator('a[href="/en/office-remodelling/"]')).toBeVisible();
-    await page.goto("/en/supply/");
-    await expect(page.locator('a[href="/en/ppe-workwear/"]')).toBeVisible();
-  });
+  });;
 
   test("institutional brochure discloses MPME status and ISO implementation accurately in both languages", async ({ page }) => {
     const routes = [
@@ -557,6 +560,21 @@ test.describe("HMATIAS company and platform pages", () => {
     }
   });
 
+  test("retired standalone roofing and PPE URLs lead to their consolidated service sections", async ({ page }) => {
+    const routes = [
+      ["/coberturas-industriais/", "/construcao/#coberturas-industriais"],
+      ["/fornecimento-de-epi-e-fardamento/", "/supply/#epi-fardamento"],
+      ["/en/industrial-roofing/", "/en/construction/#industrial-roofing"],
+      ["/en/ppe-workwear/", "/en/supply/#ppe-workwear"],
+      ["/coberturas-industriais.html", "/construcao/#coberturas-industriais"],
+      ["/fornecimento-de-epi-e-fardamento.html", "/supply/#epi-fardamento"],
+    ] as const;
+    for (const [source, destination] of routes) {
+      await page.goto(source);
+      await expect(page).toHaveURL(destination);
+    }
+  });
+
   test("company and platform pages do not introduce horizontal overflow", async ({ page }) => {
     for (const route of [
       "/business-services/", "/en/business-services/",
@@ -566,10 +584,6 @@ test.describe("HMATIAS company and platform pages", () => {
       "/supply/", "/en/supply/",
       "/privacidade/", "/termos/", "/catalogo-obras/",
       "/clean/", "/en/clean/",
-      "/coberturas-industriais/", "/limpeza-pos-obra/",
-      "/fornecimento-de-epi-e-fardamento/", "/remodelacao-de-escritorios/",
-      "/en/industrial-roofing/", "/en/post-construction-cleaning/",
-      "/en/ppe-workwear/", "/en/office-remodelling/"
     ]) {
       await page.goto(route);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
@@ -588,13 +602,9 @@ test.describe("HMATIAS company and platform pages", () => {
       "/catalogo-obras/",
       "/clean/",
       "/en/clean/",
-      "/coberturas-industriais/",
       "/limpeza-pos-obra/",
-      "/fornecimento-de-epi-e-fardamento/",
       "/remodelacao-de-escritorios/",
-      "/en/industrial-roofing/",
       "/en/post-construction-cleaning/",
-      "/en/ppe-workwear/",
       "/en/office-remodelling/",
     ]) {
       await page.goto(route);
@@ -626,7 +636,7 @@ test.describe("HMATIAS company and platform pages", () => {
       await page.goto(route);
       await expect(page.locator("#supplyQuoteCart")).toBeHidden();
       await expect(page.locator("#supplySearchInput")).toBeVisible();
-      await expect(page.locator(".supply-family-card")).toHaveCount(6);
+      await expect(page.locator(".supply-family-card")).toHaveCount(4);
       await expect(page.locator('[data-category-filter="diamond-tools"]')).toBeVisible();
       await expect(page.locator('[data-category-filter="tools-equipment"]')).toBeVisible();
       await expect(page.locator("[data-quick-rfq-form]")).toHaveCount(0);
