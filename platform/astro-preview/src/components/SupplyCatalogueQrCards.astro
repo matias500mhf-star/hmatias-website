@@ -8,6 +8,7 @@ const items = english
   ? [
       {
         id: "technical-tools",
+        brandFamily: english ? "TECHNICAL TOOLS" : "FERRAMENTAS",
         analyticsCatalogue: "diamond_tools",
         eyebrow: "HMATIAS · DIGITAL CATALOGUE",
         title: "Diamond tools and technical equipment",
@@ -19,6 +20,7 @@ const items = english
       },
       {
         id: "shakti-pumps",
+        brandFamily: english ? "PUMPING" : "BOMBAGEM",
         analyticsCatalogue: "shakti_pumps",
         eyebrow: "MANUFACTURER · SHAKTI PUMPS",
         title: "Pumps, motors and pumping solutions",
@@ -30,6 +32,7 @@ const items = english
       },
       {
         id: "synvor-industrial",
+        brandFamily: english ? "CUTTING" : "CORTE",
         analyticsCatalogue: "synvor_industrial",
         eyebrow: "MANUFACTURER · SYNVOR INDUSTRIAL",
         title: "Diamond discs, crowns and drilling tools",
@@ -41,6 +44,7 @@ const items = english
       },
       {
         id: "ppe",
+        brandFamily: english ? "SAFETY" : "SEGURANÇA",
         analyticsCatalogue: "ppe_workwear",
         eyebrow: "PARTNER PDF · PPE AND WORKWEAR",
         title: "ADY-FERRAZ catalogue",
@@ -54,6 +58,7 @@ const items = english
   : [
       {
         id: "technical-tools",
+        brandFamily: english ? "TECHNICAL TOOLS" : "FERRAMENTAS",
         analyticsCatalogue: "diamond_tools",
         eyebrow: "HMATIAS · CATÁLOGO DIGITAL",
         title: "Ferramentas diamantadas e equipamento técnico",
@@ -65,6 +70,7 @@ const items = english
       },
       {
         id: "shakti-pumps",
+        brandFamily: english ? "PUMPING" : "BOMBAGEM",
         analyticsCatalogue: "shakti_pumps",
         eyebrow: "FABRICANTE · SHAKTI PUMPS",
         title: "Bombas, motores e soluções de bombagem",
@@ -76,6 +82,7 @@ const items = english
       },
       {
         id: "synvor-industrial",
+        brandFamily: english ? "CUTTING" : "CORTE",
         analyticsCatalogue: "synvor_industrial",
         eyebrow: "FABRICANTE · SYNVOR INDUSTRIAL",
         title: "Discos, coroas diamantadas e ferramentas de perfuração",
@@ -87,6 +94,7 @@ const items = english
       },
       {
         id: "ppe",
+        brandFamily: english ? "SAFETY" : "SEGURANÇA",
         analyticsCatalogue: "ppe_workwear",
         eyebrow: "PDF DE PARCEIRO · EPI E FARDAMENTO",
         title: "Catálogo ADY-FERRAZ",
@@ -106,6 +114,20 @@ const items = english
         <span>{english ? "SCAN OR CLICK" : "DIGITALIZAR OU CLICAR"}</span>
       </a>
       <div class="supply-catalogue-qr-copy">
+        <div class="supply-catalogue-brand" aria-label={english ? "Original HMATIAS Supply category mark" : "Marca de categoria original HMATIAS Supply"}>
+          <span class="supply-catalogue-brand-mark" aria-hidden="true">
+            {item.id === "technical-tools" ? (
+              <svg viewBox="0 0 40 40" fill="none"><path d="M20 3.5 36.5 20 20 36.5 3.5 20 20 3.5Z" stroke="currentColor" strokeWidth="1.8"/><circle cx="20" cy="20" r="5" stroke="currentColor" strokeWidth="1.8"/><path d="M20 7v8m0 10v8M7 20h8m10 0h8M10.8 10.8l5.7 5.7m7 7 5.7 5.7m0-18.4-5.7 5.7m-7 7-5.7 5.7" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round"/></svg>
+            ) : item.id === "shakti-pumps" ? (
+              <svg viewBox="0 0 40 40" fill="none"><path d="M20 4.5c-4.4 6-11 13-11 20a11 11 0 0 0 22 0c0-7-6.6-14-11-20Z" stroke="currentColor" strokeWidth="1.8"/><path d="M13.5 25.5c1.2 3.7 3.4 5.5 6.5 5.5m-8-12.5 6 3.5 8-5" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            ) : item.id === "synvor-industrial" ? (
+              <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="11.5" stroke="currentColor" strokeWidth="1.8"/><circle cx="20" cy="20" r="3.5" stroke="currentColor" strokeWidth="1.8"/><path d="M20 3.5v5m0 23v5m16.5-16.5h-5m-23 0h-5m28.2-11.7-3.6 3.6M12.9 27.1l-3.6 3.6m21.4 0-3.6-3.6m-14.2-14.2-3.6-3.6" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round"/></svg>
+            ) : (
+              <svg viewBox="0 0 40 40" fill="none"><path d="M20 3.5 33 9v9c0 8.1-5.1 14-13 18.5C12.1 32 7 26.1 7 18V9l13-5.5Z" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round"/><path d="m13.5 20.5 4.4 4.4 9-10" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/></svg>
+            )}
+          </span>
+          <span class="supply-catalogue-brand-name"><strong>HMATIAS</strong><small>SUPPLY · {item.brandFamily}</small></span>
+        </div>
         <p>{item.eyebrow}</p>
         <h3>{item.title}</h3>
         <span>{item.description}</span>
@@ -122,6 +144,12 @@ const items = english
 .supply-catalogue-qr-code img{display:block;width:100px;height:100px;object-fit:contain;image-rendering:pixelated}
 .supply-catalogue-qr-code span{color:#806027;font:700 7px/1.5 var(--hm-mono);letter-spacing:.08em;text-align:center}
 .supply-catalogue-qr-copy{display:flex;min-width:0;flex-direction:column;align-items:flex-start}
+.supply-catalogue-brand{display:flex;align-items:center;gap:8px;margin:0 0 9px}
+.supply-catalogue-brand-mark{display:grid;place-items:center;width:31px;height:31px;flex:0 0 31px;border:1px solid #c5a15b;background:#092846;color:#d8bc7c}
+.supply-catalogue-brand-mark svg{display:block;width:23px;height:23px}
+.supply-catalogue-brand-name{display:grid;gap:3px;min-width:0;line-height:1}
+.supply-catalogue-brand-name strong{color:#092846;font:800 9px/1 var(--hm-mono);letter-spacing:.12em}
+.supply-catalogue-brand-name small{color:#806027;font:700 6px/1.4 var(--hm-mono);letter-spacing:.09em}
 .supply-catalogue-qr-copy p{margin:0 0 6px;color:#806027;font:700 7px/1.5 var(--hm-mono);letter-spacing:.1em}
 .supply-catalogue-qr-copy h3{margin:0 0 6px;color:#102d4d;font-size:15px;line-height:1.25;letter-spacing:-.025em}
 .supply-catalogue-qr-copy>span{color:#5d6d7d;font-size:10px;line-height:1.55}
