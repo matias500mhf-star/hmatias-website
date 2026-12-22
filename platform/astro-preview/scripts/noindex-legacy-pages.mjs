@@ -1,4 +1,4 @@
-import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -27,7 +27,8 @@ let skipped = 0;
 for (const route of manifest.routes || []) {
   const sourceUrl = new URL(route.source_url, siteUrl);
   const sourcePath = decodeURIComponent(sourceUrl.pathname);
-  if (!sourcePath.endsWith(".html") || protectedCanonicalPages.has(sourcePath) || intentionallyPrivatePaths.has(sourcePath)) {
+  const isConsolidatedRoute = route.treatment === "preview_route_consolidated";
+  if ((!sourcePath.endsWith(".html") && !isConsolidatedRoute) || protectedCanonicalPages.has(sourcePath) || intentionallyPrivatePaths.has(sourcePath)) {
     skipped += 1;
     continue;
   }
@@ -40,9 +41,11 @@ for (const route of manifest.routes || []) {
     continue;
   }
 
-  const filePath = resolve(outputRoot, sourcePath.replace(/^\/+/, ""));
-  if (!existsSync(filePath)) {
-    if (route.treatment === "preview_route_pending_redirect_approval" || route.treatment === "preserve_official") {
+  const basePath = resolve(outputRoot, sourcePath.replace(/^\/+/, ""));
+  const fileCandidates = [basePath, resolve(basePath, "index.html")];
+  const filePath = fileCandidates.find((candidate) => existsSync(candidate) && statSync(candidate).isFile());
+  if (!filePath) {
+    if (route.treatment === "preview_route_pending_redirect_approval" || route.treatment === "preview_route_consolidated" || route.treatment === "preserve_official") {
       throw new Error("A legacy compatibility route marked for preservation is missing from the production artifact: " + sourcePath);
     }
     skipped += 1;
