@@ -68,11 +68,13 @@ for (const route of manifest.routes) {
   assert.ok(route.preview_target?.startsWith("/"), `Preview target missing for ${route.source_url}`);
   assert.ok(!route.preview_target.startsWith("//"), "Protocol-relative preview targets are not allowed");
 
-  const relativeTarget = route.preview_target.endsWith(".html")
-    ? route.preview_target.replace(/^\//, "")
-    : route.preview_target === "/"
+  // Fragments identify the destination section for users but are not part of the generated file path.
+  const targetPathname = new URL(route.preview_target, configuredSite).pathname;
+  const relativeTarget = targetPathname.endsWith(".html")
+    ? targetPathname.replace(/^\//, "")
+    : targetPathname === "/"
       ? "index.html"
-      : join(route.preview_target.replace(/^\/+|\/+$/g, ""), "index.html");
+      : join(targetPathname.replace(/^\/+|\/+$/g, ""), "index.html");
   const targetPath = resolve(distRoot, relativeTarget);
   assert.ok(
     targetPath.startsWith(distRoot + sep) || targetPath === join(distRoot, "index.html"),
