@@ -13,15 +13,18 @@ test("legacy compatibility pages receive noindex and approved canonical targets 
   try {
     const outputRoot = join(temp, "dist");
     mkdirSync(join(outputRoot, "source-ao"), { recursive: true });
+    mkdirSync(join(outputRoot, "coberturas-industriais"), { recursive: true });
     writeFileSync(join(outputRoot, "construcao.html"), '<!doctype html><html><head><title>Legacy construction</title><meta name="robots" content="index,follow"><link rel="canonical" href="https://comercialhmatiasps.com/construcao.html"></head><body>Legacy</body></html>');
     writeFileSync(join(outputRoot, "rfq.html"), '<!doctype html><html><head><title>Legacy RFQ</title></head><body>Legacy form</body></html>');
     writeFileSync(join(outputRoot, "index.html"), '<!doctype html><html><head><title>New homepage</title></head><body>New</body></html>');
+    writeFileSync(join(outputRoot, "coberturas-industriais/index.html"), '<!doctype html><html><head><title>Retired industrial roofing</title><meta http-equiv="refresh" content="0;url=/construcao/#coberturas-industriais"></head><body>Redirect</body></html>');
     writeFileSync(join(outputRoot, "source-ao/privacy.html"), '<!doctype html><html><head><title>Current privacy page</title></head><body>Privacy</body></html>');
 
     const manifestPath = join(temp, "manifest.json");
     writeFileSync(manifestPath, JSON.stringify({
       routes: [
         { source_url: "https://comercialhmatiasps.com/construcao.html", preview_target: "/construcao/", treatment: "preview_route_pending_redirect_approval" },
+        { source_url: "https://comercialhmatiasps.com/coberturas-industriais/", preview_target: "/construcao/#coberturas-industriais", treatment: "preview_route_consolidated" },
         { source_url: "https://comercialhmatiasps.com/rfq.html", preview_target: null, treatment: "preserve_official" },
         { source_url: "https://comercialhmatiasps.com/index.html", preview_target: "/", treatment: "preview_route_pending_redirect_approval" },
         { source_url: "https://comercialhmatiasps.com/source-ao/privacy.html", preview_target: null, treatment: "preserve_official" },
@@ -35,8 +38,9 @@ test("legacy compatibility pages receive noindex and approved canonical targets 
     const rfq = readFileSync(join(outputRoot, "rfq.html"), "utf8");
     const homepage = readFileSync(join(outputRoot, "index.html"), "utf8");
     const privacy = readFileSync(join(outputRoot, "source-ao/privacy.html"), "utf8");
+    const roofingRedirect = readFileSync(join(outputRoot, "coberturas-industriais/index.html"), "utf8");
 
-    assert.match(output, /2 noindex pages/);
+    assert.match(output, /3 noindex pages/);
     assert.match(construction, /name="robots" content="noindex, follow"/);
     assert.match(construction, /rel="canonical" href="https:\/\/comercialhmatiasps\.com\/construcao\//);
     assert.doesNotMatch(construction, /canonical" href="https:\/\/comercialhmatiasps\.com\/construcao\.html/);
@@ -44,6 +48,9 @@ test("legacy compatibility pages receive noindex and approved canonical targets 
     assert.doesNotMatch(rfq, /rel="canonical"/);
     assert.doesNotMatch(homepage, /noindex, follow/);
     assert.doesNotMatch(privacy, /noindex, follow/);
+    assert.match(roofingRedirect, /http-equiv="refresh"/);
+    assert.match(roofingRedirect, /name="robots" content="noindex, follow"/);
+    assert.match(roofingRedirect, /rel="canonical" href="https:\/\/comercialhmatiasps\.com\/construcao\//);
   } finally {
     rmSync(temp, { recursive: true, force: true });
   }
