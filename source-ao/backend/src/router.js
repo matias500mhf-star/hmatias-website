@@ -129,6 +129,8 @@ export default {
           response=adminApiCors(request,env);
         }else if(request.method==='GET' && url.pathname==='/ready'){
           response=await readinessResponse(env);
+        }else if(request.method==='POST' && url.pathname==='/api/admin/sourcing-suppliers/migrate-legacy-contacts'){
+          response=await migrateLegacySupplierContacts(request,env);
         }else if(request.method==='GET' && url.pathname==='/api/automation/status'){
           response=await automationStatusResponse(env);
         }else if(request.method==='GET' && url.pathname==='/api/admin/readiness'){
@@ -308,9 +310,7 @@ export default {
             }else{
               const partnerApplication=url.pathname.match(/^\/api\/admin\/partner-applications\/([^/]+)$/);
               const partnerApplicationReview=url.pathname.match(/^\/api\/admin\/partner-applications\/([^/]+)\/review$/);
-              if(url.pathname==='/api/admin/sourcing-suppliers/migrate-legacy-contacts' && request.method==='POST'){
-                response=await migrateLegacySupplierContacts(request,env);
-              }else if(partnerApplication && request.method==='GET'){
+              if(partnerApplication && request.method==='GET'){
                 response=await getPartnerApplication(request,env,partnerApplication[1]);
               }else if(partnerApplicationReview && request.method==='POST'){
                 response=await reviewPartnerApplication(request,env,partnerApplicationReview[1]);
