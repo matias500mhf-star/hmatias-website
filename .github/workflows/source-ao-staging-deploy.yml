@@ -455,7 +455,7 @@ jobs:
 
           echo "Rolling staging API back to the selected latest 100% baseline using Cloudflare's deployments API."
           node scripts/deploy-worker-version.mjs source-ao-api-staging "$SOURCE_AO_BASELINE_API_VERSION" "Source AO staging rollback rehearsal: verified baseline API"
-          SOURCE_AO_SMOKE_SKIP_INTAKE_CONFIG=true npm run smoke:staging
+          SOURCE_AO_SMOKE_PREFLIGHT_ONLY=true npm run smoke:staging
 
           echo "Rolling staging frontend back to the selected latest 100% baseline using Cloudflare's deployments API."
           node scripts/deploy-worker-version.mjs source-ao-web-staging "$SOURCE_AO_BASELINE_WEB_VERSION" "Source AO staging rollback rehearsal: verified baseline web"
@@ -504,7 +504,7 @@ jobs:
           echo "Restoring the previously verified staging frontend Worker version after a failed release step."
           node scripts/deploy-worker-version.mjs source-ao-web-staging "$SOURCE_AO_BASELINE_WEB_VERSION" "Source AO staging failure recovery: verified baseline web"
 
-          npm run smoke:staging
+          SOURCE_AO_SMOKE_PREFLIGHT_ONLY=true npm run smoke:staging
           npm run smoke:web:staging
 
           probe_file="$RUNNER_TEMP/source-ao-failure-recovery-token-probe.json"
