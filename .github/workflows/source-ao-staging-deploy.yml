@@ -164,7 +164,7 @@ jobs:
       - name: Verify staging API and frontend targets before any writes
         shell: bash
         env:
-          SOURCE_AO_SMOKE_SKIP_INTAKE_CONFIG: "true"
+          SOURCE_AO_SMOKE_PREFLIGHT_ONLY: "true"
         run: |
           set -euo pipefail
           echo "Confirming the existing API and frontend endpoints are isolated staging targets before any deployment or D1 migration."
