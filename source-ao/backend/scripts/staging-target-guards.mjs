@@ -43,7 +43,7 @@ export function assertStagingApiTarget(value, label = 'SOURCE_AO_API_BASE') {
     url.hash
   ) {
     throw new Error(
-      `${label} must use the isolated source-ao-api-staging.<account-subdomain>.workers.dev origin`
+      `${label} must use the exact isolated origin source-ao-api-staging.matias500-mhf.workers.dev`
     );
   }
 
