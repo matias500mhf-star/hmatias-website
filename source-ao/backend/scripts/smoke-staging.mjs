@@ -25,6 +25,10 @@ const ready=await get('/ready');
 if(!ready||ready.ready!==true||ready.ok!==true) fail('/ready did not confirm staging readiness');
 assertStagingReadiness(ready);
 if(!ready.checks?.configuration||!ready.checks?.database||!ready.checks?.rate_limits||!ready.checks?.contact_retention) fail('/ready security/database/retention checks did not all pass');
+if(process.env.SOURCE_AO_SMOKE_PREFLIGHT_ONLY==='true') {
+  console.log('Staging target, health and readiness preflight passed; candidate functional checks remain mandatory after the reviewed Worker deployment.');
+  process.exit(0);
+}
 if(process.env.SOURCE_AO_SMOKE_SKIP_INTAKE_CONFIG==='true') {
   console.log('Lead-intake endpoint smoke deferred until after the reviewed staging API Worker deploy; the full check remains mandatory post-deploy.');
 } else {
