@@ -181,7 +181,7 @@ jobs:
             echo "::error title=Missing staging Turnstile secret::Configure WEBSITE_LEADS_TURNSTILE_SECRET in the source-ao-staging GitHub Environment."
             exit 2
           }
-          printf '%s' "$WEBSITE_LEADS_TURNSTILE_SECRET" | npx wrangler secret put WEBSITE_LEADS_TURNSTILE_SECRET --config wrangler.staging.runtime.jsonc
+          printf '%s' "$WEBSITE_LEADS_TURNSTILE_SECRET" | npx wrangler versions secret put WEBSITE_LEADS_TURNSTILE_SECRET --config wrangler.staging.runtime.jsonc
           echo "Turnstile secret installed on the isolated staging API Worker (value withheld)."
 
       - name: Verify existing Cloudflare Worker secrets
