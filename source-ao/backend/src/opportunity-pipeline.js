@@ -502,12 +502,13 @@ async function fetchSncpAngolaPage(source,page=1){
   try{
     response=await fetch(endpoint.toString(),{
       method:'POST',
-      redirect:'error',
+      redirect:'manual',
       signal:controller.signal,
       headers:{accept:'application/json','content-type':'application/json;charset=UTF-8'},
       body:JSON.stringify(buildSncpAngolaRequestBody({page,pageSize:SNCP_PAGE_SIZE}))
     });
   }finally{clearTimeout(timer)}
+  if([301,302,303,307,308].includes(response.status))throw new Error('sncp_redirect_rejected');
   if(!response.ok)throw new Error(`sncp_http_${response.status}`);
   const body=await readLimited(response,1200000);
   let payload;
