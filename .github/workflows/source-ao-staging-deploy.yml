@@ -272,6 +272,12 @@ jobs:
             "$SOURCE_AO_API_BASE/api/admin/sourcing-suppliers/migrate-legacy-contacts" || true)"
           if [ "$code" != "200" ]; then
             echo "::error title=Private supplier migration failed::The encrypted D1 migration returned HTTP $code."
+            echo "Staging API origin: $(node --input-type=module -e 'console.log(new URL(process.env.SOURCE_AO_API_BASE).origin)')" >&2
+            if [ -s "$response_file" ]; then
+              echo "Migration endpoint response (bounded):" >&2
+              head -c 2000 "$response_file" >&2
+              echo >&2
+            fi
             rm -f "$response_file"
             exit 1
           fi
