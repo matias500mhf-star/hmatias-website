@@ -2,6 +2,7 @@ import {assertNonProductionHttpsTarget,assertStagingApiTarget,assertStagingReadi
 const base=(process.env.SOURCE_AO_API_BASE||'').replace(/\/$/,'');
 if(!base){console.error('SOURCE_AO_API_BASE is required');process.exit(2)}
 assertStagingApiTarget(base,'SOURCE_AO_API_BASE');
+console.log('Staging API target:',new URL(base).origin);
 
 const fail=message=>{throw new Error(message)};
 const assertJsonResponse=(response,path)=>{
@@ -65,7 +66,23 @@ if(process.env.SOURCE_AO_SMOKE_SKIP_INTAKE_CONFIG==='true') {
     cache:'no-store',
     signal:AbortSignal.timeout(10000)
   });
-  if(!publicIntakeResponse.ok) fail('/api/public-intake/config: HTTP '+publicIntakeResponse.status);
+  if(!publicIntakeResponse.ok) {
+    const body=await publicIntakeResponse.clone().text().catch(()=>'<unreadable response body>');
+    const headers={
+      content_type:publicIntakeResponse.headers.get('content-type'),
+      server:publicIntakeResponse.headers.get('server'),
+      cf_ray:publicIntakeResponse.headers.get('cf-ray'),
+      request_id:publicIntakeResponse.headers.get('x-request-id'),
+      release:publicIntakeResponse.headers.get('x-source-ao-release')
+    };
+    console.error('Public intake diagnostic:',JSON.stringify({
+      target:new URL(base).origin,
+      status:publicIntakeResponse.status,
+      headers,
+      body:body.slice(0,2000)
+    },null,2));
+    fail('/api/public-intake/config: HTTP '+publicIntakeResponse.status);
+  }
   if(publicIntakeResponse.headers.get('access-control-allow-origin')!==leadOrigin) {
     fail('/api/public-intake/config did not return the exact staging CORS origin');
   }
