@@ -45,8 +45,8 @@ test('staging targets reject embedded URL credentials',()=>{
 
 test('staging API accepts only the dedicated Cloudflare staging Worker origin',()=>{
   assert.equal(
-    assertStagingApiTarget('https://source-ao-api-staging.example-account.workers.dev').origin,
-    'https://source-ao-api-staging.example-account.workers.dev'
+    assertStagingApiTarget('https://source-ao-api-staging.matias500-mhf.workers.dev').origin,
+    'https://source-ao-api-staging.matias500-mhf.workers.dev'
   );
 });
 
@@ -56,8 +56,9 @@ test('staging API rejects Cloud Run, AI Studio and non-staging Worker hosts',()=
     'https://aistudio.google.com',
     'https://source-ao-api.matias500-mhf.workers.dev',
     'https://api-staging.example.org',
-    'https://source-ao-api-staging.example-account.workers.dev/path',
-    'https://source-ao-api-staging.example-account.workers.dev?x=1'
+    'https://source-ao-api-staging.example-account.workers.dev',
+    'https://source-ao-api-staging.matias500-mhf.workers.dev/path',
+    'https://source-ao-api-staging.matias500-mhf.workers.dev?x=1'
   ]) {
     assert.throws(()=>assertStagingApiTarget(value),/isolated source-ao-api-staging/);
   }
@@ -107,8 +108,8 @@ test('readiness rejects production, unknown and unhealthy environments',()=>{
 
 test('staging web Worker origin is derived from the isolated API Worker account hostname',()=>{
   assert.equal(
-    resolveStagingWebOrigin({apiBase:'https://source-ao-api-staging.example-account.workers.dev'}),
-    'https://source-ao-web-staging.example-account.workers.dev'
+    resolveStagingWebOrigin({apiBase:'https://source-ao-api-staging.matias500-mhf.workers.dev'}),
+    'https://source-ao-web-staging.matias500-mhf.workers.dev'
   );
 });
 
@@ -116,7 +117,7 @@ test('an explicitly configured staging web Worker origin is retained after valid
   assert.equal(
     resolveStagingWebOrigin({
       apiBase:'https://source-ao-api-staging.example-account.workers.dev',
-      configuredOrigin:'https://source-ao-web-staging.example-account.workers.dev'
+      configuredOrigin:'https://source-ao-web-staging.matias500-mhf.workers.dev'
     }),
     'https://source-ao-web-staging.example-account.workers.dev'
   );
