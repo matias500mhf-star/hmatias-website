@@ -63,7 +63,7 @@ jobs:
           NODE
       - name: Validate Cloudflare Workers Builds package command
         working-directory: cloudflare-ai
-        run: npm ci && npm run check
+        run: npm ci && npm run check && npm run test
       - name: Validate source-folder config
         working-directory: cloudflare-ai
         run: npx --yes wrangler@4 deploy --dry-run --config wrangler.jsonc
@@ -225,6 +225,7 @@ jobs:
         run: |
           npm ci
           npm run check
+          npm run test
           node --input-type=module <<'NODE'
           import { readFileSync } from 'node:fs';
           const config = JSON.parse(readFileSync('wrangler.staging.jsonc', 'utf8'));
