@@ -1,4 +1,8 @@
 ---
+const shareUrl = new URL(Astro.url.pathname, Astro.site ?? new URL("https://comercialhmatiasps.com")).toString();
+const shareTitle = "Soluções arquitetónicas | HMATIAS Supply";
+const encodedShareUrl = encodeURIComponent(shareUrl);
+const encodedShareText = encodeURIComponent(`${shareTitle} — ${shareUrl}`);
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import SiteHeader from "../../../components/SiteHeader.astro";
 import SiteFooter from "../../../components/SiteFooter.astro";
@@ -402,6 +406,19 @@ import SiteFooter from "../../../components/SiteFooter.astro";
       </div>
     </section>
 
+    <section class="architectural-share" aria-labelledby="architectural-share-title">
+      <div>
+        <p class="architectural-kicker">PARTILHE ESTA SOLUÇÃO</p>
+        <h2 id="architectural-share-title">Conhece um projeto que pode beneficiar destas soluções?</h2>
+        <p>Partilhe a página com a sua equipa, cliente ou parceiro técnico. A consulta e a cotação são tratadas directamente com a HMATIAS.</p>
+      </div>
+      <nav aria-label="Partilhar soluções arquitetónicas">
+        <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedShareUrl}`} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodedShareUrl}`} target="_blank" rel="noopener noreferrer">Facebook <span aria-hidden="true">↗</span></a>
+        <a href={`https://wa.me/?text=${encodedShareText}`} target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span></a>
+      </nav>
+    </section>
+
     <p class="architectural-disclaimer">Nota comercial: esta página apresenta famílias de produtos para consulta e desenvolvimento de oportunidades. Não confirma stock em Angola, preços, prazos, certificações para uma aplicação específica, exclusividade ou representação oficial. As fotografias e demais materiais visuais do fabricante serão publicados apenas após autorização escrita. Cada fornecimento depende de confirmação documental, técnica, comercial e logística.</p>
   </main>
   <SiteFooter />
@@ -489,8 +506,14 @@ import SiteFooter from "../../../components/SiteFooter.astro";
     .architectural-tech-doc-list strong{margin-top:13px;font-size:13px;line-height:1.4}
     .architectural-tech-doc-list small{margin-top:8px;color:#526171;font-size:9px;line-height:1.6}
     .architectural-tech-doc-list b{margin-top:auto;padding-top:16px;color:#0b568f;font-size:9px;text-decoration:underline;text-underline-offset:3px}
+    .architectural-share{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;padding:clamp(32px,4vw,48px) clamp(18px,4vw,58px);background:#f0f4f7}
+    .architectural-share h2{max-width:620px;margin:0;color:#102d4d;font-size:clamp(22px,3vw,34px);line-height:1.15;letter-spacing:-.04em}
+    .architectural-share>div>p:last-child{max-width:640px;margin:10px 0 0;color:#5d6d7d;font-size:11px;line-height:1.75}
+    .architectural-share nav{display:flex;flex-wrap:wrap;gap:8px}
+    .architectural-share nav a{display:inline-flex;min-height:42px;align-items:center;gap:10px;padding:0 14px;border:1px solid #cbd8e4;color:#102d4d;font-size:10px;font-weight:750;text-decoration:none}
+    .architectural-share nav a:hover{border-color:#806027;background:#fff}
     .architectural-page a:focus-visible{outline:3px solid #c5a15b;outline-offset:4px}
     @media(max-width:900px){.architectural-family-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.architectural-hero-grid{grid-template-columns:minmax(0,1fr) 190px}}
-    @media(max-width:650px){.architectural-tech-docs{grid-template-columns:1fr}.architectural-tech-doc-list{grid-template-columns:1fr}.architectural-hero-grid,.architectural-intro,.architectural-quote{grid-template-columns:1fr}.architectural-hero-index{max-width:260px}.architectural-family-grid{grid-template-columns:1fr}.architectural-application-list{grid-template-columns:repeat(2,minmax(0,1fr))}.architectural-quote-actions{min-width:0}.architectural-actions{align-items:stretch;flex-direction:column}.architectural-button{width:100%}}
+    @media(max-width:650px){.architectural-tech-docs{grid-template-columns:1fr}.architectural-tech-doc-list{grid-template-columns:1fr}.architectural-hero-grid,.architectural-intro,.architectural-quote,.architectural-share{grid-template-columns:1fr}.architectural-hero-index{max-width:260px}.architectural-family-grid{grid-template-columns:1fr}.architectural-application-list{grid-template-columns:repeat(2,minmax(0,1fr))}.architectural-quote-actions{min-width:0}.architectural-actions{align-items:stretch;flex-direction:column}.architectural-button{width:100%}}
   </style>
 </BaseLayout>
