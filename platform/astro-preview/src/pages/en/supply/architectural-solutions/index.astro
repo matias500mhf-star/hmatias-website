@@ -120,6 +120,28 @@ import SiteFooter from "../../../../components/SiteFooter.astro";
       <a href="https://tzxh-material.com/products/" target="_blank" rel="noopener noreferrer nofollow">View XIAO HENG public catalogue ↗</a>
     </section>
 
+    <section class="architectural-tech-docs" aria-labelledby="architectural-docs-title">
+      <div>
+        <p class="architectural-kicker">AVAILABLE DOCUMENTATION</p>
+        <h2 id="architectural-docs-title">Technical guides published by the manufacturer.</h2>
+        <p>Public reference documents to support initial assessment. Final specifications, test reports and fixing details must match the exact configuration quoted and be confirmed in writing by the manufacturer.</p>
+      </div>
+      <div class="architectural-tech-doc-list">
+        <a href="https://tzxh-material.com/wp-content/uploads/2026/08/XIAO_HENG_Custom_Fiberglass_Acoustic_Panels_Technical_Guide.pdf" target="_blank" rel="noopener noreferrer nofollow">
+          <span>01 / FIBREGLASS</span>
+          <strong>Technical and installation guide — acoustic panels</strong>
+          <small>PDF · 3 pages · walls, suspended clouds and custom shapes</small>
+          <b>View guide ↗</b>
+        </a>
+        <a href="https://tzxh-material.com/wp-content/uploads/2026/10/XIAOHENG_Solid_Aluminum_Panels_Technical_Installation_Guide_Updated.pdf" target="_blank" rel="noopener noreferrer nofollow">
+          <span>02 / ARCHITECTURAL ALUMINIUM</span>
+          <strong>Technical and installation guide — solid panels</strong>
+          <small>PDF · 3 pages · façades, walls, ceilings and finishes</small>
+          <b>View guide ↗</b>
+        </a>
+      </div>
+    </section>
+
     <p class="architectural-disclaimer">Commercial note: this page presents product families for enquiry and opportunity development. It does not confirm stock in Angola, prices, lead times, certifications for a specific application, exclusivity or official representation. Each supply is subject to technical, documentary, commercial and logistics confirmation.</p>
   </main>
   <SiteFooter />
@@ -169,8 +191,18 @@ import SiteFooter from "../../../../components/SiteFooter.astro";
     .architectural-reference p{max-width:760px;margin:6px 0 0;color:#5d6d7d;font-size:10px;line-height:1.7}
     .architectural-reference>a{color:#0b568f;font-size:10px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
     .architectural-disclaimer{margin:0;padding:18px clamp(18px,4vw,58px) 30px;color:#748292;font-size:9px;line-height:1.7}
+    .architectural-tech-docs{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:30px;align-items:start;padding:clamp(38px,5vw,58px) clamp(18px,4vw,58px);border-bottom:1px solid #dce6f0}
+    .architectural-tech-docs h2{max-width:540px;margin:0;color:#102d4d;font-size:clamp(25px,3.2vw,37px);line-height:1.1;letter-spacing:-.045em}
+    .architectural-tech-docs>div:first-child>p:last-child{max-width:580px;margin:13px 0 0;color:#5d6d7d;font-size:11px;line-height:1.8}
+    .architectural-tech-doc-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .architectural-tech-doc-list>a{display:flex;min-width:0;min-height:175px;flex-direction:column;align-items:flex-start;padding:18px;border:1px solid #dce6f0;color:#102d4d;text-decoration:none;transition:border-color .18s ease,transform .18s ease}
+    .architectural-tech-doc-list>a:hover{transform:translateY(-2px);border-color:#9db6cc}
+    .architectural-tech-doc-list span{color:#806027;font:700 8px/1.5 var(--hm-mono);letter-spacing:.12em}
+    .architectural-tech-doc-list strong{margin-top:13px;font-size:13px;line-height:1.4}
+    .architectural-tech-doc-list small{margin-top:8px;color:#748292;font-size:9px;line-height:1.6}
+    .architectural-tech-doc-list b{margin-top:auto;padding-top:16px;color:#0b568f;font-size:9px;text-decoration:underline;text-underline-offset:3px}
     .architectural-page a:focus-visible{outline:3px solid #c5a15b;outline-offset:4px}
     @media(max-width:900px){.architectural-family-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.architectural-hero-grid{grid-template-columns:minmax(0,1fr) 190px}}
-    @media(max-width:650px){.architectural-hero-grid,.architectural-intro,.architectural-quote{grid-template-columns:1fr}.architectural-hero-index{max-width:260px}.architectural-family-grid{grid-template-columns:1fr}.architectural-application-list{grid-template-columns:repeat(2,minmax(0,1fr))}.architectural-quote-actions{min-width:0}.architectural-actions{align-items:stretch;flex-direction:column}.architectural-button{width:100%}}
+    @media(max-width:650px){.architectural-tech-docs{grid-template-columns:1fr}.architectural-tech-doc-list{grid-template-columns:1fr}.architectural-hero-grid,.architectural-intro,.architectural-quote{grid-template-columns:1fr}.architectural-hero-index{max-width:260px}.architectural-family-grid{grid-template-columns:1fr}.architectural-application-list{grid-template-columns:repeat(2,minmax(0,1fr))}.architectural-quote-actions{min-width:0}.architectural-actions{align-items:stretch;flex-direction:column}.architectural-button{width:100%}}
   </style>
 </BaseLayout>
