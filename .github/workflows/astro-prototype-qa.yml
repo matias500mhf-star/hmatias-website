@@ -90,7 +90,8 @@ jobs:
           node-version-file: platform/astro-preview/.node-version
 
       - name: Regenerate dependency lockfile for version trial
-        run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+        run: |
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
           npm update css-select domutils css-what --package-lock-only --ignore-scripts --no-audit --no-fund
 
       - name: Install dependencies from regenerated lockfile
