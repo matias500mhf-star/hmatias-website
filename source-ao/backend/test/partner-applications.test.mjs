@@ -104,8 +104,8 @@ test('partner application does not expose private contact in response',async()=>
   };
   const res=await createPartnerApplication(request({
     company_name:'Empresa Técnica Lda',
-    country_code:'AO',
-    locality:'Luanda',
+    country_code:'CN',
+    locality:'Shenzhen',
     partner_type:'service_provider',
     registration_number:'5000000000',
     contact_name:'Responsável Comercial',
