@@ -14,10 +14,10 @@ test("staging assistant has its own Worker identity and AI binding", () => {
 });
 
 test("staging assistant only allows the isolated Astro preview origin", () => {
-  assert.equal(
-    config.vars.ALLOWED_ORIGINS,
-    "https://pr-316.hmatias-pr316-preview.pages.dev"
-  );
+  const allowedOrigins = config.vars.ALLOWED_ORIGINS.split(",").map(value => value.trim());
+  assert.ok(allowedOrigins.includes("https://pr-316.hmatias-pr316-preview.pages.dev"));
+  assert.ok(allowedOrigins.includes("https://hmatias-astro-preview-git-qa-base-hmatias-astro-ebe7d7-hmatias.vercel.app"));
+  assert.equal(allowedOrigins.length, 2);
   assert.equal(config.vars.SERVICE_NAME, "hmatias-ai-assistant-staging");
   assert.equal(Object.hasOwn(config.vars, "SOURCE_AO_PUBLIC_API_BASE"), false);
 });
