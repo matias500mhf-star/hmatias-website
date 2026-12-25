@@ -47,7 +47,7 @@ jobs:
       WEBSITE_LEADS_TURNSTILE_SITE_KEY: ${{ vars.WEBSITE_LEADS_TURNSTILE_SITE_KEY }}
       WEBSITE_LEADS_TURNSTILE_SECRET: ${{ secrets.WEBSITE_LEADS_TURNSTILE_SECRET }}
       SOURCE_AO_API_BASE: ${{ vars.SOURCE_AO_STAGING_API_BASE || secrets.SOURCE_AO_STAGING_API_BASE }}
-      SOURCE_AO_STAGING_ADDITIONAL_ORIGINS: https://pr-327.hmatias-pr316-preview.pages.dev
+      SOURCE_AO_STAGING_ADDITIONAL_ORIGINS: https://pr-327.hmatias-pr316-preview.pages.dev, https://hmatias-astro-preview-git-qa-base-hmatias-astro-ebe7d7-hmatias.vercel.app
       SOURCE_AO_RUN_PILOT: ${{ inputs.run_pilot }}
       SOURCE_AO_REHEARSE_ROLLBACK: ${{ inputs.rehearse_rollback }}
 
@@ -128,7 +128,10 @@ jobs:
           if(!origins.includes('https://pr-327.hmatias-pr316-preview.pages.dev')) {
             throw new Error('The Astro PR #327 Pages preview origin is not explicitly allowed for staging CORS.');
           }
-          console.log('Exact Astro preview origin is included in the staging-only CORS allowlist.');
+          if(!origins.includes('https://hmatias-astro-preview-git-qa-base-hmatias-astro-ebe7d7-hmatias.vercel.app')) {
+            throw new Error('The Vercel PR #327 preview origin is not explicitly allowed for staging CORS.');
+          }
+          console.log('Exact Pages and Vercel PR #327 origins are included in the staging-only CORS allowlist.');
           NODE
           if ! [[ "$WEBSITE_LEADS_TURNSTILE_SITE_KEY" =~ ^[0-9A-Za-z_-]{8,180}$ ]]; then
             echo '::error title=Website lead Turnstile site key missing::Configure WEBSITE_LEADS_TURNSTILE_SITE_KEY as an environment variable in source-ao-staging.' >&2
