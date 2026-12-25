@@ -42,9 +42,9 @@ jobs:
           const checked=[];
           for(const page of pages){
             const html=readFileSync(page,'utf8');
-            const assistant=html.search(/assistant\\.js(?:\\?v=[^"' ]*)?/);
+            const assistant=html.search(/assistant\.js(?:\?v=[^"' ]*)?/);
             if(assistant<0) continue;
-            const bridge=html.search(/assistant-api-bridge\\.js(?:\\?v=[^"' ]*)?/);
+            const bridge=html.search(/assistant-api-bridge\.js(?:\?v=[^"' ]*)?/);
             if(bridge<0||bridge>assistant) throw new Error('AI API bridge missing or ordered after assistant.js in '+page);
             checked.push(page);
           }
