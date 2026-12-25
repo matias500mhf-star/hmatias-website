@@ -590,8 +590,8 @@ for (const [route, language, privacyHref, languageHref] of partnerRoutes) {
 
 const lighthouseConfig = readFileSync(new URL("../lighthouserc.cjs", import.meta.url), "utf8");
 const lighthouseRoutes = [...lighthouseConfig.matchAll(/http:\/\/127\.0\.0\.1:4321([^"]+)/g)].map((match) => match[1]);
-assert.equal(lighthouseRoutes.length, 25, "Lighthouse must audit 25 representative PT/EN routes");
-assert.equal(new Set(lighthouseRoutes).size, 25, "Lighthouse route list must contain 25 unique routes");
+assert.equal(lighthouseRoutes.length, 29, "Lighthouse must audit 29 representative PT/EN routes");
+assert.equal(new Set(lighthouseRoutes).size, 29, "Lighthouse route list must contain 29 unique routes");
 assert.ok(lighthouseRoutes.includes("/") && lighthouseRoutes.includes("/en/"), "Lighthouse must include both homepages");
 for (const route of lighthouseRoutes) {
   const segments = route.split("/").filter(Boolean);
