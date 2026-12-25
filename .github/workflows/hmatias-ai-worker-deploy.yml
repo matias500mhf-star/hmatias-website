@@ -61,6 +61,9 @@ jobs:
           }
           console.log('PASS: root Wrangler config remains separate from the assistant Worker.');
           NODE
+      - name: Validate Cloudflare Workers Builds package command
+        working-directory: cloudflare-ai
+        run: npm ci && npm run check
       - name: Validate source-folder config
         working-directory: cloudflare-ai
         run: npx --yes wrangler@4 deploy --dry-run --config wrangler.jsonc
