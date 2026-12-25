@@ -67,6 +67,9 @@ jobs:
       - name: Validate source-folder config
         working-directory: cloudflare-ai
         run: npx --yes wrangler@4 deploy --dry-run --config wrangler.jsonc
+      - name: Validate isolated staging Worker config
+        working-directory: cloudflare-ai
+        run: npx --yes wrangler@4 deploy --dry-run --config wrangler.staging.jsonc
       - name: Smoke-test deployed workers.dev health endpoint
         shell: bash
         run: |
