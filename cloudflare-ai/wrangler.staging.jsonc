@@ -10,7 +10,7 @@
   },
   "vars": {
     "SERVICE_NAME": "hmatias-ai-assistant-staging",
-    "ALLOWED_ORIGINS": "https://pr-316.hmatias-pr316-preview.pages.dev"
+    "ALLOWED_ORIGINS": "https://pr-316.hmatias-pr316-preview.pages.dev, https://hmatias-astro-preview-git-qa-base-hmatias-astro-ebe7d7-hmatias.vercel.app"
   },
   "ratelimits": [
     {
