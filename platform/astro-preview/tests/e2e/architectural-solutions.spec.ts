@@ -39,6 +39,11 @@ test.describe("HMATIAS Architectural Solutions", () => {
       await expect(page.locator(".architectural-reference a")).toHaveAttribute("href", "https://tzxh-material.com/products/");
       await expect(page.locator(".architectural-reference a")).toContainText(route.manufacturerLink);
       await expect(page.locator(".architectural-tech-doc-list a")).toHaveCount(2);
+      const share = page.locator(".architectural-share nav a");
+      await expect(share).toHaveCount(3);
+      await expect(share.nth(0)).toHaveAttribute("href", /^https:\/\/www\.linkedin\.com\/sharing\/share-offsite\//);
+      await expect(share.nth(1)).toHaveAttribute("href", /^https:\/\/www\.facebook\.com\/sharer\/sharer\.php/);
+      await expect(share.nth(2)).toHaveAttribute("href", /^https:\/\/wa\.me\/\?/);
       await expect(page.locator(".architectural-tech-doc-list a").nth(0)).toHaveAttribute(
         "href",
         "https://tzxh-material.com/wp-content/uploads/2026/08/XIAO_HENG_Custom_Fiberglass_Acoustic_Panels_Technical_Guide.pdf",
