@@ -41,7 +41,7 @@ function extractEditorialText(html) {
 }
 
 const legacySpellings = [
-  ["arquitectónico / arquitectónica", /\\barquitect(?:ónico|ónica|ónicos|ónicas)\\b/giu],
+  ["arquitectónico / arquitectónica", /\barquitect(?:ónico|ónica|ónicos|ónicas)\b/giu],
   ["projecto / projectos", /\bprojectos?\b/giu],
   ["actualização / actualizar", /\bactual(?:ização|izar|izado|izada|mente)\b/giu],
   ["actual / actuais", /\b(?:actual|actuais)\b/giu],
