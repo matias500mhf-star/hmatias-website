@@ -119,7 +119,7 @@ test('an explicitly configured staging web Worker origin is retained after valid
       apiBase:'https://source-ao-api-staging.matias500-mhf.workers.dev',
       configuredOrigin:'https://source-ao-web-staging.matias500-mhf.workers.dev'
     }),
-    'https://source-ao-web-staging.example-account.workers.dev'
+    'https://source-ao-web-staging.matias500-mhf.workers.dev'
   );
 });
 
@@ -144,7 +144,7 @@ test('staging web Worker origin must differ from the API Worker origin',()=>{
   assert.throws(
     ()=>resolveStagingWebOrigin({
       apiBase:'https://source-ao-api-staging.matias500-mhf.workers.dev',
-      configuredOrigin:'https://source-ao-api-staging.example-account.workers.dev'
+      configuredOrigin:'https://source-ao-api-staging.matias500-mhf.workers.dev'
     }),
     /must be a distinct Worker origin/
   );
