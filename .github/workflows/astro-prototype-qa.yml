@@ -91,6 +91,7 @@ jobs:
 
       - name: Regenerate dependency lockfile for version trial
         run: npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          npm update css-select domutils css-what --package-lock-only --ignore-scripts --no-audit --no-fund
 
       - name: Install dependencies from regenerated lockfile
         run: npm ci --no-audit --no-fund
