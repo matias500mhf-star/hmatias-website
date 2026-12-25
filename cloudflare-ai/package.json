@@ -4,6 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "build": "node --check src/index.js"
+    "check": "node --check src/index.js",
+    "build": "npm run check"
   }
 }
