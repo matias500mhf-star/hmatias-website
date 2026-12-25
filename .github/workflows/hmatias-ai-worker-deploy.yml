@@ -255,7 +255,7 @@ jobs:
             throw new Error('Refusing to inject a non-staging SOURCE AO API origin.');
           }
           config.vars.SOURCE_AO_PUBLIC_API_BASE = api.origin;
-          writeFileSync('wrangler.staging.runtime.jsonc', JSON.stringify(config, null, 2) + '\\n');
+          writeFileSync('wrangler.staging.runtime.jsonc', JSON.stringify(config, null, 2) + '\n');
           console.log('Generated temporary SOURCE AO assistant staging config; endpoint value withheld.');
           NODE
       - name: Deploy isolated staging Worker
