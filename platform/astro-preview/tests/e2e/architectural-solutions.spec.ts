@@ -30,6 +30,15 @@ test.describe("HMATIAS Architectural Solutions", () => {
       await expect(page.locator(".architectural-button-light").first()).toHaveAttribute("href", new RegExp(`^${route.quotationPath.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\?category=construction&request=`));
       await expect(page.locator(".architectural-reference a")).toHaveAttribute("href", "https://tzxh-material.com/products/");
       await expect(page.locator(".architectural-reference a")).toContainText(route.manufacturerLink);
+      await expect(page.locator(".architectural-tech-doc-list a")).toHaveCount(2);
+      await expect(page.locator(".architectural-tech-doc-list a").nth(0)).toHaveAttribute(
+        "href",
+        "https://tzxh-material.com/wp-content/uploads/2026/08/XIAO_HENG_Custom_Fiberglass_Acoustic_Panels_Technical_Guide.pdf",
+      );
+      await expect(page.locator(".architectural-tech-doc-list a").nth(1)).toHaveAttribute(
+        "href",
+        "https://tzxh-material.com/wp-content/uploads/2026/10/XIAOHENG_Solid_Aluminum_Panels_Technical_Installation_Guide_Updated.pdf",
+      );
       await expect(page.locator(".architectural-disclaimer")).toContainText(/stock|preço|prices|lead times/i);
       await expect(page.locator(".architectural-breadcrumb a").last()).toHaveAttribute("href", route.supplyPath);
       await expect(page.locator(".language-switch")).toHaveAttribute(
