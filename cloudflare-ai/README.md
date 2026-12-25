@@ -16,7 +16,7 @@ The separate staging assistant is configured by `cloudflare-ai/wrangler.staging.
 - Worker name: `hmatias-ai-assistant-staging`.
 - AI binding: `AI` only.
 - Rate limiting: `RATE_LIMITER`, 20 requests per 60 seconds. Cloudflare documents these limits as approximate and applied independently by Cloudflare location; they are not a globally strict cap.
-- CORS: `ALLOWED_ORIGINS` is restricted to `https://pr-316.hmatias-pr316-preview.pages.dev`.
+- CORS: `ALLOWED_ORIGINS` is restricted to the legacy isolated Pages preview and the exact Vercel PR #327 preview origin (`https://hmatias-astro-preview-git-qa-base-hmatias-astro-ebe7d7-hmatias.vercel.app`).
 - No D1, KV, R2, service bindings, production routes or secrets are configured.
 - `SOURCE_AO_PUBLIC_API_BASE` is deliberately absent. Do not connect the assistant to the SOURCE AO API until its separate staging Worker, D1 migrations, public endpoint and privacy tests have passed.
 
