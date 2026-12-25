@@ -9,8 +9,8 @@ import roofingSheets from "../../../../../../images/catalogue/chapas-cobertura-f
 import "../../../styles/supply-enhancements.css";
 ---
 <BaseLayout
-  title="HMATIAS Supply | PPE, Workwear and Technical Sourcing"
-  description="Business supply of PPE, professional workwear, technical tools, equipment, pumping systems and construction materials. View the ADY-FERRAZ catalogue and request a quotation through SOURCE AO."
+  title="HMATIAS Supply | Technical Sourcing and Architectural Solutions"
+  description="Business supply of materials, ceiling systems, acoustic panels, tools, equipment and PPE. Explore architectural solutions and request a quotation through SOURCE AO."
   lang="en"
 >
   <SiteHeader />
@@ -52,6 +52,22 @@ import "../../../styles/supply-enhancements.css";
       </div>
     </section>
 
+
+    <section class="supply-architectural-promo" aria-labelledby="architectural-promo-heading">
+      <div class="supply-architectural-promo-copy">
+        <p class="supply-kicker">ARCHITECTURAL SOLUTIONS</p>
+        <h2 id="architectural-promo-heading">Ceilings, acoustics and finishes for demanding projects.</h2>
+        <p>Explore aluminium ceiling systems, acoustic panels and cladding solutions. HMATIAS reviews the project specification and confirms each reference, documentation and supply condition before submitting a proposal.</p>
+        <a href="/en/supply/architectural-solutions/" class="supply-architectural-promo-link">Explore architectural solutions <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="supply-architectural-promo-index" aria-label="Solution families">
+        <span>01 · Aluminium ceilings</span>
+        <span>02 · Acoustic panels</span>
+        <span>03 · Cladding</span>
+        <span>04 · Composite systems</span>
+      </div>
+    </section>
+
     <section class="supply-qr-panel supply-qr-panel--catalogues" id="catalogue-access" aria-labelledby="supply-qr-heading">
       <div class="supply-qr-copy">
         <p class="supply-kicker">AVAILABLE CATALOGUES</p>
@@ -87,6 +103,14 @@ import "../../../styles/supply-enhancements.css";
   </main>
   <SiteFooter />
   <style>
+    .supply-architectural-promo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(240px,.65fr);gap:28px;align-items:center;margin:0 clamp(16px,4vw,56px);padding:clamp(28px,4.5vw,56px);background:linear-gradient(125deg,#082540,#123f63);color:#fff}
+    .supply-architectural-promo .supply-kicker{color:#d4b879}
+    .supply-architectural-promo h2{max-width:680px;margin:0;color:#fff;font-size:clamp(26px,3.6vw,42px);line-height:1.08;letter-spacing:-.045em}
+    .supply-architectural-promo-copy>p:not(.supply-kicker){max-width:680px;margin:15px 0 0;color:#dce7ef;font-size:12px;line-height:1.8}
+    .supply-architectural-promo-link{display:inline-flex;gap:12px;align-items:center;margin-top:20px;padding:13px 16px;background:#fff;color:#092846!important;font-size:10px;font-weight:800}
+    .supply-architectural-promo-index{display:grid;gap:0;border-top:1px solid #ffffff42}
+    .supply-architectural-promo-index span{padding:14px 4px;border-bottom:1px solid #ffffff42;color:#eff5f9;font-size:11px;font-weight:650;letter-spacing:.01em}
+    @media(max-width:720px){.supply-architectural-promo{grid-template-columns:1fr;margin:0 16px;padding:26px 22px}}
     .supply-families{padding:clamp(42px,6vw,76px) var(--hm-gutter);background:#f0f4f7}
     .supply-families-intro{max-width:760px;margin:0 auto 28px;text-align:center}
     .supply-families-intro .supply-kicker{margin:0 0 12px}
