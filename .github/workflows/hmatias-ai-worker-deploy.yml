@@ -204,6 +204,7 @@ jobs:
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID }}
+      SOURCE_AO_API_BASE: ${{ vars.SOURCE_AO_STAGING_API_BASE || secrets.SOURCE_AO_STAGING_API_BASE }}
       SOURCE_AO_PREVIEW_ORIGIN: https://hmatias-astro-preview-git-qa-base-hmatias-astro-ebe7d7-hmatias.vercel.app
     steps:
       - name: Checkout repository
@@ -236,12 +237,30 @@ jobs:
           if (config.name !== 'hmatias-ai-assistant-staging') throw new Error('Unexpected staging Worker identity');
           if (config.vars?.SERVICE_NAME !== 'hmatias-ai-assistant-staging') throw new Error('Unexpected staging service name');
           if (!origins.includes(process.env.SOURCE_AO_PREVIEW_ORIGIN)) throw new Error('Vercel preview origin is not allowlisted');
-          if (Object.hasOwn(config.vars || {}, 'SOURCE_AO_PUBLIC_API_BASE')) throw new Error('Staging must not access SOURCE AO API until its staging backend is approved');
-          console.log('PASS: isolated SOURCE AO assistant staging config.');
+          if (Object.hasOwn(config.vars || {}, 'SOURCE_AO_PUBLIC_API_BASE')) throw new Error('The committed staging config must not contain the protected API endpoint');
+          const api = new URL(process.env.SOURCE_AO_API_BASE || '');
+          if (api.protocol !== 'https:' || !api.hostname.endsWith('.workers.dev') || !/(?:^|[.-])staging(?:[.-]|$)/i.test(api.hostname) || api.pathname !== '/' || api.search || api.hash) {
+            throw new Error('SOURCE_AO_API_BASE must be an exact HTTPS staging workers.dev origin');
+          }
+          console.log('PASS: isolated SOURCE AO assistant staging config and protected API origin.');
+          NODE
+      - name: Generate temporary staging-only AI config
+        working-directory: cloudflare-ai
+        run: |
+          node --input-type=module <<'NODE'
+          import { readFileSync, writeFileSync } from 'node:fs';
+          const config = JSON.parse(readFileSync('wrangler.staging.jsonc', 'utf8'));
+          const api = new URL(process.env.SOURCE_AO_API_BASE);
+          if (api.protocol !== 'https:' || !api.hostname.endsWith('.workers.dev') || !/(?:^|[.-])staging(?:[.-]|$)/i.test(api.hostname) || api.pathname !== '/' || api.search || api.hash) {
+            throw new Error('Refusing to inject a non-staging SOURCE AO API origin.');
+          }
+          config.vars.SOURCE_AO_PUBLIC_API_BASE = api.origin;
+          writeFileSync('wrangler.staging.runtime.jsonc', JSON.stringify(config, null, 2) + '\\n');
+          console.log('Generated temporary SOURCE AO assistant staging config; endpoint value withheld.');
           NODE
       - name: Deploy isolated staging Worker
         working-directory: cloudflare-ai
-        run: npx --yes wrangler@4 deploy --config wrangler.staging.jsonc
+        run: npx --yes wrangler@4 deploy --config wrangler.staging.runtime.jsonc
       - name: Verify staging Worker health
         shell: bash
         run: |
@@ -275,3 +294,6 @@ jobs:
           if (typeof answer !== 'string' || !answer.trim()) throw new Error('Staging assistant returned no AI answer');
           console.log('PASS: SOURCE AO preview receives a real AI answer from its isolated staging Worker.');
           NODE
+      - name: Remove temporary staging AI config
+        if: always()
+        run: rm -f cloudflare-ai/wrangler.staging.runtime.jsonc
