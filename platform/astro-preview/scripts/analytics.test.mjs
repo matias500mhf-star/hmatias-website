@@ -113,3 +113,23 @@ test("Business Services quotation CTAs have unique analytics attributes", async 
   assert.doesNotMatch(business, /data-analytics-service="business_services"[^>]*data-analytics-service=/);
   assert.doesNotMatch(business, /data-analytics-method="whatsapp"[^>]*data-analytics-method=/);
 });
+
+test("all Supply subroutes, including Architectural Solutions, are attributed to Supply", () => {
+  assert.ok(analytics.includes("if (/^\\/(?:en\\/)?supply(?:\\/|$)/.test(p)) return \"supply\";"));
+});
+
+test("Architectural Solutions quotations and manufacturer catalogue clicks carry safe analytics labels in PT and EN", async () => {
+  const pages = [
+    "../src/pages/supply/solucoes-arquitetonicas/index.astro",
+    "../src/pages/en/supply/architectural-solutions/index.astro",
+  ];
+  for (const path of pages) {
+    const content = await readFile(new URL(path, import.meta.url), "utf8");
+    assert.match(content, /data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq"/);
+    assert.match(content, /data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="contact_form"/);
+    assert.match(content, /data-analytics-event="catalogue_open" data-analytics-catalogue="xiao_heng_product"/);
+    assert.equal((content.match(/data-analytics-method="smart_rfq"/g) || []).length, 19,
+      "Each page must measure the two RFQ CTAs and all 17 product quotation actions.");
+    assert.equal((content.match(/data-analytics-catalogue="xiao_heng_product"/g) || []).length, 17);
+  }
+});

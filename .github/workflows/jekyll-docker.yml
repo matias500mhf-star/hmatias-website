@@ -82,6 +82,7 @@ jobs:
             --exclude 'platform/' \
             --exclude 'node_modules/' \
             --exclude '.source-ao-production-release' \
+            --exclude '*.b64.part-*' \
             --exclude 'SECURITY.md' \
             --exclude 'OWNERSHIP.md' \
             --exclude 'README.md' \
@@ -119,6 +120,10 @@ jobs:
             --exclude 'source-ao/website-leads-ops.js'
           node source-ao/backend/scripts/public-data.mjs "$out/source-ao/data"
           node platform/astro-preview/scripts/noindex-legacy-pages.mjs "$out"
+          if find "$out" -type f -name "*.b64.part-*" -print -quit | grep -q .; then
+            echo "::error::Base64 transport chunks must never enter the public site artifact."
+            exit 1
+          fi
           test -f "$out/index.html"
           test -f "$out/en/index.html"
           test -f "$out/contacto/index.html"
