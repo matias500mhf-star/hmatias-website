@@ -4,7 +4,7 @@ import {allowedConfiguredPublicOrigin} from './public-cors.js';
 import {verifyPublicTurnstile} from './public-intake-security.js';
 
 const PARTNER_TYPES=new Set(['supplier','subcontractor','service_provider','technical_partner','strategic_partner']);
-const COUNTRIES=new Set(['AO','NA','ZA']);
+const COUNTRIES=new Set(['AO','NA','ZA','CN','IN','TR','AE','PT','ES','DE','GB','US','BR','EG','ZM','CD','MZ','OT']);
 const STATUSES=new Set(['pending_review','under_review','accepted','rejected']);
 const enc=new TextEncoder();
 const PRIVACY_NOTICE_VERSION='source-ao-partner-privacy-2026-11';
