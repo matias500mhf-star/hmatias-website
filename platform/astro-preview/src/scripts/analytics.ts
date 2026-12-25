@@ -89,7 +89,7 @@ if (
     const p = pathname.toLowerCase();
     if (/\/(?:construcao|construction)\/$/.test(p)) return "construction";
     if (/\/facilities\/$/.test(p)) return "facilities";
-    if (/\/supply\/$/.test(p)) return "supply";
+    if (/^\/(?:en\/)?supply(?:\/|$)/.test(p)) return "supply";
     if (/\/business-services\/$/.test(p)) return "business_services";
     if (/\/(?:clean|post-construction-cleaning)\/$/.test(p)) return "clean";
     return null;

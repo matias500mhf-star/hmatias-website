@@ -5,7 +5,7 @@ const routes = [
   {
     path: "/supply/solucoes-arquitetonicas/",
     language: "pt-AO",
-    title: "Soluções arquitectónicas",
+    title: "Soluções arquitetónicas",
     supplyPath: "/supply/",
     quotationPath: "/source-ao/smart-rfq/",
     manufacturerLink: "Consultar catálogo público XIAO HENG",
@@ -28,11 +28,13 @@ test.describe("HMATIAS Architectural Solutions", () => {
       await expect(page.locator("h1")).toContainText(route.title);
       await expect(page.locator("[data-product-family]")).toHaveCount(6);
       await expect(page.locator("[data-product-card]")).toHaveCount(17);
-      await expect(page.locator(".architectural-product-card img")).toHaveCount(17);
-      const productImageAudit = await page.locator(".architectural-product-card img").evaluateAll((images) =>
-        images.every((image) => image.getAttribute("alt")?.trim() && image.getAttribute("src")?.startsWith("https://tzxh-material.com/wp-content/uploads/")),
+      await expect(page.locator(".architectural-product-placeholder")).toHaveCount(17);
+      await expect(page.locator(".architectural-product-card img")).toHaveCount(0);
+      const placeholderAudit = await page.locator(".architectural-product-placeholder").evaluateAll((items) =>
+        items.every((item) => item.getAttribute("role") === "img" && item.getAttribute("aria-label")?.trim()),
       );
-      expect(productImageAudit).toBe(true);
+      expect(placeholderAudit).toBe(true);
+      
       await expect(page.locator(".architectural-button-light").first()).toHaveAttribute("href", new RegExp(`^${route.quotationPath.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\?category=construction&request=`));
       await expect(page.locator(".architectural-reference a")).toHaveAttribute("href", "https://tzxh-material.com/products/");
       await expect(page.locator(".architectural-reference a")).toContainText(route.manufacturerLink);
