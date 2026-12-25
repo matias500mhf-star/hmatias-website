@@ -284,7 +284,7 @@ jobs:
             --request POST 'https://hmatias-ai-assistant-staging.matias500-mhf.workers.dev/api/ai' \
             --header "Origin: $SOURCE_AO_PREVIEW_ORIGIN" \
             --header 'Content-Type: application/json' \
-            --data '{"message":"O que faz o SOURCE AO? Responda de forma breve."}')"
+            --data '{"message":"Procuro discos diamantados de 115 mm para Luanda. Quais referências públicas estão disponíveis?"}')"
           [ "$code" = "200" ] || { echo "::error::Staging assistant returned HTTP $code"; cat "$response"; exit 1; }
           grep -Fqi "access-control-allow-origin: $SOURCE_AO_PREVIEW_ORIGIN" "$headers" || { echo "::error::Staging assistant CORS did not allow the exact preview origin"; cat "$headers"; exit 1; }
           node --input-type=module - "$response" <<'NODE'
