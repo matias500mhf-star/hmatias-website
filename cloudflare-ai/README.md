@@ -18,7 +18,7 @@ The separate staging assistant is configured by `cloudflare-ai/wrangler.staging.
 - Rate limiting: `RATE_LIMITER`, 20 requests per 60 seconds. Cloudflare documents these limits as approximate and applied independently by Cloudflare location; they are not a globally strict cap.
 - CORS: `ALLOWED_ORIGINS` is restricted to the legacy isolated Pages preview and the exact Vercel PR #327 preview origin (`https://hmatias-astro-preview-git-qa-base-hmatias-astro-ebe7d7-hmatias.vercel.app`).
 - No D1, KV, R2, service bindings, production routes or secrets are configured.
-- `SOURCE_AO_PUBLIC_API_BASE` is deliberately absent. Do not connect the assistant to the SOURCE AO API until its separate staging Worker, D1 migrations, public endpoint and privacy tests have passed.
+- `SOURCE_AO_PUBLIC_API_BASE` is absent from the committed config. The PR workflow injects it only into a temporary staging config after the read-only SOURCE AO preflight verifies the staging D1, API search endpoint, required secret names and staging web endpoint. It is never set on the public production Worker.
 
 From the `cloudflare-ai` directory, after explicit approval and confirmation that the rate-limit namespace ID is unique in the account:
 
