@@ -35,7 +35,7 @@ assert.match(source,/sourceao[.]js[?]v=[a-zA-Z0-9._-]+/);
 assert.ok(source.includes('class="source-header-email"') && source.includes('../images/contact-email.svg'));
 assert.ok(partnerForm.includes('Empresas de outros mercados, incluindo Portugal e China'));
 assert.ok(partnerForm.includes('mailto:geral@comercialhmatiasps.com'));
-assert.ok(partnerApi.includes("const COUNTRIES=new Set(['AO','NA','ZA']);"));
+assert.ok(partnerApi.includes("const COUNTRIES=new Set(['AO','NA','ZA','CN','IN','TR','AE','PT','ES','DE','GB','US','BR','EG','ZM','CD','MZ','OT']);"));
 for(const path of ['index.html','en.html']){
   const home=read(path);
   assert.ok(home.includes('class="home-proof"'),'Homepage proof row missing: '+path);
