@@ -31,7 +31,7 @@ test('staging targets reject the institutional production host and its subdomain
   ]){
     assert.throws(
       ()=>assertNonProductionHttpsTarget(value),
-      /production domain/
+      /HMATIAS production domain/
     );
   }
 });
@@ -60,7 +60,7 @@ test('staging API rejects Cloud Run, AI Studio and non-staging Worker hosts',()=
     'https://source-ao-api-staging.matias500-mhf.workers.dev/path',
     'https://source-ao-api-staging.matias500-mhf.workers.dev?x=1'
   ]) {
-    assert.throws(()=>assertStagingApiTarget(value),/isolated source-ao-api-staging/);
+    assert.throws(()=>assertStagingApiTarget(value),/exact isolated origin source-ao-api-staging/);
   }
 });
 
@@ -116,7 +116,7 @@ test('staging web Worker origin is derived from the isolated API Worker account 
 test('an explicitly configured staging web Worker origin is retained after validation',()=>{
   assert.equal(
     resolveStagingWebOrigin({
-      apiBase:'https://source-ao-api-staging.example-account.workers.dev',
+      apiBase:'https://source-ao-api-staging.matias500-mhf.workers.dev',
       configuredOrigin:'https://source-ao-web-staging.matias500-mhf.workers.dev'
     }),
     'https://source-ao-web-staging.example-account.workers.dev'
@@ -126,24 +126,24 @@ test('an explicitly configured staging web Worker origin is retained after valid
 test('staging web Worker origin refuses unknown API hostnames without an explicit origin',()=>{
   assert.throws(
     ()=>resolveStagingWebOrigin({apiBase:'https://api-staging.example.org'}),
-    /must use the isolated source-ao-api-staging/
+    /must use the exact isolated origin source-ao-api-staging/
   );
 });
 
 test('staging web Worker origin refuses production hosts',()=>{
   assert.throws(
     ()=>resolveStagingWebOrigin({
-      apiBase:'https://source-ao-api-staging.example-account.workers.dev',
+      apiBase:'https://source-ao-api-staging.matias500-mhf.workers.dev',
       configuredOrigin:'https://admin.comercialhmatiasps.com'
     }),
-    /production domain/
+    /HMATIAS production domain/
   );
 });
 
 test('staging web Worker origin must differ from the API Worker origin',()=>{
   assert.throws(
     ()=>resolveStagingWebOrigin({
-      apiBase:'https://source-ao-api-staging.example-account.workers.dev',
+      apiBase:'https://source-ao-api-staging.matias500-mhf.workers.dev',
       configuredOrigin:'https://source-ao-api-staging.example-account.workers.dev'
     }),
     /must be a distinct Worker origin/
