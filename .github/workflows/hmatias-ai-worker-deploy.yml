@@ -258,6 +258,9 @@ jobs:
           writeFileSync('wrangler.staging.runtime.jsonc', JSON.stringify(config, null, 2) + '\n');
           console.log('Generated temporary SOURCE AO assistant staging config; endpoint value withheld.');
           NODE
+      - name: Validate generated staging-only AI config
+        working-directory: cloudflare-ai
+        run: npx --yes wrangler@4 deploy --dry-run --config wrangler.staging.runtime.jsonc
       - name: Deploy isolated staging Worker
         working-directory: cloudflare-ai
         run: npx --yes wrangler@4 deploy --config wrangler.staging.runtime.jsonc
