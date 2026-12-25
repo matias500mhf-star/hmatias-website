@@ -52,7 +52,7 @@ test("Supply labels are localised in Portuguese and retained in English across h
   assert.ok(homeEn.includes("private clients in Angola"));
   assert.ok(homeEn.includes('id="supply-home-heading">Supply & Procurement'));
   assert.ok(homeEn.includes("Open catalogues by QR"));
-  assert.ok(supplyPt.includes('title="HMATIAS Supply | Fornecimento Técnico e Soluções Arquitectónicas"'));
+  assert.ok(supplyPt.includes('title="HMATIAS Supply | Fornecimento Técnico e Soluções Arquitetónicas"'));
   assert.ok(supplyPt.includes("HMATIAS · COMPRAS E FORNECIMENTO"));
   assert.ok(supplyPt.includes('<h1 id="supply-main-heading">Catálogos técnicos. <em>Fornecimento sob consulta.</em></h1>'));
   assert.ok(supplyEn.includes('title="HMATIAS Supply | Technical Sourcing and Architectural Solutions"'));
