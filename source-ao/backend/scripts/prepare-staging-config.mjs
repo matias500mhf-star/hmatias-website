@@ -72,7 +72,9 @@ const config={
     ZOHO_ACCOUNTS_BASE_URL:'https://accounts.zoho.com',
     ZOHO_MAIL_API_BASE_URL:'https://mail.zoho.com',
     SOURCE_AO_ALERT_FROM:'geral@comercialhmatiasps.com',
-    SOURCE_AO_ALERT_TO:'geral@comercialhmatiasps.com'
+    SOURCE_AO_ALERT_TO:'geral@comercialhmatiasps.com',
+    ZOHO_MAIL_WEBHOOK_ENABLED:'true',
+    ZOHO_MAIL_WEBHOOK_TO:'geral@comercialhmatiasps.com'
   }
 };
 

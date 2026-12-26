@@ -3,6 +3,9 @@ const enc = new TextEncoder();
 export function rateLimitPolicy(request, pathname='') {
   if (request.method === 'OPTIONS' || pathname === '/health' || pathname === '/ready') return null;
 
+  if (request.method === 'POST' && pathname === '/api/webhooks/zoho/mail') {
+    return {bucket:'zoho-mail-webhook', limit:120, windowSeconds:60};
+  }
   if (request.method === 'POST' && pathname === '/api/website-leads') {
     return {bucket:'website-lead-create', limit:4, windowSeconds:600};
   }

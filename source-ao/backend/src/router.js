@@ -14,6 +14,7 @@ import {runMaintenance} from './maintenance.js';
 import {sendPendingIntakeAlerts,intakeAlertStatus} from './intake-alerts.js';
 import {websiteLeadDesk} from './website-lead-desk.js';
 import {websiteLeadConfig,websiteLeadCors,createWebsiteLead,listWebsiteLeads,getWebsiteLead,updateWebsiteLeadStatus,deliverWebsiteLeadAlerts,pruneWebsiteLeads} from './website-leads.js';
+import {handleZohoMailWebhook,pruneZohoMailWebhookEvents} from './zoho-mail-webhook.js';
 import {publicSearch} from './public-search.js';
 import {smartSearchPlan} from './smart-search.js';
 import {procurementMission} from './procurement-mission.js';
@@ -178,6 +179,8 @@ export default {
           }
         }else if(request.method==='GET' && url.pathname==='/api/public-intake/config'){
           response=publicIntakeConfig(request,env);
+        }else if(request.method==='POST' && url.pathname==='/api/webhooks/zoho/mail'){
+          response=await handleZohoMailWebhook(request,env);
         }else if(request.method==='GET' && url.pathname==='/api/website-leads/config'){
           response=websiteLeadConfig(request,env);
         }else if(request.method==='OPTIONS' && url.pathname==='/api/website-leads'){
@@ -407,6 +410,8 @@ export default {
         if(cron==='17 2 * * *'){
           const websitePruned=await pruneWebsiteLeads(env);
           console.log(JSON.stringify({type:'hmatias_website_leads_retention',deleted:websitePruned}));
+          const zohoWebhookPruned=await pruneZohoMailWebhookEvents(env);
+          console.log(JSON.stringify({type:'zoho_mail_webhook_retention',deleted:zohoWebhookPruned}));
           const result=await runMaintenance(env);
           console.log(JSON.stringify({type:'source_ao_maintenance',...result}));
         }
