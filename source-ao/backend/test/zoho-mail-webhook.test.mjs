@@ -38,6 +38,12 @@ test('registers the Zoho first-delivery secret only after validating its HMAC si
  assert.equal(JSON.stringify(saved).includes('THIS MUST NOT BE STORED'),false);
  assert.equal(JSON.stringify([...db.events.values()]).includes('Pedido de cotação'),false);
 });
+test('accepts Zoho initial configuration handshake even when its sample payload is not for the target mailbox',async()=>{
+ const db=database(),sample={...payload,toAddress:'sample@example.invalid'},body=JSON.stringify(sample);
+ const response=await handleZohoMailWebhook(request(body,await sign(body),secret),env(db));
+ assert.equal(response.status,200);assert.deepEqual(await response.json(),{ok:true,registered:true,accepted:false});
+ assert.equal(db.config.has('mail'),true);assert.equal(db.events.size,0);
+});
 test('uses the stored encrypted secret on later Zoho deliveries and ignores spoofed secret headers',async()=>{
  const db=database(),body=JSON.stringify(payload);db.config.set('mail',await encryptPrivateText(secret,key));
  assert.equal((await handleZohoMailWebhook(request(body,await sign(body),'attacker-secret'),env(db))).status,200);

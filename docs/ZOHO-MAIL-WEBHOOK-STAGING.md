@@ -18,7 +18,7 @@ Only the configured HMATIAS recipient `geral@comercialhmatiasps.com` is accepted
 5. Choose **Mail** as the entity.
 6. Filter the recipient/To field to `geral@comercialhmatiasps.com`.
 7. Enable **Limited Data List** so Zoho sends only Subject, From, To and time fields.
-8. Save the configuration. Zoho sends an initial POST to validate the endpoint. The first valid delivery supplies `X-Hook-Secret`; the receiver validates its signature and stores the secret encrypted in staging D1.
+8. Save the configuration. Zoho sends an initial POST to validate the endpoint. The first valid delivery supplies `X-Hook-Secret`; the receiver validates its signature and stores the secret encrypted in staging D1. If Zoho's initial validation payload is only a sample and is not addressed to the HMATIAS mailbox, the receiver acknowledges the handshake but does not register it as a mail event.
 9. Send a controlled test email to `geral@comercialhmatiasps.com` and verify the receiver returns HTTP 200.
 
 Do not paste webhook URLs, secrets, OAuth credentials, or captured headers into ChatGPT or issue trackers.
