@@ -3,7 +3,7 @@ import {expect,test} from "@playwright/test";
 test.describe("HMATIAS homepage visual selection",()=>{
   for(const route of [
     {path:"/",lang:"pt-AO",welcome:"BEM-VINDO À HMATIAS",hero:"Interior em construção com alvenaria, tubagens e caixas técnicas embutidas",image:"instalacoes-embutidas-construcao",slogan:"Construímos confiança. Entregamos soluções.",alts:["Retroescavadora","Pavilhões rurais","tubagens"]},
-    {path:"/en/",lang:"en",welcome:"WELCOME TO HMATIAS",hero:"Building interior under construction with masonry, pipework and embedded service boxes",image:"anexo-coberto-estrutura-metalica",slogan:"We build trust. We deliver solutions.",alts:["Backhoe","Completed rural pavilions","embedded service boxes"]},
+    {path:"/en/",lang:"en",welcome:"WELCOME TO HMATIAS",hero:"Building interior under construction with masonry, pipework and embedded service boxes",image:"instalacoes-embutidas-construcao",slogan:"We build trust. We deliver solutions.",alts:["Backhoe","Completed rural pavilions","embedded service boxes"]},
   ]){
     test("keeps the approved embedded technical-installations cover and exactly three selected project photographs in "+route.lang,async({page})=>{
       const response=await page.goto(route.path);
