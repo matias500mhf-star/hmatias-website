@@ -252,7 +252,7 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
       await expect(worksPt.filter({ hasText: title })).toHaveCount(1);
     }
     await expect(page.locator("#terceira-nave-avicultura, #fornecimentos, #referencias-visuais")).toHaveCount(0);
-    await expect(page.locator("#obras")).toContainText("TRABALHOS SELECCIONADOS");
+    await expect(page.locator("#obras")).toContainText("TRABALHOS SELECIONADOS");
     await expect(page.locator("#pavilhao-industrial")).toHaveCount(0);
     await assertImagesLoaded(page.locator("#obra-privada-luanda img, #obras .works-catalogue-card img"));
     await expect(privateWork.locator('img[src*="images.unsplash.com"]')).toHaveCount(0);
