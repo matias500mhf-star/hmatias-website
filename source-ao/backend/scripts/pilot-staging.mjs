@@ -31,7 +31,8 @@ await request('/api/admin/items',{method:'POST',admin:true,body:{
   category:'construction',
   specification:'PVC 110 mm — staging test only',
   unit:'unit',
-  aliases:['TEST PVC 110 mm','staging pipe']
+  aliases:['TEST PVC 110 mm','staging pipe'],
+  public_visible:true
 }});
 
 console.log('2/15 create verification request');
@@ -67,14 +68,15 @@ const approved=await request(`/api/admin/verification/${encodeURIComponent(vr.id
   item_id:itemId,
   reviewer:'SOURCE AO STAGING TEST'
 }});
-if(approved?.observation?.verification_status!=='in_stock_confirmed') throw new Error('pilot did not create in_stock_confirmed observation');
+if(approved?.observation?.verification_status!=='supplier_confirmed') throw new Error('pilot expected supplier_confirmed without reviewed physical stock evidence');
+if(approved?.observation?.evidence_verified!==false) throw new Error('pilot unexpectedly treated the supplier statement as physical stock evidence');
 
 console.log('6/15 verify public search result');
 const found=await request('/api/search?q='+encodeURIComponent(itemName)+'&location=Luanda');
 const results=found.results||[];
 const row=results.find(x=>x.id===itemId||x.name===itemName);
 if(!row) throw new Error('approved TEST item not returned by public search');
-if(row.status!=='in_stock_confirmed') throw new Error(`unexpected public status: ${row.status}`);
+if(row.status!=='supplier_confirmed') throw new Error(`unexpected public status: ${row.status}`);
 if(!row.verified_at||!row.expires_at) throw new Error('confirmed TEST result missing freshness timestamps');
 
 console.log('7/15 create synthetic customer sourcing request');
