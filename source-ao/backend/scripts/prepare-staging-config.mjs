@@ -6,9 +6,15 @@ const origin=(process.env.SOURCE_AO_STAGING_PUBLIC_ORIGIN||'').trim();
 const webOrigin=(process.env.SOURCE_AO_STAGING_WEB_ORIGIN||'').trim();
 const additionalOriginsRaw=(process.env.SOURCE_AO_STAGING_ADDITIONAL_ORIGINS||'').trim();
 const websiteLeadsTurnstileSiteKey=(process.env.WEBSITE_LEADS_TURNSTILE_SITE_KEY||'').trim();
+const zohoAccountId=(process.env.ZOHO_ACCOUNT_ID||'').trim();
 
 if(!/^[0-9a-f-]{32,40}$/i.test(d1)){
   console.error('SOURCE_AO_STAGING_D1_ID is missing or invalid');
+  process.exit(2);
+}
+
+if(!/^[0-9]{6,24}$/.test(zohoAccountId)){
+  console.error('ZOHO_ACCOUNT_ID is missing or invalid');
   process.exit(2);
 }
 
@@ -61,7 +67,12 @@ const config={
     SOURCE_AO_AI_PILOT_ENABLED:'true',
     SOURCE_AO_DISCOVERY_DAILY_LIMIT:'5',
     WEBSITE_LEAD_INTAKE_ENABLED:'true',
-    WEBSITE_LEADS_TURNSTILE_SITE_KEY:websiteLeadsTurnstileSiteKey
+    WEBSITE_LEADS_TURNSTILE_SITE_KEY:websiteLeadsTurnstileSiteKey,
+    ZOHO_ACCOUNT_ID:zohoAccountId,
+    ZOHO_ACCOUNTS_BASE_URL:'https://accounts.zoho.com',
+    ZOHO_MAIL_API_BASE_URL:'https://mail.zoho.com',
+    SOURCE_AO_ALERT_FROM:'geral@comercialhmatiasps.com',
+    SOURCE_AO_ALERT_TO:'geral@comercialhmatiasps.com'
   }
 };
 

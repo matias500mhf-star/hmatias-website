@@ -50,3 +50,26 @@ Configurar no ambiente do Worker `source-ao-api`:
 - O remetente tem de ser a caixa autenticada ou um endereço autorizado nessa conta Zoho.
 
 O envio continua bloqueado enquanto faltar qualquer variável, segredo, D1 ou chave de encriptação. A aceitação HTTP do Zoho é registada como aceite pelo fornecedor; não equivale a confirmação de entrega na caixa. A ativação da feature flag de captação continua separada e exige os testes de staging e a revisão da política de privacidade.
+
+## OAuth e ligação Cloudflare — staging PR #327
+
+Centro de dados confirmado: US `.com`.
+- OAuth: `https://accounts.zoho.com`
+- Mail API: `https://mail.zoho.com`
+- From/To: `geral@comercialhmatiasps.com`
+
+### Criar credenciais OAuth
+1. Entrar em [Zoho API Console](https://api-console.zoho.com/) com a conta que controla a caixa geral.
+2. Criar um **Self Client** (não usar Client Credentials, porque esse fluxo não fornece refresh token).
+3. Na área de geração de código, solicitar um código com os scopes mínimos `ZohoMail.accounts.READ,ZohoMail.messages.CREATE`, duração curta (10 minutos) e finalidade `HMATIAS website lead notifications`.
+4. Trocar o código uma única vez por tokens em `POST https://accounts.zoho.com/oauth/v2/token`, com `grant_type=authorization_code`, `client_id`, `client_secret` e `code`. Guardar o refresh token; não publicar nem enviar credenciais em chats ou commits.
+5. Usar o access token temporário para consultar `GET https://mail.zoho.com/api/accounts` e identificar o `accountId` associado à caixa `geral@comercialhmatiasps.com`. Não assumir nem reutilizar IDs de teste.
+
+### Ligar ao Worker Cloudflare isolado
+No GitHub: **Settings → Environments → source-ao-staging**:
+- Secrets: `ZOHO_CLIENT_ID`, `ZOHO_CLIENT_SECRET`, `ZOHO_REFRESH_TOKEN`.
+- Variable: `ZOHO_ACCOUNT_ID` (o ID numérico da caixa geral).
+
+O workflow `Source AO Staging Deploy`, executado manualmente na branch `qa-base/hmatias-astro-20261111` com a confirmação `DEPLOY-STAGING-QA`, instala esses três secrets no Worker `source-ao-api-staging` via Wrangler. O ficheiro de configuração temporário injeta o account ID, os URLs .com e os endereços From/To. A verificação de nomes confirma a presença dos secrets sem ler ou imprimir os seus valores.
+
+**Limite de segurança:** esta integração prepara apenas staging. Não altera o Worker `source-ao-api` de produção, não activa formulários no domínio oficial e não envia emails de teste automaticamente. Após o deploy de staging, executar um teste controlado de entrega antes de considerar a integração validada.
