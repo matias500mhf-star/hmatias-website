@@ -6,7 +6,13 @@ if(!base||!token||!supplierId){
   process.exit(2);
 }
 
-const headers={accept:'application/json','content-type':'application/json'};
+const stagingOrigin=(process.env.SOURCE_AO_STAGING_WEB_ORIGIN||'').trim();
+let parsedStagingOrigin;
+try{parsedStagingOrigin=new URL(stagingOrigin);}catch{throw new Error('SOURCE_AO_STAGING_WEB_ORIGIN must be set to the approved Staging web Worker origin');}
+if(parsedStagingOrigin.protocol!=='https:'||parsedStagingOrigin.origin!==stagingOrigin||parsedStagingOrigin.pathname!=='/'||parsedStagingOrigin.search||parsedStagingOrigin.hash){
+  throw new Error('SOURCE_AO_STAGING_WEB_ORIGIN is not a canonical HTTPS origin');
+}
+const headers={accept:'application/json','content-type':'application/json',origin:stagingOrigin};
 const adminHeaders={...headers,authorization:`Bearer ${token}`};
 const request=async(path,{method='GET',body,admin=false}={})=>{
   const res=await fetch(base+path,{method,headers:admin?adminHeaders:headers,body:body?JSON.stringify(body):undefined});
@@ -88,7 +94,8 @@ const sourcing=await request('/api/sourcing-requests',{method:'POST',body:{
   unit:'unit',
   location:'Luanda',
   requester_contact:syntheticContact,
-  contact_channel:'email'
+  contact_channel:'email',
+  turnstileToken:'XXXX.DUMMY.TOKEN.XXXX'
 }});
 if(!sourcing?.request?.id||!sourcing?.request?.reference||!sourcing?.request?.status_path) throw new Error('sourcing request missing private tracking fields');
 
