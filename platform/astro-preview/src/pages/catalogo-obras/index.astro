@@ -10,9 +10,6 @@ import sitePreparation from "../../../../../images/catalogue/terraplanagem-prepa
 import masonry from "../../../../../images/catalogue/alvenaria-elementos-estruturais.webp";
 import embeddedServices from "../../../../../images/catalogue/instalacoes-embutidas-construcao.webp";
 
-import luandaOverview from "../../../../../images/catalogue/obra-privada-luanda-alvenaria-vista-geral.avif";
-import luandaFormwork from "../../../../../images/catalogue/obra-privada-luanda-cofragem-armadura-fundacao.avif";
-import luandaMasonry from "../../../../../images/catalogue/obra-privada-luanda-detalhe-alvenaria.avif";
 
 const works = [
   {category:"Coberturas · Manutenção",title:"Intervenção em cobertura metálica",description:"Registo fotográfico de uma substituição localizada de chapas perfiladas, integrada na cobertura existente.",image:roofMaintenance,alt:"Chapas metálicas perfiladas novas e existentes numa cobertura em intervenção"},
@@ -40,36 +37,9 @@ const isProductionBuild = isPublicProductionBuild(siteHostname);
         </div>
       </div>
     </section>
-    <nav class="works-catalogue-index" aria-label="Navegação do catálogo">
-      <a href="#obra-privada-luanda">01 · Obra em destaque</a>
-      <a href="#obras">02 · Galeria de trabalhos</a>
-    </nav>
-    <section class="works-catalogue-featured section-pad" id="obra-privada-luanda" aria-labelledby="obra-privada-luanda-heading">
-      <div class="works-catalogue-featured-heading">
-        <div>
-          <p class="section-kicker">01 / OBRA DOCUMENTADA</p>
-          <h2 id="obra-privada-luanda-heading">Fundações e alvenaria<br /><em>obra privada · Luanda.</em></h2>
-        </div>
-        <dl class="works-catalogue-project-meta">
-          <div><dt>Localização</dt><dd>Luanda, Angola</dd></div>
-          <div><dt>Cliente</dt><dd>Entidade privada · identidade confidencial</dd></div>
-        </dl>
-      </div>
-      <p class="works-catalogue-featured-description">Registo fotográfico de uma intervenção de construção civil em Luanda. As imagens documentam a montagem de cofragem e o posicionamento de armaduras num elemento de fundação, o assentamento de blocos de betão e a execução de uma parede com vão de acesso. A identificação do cliente é omitida a seu pedido.</p>
-      <div class="works-catalogue-featured-grid">
-        <figure><a class="works-photo-link" href={luandaFormwork.src} target="_blank" rel="noopener noreferrer" aria-label="Abrir fotografia ampliada: Cofragem e armadura"><Picture src={luandaFormwork} alt="Cofragem e armaduras posicionadas num elemento de fundação numa obra privada em Luanda" widths={[480,720,960,1120]} sizes="(max-width:650px) 100vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={94} loading="lazy" decoding="async" /></a><figcaption><strong>01 · Cofragem e armadura</strong><span>Preparação de elemento de fundação</span><a class="works-image-open" href={luandaFormwork.src} target="_blank" rel="noopener noreferrer">Abrir fotografia em tamanho original ↗</a></figcaption></figure>
-        <figure><a class="works-photo-link" href={luandaMasonry.src} target="_blank" rel="noopener noreferrer" aria-label="Abrir fotografia ampliada: Alvenaria em blocos"><Picture src={luandaMasonry} alt="Pormenor de parede em blocos de betão numa obra privada em Luanda" widths={[480,720,960,1120]} sizes="(max-width:650px) 100vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={94} loading="lazy" decoding="async" /></a><figcaption><strong>02 · Alvenaria em blocos</strong><span>Detalhe de assentamento</span><a class="works-image-open" href={luandaMasonry.src} target="_blank" rel="noopener noreferrer">Abrir fotografia em tamanho original ↗</a></figcaption></figure>
-        <figure><a class="works-photo-link" href={luandaOverview.src} target="_blank" rel="noopener noreferrer" aria-label="Abrir fotografia ampliada: Parede e vão de acesso"><Picture src={luandaOverview} alt="Parede em blocos de betão com vão de acesso numa obra privada em Luanda" widths={[480,720,960,1120]} sizes="(max-width:650px) 100vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={94} loading="lazy" decoding="async" /></a><figcaption><strong>03 · Parede e vão de acesso</strong><span>Vista geral da frente de alvenaria</span><a class="works-image-open" href={luandaOverview.src} target="_blank" rel="noopener noreferrer">Abrir fotografia em tamanho original ↗</a></figcaption></figure>
-      </div>
-      <p class="works-catalogue-case-note">A localização é indicada ao nível do município para preservar a confidencialidade do cliente. As fotografias documentam fases de execução e não constituem, isoladamente, um auto de medição ou certificado técnico.</p>
-    </section>
-
-
-    
-
     <section class="works-catalogue-body section-pad" id="obras" aria-labelledby="pages-catalogo-obras-index-section-2-heading">
       <div class="section-heading">
-        <div><div class="section-kicker">02 / TRABALHOS SELECIONADOS</div><h2 id="pages-catalogo-obras-index-section-2-heading">Registos de execução<br /><em>por especialidade.</em></h2></div>
+        <div><div class="section-kicker">01 / TRABALHOS SELECIONADOS</div><h2 id="pages-catalogo-obras-index-section-2-heading">Registos de execução<br /><em>por especialidade.</em></h2></div>
         <p>Seleção curada de registos fotográficos, organizada por especialidade de construção. As legendas descrevem apenas o que é visível em cada fotografia original.</p>
       </div>
       <div class="works-catalogue-grid">

@@ -13,23 +13,21 @@ As fotografias continuam sujeitas a validação editorial: não se deve associar
 
 ## Estrutura pública após a revisão
 
-O catálogo PT e EN fica reduzido a duas áreas:
-1. Uma obra privada em destaque, em Luanda, com três fotografias autorizadas, sem identificação do cliente.
-2. Uma galeria seleccionada com cinco registos fotográficos, organizada por especialidade.
+O catálogo PT e EN apresenta uma única galeria seleccionada com cinco fotografias, organizada por especialidade. Não existe actualmente uma ficha de obra destacada com fotografias de fundações e alvenaria.
 
-Não se apresentam cartões de materiais/logística como obras, nem uma galeria duplicada de comparativos de baixa resolução. A ficha textual de avicultura sem fotografia validada foi retirada da apresentação pública, sem apagar o registo interno.
+Não se apresentam cartões de materiais/logística como obras, nem uma galeria duplicada de comparativos de baixa resolução. A ficha textual de avicultura sem fotografia validada também foi retirada da apresentação pública, sem apagar o registo interno.
 
-### Fotografias da obra privada em Luanda
+### Fotografias retiradas da publicação
 
-| Ficheiro publicado | Origem registada | Conteúdo visível |
-|---|---|---|
-| `obra-privada-luanda-cofragem-armadura-fundacao.avif` | `02_cofragem_fundacao_recorte_original_sem_pessoas.jpg` | Cofragem e armaduras posicionadas num elemento de fundação |
-| `obra-privada-luanda-detalhe-alvenaria.avif` | `03_detalhe_alvenaria_fundacao_recorte_original.jpg` | Pormenor de parede em blocos de betão |
-| `obra-privada-luanda-alvenaria-vista-geral.avif` | `01_fachada_alvenaria_fotografia_original.jpg` | Parede em blocos com vão de acesso e frente de alvenaria |
+As três imagens da antiga ficha “Fundações e alvenaria · obra privada · Luanda” foram retiradas do catálogo público por decisão do utilizador, por não atingirem a qualidade visual exigida. Não devem ser reintegradas nas páginas PT/EN sem nova avaliação e aprovação expressa.
 
-**Dados autorizados para exibição:** Luanda, Angola; cliente privado com identidade confidencial, a pedido do cliente. Não publicar nome, morada exacta, coordenadas ou outros elementos identificativos.
+- `obra-privada-luanda-cofragem-armadura-fundacao.avif`
+- `obra-privada-luanda-detalhe-alvenaria.avif`
+- `obra-privada-luanda-alvenaria-vista-geral.avif`
 
-### Seis fotografias mantidas na galeria
+Os ficheiros permanecem no repositório-fonte como arquivo; deixaram de ser importados pelas páginas públicas do catálogo.
+
+### Cinco fotografias mantidas na galeria
 
 | Ficheiro | Descrição visual permitida | Limite editorial |
 |---|---|---|
@@ -74,7 +72,9 @@ A composição `Gemini_Generated_Image_17rpcq17rpcq17rp.jpeg` foi excluída da s
 - Secções duplicadas de fornecimento/logística e referências visuais removidas do catálogo.
 - Testes actualizados para validar cinco cartões em cada idioma, descodificação/carregamento das imagens e abertura do ficheiro original em nova janela.
 - As novas fotografias originais fornecidas nesta conversa foram revistas visualmente; a integração de novos ficheiros de imagem no repositório deve ser confirmada separadamente antes de afirmar que estão publicadas.
-- A revisão visual e a validação automatizada ainda dependem da aprovação dos workflows e da actualização do preview.
+- A ficha destacada de Fundações e alvenaria em Luanda e as suas três fotografias foram retiradas do catálogo PT/EN.
+- As páginas de Construção PT/EN passaram a encaminhar para a galeria geral, sem apontar para a ficha removida.
+- O preview e os testes automatizados devem confirmar que as três imagens não aparecem no HTML publicado.
 
 ## Ajustes da revisão de 26/12/2026 — acesso e qualidade
 

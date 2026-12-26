@@ -208,7 +208,7 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     expect(overflow.scroll).toBeLessThanOrEqual(overflow.client + 1);
   });
 
-  test("catálogo apresenta uma galeria curada e confirma o carregamento das fotografias PT/EN", async ({ page }) => {
+  test("catálogo apresenta a galeria curada, sem a ficha fotográfica rejeitada, e confirma o carregamento PT/EN", async ({ page }) => {
     const assertImagesLoaded = async (locator) => {
       const results = await locator.evaluateAll(async images => Promise.all(images.map(async image => {
         image.loading = "eager";
@@ -229,15 +229,8 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     };
 
     await page.goto("/catalogo-obras/");
-    const privateWork = page.locator("#obra-privada-luanda");
-    await expect(privateWork.getByRole("heading", { level: 2 })).toContainText("Fundações e alvenaria");
-    await expect(privateWork).toContainText("Luanda, Angola");
-    await expect(privateWork).toContainText("A identificação do cliente é omitida a seu pedido.");
-    await expect(privateWork.locator("img")).toHaveCount(3);
-    const portugueseAlts = await privateWork.locator("img").evaluateAll(images => images.map(image => image.alt));
-    expect(portugueseAlts.join(" ").toLowerCase()).toContain("cofragem");
-    expect(portugueseAlts.join(" ")).toContain("blocos de betão");
-    expect(portugueseAlts.join(" ")).toContain("vão de acesso");
+    await expect(page.locator("#obra-privada-luanda")).toHaveCount(0);
+    await expect(page.locator('img[src*="obra-privada-luanda"], a[href*="obra-privada-luanda"]')).toHaveCount(0);
 
     const worksPt = page.locator("#obras .works-catalogue-card");
     await expect(worksPt).toHaveCount(5);
@@ -253,23 +246,14 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.locator("#terceira-nave-avicultura, #fornecimentos, #referencias-visuais")).toHaveCount(0);
     await expect(page.locator("#obras")).toContainText("TRABALHOS SELECIONADOS");
     await expect(page.locator("#pavilhao-industrial")).toHaveCount(0);
-    await assertImagesLoaded(page.locator("#obra-privada-luanda img, #obras .works-catalogue-card img"));
-    await expect(privateWork.locator("a.works-image-open")).toHaveCount(3);
+    await assertImagesLoaded(page.locator("#obras .works-catalogue-card img"));
     await expect(worksPt.locator("a.works-image-open")).toHaveCount(5);
     await expect(worksPt.locator("a.works-image-open").first()).toHaveAttribute("target", "_blank");
-    await expect(privateWork.locator('img[src*="images.unsplash.com"]')).toHaveCount(0);
 
     await page.goto("/en/works-catalogue/");
-    const englishWork = page.locator("#private-project-luanda");
+    await expect(page.locator("#private-project-luanda")).toHaveCount(0);
+    await expect(page.locator('img[src*="obra-privada-luanda"], a[href*="obra-privada-luanda"]')).toHaveCount(0);
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Works catalogue");
-    await expect(englishWork.getByRole("heading", { level: 2 })).toContainText("Foundations and masonry");
-    await expect(englishWork).toContainText("Luanda, Angola");
-    await expect(englishWork).toContainText("identity confidential");
-    await expect(englishWork.locator("img")).toHaveCount(3);
-    const englishAlts = await englishWork.locator("img").evaluateAll(images => images.map(image => image.alt));
-    expect(englishAlts.join(" ")).toContain("Formwork");
-    expect(englishAlts.join(" ")).toContain("concrete-block");
-    expect(englishAlts.join(" ")).toContain("access opening");
 
     const worksEn = page.locator("#works .works-catalogue-card");
     await expect(worksEn).toHaveCount(5);
@@ -284,11 +268,9 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     }
     await expect(page.locator("#third-poultry-house, #supply-records, #visual-references")).toHaveCount(0);
     await expect(page.locator("#works")).toContainText("SELECTED WORK");
-    await assertImagesLoaded(page.locator("#private-project-luanda img, #works .works-catalogue-card img"));
-    await expect(englishWork.locator("a.works-image-open")).toHaveCount(3);
+    await assertImagesLoaded(page.locator("#works .works-catalogue-card img"));
     await expect(worksEn.locator("a.works-image-open")).toHaveCount(5);
     await expect(worksEn.locator("a.works-image-open").first()).toHaveAttribute("target", "_blank");
-    await expect(englishWork.locator('img[src*="images.unsplash.com"]')).toHaveCount(0);
 
     await page.setViewportSize({ width: 390, height: 844 });
     for (const route of ["/catalogo-obras/", "/en/works-catalogue/"]) {
@@ -301,11 +283,11 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     }
 
     await page.goto("/construcao/");
-    await expect(page.getByRole("link", { name: /registo fotográfico de fundações e alvenaria em Luanda/i }))
-      .toHaveAttribute("href", "/catalogo-obras/#obra-privada-luanda");
+    await expect(page.getByRole("link", { name: /catálogo de obras e trabalhos executados/i }))
+      .toHaveAttribute("href", "/catalogo-obras/#obras");
     await page.goto("/en/construction/");
-    await expect(page.getByRole("link", { name: /foundations and masonry record for Luanda/i }))
-      .toHaveAttribute("href", "/en/works-catalogue/#private-project-luanda");
+    await expect(page.getByRole("link", { name: /selected works and project records/i }))
+      .toHaveAttribute("href", "/en/works-catalogue/#works");
   });
 
   test("âncoras internas apontam para secções existentes", async ({ page }) => {
