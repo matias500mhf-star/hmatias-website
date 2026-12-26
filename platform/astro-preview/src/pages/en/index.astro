@@ -7,7 +7,7 @@ import ProjectGallery from "../../components/ProjectGallery.astro";
 import PartnerSection from "../../components/PartnerSection.astro";
 import ContactSection from "../../components/ContactSection.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
-import heroPhoto from "../../../../../images/catalogue/anexo-coberto-estrutura-metalica.webp";
+import heroPhoto from "../../../../../images/catalogue/instalacoes-embutidas-construcao.webp";
 ---
 
 <BaseLayout
@@ -36,16 +36,16 @@ import heroPhoto from "../../../../../images/catalogue/anexo-coberto-estrutura-m
       <div class="hero-image-wrap">
         <Picture
           src={heroPhoto}
-          alt="Covered annex with a steel structure and tiled roof"
+          alt="Building interior under construction with masonry, pipework and embedded service boxes"
           widths={[480, 720, 960, 1280, 1600]}
           sizes="(max-width: 900px) 100vw, 50vw"
           formats={["avif", "webp"]} fallbackFormat="jpg"
           quality={92}
           loading="eager"
           fetchpriority="high" decoding="async" />
-        <div class="image-index"><span>01</span><span>STEEL STRUCTURE · COVERED ANNEX</span></div>
+        <div class="image-index"><span>01</span><span>TECHNICAL INSTALLATIONS · BUILDING INTERIOR</span></div>
       </div>
-      <div class="hero-side-note">METAL STRUCTURE · CIVIL CONSTRUCTION</div>
+      <div class="hero-side-note">CIVIL CONSTRUCTION · TECHNICAL INSTALLATIONS</div>
     </section>
 
     <ServiceSection />

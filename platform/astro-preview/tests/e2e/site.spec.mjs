@@ -24,7 +24,7 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.locator("#projetos")).not.toContainText("Estrutura de betão compartimentada");
     await expect(page.locator(".partner-logo-synvor img")).toBeVisible();
     await expect(page.locator('a[href*="synvor-industrial.com"]')).toHaveCount(0);
-    await expect(page.locator(".hero-image-wrap img")).toHaveAttribute("alt", /anexo coberto|estrutura metálica/i);
+    await expect(page.locator(".hero-image-wrap img")).toHaveAttribute("alt", /instalações técnicas|tubagens|caixas técnicas embutidas/i);
     await expect(page.locator(".supply-home-points > div")).toHaveCount(4);
     await expect(page.locator(".intro, .statement")).toHaveCount(0);
   });
