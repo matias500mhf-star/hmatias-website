@@ -88,3 +88,20 @@ test("preview company profile publishes verified MPME and quality status", async
   assert.equal(profile.credentials.qualityManagement.certified, false);
   assert.equal(profile.supplierQualification.generalPrequalificationClaimed, false);
 });
+
+test("homepage structured data exposes the verified HMATIAS management contact", async () => {
+  const html = await readFile(join(dist, "index.html"), "utf8");
+  const structuredDataTag = html.match(/<script\\s+type=["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/i);
+  assert.ok(structuredDataTag, "Homepage must publish JSON-LD structured data");
+
+  const structuredData = JSON.parse(structuredDataTag[1]);
+  const organisation = structuredData["@graph"].find((entity) => entity["@type"] === "Organization");
+  assert.ok(organisation, "Structured data must include the HMATIAS Organization entity");
+
+  const managementContact = organisation.contactPoint.find(
+    (contact) => contact.contactType === "Contacto da gerência"
+  );
+  assert.ok(managementContact, "Structured data must identify the management contact");
+  assert.equal(managementContact.telephone, "+244 974 429 090");
+  assert.equal(managementContact.url, "https://wa.me/244974429090");
+});
