@@ -54,7 +54,8 @@ test('rejects invalid signatures, non-staging environments, wrong recipient and 
  assert.equal((await handleZohoMailWebhook(request(body,'bad',secret),env(db))).status,401);
  assert.equal((await handleZohoMailWebhook(request(body,await sign(body),secret),env(db,{SOURCE_AO_ENV:'production'}))).status,404);
  const wrong=JSON.stringify({...payload,toAddress:'someone@example.invalid'});
- assert.equal((await handleZohoMailWebhook(request(wrong,await sign(wrong),secret),env(db))).status,400);
+ db.config.set('mail',await encryptPrivateText(secret,key));
+ assert.equal((await handleZohoMailWebhook(request(wrong,await sign(wrong)),env(db))).status,400);
  const large=' '.repeat(32769);assert.equal((await handleZohoMailWebhook(request(large,await sign(large),secret),env(db))).status,413);
 });
 test('deduplicates repeated message IDs without storing message bodies',async()=>{
