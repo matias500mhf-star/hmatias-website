@@ -1437,7 +1437,7 @@ assert.ok(existsSync(catalogueEnPath), "English works catalogue must be generate
 const cataloguePt = readFileSync(cataloguePtPath, "utf8");
 const catalogueEn = readFileSync(catalogueEnPath, "utf8");
 const parseItemList = (pageHtml, label) => {
-  const scriptTags = [...pageHtml.matchAll(/<script\\s+type=["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/gi)];
+  const scriptTags = [...pageHtml.matchAll(/<script\s+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi)];
   const entities = scriptTags.map((match) => JSON.parse(match[1]));
   const itemList = entities.find((entity) => entity["@type"] === "ItemList");
   assert.ok(itemList, label + " works catalogue must publish an ItemList JSON-LD entity");
