@@ -348,7 +348,7 @@ test('sends a stored website lead notification through Zoho Mail and marks it ac
   };
   const sent=[];
   const fetchFn=async(url,init)=>{
-    sent.push({url:String(url),init,body:init.body instanceof URLSearchParams?init.body.toString():JSON.parse(init.body)});
+    sent.push({url:String(url),init,body:init.body?JSON.parse(init.body):null});
     if(String(url)==='https://accounts.zoho.com/oauth/v2/token')
       return new Response(JSON.stringify({access_token:'test-access-token',expires_in:3600}),{status:200});
     return new Response(JSON.stringify({status:{code:200,description:'success'},data:{messageId:'zoho-test-message'}}),{status:200});
@@ -357,8 +357,13 @@ test('sends a stored website lead notification through Zoho Mail and marks it ac
   const result=await deliverWebsiteLeadAlerts(env,{limit:1,now,fetchFn});
   assert.deepEqual(result,{configured:true,processed:1,accepted:1,failed:0});
   assert.equal(sent.length,2);
-  assert.equal(sent[0].url,'https://accounts.zoho.com/oauth/v2/token');
-  assert.match(sent[0].body,/grant_type=refresh_token/);
+  const tokenUrl=new URL(sent[0].url);
+  assert.equal(tokenUrl.origin,'https://accounts.zoho.com');
+  assert.equal(tokenUrl.pathname,'/oauth/v2/token');
+  assert.equal(tokenUrl.searchParams.get('grant_type'),'refresh_token');
+  assert.equal(tokenUrl.searchParams.get('client_id'),'test-client-id');
+  assert.equal(tokenUrl.searchParams.get('client_secret'),'test-client-secret');
+  assert.equal(tokenUrl.searchParams.get('refresh_token'),'test-refresh-token');
   assert.equal(sent[1].url,'https://mail.zoho.com/api/accounts/123456789/messages');
   assert.equal(sent[1].init.headers.authorization,'Zoho-oauthtoken test-access-token');
   assert.equal(sent[1].body.toAddress,'geral@comercialhmatiasps.com');

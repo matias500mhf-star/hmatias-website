@@ -231,16 +231,14 @@ export function websiteLeadNotificationRecipient(_lead,env){
 async function zohoAccessToken(env,fetchFn){
   const endpoints=zohoMailEndpoints(env);
   if(!endpoints)throw Error("zoho_datacenter_not_configured");
-  const body=new URLSearchParams({
-    grant_type:"refresh_token",
-    client_id:String(env.ZOHO_CLIENT_ID),
-    client_secret:String(env.ZOHO_CLIENT_SECRET),
-    refresh_token:String(env.ZOHO_REFRESH_TOKEN)
-  });
-  const response=await fetchFn(endpoints.accounts+"/oauth/v2/token",{
+  const tokenUrl=new URL(endpoints.accounts+"/oauth/v2/token");
+  tokenUrl.searchParams.set("grant_type","refresh_token");
+  tokenUrl.searchParams.set("client_id",String(env.ZOHO_CLIENT_ID));
+  tokenUrl.searchParams.set("client_secret",String(env.ZOHO_CLIENT_SECRET));
+  tokenUrl.searchParams.set("refresh_token",String(env.ZOHO_REFRESH_TOKEN));
+  const response=await fetchFn(tokenUrl.toString(),{
     method:"POST",
-    headers:{"content-type":"application/x-www-form-urlencoded"},
-    body,
+    headers:{accept:"application/json"},
     signal:AbortSignal.timeout(10000)
   });
   if(!response.ok)throw Error("zoho_oauth_not_accepted");

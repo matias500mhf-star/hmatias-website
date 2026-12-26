@@ -46,10 +46,6 @@ jobs:
       SOURCE_AO_STAGING_WEB_ORIGIN: ${{ vars.SOURCE_AO_STAGING_WEB_ORIGIN || secrets.SOURCE_AO_STAGING_WEB_ORIGIN }}
       WEBSITE_LEADS_TURNSTILE_SITE_KEY: ${{ vars.WEBSITE_LEADS_TURNSTILE_SITE_KEY }}
       WEBSITE_LEADS_TURNSTILE_SECRET: ${{ secrets.WEBSITE_LEADS_TURNSTILE_SECRET }}
-      ZOHO_CLIENT_ID: ${{ secrets.ZOHO_CLIENT_ID }}
-      ZOHO_CLIENT_SECRET: ${{ secrets.ZOHO_CLIENT_SECRET }}
-      ZOHO_REFRESH_TOKEN: ${{ secrets.ZOHO_REFRESH_TOKEN }}
-      ZOHO_ACCOUNT_ID: ${{ vars.ZOHO_ACCOUNT_ID }}
       SOURCE_AO_API_BASE: ${{ vars.SOURCE_AO_STAGING_API_BASE || secrets.SOURCE_AO_STAGING_API_BASE }}
       SOURCE_AO_STAGING_ADDITIONAL_ORIGINS: https://pr-327.hmatias-pr316-preview.pages.dev, https://hmatias-astro-preview-git-qa-base-hmatias-astro-ebe7d7-hmatias.vercel.app
       SOURCE_AO_RUN_PILOT: ${{ inputs.run_pilot }}
@@ -85,10 +81,6 @@ jobs:
             SOURCE_AO_STAGING_ADDITIONAL_ORIGINS
             WEBSITE_LEADS_TURNSTILE_SITE_KEY
             WEBSITE_LEADS_TURNSTILE_SECRET
-            ZOHO_CLIENT_ID
-            ZOHO_CLIENT_SECRET
-            ZOHO_REFRESH_TOKEN
-            ZOHO_ACCOUNT_ID
           )
           missing=()
           for key in "${required[@]}"; do
@@ -195,20 +187,6 @@ jobs:
           printf '%s' "$WEBSITE_LEADS_TURNSTILE_SECRET" | npx wrangler versions secret put WEBSITE_LEADS_TURNSTILE_SECRET --config wrangler.staging.runtime.jsonc
           echo "Turnstile secret installed on the isolated staging API Worker (value withheld)."
 
-      - name: Install Zoho OAuth secrets on isolated staging API Worker
-        # Values are sourced from the protected source-ao-staging GitHub Environment and never logged.
-        shell: bash
-        run: |
-          set -euo pipefail
-          for key in ZOHO_CLIENT_ID ZOHO_CLIENT_SECRET ZOHO_REFRESH_TOKEN; do
-            test -n "${!key:-}" || {
-              echo "::error title=Missing Zoho OAuth secret::Configure $key in the source-ao-staging GitHub Environment."
-              exit 2
-            }
-            printf '%s' "${!key}" | npx wrangler versions secret put "$key" --config wrangler.staging.runtime.jsonc
-          done
-          echo "Zoho OAuth secrets installed on the isolated staging API Worker (values withheld)."
-
       - name: Verify existing Cloudflare Worker secrets
         # Values stay in Cloudflare. The API readiness test validates them after deploy.
         shell: bash
@@ -220,13 +198,13 @@ jobs:
           const records=JSON.parse(readFileSync(process.argv[2],'utf8'));
           if(!Array.isArray(records)) throw new Error('Invalid Worker secret metadata response');
           const names=new Set(records.map(record=>record.name));
-          const required=['ADMIN_API_TOKEN','CONFIRMATION_SECRET','PII_ENCRYPTION_KEY','RATE_LIMIT_SECRET','BRAVE_SEARCH_API_KEY','WEBSITE_LEADS_TURNSTILE_SECRET','ZOHO_CLIENT_ID','ZOHO_CLIENT_SECRET','ZOHO_REFRESH_TOKEN'];
+          const required=['ADMIN_API_TOKEN','CONFIRMATION_SECRET','PII_ENCRYPTION_KEY','RATE_LIMIT_SECRET','BRAVE_SEARCH_API_KEY','WEBSITE_LEADS_TURNSTILE_SECRET'];
           const missing=required.filter(name=>!names.has(name));
           if(missing.length){
             for(const name of missing) console.error(`::error title=Cloudflare Worker secret missing::Configure ${name} on source-ao-api-staging before deployment.`);
             process.exit(2);
           }
-          console.log('All nine Worker secret names are present. Existing values will be preserved.');
+          console.log('All six Worker secret names are present. Existing values will be preserved.');
           NODE
 
       - name: Apply D1 migrations
