@@ -1445,13 +1445,46 @@ for (const [needle, label] of [["Foundations and masonry", "English title"], ["L
   assert.ok(privateLuandaEn.toLowerCase().includes(needle.toLowerCase()), "English catalogue is missing " + label);
 }
 const worksPtSection = cataloguePt.match(/<section[^>]*id="obras"[^>]*>[\s\S]*?<\/section>/)?.[0];
-const supplyPtSection = cataloguePt.match(/<section[^>]*id="fornecimentos"[^>]*>[\s\S]*?<\/section>/)?.[0];
 const worksEnSection = catalogueEn.match(/<section[^>]*id="works"[^>]*>[\s\S]*?<\/section>/)?.[0];
-const supplyEnSection = catalogueEn.match(/<section[^>]*id="supply-records"[^>]*>[\s\S]*?<\/section>/)?.[0];
-for (const [section, count, label] of [[worksPtSection,13,"Portuguese works"],[supplyPtSection,3,"Portuguese supply"],[worksEnSection,13,"English works"],[supplyEnSection,3,"English supply"]]) {
-  assert.ok(section, label + " catalogue section must exist");
-  assert.equal((section.match(/class="works-catalogue-card"/g) || []).length,count,label + " catalogue section must contain " + count + " records");
-  assert.doesNotMatch(section,/images\.unsplash\.com|pexels\.com|gemini|generated image/i,label + " catalogue section must not contain generic or AI imagery");
+for (const [section, label] of [[worksPtSection,"Portuguese"],[worksEnSection,"English"]]) {
+  assert.ok(section, label + " selected works gallery must exist");
+  assert.equal((section.match(/class="works-catalogue-card"/g) || []).length, 6, label + " gallery must contain six curated cards");
+}
+for (const [html, removedIds, label] of [
+  [cataloguePt, ["terceira-nave-avicultura","fornecimentos","referencias-visuais"], "Portuguese"],
+  [catalogueEn, ["third-poultry-house","supply-records","visual-references"], "English"]
+]) {
+  for (const id of removedIds) {
+    assert.ok(!html.includes('id="' + id + '"'), label + " catalogue must not render removed section " + id);
+  }
+}
+const catalogueSourcePt = readFileSync(join(repoRoot, "platform/astro-preview/src/pages/catalogo-obras/index.astro"), "utf8");
+const catalogueSourceEn = readFileSync(join(repoRoot, "platform/astro-preview/src/pages/en/works-catalogue/index.astro"), "utf8");
+const excludedPhotoFiles = [
+  "galpao-estrutura-metalica.webp",
+  "obra-cofragem-preparacao-fundacoes.webp",
+  "obra-alvenaria-zona-fundacao.webp",
+  "caixilharia-vidro-fumado.webp",
+  "anexo-coberto-estrutura-metalica.webp",
+  "portfolio-pavimento-preparacao-20220811.webp",
+  "portfolio-alvenaria-20220709.webp",
+  "ref-pavilhoes-comparativo.webp",
+  "ref-cobertura-metalica-comparativo.webp",
+  "ref-pavimento-pavilhao-comparativo.webp",
+  "ref-renovacao-interior-comparativo.webp",
+  "ref-alvenaria-exterior.webp",
+  "ref-alvenaria-vao-andaime-01.webp",
+  "ref-corredor-em-construcao.webp",
+  "ref-estrutura-cobertura-metalica-01.webp",
+  "ref-fundacao-alvenaria.webp",
+  "ref-betonagem-misturadores.webp",
+];
+for (const file of excludedPhotoFiles) {
+  assert.ok(!catalogueSourcePt.includes(file), "Excluded photo must not be imported in Portuguese catalogue: " + file);
+  assert.ok(!catalogueSourceEn.includes(file), "Excluded photo must not be imported in English catalogue: " + file);
+}
+for (const [content, label] of [[privateLuandaPt, "Portuguese"], [privateLuandaEn, "English"]]) {
+  assert.equal((content.match(/<img\b/g) || []).length, 3, label + " Luanda project must contain exactly three documentary photographs");
 }
 for (const file of ["obra-privada-luanda-alvenaria-vista-geral.avif","obra-privada-luanda-cofragem-armadura-fundacao.avif","obra-privada-luanda-detalhe-alvenaria.avif"]) {
   assert.ok(existsSync(join(repoRoot, "images", "catalogue", file)), "Documentary catalogue photograph must be versioned: " + file);
