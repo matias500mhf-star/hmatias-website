@@ -18,6 +18,7 @@ function normalizeMailEvent(payload,target){
  const subject=typeof payload.subject==='string'?payload.subject.trim().slice(0,300):'';
  const messageId=String(payload.messageId??'').trim().slice(0,200);
  const rawTime=payload.receivedTime??payload.sentDateInGMT??payload.sentDate;
+ if(rawTime===undefined||rawTime===null||rawTime==='')return null;
  const timeNumber=typeof rawTime==='number'?rawTime:Number(rawTime);
  const date=Number.isFinite(timeNumber)&&timeNumber>0?new Date(timeNumber<100000000000?timeNumber*1000:timeNumber):new Date(rawTime||0);
  if(!from||!to||!subject||!Number.isFinite(date.getTime())||!to.toLowerCase().includes(target.toLowerCase()))return null;

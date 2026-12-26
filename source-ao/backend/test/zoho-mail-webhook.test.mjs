@@ -14,7 +14,7 @@ function database(){
  const config=new Map(),events=new Map();
  return {config,events,prepare(sql){let args=[];return {
   bind(...values){args=values;return this;},
-  async first(){if(sql.includes('SELECT encrypted_secret'))return config.has(args[0])?{encrypted_secret:config.get(args[0])}:null;return null;},
+  async first(){if(sql.includes('SELECT encrypted_secret'))return config.has('mail')?{encrypted_secret:config.get('mail')}:null;return null;},
   async run(){
    if(sql.includes('INSERT INTO zoho_mail_webhook_config')){if(!config.has('mail'))config.set('mail',args[0]);return {meta:{changes:1}};}
    if(sql.includes('INSERT OR IGNORE INTO zoho_mail_webhook_events')){if(events.has(args[0]))return {meta:{changes:0}};events.set(args[0],{message_id:args[1],encrypted_metadata:args[2],received_at:args[3]});return {meta:{changes:1}};}
