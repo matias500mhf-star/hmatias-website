@@ -23,6 +23,15 @@ import foundationMasonry from "../../../../../../images/catalogue/obra-alvenaria
 import luandaOverview from "../../../../../../images/catalogue/obra-privada-luanda-alvenaria-vista-geral.avif";
 import luandaFormwork from "../../../../../../images/catalogue/obra-privada-luanda-cofragem-armadura-fundacao.avif";
 import luandaMasonry from "../../../../../../images/catalogue/obra-privada-luanda-detalhe-alvenaria.avif";
+import visualPavilions from "../../../../../../images/catalogue/ref-pavilhoes-comparativo.webp";
+import visualRoof from "../../../../../../images/catalogue/ref-cobertura-metalica-comparativo.webp";
+import visualInterior from "../../../../../../images/catalogue/ref-renovacao-interior-comparativo.webp";
+import visualMasonry from "../../../../../../images/catalogue/ref-alvenaria-exterior.webp";
+import visualOpening from "../../../../../../images/catalogue/ref-alvenaria-vao-andaime-01.webp";
+import visualCorridor from "../../../../../../images/catalogue/ref-corredor-em-construcao.webp";
+import visualSteelFrame from "../../../../../../images/catalogue/ref-estrutura-cobertura-metalica-01.webp";
+import visualFoundation from "../../../../../../images/catalogue/ref-fundacao-alvenaria.webp";
+import visualConcrete from "../../../../../../images/catalogue/ref-betonagem-misturadores.webp";
 
 const works = [
   {category:"Roofing · Maintenance",title:"Metal roof intervention",description:"Record of new profiled sheets positioned alongside existing sheets, documenting a localised replacement phase.",image:roofMaintenance,alt:"New and existing profiled metal sheets on a roof under intervention"},
@@ -42,6 +51,17 @@ const works = [
   {group:"supply",category:"Logistics · Structures",title:"Transport of metal elements",description:"Metal elements on a cargo vehicle, shown as a transport reference.",image:logistics,alt:"Cargo vehicle carrying metal elements for transport"},
   {category:"Construction · Installations",title:"Technical services during construction",description:"Interior of a building under construction, with block walls, pipework and service boxes visible.",image:embeddedServices,alt:"Building interior under construction with masonry, pipework and service boxes"}
 ];
+const suppliedVisualReferences = [
+  {label:"VISUAL COMPARISON",category:"Covered structures",title:"Covered pavilion · visual comparison",description:"Before-and-after composition of a covered space, with a metal structure and roof visible in both images.",image:visualPavilions,alt:"Visual comparison of a covered pavilion with a metal structure, before and after"},
+  {label:"VISUAL COMPARISON",category:"Metal roofing",title:"Roof intervention · visual comparison",description:"Before-and-after composition of a metal roof intervention, with a red profiled-sheet section visible.",image:visualRoof,alt:"Visual comparison of a metal roof with a red profiled-sheet section"},
+  {label:"VISUAL COMPARISON",category:"Interior refurbishment",title:"Interior space · visual comparison",description:"Visual comparison of an interior space during construction and after finishes and furniture were added.",image:visualInterior,alt:"Visual comparison of an interior under construction and a finished interior space"},
+  {label:"VISUAL REFERENCE",category:"Masonry",title:"External blockwork wall",description:"Exterior view of a concrete-block wall, with ground and construction materials visible.",image:visualMasonry,alt:"External concrete-block wall beside a construction area"},
+  {label:"VISUAL REFERENCE",category:"Masonry and openings",title:"Wall opening with temporary supports",description:"Detail of an opening in a masonry wall, with temporary supports and construction aids visible.",image:visualOpening,alt:"Opening in a masonry wall with temporary supports and construction aids"},
+  {label:"VISUAL REFERENCE",category:"Interior construction",title:"Corridor under construction",description:"View of an interior corridor with rendered walls, side openings and construction supports visible.",image:visualCorridor,alt:"Interior corridor under construction with rendered walls and side openings"},
+  {label:"VISUAL REFERENCE",category:"Metal structures",title:"Metal roof structure",description:"View from below of a metal roof structure, with trusses and cross-members visible.",image:visualSteelFrame,alt:"Metal roof structure with trusses and cross-members"},
+  {label:"VISUAL REFERENCE",category:"Foundations and masonry",title:"Masonry in the foundation area",description:"View of concrete-block walls, with foundation elements and the surrounding work area visible.",image:visualFoundation,alt:"Concrete-block walls and foundation elements in a construction area"},
+  {label:"VISUAL REFERENCE",category:"Concrete works",title:"Concrete placement area",description:"Covered area with concrete being placed and concrete mixer trucks visible outside.",image:visualConcrete,alt:"Covered area with fresh concrete and concrete mixer trucks in the background"}
+];
 ---
 <BaseLayout title="Works and Projects Catalogue | HMATIAS" description="Photographic records of HMATIAS construction, structural, maintenance and supply work in Angola." lang="en">
   <div class="preview-bar"><span><i aria-hidden="true"></i> WORKS CATALOGUE</span><span>CONSTRUCTION · MAINTENANCE · SUPPLY</span></div>
@@ -60,6 +80,7 @@ const works = [
       <a href="#third-poultry-house">02 · Poultry facilities</a>
       <a href="#works">03 · Works by specialism</a>
       <a href="#supply-records">04 · Materials and logistics</a>
+      <a href="#visual-references">05 · Visual references</a>
     </nav>
     <section class="works-catalogue-featured section-pad" id="private-project-luanda" aria-labelledby="private-project-luanda-heading">
       <div class="works-catalogue-featured-heading">
@@ -130,6 +151,18 @@ const works = [
       </div>
       <p class="works-catalogue-note">Photographs document visible work and materials. Project records do not replace measurements, drawings, acceptance records or technical certificates. Material availability is confirmed for each enquiry. The association of an image with a project, client or location is published only when confirmed and authorised.</p>
     </section>
+    <section class="works-catalogue-supply section-pad works-catalogue-reference-gallery" id="visual-references" aria-labelledby="works-catalogue-reference-heading">
+      <div class="section-heading"><div><div class="section-kicker">05 / VISUAL ARCHIVE</div><h2 id="works-catalogue-reference-heading">Supplied visual<br /><em>references.</em></h2></div><p>Presentation images and compositions supplied to complement the visual portfolio, kept separate from documented project records.</p></div>
+      <div class="works-catalogue-grid">
+        {suppliedVisualReferences.map((item,index) => (
+          <article class="works-catalogue-card works-catalogue-reference-card">
+            <figure><Picture src={item.image} alt={item.alt} widths={[320,480,640]} sizes="(max-width:650px) 100vw, (max-width:1000px) 50vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={82} decoding="async" loading="lazy" /></figure>
+            <div class="works-catalogue-copy"><span>{String(index+1).padStart(2,"0")} · {item.label} · {item.category}</span><h3>{item.title}</h3><p>{item.description}</p></div>
+          </article>
+        ))}
+      </div>
+      <p class="works-catalogue-note">These images were supplied in presentation format, including comparison compositions. They are shown as visual references, not as standalone documentary proof of a completed project. Dates, locations, clients, scope and attribution to a specific project will be published only after verification.</p>
+    </section>
     <section class="works-catalogue-cta" aria-labelledby="pages-en-works-catalogue-index-section-3-heading">
       <div><p class="section-kicker">PLANNING A PROJECT OR INTERVENTION?</p><h2 id="pages-en-works-catalogue-index-section-3-heading">Present your project<br /><em>to HMATIAS.</em></h2><p>Send the location, photographs, approximate measurements and a brief description so we can assess the next step.</p></div>
       <a class="button button-light" href="/en/#contact">Request an assessment <span aria-hidden="true">↗</span></a>
@@ -184,4 +217,7 @@ const works = [
 .works-catalogue-cta > div > p:not(.section-kicker) { max-width:560px; margin:16px 0 0; color:#dceafa; font-size:11px; line-height:1.8; }
 @media(max-width:950px) { .works-catalogue-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media(max-width:650px) { .works-catalogue-index { gap:8px 16px; } .works-catalogue-index a { font-size:9px; } .works-catalogue-grid { grid-template-columns:1fr; gap:28px; margin-top:35px; } .works-catalogue-cta { flex-direction:column; align-items:flex-start; } .works-catalogue-featured-heading { grid-template-columns:1fr; gap:22px; } .works-catalogue-featured-grid { grid-template-columns:1fr; } }
+.works-catalogue-reference-gallery{background:#f2f6f9;border-top:1px solid var(--hm-line)}
+.works-catalogue-reference-card figure{aspect-ratio:16/10}
+.works-catalogue-reference-card figure img{object-fit:cover}
 </style>
