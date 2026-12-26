@@ -14,9 +14,14 @@ interface Props {
   ogImage?: string;
   ogImageAlt?: string;
   noindex?: boolean;
+  article?: {
+    author: string;
+    datePublished: string;
+    category: string;
+  };
 }
 
-const { title, description, lang = "pt-AO", ogType = "website", ogImage, ogImageAlt, noindex = false } = Astro.props;
+const { title, description, lang = "pt-AO", ogType = "website", ogImage, ogImageAlt, noindex = false, article } = Astro.props;
 const isEnglish = lang === "en";
 const ogLocale = isEnglish ? "en_US" : "pt_AO";
 const brandImageAlt = isEnglish
@@ -186,6 +191,24 @@ if (pageService) {
       "@type": "Country",
       name: "Angola",
     },
+  });
+}
+if (article) {
+  graph.push({
+    "@type": "Article",
+    "@id": canonicalUrl + "#article",
+    headline: title,
+    description,
+    articleSection: article.category,
+    datePublished: article.datePublished,
+    inLanguage: lang,
+    author: {
+      "@type": "Organization",
+      name: article.author,
+    },
+    publisher: { "@id": organisationId },
+    image: ogImageUrl,
+    mainEntityOfPage: { "@id": canonicalUrl + "#webpage" },
   });
 }
 const structuredData = JSON.stringify({
