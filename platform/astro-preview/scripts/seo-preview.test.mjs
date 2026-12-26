@@ -91,7 +91,7 @@ test("preview company profile publishes verified MPME and quality status", async
 
 test("homepage structured data exposes the verified HMATIAS management contact", async () => {
   const html = await readFile(join(dist, "index.html"), "utf8");
-  const structuredDataTag = html.match(/<script\\s+type=["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/i);
+  const structuredDataTag = html.match(/<script\s+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/i);
   assert.ok(structuredDataTag, "Homepage must publish JSON-LD structured data");
 
   const structuredData = JSON.parse(structuredDataTag[1]);
