@@ -33,7 +33,7 @@ test('registers the Zoho first-delivery secret only after validating its HMAC si
  const response=await handleZohoMailWebhook(request(body,signature,secret),env(db));
  assert.equal(response.status,200);assert.deepEqual(await response.json(),{ok:true,accepted:true,duplicate:false});
  assert.equal(db.config.has('mail'),true);assert.equal(db.events.size,1);
- const saved=await decryptPrivateText(db.events.values().next().value.encrypted_metadata,key);
+ const saved=JSON.parse(await decryptPrivateText(db.events.values().next().value.encrypted_metadata,key));
  assert.equal(saved.fromAddress,payload.fromAddress);assert.equal(saved.subject,payload.subject);
  assert.equal(JSON.stringify(saved).includes('THIS MUST NOT BE STORED'),false);
  assert.equal(JSON.stringify([...db.events.values()]).includes('Pedido de cotação'),false);

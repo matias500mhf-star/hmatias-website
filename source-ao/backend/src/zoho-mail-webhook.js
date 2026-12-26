@@ -45,14 +45,18 @@ export async function handleZohoMailWebhook(request,env){
  let payload;try{payload=JSON.parse(new TextDecoder().decode(rawBytes));}catch{return json({ok:false,error:{code:'invalid_json'}},400);}
  const target=String(env.ZOHO_MAIL_WEBHOOK_TO||TARGET_DEFAULT).trim().toLowerCase();
  if(target!==TARGET_DEFAULT)return json({ok:false,error:{code:'invalid_webhook_target'}},503);
- const event=normalizeMailEvent(payload,target);
- if(!event)return json({ok:false,error:{code:'invalid_mail_event'}},400);
  try{
   if(!storedSecret){
    const encryptedSecret=await encryptPrivateText(firstSecret,env.PII_ENCRYPTION_KEY);
    await env.SOURCE_AO_DB.prepare("INSERT INTO zoho_mail_webhook_config(integration_key,encrypted_secret,created_at,updated_at) VALUES('mail',?,?,?) ON CONFLICT(integration_key) DO NOTHING").bind(encryptedSecret,new Date().toISOString(),new Date().toISOString()).run();
    const persisted=await loadStoredSecret(env);
    if(!persisted||!(await validSignature(persisted,rawBytes,signature)))return json({ok:false,error:{code:'webhook_secret_registration_conflict'}},409);
+  }
+  const event=normalizeMailEvent(payload,target);
+  if(!event){
+   return !storedSecret
+     ?json({ok:true,registered:true,accepted:false})
+     :json({ok:false,error:{code:'invalid_mail_event'}},400);
   }
   const identity=event.messageId||[event.fromAddress,event.toAddress,event.subject,event.receivedAt].join('|');
   const eventHash=await sha256Hex('zoho-mail-incoming|'+identity);
