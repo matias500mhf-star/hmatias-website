@@ -226,10 +226,10 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.locator("#obras")).toContainText("Estrutura de betão compartimentada");
     await expect(page.locator("#fornecimentos .works-catalogue-card")).toHaveCount(3);
     const visualReferencesPt = page.locator("#referencias-visuais .works-catalogue-reference-card");
-    await expect(visualReferencesPt).toHaveCount(8);
+    await expect(visualReferencesPt).toHaveCount(10);
     await expect(page.locator("#referencias-visuais")).toContainText("COMPARATIVO VISUAL");
     await expect(page.locator("#referencias-visuais")).toContainText("REFERÊNCIA VISUAL");
-    await expect(visualReferencesPt.locator("img[alt]")).toHaveCount(8);
+    await expect(visualReferencesPt.locator("img[alt]")).toHaveCount(10);
     await expect(page.locator("#terceira-nave-avicultura .poultry-image-validation-note")).toBeVisible();
     await expect(page.locator("#terceira-nave-avicultura img")).toHaveCount(0);
     await expect(privateWork.locator('img[src*="images.unsplash.com"]')).toHaveCount(0);
@@ -258,10 +258,10 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.locator("#works")).toContainText("Compartmented concrete structure");
     await expect(page.locator("#supply-records .works-catalogue-card")).toHaveCount(3);
     const visualReferencesEn = page.locator("#visual-references .works-catalogue-reference-card");
-    await expect(visualReferencesEn).toHaveCount(8);
+    await expect(visualReferencesEn).toHaveCount(10);
     await expect(page.locator("#visual-references")).toContainText("VISUAL COMPARISON");
     await expect(page.locator("#visual-references")).toContainText("VISUAL REFERENCE");
-    await expect(visualReferencesEn.locator("img[alt]")).toHaveCount(8);
+    await expect(visualReferencesEn.locator("img[alt]")).toHaveCount(10);
     await expect(page.locator("#third-poultry-house .poultry-image-validation-note")).toBeVisible();
     await expect(page.locator("#third-poultry-house img")).toHaveCount(0);
     await expect(englishWork.locator('img[src*="images.unsplash.com"]')).toHaveCount(0);
