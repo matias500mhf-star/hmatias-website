@@ -28,7 +28,7 @@ const categoryGroups = categories.map((category)=>({name:category,id:"categoria-
             <img src={responsiveImageUrl(featured.data.coverImage, 1200, 16 / 9)} srcset={responsiveImageSrcset(featured.data.coverImage, 16 / 9)} sizes="(max-width: 650px) calc(100vw - 88px), (max-width: 760px) calc(100vw - 112px), (max-width: 1100px) min(42vw, 420px), 440px" alt={featured.data.coverAlt} width="1200" height="675" loading="eager" fetchpriority="high" decoding="async" />
             <figcaption>Imagem ilustrativa; não representa um trabalho específico da HMATIAS. Crédito fotográfico: <a href={featured.data.coverCreditUrl} target="_blank" rel="noopener noreferrer">{featured.data.coverCredit}</a>, via Unsplash.</figcaption>
           </figure>
-          <p class="editorial-meta">{featured.data.contentType==="case-study"?"CASO PRÁTICO ILUSTRATIVO":"GUIA TÉCNICO"} · {featured.data.category.toUpperCase()} · {featured.data.readingMinutes} MIN DE LEITURA</p>
+          <p class="editorial-meta">{featured.data.contentType==="case-study"?"REGISTO DE OBRA DOCUMENTADA":"GUIA TÉCNICO"} · {featured.data.category.toUpperCase()} · {featured.data.readingMinutes} MIN DE LEITURA</p>
           <h2><a href={"/blog/"+featured.id+"/"}>{featured.data.title}</a></h2>
           <p>{featured.data.description}</p>
           <a class="editorial-read-link" href={"/blog/"+featured.id+"/"}>Ler o artigo <span aria-hidden="true">↗</span></a>
