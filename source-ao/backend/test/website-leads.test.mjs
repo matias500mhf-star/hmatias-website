@@ -349,7 +349,8 @@ test('sends a stored website lead notification through Zoho Mail and marks it ac
   const sent=[];
   const fetchFn=async(url,init)=>{
     sent.push({url:String(url),init,body:init.body?JSON.parse(init.body):null});
-    if(String(url)==='https://accounts.zoho.com/oauth/v2/token')
+    const requestUrl=new URL(String(url));
+    if(requestUrl.origin==='https://accounts.zoho.com'&&requestUrl.pathname==='/oauth/v2/token')
       return new Response(JSON.stringify({access_token:'test-access-token',expires_in:3600}),{status:200});
     return new Response(JSON.stringify({status:{code:200,description:'success'},data:{messageId:'zoho-test-message'}}),{status:200});
   };

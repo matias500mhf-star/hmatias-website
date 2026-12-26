@@ -122,10 +122,11 @@ test('legacy Supply form is wired to secure multi-item lead intake in PT and EN'
 
 test('staging readiness requires the Turnstile secret and verifies live lead intake capability',()=>{
   const required="const required=['ADMIN_API_TOKEN','CONFIRMATION_SECRET','PII_ENCRYPTION_KEY','RATE_LIMIT_SECRET','BRAVE_SEARCH_API_KEY','WEBSITE_LEADS_TURNSTILE_SECRET'];";
+  const requiredForDeploy="const required=['ADMIN_API_TOKEN','CONFIRMATION_SECRET','PII_ENCRYPTION_KEY','RATE_LIMIT_SECRET','BRAVE_SEARCH_API_KEY','WEBSITE_LEADS_TURNSTILE_SECRET','ZOHO_CLIENT_ID','ZOHO_CLIENT_SECRET','ZOHO_REFRESH_TOKEN'];";
   assert.ok(stagingPreflight.includes(required),'read-only preflight must require all six Worker secrets');
   assert.ok(stagingPreflight.includes('All six required staging API Worker secret names are present'));
-  assert.ok(stagingDeploy.includes(required),'staging deployment must require all six Worker secrets');
-  assert.ok(stagingDeploy.includes('All six Worker secret names are present'));
+  assert.ok(stagingDeploy.includes(requiredForDeploy),'staging deployment must require all nine Worker secrets');
+  assert.ok(stagingDeploy.includes('All nine Worker secret names are present'));
   assert.ok(stagingSmoke.includes("SOURCE_AO_STAGING_PUBLIC_ORIGIN"));
   assert.ok(stagingSmoke.includes("base+'/api/website-leads/config'"));
   assert.ok(stagingSmoke.includes("leadConfig?.enabled!==true"));
