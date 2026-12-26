@@ -374,6 +374,10 @@ jobs:
       - name: Smoke test deployed staging API
         run: npm run smoke:staging
 
+      - name: Send one synthetic Zoho Mail message from Staging
+        if: ${{ inputs.run_pilot }}
+        run: npm run zoho:smoke:staging
+
       - name: Build allowlisted staging frontend
         run: npm run build:web:staging
 
