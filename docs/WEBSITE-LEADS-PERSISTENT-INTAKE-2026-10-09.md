@@ -11,7 +11,7 @@ Implementar uma via segura de registo dos formulários institucionais sem depend
 3. O servidor exige domínio autorizado, JSON com campos de tamanho limitado, identificador aleatório e consentimento explícito. Deteta honeypot, valida contacto e usa hash de nonce para idempotência.
 4. Dados pessoais são encriptados em D1 antes da gravação. A referência `HM-AAAAMMDD-XXXXXXXX` significa **persistência confirmada**, não e-mail enviado.
 5. Pessoal autenticado consulta `/source-ao/website-leads.html`, pode abrir detalhes e atualizar estado (recebido/em análise/respondido/encerrado). A credencial existe apenas em memória de sessão.
-6. O cron envia alertas internos via Resend **apenas quando** as credenciais do Worker estão configuradas. Regista `accepted` somente após aceitação HTTP do provedor, sem afirmar entrega na caixa. Em falhas mantém `pending` e faz retry com backoff.
+6. O cron envia alertas internos para `geral@comercialhmatiasps.com` através da API oficial do Zoho Mail **apenas quando** as credenciais OAuth do Worker estão configuradas. Regista `accepted` somente após aceitação HTTP do provedor, sem afirmar entrega na caixa. Em falhas mantém `pending` e faz retry com backoff.
 7. Dados operacionais expiram após no máximo 180 dias, via rotina diária, exceto outros registos conservados por obrigações legais fora desta tabela.
 
 ## URLs e fronteiras
@@ -29,10 +29,24 @@ Implementar uma via segura de registo dos formulários institucionais sem depend
 - [ ] Fazer POST de teste autorizado no staging, repetir a mesma submissão e confirmar mesma referência. Alterar payload com o mesmo nonce deve falhar HTTP 409.
 - [ ] Simular desconexão, timeout, endereço externo e rate-limit: nenhuma interface deverá afirmar que o pedido foi recebido sem confirmação da D1.
 - [ ] Inspecionar layout e acessibilidade em Android/iPhone/desktop e confirmar que WhatsApp e e-mail continuam utilizáveis.
-- [ ] Validar aceitação Resend, receção no email oficial, reprocessamento sem duplicados e despacho do responsável comercial.
+- [ ] Validar aceitação Zoho Mail, receção no email oficial, reprocessamento sem duplicados e despacho do responsável comercial.
 - [ ] **Só então** definir `WEBSITE_LEAD_INTAKE_ENABLED=true` na configuração do Worker de produção, mantendo limite de rate e monitorização.
 
 ## Distinção operacional
-Pedidos recebidos em D1 ≠ notificações aceites pela Resend ≠ mensagens entregues ≠ propostas emitidas ≠ contratos fechados.
+Pedidos recebidos em D1 ≠ notificações aceites pela Zoho Mail ≠ mensagens entregues ≠ propostas emitidas ≠ contratos fechados.
 
 A integração com HubSpot será uma fase seguinte. Não criar um CRM fictício nem deixar a ausência de HubSpot bloquear a persistência interna de leads.
+
+
+## Configuração Zoho Mail — PR #327
+
+A notificação interna dos formulários institucionais utiliza a API REST oficial do Zoho Mail, não SMTP nem Resend. O Worker obtém um access token através do refresh token OAuth e envia a mensagem com o endpoint `POST /api/accounts/{accountId}/messages`. A caixa de destino única é `geral@comercialhmatiasps.com`, incluindo pedidos Supply/Procurement.
+
+Configurar no ambiente do Worker `source-ao-api`:
+- Secrets: `ZOHO_CLIENT_ID`, `ZOHO_CLIENT_SECRET`, `ZOHO_REFRESH_TOKEN`.
+- Variables: `ZOHO_ACCOUNT_ID`, `ZOHO_ACCOUNTS_BASE_URL`, `ZOHO_MAIL_API_BASE_URL`, `SOURCE_AO_ALERT_FROM=geral@comercialhmatiasps.com`, `SOURCE_AO_ALERT_TO=geral@comercialhmatiasps.com`.
+- Os dois URLs Zoho têm de pertencer ao mesmo centro de dados (por exemplo `https://accounts.zoho.eu` e `https://mail.zoho.eu`). Não usar valores de centros de dados diferentes.
+- OAuth scope mínimo: `ZohoMail.messages.CREATE`. O refresh token deve ser criado com acesso offline e guardado apenas como secret no Cloudflare.
+- O remetente tem de ser a caixa autenticada ou um endereço autorizado nessa conta Zoho.
+
+O envio continua bloqueado enquanto faltar qualquer variável, segredo, D1 ou chave de encriptação. A aceitação HTTP do Zoho é registada como aceite pelo fornecedor; não equivale a confirmação de entrega na caixa. A ativação da feature flag de captação continua separada e exige os testes de staging e a revisão da política de privacidade.

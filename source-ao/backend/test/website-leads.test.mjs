@@ -40,11 +40,11 @@ test('Clean, Supply and Smart RFQ are accepted as explicit business lead types',
   assert.equal(validateWebsiteLead({...body,kind:'rfq',service:'Supply & Procurement'})?.kind,'rfq');
   assert.equal(validateWebsiteLead({...body,kind:'unknown'}),null);
 });
-test('supply and RFQ notifications route to the procurement inbox while other leads remain commercial',()=>{
+test('all website lead notifications route to the selected HMATIAS commercial inbox',()=>{
   const env={SOURCE_AO_ALERT_TO:'geral@comercialhmatiasps.com'};
   assert.equal(websiteLeadNotificationRecipient({
     kind:'contact',service:'Aquisição e fornecimento'
-  },env),'info@comercialhmatiasps.com');
+  },env),'geral@comercialhmatiasps.com');
   assert.equal(websiteLeadNotificationRecipient({
     kind:'rfq',service:'Technical procurement'
   },env),'info@comercialhmatiasps.com');
@@ -253,7 +253,7 @@ test('admin listing rejects missing or incorrect tokens',async()=>{
   const r=await listWebsiteLeads(request,{ADMIN_API_TOKEN:'correct'});
   assert.equal(r.status,401);
 });
-test('delivery cannot claim acceptance without configured Resend secrets',async()=>{
+test('delivery cannot claim acceptance without configured Zoho Mail credentials',async()=>{
   assert.equal(websiteDeliveryReady({SOURCE_AO_DB:{}}),false);
   assert.deepEqual(await deliverWebsiteLeadAlerts({SOURCE_AO_DB:{}}),{
     configured:false,processed:0,accepted:0,failed:0
@@ -304,7 +304,7 @@ test('preserves idempotent submissions and stores only ciphertext',async()=>{
 
 
 
-test('sends a stored website lead notification through Resend and marks it accepted only after provider success',async()=>{
+test('sends a stored website lead notification through Zoho Mail and marks it accepted only after provider success',async()=>{
   const key='test-only-website-lead-encryption-key';
   const details={
     name:'Cliente Teste',company:'Empresa Teste',phone:'+244900000000',
@@ -338,26 +338,45 @@ test('sends a stored website lead notification through Resend and marks it accep
     };
   }};
   const env={
-    SOURCE_AO_DB:db,PII_ENCRYPTION_KEY:key,RESEND_API_KEY:'test-resend-key',
-    SOURCE_AO_ALERT_FROM:'website@comercialhmatiasps.com',
+    SOURCE_AO_DB:db,PII_ENCRYPTION_KEY:key,
+    ZOHO_CLIENT_ID:'test-client-id',ZOHO_CLIENT_SECRET:'test-client-secret',
+    ZOHO_REFRESH_TOKEN:'test-refresh-token',ZOHO_ACCOUNT_ID:'123456789',
+    ZOHO_ACCOUNTS_BASE_URL:'https://accounts.zoho.com',
+    ZOHO_MAIL_API_BASE_URL:'https://mail.zoho.com',
+    SOURCE_AO_ALERT_FROM:'geral@comercialhmatiasps.com',
     SOURCE_AO_ALERT_TO:'geral@comercialhmatiasps.com'
   };
   const sent=[];
   const fetchFn=async(url,init)=>{
-    sent.push({url,init,body:JSON.parse(init.body)});
-    return new Response(JSON.stringify({id:'resend-test-message'}),{status:200});
+    sent.push({url:String(url),init,body:init.body instanceof URLSearchParams?init.body.toString():JSON.parse(init.body)});
+    if(String(url)==='https://accounts.zoho.com/oauth/v2/token')
+      return new Response(JSON.stringify({access_token:'test-access-token',expires_in:3600}),{status:200});
+    return new Response(JSON.stringify({status:{code:200,description:'success'},data:{messageId:'zoho-test-message'}}),{status:200});
   };
   const now=new Date('2026-12-12T10:00:00.000Z');
   const result=await deliverWebsiteLeadAlerts(env,{limit:1,now,fetchFn});
   assert.deepEqual(result,{configured:true,processed:1,accepted:1,failed:0});
-  assert.equal(sent.length,1);
-  assert.equal(sent[0].url,'https://api.resend.com/emails');
-  assert.deepEqual(sent[0].body.to,['geral@comercialhmatiasps.com']);
-  assert.match(sent[0].body.subject,/HM-20261212-AB12CD34/);
-  assert.match(sent[0].body.text,/Cliente Teste/);
-  assert.match(sent[0].body.text,/Pedido de avaliação técnica/);
+  assert.equal(sent.length,2);
+  assert.equal(sent[0].url,'https://accounts.zoho.com/oauth/v2/token');
+  assert.match(sent[0].body,/grant_type=refresh_token/);
+  assert.equal(sent[1].url,'https://mail.zoho.com/api/accounts/123456789/messages');
+  assert.equal(sent[1].init.headers.authorization,'Zoho-oauthtoken test-access-token');
+  assert.equal(sent[1].body.toAddress,'geral@comercialhmatiasps.com');
+  assert.equal(sent[1].body.fromAddress,'geral@comercialhmatiasps.com');
+  assert.match(sent[1].body.subject,/HM-20261212-AB12CD34/);
+  assert.match(sent[1].body.content,/Cliente Teste/);
+  assert.match(sent[1].body.content,/Pedido de avaliação técnica/);
   assert.equal(state.alertState,'accepted');
   assert.equal(state.acceptedAt,now.toISOString());
+});
+
+test('Zoho OAuth and Mail API must use a matching approved data centre',()=>{
+  const base={SOURCE_AO_DB:{},PII_ENCRYPTION_KEY:'key',ZOHO_CLIENT_ID:'id',
+    ZOHO_CLIENT_SECRET:'secret',ZOHO_REFRESH_TOKEN:'refresh',ZOHO_ACCOUNT_ID:'123',
+    SOURCE_AO_ALERT_FROM:'geral@comercialhmatiasps.com',SOURCE_AO_ALERT_TO:'geral@comercialhmatiasps.com'};
+  assert.equal(websiteDeliveryReady({...base,ZOHO_ACCOUNTS_BASE_URL:'https://accounts.zoho.eu',ZOHO_MAIL_API_BASE_URL:'https://mail.zoho.eu'}),true);
+  assert.equal(websiteDeliveryReady({...base,ZOHO_ACCOUNTS_BASE_URL:'https://accounts.zoho.eu',ZOHO_MAIL_API_BASE_URL:'https://mail.zoho.com'}),false);
+  assert.equal(websiteDeliveryReady({...base,ZOHO_ACCOUNTS_BASE_URL:'https://attacker.example',ZOHO_MAIL_API_BASE_URL:'https://attacker.example'}),false);
 });
 
 test('internal review shell exposes no private data or credentials',async()=>{

@@ -199,15 +199,80 @@ export async function updateWebsiteLeadStatus(request,env,id){
   return done?result(request,{ok:true,lead:done}):fail(request,404,'not_found');
 }
 
-export function websiteDeliveryReady(env){
-  return Boolean(env.SOURCE_AO_DB&&env.PII_ENCRYPTION_KEY&&env.RESEND_API_KEY&&env.SOURCE_AO_ALERT_FROM&&env.SOURCE_AO_ALERT_TO);
+const ZOHO_DATA_CENTERS = Object.freeze({
+  "https://accounts.zoho.com": "https://mail.zoho.com",
+  "https://accounts.zoho.eu": "https://mail.zoho.eu",
+  "https://accounts.zoho.in": "https://mail.zoho.in",
+  "https://accounts.zoho.com.au": "https://mail.zoho.com.au",
+  "https://accounts.zoho.jp": "https://mail.zoho.jp",
+  "https://accounts.zohocloud.ca": "https://mail.zohocloud.ca",
+  "https://accounts.zoho.com.cn": "https://mail.zoho.com.cn",
+  "https://accounts.zoho.ae": "https://mail.zoho.ae",
+  "https://accounts.zoho.sa": "https://mail.zoho.sa"
+});
+
+function zohoMailEndpoints(env){
+  const accounts=String(env.ZOHO_ACCOUNTS_BASE_URL||"").replace(/\/$/,"");
+  const mail=String(env.ZOHO_MAIL_API_BASE_URL||"").replace(/\/$/,"");
+  return ZOHO_DATA_CENTERS[accounts]===mail?{accounts,mail}:null;
 }
 
-export function websiteLeadNotificationRecipient(lead,env){
-  const service=String(lead?.service||'').toLowerCase();
-  const isSupply=lead?.kind==='supply'||lead?.kind==='rfq'||
-    /aquisição|fornecimento|supply|procurement/.test(service);
-  return isSupply?'info@comercialhmatiasps.com':env.SOURCE_AO_ALERT_TO;
+export function websiteDeliveryReady(env){
+  return Boolean(env.SOURCE_AO_DB&&env.PII_ENCRYPTION_KEY&&
+    env.ZOHO_CLIENT_ID&&env.ZOHO_CLIENT_SECRET&&env.ZOHO_REFRESH_TOKEN&&
+    env.ZOHO_ACCOUNT_ID&&env.ZOHO_ACCOUNTS_BASE_URL&&env.ZOHO_MAIL_API_BASE_URL&&
+    env.SOURCE_AO_ALERT_FROM&&env.SOURCE_AO_ALERT_TO&&zohoMailEndpoints(env));
+}
+
+export function websiteLeadNotificationRecipient(_lead,env){
+  return env.SOURCE_AO_ALERT_TO;
+}
+
+async function zohoAccessToken(env,fetchFn){
+  const endpoints=zohoMailEndpoints(env);
+  if(!endpoints)throw Error("zoho_datacenter_not_configured");
+  const body=new URLSearchParams({
+    grant_type:"refresh_token",
+    client_id:String(env.ZOHO_CLIENT_ID),
+    client_secret:String(env.ZOHO_CLIENT_SECRET),
+    refresh_token:String(env.ZOHO_REFRESH_TOKEN)
+  });
+  const response=await fetchFn(endpoints.accounts+"/oauth/v2/token",{
+    method:"POST",
+    headers:{"content-type":"application/x-www-form-urlencoded"},
+    body,
+    signal:AbortSignal.timeout(10000)
+  });
+  if(!response.ok)throw Error("zoho_oauth_not_accepted");
+  const data=await response.json().catch(()=>null);
+  if(typeof data?.access_token!=="string"||!data.access_token)throw Error("zoho_oauth_token_missing");
+  return data.access_token;
+}
+
+async function sendZohoMail(env,accessToken,to,subject,content,fetchFn){
+  const endpoints=zohoMailEndpoints(env);
+  if(!endpoints)throw Error("zoho_datacenter_not_configured");
+  const response=await fetchFn(
+    endpoints.mail+"/api/accounts/"+encodeURIComponent(String(env.ZOHO_ACCOUNT_ID))+"/messages",
+    {
+      method:"POST",
+      headers:{
+        authorization:"Zoho-oauthtoken "+accessToken,
+        accept:"application/json",
+        "content-type":"application/json"
+      },
+      body:JSON.stringify({
+        fromAddress:String(env.SOURCE_AO_ALERT_FROM),
+        toAddress:String(to),
+        subject,
+        content
+      }),
+      signal:AbortSignal.timeout(10000)
+    }
+  );
+  const data=await response.json().catch(()=>null);
+  if(!response.ok||Number(data?.status?.code)!==200)throw Error("zoho_mail_not_accepted");
+  return data;
 }
 
 export async function deliverWebsiteLeadAlerts(env,{limit=5,now=new Date(),fetchFn=fetch}={}){
@@ -215,7 +280,7 @@ export async function deliverWebsiteLeadAlerts(env,{limit=5,now=new Date(),fetch
   const rows=await env.SOURCE_AO_DB.prepare(
     "SELECT id,reference,kind,service,encrypted_payload,alert_attempts FROM website_leads WHERE alert_state='pending' AND datetime(next_alert_attempt)<=datetime(?) ORDER BY created_at ASC LIMIT ?"
   ).bind(now.toISOString(),Math.max(1,Math.min(10,limit))).all();
-  let accepted=0,failed=0;
+  let accepted=0,failed=0;\n  let zohoTokenPromise=null;
   for(const row of rows.results||[]){
     try{
       const details=JSON.parse(await decryptPrivateText(row.encrypted_payload,env.PII_ENCRYPTION_KEY));
@@ -234,17 +299,11 @@ export async function deliverWebsiteLeadAlerts(env,{limit=5,now=new Date(),fetch
         '',
         'Registado na D1. Atribuir responsável comercial e verificar os detalhes na área interna.'
       ];
-      const response=await fetchFn('https://api.resend.com/emails',{
-        method:'POST',headers:{
-          authorization:'Bearer '+env.RESEND_API_KEY,
-          'content-type':'application/json','Idempotency-Key':'hmatias-website-'+row.reference
-        },
-        body:JSON.stringify({
-          from:env.SOURCE_AO_ALERT_FROM,to:[websiteLeadNotificationRecipient(row,env)],
-          subject:'Novo pedido HMATIAS · '+row.reference,text:lines.join('\n')
-        }),signal:AbortSignal.timeout(10000)
-      });
-      if(!response.ok)throw Error('provider_not_accepted');
+      const accessToken=await (zohoTokenPromise||(zohoTokenPromise=zohoAccessToken(env,fetchFn)));
+      await sendZohoMail(
+        env,accessToken,websiteLeadNotificationRecipient(row,env),
+        'Novo pedido HMATIAS · '+row.reference,lines.join('\n'),fetchFn
+      );
       await env.SOURCE_AO_DB.prepare(
         "UPDATE website_leads SET alert_state='accepted',alert_accepted_at=?,alert_attempts=alert_attempts+1 WHERE id=? AND alert_state='pending'"
       ).bind(now.toISOString(),row.id).run();
