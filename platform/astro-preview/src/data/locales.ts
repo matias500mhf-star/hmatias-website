@@ -37,6 +37,7 @@ const ptToEn: Record<string, string> = {
   "/blog/registo-intervencao-cobertura-metalica/": "/en/blog/documented-metal-roof-intervention/",
   "/blog/registo-pavilhoes-cobertura-metalica/": "/en/blog/documented-metal-roof-pavilions/",
   "/blog/registo-preparacao-movimentacao-terreno/": "/en/blog/documented-site-preparation-earthworks/",
+  "/blog/bombagem-solar-angola-dimensionamento-impacto/": "/en/blog/solar-water-pumping-angola-sizing-impact/",
 };
 const enToPt: Record<string, string> = Object.fromEntries(Object.entries(ptToEn).map(([pt,en]) => [en,pt]));
 const normalizePath=(pathname:string)=>pathname.endsWith("/")?pathname:`${pathname}/`;

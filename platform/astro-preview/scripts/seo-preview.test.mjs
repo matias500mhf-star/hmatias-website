@@ -102,6 +102,6 @@ test("homepage structured data exposes the verified HMATIAS management contact",
     (contact) => contact.contactType === "Contacto da gerência"
   );
   assert.ok(managementContact, "Structured data must identify the management contact");
-  assert.equal(managementContact.telephone, "+244 974 429 090");
-  assert.equal(managementContact.url, "https://wa.me/244974429090");
+  assert.equal(managementContact.telephone, "+244 972 429 090");
+  assert.equal(managementContact.url, "https://wa.me/244972429090");
 });
