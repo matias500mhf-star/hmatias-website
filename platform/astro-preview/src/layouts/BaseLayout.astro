@@ -139,6 +139,13 @@ const graph: Record<string, unknown>[] = [
         email: company.institutionalEmail,
         availableLanguage: ["pt-AO", "en"],
       },
+      {
+        "@type": "ContactPoint",
+        contactType: isEnglish ? "Management enquiries" : "Contacto da gerência",
+        telephone: company.alternatePhone,
+        url: company.alternateWhatsappUri,
+        availableLanguage: ["pt-AO", "en"],
+      },
     ],
     sameAs: [company.instagramUrl],
     description: isEnglish
