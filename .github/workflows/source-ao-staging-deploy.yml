@@ -50,6 +50,10 @@ jobs:
       ZOHO_CLIENT_SECRET: ${{ secrets.ZOHO_CLIENT_SECRET }}
       ZOHO_REFRESH_TOKEN: ${{ secrets.ZOHO_REFRESH_TOKEN }}
       ZOHO_ACCOUNT_ID: ${{ vars.ZOHO_ACCOUNT_ID }}
+      ZOHO_ACCOUNTS_BASE_URL: https://accounts.zoho.com
+      ZOHO_MAIL_API_BASE_URL: https://mail.zoho.com
+      SOURCE_AO_ALERT_FROM: geral@comercialhmatiasps.com
+      SOURCE_AO_ALERT_TO: geral@comercialhmatiasps.com
       SOURCE_AO_API_BASE: ${{ vars.SOURCE_AO_STAGING_API_BASE || secrets.SOURCE_AO_STAGING_API_BASE }}
       SOURCE_AO_STAGING_ADDITIONAL_ORIGINS: https://pr-327.hmatias-pr316-preview.pages.dev, https://hmatias-astro-preview-git-qa-base-hmatias-astro-ebe7d7-hmatias.vercel.app
       SOURCE_AO_RUN_PILOT: ${{ inputs.run_pilot }}
