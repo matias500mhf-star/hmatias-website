@@ -21,7 +21,13 @@ test('Staging Turnstile dummy keys accept the documented example.com Siteverify 
     WEBSITE_LEADS_TURNSTILE_SITE_KEY:SITE_KEY,
     WEBSITE_LEADS_TURNSTILE_SECRET:TEST_SECRET
   };
-  assert.equal(await verifyPublicTurnstile(makeRequest(),env,TEST_TOKEN,{fetchFn:siteverify('example.com')}),true);
+  const fetchFn=async(url,init)=>{
+    const params=new URLSearchParams(init.body);
+    assert.equal(params.get('response'),TEST_TOKEN);
+    assert.equal(params.get('secret'),TEST_SECRET);
+    return new Response(JSON.stringify({success:true,hostname:'example.com'}),{status:200});
+  };
+  assert.equal(await verifyPublicTurnstile(makeRequest(),env,TEST_TOKEN,{fetchFn}),true);
 });
 
 test('Turnstile dummy hostname is rejected when test mode is not explicitly enabled',async()=>{
