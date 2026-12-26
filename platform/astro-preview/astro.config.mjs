@@ -24,9 +24,7 @@ export default defineConfig({
     "/en/industrial-roofing/": "/en/construction/#industrial-roofing",
     "/en/ppe-workwear/": "/en/supply/#ppe-workwear",
     "/coberturas-industriais.html": "/construcao/#coberturas-industriais",
-    "/fornecimento-de-epi-e-fardamento.html": "/supply/#epi-fardamento",
-    "/catalogo-obras.html": "/catalogo-obras/",
-    "/work-catalogue.html": "/en/works-catalogue/"
+    "/fornecimento-de-epi-e-fardamento.html": "/supply/#epi-fardamento"
   },
   build: {
     format: "directory",
