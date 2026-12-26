@@ -244,5 +244,43 @@
       "Institutions",
       "Private clients"
     ]
-  }
+  },
+  "editorialResources": [
+    {
+      "id": "documented-metal-roof-intervention",
+      "type": "documented-work-record",
+      "title": "Registo de intervenção em cobertura metálica: substituição localizada",
+      "titleEn": "Documented metal roof intervention: localised sheet replacement",
+      "url": "https://comercialhmatiasps.com/blog/registo-intervencao-cobertura-metalica/",
+      "urlEn": "https://comercialhmatiasps.com/en/blog/documented-metal-roof-intervention/",
+      "evidence": "Original HMATIAS portfolio photograph and catalogue description of localised replacement of profiled sheets integrated with an existing metal roof.",
+      "publicLimits": [
+        "Client, date, municipality, intervention area, sheet quantity, brand, thickness, price, programme and water-tightness tests are not published."
+      ]
+    },
+    {
+      "id": "documented-metal-roof-pavilions",
+      "type": "documented-work-record",
+      "title": "Registo de pavilhões com cobertura metálica: leitura técnica do conjunto",
+      "titleEn": "Documented metal-roof pavilions: understanding the visible structure",
+      "url": "https://comercialhmatiasps.com/blog/registo-pavilhoes-cobertura-metalica/",
+      "urlEn": "https://comercialhmatiasps.com/en/blog/documented-metal-roof-pavilions/",
+      "evidence": "Original HMATIAS portfolio photograph of two elongated pavilions with metal roofing and partially open side areas; the works catalogue identifies the pavilions as completed.",
+      "publicLimits": [
+        "Client, date, municipality, area, drawings, calculations, steel quantities, roofing specification and handover records are not published. The photo does not establish load capacity or certification."
+      ]
+    },
+    {
+      "id": "documented-site-preparation-earthworks",
+      "type": "documented-work-record",
+      "title": "Registo de preparação de terreno: movimentação de terras e controlos",
+      "titleEn": "Documented site preparation: earthmoving and verification points",
+      "url": "https://comercialhmatiasps.com/blog/registo-preparacao-movimentacao-terreno/",
+      "urlEn": "https://comercialhmatiasps.com/en/blog/documented-site-preparation-earthworks/",
+      "evidence": "Original HMATIAS portfolio photograph of earthmoving equipment on natural ground; the works catalogue describes site preparation and initial levelling.",
+      "publicLimits": [
+        "Client, date, province, municipality, area, volumes, levels, soil composition, test results and material disposal location are not published."
+      ]
+    }
+  ]
 }
