@@ -27,7 +27,7 @@ const categoryGroups = categories.map((category)=>({name:category,id:"category-"
             <img src={responsiveImageUrl(featured.data.coverImage, 1200, 16 / 9)} srcset={responsiveImageSrcset(featured.data.coverImage, 16 / 9)} sizes="(max-width: 650px) calc(100vw - 88px), (max-width: 760px) calc(100vw - 112px), (max-width: 1100px) min(42vw, 420px), 440px" alt={featured.data.coverAlt} width="1200" height="675" loading="eager" fetchpriority="high" decoding="async" />
             <figcaption>Illustrative image only; it does not document a specific HMATIAS project. Photo credit: <a href={featured.data.coverCreditUrl} target="_blank" rel="noopener noreferrer">{featured.data.coverCredit}</a>, via Unsplash.</figcaption>
           </figure>
-          <p class="editorial-meta">{featured.data.contentType==="case-study"?"ILLUSTRATIVE CASE STUDY":"TECHNICAL GUIDE"} · {featured.data.category.toUpperCase()} · {featured.data.readingMinutes} MIN READ</p>
+          <p class="editorial-meta">{featured.data.contentType==="case-study"?"DOCUMENTED WORK RECORD":"TECHNICAL GUIDE"} · {featured.data.category.toUpperCase()} · {featured.data.readingMinutes} MIN READ</p>
           <h2><a href={"/en/blog/"+featured.id+"/"}>{featured.data.title}</a></h2>
           <p>{featured.data.description}</p>
           <a class="editorial-read-link" href={"/en/blog/"+featured.id+"/"}>Read the article <span aria-hidden="true">↗</span></a>
