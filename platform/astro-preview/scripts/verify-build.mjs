@@ -838,12 +838,24 @@ assert.doesNotMatch(poultryProjectPt, /avicultura-nave-03-vista-implantacao/i, "
 assert.equal((worksCatalogueHtml.match(/<article class="works-catalogue-card"/g) || []).length, 16, "All 13 verified works and 3 supply records must be present");
 const catalogueImgCount = (worksCatalogueHtml.match(/<img\b/g) || []).length;
 const catalogueImgWithAltCount = (worksCatalogueHtml.match(/<img\b[^>]*\balt=/g) || []).length;
-assert.equal(catalogueImgCount, 23, "Verified catalogue photographs and shared visual marks must render without the excluded and undecodable source images");
-assert.equal(catalogueImgWithAltCount, catalogueImgCount, "Every catalogue image must have alt text");
+const suppliedVisualReferencesPt = worksCatalogueHtml.split('id="referencias-visuais"')[1]?.split("</section>")[0] ?? "";
+assert.ok(suppliedVisualReferencesPt, "Portuguese supplied visual references section must be present");
+assert.equal((suppliedVisualReferencesPt.match(/<article class="works-catalogue-card works-catalogue-reference-card"/g) || []).length, 10, "All ten supplied visual references must render in Portuguese");
+assert.equal((suppliedVisualReferencesPt.match(/<img\b/g) || []).length, 10, "Each Portuguese visual reference must render exactly one image");
+assert.equal(catalogueImgCount, 33, "Catalogue must render 23 existing verified images plus ten supplied visual references, excluding withheld and undecodable sources");
+assert.equal(catalogueImgWithAltCount, catalogueImgCount, "Every Portuguese catalogue image must have alt text");
 
 const poultryProjectEnPath = join(outDir, "en", "works-catalogue", "index.html");
 assert.ok(existsSync(poultryProjectEnPath), "English works catalogue must be generated");
 const poultryProjectEnHtml = readFileSync(poultryProjectEnPath, "utf8");
+const catalogueImgEnCount = (poultryProjectEnHtml.match(/<img\b/g) || []).length;
+const catalogueImgEnWithAltCount = (poultryProjectEnHtml.match(/<img\b[^>]*\balt=/g) || []).length;
+const suppliedVisualReferencesEn = poultryProjectEnHtml.split('id="visual-references"')[1]?.split("</section>")[0] ?? "";
+assert.ok(suppliedVisualReferencesEn, "English supplied visual references section must be present");
+assert.equal((suppliedVisualReferencesEn.match(/<article class="works-catalogue-card works-catalogue-reference-card"/g) || []).length, 10, "All ten supplied visual references must render in English");
+assert.equal((suppliedVisualReferencesEn.match(/<img\b/g) || []).length, 10, "Each English visual reference must render exactly one image");
+assert.equal(catalogueImgEnCount, 33, "English catalogue must render 23 existing verified images plus ten supplied visual references, excluding withheld and undecodable sources");
+assert.equal(catalogueImgEnWithAltCount, catalogueImgEnCount, "Every English catalogue image must have alt text");
 assert.match(poultryProjectEnHtml, /Construction of the 3rd Poultry House/, "Poultry project English title is missing");
 assert.match(poultryProjectEnHtml, /10 September 2024/, "Poultry project English date is missing");
 assert.match(poultryProjectEnHtml, /does not present the poultry house as completed/i, "Poultry project English copy must not claim completion");
