@@ -1436,6 +1436,40 @@ assert.ok(existsSync(cataloguePtPath), "Portuguese works catalogue must be gener
 assert.ok(existsSync(catalogueEnPath), "English works catalogue must be generated");
 const cataloguePt = readFileSync(cataloguePtPath, "utf8");
 const catalogueEn = readFileSync(catalogueEnPath, "utf8");
+const parseItemList = (pageHtml, label) => {
+  const scriptTags = [...pageHtml.matchAll(/<script\\s+type=["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/gi)];
+  const entities = scriptTags.map((match) => JSON.parse(match[1]));
+  const itemList = entities.find((entity) => entity["@type"] === "ItemList");
+  assert.ok(itemList, label + " works catalogue must publish an ItemList JSON-LD entity");
+  assert.equal(itemList.itemListElement.length, 5, label + " ItemList must describe all five curated portfolio records");
+  return itemList.itemListElement.map((entry) => entry.item);
+};
+const ptPortfolioItems = parseItemList(cataloguePt, "Portuguese");
+const enPortfolioItems = parseItemList(catalogueEn, "English");
+for (const [items, expectedPaths, label] of [
+  [ptPortfolioItems, [
+    "/blog/registo-intervencao-cobertura-metalica/",
+    "/blog/registo-pavilhoes-cobertura-metalica/",
+    "/blog/registo-preparacao-movimentacao-terreno/"
+  ], "Portuguese"],
+  [enPortfolioItems, [
+    "/en/blog/documented-metal-roof-intervention/",
+    "/en/blog/documented-metal-roof-pavilions/",
+    "/en/blog/documented-site-preparation-earthworks/"
+  ], "English"]
+]) {
+  for (const [index, path] of expectedPaths.entries()) {
+    assert.ok(items.some((item) => item.url.endsWith(path)), label + " portfolio must link to documented record " + path);
+  }
+}
+for (const image of [
+  "/images/hmatias/cobertura-metalica-substituicao.webp",
+  "/images/hmatias/pavilhoes-rurais-concluidos.webp",
+  "/images/hmatias/terraplanagem-preparacao-terreno.webp"
+]) {
+  assert.ok(ptPortfolioItems.some((item) => item.image.endsWith(image)), "Portuguese ItemList must expose original portfolio image " + image);
+  assert.ok(enPortfolioItems.some((item) => item.image.endsWith(image)), "English ItemList must expose original portfolio image " + image);
+}
 const privateLuandaPt = cataloguePt.match(/<section[^>]*id="obra-privada-luanda"[^>]*>[\s\S]*?<\/section>/)?.[0];
 const privateLuandaEn = catalogueEn.match(/<section[^>]*id="private-project-luanda"[^>]*>[\s\S]*?<\/section>/)?.[0];
 assert.ok(privateLuandaPt, "Portuguese catalogue must contain the documented private Luanda project");
