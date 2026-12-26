@@ -11,17 +11,35 @@ import embeddedServices from "../../../../../../images/catalogue/instalacoes-emb
 
 
 const works = [
-  {category:"Roofing · Maintenance",title:"Metal roof intervention",description:"Photographic record of a local replacement of profiled roofing sheets integrated with the existing roof.",image:roofMaintenance,alt:"New and existing profiled metal sheets on a roof under intervention"},
-  {category:"Steel structures",title:"Pavilions with metal roofing",description:"Exterior view of two elongated pavilions with metal roofing and partially open sides.",image:ruralPavilions,alt:"Two elongated pavilions with metal roofing and partially open sides"},
-  {category:"Earthworks",title:"Site preparation and earthmoving",description:"Earthmoving equipment on natural ground, with excavated material and visible vehicle tracks.",image:sitePreparation,alt:"Earthmoving equipment preparing red-soil ground"},
-  {category:"Masonry",title:"Masonry walls and openings",description:"Concrete-block walls with access openings and visible concrete elements.",image:masonry,alt:"Concrete-block walls with openings and visible concrete elements"},
-  {category:"Building services",title:"Embedded building services",description:"Building interior during construction, with pipework and technical boxes visible in the walls.",image:embeddedServices,alt:"Building interior under construction with masonry, pipework and technical boxes"}
+  {category:"Roofing · Maintenance",title:"Metal roof intervention",description:"Photographic record of a local replacement of profiled roofing sheets integrated with the existing roof.",image:roofMaintenance,imageUrl:"/images/hmatias/cobertura-metalica-substituicao.webp",detailHref:"/en/blog/documented-metal-roof-intervention/",alt:"New and existing profiled metal sheets on a roof under intervention"},
+  {category:"Steel structures",title:"Pavilions with metal roofing",description:"Exterior view of two elongated pavilions with metal roofing and partially open sides.",image:ruralPavilions,imageUrl:"/images/hmatias/pavilhoes-rurais-concluidos.webp",detailHref:"/en/blog/documented-metal-roof-pavilions/",alt:"Two elongated pavilions with metal roofing and partially open sides"},
+  {category:"Earthworks",title:"Site preparation and earthmoving",description:"Earthmoving equipment on natural ground, with excavated material and visible vehicle tracks.",image:sitePreparation,imageUrl:"/images/hmatias/terraplanagem-preparacao-terreno.webp",detailHref:"/en/blog/documented-site-preparation-earthworks/",alt:"Earthmoving equipment preparing red-soil ground"},
+  {category:"Masonry",title:"Masonry walls and openings",description:"Concrete-block walls with access openings and visible concrete elements.",image:masonry,imageUrl:"/images/hmatias/alvenaria-elementos-estruturais.webp",alt:"Concrete-block walls with openings and visible concrete elements"},
+  {category:"Building services",title:"Embedded building services",description:"Building interior during construction, with pipework and technical boxes visible in the walls.",image:embeddedServices,imageUrl:"/images/hmatias/instalacoes-embutidas-construcao.webp",alt:"Building interior under construction with masonry, pipework and technical boxes"}
 ];
+const portfolioStructuredData = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "HMATIAS Works Catalogue",
+  "description": "Selected HMATIAS photographic work records, with descriptions limited to published evidence.",
+  "itemListElement": works.map((work, index) => ({
+    "@type": "ListItem",
+    "position": index + 1,
+    "item": {
+      "@type": "CreativeWork",
+      "name": work.title,
+      "description": work.description,
+      "image": new URL(work.imageUrl, Astro.site ?? Astro.url).toString(),
+      "url": new URL(work.detailHref ?? "#works", Astro.url).toString()
+    }
+  }))
+}).replace(/</g, "\\u003c");
 
 ---
 <BaseLayout title="Works and Projects Catalogue | HMATIAS" description="Curated photographic portfolio of selected construction work and interventions in Angola." lang="en">
   <div class="preview-bar"><span><i aria-hidden="true"></i> WORKS CATALOGUE</span><span>CONSTRUCTION · STRUCTURES · INTERVENTIONS</span></div>
   <SiteHeader />
+  <script type="application/ld+json" set:html={portfolioStructuredData}></script>
   <main class="works-catalogue">
     <section class="works-catalogue-hero" aria-labelledby="pages-en-works-catalogue-index-section-1-heading">
       <div class="works-catalogue-hero-inner">
@@ -40,7 +58,7 @@ const works = [
         {works.map((work,index) => (
           <article class="works-catalogue-card">
             <figure><a class="works-photo-link" href={work.image.src} target="_blank" rel="noopener noreferrer" aria-label={`Open full-size photograph: ${work.title}`}><Picture src={work.image} alt={work.alt} widths={[480,720,960,1120]} sizes="(max-width:650px) 100vw, (max-width:1000px) 50vw, 48vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={94} decoding="async" loading="lazy" /></a></figure>
-            <div class="works-catalogue-copy"><span>{String(index+1).padStart(2,"0")} · {work.category}</span><h3>{work.title}</h3><p>{work.description}</p><a class="works-image-open" href={work.image.src} target="_blank" rel="noopener noreferrer">Open full-size photograph ↗</a></div>
+            <div class="works-catalogue-copy"><span>{String(index+1).padStart(2,"0")} · {work.category}</span><h3>{work.title}</h3><p>{work.description}</p><a class="works-image-open" href={work.image.src} target="_blank" rel="noopener noreferrer">Open full-size photograph ↗</a>{work.detailHref && <a class="works-detail-link" href={work.detailHref}>Read documented work record ↗</a>}</div>
           </article>
         ))}
       </div>
@@ -80,7 +98,8 @@ const works = [
 .works-catalogue-featured-grid figure picture { display:block; width:100%; }
 .works-photo-link { display:block; width:100%; height:100%; cursor:zoom-in; }
 .works-photo-link:focus-visible { outline:3px solid var(--hm-blue); outline-offset:3px; }
-.works-image-open { display:inline-flex; margin-top:12px; color:var(--hm-blue); font-size:11px; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+.works-image-open,.works-detail-link { display:inline-flex; margin-top:12px; color:var(--hm-blue); font-size:11px; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+.works-detail-link { margin-left:16px; }
 .works-catalogue-featured-grid img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:contain; background:#edf1f4; }
 .works-catalogue-featured-grid figcaption { display:grid; gap:5px; padding:13px 14px 16px; }
 .works-catalogue-featured-grid figcaption strong { color:var(--hm-ink); font-size:12px; line-height:1.4; }
