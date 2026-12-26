@@ -46,7 +46,7 @@ Configurar primeiro no Worker isolado `source-ao-api-staging`:
 - Secrets: `ZOHO_CLIENT_ID`, `ZOHO_CLIENT_SECRET`, `ZOHO_REFRESH_TOKEN`.
 - Variables: `ZOHO_ACCOUNT_ID`, `ZOHO_ACCOUNTS_BASE_URL`, `ZOHO_MAIL_API_BASE_URL`, `SOURCE_AO_ALERT_FROM=geral@comercialhmatiasps.com`, `SOURCE_AO_ALERT_TO=geral@comercialhmatiasps.com`.
 - Os dois URLs Zoho têm de pertencer ao mesmo centro de dados (por exemplo `https://accounts.zoho.eu` e `https://mail.zoho.eu`). Não usar valores de centros de dados diferentes.
-- OAuth scopes mínimos: `ZohoMail.accounts.READ` (para obter o accountId) e `ZohoMail.messages.CREATE` (para enviar notificações). O refresh token deve ser criado com acesso offline e guardado apenas como secret no Cloudflare.
+- OAuth scopes mínimos: `ZohoMail.accounts.READ` (para obter o accountId) e `ZohoMail.messages.CREATE` (para enviar notificações). A implementação actual envia a notificação interna para a caixa geral; não envia ainda uma cópia automática ao cliente. O refresh token deve ser criado com acesso offline e guardado apenas como secret no Cloudflare.
 - O remetente tem de ser a caixa autenticada ou um endereço autorizado nessa conta Zoho.
 
 O envio continua bloqueado enquanto faltar qualquer variável, segredo, D1 ou chave de encriptação. A aceitação HTTP do Zoho é registada como aceite pelo fornecedor; não equivale a confirmação de entrega na caixa. A ativação da feature flag de captação continua separada e exige os testes de staging e a revisão da política de privacidade.
@@ -61,7 +61,7 @@ Centro de dados confirmado: US `.com`.
 ### Criar credenciais OAuth
 1. Entrar em [Zoho API Console](https://api-console.zoho.com/) com a conta que controla a caixa geral.
 2. Criar um **Self Client** (não usar Client Credentials, porque esse fluxo não fornece refresh token).
-3. Na área de geração de código, solicitar um código com os scopes mínimos `ZohoMail.accounts.READ,ZohoMail.messages.CREATE`, duração curta (10 minutos) e finalidade `HMATIAS website lead notifications`.
+3. Na área de geração de código, solicitar um código com os scopes mínimos `ZohoMail.accounts.READ,ZohoMail.messages.CREATE`, duração curta (o padrão documentado é 3 minutos; usar o menor prazo disponível) e finalidade `HMATIAS website lead notifications`.
 4. Trocar o código uma única vez por tokens em `POST https://accounts.zoho.com/oauth/v2/token`, com `grant_type=authorization_code`, `client_id`, `client_secret` e `code`. O endpoint de renovação usa `grant_type=refresh_token` e os parâmetros OAuth no pedido POST, conforme a documentação do Zoho. Guardar o refresh token; não publicar nem enviar credenciais em chats ou commits.
 5. Usar o access token temporário para consultar `GET https://mail.zoho.com/api/accounts` e identificar o `accountId` associado à caixa `geral@comercialhmatiasps.com`. Não assumir nem reutilizar IDs de teste.
 
