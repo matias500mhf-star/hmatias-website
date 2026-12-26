@@ -66,7 +66,7 @@ test("rejects a non-HTTPS explicit site URL", () => {
   );
 });
 
-test("keeps all six Portuguese and English blog articles paired after slug changes", () => {
+test("keeps all ten Portuguese and English blog articles paired", () => {
   const pairs = [
     ["/blog/como-preparar-um-pedido-de-cotacao/", "/en/blog/how-to-prepare-a-comparable-supply-quotation/"],
     ["/blog/avaliar-propostas-fornecimento-sem-comparar-apenas-preco/", "/en/blog/evaluating-supply-proposals-beyond-price/"],
@@ -74,6 +74,10 @@ test("keeps all six Portuguese and English blog articles paired after slug chang
     ["/blog/substituicao-localizada-cobertura-metalica/", "/en/blog/localised-metal-roof-replacement/"],
     ["/blog/plano-manutencao-preventiva-instalacoes/", "/en/blog/preventive-facilities-maintenance-plan/"],
     ["/blog/recepcao-e-conferencia-de-fornecimentos/", "/en/blog/receiving-and-inspecting-supply-deliveries/"],
+    ["/blog/bombagem-solar-angola-dimensionamento-impacto/", "/en/blog/solar-water-pumping-angola-sizing-impact/"],
+    ["/blog/registo-intervencao-cobertura-metalica/", "/en/blog/documented-metal-roof-intervention/"],
+    ["/blog/registo-pavilhoes-cobertura-metalica/", "/en/blog/documented-metal-roof-pavilions/"],
+    ["/blog/registo-preparacao-movimentacao-terreno/", "/en/blog/documented-site-preparation-earthworks/"],
   ];
 
   for (const [pt, en] of pairs) {
