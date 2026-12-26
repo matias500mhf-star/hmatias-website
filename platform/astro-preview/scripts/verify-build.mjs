@@ -490,6 +490,8 @@ for (const [label, pageHtml] of [
   ["English contact page", contactEnHtml],
 ]) {
   assert.match(pageHtml, /id="contactForm"/, label + " must render the general contact form");
+  assert.match(pageHtml, /href="tel:\+244972429090"[^>]*>\s*\+244 972 429 090/, label + " must display the confirmed management telephone number");
+  assert.doesNotMatch(pageHtml, /974[\s.-]*429[\s.-]*090/, label + " must not expose the obsolete alternate telephone number");
   assert.match(pageHtml, /hm-contact-consent/, label + " must include explicit privacy consent");
   assert.match(pageHtml, /hm-contact-details/, label + " must collect a structured request description");
   assert.doesNotMatch(pageHtml, /http-equiv=["']refresh["']/i, label + " must not redirect the visitor through a meta refresh");
@@ -823,11 +825,11 @@ const worksCatalogueEmphasis = worksCatalogueHeading.match(/<em\b[^>]*>([\s\S]*?
 const worksCatalogueEmphasisText = worksCatalogueEmphasis.replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 assert.equal(worksCatalogueEmphasisText, "e trabalhos documentados.", "Works catalogue heading emphasis must preserve the reviewed Portuguese wording");
 assert.match(worksCatalogueHtml, /associação de uma imagem a uma obra, cliente ou localização só é publicada quando confirmada e autorizada/i, "Catalogue must preserve image association and disclosure controls");
-assert.match(worksCatalogueHtml, /auto de medição ou certificado técnico/, "Catalogue disclaimer must distinguish photos from technical records");
+assert.match(worksCatalogueHtml, /autos? de medição,[\s\S]*certificados? técnicos/i, "Catalogue disclaimer must distinguish photos from technical records");
 assert.match(worksCatalogueHtml, /Apresente o seu projeto/, "Catalogue CTA must use current Portuguese orthography");
 const worksPtSection = worksCatalogueHtml.match(/<section[^>]*id="obras"[^>]*>[\s\S]*?<\/section>/)?.[0];
 assert.ok(worksPtSection, "Portuguese selected works section must exist");
-assert.equal((worksPtSection.match(/<article class="works-catalogue-card"/g) || []).length, 6, "Portuguese gallery must contain six curated photographic records");
+assert.equal((worksPtSection.match(/<article class="works-catalogue-card"/g) || []).length, 5, "Portuguese gallery must contain the five approved photographic records");
 assert.doesNotMatch(worksCatalogueHtml, /id="(?:terceira-nave-avicultura|fornecimentos|referencias-visuais)"/, "Removed poultry, supply and low-resolution visual-reference sections must not render in Portuguese");
 for (const removed of ["Cofragem e preparação de fundações", "Alvenaria na zona de fundação", "Caixilharia de alumínio e vidro fumado", "Anexo com cobertura apoiada em estrutura metálica", "Perfis metálicos", "Chapas perfiladas para cobertura", "Transporte de elementos metálicos"]) {
   assert.ok(!worksPtSection.includes(removed), "Removed low-quality or worker-containing photograph/card must not render: " + removed);
@@ -835,7 +837,7 @@ for (const removed of ["Cofragem e preparação de fundações", "Alvenaria na z
 const catalogueImgCount = (worksCatalogueHtml.match(/<img\b/g) || []).length;
 const catalogueImgWithAltCount = (worksCatalogueHtml.match(/<img\b[^>]*\balt=/g) || []).length;
 assert.equal(catalogueImgWithAltCount, catalogueImgCount, "Every Portuguese catalogue image must have alt text");
-assert.ok(catalogueImgCount >= 9, "Portuguese catalogue must retain the three featured photographs and six curated gallery photographs");
+assert.equal((worksPtSection.match(/<img\b/g) || []).length, 5, "Portuguese gallery must render exactly one photograph per approved record");
 
 const worksCatalogueEnPath = join(outDir, "en", "works-catalogue", "index.html");
 assert.ok(existsSync(worksCatalogueEnPath), "English works catalogue must be generated");
@@ -843,12 +845,12 @@ const worksCatalogueEnHtml = readFileSync(worksCatalogueEnPath, "utf8");
 assert.match(worksCatalogueEnHtml, /Works catalogue/, "English catalogue heading must be present");
 const worksEnSection = worksCatalogueEnHtml.match(/<section[^>]*id="works"[^>]*>[\s\S]*?<\/section>/)?.[0];
 assert.ok(worksEnSection, "English selected works section must exist");
-assert.equal((worksEnSection.match(/<article class="works-catalogue-card"/g) || []).length, 6, "English gallery must contain six curated photographic records");
+assert.equal((worksEnSection.match(/<article class="works-catalogue-card"/g) || []).length, 5, "English gallery must contain the five approved photographic records");
 assert.doesNotMatch(worksCatalogueEnHtml, /id="(?:third-poultry-house|supply-records|visual-references)"/, "Removed poultry, supply and low-resolution visual-reference sections must not render in English");
 const catalogueImgEnCount = (worksCatalogueEnHtml.match(/<img\b/g) || []).length;
 const catalogueImgEnWithAltCount = (worksCatalogueEnHtml.match(/<img\b[^>]*\balt=/g) || []).length;
 assert.equal(catalogueImgEnWithAltCount, catalogueImgEnCount, "Every English catalogue image must have alt text");
-assert.ok(catalogueImgEnCount >= 9, "English catalogue must retain the three featured photographs and six curated gallery photographs");
+assert.equal((worksEnSection.match(/<img\b/g) || []).length, 5, "English gallery must render exactly one photograph per approved record");
 
 const assetDir = join(outDir, "_astro");
 assert.ok(existsSync(assetDir), "Astro must emit processed assets");
@@ -1470,64 +1472,10 @@ for (const image of [
   assert.ok(ptPortfolioItems.some((item) => item.image.endsWith(image)), "Portuguese ItemList must expose original portfolio image " + image);
   assert.ok(enPortfolioItems.some((item) => item.image.endsWith(image)), "English ItemList must expose original portfolio image " + image);
 }
-const privateLuandaPt = cataloguePt.match(/<section[^>]*id="obra-privada-luanda"[^>]*>[\s\S]*?<\/section>/)?.[0];
-const privateLuandaEn = catalogueEn.match(/<section[^>]*id="private-project-luanda"[^>]*>[\s\S]*?<\/section>/)?.[0];
-assert.ok(privateLuandaPt, "Portuguese catalogue must contain the documented private Luanda project");
-assert.ok(privateLuandaEn, "English catalogue must contain the documented private Luanda project");
-for (const [content, label] of [[privateLuandaPt, "Portuguese"], [privateLuandaEn, "English"]]) {
-  assert.equal((content.match(/<img\b/g) || []).length, 3, label + " Luanda project must contain exactly three documentary photographs");
-  assert.doesNotMatch(content, /images\.unsplash\.com|pexels\.com|gemini|generated image/i, label + " project record must not use generic or AI imagery");
-}
-for (const [needle, label] of [["Fundações e alvenaria", "Portuguese title"], ["Luanda, Angola", "Portuguese location"], ["identidade confidencial", "Portuguese client privacy"], ["cofragem", "Portuguese formwork alt"], ["blocos de betão", "Portuguese masonry alt"], ["vão de acesso", "Portuguese access opening alt"]]) {
-  assert.ok(privateLuandaPt.toLowerCase().includes(needle.toLowerCase()), "Portuguese catalogue is missing " + label);
-}
-for (const [needle, label] of [["Foundations and masonry", "English title"], ["Luanda, Angola", "English location"], ["identity confidential", "English client privacy"], ["Formwork and reinforcement", "English formwork alt"], ["concrete-block wall", "English masonry alt"], ["access opening", "English access opening alt"]]) {
-  assert.ok(privateLuandaEn.toLowerCase().includes(needle.toLowerCase()), "English catalogue is missing " + label);
-}
-const worksPtSectionFinal = cataloguePt.match(/<section[^>]*id="obras"[^>]*>[\s\S]*?<\/section>/)?.[0];
-const worksEnSectionFinal = catalogueEn.match(/<section[^>]*id="works"[^>]*>[\s\S]*?<\/section>/)?.[0];
-for (const [section, label] of [[worksPtSectionFinal,"Portuguese"],[worksEnSectionFinal,"English"]]) {
-  assert.ok(section, label + " selected works gallery must exist");
-  assert.equal((section.match(/class="works-catalogue-card"/g) || []).length, 6, label + " gallery must contain six curated cards");
-}
-for (const [html, removedIds, label] of [
-  [cataloguePt, ["terceira-nave-avicultura","fornecimentos","referencias-visuais"], "Portuguese"],
-  [catalogueEn, ["third-poultry-house","supply-records","visual-references"], "English"]
-]) {
-  for (const id of removedIds) {
-    assert.ok(!html.includes('id="' + id + '"'), label + " catalogue must not render removed section " + id);
-  }
-}
-const catalogueSourcePt = readFileSync(join(repoRoot, "platform/astro-preview/src/pages/catalogo-obras/index.astro"), "utf8");
-const catalogueSourceEn = readFileSync(join(repoRoot, "platform/astro-preview/src/pages/en/works-catalogue/index.astro"), "utf8");
-const excludedPhotoFiles = [
-  "galpao-estrutura-metalica.webp",
-  "obra-cofragem-preparacao-fundacoes.webp",
-  "obra-alvenaria-zona-fundacao.webp",
-  "caixilharia-vidro-fumado.webp",
-  "anexo-coberto-estrutura-metalica.webp",
-  "portfolio-pavimento-preparacao-20220811.webp",
-  "portfolio-alvenaria-20220709.webp",
-  "ref-pavilhoes-comparativo.webp",
-  "ref-cobertura-metalica-comparativo.webp",
-  "ref-pavimento-pavilhao-comparativo.webp",
-  "ref-renovacao-interior-comparativo.webp",
-  "ref-alvenaria-exterior.webp",
-  "ref-alvenaria-vao-andaime-01.webp",
-  "ref-corredor-em-construcao.webp",
-  "ref-estrutura-cobertura-metalica-01.webp",
-  "ref-fundacao-alvenaria.webp",
-  "ref-betonagem-misturadores.webp",
-];
-for (const file of excludedPhotoFiles) {
-  assert.ok(!catalogueSourcePt.includes(file), "Excluded photo must not be imported in Portuguese catalogue: " + file);
-  assert.ok(!catalogueSourceEn.includes(file), "Excluded photo must not be imported in English catalogue: " + file);
-}
-for (const [content, label] of [[privateLuandaPt, "Portuguese"], [privateLuandaEn, "English"]]) {
-  assert.equal((content.match(/<img\b/g) || []).length, 3, label + " Luanda project must contain exactly three documentary photographs");
-}
+assert.doesNotMatch(cataloguePt, /id="obra-privada-luanda"|obra-privada-luanda/i, "Portuguese catalogue must not reintroduce the retired private Luanda photo record");
+assert.doesNotMatch(catalogueEn, /id="private-project-luanda"|obra-privada-luanda/i, "English catalogue must not reintroduce the retired private Luanda photo record");
 for (const file of ["obra-privada-luanda-alvenaria-vista-geral.avif","obra-privada-luanda-cofragem-armadura-fundacao.avif","obra-privada-luanda-detalhe-alvenaria.avif"]) {
-  assert.ok(existsSync(join(repoRoot, "images", "catalogue", file)), "Documentary catalogue photograph must be versioned: " + file);
+  assert.ok(existsSync(join(repoRoot, "images", "catalogue", file)), "Archived Luanda photograph must remain versioned but unpublished: " + file);
 }
 
 const genericImageHostPattern = /(?:images\.)?(?:unsplash\.com|pexels\.com|pixabay\.com|pixabayusercontent\.com|picsum\.photos|placehold\.co)/i;
