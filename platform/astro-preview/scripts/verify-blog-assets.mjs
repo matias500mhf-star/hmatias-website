@@ -18,7 +18,7 @@ function figuresWithClass(html, className) {
     })
     .map(([, , figureContent]) => figureContent);
 }
-assert.equal(files.length, 14, "The bilingual blog must contain seven PT/EN article pairs.");
+assert.equal(files.length, 20, "The bilingual blog must contain ten PT/EN article pairs.");
 
 for (const filename of files) {
   const source = readFileSync(resolve(contentRoot, filename), "utf8");
@@ -27,7 +27,7 @@ for (const filename of files) {
   const metadata = frontmatter[1];
   assert.doesNotMatch(source, /fictional scenario|fictitious case/i, "Fictitious content must not be presented as HMATIAS work: " + filename);
   const contentType = metadata.match(/^contentType: "([^"]+)"/m)?.[1] ?? "guide";
-  assert.equal(contentType, "guide", "Published blog items must remain factual guides or technical notes: " + filename);
+  assert.ok(["guide", "case-study"].includes(contentType), "Published blog items must be factual guides or documented work records: " + filename);
   const imageMatch = metadata.match(/^coverImage: "([^"]+)"/m);
   const altMatch = metadata.match(/^coverAlt: "([^"]+)"/m);
   const creditMatch = metadata.match(/^coverCredit: "([^"]+)"/m);
@@ -50,6 +50,15 @@ for (const filename of files) {
   assert.ok(existsSync(htmlPath), "Generated blog article is missing: " + htmlPath);
   const html = readFileSync(htmlPath, "utf8");
   assert.ok(html.includes(cover.pathname), "Generated article does not use its assigned image: " + filename);
+  if (contentType === "case-study") {
+    const portfolioPhoto = source.match(/!\[[^\]]+\]\((\/images\/hmatias\/[^)]+)\)/)?.[1];
+    assert.ok(portfolioPhoto, "Documented work record must include an original HMATIAS portfolio photograph: " + filename);
+    assert.ok(html.includes(portfolioPhoto), "Generated documented work record must render its original HMATIAS photograph: " + filename);
+    assert.match(source, /Não (?:estão publicados|são divulgados)|não divulga|do not disclose|are not published/i,
+      "Documented work record must state the limits of the public evidence: " + filename);
+    assert.match(html, /Registo de obra documentada|Documented work record/,
+      "Documented work record must be labelled accurately in the article page: " + filename);
+  }
   assert.match(html, /srcset=/, "Responsive srcset is missing: " + filename);
   const articleFigures = figuresWithClass(html, "article-cover-figure");
   assert.equal(articleFigures.length, 1, "Article must contain exactly one dedicated cover figure: " + filename);
@@ -62,8 +71,8 @@ for (const filename of files) {
   assert.ok(ogImage && new URL(ogImage).hostname === "images.unsplash.com", "Article social preview must use the assigned Unsplash image: " + filename);
 }
 
-assert.deepEqual(languageCounts, { pt: 7, en: 7 }, "The blog must contain seven articles in each language.");
-assert.equal(imageCounts.size, 7, "Each bilingual article pair must use a distinct editorial image.");
+assert.deepEqual(languageCounts, { pt: 10, en: 10 }, "The blog must contain ten articles in each language.");
+assert.equal(imageCounts.size, 10, "Each bilingual article pair must use a distinct editorial image.");
 for (const [imagePath, count] of imageCounts) assert.equal(count, 2, "Each editorial image must be reused only by its PT/EN pair: " + imagePath);
 
 for (const languagePath of ["blog/index.html", "en/blog/index.html"]) {
@@ -83,4 +92,4 @@ for (const languagePath of ["blog/index.html", "en/blog/index.html"]) {
   assert.match(html, /illustrative|ilustrativas/i, "Blog index must label stock images as illustrative: " + languagePath);
 }
 
-console.log("PASS: the 14 bilingual blog articles use seven distinct, credited illustrative images with responsive variants.");
+console.log("PASS: the 20 bilingual blog articles use ten distinct, credited illustrative images; all three documented-work pairs also render their original HMATIAS photographs.");
