@@ -28,16 +28,16 @@ if(ready?.environment!=='staging'||ready?.ready!==true){
 
 const stamp=new Date().toISOString().replace(/[-:.TZ]/g,'').slice(0,14);
 const itemId=`item_test_staging_${stamp}`;
-const itemName=`TEST STAGING PVC Pipe 110 mm ${stamp}`;
+const itemName=`TEST STAGING Reference Sample 110 mm ${stamp}`;
 
 console.log('1/15 create TEST item');
 await request('/api/admin/items',{method:'POST',admin:true,body:{
   id:itemId,
   name:itemName,
   category:'construction',
-  specification:'PVC 110 mm — staging test only',
+  specification:'Synthetic staging reference sample only — 110 mm',
   unit:'unit',
-  aliases:['TEST PVC 110 mm','staging pipe'],
+  aliases:['TEST STAGING SAMPLE','staging pilot sample'],
   public_visible:true
 }});
 
