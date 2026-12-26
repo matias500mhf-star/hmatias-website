@@ -22,7 +22,9 @@ const requiredPhotos = [
   "chapas-cobertura-fornecimento.webp",
   "cobertura-metalica-substituicao.webp",
   "instalacoes-embutidas-construcao.webp",
-  "pavilhoes-rurais-concluidos.webp"
+  "pavilhoes-rurais-concluidos.webp",
+  "terraplanagem-preparacao-terreno.webp",
+  "alvenaria-elementos-estruturais.webp"
 ];
 const requiredFonts = [
   "inter-latin-variable.woff2",
