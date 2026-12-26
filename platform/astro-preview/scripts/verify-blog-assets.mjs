@@ -54,7 +54,7 @@ for (const filename of files) {
     const portfolioPhoto = source.match(/!\[[^\]]+\]\((\/images\/hmatias\/[^)]+)\)/)?.[1];
     assert.ok(portfolioPhoto, "Documented work record must include an original HMATIAS portfolio photograph: " + filename);
     assert.ok(html.includes(portfolioPhoto), "Generated documented work record must render its original HMATIAS photograph: " + filename);
-    assert.match(source, /Não (?:estão publicados|são divulgados)|não divulga|do not disclose|are not published/i,
+    assert.match(source, //Não (?:estão publicados|são divulgados)|não divulga|does not disclose|do not disclose|are not published|are not disclosed/i/i,
       "Documented work record must state the limits of the public evidence: " + filename);
     assert.match(html, /Registo de obra documentada|Documented work record/,
       "Documented work record must be labelled accurately in the article page: " + filename);
@@ -67,6 +67,11 @@ for (const filename of files) {
   assert.match(html, /Illustrative image|Imagem ilustrativa/, "The image must be explicitly labelled illustrative: " + filename);
   assert.match(html, /Photo credit|Crédito fotográfico/, "The photo credit is missing from the article page: " + filename);
   assert.match(html, /<meta property="og:type" content="article"/, "Article Open Graph type is missing: " + filename);
+  const articleJsonLdTag = html.match(/<script\\s+type=["']application\\/ld\\+json["'][^>]*>([\\s\\S]*?)<\\/script>/i);
+  assert.ok(articleJsonLdTag, "Structured JSON-LD must be present: " + filename);
+  const articleJsonLd = JSON.parse(articleJsonLdTag[1]);
+  assert.ok(articleJsonLd["@graph"].some((entity) => entity["@type"] === "Article" && entity.headline),
+    "Article JSON-LD must describe the editorial page: " + filename);
   const ogImage = html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
   assert.ok(ogImage && new URL(ogImage).hostname === "images.unsplash.com", "Article social preview must use the assigned Unsplash image: " + filename);
 }
