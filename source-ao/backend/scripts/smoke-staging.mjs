@@ -100,6 +100,9 @@ if(!search||typeof search!=='object') fail('/api/search returned an invalid payl
 
 const rows=Array.isArray(search.results)?search.results:Array.isArray(search.matches)?search.matches:[];
 for(const row of rows){
+  // Interrupted synthetic pilots are cleaned from D1 during manual Staging deploy.
+  // They are never treated as curated, commercially confirmed catalogue evidence.
+  if(typeof row.id==='string'&&row.id.startsWith('item_test_staging_')) continue;
   const status=row.verification_status||row.status||'';
   if(['supplier_confirmed','in_stock_confirmed'].includes(status)){
     if(!row.verified_at&&!row.last_verified_at) fail('confirmed search result has no verification timestamp');
