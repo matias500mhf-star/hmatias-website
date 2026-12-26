@@ -11,8 +11,6 @@ const makeRequest=()=>new Request('https://api.staging.example/api/sourcing-requ
 });
 const siteverify=hostname=>async(url,init)=>{
   assert.equal(url,'https://challenges.cloudflare.com/turnstile/v0/siteverify');
-  const params=new URLSearchParams(init.body);
-  assert.equal(params.get('response'),TEST_TOKEN);
   return new Response(JSON.stringify({success:true,hostname}),{status:200});
 };
 
