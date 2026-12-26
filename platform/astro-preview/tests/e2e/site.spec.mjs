@@ -240,13 +240,12 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     expect(portugueseAlts.join(" ")).toContain("vão de acesso");
 
     const worksPt = page.locator("#obras .works-catalogue-card");
-    await expect(worksPt).toHaveCount(6);
+    await expect(worksPt).toHaveCount(5);
     for (const title of [
       "Intervenção em cobertura metálica",
       "Pavilhões com cobertura metálica",
       "Preparação e movimentação de terreno",
       "Paredes e vãos em alvenaria",
-      "Estrutura de betão compartimentada",
       "Infraestruturas técnicas embutidas"
     ]) {
       await expect(worksPt.filter({ hasText: title })).toHaveCount(1);
@@ -255,6 +254,9 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.locator("#obras")).toContainText("TRABALHOS SELECIONADOS");
     await expect(page.locator("#pavilhao-industrial")).toHaveCount(0);
     await assertImagesLoaded(page.locator("#obra-privada-luanda img, #obras .works-catalogue-card img"));
+    await expect(privateWork.locator("a.works-image-open")).toHaveCount(3);
+    await expect(worksPt.locator("a.works-image-open")).toHaveCount(5);
+    await expect(worksPt.locator("a.works-image-open").first()).toHaveAttribute("target", "_blank");
     await expect(privateWork.locator('img[src*="images.unsplash.com"]')).toHaveCount(0);
 
     await page.goto("/en/works-catalogue/");
@@ -270,13 +272,12 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     expect(englishAlts.join(" ")).toContain("access opening");
 
     const worksEn = page.locator("#works .works-catalogue-card");
-    await expect(worksEn).toHaveCount(6);
+    await expect(worksEn).toHaveCount(5);
     for (const title of [
       "Metal roof intervention",
       "Pavilions with metal roofing",
       "Site preparation and earthmoving",
       "Masonry walls and openings",
-      "Compartmented concrete structure",
       "Embedded building services"
     ]) {
       await expect(worksEn.filter({ hasText: title })).toHaveCount(1);
@@ -284,6 +285,9 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.locator("#third-poultry-house, #supply-records, #visual-references")).toHaveCount(0);
     await expect(page.locator("#works")).toContainText("SELECTED WORK");
     await assertImagesLoaded(page.locator("#private-project-luanda img, #works .works-catalogue-card img"));
+    await expect(englishWork.locator("a.works-image-open")).toHaveCount(3);
+    await expect(worksEn.locator("a.works-image-open")).toHaveCount(5);
+    await expect(worksEn.locator("a.works-image-open").first()).toHaveAttribute("target", "_blank");
     await expect(englishWork.locator('img[src*="images.unsplash.com"]')).toHaveCount(0);
 
     await page.setViewportSize({ width: 390, height: 844 });

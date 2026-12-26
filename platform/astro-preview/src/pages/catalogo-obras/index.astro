@@ -8,7 +8,6 @@ import roofMaintenance from "../../../../../images/catalogue/cobertura-metalica-
 import ruralPavilions from "../../../../../images/catalogue/pavilhoes-rurais-concluidos.webp";
 import sitePreparation from "../../../../../images/catalogue/terraplanagem-preparacao-terreno.webp";
 import masonry from "../../../../../images/catalogue/alvenaria-elementos-estruturais.webp";
-import waterTank from "../../../../../images/catalogue/reservatorio-compartimentado-betao.webp";
 import embeddedServices from "../../../../../images/catalogue/instalacoes-embutidas-construcao.webp";
 
 import luandaOverview from "../../../../../images/catalogue/obra-privada-luanda-alvenaria-vista-geral.avif";
@@ -20,7 +19,6 @@ const works = [
   {category:"Estruturas metálicas",title:"Pavilhões com cobertura metálica",description:"Vista exterior de dois pavilhões alongados com cobertura metálica e laterais parcialmente abertas.",image:ruralPavilions,alt:"Dois pavilhões alongados com cobertura metálica e laterais parcialmente abertas"},
   {category:"Terraplanagem",title:"Preparação e movimentação de terreno",description:"Equipamento de movimentação de terras em terreno natural, com material escavado e marcas de circulação visíveis.",image:sitePreparation,alt:"Equipamento de movimentação de terras em terreno de solo vermelho"},
   {category:"Alvenaria",title:"Paredes e vãos em alvenaria",description:"Paredes de blocos de betão com vãos de acesso e elementos de betão aparentes.",image:masonry,alt:"Paredes em blocos de betão com vãos e elementos de betão aparentes"},
-  {category:"Estruturas de betão",title:"Estrutura de betão compartimentada",description:"Estrutura de betão com vários compartimentos internos visíveis.",image:waterTank,alt:"Estrutura de betão com compartimentos internos visíveis"},
   {category:"Instalações técnicas",title:"Infraestruturas técnicas embutidas",description:"Interior de uma edificação em construção, com tubagens e caixas técnicas visíveis nas paredes.",image:embeddedServices,alt:"Interior em construção com alvenaria, tubagens e caixas técnicas"}
 ];
 const siteHostname = Astro.site?.hostname;
@@ -35,7 +33,7 @@ const isProductionBuild = isPublicProductionBuild(siteHostname);
       <div class="works-catalogue-hero-inner">
         <p class="eyebrow"><span class="eyebrow-line"></span> PORTFÓLIO TÉCNICO HMATIAS</p>
         <h1 id="pages-catalogo-obras-index-section-1-heading">Catálogo de obras<br /><em>e trabalhos documentados.</em></h1>
-        <p>Registo fotográfico de obras e intervenções selecionadas. As imagens estão organizadas por especialidade e as legendas descrevem apenas o que é visível em cada fotografia.</p>
+        <p>Fotografias originais de trabalhos da HMATIAS, organizadas por obra e especialidade. Algumas imagens receberam apenas ajuste de luminosidade; o conteúdo fotografado foi preservado.</p>
         <div class="hero-actions">
           <a class="button button-light" href={contactHref}>Solicitar avaliação técnica <span aria-hidden="true">↗</span></a>
           <a class="text-link text-link-light" href={company.constructionUrl}>Construção &amp; Infraestrutura <span aria-hidden="true">↗</span></a>
@@ -59,9 +57,9 @@ const isProductionBuild = isPublicProductionBuild(siteHostname);
       </div>
       <p class="works-catalogue-featured-description">Registo fotográfico de uma intervenção de construção civil em Luanda. As imagens documentam a montagem de cofragem e o posicionamento de armaduras num elemento de fundação, o assentamento de blocos de betão e a execução de uma parede com vão de acesso. A identificação do cliente é omitida a seu pedido.</p>
       <div class="works-catalogue-featured-grid">
-        <figure><Picture src={luandaFormwork} alt="Cofragem e armaduras posicionadas num elemento de fundação numa obra privada em Luanda" widths={[480,720,960,1120]} sizes="(max-width:650px) 100vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={94} loading="lazy" decoding="async" /><figcaption><strong>01 · Cofragem e armadura</strong><span>Preparação de elemento de fundação</span></figcaption></figure>
-        <figure><Picture src={luandaMasonry} alt="Pormenor de parede em blocos de betão numa obra privada em Luanda" widths={[480,720,960,1120]} sizes="(max-width:650px) 100vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={94} loading="lazy" decoding="async" /><figcaption><strong>02 · Alvenaria em blocos</strong><span>Detalhe de assentamento</span></figcaption></figure>
-        <figure><Picture src={luandaOverview} alt="Parede em blocos de betão com vão de acesso numa obra privada em Luanda" widths={[480,720,960,1120]} sizes="(max-width:650px) 100vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={94} loading="lazy" decoding="async" /><figcaption><strong>03 · Parede e vão de acesso</strong><span>Vista geral da frente de alvenaria</span></figcaption></figure>
+        <figure><a class="works-photo-link" href={luandaFormwork.src} target="_blank" rel="noopener noreferrer" aria-label="Abrir fotografia ampliada: Cofragem e armadura"><Picture src={luandaFormwork} alt="Cofragem e armaduras posicionadas num elemento de fundação numa obra privada em Luanda" widths={[480,720,960,1120]} sizes="(max-width:650px) 100vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={94} loading="lazy" decoding="async" /></a><figcaption><strong>01 · Cofragem e armadura</strong><span>Preparação de elemento de fundação</span><a class="works-image-open" href={luandaFormwork.src} target="_blank" rel="noopener noreferrer">Abrir fotografia em tamanho original ↗</a></figcaption></figure>
+        <figure><a class="works-photo-link" href={luandaMasonry.src} target="_blank" rel="noopener noreferrer" aria-label="Abrir fotografia ampliada: Alvenaria em blocos"><Picture src={luandaMasonry} alt="Pormenor de parede em blocos de betão numa obra privada em Luanda" widths={[480,720,960,1120]} sizes="(max-width:650px) 100vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={94} loading="lazy" decoding="async" /></a><figcaption><strong>02 · Alvenaria em blocos</strong><span>Detalhe de assentamento</span><a class="works-image-open" href={luandaMasonry.src} target="_blank" rel="noopener noreferrer">Abrir fotografia em tamanho original ↗</a></figcaption></figure>
+        <figure><a class="works-photo-link" href={luandaOverview.src} target="_blank" rel="noopener noreferrer" aria-label="Abrir fotografia ampliada: Parede e vão de acesso"><Picture src={luandaOverview} alt="Parede em blocos de betão com vão de acesso numa obra privada em Luanda" widths={[480,720,960,1120]} sizes="(max-width:650px) 100vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={94} loading="lazy" decoding="async" /></a><figcaption><strong>03 · Parede e vão de acesso</strong><span>Vista geral da frente de alvenaria</span><a class="works-image-open" href={luandaOverview.src} target="_blank" rel="noopener noreferrer">Abrir fotografia em tamanho original ↗</a></figcaption></figure>
       </div>
       <p class="works-catalogue-case-note">A localização é indicada ao nível do município para preservar a confidencialidade do cliente. As fotografias documentam fases de execução e não constituem, isoladamente, um auto de medição ou certificado técnico.</p>
     </section>
@@ -77,8 +75,8 @@ const isProductionBuild = isPublicProductionBuild(siteHostname);
       <div class="works-catalogue-grid">
         {works.map((work,index) => (
           <article class="works-catalogue-card">
-            <figure><Picture src={work.image} alt={work.alt} widths={[480,720,960,1120]} sizes="(max-width:650px) 100vw, (max-width:1000px) 50vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={94} decoding="async" loading="lazy" /></figure>
-            <div class="works-catalogue-copy"><span>{String(index+1).padStart(2,"0")} · {work.category}</span><h3>{work.title}</h3><p>{work.description}</p></div>
+            <figure><a class="works-photo-link" href={work.image.src} target="_blank" rel="noopener noreferrer" aria-label={`Abrir fotografia ampliada: ${work.title}`}><Picture src={work.image} alt={work.alt} widths={[480,720,960,1120]} sizes="(max-width:650px) 100vw, (max-width:1000px) 50vw, 48vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={94} decoding="async" loading="lazy" /></a></figure>
+            <div class="works-catalogue-copy"><span>{String(index+1).padStart(2,"0")} · {work.category}</span><h3>{work.title}</h3><p>{work.description}</p><a class="works-image-open" href={work.image.src} target="_blank" rel="noopener noreferrer">Abrir fotografia em tamanho original ↗</a></div>
           </article>
         ))}
       </div>
@@ -116,13 +114,16 @@ const isProductionBuild = isPublicProductionBuild(siteHostname);
 .works-catalogue-featured-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-top:32px; }
 .works-catalogue-featured-grid figure { display:flex; flex-direction:column; min-width:0; margin:0; background:#fff; border:1px solid var(--hm-line); }
 .works-catalogue-featured-grid figure picture { display:block; width:100%; }
+.works-photo-link { display:block; width:100%; height:100%; cursor:zoom-in; }
+.works-photo-link:focus-visible { outline:3px solid var(--hm-blue); outline-offset:3px; }
+.works-image-open { display:inline-flex; margin-top:12px; color:var(--hm-blue); font-size:11px; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
 .works-catalogue-featured-grid img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:contain; background:#edf1f4; }
 .works-catalogue-featured-grid figcaption { display:grid; gap:5px; padding:13px 14px 16px; }
 .works-catalogue-featured-grid figcaption strong { color:var(--hm-ink); font-size:12px; line-height:1.4; }
 .works-catalogue-featured-grid figcaption span { color:var(--hm-muted); font-size:10px; line-height:1.5; }
 .works-catalogue-case-note { margin:24px 0 0; color:var(--hm-muted); font-size:10px; line-height:1.75; }
 .works-catalogue-supply { border-top:1px solid var(--hm-line); }
-.works-catalogue-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch; gap:30px 24px; margin-top:38px; }
+.works-catalogue-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; gap:30px 24px; margin-top:38px; }
 .works-catalogue-card { min-width:0; overflow:hidden; border:1px solid var(--hm-line); border-radius:18px; background:#fff; box-shadow:0 10px 28px rgb(4 13 33 / 6%); transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease; }
 .works-catalogue-card:hover { transform:translateY(-3px); border-color:#c8d5e2; box-shadow:0 16px 34px rgb(4 13 33 / 10%); }
 .works-catalogue-card figure { display:block; aspect-ratio:4/3; overflow:hidden; margin:0; background:#e9eef2; }

@@ -15,7 +15,7 @@ As fotografias continuam sujeitas a validação editorial: não se deve associar
 
 O catálogo PT e EN fica reduzido a duas áreas:
 1. Uma obra privada em destaque, em Luanda, com três fotografias autorizadas, sem identificação do cliente.
-2. Uma galeria seleccionada com seis registos fotográficos, organizada por especialidade.
+2. Uma galeria seleccionada com cinco registos fotográficos, organizada por especialidade.
 
 Não se apresentam cartões de materiais/logística como obras, nem uma galeria duplicada de comparativos de baixa resolução. A ficha textual de avicultura sem fotografia validada foi retirada da apresentação pública, sem apagar o registo interno.
 
@@ -37,7 +37,6 @@ Não se apresentam cartões de materiais/logística como obras, nem uma galeria 
 | `pavilhoes-rurais-concluidos.webp` | Dois pavilhões alongados com cobertura metálica e laterais parcialmente abertas | A legenda descreve apenas os elementos visíveis; não inferir data, local ou estado contratual |
 | `terraplanagem-preparacao-terreno.webp` | Equipamento de movimentação de terras sobre terreno natural, com material escavado/regularizado visível | Não afirmar volume, área ou conclusão da terraplanagem |
 | `alvenaria-elementos-estruturais.webp` | Paredes em blocos de betão com vãos e elementos de betão aparentes | Não inferir cálculo, armaduras ocultas ou conformidade estrutural |
-| `reservatorio-compartimentado-betao.webp` | Estrutura em betão com vários compartimentos internos | Não afirmar volume, estanquidade, ensaio, capacidade ou entrada em serviço |
 | `instalacoes-embutidas-construcao.webp` | Interior em construção com paredes de bloco, tubagens e caixas técnicas visíveis | Não inferir ensaios, ligações finais ou funcionamento das instalações |
 
 ## Fotografias retiradas da galeria pública
@@ -70,9 +69,16 @@ A composição `Gemini_Generated_Image_17rpcq17rpcq17rp.jpeg` foi excluída da s
 
 ## Estado da revisão de 26/12/2026
 
-- Galeria PT/EN reorganizada para seis imagens.
+- Galeria PT/EN reorganizada para cinco imagens; o registo do reservatório foi retirado da apresentação por apresentar nitidez insuficiente para o padrão visual pretendido, mantendo o ficheiro apenas no arquivo.
 - Fotografias com trabalhadores e imagens de qualidade insuficiente retiradas da apresentação pública.
 - Secções duplicadas de fornecimento/logística e referências visuais removidas do catálogo.
-- Testes actualizados para validar seis cartões em cada idioma e descodificação/carregamento das imagens no browser.
+- Testes actualizados para validar cinco cartões em cada idioma, descodificação/carregamento das imagens e abertura do ficheiro original em nova janela.
 - As novas fotografias originais fornecidas nesta conversa foram revistas visualmente; a integração de novos ficheiros de imagem no repositório deve ser confirmada separadamente antes de afirmar que estão publicadas.
 - A revisão visual e a validação automatizada ainda dependem da aprovação dos workflows e da actualização do preview.
+
+## Ajustes da revisão de 26/12/2026 — acesso e qualidade
+
+- As fotografias do catálogo abrem em tamanho original através de ligação acessível, sem substituir nem reconstruir os ficheiros.
+- As imagens da galeria usam cartões maiores, duas colunas em desktop e uma coluna em ecrãs estreitos; as proporções originais são preservadas, sem cortes agressivos.
+- A imagem `reservatorio-compartimentado-betao.webp` deixa de integrar a galeria pública por não atingir o padrão de nitidez visual; o ficheiro não foi apagado.
+- Os três ficheiros WebP de `pavilhao-industrial/` continuam em quarentena: não são imagens válidas e os JPG originais ainda não constam do branch. Não serão publicados até à reposição dos originais.

@@ -276,3 +276,11 @@ body.hmatias-catalogue .work-card-copy p{
   body.hmatias-catalogue .works-grid{grid-template-columns:1fr;gap:22px}
   body.hmatias-catalogue .work-card-copy{padding:16px 17px 20px}
 }
+
+/* HMATIAS works catalogue — larger cards and accessible original photographs */
+body.hmatias-catalogue .works-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px}
+body.hmatias-catalogue .work-photo-link{display:block;overflow:hidden;background:#edf1f4}
+body.hmatias-catalogue .work-photo-link img{height:auto;aspect-ratio:4/3;object-fit:contain;object-position:center;background:#edf1f4;cursor:zoom-in;transition:none}
+body.hmatias-catalogue .work-photo-link:focus-visible{outline:3px solid #0a68ba;outline-offset:3px}
+body.hmatias-catalogue .work-image-open{display:inline-flex;margin-top:12px;color:#0a68ba;font-size:.75rem;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){body.hmatias-catalogue .works-grid{grid-template-columns:1fr}}

@@ -7,7 +7,6 @@ import roofMaintenance from "../../../../../../images/catalogue/cobertura-metali
 import ruralPavilions from "../../../../../../images/catalogue/pavilhoes-rurais-concluidos.webp";
 import sitePreparation from "../../../../../../images/catalogue/terraplanagem-preparacao-terreno.webp";
 import masonry from "../../../../../../images/catalogue/alvenaria-elementos-estruturais.webp";
-import waterTank from "../../../../../../images/catalogue/reservatorio-compartimentado-betao.webp";
 import embeddedServices from "../../../../../../images/catalogue/instalacoes-embutidas-construcao.webp";
 
 import luandaOverview from "../../../../../../images/catalogue/obra-privada-luanda-alvenaria-vista-geral.avif";
@@ -19,7 +18,6 @@ const works = [
   {category:"Steel structures",title:"Pavilions with metal roofing",description:"Exterior view of two elongated pavilions with metal roofing and partially open sides.",image:ruralPavilions,alt:"Two elongated pavilions with metal roofing and partially open sides"},
   {category:"Earthworks",title:"Site preparation and earthmoving",description:"Earthmoving equipment on natural ground, with excavated material and visible vehicle tracks.",image:sitePreparation,alt:"Earthmoving equipment preparing red-soil ground"},
   {category:"Masonry",title:"Masonry walls and openings",description:"Concrete-block walls with access openings and visible concrete elements.",image:masonry,alt:"Concrete-block walls with openings and visible concrete elements"},
-  {category:"Concrete structures",title:"Compartmented concrete structure",description:"Concrete structure with several visible internal compartments.",image:waterTank,alt:"Concrete structure with visible internal compartments"},
   {category:"Building services",title:"Embedded building services",description:"Building interior during construction, with pipework and technical boxes visible in the walls.",image:embeddedServices,alt:"Building interior under construction with masonry, pipework and technical boxes"}
 ];
 
@@ -32,7 +30,7 @@ const works = [
       <div class="works-catalogue-hero-inner">
         <p class="eyebrow"><span class="eyebrow-line"></span> HMATIAS TECHNICAL PORTFOLIO</p>
         <h1 id="pages-en-works-catalogue-index-section-1-heading">Works catalogue<br /><em>selected project records.</em></h1>
-        <p>A photographic record of construction, maintenance and supply work, organised by specialism and execution stage. Captions identify the work shown; project dates, locations and scope are included where confirmed.</p>
+        <p>Original HMATIAS project photographs, organised by project type and construction specialism. Some images received brightness-only adjustments; the photographed content was preserved.</p>
         <div class="hero-actions"><a class="button button-light" href="/en/#contact">Request an assessment <span aria-hidden="true">↗</span></a><a class="text-link text-link-light" href="/en/construction/">Construction and Infrastructure <span aria-hidden="true">↗</span></a></div>
       </div>
     </section>
@@ -53,9 +51,9 @@ const works = [
       </div>
       <p class="works-catalogue-featured-description">Photographic record of civil construction works in Luanda. The images document formwork assembly and reinforcement positioned in a foundation element, concrete-block masonry and a wall with an access opening. The client's identity is withheld at their request.</p>
       <div class="works-catalogue-featured-grid">
-        <figure><Picture src={luandaFormwork} alt="Formwork and reinforcement positioned in a foundation element on a private construction project in Luanda" widths={[480,720,960,1120]} sizes="(max-width:650px) 100vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={94} loading="lazy" decoding="async" /><figcaption><strong>01 · Formwork and reinforcement</strong><span>Foundation element preparation</span></figcaption></figure>
-        <figure><Picture src={luandaMasonry} alt="Detail of a concrete-block wall on a private construction project in Luanda" widths={[480,720,960,1120]} sizes="(max-width:650px) 100vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={94} loading="lazy" decoding="async" /><figcaption><strong>02 · Concrete-block masonry</strong><span>Masonry laying detail</span></figcaption></figure>
-        <figure><Picture src={luandaOverview} alt="Concrete-block wall with an access opening on a private construction project in Luanda" widths={[480,720,960,1120]} sizes="(max-width:650px) 100vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={94} loading="lazy" decoding="async" /><figcaption><strong>03 · Wall and access opening</strong><span>General view of the masonry front</span></figcaption></figure>
+        <figure><a class="works-photo-link" href={luandaFormwork.src} target="_blank" rel="noopener noreferrer" aria-label="Open full-size photograph: Formwork and reinforcement"><Picture src={luandaFormwork} alt="Formwork and reinforcement positioned in a foundation element on a private construction project in Luanda" widths={[480,720,960,1120]} sizes="(max-width:650px) 100vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={94} loading="lazy" decoding="async" /></a><figcaption><strong>01 · Formwork and reinforcement</strong><span>Foundation element preparation</span><a class="works-image-open" href={luandaFormwork.src} target="_blank" rel="noopener noreferrer">Open full-size photograph ↗</a></figcaption></figure>
+        <figure><a class="works-photo-link" href={luandaMasonry.src} target="_blank" rel="noopener noreferrer" aria-label="Open full-size photograph: Concrete-block masonry"><Picture src={luandaMasonry} alt="Detail of a concrete-block wall on a private construction project in Luanda" widths={[480,720,960,1120]} sizes="(max-width:650px) 100vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={94} loading="lazy" decoding="async" /></a><figcaption><strong>02 · Concrete-block masonry</strong><span>Masonry laying detail</span><a class="works-image-open" href={luandaMasonry.src} target="_blank" rel="noopener noreferrer">Open full-size photograph ↗</a></figcaption></figure>
+        <figure><a class="works-photo-link" href={luandaOverview.src} target="_blank" rel="noopener noreferrer" aria-label="Open full-size photograph: Wall and access opening"><Picture src={luandaOverview} alt="Concrete-block wall with an access opening on a private construction project in Luanda" widths={[480,720,960,1120]} sizes="(max-width:650px) 100vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={94} loading="lazy" decoding="async" /></a><figcaption><strong>03 · Wall and access opening</strong><span>General view of the masonry front</span><a class="works-image-open" href={luandaOverview.src} target="_blank" rel="noopener noreferrer">Open full-size photograph ↗</a></figcaption></figure>
       </div>
       <p class="works-catalogue-case-note">The location is shown at municipality level to protect client confidentiality. The photographs document execution stages and do not, by themselves, constitute a measurement record or technical certificate.</p>
     </section>
@@ -71,8 +69,8 @@ const works = [
       <div class="works-catalogue-grid">
         {works.map((work,index) => (
           <article class="works-catalogue-card">
-            <figure><Picture src={work.image} alt={work.alt} widths={[480,720,960,1120]} sizes="(max-width:650px) 100vw, (max-width:1000px) 50vw, 33vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={94} decoding="async" loading="lazy" /></figure>
-            <div class="works-catalogue-copy"><span>{String(index+1).padStart(2,"0")} · {work.category}</span><h3>{work.title}</h3><p>{work.description}</p></div>
+            <figure><a class="works-photo-link" href={work.image.src} target="_blank" rel="noopener noreferrer" aria-label={`Open full-size photograph: ${work.title}`}><Picture src={work.image} alt={work.alt} widths={[480,720,960,1120]} sizes="(max-width:650px) 100vw, (max-width:1000px) 50vw, 48vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={94} decoding="async" loading="lazy" /></a></figure>
+            <div class="works-catalogue-copy"><span>{String(index+1).padStart(2,"0")} · {work.category}</span><h3>{work.title}</h3><p>{work.description}</p><a class="works-image-open" href={work.image.src} target="_blank" rel="noopener noreferrer">Open full-size photograph ↗</a></div>
           </article>
         ))}
       </div>
@@ -110,13 +108,16 @@ const works = [
 .works-catalogue-featured-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-top:32px; }
 .works-catalogue-featured-grid figure { display:flex; flex-direction:column; min-width:0; margin:0; background:#fff; border:1px solid var(--hm-line); }
 .works-catalogue-featured-grid figure picture { display:block; width:100%; }
+.works-photo-link { display:block; width:100%; height:100%; cursor:zoom-in; }
+.works-photo-link:focus-visible { outline:3px solid var(--hm-blue); outline-offset:3px; }
+.works-image-open { display:inline-flex; margin-top:12px; color:var(--hm-blue); font-size:11px; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
 .works-catalogue-featured-grid img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:contain; background:#edf1f4; }
 .works-catalogue-featured-grid figcaption { display:grid; gap:5px; padding:13px 14px 16px; }
 .works-catalogue-featured-grid figcaption strong { color:var(--hm-ink); font-size:12px; line-height:1.4; }
 .works-catalogue-featured-grid figcaption span { color:var(--hm-muted); font-size:10px; line-height:1.5; }
 .works-catalogue-case-note { margin:24px 0 0; color:var(--hm-muted); font-size:10px; line-height:1.75; }
 .works-catalogue-supply { border-top:1px solid var(--hm-line); }
-.works-catalogue-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch; gap:30px 24px; margin-top:38px; }
+.works-catalogue-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; gap:30px 24px; margin-top:38px; }
 .works-catalogue-card { min-width:0; overflow:hidden; border:1px solid var(--hm-line); border-radius:18px; background:#fff; box-shadow:0 10px 28px rgb(4 13 33 / 6%); transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease; }
 .works-catalogue-card:hover { transform:translateY(-3px); border-color:#c8d5e2; box-shadow:0 16px 34px rgb(4 13 33 / 10%); }
 .works-catalogue-card figure { display:block; aspect-ratio:4/3; overflow:hidden; margin:0; background:#e9eef2; }
