@@ -30,6 +30,7 @@ const dateLabel = post.data.pubDate.toLocaleDateString(
   ogType="article"
   ogImage={post.data.coverImage}
   ogImageAlt={post.data.coverAlt}
+  article={{ author: post.data.author, datePublished: post.data.pubDate.toISOString(), category: post.data.category }}
 >
   <div class="preview-bar"><span><i aria-hidden="true"></i> BLOG HMATIAS</span><span>{post.data.category.toUpperCase()}</span></div>
   <SiteHeader />
@@ -45,7 +46,7 @@ const dateLabel = post.data.pubDate.toLocaleDateString(
         <span>{post.data.author.toUpperCase()}</span>
         <time datetime={post.data.pubDate.toISOString()}>{dateLabel}</time>
         <span>{post.data.readingMinutes} min de leitura</span>
-        <span>{post.data.contentType === "case-study" ? "Caso prático ilustrativo" : "Guia técnico"}</span>
+        <span>{post.data.contentType === "case-study" ? "Registo de obra documentada" : "Guia técnico"}</span>
       </div>
     </section>
 
@@ -57,11 +58,11 @@ const dateLabel = post.data.pubDate.toLocaleDateString(
       <Content />
       <section class="article-cta" aria-labelledby="pages-blog-slug-section-2-heading">
         <div>
-          <p class="section-kicker">ESTRUTURE O SEU PEDIDO</p>
-          <h2 id="pages-blog-slug-section-2-heading">Tem vários artigos para cotar?</h2>
-          <p>O Smart RFQ do SOURCE AO permite registar até 20 linhas num único pedido, com quantidades, especificações e condições de entrega.</p>
+          <p class="section-kicker">{post.data.contentType === "case-study" ? "AVALIAÇÃO TÉCNICA" : "ESTRUTURE O SEU PEDIDO"}</p>
+          <h2 id="pages-blog-slug-section-2-heading">{post.data.contentType === "case-study" ? "Tem um trabalho semelhante para avaliar?" : "Tem vários artigos para cotar?"}</h2>
+          <p>{post.data.contentType === "case-study" ? "Partilhe a localização, as dimensões disponíveis, fotografias e o âmbito pretendido. A HMATIAS analisará o pedido e confirmará os próximos passos." : "O Smart RFQ do SOURCE AO permite registar até 20 linhas num único pedido, com quantidades, especificações e condições de entrega."}</p>
         </div>
-        <a class="button button-light" href={company.smartRfqUrl}>Abrir Smart RFQ <span aria-hidden="true">↗</span></a>
+        <a class="button button-light" href={post.data.contentType === "case-study" ? "/contacto/?service=construction&request=project" : company.smartRfqUrl}>{post.data.contentType === "case-study" ? "Solicitar avaliação técnica" : "Abrir Smart RFQ"} <span aria-hidden="true">↗</span></a>
       </section>
     </article>
   </main>
