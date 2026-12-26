@@ -1444,9 +1444,9 @@ for (const [needle, label] of [["Fundações e alvenaria", "Portuguese title"], 
 for (const [needle, label] of [["Foundations and masonry", "English title"], ["Luanda, Angola", "English location"], ["identity confidential", "English client privacy"], ["Formwork and reinforcement", "English formwork alt"], ["concrete-block wall", "English masonry alt"], ["access opening", "English access opening alt"]]) {
   assert.ok(privateLuandaEn.toLowerCase().includes(needle.toLowerCase()), "English catalogue is missing " + label);
 }
-const worksPtSection = cataloguePt.match(/<section[^>]*id="obras"[^>]*>[\s\S]*?<\/section>/)?.[0];
-const worksEnSection = catalogueEn.match(/<section[^>]*id="works"[^>]*>[\s\S]*?<\/section>/)?.[0];
-for (const [section, label] of [[worksPtSection,"Portuguese"],[worksEnSection,"English"]]) {
+const worksPtSectionFinal = cataloguePt.match(/<section[^>]*id="obras"[^>]*>[\s\S]*?<\/section>/)?.[0];
+const worksEnSectionFinal = catalogueEn.match(/<section[^>]*id="works"[^>]*>[\s\S]*?<\/section>/)?.[0];
+for (const [section, label] of [[worksPtSectionFinal,"Portuguese"],[worksEnSectionFinal,"English"]]) {
   assert.ok(section, label + " selected works gallery must exist");
   assert.equal((section.match(/class="works-catalogue-card"/g) || []).length, 6, label + " gallery must contain six curated cards");
 }
