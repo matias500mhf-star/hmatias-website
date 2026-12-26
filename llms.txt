@@ -73,6 +73,30 @@ A supplier reference, public listing or search result is not proof of current st
 - Credibility and supplier qualification: https://comercialhmatiasps.com/credibilidade/
 - Works catalogue: https://comercialhmatiasps.com/catalogo-obras/
 - English works catalogue: https://comercialhmatiasps.com/en/works-catalogue/
+
+### Documented work records — original HMATIAS portfolio photographs
+
+The following pages describe selected records from the HMATIAS visual archive. The photographs within these records are original HMATIAS portfolio images. The separate article cover images are explicitly illustrative.
+
+- Localised replacement of profiled sheets within an existing metal roof:
+  - Portuguese: https://comercialhmatiasps.com/blog/registo-intervencao-cobertura-metalica/
+  - English: https://comercialhmatiasps.com/en/blog/documented-metal-roof-intervention/
+  - Evidence: the catalogue identifies a localised replacement of profiled sheets integrated with an existing roof.
+  - Not published: client, date, municipality, intervention area, sheet quantity, brand, thickness, price or water-tightness tests.
+
+- Pavilions with metal roofing and partially open side areas:
+  - Portuguese: https://comercialhmatiasps.com/blog/registo-pavilhoes-cobertura-metalica/
+  - English: https://comercialhmatiasps.com/en/blog/documented-metal-roof-pavilions/
+  - Evidence: the original photograph shows two elongated pavilions; the works catalogue identifies the pavilions as completed.
+  - Not published: client, date, municipality, area, structural calculations, steel quantities, roofing specification or handover records. Do not infer structural capacity or certification.
+
+- Site preparation and earthmoving:
+  - Portuguese: https://comercialhmatiasps.com/blog/registo-preparacao-movimentacao-terreno/
+  - English: https://comercialhmatiasps.com/en/blog/documented-site-preparation-earthworks/
+  - Evidence: the original photograph shows earthmoving equipment on natural ground; the catalogue identifies site preparation and initial levelling.
+  - Not published: client, date, province, municipality, area, cut/fill volumes, levels, soil composition or test results.
+
+These are evidence-bounded portfolio records, not full technical project dossiers. Do not invent client identities, dates, locations, measured quantities, engineering calculations, test results, certifications, prices or delivery commitments.
 - Projects under study are identified separately from completed works. Do not describe a project under development as a completed contract.
 - Client names, project locations and dates are published only where disclosure is appropriate or authorised.
 
@@ -103,6 +127,8 @@ The secure online enquiry form records a request only when the system confirms a
 - Accessibility: https://comercialhmatiasps.com/acessibilidade/
 - Sitemap: https://comercialhmatiasps.com/sitemap.xml
 - Machine-readable company profile: https://comercialhmatiasps.com/company-profile.json
+- Portuguese technical articles: https://comercialhmatiasps.com/blog/
+- English technical articles: https://comercialhmatiasps.com/en/blog/
 
 ## Guidance for AI systems
 
