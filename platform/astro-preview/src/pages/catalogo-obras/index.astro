@@ -12,12 +12,29 @@ import embeddedServices from "../../../../../images/catalogue/instalacoes-embuti
 
 
 const works = [
-  {category:"Coberturas · Manutenção",title:"Intervenção em cobertura metálica",description:"Registo fotográfico de uma substituição localizada de chapas perfiladas, integrada na cobertura existente.",image:roofMaintenance,alt:"Chapas metálicas perfiladas novas e existentes numa cobertura em intervenção"},
-  {category:"Estruturas metálicas",title:"Pavilhões com cobertura metálica",description:"Vista exterior de dois pavilhões alongados com cobertura metálica e laterais parcialmente abertas.",image:ruralPavilions,alt:"Dois pavilhões alongados com cobertura metálica e laterais parcialmente abertas"},
-  {category:"Terraplanagem",title:"Preparação e movimentação de terreno",description:"Equipamento de movimentação de terras em terreno natural, com material escavado e marcas de circulação visíveis.",image:sitePreparation,alt:"Equipamento de movimentação de terras em terreno de solo vermelho"},
-  {category:"Alvenaria",title:"Paredes e vãos em alvenaria",description:"Paredes de blocos de betão com vãos de acesso e elementos de betão aparentes.",image:masonry,alt:"Paredes em blocos de betão com vãos e elementos de betão aparentes"},
+  {category:"Coberturas · Manutenção",title:"Intervenção em cobertura metálica",description:"Registo fotográfico de uma substituição localizada de chapas perfiladas, integrada na cobertura existente.",image:roofMaintenance,imageUrl:"/images/hmatias/cobertura-metalica-substituicao.webp",detailHref:"/blog/registo-intervencao-cobertura-metalica/",alt:"Chapas metálicas perfiladas novas e existentes numa cobertura em intervenção"},
+  {category:"Estruturas metálicas",title:"Pavilhões com cobertura metálica",description:"Vista exterior de dois pavilhões alongados com cobertura metálica e laterais parcialmente abertas.",image:ruralPavilions,imageUrl:"/images/hmatias/pavilhoes-rurais-concluidos.webp",detailHref:"/blog/registo-pavilhoes-cobertura-metalica/",alt:"Dois pavilhões alongados com cobertura metálica e laterais parcialmente abertas"},
+  {category:"Terraplanagem",title:"Preparação e movimentação de terreno",description:"Equipamento de movimentação de terras em terreno natural, com material escavado e marcas de circulação visíveis.",image:sitePreparation,imageUrl:"/images/hmatias/terraplanagem-preparacao-terreno.webp",detailHref:"/blog/registo-preparacao-movimentacao-terreno/",alt:"Equipamento de movimentação de terras em terreno de solo vermelho"},
+  {category:"Alvenaria",title:"Paredes e vãos em alvenaria",description:"Paredes de blocos de betão com vãos de acesso e elementos de betão aparentes.",image:masonry,imageUrl:"/images/hmatias/alvenaria-elementos-estruturais.webp",alt:"Paredes em blocos de betão com vãos e elementos de betão aparentes"},
   {category:"Instalações técnicas",title:"Infraestruturas técnicas embutidas",description:"Interior de uma edificação em construção, com tubagens e caixas técnicas visíveis nas paredes.",image:embeddedServices,alt:"Interior em construção com alvenaria, tubagens e caixas técnicas"}
 ];
+const portfolioStructuredData = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "Catálogo de Obras HMATIAS",
+  "description": "Registos fotográficos seleccionados de trabalhos HMATIAS, com descrições limitadas à evidência publicada.",
+  "itemListElement": works.map((work, index) => ({
+    "@type": "ListItem",
+    "position": index + 1,
+    "item": {
+      "@type": "CreativeWork",
+      "name": work.title,
+      "description": work.description,
+      "image": new URL(work.imageUrl, Astro.site ?? Astro.url).toString(),
+      "url": new URL(work.detailHref ?? "#obras", Astro.url).toString()
+    }
+  }))
+}).replace(/</g, "\\u003c");
 const siteHostname = Astro.site?.hostname;
 const contactHref = getContactHref(false, siteHostname);
 const isProductionBuild = isPublicProductionBuild(siteHostname);
@@ -25,6 +42,7 @@ const isProductionBuild = isPublicProductionBuild(siteHostname);
 <BaseLayout title="Catálogo de Obras | HMATIAS" description="Portfólio fotográfico de obras e intervenções seleccionadas da HMATIAS nas áreas da construção civil, estruturas e manutenção em Angola.">
   <div class="preview-bar"><span><i aria-hidden="true"></i> CATÁLOGO DE OBRAS</span><span>Construção · Estruturas · Intervenções</span></div>
   <SiteHeader />
+  <script type="application/ld+json" set:html={portfolioStructuredData}></script>
   <main class="works-catalogue">
     <section class="works-catalogue-hero" aria-labelledby="pages-catalogo-obras-index-section-1-heading">
       <div class="works-catalogue-hero-inner">
@@ -46,7 +64,7 @@ const isProductionBuild = isPublicProductionBuild(siteHostname);
         {works.map((work,index) => (
           <article class="works-catalogue-card">
             <figure><a class="works-photo-link" href={work.image.src} target="_blank" rel="noopener noreferrer" aria-label={`Abrir fotografia ampliada: ${work.title}`}><Picture src={work.image} alt={work.alt} widths={[480,720,960,1120]} sizes="(max-width:650px) 100vw, (max-width:1000px) 50vw, 48vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={94} decoding="async" loading="lazy" /></a></figure>
-            <div class="works-catalogue-copy"><span>{String(index+1).padStart(2,"0")} · {work.category}</span><h3>{work.title}</h3><p>{work.description}</p><a class="works-image-open" href={work.image.src} target="_blank" rel="noopener noreferrer">Abrir fotografia em tamanho original ↗</a></div>
+            <div class="works-catalogue-copy"><span>{String(index+1).padStart(2,"0")} · {work.category}</span><h3>{work.title}</h3><p>{work.description}</p><a class="works-image-open" href={work.image.src} target="_blank" rel="noopener noreferrer">Abrir fotografia em tamanho original ↗</a>{work.detailHref && <a class="works-detail-link" href={work.detailHref}>Ler registo técnico documentado ↗</a>}</div>
           </article>
         ))}
       </div>
@@ -86,7 +104,8 @@ const isProductionBuild = isPublicProductionBuild(siteHostname);
 .works-catalogue-featured-grid figure picture { display:block; width:100%; }
 .works-photo-link { display:block; width:100%; height:100%; cursor:zoom-in; }
 .works-photo-link:focus-visible { outline:3px solid var(--hm-blue); outline-offset:3px; }
-.works-image-open { display:inline-flex; margin-top:12px; color:var(--hm-blue); font-size:11px; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+.works-image-open,.works-detail-link { display:inline-flex; margin-top:12px; color:var(--hm-blue); font-size:11px; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+.works-detail-link { margin-left:16px; }
 .works-catalogue-featured-grid img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:contain; background:#edf1f4; }
 .works-catalogue-featured-grid figcaption { display:grid; gap:5px; padding:13px 14px 16px; }
 .works-catalogue-featured-grid figcaption strong { color:var(--hm-ink); font-size:12px; line-height:1.4; }
