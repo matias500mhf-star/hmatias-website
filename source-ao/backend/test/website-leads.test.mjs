@@ -47,7 +47,7 @@ test('all website lead notifications route to the selected HMATIAS commercial in
   },env),'geral@comercialhmatiasps.com');
   assert.equal(websiteLeadNotificationRecipient({
     kind:'rfq',service:'Technical procurement'
-  },env),'info@comercialhmatiasps.com');
+  },env),'geral@comercialhmatiasps.com');
   assert.equal(websiteLeadNotificationRecipient({
     kind:'contact',service:'Construção civil'
   },env),'geral@comercialhmatiasps.com');

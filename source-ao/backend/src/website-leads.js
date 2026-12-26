@@ -280,7 +280,8 @@ export async function deliverWebsiteLeadAlerts(env,{limit=5,now=new Date(),fetch
   const rows=await env.SOURCE_AO_DB.prepare(
     "SELECT id,reference,kind,service,encrypted_payload,alert_attempts FROM website_leads WHERE alert_state='pending' AND datetime(next_alert_attempt)<=datetime(?) ORDER BY created_at ASC LIMIT ?"
   ).bind(now.toISOString(),Math.max(1,Math.min(10,limit))).all();
-  let accepted=0,failed=0;\n  let zohoTokenPromise=null;
+  let accepted=0,failed=0;
+  let zohoTokenPromise=null;
   for(const row of rows.results||[]){
     try{
       const details=JSON.parse(await decryptPrivateText(row.encrypted_payload,env.PII_ENCRYPTION_KEY));
