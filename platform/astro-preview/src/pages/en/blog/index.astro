@@ -45,7 +45,7 @@ const categoryGroups = categories.map((category)=>({name:category,id:"category-"
                 <img src={responsiveImageUrl(post.data.coverImage, 1200, 16 / 9)} srcset={responsiveImageSrcset(post.data.coverImage, 16 / 9)} sizes="(max-width: 650px) calc(100vw - 76px), (max-width: 900px) calc((100vw - 142px) / 2), (max-width: 1119px) calc((100vw - 194px) / 3), 309px" alt={post.data.coverAlt} width="1200" height="675" loading="lazy" decoding="async" />
                 <figcaption>Illustrative image only; it does not document a specific HMATIAS project. Photo credit: <a href={post.data.coverCreditUrl} target="_blank" rel="noopener noreferrer">{post.data.coverCredit}</a>, via Unsplash.</figcaption>
               </figure>
-              <p class="editorial-card-type">{post.data.contentType==="case-study"?"Illustrative case study":"Technical guide"}</p>
+              <p class="editorial-card-type">{post.data.contentType==="case-study"?"Documented work record":"Technical guide"}</p>
               <h3><a href={"/en/blog/"+post.id+"/"}>{post.data.title}</a></h3>
               <p class="editorial-card-description">{post.data.description}</p>
               <div class="editorial-card-meta"><time datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.toLocaleDateString("en",{day:"2-digit",month:"short",year:"numeric"})}</time><span>{post.data.readingMinutes} min read</span></div>
