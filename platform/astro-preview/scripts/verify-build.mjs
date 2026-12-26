@@ -863,7 +863,7 @@ assert.match(compiledCss, /HMATIAS IBM Plex Mono/, "Local IBM Plex Mono utility 
 assert.ok(existsSync(join(outDir, "fonts", "manrope-latin-variable.woff2")), "Manrope font asset must be copied to the public fonts directory");
 assert.ok(existsSync(join(outDir, "fonts", "ibm-plex-mono-latin-600.woff2")), "IBM Plex Mono font asset must be copied to the public fonts directory");
 
-for (const route of ["construcao", "facilities", "coberturas-industriais", "limpeza-pos-obra", "fornecimento-de-epi-e-fardamento", "remodelacao-de-escritorios", "supply", "business-services", "catalogo-obras", "empresa", "credibilidade", "blog", "blog/como-preparar-um-pedido-de-cotacao", "acessibilidade", "privacidade", "termos", "source-ao/smart-rfq", "source-ao/radar", "source-ao/parceiros", "source-ao/track", "source-ao/operations", "supply/catalogos", "supply/catalogos/ferramentas-tecnicas", "en/supply/catalogues", "en/supply/catalogues/technical-tools"]) {
+for (const route of ["construcao", "facilities", "coberturas-industriais", "limpeza-pos-obra", "fornecimento-de-epi-e-fardamento", "remodelacao-de-escritorios", "supply", "business-services", "catalogo-obras", "empresa", "credibilidade", "blog", "blog/como-preparar-um-pedido-de-cotacao", "blog/registo-intervencao-cobertura-metalica", "blog/registo-pavilhoes-cobertura-metalica", "blog/registo-preparacao-movimentacao-terreno", "en/blog/documented-metal-roof-intervention", "en/blog/documented-metal-roof-pavilions", "en/blog/documented-site-preparation-earthworks", "acessibilidade", "privacidade", "termos", "source-ao/smart-rfq", "source-ao/radar", "source-ao/parceiros", "source-ao/track", "source-ao/operations", "supply/catalogos", "supply/catalogos/ferramentas-tecnicas", "en/supply/catalogues", "en/supply/catalogues/technical-tools"]) {
   const content = readFileSync(join(outDir, route, "index.html"), "utf8");
   const visibleText = content
     .replace(/<script\b[\s\S]*?<\/script>/gi, " ")
@@ -893,6 +893,9 @@ const englishRoutes = [
   ["en/works-catalogue", /Works catalogue/, /Pavilions with metal roofing/],
   ["en/blog", /Practical Guides/, /FEATURED/],
   ["en/blog/how-to-prepare-a-comparable-supply-quotation", /How to prepare a quotation request/, /quantity and unit/i],
+  ["en/blog/documented-metal-roof-intervention", /Documented metal roof intervention/, /localised replacement/i],
+  ["en/blog/documented-metal-roof-pavilions", /Documented metal-roof pavilions/, /two elongated pavilions/i],
+  ["en/blog/documented-site-preparation-earthworks", /Documented site preparation/, /earthmoving equipment/i],
   ["en/source-ao/smart-rfq", /<h1[^>]*data-en="What materials or services do you need quoted\?"/, productionIndexingEnabled
     ? /Who should receive the proposal\?/
     : stagingApiConfigured
@@ -1045,6 +1048,9 @@ const languagePairs = [
   ["blog/plano-manutencao-preventiva-instalacoes", "en/blog/preventive-facilities-maintenance-plan", "/blog/plano-manutencao-preventiva-instalacoes/", "/en/blog/preventive-facilities-maintenance-plan/"],
   ["blog/recepcao-e-conferencia-de-fornecimentos", "en/blog/receiving-and-inspecting-supply-deliveries", "/blog/recepcao-e-conferencia-de-fornecimentos/", "/en/blog/receiving-and-inspecting-supply-deliveries/"],
   ["blog/comparar-propostas-perfis-metalicos-chapas-cobertura", "en/blog/comparing-metal-profiles-and-roofing-sheets", "/blog/comparar-propostas-perfis-metalicos-chapas-cobertura/", "/en/blog/comparing-metal-profiles-and-roofing-sheets/"],
+  ["blog/registo-intervencao-cobertura-metalica", "en/blog/documented-metal-roof-intervention", "/blog/registo-intervencao-cobertura-metalica/", "/en/blog/documented-metal-roof-intervention/"],
+  ["blog/registo-pavilhoes-cobertura-metalica", "en/blog/documented-metal-roof-pavilions", "/blog/registo-pavilhoes-cobertura-metalica/", "/en/blog/documented-metal-roof-pavilions/"],
+  ["blog/registo-preparacao-movimentacao-terreno", "en/blog/documented-site-preparation-earthworks", "/blog/registo-preparacao-movimentacao-terreno/", "/en/blog/documented-site-preparation-earthworks/"],
   ["source-ao", "en/source-ao", "/source-ao/", "/en/source-ao/"],
   ["source-ao/radar", "en/source-ao/radar", "/source-ao/radar/", "/en/source-ao/radar/"],
   ["source-ao/smart-rfq", "en/source-ao/smart-rfq", "/source-ao/smart-rfq/", "/en/source-ao/smart-rfq/"],
