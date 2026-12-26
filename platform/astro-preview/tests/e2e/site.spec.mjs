@@ -208,7 +208,26 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     expect(overflow.scroll).toBeLessThanOrEqual(overflow.client + 1);
   });
 
-  test("catálogo documenta a obra privada de Luanda e separa execução de materiais", async ({ page }) => {
+  test("catálogo apresenta uma galeria curada e confirma o carregamento das fotografias PT/EN", async ({ page }) => {
+    const assertImagesLoaded = async (locator) => {
+      const results = await locator.evaluateAll(async images => Promise.all(images.map(async image => {
+        image.loading = "eager";
+        try {
+          await image.decode();
+        } catch {
+          // The assertion below reports the image if decoding or loading failed.
+        }
+        return {
+          alt: image.alt,
+          complete: image.complete,
+          naturalWidth: image.naturalWidth,
+          source: image.currentSrc || image.src
+        };
+      })));
+      expect(results.length).toBeGreaterThan(0);
+      expect(results.every(image => image.complete && image.naturalWidth > 0 && image.alt.trim().length > 0)).toBe(true);
+    };
+
     await page.goto("/catalogo-obras/");
     const privateWork = page.locator("#obra-privada-luanda");
     await expect(privateWork.getByRole("heading", { level: 2 })).toContainText("Fundações e alvenaria");
@@ -219,30 +238,28 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     expect(portugueseAlts.join(" ").toLowerCase()).toContain("cofragem");
     expect(portugueseAlts.join(" ")).toContain("blocos de betão");
     expect(portugueseAlts.join(" ")).toContain("vão de acesso");
-    await expect(page.locator("#obras .works-catalogue-card")).toHaveCount(13);
-    for (const title of ["Cofragem e preparação de fundações", "Movimentação e preparação de terreno", "Pavilhões com cobertura metálica", "Alvenaria com vão de acesso"]) {
-      await expect(page.locator("#obras .works-catalogue-card").filter({ hasText: title })).toHaveCount(1);
-    }
-    await expect(page.locator("#obras")).toContainText("Estrutura de betão compartimentada");
-    await expect(page.locator("#fornecimentos .works-catalogue-card")).toHaveCount(3);
-    const visualReferencesPt = page.locator("#referencias-visuais .works-catalogue-reference-card");
-    await expect(visualReferencesPt).toHaveCount(10);
-    await expect(page.locator("#referencias-visuais")).toContainText("COMPARATIVO VISUAL");
-    await expect(page.locator("#referencias-visuais")).toContainText("REFERÊNCIA VISUAL");
-    await expect(visualReferencesPt.locator("img[alt]")).toHaveCount(10);
-    await expect(page.locator("#terceira-nave-avicultura .poultry-image-validation-note")).toBeVisible();
-    await expect(page.locator("#terceira-nave-avicultura img")).toHaveCount(0);
-    await expect(privateWork.locator('img[src*="images.unsplash.com"]')).toHaveCount(0);
 
+    const worksPt = page.locator("#obras .works-catalogue-card");
+    await expect(worksPt).toHaveCount(6);
+    for (const title of [
+      "Intervenção em cobertura metálica",
+      "Pavilhões com cobertura metálica",
+      "Preparação e movimentação de terreno",
+      "Paredes e vãos em alvenaria",
+      "Estrutura de betão compartimentada",
+      "Infraestruturas técnicas embutidas"
+    ]) {
+      await expect(worksPt.filter({ hasText: title })).toHaveCount(1);
+    }
+    await expect(page.locator("#terceira-nave-avicultura, #fornecimentos, #referencias-visuais")).toHaveCount(0);
+    await expect(page.locator("#obras")).toContainText("TRABALHOS SELECCIONADOS");
     await expect(page.locator("#pavilhao-industrial")).toHaveCount(0);
-    const pavilion = page.locator("#obras .works-catalogue-card").filter({ hasText: "Pavilhões com cobertura metálica" });
-    await expect(pavilion).toHaveCount(1);
-    await expect(pavilion.locator("img[alt]")).toHaveCount(1);
-    await expect(pavilion.locator("img[alt]")).toHaveAttribute("alt", /Dois pavilhões alongados com cobertura metálica/);
-    await expect(pavilion.locator('img[src*="images.unsplash.com"]')).toHaveCount(0);
+    await assertImagesLoaded(page.locator("#obra-privada-luanda img, #obras .works-catalogue-card img"));
+    await expect(privateWork.locator('img[src*="images.unsplash.com"]')).toHaveCount(0);
 
     await page.goto("/en/works-catalogue/");
     const englishWork = page.locator("#private-project-luanda");
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Works catalogue");
     await expect(englishWork.getByRole("heading", { level: 2 })).toContainText("Foundations and masonry");
     await expect(englishWork).toContainText("Luanda, Angola");
     await expect(englishWork).toContainText("identity confidential");
@@ -251,27 +268,33 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     expect(englishAlts.join(" ")).toContain("Formwork");
     expect(englishAlts.join(" ")).toContain("concrete-block");
     expect(englishAlts.join(" ")).toContain("access opening");
-    await expect(page.locator("#works .works-catalogue-card")).toHaveCount(13);
-    for (const title of ["Foundation formwork and preparation", "Ground preparation and earthmoving", "Pavilions with metal roofing", "Masonry and wall openings"]) {
-      await expect(page.locator("#works .works-catalogue-card").filter({ hasText: title })).toHaveCount(1);
+
+    const worksEn = page.locator("#works .works-catalogue-card");
+    await expect(worksEn).toHaveCount(6);
+    for (const title of [
+      "Metal roof intervention",
+      "Pavilions with metal roofing",
+      "Site preparation and earthmoving",
+      "Masonry walls and openings",
+      "Compartmented concrete structure",
+      "Embedded building services"
+    ]) {
+      await expect(worksEn.filter({ hasText: title })).toHaveCount(1);
     }
-    await expect(page.locator("#works")).toContainText("Compartmented concrete structure");
-    await expect(page.locator("#supply-records .works-catalogue-card")).toHaveCount(3);
-    const visualReferencesEn = page.locator("#visual-references .works-catalogue-reference-card");
-    await expect(visualReferencesEn).toHaveCount(10);
-    await expect(page.locator("#visual-references")).toContainText("VISUAL COMPARISON");
-    await expect(page.locator("#visual-references")).toContainText("VISUAL REFERENCE");
-    await expect(visualReferencesEn.locator("img[alt]")).toHaveCount(10);
-    await expect(page.locator("#third-poultry-house .poultry-image-validation-note")).toBeVisible();
-    await expect(page.locator("#third-poultry-house img")).toHaveCount(0);
+    await expect(page.locator("#third-poultry-house, #supply-records, #visual-references")).toHaveCount(0);
+    await expect(page.locator("#works")).toContainText("SELECTED WORK");
+    await assertImagesLoaded(page.locator("#private-project-luanda img, #works .works-catalogue-card img"));
     await expect(englishWork.locator('img[src*="images.unsplash.com"]')).toHaveCount(0);
 
-    await expect(page.locator("#industrial-pavilion")).toHaveCount(0);
-    const industrialPavilion = page.locator("#works .works-catalogue-card").filter({ hasText: "Pavilions with metal roofing" });
-    await expect(industrialPavilion).toHaveCount(1);
-    await expect(industrialPavilion.locator("img[alt]")).toHaveCount(1);
-    await expect(industrialPavilion.locator("img[alt]")).toHaveAttribute("alt", /Two elongated pavilions with metal roofing/);
-    await expect(industrialPavilion.locator('img[src*="images.unsplash.com"]')).toHaveCount(0);
+    await page.setViewportSize({ width: 390, height: 844 });
+    for (const route of ["/catalogo-obras/", "/en/works-catalogue/"]) {
+      await page.goto(route);
+      const overflow = await page.evaluate(() => ({
+        scroll: document.documentElement.scrollWidth,
+        client: document.documentElement.clientWidth
+      }));
+      expect(overflow.scroll).toBeLessThanOrEqual(overflow.client + 1);
+    }
 
     await page.goto("/construcao/");
     await expect(page.getByRole("link", { name: /registo fotográfico de fundações e alvenaria em Luanda/i }))
