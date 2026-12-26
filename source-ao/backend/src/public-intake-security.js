@@ -1,9 +1,16 @@
 import {allowedConfiguredPublicOrigin,applyPublicApiCors} from './public-cors.js';
 
+const TURNSTILE_TEST_SITE_KEY='1x00000000000000000000AA';
+const TURNSTILE_TEST_SECRET_KEY='1x0000000000000000000000000000000AA';
+
 /**
  * Shared server-side Cloudflare Turnstile verification for public SOURCE AO
  * intake routes. The calling route must validate its allowed Origin before
  * calling this helper. Challenge tokens are never stored.
+ *
+ * Cloudflare's documented dummy keys are accepted only while an explicit
+ * test-mode binding is enabled on the isolated Staging Worker. Production
+ * always requires the hostname returned by Siteverify to match the request.
  */
 export async function verifyPublicTurnstile(request,env,token,{fetchFn=fetch}={}) {
   const responseToken=typeof token==='string'?token.trim():'';
@@ -20,6 +27,11 @@ export async function verifyPublicTurnstile(request,env,token,{fetchFn=fetch}={}
   }catch{return false;}
   if(!expectedHost)return false;
 
+  const stagingDummyKeysEnabled=env?.SOURCE_AO_ENV==='staging'&&
+    env?.SOURCE_AO_STAGING_TURNSTILE_TEST_MODE==='true'&&
+    env?.WEBSITE_LEADS_TURNSTILE_SITE_KEY===TURNSTILE_TEST_SITE_KEY&&
+    secret===TURNSTILE_TEST_SECRET_KEY;
+
   const challenge=new URLSearchParams({secret,response:responseToken});
   const ip=request.headers.get('CF-Connecting-IP')||'';
   if(ip)challenge.set('remoteip',ip);
@@ -33,9 +45,9 @@ export async function verifyPublicTurnstile(request,env,token,{fetchFn=fetch}={}
     });
     if(!response.ok)return false;
     const confirmation=await response.json();
-    return confirmation?.success===true&&
-      typeof confirmation.hostname==='string'&&
-      confirmation.hostname.toLowerCase()===expectedHost;
+    if(confirmation?.success!==true||typeof confirmation.hostname!=='string')return false;
+    const verifiedHost=confirmation.hostname.toLowerCase();
+    return verifiedHost===expectedHost||(stagingDummyKeysEnabled&&verifiedHost==='example.com');
   }catch{return false;}
 }
 
