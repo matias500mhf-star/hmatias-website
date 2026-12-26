@@ -375,6 +375,9 @@ jobs:
           npx wrangler d1 execute source-ao-staging --remote --file="$seed_file" --config wrangler.staging.runtime.jsonc
           rm -f "$seed_file"
 
+      - name: Remove residue from interrupted synthetic Staging pilots
+        run: npx wrangler d1 execute source-ao-staging --remote --file=staging/cleanup-pilot-residue.sql --config wrangler.staging.runtime.jsonc
+
       - name: Smoke test deployed staging API
         run: npm run smoke:staging
 
@@ -460,6 +463,10 @@ jobs:
           fi
           npx wrangler deploy --config wrangler.staging.runtime.jsonc
           echo "Restored the original Staging Turnstile site key and secret; the test-mode binding was removed."
+
+      - name: Clean synthetic supplier-verification records from Staging D1
+        if: ${{ always() && inputs.run_pilot }}
+        run: npx wrangler d1 execute source-ao-staging --remote --file=staging/cleanup-pilot-residue.sql --config wrangler.staging.runtime.jsonc
 
       - name: Run real lost-client acceptance
         run: ADMIN_API_TOKEN="$SOURCE_AO_PILOT_TOKEN" npm run acceptance:staging
