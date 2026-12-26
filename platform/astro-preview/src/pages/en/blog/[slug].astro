@@ -14,7 +14,7 @@ const { post } = Astro.props as Props;
 const { Content } = await render(post);
 const dateLabel = post.data.pubDate.toLocaleDateString("en", { day:"2-digit", month:"long", year:"numeric" });
 ---
-<BaseLayout title={`${post.data.title} | HMATIAS Blog`} description={post.data.description} lang="en" ogType="article" ogImage={post.data.coverImage} ogImageAlt={post.data.coverAlt}>
+<BaseLayout title={`${post.data.title} | HMATIAS Blog`} description={post.data.description} lang="en" ogType="article" ogImage={post.data.coverImage} ogImageAlt={post.data.coverAlt} article={{ author: post.data.author, datePublished: post.data.pubDate.toISOString(), category: post.data.category }}>
   <div class="preview-bar"><span><i aria-hidden="true"></i> HMATIAS BLOG</span><span>{post.data.category.toUpperCase()}</span></div>
   <SiteHeader />
   <main class="article-page">
@@ -23,7 +23,7 @@ const dateLabel = post.data.pubDate.toLocaleDateString("en", { day:"2-digit", mo
       <p class="eyebrow"><span class="eyebrow-line"></span> {post.data.category.toUpperCase()}</p>
       <h1 id="pages-en-blog-slug-section-1-heading">{post.data.title}</h1>
       <p class="article-deck">{post.data.description}</p>
-      <div class="article-meta"><span>{post.data.author.toUpperCase()}</span><time datetime={post.data.pubDate.toISOString()}>{dateLabel}</time><span>{post.data.readingMinutes} min read</span><span>{post.data.contentType === "case-study" ? "Illustrative case study" : "Technical guide"}</span></div>
+      <div class="article-meta"><span>{post.data.author.toUpperCase()}</span><time datetime={post.data.pubDate.toISOString()}>{dateLabel}</time><span>{post.data.readingMinutes} min read</span><span>{post.data.contentType === "case-study" ? "Documented work record" : "Technical guide"}</span></div>
     </section>
     <article class="article-content">
       <figure class="article-cover-figure">
@@ -32,8 +32,8 @@ const dateLabel = post.data.pubDate.toLocaleDateString("en", { day:"2-digit", mo
       </figure>
       <Content />
       <section class="article-cta" aria-labelledby="pages-en-blog-slug-section-2-heading">
-        <div><p class="section-kicker">STRUCTURE YOUR REQUEST</p><h2 id="pages-en-blog-slug-section-2-heading">Several items to quote?</h2><p>The SOURCE AO Smart RFQ flow supports up to 20 product lines in one request, with quantities, specifications and delivery requirements.</p></div>
-        <a class="button button-light" href={company.sourceAoRfqEnUrl}>Open English Smart RFQ <span aria-hidden="true">↗</span></a>
+        <div><p class="section-kicker">{post.data.contentType === "case-study" ? "TECHNICAL ASSESSMENT" : "STRUCTURE YOUR REQUEST"}</p><h2 id="pages-en-blog-slug-section-2-heading">{post.data.contentType === "case-study" ? "Have a similar project to assess?" : "Several items to quote?"}</h2><p>{post.data.contentType === "case-study" ? "Share the location, available dimensions, photographs and intended scope. HMATIAS will review the request and confirm the next steps." : "The SOURCE AO Smart RFQ flow supports up to 20 product lines in one request, with quantities, specifications and delivery requirements."}</p></div>
+        <a class="button button-light" href={post.data.contentType === "case-study" ? "/en/contact/?service=construction&request=project" : company.sourceAoRfqEnUrl}>{post.data.contentType === "case-study" ? "Request a technical assessment" : "Open English Smart RFQ"} <span aria-hidden="true">↗</span></a>
       </section>
     </article>
   </main>
