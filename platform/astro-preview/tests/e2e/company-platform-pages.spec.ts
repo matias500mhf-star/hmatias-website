@@ -197,7 +197,9 @@ test.describe("HMATIAS company and platform pages", () => {
     await expect(page.locator("#obra-privada-luanda .works-catalogue-featured-grid img[alt]")).toHaveCount(3);
     await expect(page.locator("#obras .works-catalogue-card")).toHaveCount(13);
     await expect(page.locator("#fornecimentos .works-catalogue-card")).toHaveCount(3);
-    await expect(page.locator(".works-catalogue-card img[alt]")).toHaveCount(16);
+    await expect(page.locator(".works-catalogue-card:not(.works-catalogue-reference-card) img[alt]")).toHaveCount(16);
+    await expect(page.locator("#referencias-visuais .works-catalogue-reference-card")).toHaveCount(10);
+    await expect(page.locator("#referencias-visuais .works-catalogue-reference-card img[alt]")).toHaveCount(10);
     await expect(page.locator(".works-catalogue-case-note").filter({ hasText: /não constituem, isoladamente, um auto de medição ou certificado técnico/i })).toContainText(/não constituem, isoladamente, um auto de medição ou certificado técnico/i);
     await expect(page.locator(".works-catalogue-case-note").filter({ hasText: /confidencialidade do cliente/i })).toContainText("confidencialidade do cliente");
     await expect(page.locator("#terceira-nave-avicultura img[alt]")).toHaveCount(0);
