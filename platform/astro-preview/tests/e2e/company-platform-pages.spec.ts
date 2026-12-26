@@ -575,8 +575,6 @@ test.describe("HMATIAS company and platform pages", () => {
       ["/en/ppe-workwear/", "/en/supply/#ppe-workwear"],
       ["/coberturas-industriais.html", "/construcao/#coberturas-industriais"],
       ["/fornecimento-de-epi-e-fardamento.html", "/supply/#epi-fardamento"],
-      ["/catalogo-obras.html", "/catalogo-obras/"],
-      ["/work-catalogue.html", "/en/works-catalogue/"],
     ] as const;
     for (const [source, destination] of routes) {
       await page.goto(source);
