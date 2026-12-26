@@ -262,7 +262,7 @@ jobs:
             const path="wrangler.staging.runtime.jsonc";
             const config=JSON.parse(readFileSync(path,"utf8"));
             config.vars={...(config.vars||{}),PILOT_ADMIN_API_TOKEN:process.env.VALIDATION_TOKEN};
-            writeFileSync(path,JSON.stringify(config,null,2)+"\n",{mode:0o600});
+          writeFileSync(path,JSON.stringify(config,null,2)+'\n',{mode:0o600});
           '
 
       - name: Validate generated staging runtime config
