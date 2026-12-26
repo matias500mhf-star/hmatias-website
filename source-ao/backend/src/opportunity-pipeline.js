@@ -399,6 +399,128 @@ export function buildSourceFetchUrl(source,clock=Date.now()){
   return u.toString();
 }
 
+
+const SNCP_HOST='compraspublicas.minfin.gov.ao';
+const SNCP_API_PATH='/ComprasPublicas/servicos/anunciopublico/listar';
+const SNCP_PORTAL_ROOT='https://compraspublicas.minfin.gov.ao/ComprasPublicas/';
+const SNCP_PAGE_SIZE=50;
+const SNCP_MAX_PAGES=3;
+
+export function parseSncpAngolaDate(value,{endOfDay=false}={}){
+  if(!value)return null;
+  const input=String(value).trim();
+  const local=input.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
+  if(!local)return date(input);
+  const [,day,month,year,hour,minute,second]=local;
+  const hasTime=hour!=null;
+  const time=hasTime
+    ?`${String(hour).padStart(2,'0')}:${minute}:${second||'00'}`
+    :endOfDay?'23:59:59':'00:00:00';
+  return date(`${year}-${month.padStart(2,'0')}-${day.padStart(2,'0')}T${time}+01:00`);
+}
+
+export function buildSncpAngolaRequestBody({page=1,pageSize=SNCP_PAGE_SIZE,nowMs=Date.now(),lookbackDays=90}={}){
+  const todayInLuanda=new Date(Number(nowMs)+60*60*1000);
+  todayInLuanda.setUTCHours(0,0,0,0);
+  const days=Math.max(1,Math.min(365,Math.floor(Number(lookbackDays)||90)));
+  const start=new Date(todayInLuanda.getTime()-days*86400000);
+  const asInputDate=value=>{
+    const day=String(value.getUTCDate()).padStart(2,'0');
+    const month=String(value.getUTCMonth()+1).padStart(2,'0');
+    return day+'/'+month+'/'+value.getUTCFullYear();
+  };
+  return {
+    nuReferencia:null,
+    idVpdOd:null,
+    tipoProcedimentoSNCP:null,
+    objetoContrato:null,
+    noProvincia:null,
+    dsAnuncio:null,
+    dtPublicacaoInicio:asInputDate(start),
+    dtPublicacaoFim:asInputDate(todayInLuanda),
+    dtApresInicio:null,
+    dtApresFim:null,
+    situacao:null,
+    ivOrder:'5 desc',
+    paginaAtual:Math.max(1,Math.floor(Number(page)||1)),
+    itensPorPagina:Math.max(1,Math.min(100,Math.floor(Number(pageSize)||SNCP_PAGE_SIZE)))
+  };
+}
+
+export function normalizeSncpAngolaNotice(row,source,clock=Date.now()){
+  if(!row||typeof row!=='object')return null;
+  const status=normalizeSearch(row.situacaoPcp||'');
+  if(['cancelado','cancelada','anulado','anulada','revogado','revogada','suspenso','suspensa','concluido','concluida','encerrado','encerrada','adjudicado','adjudicada','deserto'].includes(status))return null;
+  const reference=clean(row.numeroPcp,120);
+  if(!reference)return null;
+  const deadline=parseSncpAngolaDate(row.dtContadorFim||row.limite,{endOfDay:true});
+  if(!deadline||new Date(deadline).getTime()<=clock)return null;
+  const title=clean(row.descricao||row.referenciaDoc||reference,260);
+  if(!title)return null;
+  const issuer=clean(row.epc,220)||source.name;
+  const execution=clean(row.provinciaExecucao,180);
+  const context=[
+    row.tipoProcedimento?'Procedimento: '+clean(row.tipoProcedimento,160):null,
+    row.tipoContrato?'Objecto do contrato: '+clean(row.tipoContrato,180):null,
+    execution?'Local de execução: '+execution: null,
+    row.dsCriterioAdjudicacao?'Critério de adjudicação: '+clean(row.dsCriterioAdjudicacao,180):null,
+    row.referenciaDoc&&row.referenciaDoc!==title?'Referência documental: '+clean(row.referenciaDoc,400):null
+  ].filter(Boolean).join('. ');
+  const root=new URL(SNCP_PORTAL_ROOT);
+  let sourceUrl;
+  if(String(row.flOrigem||'').toUpperCase()==='M'&&row.cdAnuncioSncp!=null){
+    sourceUrl=new URL('AnuncioPdfServlet',root);
+    sourceUrl.searchParams.set('cdAnuncioSncp',String(row.cdAnuncioSncp));
+  }else if(row.codigo!=null){
+    sourceUrl=new URL('EspelhoProcedimentoEletronicoServlet',root);
+    sourceUrl.searchParams.set('inCdConcursoPublico',String(row.codigo));
+  }else{
+    sourceUrl=new URL('#!/anuncios',root);
+  }
+  return normalizeCandidate({
+    title,
+    issuer,
+    location:execution?execution+', Angola':'Angola',
+    country_code:'AO',
+    currency_code:'AOA',
+    reference,
+    published_at:parseSncpAngolaDate(row.publicacao||row.inicio),
+    deadline,
+    source_url:sourceUrl.toString(),
+    description:context,
+    evidence_excerpt:context
+  },source);
+}
+
+async function fetchSncpAngolaPage(source,page=1){
+  const endpoint=new URL(source.source_url);
+  if(endpoint.hostname.toLowerCase()!==SNCP_HOST||endpoint.pathname!==SNCP_API_PATH||!isSafeDiscoveryUrl(endpoint.toString())){
+    throw new Error('sncp_source_url_not_approved');
+  }
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
+  let response;
+  try{
+    response=await fetch(endpoint.toString(),{
+      method:'POST',
+      redirect:'manual',
+      signal:controller.signal,
+      headers:{accept:'application/json','content-type':'application/json;charset=UTF-8'},
+      body:JSON.stringify(buildSncpAngolaRequestBody({page,pageSize:SNCP_PAGE_SIZE}))
+    });
+  }finally{clearTimeout(timer)}
+  if([301,302,303,307,308].includes(response.status))throw new Error('sncp_redirect_rejected');
+  if(!response.ok)throw new Error(`sncp_http_${response.status}`);
+  const body=await readLimited(response,1200000);
+  let payload;
+  try{payload=JSON.parse(body)}catch{throw new Error('sncp_json_invalid')}
+  const rows=payload?.objetoRetorno?.data?.lista;
+  if(Number(payload?.codigoRetorno)!==200||!Array.isArray(rows))throw new Error('sncp_response_shape_invalid');
+  return {
+    rows,
+    totalRecords:Math.max(0,Number(payload?.objetoRetorno?.data?.totalRegistros)||0)
+  };
+}
+
 async function upsert(env,source,c){
   const host=new URL(c.source_url).hostname.toLowerCase();
   const key=await sha([c.country_code,normalizeSearch(c.reference||''),c.normalized_title,c.deadline?.slice(0,10)||'',host].join('|'));
@@ -499,6 +621,73 @@ async function scanJson(env,source,raw){
   return {links_found:0,candidates_seen:seen,format:wb?'world-bank':ocds?'ocds':'json'};
 }
 
+
+export function buildSncpScanPagePlan({nextPage=2,totalPages=1,maxPages=SNCP_MAX_PAGES}={}){
+  const total=Math.max(1,Math.floor(Number(totalPages)||1));
+  const limit=Math.max(1,Math.min(10,Math.floor(Number(maxPages)||SNCP_MAX_PAGES)));
+  const pages=[1];
+  if(total===1)return {pages,nextPage:2};
+  let current=Math.floor(Number(nextPage)||2);
+  if(current<2||current>total)current=2;
+  let visited=0;
+  while(pages.length<limit&&visited<total-1){
+    if(current>total)current=2;
+    pages.push(current);
+    current++;
+    visited++;
+  }
+  if(current>total)current=2;
+  return {pages,nextPage:current};
+}
+
+async function scanSncpAngola(env,source){
+  let rowsFetched=0,candidatesSeen=0,totalRecords=0;
+  let cursor={};
+  try{cursor=JSON.parse(source.scan_cursor_json||'{}')}catch{}
+  const first=await fetchSncpAngolaPage(source,1);
+  totalRecords=first.totalRecords;
+  const totalPages=Math.max(1,Math.ceil(totalRecords/SNCP_PAGE_SIZE));
+  const plan=buildSncpScanPagePlan({
+    nextPage:cursor.next_page,
+    totalPages,
+    maxPages:SNCP_MAX_PAGES
+  });
+  const pages=new Map([[1,first]]);
+  for(const page of plan.pages.slice(1)){
+    pages.set(page,await fetchSncpAngolaPage(source,page));
+  }
+  for(const page of plan.pages){
+    const result=pages.get(page);
+    rowsFetched+=result.rows.length;
+    for(const row of result.rows){
+      const candidate=normalizeSncpAngolaNotice(row,source);
+      if(!candidate)continue;
+      await upsert(env,source,candidate);
+      candidatesSeen++;
+    }
+  }
+  const nextCursor={
+    next_page:plan.nextPage,
+    total_pages:totalPages,
+    total_records:totalRecords,
+    last_scan_at:now(),
+    lookback_days:90
+  };
+  await env.SOURCE_AO_DB.prepare(
+    'UPDATE opportunity_sources SET scan_cursor_json=? WHERE id=?'
+  ).bind(JSON.stringify(nextCursor),source.id).run();
+  return {
+    adapter:'sncp_angola',
+    pages_scanned:plan.pages.length,
+    pages:plan.pages,
+    next_page:plan.nextPage,
+    total_pages:totalPages,
+    records_fetched:rowsFetched,
+    total_records:totalRecords,
+    candidates_seen:candidatesSeen
+  };
+}
+
 async function dueSources(env,limit){
   const rows=await env.SOURCE_AO_DB.prepare(
     "SELECT * FROM opportunity_sources WHERE active=1 AND country_code='AO' ORDER BY priority ASC,coalesce(last_checked_at,'1970-01-01') ASC LIMIT 20"
@@ -514,8 +703,12 @@ export async function scanOpportunitySources(env,{limitSources=2}={}){
   for(const source of sources){
     const stamp=now();
     try{
-      const raw=await fetchText(buildSourceFetchUrl(source));
-      const result=source.source_kind==='json_feed'?await scanJson(env,source,raw):await scanHtml(env,source,raw);
+      const result=source.adapter==='sncp_angola'
+        ?await scanSncpAngola(env,source)
+        :await (async()=>{
+          const raw=await fetchText(buildSourceFetchUrl(source));
+          return source.source_kind==='json_feed'?scanJson(env,source,raw):scanHtml(env,source,raw);
+        })();
       await env.SOURCE_AO_DB.prepare(
         'UPDATE opportunity_sources SET last_checked_at=?,last_success_at=?,last_error=NULL,updated_at=? WHERE id=?'
       ).bind(stamp,stamp,stamp,source.id).run();
@@ -577,12 +770,17 @@ export async function runOpportunityScanResponse(request,env){
 export async function listOpportunityCandidates(request,env){
   if(!isAdmin(request,env))return fail(env,401,'unauthorized','Admin authorization required.');
   const url=new URL(request.url),status=clean(url.searchParams.get('status'),30)||'pending';
+  const sourceId=clean(url.searchParams.get('source_id'),120);
   const limit=Math.max(1,Math.min(100,Number(url.searchParams.get('limit'))||50));
   if(!new Set(['pending','reviewed','rejected','promoted','duplicate','all']).has(status))return fail(env,400,'invalid_status','Unsupported candidate status.');
-  const q=status==='all'
-    ?env.SOURCE_AO_DB.prepare('SELECT c.*,s.name source_name FROM opportunity_candidates c LEFT JOIN opportunity_sources s ON s.id=c.source_id ORDER BY c.fit_score DESC,c.discovered_at DESC LIMIT ?').bind(limit)
-    :env.SOURCE_AO_DB.prepare('SELECT c.*,s.name source_name FROM opportunity_candidates c LEFT JOIN opportunity_sources s ON s.id=c.source_id WHERE c.status=? ORDER BY c.fit_score DESC,c.discovered_at DESC LIMIT ?').bind(status,limit);
-  const rows=await q.all();
+  const filters=[],values=[];
+  if(status!=='all'){filters.push('c.status=?');values.push(status);}
+  if(sourceId){filters.push('c.source_id=?');values.push(sourceId);}
+  values.push(limit);
+  const sql='SELECT c.*,s.name source_name FROM opportunity_candidates c LEFT JOIN opportunity_sources s ON s.id=c.source_id'
+    +(filters.length?' WHERE '+filters.join(' AND '):'')
+    +' ORDER BY c.fit_score DESC,c.discovered_at DESC LIMIT ?';
+  const rows=await env.SOURCE_AO_DB.prepare(sql).bind(...values).all();
   return json(env,{ok:true,candidates:(rows.results||[]).map(r=>({...r,fit_tags:parse(r.fit_tags_json,[])}))});
 }
 

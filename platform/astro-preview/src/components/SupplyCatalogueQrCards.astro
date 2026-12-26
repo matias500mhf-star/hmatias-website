@@ -1,0 +1,160 @@
+---
+interface Props {
+  lang?: "pt-AO" | "en";
+}
+const { lang = "pt-AO" } = Astro.props;
+const english = lang === "en";
+const items = english
+  ? [
+      {
+        id: "technical-tools",
+        brandFamily: english ? "TECHNICAL TOOLS" : "FERRAMENTAS",
+        analyticsCatalogue: "diamond_tools",
+        eyebrow: "HMATIAS · DIGITAL CATALOGUE",
+        title: "Diamond tools and technical equipment",
+        description: "Browse technical references and select items for one quotation request in SOURCE AO.",
+        href: "/en/supply/catalogues/technical-tools/",
+        qr: "/qr-catalogue-technical-tools-en.svg",
+        alt: "QR code opening the HMATIAS digital catalogue for diamond tools and technical equipment",
+        action: "Open technical catalogue"
+      },
+      {
+        id: "shakti-pumps",
+        brandFamily: english ? "PUMPING" : "BOMBAGEM",
+        analyticsCatalogue: "shakti_pumps",
+        eyebrow: "MANUFACTURER · SHAKTI PUMPS",
+        title: "Pumps, motors and pumping solutions",
+        description: "Official all-products page with product leaflets, pump catalogues and 50 Hz technical performance resources.",
+        href: "https://shaktipumps.com/all-products/",
+        qr: "/qr-catalogue-shakti-pumps.svg",
+        alt: "QR code opening the official Shakti Pumps product catalogue and catalogue library",
+        action: "Open Shakti Pumps catalogue"
+      },
+      {
+        id: "synvor-industrial",
+        brandFamily: english ? "CUTTING" : "CORTE",
+        analyticsCatalogue: "synvor_industrial",
+        eyebrow: "MANUFACTURER · SYNVOR INDUSTRIAL",
+        title: "Diamond discs, crowns and drilling tools",
+        description: "Official digital catalogue and product finder for Carbodiam and SAMEDIA tools, with technical variants.",
+        href: "https://synvor-industrial.com/",
+        qr: "/qr-catalogue-synvor-industrial.svg",
+        alt: "QR code opening the official SYNVOR Industrial digital catalogue for diamond discs and core-drilling crowns",
+        action: "Open SYNVOR digital catalogue"
+      },
+      {
+        id: "ppe",
+        brandFamily: english ? "SAFETY" : "SEGURANÇA",
+        analyticsCatalogue: "ppe_workwear",
+        eyebrow: "PARTNER PDF · PPE AND WORKWEAR",
+        title: "ADY-FERRAZ catalogue",
+        description: "Partner document for personal protective equipment and professional workwear. Availability is confirmed on request.",
+        href: "/catalogos/ady-ferraz-catalogo-epi.pdf",
+        qr: "/qr-catalogue-ppe-ady-ferraz.svg",
+        alt: "QR code opening the ADY-FERRAZ PPE and workwear PDF catalogue",
+        action: "Open ADY-FERRAZ PDF"
+      }
+    ]
+  : [
+      {
+        id: "technical-tools",
+        brandFamily: english ? "TECHNICAL TOOLS" : "FERRAMENTAS",
+        analyticsCatalogue: "diamond_tools",
+        eyebrow: "HMATIAS · CATÁLOGO DIGITAL",
+        title: "Ferramentas diamantadas e equipamento técnico",
+        description: "Consulte as referências técnicas e selecione artigos para um único pedido de cotação no SOURCE AO.",
+        href: "/supply/catalogos/ferramentas-tecnicas/",
+        qr: "/qr-catalogue-technical-tools.svg",
+        alt: "Código QR para abrir o catálogo digital HMATIAS de ferramentas diamantadas e equipamento técnico",
+        action: "Abrir catálogo técnico"
+      },
+      {
+        id: "shakti-pumps",
+        brandFamily: english ? "PUMPING" : "BOMBAGEM",
+        analyticsCatalogue: "shakti_pumps",
+        eyebrow: "FABRICANTE · SHAKTI PUMPS",
+        title: "Bombas, motores e soluções de bombagem",
+        description: "Página oficial geral com catálogos de bombas, folhetos de produto e recursos técnicos de desempenho a 50 Hz.",
+        href: "https://shaktipumps.com/all-products/",
+        qr: "/qr-catalogue-shakti-pumps.svg",
+        alt: "Código QR para abrir o catálogo oficial de produtos e a biblioteca de catálogos Shakti Pumps",
+        action: "Abrir catálogo Shakti Pumps"
+      },
+      {
+        id: "synvor-industrial",
+        brandFamily: english ? "CUTTING" : "CORTE",
+        analyticsCatalogue: "synvor_industrial",
+        eyebrow: "FABRICANTE · SYNVOR INDUSTRIAL",
+        title: "Discos, coroas diamantadas e ferramentas de perfuração",
+        description: "Catálogo digital e localizador oficial de produtos Carbodiam e SAMEDIA, com variantes técnicas.",
+        href: "https://synvor-industrial.com/",
+        qr: "/qr-catalogue-synvor-industrial.svg",
+        alt: "Código QR para abrir o catálogo digital oficial da SYNVOR Industrial de discos e coroas diamantadas",
+        action: "Abrir catálogo digital SYNVOR"
+      },
+      {
+        id: "ppe",
+        brandFamily: english ? "SAFETY" : "SEGURANÇA",
+        analyticsCatalogue: "ppe_workwear",
+        eyebrow: "PDF DE PARCEIRO · EPI E FARDAMENTO",
+        title: "Catálogo ADY-FERRAZ",
+        description: "Documento do parceiro para consulta de equipamentos de proteção individual e fardamento profissional. A disponibilidade é confirmada no pedido.",
+        href: "/catalogos/ady-ferraz-catalogo-epi.pdf",
+        qr: "/qr-catalogue-ppe-ady-ferraz.svg",
+        alt: "Código QR para abrir o catálogo PDF ADY-FERRAZ de EPI e fardamento",
+        action: "Abrir catálogo ADY-FERRAZ"
+      }
+    ];
+---
+<div class="supply-catalogue-qr-grid" aria-label={english ? "Direct catalogue QR codes" : "Códigos QR diretos dos catálogos"}>
+  {items.map((item) => (
+    <article class="supply-catalogue-qr-card" data-catalogue-id={item.id}>
+      <a class="supply-catalogue-qr-code" href={item.href} target="_blank" rel="noopener noreferrer" data-analytics-event="catalogue_open" data-analytics-catalogue={item.analyticsCatalogue} aria-label={(english ? "SCAN OR CLICK — " : "DIGITALIZAR OU CLICAR — ") + item.action + " — " + item.title}>
+        <img src={item.qr} width="112" height="112" alt={item.alt} loading="lazy" decoding="async" />
+        <span>{english ? "SCAN OR CLICK" : "DIGITALIZAR OU CLICAR"}</span>
+      </a>
+      <div class="supply-catalogue-qr-copy">
+        <div class="supply-catalogue-brand" role="img" aria-label={(english ? "Original HMATIAS Supply category mark — " : "Marca de categoria original HMATIAS Supply — ") + item.brandFamily}>
+          <span class="supply-catalogue-brand-mark" aria-hidden="true">
+            {item.id === "technical-tools" ? (
+              <svg viewBox="0 0 40 40" fill="none"><path d="M20 3.5 36.5 20 20 36.5 3.5 20 20 3.5Z" stroke="currentColor" stroke-width="1.8"/><circle cx="20" cy="20" r="5" stroke="currentColor" stroke-width="1.8"/><path d="M20 7v8m0 10v8M7 20h8m10 0h8M10.8 10.8l5.7 5.7m7 7 5.7 5.7m0-18.4-5.7 5.7m-7 7-5.7 5.7" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            ) : item.id === "shakti-pumps" ? (
+              <svg viewBox="0 0 40 40" fill="none"><path d="M20 4.5c-4.4 6-11 13-11 20a11 11 0 0 0 22 0c0-7-6.6-14-11-20Z" stroke="currentColor" stroke-width="1.8"/><path d="M13.5 25.5c1.2 3.7 3.4 5.5 6.5 5.5m-8-12.5 6 3.5 8-5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            ) : item.id === "synvor-industrial" ? (
+              <svg viewBox="0 0 40 40" fill="none"><circle cx="20" cy="20" r="11.5" stroke="currentColor" stroke-width="1.8"/><circle cx="20" cy="20" r="3.5" stroke="currentColor" stroke-width="1.8"/><path d="M20 3.5v5m0 23v5m16.5-16.5h-5m-23 0h-5m28.2-11.7-3.6 3.6M12.9 27.1l-3.6 3.6m21.4 0-3.6-3.6m-14.2-14.2-3.6-3.6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+            ) : (
+              <svg viewBox="0 0 40 40" fill="none"><path d="M20 3.5 33 9v9c0 8.1-5.1 14-13 18.5C12.1 32 7 26.1 7 18V9l13-5.5Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m13.5 20.5 4.4 4.4 9-10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            )}
+          </span>
+          <span class="supply-catalogue-brand-name"><strong>HMATIAS</strong><small>SUPPLY · {item.brandFamily}</small></span>
+        </div>
+        <p>{item.eyebrow}</p>
+        <h3>{item.title}</h3>
+        <span>{item.description}</span>
+        <a href={item.href} target="_blank" rel="noopener noreferrer" data-analytics-event="catalogue_open" data-analytics-catalogue={item.analyticsCatalogue}>{item.action} ↗</a>
+      </div>
+    </article>
+  ))}
+</div>
+<style>
+.supply-catalogue-qr-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;margin-top:20px}
+.supply-catalogue-qr-card{display:grid;grid-template-columns:112px minmax(0,1fr);gap:15px;align-items:center;min-width:0;padding:13px;border:1px solid #dce6f0;background:#fff;transition:border-color .18s ease,box-shadow .18s ease}
+.supply-catalogue-qr-card:hover{border-color:#9db6cc;box-shadow:0 8px 22px #0928460c}
+.supply-catalogue-qr-code{display:grid;justify-items:center;gap:5px;width:112px;padding:5px;border:1px solid #dce6f0;background:#fff;text-decoration:none}
+.supply-catalogue-qr-code img{display:block;width:100px;height:100px;object-fit:contain;image-rendering:pixelated}
+.supply-catalogue-qr-code span{color:#806027;font:700 7px/1.5 var(--hm-mono);letter-spacing:.08em;text-align:center}
+.supply-catalogue-qr-copy{display:flex;min-width:0;flex-direction:column;align-items:flex-start}
+.supply-catalogue-brand{display:flex;align-items:center;gap:8px;margin:0 0 9px}
+.supply-catalogue-brand-mark{display:grid;place-items:center;width:31px;height:31px;flex:0 0 31px;border:1px solid #c5a15b;background:#092846;color:#d8bc7c}
+.supply-catalogue-brand-mark svg{display:block;width:23px;height:23px}
+.supply-catalogue-brand-name{display:grid;gap:3px;min-width:0;line-height:1}
+.supply-catalogue-brand-name strong{color:#092846;font:800 9px/1 var(--hm-mono);letter-spacing:.12em}
+.supply-catalogue-brand-name small{color:#806027;font:700 7px/1.4 var(--hm-mono);letter-spacing:.09em}
+.supply-catalogue-qr-copy p{margin:0 0 6px;color:#806027;font:700 7px/1.5 var(--hm-mono);letter-spacing:.1em}
+.supply-catalogue-qr-copy h3{margin:0 0 6px;color:#102d4d;font-size:15px;line-height:1.25;letter-spacing:-.025em}
+.supply-catalogue-qr-copy>span{color:#5d6d7d;font-size:10px;line-height:1.55}
+.supply-catalogue-qr-copy>a{margin-top:9px;color:#0b568f;font-size:9px;font-weight:750;text-decoration:underline;text-underline-offset:3px}
+.supply-catalogue-qr-card a:focus-visible{outline:3px solid #c5a15b;outline-offset:3px}
+@media(max-width:760px){.supply-catalogue-qr-grid{grid-template-columns:1fr;gap:9px}.supply-catalogue-qr-card{grid-template-columns:94px minmax(0,1fr);gap:12px;padding:10px}.supply-catalogue-qr-code{width:94px}.supply-catalogue-qr-code img{width:82px;height:82px}.supply-catalogue-qr-copy h3{font-size:13px}.supply-catalogue-qr-copy>span{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.supply-catalogue-qr-card{transition:none}}
+</style>

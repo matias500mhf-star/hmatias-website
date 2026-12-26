@@ -1,0 +1,130 @@
+---
+import { Picture } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import SupplyCatalogueQrCards from "../../components/SupplyCatalogueQrCards.astro";
+import { company } from "../../data/site";
+import roofingSheets from "../../../../../images/catalogue/chapas-cobertura-fornecimento.webp";
+import "../../styles/supply-enhancements.css";
+---
+<BaseLayout
+  title="HMATIAS Supply | Fornecimento Técnico e Soluções Arquitetónicas"
+  description="Fornecimento empresarial de materiais, sistemas de tetos, painéis acústicos, ferramentas, equipamentos e EPI. Explore soluções arquitetónicas e solicite uma cotação através do SOURCE AO."
+  lang="pt-AO"
+>
+  <SiteHeader />
+  <main class="supply-page" data-language="pt" data-rfq-path="/source-ao/smart-rfq/" data-whatsapp-base={company.whatsappUri}>
+    <section class="supply-hero" aria-labelledby="supply-main-heading">
+      <div class="supply-hero-copy">
+        <nav class="supply-breadcrumb" aria-label="Navegação estrutural"><a href="/">Início</a><span>/</span><span>Supply</span></nav>
+        <p class="supply-eyebrow">HMATIAS · COMPRAS E FORNECIMENTO</p>
+        <h1 id="supply-main-heading">Catálogos técnicos. <em>Fornecimento sob consulta.</em></h1>
+        <p class="supply-hero-lead">Aceda diretamente aos catálogos dos fabricantes e às referências técnicas HMATIAS. Leia o QR com a câmara ou clique no próprio código para abrir o catálogo numa nova aba.</p>
+        <div class="supply-hero-actions">
+          <a class="supply-button supply-button-primary" href="/source-ao/smart-rfq/?from=supply" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq">Pedir cotação no SOURCE AO <span aria-hidden="true">↗</span></a>
+          <a class="supply-button supply-button-secondary" href="#catalogo">Ver catálogos por QR <span aria-hidden="true">↓</span></a>
+          <a class="supply-text-link" href={company.whatsappUri} data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="whatsapp">Falar com a HMATIAS ↗</a>
+        </div>
+        <p class="supply-commercial-truth">Transparência comercial: a consulta de um catálogo não confirma stock, preço ou prazo. A HMATIAS valida referência, disponibilidade, origem, transporte e condições antes de apresentar uma proposta.</p>
+      </div>
+      <figure class="supply-hero-image">
+        <Picture src={roofingSheets} alt="Chapas metálicas perfiladas organizadas para fornecimento e aplicação em cobertura" widths={[480,720,960,1200]} sizes="(max-width:760px) 100vw, 38vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={90} loading="eager" decoding="async" />
+        <figcaption>MATERIAIS E EQUIPAMENTO · FORNECIMENTO SOB CONSULTA</figcaption>
+      </figure>
+    </section>
+
+    <section class="supply-families" aria-labelledby="supply-families-heading">
+      <div class="supply-families-intro">
+        <p class="supply-kicker">FAMÍLIAS DE FORNECIMENTO</p>
+        <h2 id="supply-families-heading">Uma área de fornecimento. Várias famílias técnicas.</h2>
+        <p>Os pedidos são tratados por referência, especificação, quantidade e destino. A disponibilidade, conformidade documental, preço e prazo são confirmados antes da proposta.</p>
+      </div>
+      <div class="supply-family-grid">
+        <article class="supply-family-card"><span>01 / MATERIAIS</span><h3>Materiais e estruturas</h3><p>Aço, cimento, argamassas, chapas, tubos, perfis, elementos de construção e acabamentos por especificação.</p><a href="/source-ao/smart-rfq/?category=construction&request=Materiais%20e%20estruturas">Preparar pedido ↗</a></article>
+        <article class="supply-family-card"><span>02 / EQUIPAMENTO</span><h3>Ferramentas e equipamento técnico</h3><p>Ferramentas de corte e perfuração, equipamento técnico e referências de fabricantes presentes nos catálogos publicados.</p><a href="/source-ao/smart-rfq/?category=industrial-supply&request=Ferramentas%20e%20equipamento%20t%C3%A9cnico">Preparar pedido ↗</a></article>
+        <article class="supply-family-card"><span>03 / BOMBAGEM</span><h3>Sistemas de bombagem e água</h3><p>Bombas, motores, controlos e componentes. O dimensionamento depende da aplicação, caudal, altura manométrica e condições de serviço.</p><a href="/source-ao/smart-rfq/?category=industrial-supply&request=Sistemas%20de%20bombagem%20e%20%C3%A1gua">Preparar pedido ↗</a></article>
+        <article class="supply-family-card supply-family-card-featured" id="epi-fardamento">
+          <span>04 / SEGURANÇA E VESTUÁRIO</span><h3>EPI e fardamento profissional</h3>
+          <p>Equipamentos de proteção individual e vestuário de trabalho. Indique o tipo de artigo, referência ou marca, norma exigida, tamanhos, material, personalização e quantidades.</p>
+          <div class="supply-family-actions"><a href="/source-ao/smart-rfq/?category=industrial-supply&request=EPI%20e%20fardamento%20profissional">Solicitar cotação de EPI e fardamento ↗</a><a href="/catalogos/ady-ferraz-catalogo-epi.pdf" target="_blank" rel="noopener noreferrer">Consultar catálogo ADY-FERRAZ ↗</a></div>
+        </article>
+      </div>
+    </section>
+
+
+    <section class="supply-architectural-promo" aria-labelledby="architectural-promo-heading">
+      <div class="supply-architectural-promo-copy">
+        <p class="supply-kicker">SOLUÇÕES ARQUITETÓNICAS</p>
+        <h2 id="architectural-promo-heading">Tetos, acústica e revestimentos para projetos exigentes.</h2>
+        <p>Explore sistemas de tetos de alumínio, painéis acústicos e soluções de revestimento. A HMATIAS recebe a especificação do projeto e confirma cada referência, documentação e condição de fornecimento antes de apresentar uma proposta.</p>
+        <a href="/supply/solucoes-arquitetonicas/" class="supply-architectural-promo-link">Explorar soluções arquitetónicas <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="supply-architectural-promo-index" aria-label="Famílias de soluções">
+        <span>01 · Tetos de alumínio</span>
+        <span>02 · Painéis acústicos</span>
+        <span>03 · Revestimentos</span>
+        <span>04 · Sistemas compósitos</span>
+      </div>
+    </section>
+
+    <section class="supply-qr-panel supply-qr-panel--catalogues" id="catalogo" aria-labelledby="supply-qr-heading">
+      <div class="supply-qr-copy">
+        <p class="supply-kicker">CATÁLOGOS DISPONÍVEIS</p>
+        <h2 id="supply-qr-heading">Um QR por catálogo. Um clique para abrir.</h2>
+        <p>Cada código é independente e conduz ao catálogo correspondente. Os catálogos dos fabricantes abrem no respectivo site oficial; os documentos HMATIAS e dos parceiros abrem diretamente.</p>
+      </div>
+      <SupplyCatalogueQrCards lang="pt-AO" />
+      <p class="catalogue-library-note">Os QRs são pontos de acesso aos documentos e catálogos publicados, não uma indicação de stock. Para confirmar preço, compatibilidade, certificação, disponibilidade e entrega, envie uma consulta estruturada.</p>
+    </section>
+
+    <section class="supply-other-needs" aria-labelledby="supply-other-needs-heading">
+      <div>
+        <p class="supply-kicker">OUTRAS NECESSIDADES</p>
+        <h2 id="supply-other-needs-heading">Não encontrou o artigo?</h2>
+        <p>Envie a especificação, quantidade, local de entrega e prazo. A HMATIAS pesquisa fornecedores e prepara uma proposta comparável.</p>
+      </div>
+      <a class="supply-button supply-button-primary" href="/source-ao/smart-rfq/?from=supply" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq">Descrever necessidade ↗</a>
+    </section>
+
+    <section class="supply-source-panel" aria-labelledby="supply-source-heading">
+      <div>
+        <p class="supply-kicker">COMPRAS · SOURCE AO</p>
+        <h2 id="supply-source-heading">Da cotação à aquisição acompanhada.</h2>
+        <p>O SOURCE AO organiza pedidos com vários artigos, especificações, quantidades, destino e prazo. A HMATIAS consulta e verifica fornecedores, apresenta a proposta e acompanha a Ordem de Compra após adjudicação formal.</p>
+        <div class="supply-source-actions">
+          <a class="supply-button supply-button-light" href="/source-ao/smart-rfq/?from=supply">Criar pedido de cotação ↗</a>
+          <a class="supply-text-link" href="/source-ao/">Conhecer o SOURCE AO</a>
+          <a class="supply-text-link" href="/source-ao/track/">Acompanhar RFQ ou PO</a>
+        </div>
+      </div>
+      <ol><li><b>01</b><span>Pedido estruturado</span></li><li><b>02</b><span>Pesquisa e validação</span></li><li><b>03</b><span>Proposta, adjudicação e PO</span></li></ol>
+    </section>
+  </main>
+  <SiteFooter />
+  <style>
+    .supply-architectural-promo{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(240px,.65fr);gap:28px;align-items:center;margin:0 clamp(16px,4vw,56px);padding:clamp(28px,4.5vw,56px);background:linear-gradient(125deg,#082540,#123f63);color:#fff}
+    .supply-architectural-promo .supply-kicker{color:#d4b879}
+    .supply-architectural-promo h2{max-width:680px;margin:0;color:#fff;font-size:clamp(26px,3.6vw,42px);line-height:1.08;letter-spacing:-.045em}
+    .supply-architectural-promo-copy>p:not(.supply-kicker){max-width:680px;margin:15px 0 0;color:#dce7ef;font-size:12px;line-height:1.8}
+    .supply-architectural-promo-link{display:inline-flex;gap:12px;align-items:center;margin-top:20px;padding:13px 16px;background:#fff;color:#092846!important;font-size:10px;font-weight:800}
+    .supply-architectural-promo-index{display:grid;gap:0;border-top:1px solid #ffffff42}
+    .supply-architectural-promo-index span{padding:14px 4px;border-bottom:1px solid #ffffff42;color:#eff5f9;font-size:11px;font-weight:650;letter-spacing:.01em}
+    @media(max-width:720px){.supply-architectural-promo{grid-template-columns:1fr;margin:0 16px;padding:26px 22px}}
+    .supply-families{padding:clamp(42px,6vw,76px) var(--hm-gutter);background:#f0f4f7}
+    .supply-families-intro{max-width:760px;margin:0 auto 28px;text-align:center}
+    .supply-families-intro .supply-kicker{margin:0 0 12px}
+    .supply-families-intro h2{margin:0;font-size:clamp(28px,4vw,44px);line-height:1.12;letter-spacing:-.045em}
+    .supply-families-intro>p:last-child{max-width:650px;margin:13px auto 0;color:var(--hm-muted);font-size:12px;line-height:1.8}
+    .supply-family-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;max-width:1280px;margin:0 auto}
+    .supply-family-card{display:flex;min-width:0;flex-direction:column;align-items:flex-start;padding:24px;background:#fff;border:1px solid var(--hm-line)}
+    .supply-family-card>span{color:#806027;font:700 8px/1.5 var(--hm-mono);letter-spacing:.1em}
+    .supply-family-card h3{margin:15px 0 8px;font-size:18px;line-height:1.3;letter-spacing:-.025em}
+    .supply-family-card>p{margin:0;color:var(--hm-muted);font-size:11px;line-height:1.8}
+    .supply-family-card>a,.supply-family-actions>a{margin-top:16px;color:var(--hm-blue);font-size:10px;font-weight:750;text-decoration:underline;text-underline-offset:3px}
+    .supply-family-card-featured{border-color:#b8a06f;background:#fffdf8;scroll-margin-top:100px}
+    .supply-family-actions{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:auto;padding-top:12px}
+    .supply-family-actions>a{margin-top:10px}
+    @media(max-width:640px){.supply-family-grid{grid-template-columns:1fr}.supply-family-card{padding:20px}.supply-families-intro{text-align:left}}
+  </style>
+</BaseLayout>

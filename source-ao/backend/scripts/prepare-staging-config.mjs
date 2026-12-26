@@ -1,20 +1,40 @@
 import {writeFile} from 'node:fs/promises';
+import {assertNonProductionHttpsTarget,assertStagingApiTarget,parseStagingAdditionalOrigins} from './staging-target-guards.mjs';
 
 const d1=(process.env.SOURCE_AO_STAGING_D1_ID||'').trim();
 const origin=(process.env.SOURCE_AO_STAGING_PUBLIC_ORIGIN||'').trim();
+const webOrigin=(process.env.SOURCE_AO_STAGING_WEB_ORIGIN||'').trim();
+const additionalOriginsRaw=(process.env.SOURCE_AO_STAGING_ADDITIONAL_ORIGINS||'').trim();
+const websiteLeadsTurnstileSiteKey=(process.env.WEBSITE_LEADS_TURNSTILE_SITE_KEY||'').trim();
 
 if(!/^[0-9a-f-]{32,40}$/i.test(d1)){
   console.error('SOURCE_AO_STAGING_D1_ID is missing or invalid');
   process.exit(2);
 }
 
-let parsedOrigin;
-try{parsedOrigin=new URL(origin);}catch{
-  console.error('SOURCE_AO_STAGING_PUBLIC_ORIGIN must be a valid URL');
+if(!/^[0-9A-Za-z_-]{8,180}$/.test(websiteLeadsTurnstileSiteKey)){
+  console.error('WEBSITE_LEADS_TURNSTILE_SITE_KEY is missing or invalid');
   process.exit(2);
 }
-if(parsedOrigin.protocol!=='https:'){
-  console.error('SOURCE_AO_STAGING_PUBLIC_ORIGIN must use HTTPS');
+
+try{
+  assertStagingApiTarget(process.env.SOURCE_AO_API_BASE,'SOURCE_AO_API_BASE');
+}catch(error){
+  console.error(error instanceof Error?error.message:'Invalid staging API origin');
+  process.exit(2);
+}
+
+let parsedOrigin,parsedWebOrigin,additionalOrigins;
+try{
+  parsedOrigin=assertNonProductionHttpsTarget(origin,'SOURCE_AO_STAGING_PUBLIC_ORIGIN');
+  parsedWebOrigin=assertNonProductionHttpsTarget(webOrigin,'SOURCE_AO_STAGING_WEB_ORIGIN');
+  if(parsedOrigin.origin===parsedWebOrigin.origin)throw new Error('SOURCE_AO_STAGING_WEB_ORIGIN must be different from the Cloudflare Pages preview origin.');
+  additionalOrigins=parseStagingAdditionalOrigins(additionalOriginsRaw);
+  if(additionalOrigins.includes(parsedOrigin.origin)||additionalOrigins.includes(parsedWebOrigin.origin)){
+    throw new Error('SOURCE_AO_STAGING_ADDITIONAL_ORIGINS must not repeat the primary or web Worker origin.');
+  }
+}catch(error){
+  console.error(error instanceof Error?error.message:'Invalid staging public origin');
   process.exit(2);
 }
 
@@ -33,9 +53,15 @@ const config={
   }],
   vars:{
     PUBLIC_ORIGIN:origin,
+    SOURCE_AO_STAGING_WEB_ORIGIN:webOrigin,
+    SOURCE_AO_STAGING_ADDITIONAL_ORIGINS:additionalOrigins.join(','),
     SOURCE_AO_ENV:'staging',
     SOURCE_AO_RELEASE:process.env.GITHUB_SHA||'source-ao-v1',
-    CONTACT_RETENTION_DAYS:'30'
+    CONTACT_RETENTION_DAYS:'30',
+    SOURCE_AO_AI_PILOT_ENABLED:'true',
+    SOURCE_AO_DISCOVERY_DAILY_LIMIT:'5',
+    WEBSITE_LEAD_INTAKE_ENABLED:'true',
+    WEBSITE_LEADS_TURNSTILE_SITE_KEY:websiteLeadsTurnstileSiteKey
   }
 };
 

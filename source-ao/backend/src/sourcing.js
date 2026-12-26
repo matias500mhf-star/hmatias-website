@@ -1,5 +1,6 @@
-import catalog from '../../data/catalog.json' with {type:'json'};
+import {loadPublicCatalogData} from './catalog.js';
 import {validateRfq} from '../../rfq-model.js';
+import {publicIntakeOriginAllowed,verifyPublicTurnstile} from './public-intake-security.js';
 
 const enc = new TextEncoder();
 const dec = new TextDecoder();
@@ -148,14 +149,16 @@ function publicRef(){
   return `SAO-${stamp}-${suffix}`;
 }
 
-export async function createSourcingRequest(request,env){
+export async function createSourcingRequest(request,env,{fetchFn=fetch}={}){
   if(!(request.headers.get('content-type')||'').includes('application/json')) return fail(env,415,'json_required','JSON body required.');
   const raw=await request.text();
   if(enc.encode(raw).byteLength>40000) return fail(env,413,'payload_too_large','Request exceeds 40 KB.');
   let data;
   try{data=JSON.parse(raw);}catch{return fail(env,400,'invalid_json','Invalid JSON request.');}
   if(!data || typeof data!=='object' || Array.isArray(data)) return fail(env,400,'invalid_request','Invalid request.');
-  if(data.rfq_version!=null) return createCatalogRfq(data,env);
+  if(!publicIntakeOriginAllowed(request,env)) return fail(env,403,'origin_not_allowed','This request origin is not allowed.');
+  if(typeof data.website==='string'&&data.website.trim()) return fail(env,400,'invalid_submission','Invalid request submission.');
+  if(data.rfq_version!=null) return createCatalogRfq(request,data,env,{fetchFn});
   const validated=validateSourcingRequestInput(data);
   if(!validated.ok){
     const messages={
@@ -167,6 +170,7 @@ export async function createSourcingRequest(request,env){
     };
     return fail(env,400,validated.code,messages[validated.code]||'Invalid sourcing request.');
   }
+  if(!(await verifyPublicTurnstile(request,env,data.turnstileToken,{fetchFn}))) return fail(env,403,'turnstile_verification_failed','Complete the security check before submitting the sourcing request.');
   if(!env.PII_ENCRYPTION_KEY) return fail(env,503,'privacy_key_unavailable','Secure request intake is not configured.');
 
   const v=validated.value;
@@ -195,9 +199,13 @@ export async function createSourcingRequest(request,env){
   }},201);
 }
 
-async function createCatalogRfq(data,env){
+async function createCatalogRfq(request,data,env,{fetchFn=fetch}={}){
+  let catalog;
+  try{catalog=await loadPublicCatalogData(env);}
+  catch{return fail(env,503,'catalog_unavailable','The public supply catalog is temporarily unavailable. Please retry or contact HMATIAS.');}
   const validated=validateRfq(data,catalog,new Date(Date.now()+3600000));
   if(!validated.ok) return fail(env,400,validated.code,'Please check the quotation request fields.');
+  if(!(await verifyPublicTurnstile(request,env,data.turnstileToken,{fetchFn}))) return fail(env,403,'turnstile_verification_failed','Complete the security check before submitting the quotation request.');
   if(!env.PII_ENCRYPTION_KEY) return fail(env,503,'privacy_key_unavailable','Secure request intake is not configured.');
   const v=validated.value;
   const tokenHash=await sha256Hex(data.client_token);

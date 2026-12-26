@@ -41,11 +41,33 @@ function desk(){
   };
 }
 
+
+test('authenticated Sourcing Desk renders extended RFQ details and manages private purchase orders',()=>{
+  for(const field of [
+    'rfq.tax_id','rfq.sector','rfq.incoterm','rfq.required_certifications',
+    'initializePurchaseOrderControls','renderPurchaseOrderCard',
+    '/api/admin/sourcing-requests/','/api/admin/purchase-orders/',
+    '.po-eligibility-note','three_way_match_status','tracking_page_path'
+  ]){
+    assert.ok(script.includes(field),'Sourcing Desk must include '+field);
+  }
+  assert.ok(script.includes('NIF: '),'Authorised RFQ view must show the company tax identifier.');
+  assert.ok(script.includes('Documentação exigida: '),'Authorised RFQ view must show requested compliance documents.');
+  const deskHtml=readFileSync(new URL('../../requests.html',import.meta.url),'utf8');
+  assert.ok(deskHtml.includes('class="btn btn-outline btn-small copy-po-tracking" type="button">Copiar link</button>'),
+    'Purchase order UI must expose the private tracking link action.');
+  assert.ok(script.includes("card.querySelector('.copy-po-tracking').addEventListener('click'"),
+    'The private tracking link copy action must be wired to the button.');
+  assert.ok(script.includes('navigator.clipboard.writeText(input.value)'),
+    'The private tracking URL must be copied from the readonly field.');
+  assert.ok(script.includes('reviewerInput.required'),'Compliance editing must require a named reviewer when evidence changes.');
+});
+
 test('a successful empty response is the only case shown as an empty queue',async()=>{
   const d=desk();await d.connect();
   assert.equal(d.element('#openCount').textContent,'0');
   assert.match(d.element('#requestList').innerHTML,/No requests in this view/);
-  assert.equal(d.element('#commercialActionCount').textContent,'0 ação(ões)');
+  assert.equal(d.element('#commercialActionCount').textContent,'0 acção(ões)');
   assert.equal(d.element('#apiStatus').dataset.state,'connected');
 });
 
@@ -67,7 +89,7 @@ test('a commercial action failure is visible and a later refresh recovers',async
   assert.match(d.element('#commercialActionList').innerHTML,/Não foi possível carregar as ações/);
   assert.equal(d.element('#apiStatus').dataset.state,'error');
   d.failures.clear();await d.refresh();
-  assert.equal(d.element('#commercialActionCount').textContent,'0 ação(ões)');
+  assert.equal(d.element('#commercialActionCount').textContent,'0 acção(ões)');
   assert.equal(d.element('#apiStatus').dataset.state,'connected');
 });
 

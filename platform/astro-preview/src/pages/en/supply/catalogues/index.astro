@@ -1,0 +1,21 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import SiteHeader from "../../../../components/SiteHeader.astro";
+import SiteFooter from "../../../../components/SiteFooter.astro";
+import SupplyCatalogueQrCards from "../../../../components/SupplyCatalogueQrCards.astro";
+import "../../../../styles/supply-enhancements.css";
+---
+<BaseLayout title="Catalogue library and technical documents | HMATIAS Supply" description="Open four verified catalogues directly by QR: HMATIAS technical tools, Shakti Pumps, SYNVOR Industrial and ADY-FERRAZ PPE." lang="en">
+  <SiteHeader />
+  <main class="catalogue-library">
+    <section class="catalogue-library-hero">
+      <p class="supply-kicker">HMATIAS · SUPPLY</p>
+      <h1>Technical catalogues by QR.</h1>
+      <p>Each catalogue has its own QR code. Click the code to open it in a new tab, or scan it with your phone camera.</p>
+    </section>
+    <SupplyCatalogueQrCards lang="en" />
+    <p class="catalogue-library-note">The library includes the HMATIAS technical catalogue, official Shakti Pumps and SYNVOR digital catalogues, and the ADY-FERRAZ partner PDF. Catalogue access does not confirm stock, price or delivery.</p>
+    <div class="supply-source-actions"><a class="supply-button supply-button-primary" href="/en/source-ao/smart-rfq/?from=supply">Prepare a quotation request ↗</a><a class="supply-text-link" href="/en/supply/">Back to Supply</a></div>
+  </main>
+  <SiteFooter />
+</BaseLayout>

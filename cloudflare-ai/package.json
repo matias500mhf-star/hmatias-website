@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "check": "node --check src/index.js",
-    "build": "npm run check"
+    "build": "npm run check",
+    "test": "node --test"
   }
 }

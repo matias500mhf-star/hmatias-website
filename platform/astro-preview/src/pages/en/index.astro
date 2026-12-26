@@ -1,0 +1,148 @@
+---
+import { Picture } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import ServiceSection from "../../components/ServiceSection.astro";
+import ProjectGallery from "../../components/ProjectGallery.astro";
+import PartnerSection from "../../components/PartnerSection.astro";
+import ContactSection from "../../components/ContactSection.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import heroPhoto from "../../../../../images/catalogue/instalacoes-embutidas-construcao.webp";
+---
+
+<BaseLayout
+  title="HMATIAS | Construction, remodelling, maintenance and technical supply in Angola"
+  description="HMATIAS carries out construction and remodelling, facilities maintenance and technical supply of materials and equipment for businesses, institutions and private clients in Angola."
+  lang="en"
+>
+  <SiteHeader />
+  <main>
+    <section class="hero" id="inicio" aria-labelledby="pages-en-index-section-1-heading">
+      <div class="hero-copy">
+        <p class="hero-welcome">WELCOME TO HMATIAS</p>
+        <p class="eyebrow"><span class="eyebrow-line"></span> HMATIAS · CONSTRUCTION · FACILITIES · SUPPLY & PROCUREMENT</p>
+        <h1 id="pages-en-index-section-1-heading">Construction, remodelling, maintenance and technical supply.</h1>
+        <p class="hero-slogan">We build trust. We deliver solutions.</p>
+        <p class="hero-lead">From initial assessment to proposal, we define scope, quantities, technical specifications and the terms of execution or supply.</p>
+        <div class="hero-actions">
+          <a class="button button-light" href="#contact">Request an assessment and quotation <span aria-hidden="true">↓</span></a>
+          <a class="text-link text-link-light" href="#services">Review our service areas <span aria-hidden="true">↘</span></a>
+        </div>
+        <div class="hero-meta">
+          <span>HMATIAS · VIANA, LUANDA · ANGOLA</span>
+          <span>BUSINESSES · INSTITUTIONS · PRIVATE CLIENTS</span>
+        </div>
+      </div>
+      <div class="hero-image-wrap">
+        <Picture
+          src={heroPhoto}
+          alt="Building interior under construction with masonry, pipework and embedded service boxes"
+          widths={[480, 720, 960, 1280, 1600]}
+          sizes="(max-width: 900px) 100vw, 50vw"
+          formats={["avif", "webp"]} fallbackFormat="jpg"
+          quality={92}
+          loading="eager"
+          fetchpriority="high" decoding="async" />
+        <div class="image-index"><span>01</span><span>TECHNICAL INSTALLATIONS · BUILDING INTERIOR</span></div>
+      </div>
+      <div class="hero-side-note">CIVIL CONSTRUCTION · TECHNICAL INSTALLATIONS</div>
+    </section>
+
+    <ServiceSection />
+    <section class="home-specialist-services section-pad" aria-labelledby="home-specialist-heading">
+      <div class="home-specialist-intro">
+        <p class="section-kicker">SPECIALIST SERVICES</p>
+        <h2 id="home-specialist-heading">Project-specific services.<br /><em>Go straight to the relevant page.</em></h2>
+        <p>Explore the dedicated office-remodelling and post-construction-cleaning pages; other services are grouped within their main business areas.</p>
+      </div>
+      <div class="home-specialist-grid">
+        <a class="home-specialist-card" href="/en/office-remodelling/" data-astro-prefetch="hover">
+          <span class="home-specialist-category">CONSTRUCTION · WORKSPACES</span>
+          <strong>Office remodelling</strong>
+          <small>Renovation and adaptation of offices and commercial premises.</small>
+          <span class="home-specialist-arrow" aria-hidden="true">↗</span>
+        </a>
+        <a class="home-specialist-card" href="/en/post-construction-cleaning/" data-astro-prefetch="hover">
+          <span class="home-specialist-category">FACILITIES · CLEANING</span>
+          <strong>Post-construction cleaning</strong>
+          <small>Preparing and cleaning premises after construction or remodelling.</small>
+          <span class="home-specialist-arrow" aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </section>
+    <section class="home-delivery-model section-pad" aria-labelledby="home-delivery-heading">
+      <div class="home-delivery-intro">
+        <p class="section-kicker">DELIVERY METHOD</p>
+        <h2 id="home-delivery-heading">From requirement to proposal.<br /><em>From proposal to delivery.</em></h2>
+        <p>We start by understanding what needs to be built, maintained or supplied. We identify quantities, technical specifications and target dates, then structure the proposal so customers can compare options and make informed decisions.</p>
+      </div>
+      <div class="home-delivery-grid">
+        <article><span>01 / SCOPE</span><h3>Work and quantities</h3><p>Site, measurements, references, drawings, quantities, units, materials and access conditions.</p></article>
+        <article><span>02 / QUOTATION</span><h3>Price and commercial terms</h3><p>Unit and total price, VAT, transport, programme, quotation validity, payment terms and exclusions.</p></article>
+        <article><span>03 / DELIVERY</span><h3>Execution and acceptance</h3><p>Responsible parties, work sequence, deliverables, control points and acceptance criteria.</p></article>
+      </div>
+    </section>
+    <ProjectGallery />
+
+    <section class="supply-home-highlight section-pad" aria-labelledby="supply-home-heading">
+      <div class="supply-home-copy">
+        <p class="section-kicker">SUPPLY & PROCUREMENT</p>
+        <h2 id="supply-home-heading">Supply & Procurement<br /><em>for clearly defined requirements.</em></h2>
+        <p>We coordinate the supply of construction materials and structures, technical tools and equipment, pumping and water systems, and PPE/workwear. Validated catalogues are opened by QR; requirements outside the published catalogues move to a quotation request with clear references, quantities, specifications, destination and timing.</p>
+        <a class="button button-dark" href="/en/supply/">Open catalogues by QR <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="supply-home-points" aria-label="HMATIAS supply areas">
+        <div><span>01</span><p><strong>Materials and structures</strong><small>Steel, cement, mortars, sheets, pipes, profiles and specified finishes.</small></p></div>
+        <div><span>02</span><p><strong>Technical tools and equipment</strong><small>References, manufacturers, models and applications in the digital catalogue.</small></p></div>
+        <div><span>03</span><p><strong>Pumping and water systems</strong><small>Pumps, motors and components subject to technical assessment and sizing.</small></p></div>
+        <div><span>04</span><p><strong>PPE and professional workwear</strong><small>Protective equipment, workwear and quantities supplied by enquiry.</small><a href="/en/supply/#ppe-workwear">Explore in Supply ↗</a></p></div>
+      </div>
+    </section>
+
+    <PartnerSection />
+    <ContactSection />
+  </main>
+  <SiteFooter />
+<style>
+.hero-welcome{display:inline-flex;align-items:center;gap:10px;margin:0 0 15px;padding:8px 12px;border:1px solid rgb(226 191 112 / 46%);border-radius:999px;background:rgb(255 255 255 / 5%);color:#efdba9;font-family:var(--hm-mono);font-size:9px;font-weight:700;letter-spacing:.14em;line-height:1;text-transform:uppercase}
+.hero-welcome:before{width:6px;height:6px;flex:0 0 6px;content:"";border-radius:50%;background:#dfbd75;box-shadow:0 0 0 4px rgb(223 189 117 / 12%)}
+
+.home-specialist-services{display:grid;grid-template-columns:minmax(230px,.78fr) minmax(0,1.22fr);gap:clamp(32px,6vw,84px);align-items:start;background:var(--hm-light)}
+.home-specialist-intro h2{margin:18px 0 20px;font-family:var(--hm-serif);font-size:clamp(34px,4.6vw,58px);font-weight:450;line-height:1.05;letter-spacing:-.045em}
+.home-specialist-intro h2 em{font-weight:400;color:var(--hm-blue-accessible)}
+.home-specialist-intro>p:last-child{max-width:430px;color:var(--hm-muted);font-size:13px;line-height:1.8}
+.home-specialist-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--hm-line);border-left:1px solid var(--hm-line)}
+.home-specialist-card{position:relative;display:flex;min-height:176px;flex-direction:column;gap:11px;padding:21px 22px 20px;border-right:1px solid var(--hm-line);border-bottom:1px solid var(--hm-line);color:var(--hm-ink);text-decoration:none;transition:background .18s ease}
+.home-specialist-card:hover{background:rgb(255 255 255 / 72%)}
+.home-specialist-card:focus-visible{z-index:1;outline:3px solid var(--hm-blue-accessible);outline-offset:-3px}
+.home-specialist-category{color:var(--hm-blue-accessible);font-family:var(--hm-mono);font-size:9px;font-weight:700;letter-spacing:.09em}
+.home-specialist-card strong{font-size:16px;font-weight:680;letter-spacing:-.025em}
+.home-specialist-card small{max-width:340px;color:var(--hm-muted);font-size:11px;line-height:1.7}
+.home-specialist-arrow{align-self:flex-end;margin-top:auto;color:var(--hm-blue-accessible);font-size:17px}
+@media(max-width:760px){.home-specialist-services{grid-template-columns:1fr;gap:24px}.home-specialist-grid{grid-template-columns:1fr}.home-specialist-card{min-height:145px;padding:18px}}
+@media(prefers-reduced-motion:reduce){.home-specialist-card{transition:none}}
+
+.home-delivery-model{display:grid;grid-template-columns:minmax(240px,.82fr) minmax(0,1.18fr);gap:clamp(34px,6vw,88px);align-items:start;background:var(--hm-paper)}
+.home-delivery-intro h2{margin:18px 0 22px;font-family:var(--hm-serif);font-size:clamp(36px,4.8vw,60px);font-weight:450;line-height:1.04;letter-spacing:-.045em}
+.home-delivery-intro h2 em{font-weight:400;color:var(--hm-blue-accessible)}
+.home-delivery-intro>p:last-child{max-width:470px;color:var(--hm-muted);font-size:13px;line-height:1.85}
+.home-delivery-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--hm-line);border-left:1px solid var(--hm-line)}
+.home-delivery-grid article{min-height:190px;padding:22px;border-right:1px solid var(--hm-line);border-bottom:1px solid var(--hm-line)}
+.home-delivery-grid article>span{color:var(--hm-blue-accessible);font-size:9px;font-weight:700;letter-spacing:.12em}
+.home-delivery-grid h3{margin:17px 0 9px;font-size:16px;font-weight:650;letter-spacing:-.025em}
+.home-delivery-grid article>p{margin:0;color:var(--hm-muted);font-size:11px;line-height:1.75}
+.supply-home-highlight{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:clamp(32px,7vw,100px);align-items:center;background:var(--hm-light)}
+.supply-home-copy h2{margin:18px 0 20px;font-family:var(--hm-serif);font-size:clamp(34px,5vw,62px);font-weight:450;line-height:1.04;letter-spacing:-.045em}
+.supply-home-copy h2 em{font-weight:400}
+.supply-home-copy>p:not(.section-kicker){max-width:650px;color:var(--hm-muted);font-size:14px;line-height:1.85}
+.supply-home-copy .button{margin-top:18px}
+.supply-home-points{border-top:1px solid var(--hm-line)}
+.supply-home-points>div{display:grid;grid-template-columns:38px 1fr;gap:14px;padding:17px 0;border-bottom:1px solid var(--hm-line)}
+.supply-home-points>div>span{color:var(--hm-blue);font-family:var(--hm-serif);font-size:18px}
+.supply-home-points p{display:grid;gap:5px;margin:0}
+.supply-home-points strong{color:var(--hm-ink);font-size:13px;font-weight:650}
+.supply-home-points small{color:var(--hm-muted);font-size:11px;line-height:1.65}
+.supply-home-points p a{width:max-content;max-width:100%;color:var(--hm-blue);font-size:10px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){.home-delivery-model{grid-template-columns:1fr;gap:26px}.home-delivery-grid{grid-template-columns:1fr}.home-delivery-grid article{min-height:0;padding:18px}.supply-home-highlight{grid-template-columns:1fr;gap:26px}}
+</style>
+</BaseLayout>

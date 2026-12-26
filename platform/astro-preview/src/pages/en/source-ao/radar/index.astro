@@ -1,0 +1,19 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import SourceAoAssistant from "../../../../components/SourceAoAssistant.astro";
+import SourceAoOpportunityRadar from "../../../../components/SourceAoOpportunityRadar.astro";
+import { resolveSourceAoRuntime } from "../../../../data/site";
+
+const sourceAoRuntime = resolveSourceAoRuntime(
+  String(import.meta.env.PUBLIC_SOURCE_AO_API_BASE ?? ""),
+  Astro.site?.hostname,
+);
+---
+<BaseLayout
+  title="Opportunity Radar · SOURCE AO"
+  description="Public procurement opportunities in Angola, filtered by business area, deadline, source and commercial fit. Publication requires review."
+  lang="en"
+>
+  <SourceAoOpportunityRadar apiBase={sourceAoRuntime.apiBase} environment={sourceAoRuntime.environment} lang="en" />
+  <SourceAoAssistant />
+</BaseLayout>

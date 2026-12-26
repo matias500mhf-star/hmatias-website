@@ -1,0 +1,519 @@
+---
+const shareUrl = new URL(Astro.url.pathname, Astro.site ?? new URL("https://comercialhmatiasps.com")).toString();
+const shareTitle = "Architectural Solutions | HMATIAS Supply";
+const encodedShareUrl = encodeURIComponent(shareUrl);
+const encodedShareText = encodeURIComponent(`${shareTitle} — ${shareUrl}`);
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import SiteHeader from "../../../../components/SiteHeader.astro";
+import SiteFooter from "../../../../components/SiteFooter.astro";
+---
+
+<BaseLayout
+  title="Architectural Solutions | HMATIAS Supply"
+  description="Aluminium ceiling systems, acoustic panels and architectural cladding for projects in Angola. Technical enquiries and quotations on request."
+  lang="en"
+>
+  <SiteHeader />
+  <main class="architectural-page">
+    <section class="architectural-hero" aria-labelledby="architectural-title">
+      <nav class="architectural-breadcrumb" aria-label="Breadcrumb">
+        <a href="/en/">Home</a><span>/</span><a href="/en/supply/">Supply</a><span>/</span><span>Architectural solutions</span>
+      </nav>
+      <div class="architectural-hero-grid">
+        <div>
+          <p class="architectural-eyebrow">HMATIAS ARCHITECTURAL SOLUTIONS · HMATIAS SUPPLY</p>
+          <h1 id="architectural-title">Architectural solutions for spaces that demand more.</h1>
+          <p class="architectural-lead">Ceiling systems, acoustic panels and cladding for commercial, institutional and industrial projects. HMATIAS reviews each enquiry against the application, specification and actual project requirements.</p>
+          <div class="architectural-actions">
+            <a class="architectural-button architectural-button-light" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href="/en/source-ao/smart-rfq/?category=construction&request=Ceiling%20systems%2C%20acoustic%20panels%20and%20architectural%20cladding">Request a technical quotation <span aria-hidden="true">↗</span></a>
+            <a class="architectural-button architectural-button-outline" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="contact_form" href="/en/contact/?service=supply&request=supply">Enquire about samples and specifications</a>
+          </div>
+        </div>
+        <aside class="architectural-hero-index" aria-label="Solution overview">
+          <p>PRODUCTS IN CATALOGUE</p>
+          <strong>17</strong>
+          <span>Manufacturer product references</span>
+          <div class="architectural-index-lines"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </aside>
+      </div>
+    </section>
+
+    <section class="architectural-intro" aria-labelledby="architectural-families-title">
+      <div>
+        <p class="architectural-kicker">SOLUTION PORTFOLIO</p>
+        <h2 id="architectural-families-title">Materials selected around the project's application.</h2>
+      </div>
+      <p>The families below are based on references listed in the XIAO HENG catalogue reviewed by HMATIAS. Final selection depends on the exact reference, configuration, technical documentation and suitability for the intended application.</p>
+    </section>
+
+    <section class="architectural-family-grid" aria-label="Product families">
+      <article class="architectural-family-card" data-product-family>
+        <span class="architectural-card-number">01 / ACOUSTICS</span>
+        <h3>Fibreglass acoustic panels</h3>
+        <p>Ceiling and wall panels, including acoustic ceiling solutions and customised panels.</p>
+        <p class="architectural-card-note">Confirm thickness, density, finish, support system and applicable test reports.</p>
+        <a href="/en/source-ao/smart-rfq/?category=construction&request=Fibreglass%20acoustic%20panels">Enquire about this family ↗</a>
+      </article>
+      <article class="architectural-family-card" data-product-family>
+        <span class="architectural-card-number">02 / ACOUSTICS</span>
+        <h3>Suspended acoustic baffles</h3>
+        <p>Suspended elements for ceiling compositions and acoustic treatment of interior spaces.</p>
+        <p class="architectural-card-note">Confirm dimensions, spacing, suspension, finish and installation method.</p>
+        <a href="/en/source-ao/smart-rfq/?category=construction&request=Suspended%20acoustic%20baffles">Enquire about this family ↗</a>
+      </article>
+      <article class="architectural-family-card" data-product-family>
+        <span class="architectural-card-number">03 / ACOUSTICS</span>
+        <h3>PET acoustic panels</h3>
+        <p>Polyester panels for acoustic applications and interior surface compositions.</p>
+        <p class="architectural-card-note">Confirm composition, thickness, format, colour and documentation for the selected product.</p>
+        <a href="/en/source-ao/smart-rfq/?category=construction&request=PET%20acoustic%20panels">Enquire about this family ↗</a>
+      </article>
+      <article class="architectural-family-card" data-product-family>
+        <span class="architectural-card-number">04 / CLADDING</span>
+        <h3>Fabric-wrapped acoustic panels</h3>
+        <p>Fabric-finished fibreglass panels for wall and interior applications.</p>
+        <p class="architectural-card-note">Confirm fabric, colour, dimensions, surface resistance and fixing method.</p>
+        <a href="/en/source-ao/smart-rfq/?category=construction&request=Fabric-wrapped%20acoustic%20panels">Enquire about this family ↗</a>
+      </article>
+      <article class="architectural-family-card" data-product-family>
+        <span class="architectural-card-number">05 / CEILINGS</span>
+        <h3>Aluminium ceiling systems</h3>
+        <p>Modular tiles, open-cell systems, curved baffles and profiles in different configurations.</p>
+        <p class="architectural-card-note">Confirm alloy, geometry, dimensions, finish, suspension structure and accessories.</p>
+        <a href="/en/source-ao/smart-rfq/?category=construction&request=Aluminium%20ceiling%20systems">Enquire about this family ↗</a>
+      </article>
+      <article class="architectural-family-card" data-product-family>
+        <span class="architectural-card-number">06 / FAÇADES AND WALLS</span>
+        <h3>Architectural aluminium panels</h3>
+        <p>Solid panels and decorative profiles for façade, wall and ceiling applications.</p>
+        <p class="architectural-card-note">Confirm alloy, thickness, treatment, finish, substructure and exposure conditions.</p>
+        <a href="/en/source-ao/smart-rfq/?category=construction&request=Architectural%20aluminium%20panels">Enquire about this family ↗</a>
+      </article>
+    </section>
+
+    <section class="architectural-catalogue" aria-labelledby="architectural-catalogue-title">
+      <div class="architectural-catalogue-intro">
+        <div><p class="architectural-kicker">17 MANUFACTURER REFERENCES</p><h2 id="architectural-catalogue-title">Visual product catalogue</h2></div>
+        <p>Explore the products published by XIAO HENG. Each card includes a manufacturer product photograph, the corresponding product page and a direct route to an HMATIAS quotation request.</p>
+      </div>
+      <section class="architectural-product-group" aria-labelledby="architectural-group-acoustics">
+        <div class="architectural-product-group-heading"><h3 id="architectural-group-acoustics">Acoustic panels and sound absorption</h3><span>6 products</span></div>
+        <div class="architectural-products-grid">
+          <article class="architectural-product-card" data-product-card data-product-id="fiberglass-custom">
+            <a class="architectural-product-media" href="https://tzxh-material.com/product/custom-fiberglass-acoustic-panels/" target="_blank" rel="noopener noreferrer nofollow">
+              <div class="architectural-product-placeholder" role="img" aria-label="Manufacturer photograph pending written permission: XIAO HENG custom fiberglass acoustic panels"><span class="architectural-placeholder-mark" aria-hidden="true">HM</span><span class="architectural-placeholder-label">Manufacturer photograph pending written permission</span></div>
+              <span class="architectural-product-category">FIBREGLASS · CUSTOM</span>
+            </a>
+            <div class="architectural-product-copy">
+              <h4>Custom Fiberglass Acoustic Panels</h4>
+              <p>Wall and ceiling panels in different shapes, thicknesses and finishes, specified against project drawings.</p>
+              <div class="architectural-product-actions">
+                <a class="architectural-product-quote" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href="/en/source-ao/smart-rfq/?category=construction&request=Custom%20Fiberglass%20Acoustic%20Panels">Request a quotation ↗</a>
+                <a class="architectural-product-manufacturer" data-analytics-event="catalogue_open" data-analytics-catalogue="xiao_heng_product" href="https://tzxh-material.com/product/custom-fiberglass-acoustic-panels/" target="_blank" rel="noopener noreferrer nofollow">Manufacturer details</a>
+              </div>
+            </div>
+          </article>
+          <article class="architectural-product-card" data-product-card data-product-id="fiberglass-baffles">
+            <a class="architectural-product-media" href="https://tzxh-material.com/product/suspended-fiberglass-acoustic-baffles/" target="_blank" rel="noopener noreferrer nofollow">
+              <div class="architectural-product-placeholder" role="img" aria-label="Manufacturer photograph pending written permission: Suspended fiberglass acoustic baffles"><span class="architectural-placeholder-mark" aria-hidden="true">HM</span><span class="architectural-placeholder-label">Manufacturer photograph pending written permission</span></div>
+              <span class="architectural-product-category">FIBREGLASS · BAFFLES</span>
+            </a>
+            <div class="architectural-product-copy">
+              <h4>Suspended Fiberglass Acoustic Baffles</h4>
+              <p>Vertical sound-absorbing elements for interior ceilings, with finish and suspension system to be confirmed.</p>
+              <div class="architectural-product-actions">
+                <a class="architectural-product-quote" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href="/en/source-ao/smart-rfq/?category=construction&request=Suspended%20Fiberglass%20Acoustic%20Baffles">Request a quotation ↗</a>
+                <a class="architectural-product-manufacturer" data-analytics-event="catalogue_open" data-analytics-catalogue="xiao_heng_product" href="https://tzxh-material.com/product/suspended-fiberglass-acoustic-baffles/" target="_blank" rel="noopener noreferrer nofollow">Manufacturer details</a>
+              </div>
+            </div>
+          </article>
+          <article class="architectural-product-card" data-product-card data-product-id="pet-panels">
+            <a class="architectural-product-media" href="https://tzxh-material.com/product/pet-polyester-acoustic-panels/" target="_blank" rel="noopener noreferrer nofollow">
+              <div class="architectural-product-placeholder" role="img" aria-label="Manufacturer photograph pending written permission: PET polyester acoustic panels"><span class="architectural-placeholder-mark" aria-hidden="true">HM</span><span class="architectural-placeholder-label">Manufacturer photograph pending written permission</span></div>
+              <span class="architectural-product-category">PET POLYESTER</span>
+            </a>
+            <div class="architectural-product-copy">
+              <h4>PET Polyester Acoustic Panels</h4>
+              <p>Polyester panels for acoustic wall, ceiling and interior design applications.</p>
+              <div class="architectural-product-actions">
+                <a class="architectural-product-quote" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href="/en/source-ao/smart-rfq/?category=construction&request=PET%20Polyester%20Acoustic%20Panels">Request a quotation ↗</a>
+                <a class="architectural-product-manufacturer" data-analytics-event="catalogue_open" data-analytics-catalogue="xiao_heng_product" href="https://tzxh-material.com/product/pet-polyester-acoustic-panels/" target="_blank" rel="noopener noreferrer nofollow">Manufacturer details</a>
+              </div>
+            </div>
+          </article>
+          <article class="architectural-product-card" data-product-card data-product-id="fabric-panels">
+            <a class="architectural-product-media" href="https://tzxh-material.com/product/fabric-wrapped-fiberglass-acoustic-panels/" target="_blank" rel="noopener noreferrer nofollow">
+              <div class="architectural-product-placeholder" role="img" aria-label="Manufacturer photograph pending written permission: Installed fabric-wrapped acoustic panels"><span class="architectural-placeholder-mark" aria-hidden="true">HM</span><span class="architectural-placeholder-label">Manufacturer photograph pending written permission</span></div>
+              <span class="architectural-product-category">FIBREGLASS · FABRIC WRAPPED</span>
+            </a>
+            <div class="architectural-product-copy">
+              <h4>Fabric-Wrapped Fiberglass Acoustic Panels</h4>
+              <p>Fiberglass panels with fabric finishes for wall and interior applications.</p>
+              <div class="architectural-product-actions">
+                <a class="architectural-product-quote" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href="/en/source-ao/smart-rfq/?category=construction&request=Fabric-Wrapped%20Fiberglass%20Acoustic%20Panels">Request a quotation ↗</a>
+                <a class="architectural-product-manufacturer" data-analytics-event="catalogue_open" data-analytics-catalogue="xiao_heng_product" href="https://tzxh-material.com/product/fabric-wrapped-fiberglass-acoustic-panels/" target="_blank" rel="noopener noreferrer nofollow">Manufacturer details</a>
+              </div>
+            </div>
+          </article>
+          <article class="architectural-product-card" data-product-card data-product-id="black-panels">
+            <a class="architectural-product-media" href="https://tzxh-material.com/product/black-fiberglass-acoustic-ceiling-panel/" target="_blank" rel="noopener noreferrer nofollow">
+              <div class="architectural-product-placeholder" role="img" aria-label="Manufacturer photograph pending written permission: Black fiberglass acoustic ceiling panel"><span class="architectural-placeholder-mark" aria-hidden="true">HM</span><span class="architectural-placeholder-label">Manufacturer photograph pending written permission</span></div>
+              <span class="architectural-product-category">FIBREGLASS · BLACK FINISH</span>
+            </a>
+            <div class="architectural-product-copy">
+              <h4>Black Fiberglass Acoustic Ceiling Panels</h4>
+              <p>Dark-finish ceiling panels for acoustic applications and coordinated interior designs.</p>
+              <div class="architectural-product-actions">
+                <a class="architectural-product-quote" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href="/en/source-ao/smart-rfq/?category=construction&request=Black%20Fiberglass%20Acoustic%20Ceiling%20Panels">Request a quotation ↗</a>
+                <a class="architectural-product-manufacturer" data-analytics-event="catalogue_open" data-analytics-catalogue="xiao_heng_product" href="https://tzxh-material.com/product/black-fiberglass-acoustic-ceiling-panel/" target="_blank" rel="noopener noreferrer nofollow">Manufacturer details</a>
+              </div>
+            </div>
+          </article>
+          <article class="architectural-product-card" data-product-card data-product-id="fiberglass-ceiling">
+            <a class="architectural-product-media" href="https://tzxh-material.com/product/fiberglass-acoustic-panels/" target="_blank" rel="noopener noreferrer nofollow">
+              <div class="architectural-product-placeholder" role="img" aria-label="Manufacturer photograph pending written permission: Fiberglass acoustic ceiling panels installed in an office"><span class="architectural-placeholder-mark" aria-hidden="true">HM</span><span class="architectural-placeholder-label">Manufacturer photograph pending written permission</span></div>
+              <span class="architectural-product-category">FIBREGLASS · CEILING SYSTEM</span>
+            </a>
+            <div class="architectural-product-copy">
+              <h4>Fiberglass Acoustic Ceiling Panels</h4>
+              <p>Modular ceiling systems with fiberglass cores and project-specified suspension structures.</p>
+              <div class="architectural-product-actions">
+                <a class="architectural-product-quote" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href="/en/source-ao/smart-rfq/?category=construction&request=Fiberglass%20Acoustic%20Ceiling%20Panels">Request a quotation ↗</a>
+                <a class="architectural-product-manufacturer" data-analytics-event="catalogue_open" data-analytics-catalogue="xiao_heng_product" href="https://tzxh-material.com/product/fiberglass-acoustic-panels/" target="_blank" rel="noopener noreferrer nofollow">Manufacturer details</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="architectural-product-group" aria-labelledby="architectural-group-aluminium">
+        <div class="architectural-product-group-heading"><h3 id="architectural-group-aluminium">Aluminium ceiling and profile systems</h3><span>8 products</span></div>
+        <div class="architectural-products-grid">
+          <article class="architectural-product-card" data-product-card data-product-id="great-wall">
+            <a class="architectural-product-media" href="https://tzxh-material.com/product/aluminum-alloy-great-wall-panels/" target="_blank" rel="noopener noreferrer nofollow">
+              <div class="architectural-product-placeholder" role="img" aria-label="Manufacturer photograph pending written permission: Aluminum alloy Great Wall decorative panels"><span class="architectural-placeholder-mark" aria-hidden="true">HM</span><span class="architectural-placeholder-label">Manufacturer photograph pending written permission</span></div>
+              <span class="architectural-product-category">ALUMINIUM · DECORATIVE PROFILE</span>
+            </a>
+            <div class="architectural-product-copy">
+              <h4>Aluminum Alloy Great Wall Panels</h4>
+              <p>Decorative aluminium profiles and slats for architectural cladding and design compositions.</p>
+              <div class="architectural-product-actions">
+                <a class="architectural-product-quote" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href="/en/source-ao/smart-rfq/?category=construction&request=Aluminum%20Alloy%20Great%20Wall%20Panels">Request a quotation ↗</a>
+                <a class="architectural-product-manufacturer" data-analytics-event="catalogue_open" data-analytics-catalogue="xiao_heng_product" href="https://tzxh-material.com/product/aluminum-alloy-great-wall-panels/" target="_blank" rel="noopener noreferrer nofollow">Manufacturer details</a>
+              </div>
+            </div>
+          </article>
+          <article class="architectural-product-card" data-product-card data-product-id="curved-baffles">
+            <a class="architectural-product-media" href="https://tzxh-material.com/product/curved-aluminum-baffle-ceiling/" target="_blank" rel="noopener noreferrer nofollow">
+              <div class="architectural-product-placeholder" role="img" aria-label="Manufacturer photograph pending written permission: Curved aluminum baffle ceiling system"><span class="architectural-placeholder-mark" aria-hidden="true">HM</span><span class="architectural-placeholder-label">Manufacturer photograph pending written permission</span></div>
+              <span class="architectural-product-category">ALUMINIUM · CURVED BAFFLES</span>
+            </a>
+            <div class="architectural-product-copy">
+              <h4>Curved Aluminum Baffle Ceiling</h4>
+              <p>Curved aluminium elements for linear ceilings and custom architectural compositions.</p>
+              <div class="architectural-product-actions">
+                <a class="architectural-product-quote" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href="/en/source-ao/smart-rfq/?category=construction&request=Curved%20Aluminum%20Baffle%20Ceiling">Request a quotation ↗</a>
+                <a class="architectural-product-manufacturer" data-analytics-event="catalogue_open" data-analytics-catalogue="xiao_heng_product" href="https://tzxh-material.com/product/curved-aluminum-baffle-ceiling/" target="_blank" rel="noopener noreferrer nofollow">Manufacturer details</a>
+              </div>
+            </div>
+          </article>
+          <article class="architectural-product-card" data-product-card data-product-id="aluminium-strip-composite">
+            <a class="architectural-product-media" href="https://tzxh-material.com/product/aluminum-strip-composite-acoustic-panel/" target="_blank" rel="noopener noreferrer nofollow">
+              <div class="architectural-product-placeholder" role="img" aria-label="Manufacturer photograph pending written permission: Aluminum strip composite acoustic panel"><span class="architectural-placeholder-mark" aria-hidden="true">HM</span><span class="architectural-placeholder-label">Manufacturer photograph pending written permission</span></div>
+              <span class="architectural-product-category">ALUMINIUM · COMPOSITE PANEL</span>
+            </a>
+            <div class="architectural-product-copy">
+              <h4>Aluminum Strip Composite Acoustic Panel</h4>
+              <p>Aluminium strip ceiling systems with composite construction to be confirmed for the intended application.</p>
+              <div class="architectural-product-actions">
+                <a class="architectural-product-quote" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href="/en/source-ao/smart-rfq/?category=construction&request=Aluminum%20Strip%20Composite%20Acoustic%20Panel">Request a quotation ↗</a>
+                <a class="architectural-product-manufacturer" data-analytics-event="catalogue_open" data-analytics-catalogue="xiao_heng_product" href="https://tzxh-material.com/product/aluminum-strip-composite-acoustic-panel/" target="_blank" rel="noopener noreferrer nofollow">Manufacturer details</a>
+              </div>
+            </div>
+          </article>
+          <article class="architectural-product-card" data-product-card data-product-id="tegular-tile">
+            <a class="architectural-product-media" href="https://tzxh-material.com/product/tegular-aluminum-ceiling-tile/" target="_blank" rel="noopener noreferrer nofollow">
+              <div class="architectural-product-placeholder" role="img" aria-label="Manufacturer photograph pending written permission: Tegular aluminum ceiling tile"><span class="architectural-placeholder-mark" aria-hidden="true">HM</span><span class="architectural-placeholder-label">Manufacturer photograph pending written permission</span></div>
+              <span class="architectural-product-category">ALUMINIUM · MODULAR TILE</span>
+            </a>
+            <div class="architectural-product-copy">
+              <h4>Tegular Aluminum Ceiling Tile</h4>
+              <p>Modular tiles with a recessed tegular edge for suspended ceiling grid systems.</p>
+              <div class="architectural-product-actions">
+                <a class="architectural-product-quote" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href="/en/source-ao/smart-rfq/?category=construction&request=Tegular%20Aluminum%20Ceiling%20Tile">Request a quotation ↗</a>
+                <a class="architectural-product-manufacturer" data-analytics-event="catalogue_open" data-analytics-catalogue="xiao_heng_product" href="https://tzxh-material.com/product/tegular-aluminum-ceiling-tile/" target="_blank" rel="noopener noreferrer nofollow">Manufacturer details</a>
+              </div>
+            </div>
+          </article>
+          <article class="architectural-product-card" data-product-card data-product-id="open-cell">
+            <a class="architectural-product-media" href="https://tzxh-material.com/product/aluminum-open-cell-ceiling/" target="_blank" rel="noopener noreferrer nofollow">
+              <div class="architectural-product-placeholder" role="img" aria-label="Manufacturer photograph pending written permission: Aluminum open cell ceiling system"><span class="architectural-placeholder-mark" aria-hidden="true">HM</span><span class="architectural-placeholder-label">Manufacturer photograph pending written permission</span></div>
+              <span class="architectural-product-category">ALUMINIUM · OPEN CELL</span>
+            </a>
+            <div class="architectural-product-copy">
+              <h4>Aluminum Open Cell Ceiling System</h4>
+              <p>Open aluminium grid systems for commercial ceilings and technical spaces.</p>
+              <div class="architectural-product-actions">
+                <a class="architectural-product-quote" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href="/en/source-ao/smart-rfq/?category=construction&request=Aluminum%20Open%20Cell%20Ceiling%20System">Request a quotation ↗</a>
+                <a class="architectural-product-manufacturer" data-analytics-event="catalogue_open" data-analytics-catalogue="xiao_heng_product" href="https://tzxh-material.com/product/aluminum-open-cell-ceiling/" target="_blank" rel="noopener noreferrer nofollow">Manufacturer details</a>
+              </div>
+            </div>
+          </article>
+          <article class="architectural-product-card" data-product-card data-product-id="recessed-3d">
+            <a class="architectural-product-media" href="https://tzxh-material.com/product/recessed-aluminum-baffle-ceiling/" target="_blank" rel="noopener noreferrer nofollow">
+              <div class="architectural-product-placeholder" role="img" aria-label="Manufacturer photograph pending written permission: Recessed aluminum 3D baffle ceiling"><span class="architectural-placeholder-mark" aria-hidden="true">HM</span><span class="architectural-placeholder-label">Manufacturer photograph pending written permission</span></div>
+              <span class="architectural-product-category">ALUMINIUM · 3D BAFFLE</span>
+            </a>
+            <div class="architectural-product-copy">
+              <h4>Recessed Aluminum 3D Baffle Ceiling</h4>
+              <p>Aluminium elements with recessed profiles and channels for three-dimensional ceiling layouts.</p>
+              <div class="architectural-product-actions">
+                <a class="architectural-product-quote" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href="/en/source-ao/smart-rfq/?category=construction&request=Recessed%20Aluminum%203D%20Baffle%20Ceiling">Request a quotation ↗</a>
+                <a class="architectural-product-manufacturer" data-analytics-event="catalogue_open" data-analytics-catalogue="xiao_heng_product" href="https://tzxh-material.com/product/recessed-aluminum-baffle-ceiling/" target="_blank" rel="noopener noreferrer nofollow">Manufacturer details</a>
+              </div>
+            </div>
+          </article>
+          <article class="architectural-product-card" data-product-card data-product-id="u-shaped-baffle">
+            <a class="architectural-product-media" href="https://tzxh-material.com/product/u-shaped-aluminum-baffle-ceiling/" target="_blank" rel="noopener noreferrer nofollow">
+              <div class="architectural-product-placeholder" role="img" aria-label="Manufacturer photograph pending written permission: Wood-grain finish U-shaped aluminum baffle"><span class="architectural-placeholder-mark" aria-hidden="true">HM</span><span class="architectural-placeholder-label">Manufacturer photograph pending written permission</span></div>
+              <span class="architectural-product-category">ALUMINIUM · U-SHAPED PROFILE</span>
+            </a>
+            <div class="architectural-product-copy">
+              <h4>U-Shaped Aluminum Baffle Ceiling</h4>
+              <p>U-shaped profiles for linear ceilings, with project-defined dimensions and finishes.</p>
+              <div class="architectural-product-actions">
+                <a class="architectural-product-quote" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href="/en/source-ao/smart-rfq/?category=construction&request=U-Shaped%20Aluminum%20Baffle%20Ceiling">Request a quotation ↗</a>
+                <a class="architectural-product-manufacturer" data-analytics-event="catalogue_open" data-analytics-catalogue="xiao_heng_product" href="https://tzxh-material.com/product/u-shaped-aluminum-baffle-ceiling/" target="_blank" rel="noopener noreferrer nofollow">Manufacturer details</a>
+              </div>
+            </div>
+          </article>
+          <article class="architectural-product-card" data-product-card data-product-id="aluminium-composite-ceiling">
+            <a class="architectural-product-media" href="https://tzxh-material.com/product/aluminum-composite-sound-absorbing-ceiling-panel/" target="_blank" rel="noopener noreferrer nofollow">
+              <div class="architectural-product-placeholder" role="img" aria-label="Manufacturer photograph pending written permission: Aluminum composite sound-absorbing ceiling panels"><span class="architectural-placeholder-mark" aria-hidden="true">HM</span><span class="architectural-placeholder-label">Manufacturer photograph pending written permission</span></div>
+              <span class="architectural-product-category">ALUMINIUM · COMPOSITE ACOUSTIC CEILING</span>
+            </a>
+            <div class="architectural-product-copy">
+              <h4>Aluminum Composite Sound-Absorbing Ceiling Panel</h4>
+              <p>Composite perforated panels for ceiling applications; acoustic performance depends on the complete assembly.</p>
+              <div class="architectural-product-actions">
+                <a class="architectural-product-quote" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href="/en/source-ao/smart-rfq/?category=construction&request=Aluminum%20Composite%20Sound-Absorbing%20Ceiling%20Panel">Request a quotation ↗</a>
+                <a class="architectural-product-manufacturer" data-analytics-event="catalogue_open" data-analytics-catalogue="xiao_heng_product" href="https://tzxh-material.com/product/aluminum-composite-sound-absorbing-ceiling-panel/" target="_blank" rel="noopener noreferrer nofollow">Manufacturer details</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <section class="architectural-product-group" aria-labelledby="architectural-group-walls">
+        <div class="architectural-product-group-heading"><h3 id="architectural-group-walls">Façades, walls and interior construction materials</h3><span>3 products</span></div>
+        <div class="architectural-products-grid">
+          <article class="architectural-product-card" data-product-card data-product-id="solid-aluminium">
+            <a class="architectural-product-media" href="https://tzxh-material.com/product/solid-aluminum-panels/" target="_blank" rel="noopener noreferrer nofollow">
+              <div class="architectural-product-placeholder" role="img" aria-label="Manufacturer photograph pending written permission: Solid aluminum panels applied to a building facade"><span class="architectural-placeholder-mark" aria-hidden="true">HM</span><span class="architectural-placeholder-label">Manufacturer photograph pending written permission</span></div>
+              <span class="architectural-product-category">ALUMINIUM · FAÇADES AND CLADDING</span>
+            </a>
+            <div class="architectural-product-copy">
+              <h4>Solid Aluminum Panels for Facades, Walls and Ceilings</h4>
+              <p>Made-to-drawing aluminium panels in flat, folded, curved and perforated forms with decorative finishes.</p>
+              <div class="architectural-product-actions">
+                <a class="architectural-product-quote" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href="/en/source-ao/smart-rfq/?category=construction&request=Solid%20Aluminum%20Panels%20for%20Facades%2C%20Walls%20and%20Ceilings">Request a quotation ↗</a>
+                <a class="architectural-product-manufacturer" data-analytics-event="catalogue_open" data-analytics-catalogue="xiao_heng_product" href="https://tzxh-material.com/product/solid-aluminum-panels/" target="_blank" rel="noopener noreferrer nofollow">Manufacturer details</a>
+              </div>
+            </div>
+          </article>
+          <article class="architectural-product-card" data-product-card data-product-id="composite-wall">
+            <a class="architectural-product-media" href="https://tzxh-material.com/product/sound-insulation-wall-panels/" target="_blank" rel="noopener noreferrer nofollow">
+              <div class="architectural-product-placeholder" role="img" aria-label="Manufacturer photograph pending written permission: Composite sound insulation wall panels installed on a wall"><span class="architectural-placeholder-mark" aria-hidden="true">HM</span><span class="architectural-placeholder-label">Manufacturer photograph pending written permission</span></div>
+              <span class="architectural-product-category">COMPOSITE PANEL · WALLS</span>
+            </a>
+            <div class="architectural-product-copy">
+              <h4>Composite Sound Insulation Wall Panels</h4>
+              <p>Multilayer panels for interior walls and partitions; final sound insulation depends on the full assembly and installation.</p>
+              <div class="architectural-product-actions">
+                <a class="architectural-product-quote" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href="/en/source-ao/smart-rfq/?category=construction&request=Composite%20Sound%20Insulation%20Wall%20Panels">Request a quotation ↗</a>
+                <a class="architectural-product-manufacturer" data-analytics-event="catalogue_open" data-analytics-catalogue="xiao_heng_product" href="https://tzxh-material.com/product/sound-insulation-wall-panels/" target="_blank" rel="noopener noreferrer nofollow">Manufacturer details</a>
+              </div>
+            </div>
+          </article>
+          <article class="architectural-product-card" data-product-card data-product-id="xps-backer">
+            <a class="architectural-product-media" href="https://tzxh-material.com/product/waterproof-xps-tile-backer-board/" target="_blank" rel="noopener noreferrer nofollow">
+              <div class="architectural-product-placeholder" role="img" aria-label="Manufacturer photograph pending written permission: Waterproof XPS tile backer board"><span class="architectural-placeholder-mark" aria-hidden="true">HM</span><span class="architectural-placeholder-label">Manufacturer photograph pending written permission</span></div>
+              <span class="architectural-product-category">XPS · WET AREAS</span>
+            </a>
+            <div class="architectural-product-copy">
+              <h4>Waterproof XPS Tile Backer Board</h4>
+              <p>Tile backer board for wet rooms, partitions and service boxing; confirm joint treatment and waterproofing system.</p>
+              <div class="architectural-product-actions">
+                <a class="architectural-product-quote" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href="/en/source-ao/smart-rfq/?category=construction&request=Waterproof%20XPS%20Tile%20Backer%20Board">Request a quotation ↗</a>
+                <a class="architectural-product-manufacturer" data-analytics-event="catalogue_open" data-analytics-catalogue="xiao_heng_product" href="https://tzxh-material.com/product/waterproof-xps-tile-backer-board/" target="_blank" rel="noopener noreferrer nofollow">Manufacturer details</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+      <p class="architectural-image-credit">Product photographs: pending written permission from XIAO HENG for commercial use. Images will be integrated after rights are confirmed and approved files are supplied.</p>
+    </section>
+    <section class="architectural-applications" aria-labelledby="architectural-applications-title">
+      <p class="architectural-kicker">APPLICATIONS TO ASSESS</p>
+      <h2 id="architectural-applications-title">The right solution starts with how the space will be used.</h2>
+      <div class="architectural-application-list">
+        <span>Offices and corporate buildings</span>
+        <span>Hotels and commercial spaces</span>
+        <span>Schools and institutions</span>
+        <span>Auditoriums and meeting rooms</span>
+        <span>Industrial facilities</span>
+        <span>Refurbishment projects</span>
+      </div>
+    </section>
+
+    <section class="architectural-quote" aria-labelledby="architectural-quote-title">
+      <div>
+        <p class="architectural-kicker">FROM SPECIFICATION TO PROPOSAL</p>
+        <h2 id="architectural-quote-title">Planning a project?</h2>
+        <p>For a comparable enquiry, provide the intended application, drawings or bill of quantities, dimensions, finish, required standards, delivery location and target date. HMATIAS checks supply feasibility before making any commitment.</p>
+      </div>
+      <div class="architectural-quote-actions">
+        <a class="architectural-button architectural-button-light" data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq" href="/en/source-ao/smart-rfq/?category=construction&request=Architectural%20solutions%20enquiry">Prepare a SOURCE AO request ↗</a>
+        <a class="architectural-plain-link" href="/en/contact/?service=supply&request=supply">Contact the commercial team</a>
+      </div>
+    </section>
+
+    <section class="architectural-reference" aria-label="Manufacturer reference">
+      <div>
+        <strong>Catalogue reference</strong>
+        <p>The product families shown refer to the public XIAO HENG catalogue. Review the original product descriptions and ask HMATIAS to verify the required reference and documentation.</p>
+      </div>
+      <a href="https://tzxh-material.com/products/" target="_blank" rel="noopener noreferrer nofollow">View XIAO HENG public catalogue ↗</a>
+    </section>
+
+    <section class="architectural-tech-docs" aria-labelledby="architectural-docs-title">
+      <div>
+        <p class="architectural-kicker">AVAILABLE DOCUMENTATION</p>
+        <h2 id="architectural-docs-title">Technical guides published by the manufacturer.</h2>
+        <p>Public reference documents to support initial assessment. Final specifications, test reports and fixing details must match the exact configuration quoted and be confirmed in writing by the manufacturer.</p>
+      </div>
+      <div class="architectural-tech-doc-list">
+        <a href="https://tzxh-material.com/wp-content/uploads/2026/08/XIAO_HENG_Custom_Fiberglass_Acoustic_Panels_Technical_Guide.pdf" target="_blank" rel="noopener noreferrer nofollow">
+          <span>01 / FIBREGLASS</span>
+          <strong>Technical and installation guide — acoustic panels</strong>
+          <small>PDF · 3 pages · walls, suspended clouds and custom shapes</small>
+          <b>View guide ↗</b>
+        </a>
+        <a href="https://tzxh-material.com/wp-content/uploads/2026/10/XIAOHENG_Solid_Aluminum_Panels_Technical_Installation_Guide_Updated.pdf" target="_blank" rel="noopener noreferrer nofollow">
+          <span>02 / ARCHITECTURAL ALUMINIUM</span>
+          <strong>Technical and installation guide — solid panels</strong>
+          <small>PDF · 3 pages · façades, walls, ceilings and finishes</small>
+          <b>View guide ↗</b>
+        </a>
+      </div>
+    </section>
+
+    <section class="architectural-share" aria-labelledby="architectural-share-title">
+      <div>
+        <p class="architectural-kicker">SHARE THIS SOLUTION</p>
+        <h2 id="architectural-share-title">Know a project that could benefit from these solutions?</h2>
+        <p>Share this page with your team, client or technical partner. Enquiries and quotations are handled directly by HMATIAS.</p>
+      </div>
+      <nav aria-label="Share architectural solutions">
+        <a href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodedShareUrl}`} target="_blank" rel="noopener noreferrer">LinkedIn <span aria-hidden="true">↗</span></a>
+        <a href={`https://www.facebook.com/sharer/sharer.php?u=${encodedShareUrl}`} target="_blank" rel="noopener noreferrer">Facebook <span aria-hidden="true">↗</span></a>
+        <a href={`https://wa.me/?text=${encodedShareText}`} target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span></a>
+      </nav>
+    </section>
+
+    <p class="architectural-disclaimer">Commercial note: this page presents product families for enquiry and opportunity development. It does not confirm stock in Angola, prices, lead times, certifications for a specific application, exclusivity or official representation. Manufacturer photographs and other visual materials will be published only after written permission. Each supply is subject to technical, documentary, commercial and logistics confirmation.</p>
+  </main>
+  <SiteFooter />
+  <style>
+
+    .architectural-catalogue{padding:clamp(42px,6vw,72px) clamp(18px,4vw,58px);background:#fff}
+    .architectural-catalogue-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.7fr);gap:30px;align-items:end;margin-bottom:30px}
+    .architectural-catalogue-intro h2{max-width:700px;margin:0;color:#102d4d;font-size:clamp(29px,4vw,46px);line-height:1.08;letter-spacing:-.045em}
+    .architectural-catalogue-intro>p{max-width:640px;margin:0;color:#5d6d7d;font-size:12px;line-height:1.8}
+    .architectural-product-group{margin-top:32px}
+    .architectural-product-group-heading{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:14px;padding-bottom:12px;border-bottom:1px solid #dce6f0}
+    .architectural-product-group-heading h3{margin:0;color:#102d4d;font-size:clamp(19px,2.5vw,26px);line-height:1.2;letter-spacing:-.03em}
+    .architectural-product-group-heading span{color:#806027;font:700 9px/1.5 var(--hm-mono);letter-spacing:.1em;text-transform:uppercase}
+    .architectural-products-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+    .architectural-product-card{display:flex;min-width:0;flex-direction:column;border:1px solid #dce6f0;background:#fff;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+    .architectural-product-card:hover{transform:translateY(-2px);border-color:#9db6cc;box-shadow:0 12px 26px #09284612}
+    .architectural-product-media{position:relative;display:block;overflow:hidden;aspect-ratio:4/3;background:#f0f4f7}
+    .architectural-product-placeholder{display:flex;width:100%;height:100%;min-height:100%;flex-direction:column;align-items:center;justify-content:center;gap:13px;padding:18px;background:linear-gradient(145deg,#f4f7fa,#e8eef4);color:#496178;text-align:center}
+    .architectural-placeholder-mark{display:grid;width:58px;height:58px;place-items:center;border:1px solid #c4d1dd;border-radius:50%;background:#fff;color:#173b5c;font:700 14px/1 var(--hm-sans);letter-spacing:.08em}
+    .architectural-placeholder-label{max-width:220px;font-size:9px;font-weight:700;line-height:1.55;letter-spacing:.04em;text-transform:uppercase}
+    .architectural-product-card:hover .architectural-product-placeholder{background:linear-gradient(145deg,#eef3f7,#e1eaf1)}
+    .architectural-product-category{position:absolute;left:10px;bottom:10px;max-width:calc(100% - 20px);padding:6px 8px;background:#092846eF;color:#fff;font:700 8px/1.4 var(--hm-mono);letter-spacing:.07em}
+    .architectural-product-copy{display:flex;flex:1;flex-direction:column;padding:17px}
+    .architectural-product-copy h4{margin:0;color:#102d4d;font-size:15px;line-height:1.35;letter-spacing:-.02em}
+    .architectural-product-copy>p{margin:9px 0 0;color:#5d6d7d;font-size:10px;line-height:1.7}
+    .architectural-product-actions{display:flex;flex-wrap:wrap;gap:9px 15px;margin-top:auto;padding-top:17px}
+    .architectural-product-actions a{font-size:9px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+    .architectural-product-quote{color:#0b568f}
+    .architectural-product-manufacturer{color:#657586}
+    .architectural-image-credit{margin:24px 0 0;color:#526171;font-size:9px;line-height:1.7}
+    @media(max-width:900px){.architectural-products-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.architectural-catalogue-intro{grid-template-columns:1fr;gap:14px}}
+    @media(max-width:560px){.architectural-products-grid{grid-template-columns:1fr}.architectural-product-copy{padding:16px}}
+    .architectural-page{max-width:1500px;margin:0 auto;color:#102d4d;background:#fff}
+    .architectural-hero{padding:22px clamp(18px,4vw,58px) clamp(44px,6vw,76px);background:linear-gradient(126deg,#082540,#103f66);color:#fff}
+    .architectural-breadcrumb{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin-bottom:clamp(34px,5vw,62px);color:#9eb4c6;font-size:11px}
+    .architectural-breadcrumb a{color:#fff;text-decoration:underline;text-underline-offset:3px}
+    .architectural-hero-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,.34fr);gap:clamp(28px,5vw,76px);align-items:center}
+    .architectural-eyebrow,.architectural-kicker{margin:0 0 13px;color:#77551e;font:700 9px/1.5 var(--hm-mono);letter-spacing:.15em;text-transform:uppercase}
+    .architectural-eyebrow{color:#d4b879}
+    .architectural-hero h1{max-width:850px;margin:0;color:#fff;font-size:clamp(40px,6vw,76px);line-height:1.01;letter-spacing:-.06em;text-wrap:balance}
+    .architectural-lead{max-width:720px;margin:22px 0 0;color:#dce7ef;font-size:14px;line-height:1.85}
+    .architectural-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+    .architectural-button{display:inline-flex;min-height:48px;align-items:center;justify-content:center;gap:12px;padding:0 17px;font-size:10px;font-weight:800;text-decoration:none;transition:transform .18s ease,background .18s ease}
+    .architectural-button:hover{transform:translateY(-2px)}
+    .architectural-button-light{background:#fff;color:#092846}
+    .architectural-button-outline{border:1px solid #ffffff70;color:#fff}
+    .architectural-hero-index{padding:22px;border:1px solid #ffffff45;background:#ffffff0b}
+    .architectural-hero-index p{margin:0;color:#d4b879;font:700 8px/1.5 var(--hm-mono);letter-spacing:.14em}
+    .architectural-hero-index strong{display:block;margin:10px 0 0;color:#fff;font:500 clamp(54px,7vw,82px)/1 var(--hm-serif)}
+    .architectural-hero-index>span{display:block;margin-top:9px;color:#dce7ef;font-size:11px;line-height:1.6}
+    .architectural-index-lines{display:flex;gap:5px;margin-top:24px}
+    .architectural-index-lines i{display:block;height:4px;flex:1;background:#d4b879}
+    .architectural-intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.7fr);gap:34px;align-items:end;padding:clamp(44px,6vw,70px) clamp(18px,4vw,58px) 26px}
+    .architectural-intro h2,.architectural-applications h2,.architectural-quote h2{max-width:700px;margin:0;color:#102d4d;font-size:clamp(27px,3.7vw,43px);line-height:1.1;letter-spacing:-.045em}
+    .architectural-intro>p{max-width:620px;margin:0;color:#5d6d7d;font-size:12px;line-height:1.8}
+    .architectural-family-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;padding:0 clamp(18px,4vw,58px) clamp(48px,6vw,76px)}
+    .architectural-family-card{display:flex;min-width:0;flex-direction:column;align-items:flex-start;padding:23px;border:1px solid #dce6f0;background:#fff;transition:border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+    .architectural-family-card:hover{transform:translateY(-2px);border-color:#9db6cc;box-shadow:0 12px 26px #09284612}
+    .architectural-card-number{color:#806027;font:700 8px/1.5 var(--hm-mono);letter-spacing:.12em}
+    .architectural-family-card h3{margin:21px 0 9px;color:#102d4d;font-size:17px;line-height:1.3;letter-spacing:-.025em}
+    .architectural-family-card>p{margin:0;color:#5d6d7d;font-size:11px;line-height:1.75}
+    .architectural-family-card .architectural-card-note{margin-top:14px;padding-top:12px;border-top:1px solid #e5ebf1;color:#526171;font-size:10px}
+    .architectural-family-card a{margin-top:auto;padding-top:22px;color:#0b568f;font-size:10px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+    .architectural-applications{padding:clamp(38px,5vw,58px) clamp(18px,4vw,58px);background:#f0f4f7}
+    .architectural-application-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:25px;border-top:1px solid #cbd8e4}
+    .architectural-application-list span{padding:16px 12px 16px 0;border-bottom:1px solid #cbd8e4;color:#28445e;font-size:11px;font-weight:650}
+    .architectural-quote{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:30px;align-items:center;padding:clamp(38px,5vw,62px) clamp(18px,4vw,58px);background:#092846;color:#fff}
+    .architectural-quote h2{color:#fff}
+    .architectural-quote>div:first-child>p:last-child{max-width:760px;margin:14px 0 0;color:#dce7ef;font-size:11px;line-height:1.8}
+    .architectural-quote .architectural-kicker{color:#d4b879}
+    .architectural-quote-actions{display:grid;gap:14px;min-width:220px}
+    .architectural-plain-link{color:#fff;font-size:10px;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+    .architectural-reference{display:flex;flex-wrap:wrap;justify-content:space-between;gap:18px;align-items:center;padding:24px clamp(18px,4vw,58px);border-bottom:1px solid #dce6f0}
+    .architectural-reference strong{font-size:11px}
+    .architectural-reference p{max-width:760px;margin:6px 0 0;color:#5d6d7d;font-size:10px;line-height:1.7}
+    .architectural-reference>a{color:#0b568f;font-size:10px;font-weight:800;text-decoration:underline;text-underline-offset:3px}
+    .architectural-disclaimer{margin:0;padding:18px clamp(18px,4vw,58px) 30px;color:#526171;font-size:9px;line-height:1.7}
+    .architectural-tech-docs{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:30px;align-items:start;padding:clamp(38px,5vw,58px) clamp(18px,4vw,58px);border-bottom:1px solid #dce6f0}
+    .architectural-tech-docs h2{max-width:540px;margin:0;color:#102d4d;font-size:clamp(25px,3.2vw,37px);line-height:1.1;letter-spacing:-.045em}
+    .architectural-tech-docs>div:first-child>p:last-child{max-width:580px;margin:13px 0 0;color:#5d6d7d;font-size:11px;line-height:1.8}
+    .architectural-tech-doc-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .architectural-tech-doc-list>a{display:flex;min-width:0;min-height:175px;flex-direction:column;align-items:flex-start;padding:18px;border:1px solid #dce6f0;color:#102d4d;text-decoration:none;transition:border-color .18s ease,transform .18s ease}
+    .architectural-tech-doc-list>a:hover{transform:translateY(-2px);border-color:#9db6cc}
+    .architectural-tech-doc-list span{color:#806027;font:700 8px/1.5 var(--hm-mono);letter-spacing:.12em}
+    .architectural-tech-doc-list strong{margin-top:13px;font-size:13px;line-height:1.4}
+    .architectural-tech-doc-list small{margin-top:8px;color:#526171;font-size:9px;line-height:1.6}
+    .architectural-tech-doc-list b{margin-top:auto;padding-top:16px;color:#0b568f;font-size:9px;text-decoration:underline;text-underline-offset:3px}
+    .architectural-share{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;padding:clamp(32px,4vw,48px) clamp(18px,4vw,58px);background:#f0f4f7}
+    .architectural-share h2{max-width:620px;margin:0;color:#102d4d;font-size:clamp(22px,3vw,34px);line-height:1.15;letter-spacing:-.04em}
+    .architectural-share>div>p:last-child{max-width:640px;margin:10px 0 0;color:#5d6d7d;font-size:11px;line-height:1.75}
+    .architectural-share nav{display:flex;flex-wrap:wrap;gap:8px}
+    .architectural-share nav a{display:inline-flex;min-height:42px;align-items:center;gap:10px;padding:0 14px;border:1px solid #cbd8e4;color:#102d4d;font-size:10px;font-weight:750;text-decoration:none}
+    .architectural-share nav a:hover{border-color:#806027;background:#fff}
+    .architectural-page a:focus-visible{outline:3px solid #c5a15b;outline-offset:4px}
+    @media(max-width:900px){.architectural-family-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.architectural-hero-grid{grid-template-columns:minmax(0,1fr) 190px}}
+    @media(max-width:650px){.architectural-tech-docs{grid-template-columns:1fr}.architectural-tech-doc-list{grid-template-columns:1fr}.architectural-hero-grid,.architectural-intro,.architectural-quote,.architectural-share{grid-template-columns:1fr}.architectural-hero-index{max-width:260px}.architectural-family-grid{grid-template-columns:1fr}.architectural-application-list{grid-template-columns:repeat(2,minmax(0,1fr))}.architectural-quote-actions{min-width:0}.architectural-actions{align-items:stretch;flex-direction:column}.architectural-button{width:100%}}
+  </style>
+</BaseLayout>

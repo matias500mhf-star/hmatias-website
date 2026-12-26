@@ -1,0 +1,21 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import SiteHeader from "../../../../components/SiteHeader.astro";
+import SiteFooter from "../../../../components/SiteFooter.astro";
+import SupplyTechnicalCatalogue from "../../../../components/SupplyTechnicalCatalogue.astro";
+---
+<BaseLayout
+  title="Ferramentas diamantadas e equipamento técnico | Catálogo HMATIAS"
+  description="Catálogo digital pesquisável de ferramentas diamantadas e equipamento técnico HMATIAS. Consulte referências e envie a seleção para cotação no SOURCE AO."
+  lang="pt-AO"
+>
+  <SiteHeader />
+  <div class="supply-catalogue-page-back"><a href="/supply/">← Voltar a Supply</a><span>HMATIAS · CATÁLOGO TÉCNICO</span></div>
+  <SupplyTechnicalCatalogue lang="pt-AO" />
+  <SiteFooter />
+</BaseLayout>
+<style>
+.supply-catalogue-page-back{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px clamp(18px,4vw,58px);color:#5d6d7d;font-size:10px;border-bottom:1px solid #dce6f0}
+.supply-catalogue-page-back a{color:#0b568f;font-weight:750;text-decoration:none}
+.supply-catalogue-page-back span{font-size:8px;font-weight:750;letter-spacing:.13em}
+</style>

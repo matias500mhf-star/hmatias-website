@@ -1,0 +1,80 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SourceAoAssistant from "../../components/SourceAoAssistant.astro";
+import { Image } from "astro:assets";
+import sourceLogo from "../../../../../images/source-ao-logo.svg";
+import { company, resolveSourceAoRuntime } from "../../data/site";
+import SourceAoSearch from "../../components/SourceAoSearch.astro";
+import SourceAoPlatformFeatures from "../../components/SourceAoPlatformFeatures.astro";
+const sourceAoRuntime = resolveSourceAoRuntime(
+  String(import.meta.env.PUBLIC_SOURCE_AO_API_BASE ?? ""),
+  Astro.site?.hostname,
+);
+---
+<BaseLayout title="SOURCE AO — Aquisição, fornecimento e pesquisa de mercado em Angola" description="Pesquise referências técnicas, identifique potenciais fornecedores e prepare pedidos de cotação sujeitos a validação comercial pela HMATIAS." lang="pt-AO">
+  <div class="source-preview-bar"><span>SOURCE AO</span><span>AQUISIÇÃO · PESQUISA DE FORNECEDORES · RFQ</span></div>
+  <header class="source-header">
+    <a href="/source-ao/" aria-label="SOURCE AO — início"><Image src={sourceLogo} alt="SOURCE AO" width={190} height={90} /></a>
+    <nav aria-label="Navegação SOURCE AO"><a class="source-nav-secondary" href="#processo">Processo</a><a class="source-nav-secondary" href="#mercados">Mercados</a><a href="/source-ao/radar/">Radar</a><a href="/source-ao/smart-rfq/">Smart RFQ</a></nav>
+    <a class="source-partner-link" href="/source-ao/parceiros/">Parceiros ↗</a>
+    <a class="source-lang" href="/en/source-ao/">EN</a>
+  </header>
+  <main>
+    <section class="source-hero" aria-labelledby="pages-source-ao-index-section-1-heading">
+      <div class="source-hero-copy">
+        <p class="source-kicker">PLATAFORMA DE APROVISIONAMENTO · ANGOLA</p>
+        <h1 id="pages-source-ao-index-section-1-heading">Da necessidade de compra à <em>aquisição acompanhada.</em></h1>
+        <p class="source-lead">O SOURCE AO é a plataforma de compras e aprovisionamento da HMATIAS. Estruture uma RFQ com até 20 linhas, especifique quantidades e destino, acompanhe a validação de fornecedores, receba a proposta e siga a Ordem de Compra após adjudicação formal.</p>
+        <div class="source-actions"><a class="source-button" href="/source-ao/smart-rfq/">Criar RFQ estruturada <span>↗</span></a><a class="source-secondary" href="/source-ao/track/">Acompanhar RFQ ou PO ↗</a><a class="source-secondary" href="#processo">Ver o fluxo completo ↓</a></div>
+        <p class="source-truth">Uma RFQ não é uma compra e uma referência pública não é stock confirmado. A Ordem de Compra só é emitida após proposta aceite e adjudicação formal; preço, disponibilidade e entrega são confirmados antes da proposta.</p>
+      </div>
+      <aside class="source-brief" aria-label="Informação do pedido">
+        <div class="brief-top"><span>01 / PEDIDO</span><span>AO</span></div>
+        <h2>Um processo de compra rastreável.</h2>
+        <p>O mesmo pedido acompanha a análise comercial até à aquisição.</p>
+        <ul><li>Até 20 linhas por RFQ</li><li>Pesquisa e confirmação de fornecedores</li><li>Proposta e decisão do cliente</li><li>PO e acompanhamento privado</li></ul>
+        <a href="/source-ao/smart-rfq/">Criar Smart RFQ ↗</a>
+      </aside>
+    </section>
+    <SourceAoSearch apiBase={sourceAoRuntime.apiBase} environment={sourceAoRuntime.environment} lang="pt-AO" />
+    <SourceAoPlatformFeatures />
+    <section class="source-process" id="processo" aria-labelledby="pages-source-ao-index-section-2-heading">
+      <div class="source-section-label">03 / CICLO DE COMPRAS</div>
+      <div class="source-process-head"><h2 id="pages-source-ao-index-section-2-heading">Do pedido à entrega.<br/><em>Com decisões rastreáveis.</em></h2><p>O SOURCE AO acompanha o processo comercial por etapas. A PO é criada pela equipa HMATIAS apenas depois da aceitação da proposta e adjudicação.</p></div>
+      <div class="source-steps">
+        <article><span>01</span><h3>RFQ estruturada</h3><p>Até 20 linhas com artigos, especificações, quantidades, local e prazo.</p></article>
+        <article><span>02</span><h3>Pesquisa e verificação de fornecedores</h3><p>Pesquisar opções e confirmar fornecedor, disponibilidade, preço e condições.</p></article>
+        <article><span>03</span><h3>Proposta e adjudicação</h3><p>A HMATIAS apresenta a proposta; o cliente analisa e regista a decisão por link privado.</p></article>
+        <article><span>04</span><h3>PO e entrega</h3><p>Após adjudicação, a equipa emite a Ordem de Compra e acompanha os marcos logísticos.</p></article>
+      </div>
+    </section>
+    <section class="source-markets" id="mercados" aria-labelledby="pages-source-ao-index-section-3-heading">
+      <div><p class="source-kicker">04 / COBERTURA DE MERCADO</p><h2 id="pages-source-ao-index-section-3-heading">Angola como base.<br/><em>Abastecimento sem fronteiras.</em></h2><p>A operação comercial parte de Angola, mas a pesquisa de mercado e o aprovisionamento podem abranger fornecedores e fabricantes de diferentes regiões. A origem é definida pela especificação, capacidade comprovável, conformidade, custo total, logística e adequação ao destino do projeto — não por uma lista limitada de países.</p></div>
+      <div class="market-list">
+        <article><b>AO</b><div><strong>Angola</strong><span>Base operacional · procura local, concursos, compradores, projetos e coordenação comercial.</span></div></article>
+        <article><b>AF</b><div><strong>África Austral e Central</strong><span>Namíbia, África do Sul e mercados vizinhos, conforme disponibilidade, especificação e viabilidade logística.</span></div></article>
+        <article><b>GL</b><div><strong>Rede internacional</strong><span>Pesquisa de fabricantes e fornecedores em África, Europa, Médio Oriente, Ásia e Américas, sob consulta e validação.</span></div></article>
+      </div>
+    </section>
+    <section class="source-rfq" aria-labelledby="pages-source-ao-index-section-4-heading">
+      <div><p class="source-kicker">05 / SMART RFQ</p><h2 id="pages-source-ao-index-section-4-heading">Envie um pedido que possa ser tratado.</h2><p>Registe os requisitos num formato estruturado. Reveja os dados antes de os encaminhar à equipa comercial HMATIAS.</p></div>
+      <div class="source-actions"><a class="source-button" href="/source-ao/smart-rfq/">Iniciar pedido ↗</a><a class="source-secondary source-dark-link" href="/source-ao/radar/">Consultar Radar de Oportunidades</a><a class="source-secondary source-dark-link" href="/source-ao/parceiros/">Candidatura de parceiros</a><a class="source-secondary source-dark-link" href="/source-ao/track/">Acompanhar pedido existente</a></div>
+    </section>
+  </main>
+  <footer class="source-footer"><a href="/source-ao/">SOURCE AO</a><span>Plataforma de aquisição, fornecimento, pesquisa de mercado e pedidos de cotação, operada pela HMATIAS.</span><a href="/source-ao/privacy.html">Privacidade</a><a href="/source-ao/terms.html">Termos</a><a href={company.whatsappUri}>Contacto comercial ↗</a></footer>
+  <SourceAoAssistant />
+</BaseLayout>
+<style>
+:root{--sa-ink:#10283b;--sa-navy:#071f34;--sa-blue:#1265a5;--sa-pale:#eaf2f8;--sa-muted:#5d6d7d;--sa-line:#d7e0e8;--sa-white:#fff}
+.source-preview-bar{display:flex;justify-content:space-between;padding:10px clamp(20px,5vw,76px);background:#061827;color:#b8cddd;font-size:9px;letter-spacing:.15em;font-weight:700}
+.source-header{height:82px;padding:0 clamp(20px,5vw,76px);display:flex;align-items:center;justify-content:space-between;background:#fff;border-bottom:1px solid var(--sa-line)}
+.source-header img{width:142px;height:auto}.source-header nav{display:flex;gap:34px}.source-header nav a,.source-lang,.source-partner-link{font-size:11px;color:var(--sa-ink);text-decoration:none;font-weight:650}.source-lang,.source-partner-link{border:1px solid var(--sa-line);padding:9px 12px}
+.source-hero{padding:clamp(60px,8vw,110px) clamp(20px,8vw,120px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.7fr);gap:clamp(40px,8vw,110px);align-items:center;background:var(--sa-navy);color:#fff}
+.source-hero-copy{max-width:740px}.source-kicker,.source-section-label{font-size:9px;font-weight:750;letter-spacing:.16em;color:#8db9d9}.source-hero h1{font-size:clamp(46px,6.4vw,84px);line-height:1.02;letter-spacing:-.065em;font-weight:540;margin:25px 0}.source-hero h1 em,.source-process-head h2 em,.source-markets h2 em{font-family:Georgia,serif;font-weight:400;color:#a9cce4}.source-lead{max-width:650px;color:#d8e5ef;font-size:15px;line-height:1.9}.source-actions{display:flex;gap:25px;align-items:center;flex-wrap:wrap;margin-top:32px}.source-button{display:inline-flex;align-items:center;justify-content:space-between;gap:25px;padding:16px 20px;background:#eaf3fa;color:#0a2c48;text-decoration:none;font-size:12px;font-weight:750}.source-secondary{color:#d8e5ef;font-size:11px;text-decoration:none}.source-truth{max-width:650px;margin-top:28px;color:#9eb4c5;font-size:10px;line-height:1.8}
+.source-brief{padding:30px;background:#fff;color:var(--sa-ink);box-shadow:14px 14px 0 #164e78}.brief-top{display:flex;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid var(--sa-line);font-size:9px;font-weight:750;letter-spacing:.14em;color:var(--sa-blue)}.source-brief h2{font-size:24px;letter-spacing:-.04em;margin:25px 0 8px}.source-brief p,.source-brief li{font-size:11px;line-height:1.8;color:var(--sa-muted)}.source-brief ul{padding-left:18px;margin:20px 0}.source-brief>a{display:inline-block;padding-top:15px;border-top:1px solid var(--sa-line);width:100%;color:var(--sa-blue);font-size:11px;font-weight:750;text-decoration:none}
+.source-process{padding:80px clamp(20px,8vw,120px)}.source-section-label{color:var(--sa-blue)}.source-process-head{display:grid;grid-template-columns:1fr .7fr;gap:50px;align-items:end;margin-top:24px}.source-process-head h2,.source-markets h2,.source-rfq h2{font-size:clamp(35px,4.6vw,58px);line-height:1.08;letter-spacing:-.06em;font-weight:540;margin:0}.source-process-head h2 em,.source-markets h2 em{color:var(--sa-blue)}.source-process-head p,.source-markets>div:first-child>p:last-child,.source-rfq p{font-size:12px;line-height:1.9;color:var(--sa-muted);max-width:500px}.source-steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:48px;border-top:1px solid var(--sa-line)}.source-steps article{padding:24px 20px 10px 0;border-bottom:1px solid var(--sa-line)}.source-steps article+article{padding-left:20px;border-left:1px solid var(--sa-line)}.source-steps span{font-family:Georgia,serif;color:var(--sa-blue);font-size:19px}.source-steps h3{font-size:16px;margin:30px 0 8px}.source-steps p{font-size:11px;line-height:1.8;color:var(--sa-muted)}
+.source-markets{padding:80px clamp(20px,8vw,120px);display:grid;grid-template-columns:1fr .9fr;gap:clamp(40px,8vw,110px);background:var(--sa-pale)}.source-markets h2{margin:22px 0}.source-markets .source-kicker{color:var(--sa-blue)}.market-list{border-top:1px solid #cbd8e3}.market-list article{display:flex;gap:20px;padding:20px 0;border-bottom:1px solid #cbd8e3}.market-list b{display:grid;place-items:center;width:38px;height:38px;border:1px solid #9bb4c9;color:var(--sa-blue);font-size:11px}.market-list article div{display:grid;gap:5px}.market-list strong{font-size:13px}.market-list span{font-size:11px;line-height:1.7;color:var(--sa-muted)}
+.source-rfq{padding:70px clamp(20px,8vw,120px);display:flex;justify-content:space-between;gap:40px;align-items:center}.source-rfq .source-kicker{color:var(--sa-blue)}.source-rfq h2{margin:18px 0}.source-rfq p{max-width:600px}.source-dark-link{color:var(--sa-blue);font-weight:700}.source-rfq .source-actions{margin-top:0}.source-footer{padding:25px clamp(20px,5vw,76px);background:#061827;color:#c4d3df;display:flex;gap:25px;align-items:center;justify-content:space-between;flex-wrap:wrap;font-size:10px}.source-footer a{color:#fff;text-decoration:none;font-weight:650}
+@media(max-width:800px){.source-hero,.source-process-head,.source-markets{grid-template-columns:1fr}.source-brief{max-width:520px}.source-steps{grid-template-columns:repeat(2,1fr)}.source-steps article:nth-child(3){padding-left:0;border-left:0}.source-rfq{align-items:flex-start;flex-direction:column}.source-header nav{gap:13px}.source-header nav a{font-size:10px}}
+@media(max-width:520px){.source-header{height:70px}.source-header img{width:112px}.source-header nav{gap:10px}.source-header nav a{font-size:9px}.source-header nav a.source-nav-secondary{display:none}.source-hero h1{font-size:clamp(42px,12vw,58px)}.source-steps{grid-template-columns:1fr}.source-steps article,.source-steps article+article{padding:20px 0;border-left:0}.source-steps h3{margin:15px 0 8px}.source-footer{gap:13px}}
+</style>

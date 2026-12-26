@@ -1,10 +1,16 @@
-/* HMATIAS AI API compatibility bridge.
-   The custom api subdomain is currently challenged by Cloudflare. Route assistant
-   requests to the deployed workers.dev endpoint; the Worker validates site origins. */
+/* SOURCE AO public AI API bridge.
+   Loaded by the SOURCE AO assistant component only. Route the legacy API URL
+   to the dedicated Worker; the Worker validates the exact permitted site origins. */
 (() => {
   'use strict';
   const legacy = 'https://api.comercialhmatiasps.com/api/ai';
-  const worker = 'https://hmatias-ai-assistant.matias500-mhf.workers.dev/api/ai';
+  const productionWorker = 'https://hmatias-ai-assistant.matias500-mhf.workers.dev/api/ai';
+  const stagingWorker = 'https://hmatias-ai-assistant-staging.matias500-mhf.workers.dev/api/ai';
+  const stagingOrigins = new Set([
+    'https://pr-316.hmatias-pr316-preview.pages.dev',
+    'https://hmatias-astro-preview-git-qa-base-hmatias-astro-ebe7d7-hmatias.vercel.app'
+  ]);
+  const worker = stagingOrigins.has(window.location.origin) ? stagingWorker : productionWorker;
   if (window.__HMATIAS_AI_API_BRIDGE__) return;
   const originalFetch = window.fetch.bind(window);
   window.__HMATIAS_AI_API_BRIDGE__ = true;

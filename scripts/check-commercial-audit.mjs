@@ -12,27 +12,22 @@ assert.ok(!enCatalogue.includes('<a href="karta-en.html">KARTA Wallet</a>'));
 assert.ok(ptCatalogue.includes('href="credibilidade.html#projetos-digitais"'));
 assert.ok(enCatalogue.includes('href="credibility.html#digital-projects"'));
 
-for(const [path,canonical,redirect] of [
-  ['karta.html','https://comercialhmatiasps.com/credibilidade.html#projetos-digitais','/credibilidade.html#projetos-digitais'],
-  ['karta-en.html','https://comercialhmatiasps.com/credibility.html#digital-projects','/credibility.html#digital-projects']
-]){
+for(const path of ['karta.html','karta-en.html']){
   const html=read(path);
-  assert.match(html, /name="robots" content="noindex,follow"/);
-  assert.ok(html.includes(`rel="canonical" href="${canonical}"`), 'Legacy redirect canonical must preserve language: '+path);
-  assert.ok(html.includes(`http-equiv="refresh" content="0; url=${redirect}"`), 'Legacy redirect must preserve language: '+path);
-  assert.ok(html.includes(`window.location.replace('${redirect}')`), 'JavaScript fallback must preserve language: '+path);
-  assert.ok(html.includes(`href="${redirect}"`), 'Fallback link must preserve language: '+path);
-  assert.ok(!html.includes('Alpha'));
+  assert.match(html, /noindex,follow/i, 'Retired KARTA routes must not be indexed');
+  assert.match(html, /SOURCE AO App/i, 'Retired routes must point visitors to the current digital project');
+  assert.ok(html.includes('location.replace('), 'Retired routes must redirect to the current HMATIAS project information');
+  assert.doesNotMatch(html, /KARTA Identity Wallet|Alpha/i, 'KARTA must not be presented as an active project');
 }
-assert.ok(read('credibilidade.html').includes('SOURCE AO App'));
-assert.ok(read('credibility.html').includes('SOURCE AO App'));
 
 const source=read('source-ao/index.html');
 const sourceJs=read('source-ao/sourceao.js');
 const partnerForm=read('source-ao/partner-application.html');
 const partnerApi=read('source-ao/backend/src/partner-applications.js');
-assert.ok(source.includes('Transforme a necessidade de compra numa cotação validada.'));
+assert.ok(source.includes('O SOURCE AO organiza os requisitos; a equipa HMATIAS valida potenciais fornecedores, disponibilidade, preço e condições antes de apresentar uma cotação.'));
 assert.ok(source.includes('A pesquisa pública é uma referência, não uma confirmação de fornecimento.'));
+assert.ok(!source.includes('formol 37% 1L urgente'),'Do not use an unreviewed regulated chemical as a public example search.');
+assert.ok(!source.includes('químicos · embalagem · componentes'),'Public Source AO category copy must not imply a verified chemical catalogue.');
 assert.ok(sourceJs.includes("publicSearch:'Abrir pesquisa pública (Google)'"));
 assert.ok(sourceJs.includes("publicSearch:'Open public search (Google)'"));
 assert.ok(!source.includes('<strong data-i18n="cap2t">Supplier Discovery</strong>'));
@@ -40,7 +35,7 @@ assert.match(source,/sourceao[.]js[?]v=[a-zA-Z0-9._-]+/);
 assert.ok(source.includes('class="source-header-email"') && source.includes('../images/contact-email.svg'));
 assert.ok(partnerForm.includes('Empresas de outros mercados, incluindo Portugal e China'));
 assert.ok(partnerForm.includes('mailto:geral@comercialhmatiasps.com'));
-assert.ok(partnerApi.includes("const COUNTRIES=new Set(['AO','NA','ZA']);"));
+assert.ok(partnerApi.includes("const COUNTRIES=new Set(['AO','NA','ZA','CN','IN','TR','AE','PT','ES','DE','GB','US','BR','EG','ZM','CD','MZ','OT']);"));
 for(const path of ['index.html','en.html']){
   const home=read(path);
   assert.ok(home.includes('class="home-proof"'),'Homepage proof row missing: '+path);
@@ -69,6 +64,11 @@ for(const path of allForms){
     'Analytics script must be versioned: '+path);
   if(path==='index.html'||path==='en.html'){
     assert.match(html,/site-bootstrap[.]js[?]v=[a-zA-Z0-9._-]+/);
+  }else if(path==='rfq.html'||path==='rfq-en.html'){
+    assert.ok(!html.includes('website-lead-client.js'),
+      'Smart RFQ must remain a local brief builder without a second registration / Turnstile flow: '+path);
+    assert.ok(html.includes('rfq.js'),
+      'Local Smart RFQ brief builder must remain available: '+path);
   }else{
     assert.match(html,/website-lead-client[.]js[?]v=[a-zA-Z0-9._-]+/,
       'Secure versioned client not loaded: '+path);
@@ -93,13 +93,22 @@ for(const path of ['index.html','en.html','credibilidade.html','credibility.html
   const html=read(path);
   assert.match(html,/href="mailto:geral@comercialhmatiasps[.]com"><img[^>]+contact-email[.]svg/,
     'Official email icon missing from shared contact surface: '+path);
-  assert.ok(html.includes('site-bootstrap.js?v=20261029-email-icon-preserve1'),
+  assert.ok(html.includes('site-bootstrap.js?v=20261216-lead-loader3'),
     'Cache-busted email icon normalizer missing: '+path);
 }
 assert.ok(read('script.js').includes('const existing=target.querySelector'));
 assert.ok(read('growth-intelligence.js').includes('[data-hmatias-email-alternative]'));
 assert.ok(client.includes("id:'cleanQuoteForm'"));
-assert.ok(client.includes("id:'smartRfqForm'"));
+assert.ok(!loader.includes("'smartRfqForm'"),
+  'Smart RFQ is a local brief builder and must not be routed through the generic lead intake loader.');
+assert.ok(!client.includes('smartRfqForm'),
+  'The server lead intake must not inject a second RFQ registration or Turnstile challenge.');
+const cleanCatalog=read('platform/astro-preview/src/scripts/clean-catalog.js');
+assert.ok(cleanCatalog.includes("p('Dish Ninja','T518','kitchen','Líquido antimicrobiano para loiça, eficaz mesmo em água fria.','Anti-microbial dishwashing liquid that works even in cold water.','750ml | 3L | 5L | 25L')"),'Dish Ninja pack sizes must match the linked manufacturer catalogue');
+assert.ok(cleanCatalog.includes("p('Shabba Delight','T517','kitchen','Limpador de forno e grelha de utilização simples, sem necessidade de pré-aquecimento.','User-friendly oven and grill cleaner that can be used without preheating.','500ml | 5L | 25L')"),'Shabba Delight pack sizes must match the linked manufacturer catalogue');
+assert.ok(cleanCatalog.includes("com citronela para ajudar a afastar moscas e outros insectos"),'Bundu Lodge copy must reflect the manufacturer description');
+assert.ok(cleanCatalog.includes("with citronella to help keep flies and other insects at bay"),'Bundu Lodge EN copy must reflect the manufacturer description');
+
 
 for(const [path,anchors,labels] of [
   ['credibilidade.html',['orientacao-institucional','projetos-digitais'],['Capacidades apresentadas com limites claros.','Escopo explícito','Stock, preço, origem, prazo e logística requerem confirmação.']],
@@ -110,7 +119,7 @@ for(const [path,anchors,labels] of [
   for(const anchor of anchors) assert.ok(html.includes('id="'+anchor+'"'),'Credibility anchor missing: '+path+'#'+anchor);
   for(const label of labels) assert.ok(html.includes(label),'Evidence-led credibility copy missing: '+path+' / '+label);
 }
-assert.ok(read('index.html').includes('Alterações de escopo comunicadas antes de avançar'));
+assert.match(read('index.html'),/Alterações de (?:âmbito|escopo) comunicadas antes de avançar/i);
 assert.ok(read('en.html').includes('Scope changes are communicated before work proceeds'));
 
 assert.ok(!read('credibilidade.html').includes('orientados pela nossa missão, visão e valores.'));

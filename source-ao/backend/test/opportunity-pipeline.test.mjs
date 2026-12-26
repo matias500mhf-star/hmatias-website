@@ -14,6 +14,12 @@ import {
   normalizeUngmNoticePage,
   normalizeWorldBankNotice,
   normalizeOcdsRelease,
+  parseSncpAngolaDate,
+  buildSncpAngolaRequestBody,
+  buildSncpScanPagePlan,
+  normalizeSncpAngolaNotice,
+  scanOpportunitySources,
+  listOpportunityCandidates,
   buildSourceFetchUrl
 } from '../src/opportunity-pipeline.js';
 
@@ -169,4 +175,163 @@ test('UNGM link discovery accepts only notice detail URLs',()=>{
   const links=extractUngmNoticeLinks(html,'https://www.ungm.org/');
   assert.equal(links.length,1);
   assert.match(links[0].url,/312134/);
+});
+
+
+const sncpSource={
+  id:'sncp-public-procurement',
+  name:'SNCP — Portal de Compras Públicas de Angola',
+  source_url:'https://compraspublicas.minfin.gov.ao/ComprasPublicas/servicos/anunciopublico/listar',
+  source_kind:'json_feed',country_code:'AO',currency_code:'AOA',adapter:'sncp_angola',
+  scan_interval_minutes:15,last_checked_at:null
+};
+
+test('SNCP Angola parses its local date/time as Africa/Luanda and keeps a date-only deadline open to end of day',()=>{
+  assert.equal(parseSncpAngolaDate('22/12/2026 14:00:00'),'2026-12-22T13:00:00.000Z');
+  assert.equal(parseSncpAngolaDate('23/12/2026',{endOfDay:true}),'2026-12-23T22:59:59.000Z');
+});
+
+test('SNCP Angola request follows the public read-only listing contract, prioritizes recent publications and is bounded',()=>{
+  const body=buildSncpAngolaRequestBody({page:2,pageSize:500,nowMs:Date.UTC(2026,11,22,18),lookbackDays:90});
+  assert.equal(body.paginaAtual,2);
+  assert.equal(body.itensPorPagina,100);
+  assert.equal(body.nuReferencia,null);
+  assert.equal(body.situacao,null);
+  assert.equal(body.dtPublicacaoInicio,'23/09/2026');
+  assert.equal(body.dtPublicacaoFim,'22/12/2026');
+  assert.equal(body.ivOrder,'5 desc');
+});
+
+
+test('SNCP scan plan refreshes the newest page and rotates through older pages without repeats',()=>{
+  assert.deepEqual(buildSncpScanPagePlan({nextPage:2,totalPages:100}),{pages:[1,2,3],nextPage:4});
+  assert.deepEqual(buildSncpScanPagePlan({nextPage:99,totalPages:100}),{pages:[1,99,100],nextPage:2});
+  assert.deepEqual(buildSncpScanPagePlan({nextPage:2,totalPages:3}),{pages:[1,2,3],nextPage:2});
+  assert.deepEqual(buildSncpScanPagePlan({nextPage:9,totalPages:1}),{pages:[1],nextPage:2});
+});
+
+test('official SNCP notice maps to a candidate with an original public document link and no contact details',()=>{
+  const row={
+    numeroPcp:'202628513',codigo:'27065',cdAnuncioSncp:28513,flOrigem:'M',
+    epc:'AGÊNCIA PÚBLICA DE TESTE',tipoProcedimento:'Contratação Simplificada',
+    tipoContrato:'Aquisição de Consumíveis',descricao:'Aquisição de materiais e consumíveis para manutenção de instalações',
+    referenciaDoc:'Procedimento de aquisição pública',publicacao:'22/12/2026',
+    dtContadorFim:'21/02/2027 23:59:59',situacaoPcp:'Publicado',
+    provinciaExecucao:'LUANDA',dsCriterioAdjudicacao:'Preço mais baixo',
+    email:'private-contact@example.invalid',telefone:'+244 900 000 000'
+  };
+  const candidate=normalizeSncpAngolaNotice(row,sncpSource,Date.parse('2026-12-22T12:00:00Z'));
+  assert.ok(candidate);
+  assert.equal(candidate.country_code,'AO');
+  assert.equal(candidate.currency_code,'AOA');
+  assert.equal(candidate.reference,'202628513');
+  assert.equal(candidate.issuer,'AGÊNCIA PÚBLICA DE TESTE');
+  assert.match(candidate.deadline,/2027-02-21T22:59:59\.000Z/);
+  assert.match(candidate.source_url,/AnuncioPdfServlet\?cdAnuncioSncp=28513/);
+  assert.match(candidate.scope_summary,/Contratação Simplificada/);
+  assert.match(candidate.scope_summary,/LUANDA/);
+  assert.doesNotMatch(candidate.scope_summary,/private-contact|900 000 000/);
+  assert.doesNotMatch(candidate.evidence_excerpt,/private-contact|900 000 000/);
+});
+
+test('official SNCP electronic-procedure notices link to the matching public procedure mirror',()=>{
+  const candidate=normalizeSncpAngolaNotice({
+    numeroPcp:'PDE/TESTE/2026',codigo:'1369',flOrigem:'E',epc:'Administração Municipal de Teste',
+    descricao:'Aquisição de equipamento técnico',tipoProcedimento:'Dinâmico Electrónico',
+    tipoContrato:'Aquisição de Bens Móveis',publicacao:'22/12/2026',
+    dtContadorFim:'23/12/2026 14:00:00',situacaoPcp:'Publicado',provinciaExecucao:'CABINDA'
+  },sncpSource,Date.parse('2026-12-22T12:00:00Z'));
+  assert.ok(candidate);
+  assert.match(candidate.source_url,/EspelhoProcedimentoEletronicoServlet\?inCdConcursoPublico=1369/);
+  assert.equal(candidate.deadline,'2026-12-23T13:00:00.000Z');
+});
+
+test('SNCP expired or cancelled notices are not admitted to the live opportunity queue',()=>{
+  const expired={numeroPcp:'OLD/2026',codigo:'1',flOrigem:'E',descricao:'Aquisição de material',publicacao:'01/11/2026',dtContadorFim:'02/11/2026 12:00:00',situacaoPcp:'Publicado'};
+  const cancelled={...expired,numeroPcp:'CANCEL/2026',dtContadorFim:'23/12/2026 12:00:00',situacaoPcp:'Cancelado'};
+  const clock=Date.parse('2026-12-22T12:00:00Z');
+  assert.equal(normalizeSncpAngolaNotice(expired,sncpSource,clock),null);
+  assert.equal(normalizeSncpAngolaNotice(cancelled,sncpSource,clock),null);
+});
+
+test('SNCP scanner refreshes page one, rotates through older notices and persists candidates plus cursor',async t=>{
+  const previousFetch=globalThis.fetch;
+  t.after(()=>{globalThis.fetch=previousFetch});
+  const requestPages=[];
+  let requestUrl=null,requestMethod=null;
+  globalThis.fetch=async(url,init)=>{
+    requestUrl=String(url);requestMethod=init?.method;
+    const requestBody=JSON.parse(init?.body||'{}');
+    requestPages.push(requestBody.paginaAtual);
+    const page=requestBody.paginaAtual;
+    return new Response(JSON.stringify({
+      codigoRetorno:200,
+      objetoRetorno:{data:{totalRegistros:151,lista:[{
+        numeroPcp:'2027/TESTE/'+String(page).padStart(3,'0'),codigo:String(27065+page),
+        cdAnuncioSncp:28500+page,flOrigem:'M',
+        epc:'Entidade Pública de Teste',tipoProcedimento:'Contratação Simplificada',
+        tipoContrato:'Aquisição de Consumíveis',descricao:'Aquisição de materiais técnicos para manutenção',
+        publicacao:'22/12/2026',dtContadorFim:'21/02/2027 23:59:59',
+        situacaoPcp:'Publicado',provinciaExecucao:'LUANDA'
+      }]}}
+    }),{status:200,headers:{'content-type':'application/json'}});
+  };
+  const statements=[];
+  const env={SOURCE_AO_DB:{
+    prepare(sql){
+      const call={sql,values:[]};
+      return {
+        bind(...values){call.values=values;return this;},
+        async all(){return sql.includes('SELECT * FROM opportunity_sources')?{results:[sncpSource]}:{results:[]};},
+        async first(){return null;},
+        async run(){statements.push(call);return {success:true};}
+      };
+    }
+  }};
+  const result=await scanOpportunitySources(env,{limitSources:1});
+  assert.equal(requestUrl,sncpSource.source_url);
+  assert.equal(requestMethod,'POST');
+  assert.deepEqual(requestPages,[1,2,3]);
+  assert.equal(result.sources_processed,1);
+  assert.equal(result.results[0].status,'completed');
+  assert.equal(result.results[0].pages_scanned,3);
+  assert.equal(result.results[0].next_page,4);
+  assert.equal(result.results[0].total_records,151);
+  assert.equal(result.results[0].candidates_seen,3);
+  assert.equal(statements.filter(x=>x.sql.includes('INSERT INTO opportunity_candidates')).length,3);
+  assert.ok(statements.some(x=>x.sql.includes('UPDATE opportunity_sources SET last_checked_at')));
+  const cursorWrite=statements.find(x=>x.sql.includes('UPDATE opportunity_sources SET scan_cursor_json=? WHERE id=?'));
+  assert.ok(cursorWrite,'SNCP page cursor must be persisted in D1');
+  const cursor=JSON.parse(cursorWrite.values[0]);
+  assert.equal(cursor.next_page,4);
+  assert.equal(cursor.total_pages,4);
+  assert.equal(cursor.lookback_days,90);
+  assert.equal(cursorWrite.values[1],sncpSource.id);
+});
+
+
+test('admin candidate listing supports a source filter for staging persistence verification',async()=>{
+  let sql='',values=[];
+  const env={
+    ADMIN_API_TOKEN:'test-admin-token',
+    SOURCE_AO_DB:{
+      prepare(statement){
+        sql=statement;
+        return {
+          bind(...params){values=params;return this;},
+          async all(){return {results:[]};}
+        };
+      }
+    }
+  };
+  const request=new Request('https://source-ao.example.test/api/admin/opportunity-pipeline/candidates?status=all&source_id=sncp-public-procurement&limit=25',{
+    headers:{authorization:'Bearer test-admin-token'}
+  });
+  const response=await listOpportunityCandidates(request,env);
+  const payload=await response.json();
+  assert.equal(response.status,200);
+  assert.equal(payload.ok,true);
+  assert.match(sql,/WHERE c\.source_id=\?/);
+  assert.match(sql,/ORDER BY c\.fit_score DESC,c\.discovered_at DESC LIMIT \?/);
+  assert.deepEqual(values,['sncp-public-procurement',25]);
 });
