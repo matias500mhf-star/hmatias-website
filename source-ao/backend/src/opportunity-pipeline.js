@@ -497,44 +497,66 @@ async function fetchSncpAngolaPage(source,page=1){
   if(endpoint.hostname.toLowerCase()!==SNCP_HOST||endpoint.pathname!==SNCP_API_PATH||!isSafeDiscoveryUrl(endpoint.toString())){
     throw new Error('sncp_source_url_not_approved');
   }
-  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
-  let response;
-  try{
-    response=await fetch(endpoint.toString(),{
-      method:'POST',
-      redirect:'manual',
-      signal:controller.signal,
-      headers:{
-        accept:'application/json, text/plain, */*',
-        'content-type':'application/json;charset=UTF-8',
-        'accept-language':'pt-AO,pt;q=0.9,en;q=0.8',
-        origin:'https://compraspublicas.minfin.gov.ao',
-        referer:'https://compraspublicas.minfin.gov.ao/ComprasPublicas/'
-      },
-      body:JSON.stringify(buildSncpAngolaRequestBody({page,pageSize:SNCP_PAGE_SIZE}))
-    });
-  }finally{clearTimeout(timer)}
-  if([301,302,303,307,308].includes(response.status))throw new Error('sncp_redirect_rejected');
-  if(!response.ok)throw new Error(`sncp_http_${response.status}`);
-  const body=await readLimited(response,1200000);
-  const normalizedBody=(body.charCodeAt(0)===0xFEFF?body.slice(1):body).trim();
-  let payload;
-  try{payload=JSON.parse(normalizedBody)}catch{
-    const contentType=(response.headers.get('content-type')||'unknown').slice(0,100);
-    const contentEncoding=(response.headers.get('content-encoding')||'identity').slice(0,40);
-    const prefix=normalizedBody.startsWith('<')?'html':
-      normalizedBody.startsWith('{')?'object-like':
-      normalizedBody.startsWith('[')?'array-like':
-      normalizedBody.length===0?'empty':'other';
-    const byteLength=new TextEncoder().encode(body).byteLength;
-    throw new Error(`sncp_json_invalid(content_type=${contentType};encoding=${contentEncoding};bytes=${byteLength};prefix=${prefix})`);
+  const retryDelays=[450,1100];
+  for(let attempt=0;attempt<=retryDelays.length;attempt++){
+    const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
+    let response;
+    try{
+      try{
+        response=await fetch(endpoint.toString(),{
+          method:'POST',
+          redirect:'manual',
+          signal:controller.signal,
+          headers:{
+            accept:'application/json, text/plain, */*',
+            'content-type':'application/json;charset=UTF-8',
+            'accept-language':'pt-AO,pt;q=0.9,en;q=0.8',
+            origin:'https://compraspublicas.minfin.gov.ao',
+            referer:'https://compraspublicas.minfin.gov.ao/ComprasPublicas/'
+          },
+          body:JSON.stringify(buildSncpAngolaRequestBody({page,pageSize:SNCP_PAGE_SIZE}))
+        });
+      }catch(error){
+        const transient=error?.name==='AbortError'||error instanceof TypeError;
+        if(transient&&attempt<retryDelays.length){
+          await new Promise(resolve=>setTimeout(resolve,retryDelays[attempt]));
+          continue;
+        }
+        throw error;
+      }
+    }finally{clearTimeout(timer)}
+
+    if([301,302,303,307,308].includes(response.status))throw new Error('sncp_redirect_rejected');
+    if([408,425,429,500,502,503,504].includes(response.status)&&attempt<retryDelays.length){
+      await new Promise(resolve=>setTimeout(resolve,retryDelays[attempt]));
+      continue;
+    }
+    if(!response.ok)throw new Error(`sncp_http_${response.status}`);
+    const body=await readLimited(response,1200000);
+    const normalizedBody=(body.charCodeAt(0)===0xFEFF?body.slice(1):body).trim();
+    if(!normalizedBody&&attempt<retryDelays.length){
+      await new Promise(resolve=>setTimeout(resolve,retryDelays[attempt]));
+      continue;
+    }
+    let payload;
+    try{payload=JSON.parse(normalizedBody)}catch{
+      const contentType=(response.headers.get('content-type')||'unknown').slice(0,100);
+      const contentEncoding=(response.headers.get('content-encoding')||'identity').slice(0,40);
+      const prefix=normalizedBody.startsWith('<')?'html':
+        normalizedBody.startsWith('{')?'object-like':
+        normalizedBody.startsWith('[')?'array-like':
+        normalizedBody.length===0?'empty':'other';
+      const byteLength=new TextEncoder().encode(body).byteLength;
+      throw new Error(`sncp_json_invalid(content_type=${contentType};encoding=${contentEncoding};bytes=${byteLength};prefix=${prefix};attempts=${attempt+1})`);
+    }
+    const rows=payload?.objetoRetorno?.data?.lista;
+    if(Number(payload?.codigoRetorno)!==200||!Array.isArray(rows))throw new Error('sncp_response_shape_invalid');
+    return {
+      rows,
+      totalRecords:Math.max(0,Number(payload?.objetoRetorno?.data?.totalRegistros)||0)
+    };
   }
-  const rows=payload?.objetoRetorno?.data?.lista;
-  if(Number(payload?.codigoRetorno)!==200||!Array.isArray(rows))throw new Error('sncp_response_shape_invalid');
-  return {
-    rows,
-    totalRecords:Math.max(0,Number(payload?.objetoRetorno?.data?.totalRegistros)||0)
-  };
+  throw new Error('sncp_retry_exhausted');
 }
 
 async function upsert(env,source,c){
