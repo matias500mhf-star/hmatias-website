@@ -57,7 +57,7 @@ console.log('SNCP 3/5 — run one live read-only scan against the official porta
 const scanStarted=Date.now();
 const scan=await request('/api/admin/opportunity-pipeline/scan',{
   method:'POST',
-  body:{limit_sources:1}
+  body:{limit_sources:1,source_id:sourceId}
 });
 assert.equal(scan.ok,true);
 assert.equal(Number(scan.sources_processed),1,'Exactly one due source should be scanned in this pilot');
