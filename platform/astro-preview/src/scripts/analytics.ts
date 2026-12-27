@@ -1,5 +1,5 @@
 /* HMATIAS Astro analytics — consent-gated, production-only, GTM as the sole tag loader. */
-type ConsentState = { statistics?: boolean };
+type ConsentState = { statistics?: boolean; marketing?: boolean };
 type AnalyticsWindow = Window & {
   Cookiebot?: { consent?: ConsentState };
   dataLayer?: unknown[];

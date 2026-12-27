@@ -7,14 +7,12 @@ type MetaPixelFunction = ((...args: unknown[]) => void) & {
   version?: string;
 };
 type MetaPixelWindow = Window & {
-  Cookiebot?: { consent?: { marketing?: boolean } };
   fbq?: MetaPixelFunction;
   __hmatiasMetaPixelId?: string;
 };
 
 declare global {
   interface Window {
-    Cookiebot?: { consent?: { marketing?: boolean } };
     fbq?: MetaPixelFunction;
     __hmatiasMetaPixelId?: string;
   }

@@ -145,7 +145,7 @@ test("Meta Pixel is production-only and loaded only after Cookiebot marketing co
   assert.match(metaPixel, /fbq\\("consent", "revoke"\\)/);
   assert.match(metaPixel, /fbq\\("consent", "grant"\\)/);
   assert.match(metaPixel, /fbq\\("set", "autoConfig", false, pixelId\\)/);
-  assert.match(metaPixel, /connect\\.facebook\\.net\\/en_US\\/fbevents\\.js/);
+  assert.ok(metaPixel.includes("https://connect.facebook.net/en_US/fbevents.js"));
   assert.match(metaPixel, /fbq\\("track", eventName, params\\)/);
   assert.match(metaPixel, /"PageView" \\| "ViewContent" \\| "Contact" \\| "Lead"/);
   assert.match(metaPixel, /hmatias:lead-confirmed/);
@@ -156,7 +156,7 @@ test("Astro layout loads Cookiebot for either consent-gated integration and keep
   assert.match(layout, /PUBLIC_META_PIXEL_ENABLED === "true" && indexingEnabled/);
   assert.match(layout, /const consentManagerEnabled = analyticsEnabled \\|\\| metaPixelEnabled/);
   assert.match(layout, /consentManagerEnabled && <script is:inline id="Cookiebot"/);
-  assert.match(layout, /metaPixelEnabled && <script data-cookieconsent="ignore">import "\\.\\.\\/scripts\\/meta-pixel"/);
+  assert.ok(layout.includes('metaPixelEnabled && <script data-cookieconsent="ignore">import "../scripts/meta-pixel";</script>'));
 });
 
 test("privacy and cookie policies disclose Meta Pixel marketing consent in Portuguese and English", async () => {
