@@ -135,27 +135,30 @@ test("Architectural Solutions quotations and manufacturer catalogue clicks carry
 });
 
 
+
 test("Meta Pixel is production-only and loaded only after Cookiebot marketing consent", async () => {
   const metaPixel = await readFile(new URL("../src/scripts/meta-pixel.ts", import.meta.url), "utf8");
-  assert.match(metaPixel, /PUBLIC_META_PIXEL_ENABLED === "true"/);
-  assert.match(metaPixel, /1492867486297672/);
-  assert.match(metaPixel, /comercialhmatiasps\\.com/);
+  for (const expected of [
+    'PUBLIC_META_PIXEL_ENABLED === "true"',
+    "1492867486297672",
+    "comercialhmatiasps.com",
+    "Cookiebot?.consent?.marketing",
+    'fbq("consent", "revoke")',
+    'fbq("consent", "grant")',
+    'fbq("set", "autoConfig", false, pixelId)',
+    "https://connect.facebook.net/en_US/fbevents.js",
+    'fbq("track", eventName, params)',
+    '"PageView" | "ViewContent" | "Contact" | "Lead"',
+    "hmatias:lead-confirmed"
+  ]) assert.ok(metaPixel.includes(expected), "Meta Pixel integration missing: " + expected);
   assert.match(metaPixel, /noindex/i);
-  assert.match(metaPixel, /Cookiebot\\?\\.consent\\?\\.marketing/);
-  assert.match(metaPixel, /fbq\\("consent", "revoke"\\)/);
-  assert.match(metaPixel, /fbq\\("consent", "grant"\\)/);
-  assert.match(metaPixel, /fbq\\("set", "autoConfig", false, pixelId\\)/);
-  assert.ok(metaPixel.includes("https://connect.facebook.net/en_US/fbevents.js"));
-  assert.match(metaPixel, /fbq\\("track", eventName, params\\)/);
-  assert.match(metaPixel, /"PageView" \\| "ViewContent" \\| "Contact" \\| "Lead"/);
-  assert.match(metaPixel, /hmatias:lead-confirmed/);
-  assert.doesNotMatch(metaPixel, /FormData\\(|\\.value\\b|document\\.referrer|searchParams|<noscript>/);
+  assert.doesNotMatch(metaPixel, /FormData\(|\.value\b|document\.referrer|searchParams|<noscript>/);
 });
 
 test("Astro layout loads Cookiebot for either consent-gated integration and keeps previews disabled", () => {
-  assert.match(layout, /PUBLIC_META_PIXEL_ENABLED === "true" && indexingEnabled/);
-  assert.match(layout, /const consentManagerEnabled = analyticsEnabled \\|\\| metaPixelEnabled/);
-  assert.match(layout, /consentManagerEnabled && <script is:inline id="Cookiebot"/);
+  assert.ok(layout.includes('PUBLIC_META_PIXEL_ENABLED === "true" && indexingEnabled'));
+  assert.ok(layout.includes("const consentManagerEnabled = analyticsEnabled || metaPixelEnabled"));
+  assert.ok(layout.includes('consentManagerEnabled && <script is:inline id="Cookiebot"'));
   assert.ok(layout.includes('metaPixelEnabled && <script data-cookieconsent="ignore">import "../scripts/meta-pixel";</script>'));
 });
 
