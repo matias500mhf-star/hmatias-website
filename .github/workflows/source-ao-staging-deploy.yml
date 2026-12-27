@@ -433,7 +433,11 @@ jobs:
           SOURCE_AO_TEST_SUPPLIER_ID: sup_test_staging
         run: ADMIN_API_TOKEN="$SOURCE_AO_PILOT_TOKEN" npm run pilot:staging
 
-      - name: Restore configured Staging Turnstile keys after synthetic pilot
+      - name: Run staging contact-retention drill with temporary Turnstile test keys
+        if: ${{ inputs.run_pilot }}
+        run: ADMIN_API_TOKEN="$SOURCE_AO_PILOT_TOKEN" npm run retention:staging
+
+      - name: Restore configured Staging Turnstile keys after synthetic and retention pilots
         if: ${{ always() && inputs.run_pilot && steps.enable_staging_turnstile_test_mode.outcome != 'skipped' }}
         shell: bash
         run: |
@@ -471,9 +475,6 @@ jobs:
 
       - name: Run real lost-client acceptance
         run: ADMIN_API_TOKEN="$SOURCE_AO_PILOT_TOKEN" npm run acceptance:staging
-
-      - name: Run staging contact-retention drill
-        run: ADMIN_API_TOKEN="$SOURCE_AO_PILOT_TOKEN" npm run retention:staging
 
       - name: Disable ephemeral staging validation credential
         if: ${{ always() }}
