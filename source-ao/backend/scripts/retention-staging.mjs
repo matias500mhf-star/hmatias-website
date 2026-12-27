@@ -64,7 +64,9 @@ const created=await request('/api/sourcing-requests',{
     unit:'test',
     location:'Luanda',
     requester_contact:syntheticContact,
-    contact_channel:'email'
+    contact_channel:'email',
+    // Accepted only while the isolated staging Worker has its documented dummy Turnstile keys enabled.
+    turnstileToken:'XXXX.DUMMY.TOKEN.XXXX'
   }
 });
 const row=created?.request;
