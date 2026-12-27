@@ -14,7 +14,7 @@ language: "pt-AO"
 draft: false
 ---
 
-O Catálogo de Obras da HMATIAS inclui um registo fotográfico de preparação de terreno, com equipamento de movimentação de terras sobre solo natural. São visíveis material escavado e marcas de circulação de equipamento. A ficha identifica a actividade como preparação e movimentação de terreno; não publica medições, localização ou resultados de ensaios.
+O Catálogo de Obras da HMATIAS inclui um registo fotográfico de preparação de terreno, com equipamento de movimentação de terras sobre solo natural. São visíveis material escavado e marcas de circulação de equipamento. A ficha identifica a atividade como preparação e movimentação de terreno; não publica medições, localização ou resultados de ensaios.
 
 ![Registo fotográfico HMATIAS de equipamento em preparação e movimentação de terreno.](/images/hmatias/terraplanagem-preparacao-terreno.webp)
 
@@ -28,15 +28,15 @@ A fotografia não permite determinar a área total, volume de escavação ou ate
 
 ## Levantamentos e controlos importantes
 
-Antes de quantificar a terraplanagem, o âmbito deve ser apoiado em informação do local. Conforme a dimensão e a utilização do projecto, importa confirmar:
+Antes de quantificar a terraplanagem, o âmbito deve ser apoiado em informação do local. Conforme a dimensão e a utilização do projeto, importa confirmar:
 
 - Limites do terreno, acessos, interferências, servidões e elementos a preservar.
 - Levantamento topográfico, cotas existentes e cotas finais pretendidas.
 - Características do solo e necessidade de informação geotécnica.
 - Áreas de corte e aterro, volumes estimados, transporte e destino dos materiais.
-- Necessidade de materiais de empréstimo, selecção, espalhamento e compactação por camadas.
-- Drenagem provisória e definitiva, controlo de águas e protecção contra erosão.
-- Critérios de aceitação e ensaios de compactação, quando especificados pelo projecto.
+- Necessidade de materiais de empréstimo, seleção, espalhamento e compactação por camadas.
+- Drenagem provisória e definitiva, controlo de águas e proteção contra erosão.
+- Critérios de aceitação e ensaios de compactação, quando especificados pelo projeto.
 
 A escolha dos equipamentos e a sequência de trabalho dependem do espaço disponível, tipo de solo, profundidade, acessos, volumes e condições de segurança. Uma fotografia isolada não é suficiente para calcular produtividade ou prazo.
 

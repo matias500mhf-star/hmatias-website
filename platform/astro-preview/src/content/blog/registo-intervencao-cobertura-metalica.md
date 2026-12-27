@@ -43,7 +43,7 @@ A substituição parcial só deve ser especificada depois de verificada a compat
 
 O registo não divulga nome do cliente, data, município, área intervencionada, quantidade de chapas, marca, espessura, preço, prazo ou ensaios de estanquidade. Também não permite concluir que a estrutura de suporte tenha sido substituída ou que toda a cobertura tenha sido reabilitada.
 
-Estes elementos não devem ser inferidos a partir da fotografia. Quando forem relevantes para uma proposta ou qualificação técnica, devem ser confirmados através dos documentos do projecto e da autorização de divulgação aplicável.
+Estes elementos não devem ser inferidos a partir da fotografia. Quando forem relevantes para uma proposta ou qualificação técnica, devem ser confirmados através dos documentos do projeto e da autorização de divulgação aplicável.
 
 ## Como preparar um pedido de intervenção
 
