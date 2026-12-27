@@ -4,7 +4,8 @@ import {
   getSourcingRequest,
   listSourcingRequests,
   updateSourcingRequestStatus,
-  demandRadar
+  demandRadar,
+  adminAuthDiagnostics
 } from './sourcing.js';
 import {enforceRateLimit,hardenResponse,safeRequestLog} from './security.js';
 import {readinessResponse,readinessDiagnostics} from './health.js';
@@ -128,6 +129,24 @@ export default {
           response=collectorResponse;
         }else if(request.method==='OPTIONS' && url.pathname.startsWith('/api/admin/')){
           response=adminApiCors(request,env);
+        }else if(request.method==='GET' && url.pathname==='/api/staging/auth-diagnostics'){
+          if(env.SOURCE_AO_ENV!=='staging'){
+            response=new Response(JSON.stringify({ok:false,error:{code:'not_found'}}),{
+              status:404,
+              headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'}
+            });
+          }else{
+            const diagnostics=adminAuthDiagnostics(request,env);
+            response=new Response(JSON.stringify({
+              ok:true,
+              diagnostics,
+              release:env.SOURCE_AO_RELEASE||null,
+              worker:'source-ao-api-staging'
+            }),{
+              status:200,
+              headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store'}
+            });
+          }
         }else if(request.method==='GET' && url.pathname==='/ready'){
           response=await readinessResponse(env);
         }else if(request.method==='POST' && url.pathname==='/api/admin/sourcing-suppliers/migrate-legacy-contacts'){
