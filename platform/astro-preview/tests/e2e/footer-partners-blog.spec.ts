@@ -290,7 +290,7 @@ for (const homepage of homepageRoutes) {
     await expect(supplyLink).toHaveAttribute("href", homepage.language === "en" ? "/en/supply/" : "/supply/");
     const businessLabel = homepage.language === "en" ? "Business Services" : "Serviços empresariais";
     await expect(operations.getByRole("link", { name: businessLabel, exact: true })).toBeVisible();
-    await expect(operations.locator(".footer-subnav").getByRole("link", { name: /Visual references|Referências visuais/ }))
+    await expect(operations.locator(".footer-subnav").getByRole("link", { name: /Works catalogue|Catálogo de obras/ }))
       .toHaveAttribute("href", homepage.language === "en" ? "/en/works-catalogue/" : "/catalogo-obras/");
     await expect(operations.locator(".footer-subnav").getByRole("link", { name: /Projects in development|Projetos em desenvolvimento/ }))
       .toHaveAttribute("href", homepage.language === "en" ? "/en/integrated-yard/" : "/estaleiro/");
@@ -331,7 +331,7 @@ for (const route of [
     expect(response?.status()).toBe(200);
     await expect(page.locator("html")).toHaveAttribute("lang", route.language);
     const covers = page.locator(".editorial-feature-visual img, .editorial-card-cover img");
-    await expect(covers).toHaveCount(7);
+    await expect(covers).toHaveCount(10);
     const missingCredits = await page.locator(".editorial-feature-visual, .editorial-card-cover").evaluateAll((figures) =>
       figures.filter((figure) => !figure.querySelector("img[alt]")?.getAttribute("alt")?.trim() ||
         !figure.querySelector("figcaption a[href^='https://unsplash.com/']"))
