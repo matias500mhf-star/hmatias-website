@@ -1,5 +1,6 @@
 import {
   isAdmin,
+  adminAuthDiagnostics,
   encryptPrivateText,
   decryptPrivateText,
   normalizeRequirement
@@ -213,7 +214,23 @@ function supplierCountry(location=''){
 }
 
 export async function migrateLegacySupplierContacts(request,env){
-  if(!isAdmin(request,env))return fail(env,401,'unauthorized','Admin authorization required.');
+  const authDiagnostic=adminAuthDiagnostics(request,env);
+  if(!authDiagnostic.authorized){
+    if(env.SOURCE_AO_ENV==='staging'){
+      const safeDiagnostic={
+        ...authDiagnostic,
+        release:clean(env.SOURCE_AO_RELEASE,100)||'unknown',
+        request_host:new URL(request.url).host
+      };
+      console.error('[Source AO] Private supplier migration admin authorization rejected:',JSON.stringify(safeDiagnostic));
+      return json(env,{
+        ok:false,
+        error:{code:'unauthorized',message:'Admin authorization required.'},
+        auth_diagnostic:safeDiagnostic
+      },401);
+    }
+    return fail(env,401,'unauthorized','Admin authorization required.');
+  }
   if(!env.PII_ENCRYPTION_KEY)return fail(env,503,'privacy_key_unavailable','Secure supplier storage is not configured.');
 
   let input={};
