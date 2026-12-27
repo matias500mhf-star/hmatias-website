@@ -264,7 +264,7 @@ test('SNCP scanner refreshes page one, rotates through older notices and persist
     const requestBody=JSON.parse(init?.body||'{}');
     requestPages.push(requestBody.paginaAtual);
     const page=requestBody.paginaAtual;
-    return new Response('\\uFEFF'+JSON.stringify({
+    return new Response(String.fromCharCode(0xFEFF)+JSON.stringify({
       codigoRetorno:200,
       objetoRetorno:{data:{totalRegistros:151,lista:[{
         numeroPcp:'2027/TESTE/'+String(page).padStart(3,'0'),codigo:String(27065+page),
