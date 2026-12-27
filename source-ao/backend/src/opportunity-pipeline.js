@@ -688,7 +688,13 @@ async function scanSncpAngola(env,source){
   };
 }
 
-async function dueSources(env,limit){
+async function dueSources(env,limit,sourceId=''){
+  if(sourceId){
+    const source=await env.SOURCE_AO_DB.prepare(
+      "SELECT * FROM opportunity_sources WHERE id=? AND active=1 AND country_code='AO' LIMIT 1"
+    ).bind(sourceId).first();
+    return source?[source]:[];
+  }
   const rows=await env.SOURCE_AO_DB.prepare(
     "SELECT * FROM opportunity_sources WHERE active=1 AND country_code='AO' ORDER BY priority ASC,coalesce(last_checked_at,'1970-01-01') ASC LIMIT 20"
   ).all();
@@ -698,8 +704,8 @@ async function dueSources(env,limit){
   ).slice(0,Math.max(1,Math.min(5,Number(limit)||2)));
 }
 
-export async function scanOpportunitySources(env,{limitSources=2}={}){
-  const sources=await dueSources(env,limitSources),results=[];
+export async function scanOpportunitySources(env,{limitSources=2,sourceId=''}={}){
+  const sources=await dueSources(env,limitSources,sourceId),results=[];
   for(const source of sources){
     const stamp=now();
     try{
@@ -758,13 +764,15 @@ export async function upsertOpportunitySource(request,env){
 
 export async function runOpportunityScanResponse(request,env){
   if(!isAdmin(request,env))return fail(env,401,'unauthorized','Admin authorization required.');
-  let limitSources=2;
+  let limitSources=2,sourceId='';
   try{
     if((request.headers.get('content-type')||'').includes('application/json')){
-      const b=await request.json();if(b?.limit_sources!=null)limitSources=Number(b.limit_sources);
+      const b=await request.json();
+      if(b?.limit_sources!=null)limitSources=Number(b.limit_sources);
+      if(b?.source_id!=null)sourceId=clean(b.source_id,120);
     }
   }catch{}
-  return json(env,{ok:true,...await scanOpportunitySources(env,{limitSources})});
+  return json(env,{ok:true,...await scanOpportunitySources(env,{limitSources,sourceId})});
 }
 
 export async function listOpportunityCandidates(request,env){
