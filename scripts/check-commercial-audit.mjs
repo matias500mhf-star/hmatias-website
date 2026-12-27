@@ -119,3 +119,26 @@ const credibilityCss=read('credibility-page.css');
 assert.ok(credibilityCss.includes('minmax(230px,1.65fr)'),'Desktop credibility footer needs room for contact addresses');
 assert.ok(credibilityCss.includes('.hmatias-credibility footer .footer-grid>div:nth-child(4){grid-column:1/-1}'),'Tablet credibility footer contact must span the row');
 console.log('PASS: credibility, institutional, Clean and Smart RFQ surfaces and consent-gated lead attribution align.');
+
+
+const metaPixelLoader=read('tag-manager.js');
+assert.ok(metaPixelLoader.includes("const metaPixelId = '1492867486297672'"),'Official Meta Pixel ID must be configured.');
+assert.ok(metaPixelLoader.includes('window.Cookiebot.consent.marketing'),'Meta Pixel must remain behind Cookiebot Marketing consent.');
+for(const eventName of ["'PageView'","'ViewContent'","'Contact'","'Lead'"]){
+  assert.ok(metaPixelLoader.includes(eventName), 'Meta Pixel event missing: '+eventName);
+}
+assert.ok(metaPixelLoader.includes("window.fbq('set', 'autoConfig', false, metaPixelId)"),'Meta automatic matching must remain disabled.');
+assert.ok(metaPixelLoader.includes('noindex') && metaPixelLoader.includes('privateSurface'),'Meta Pixel must exclude noindex and private routes.');
+assert.ok(metaPixelLoader.includes("window.addEventListener('hmatias:lead-confirmed'"),'Meta Lead must listen to the trusted confirmation event.');
+const metaIntake=read('website-lead-intake.js');
+const metaRfq=read('source-ao/rfq.js');
+assert.ok(metaIntake.includes("new CustomEvent('hmatias:lead-confirmed'"),'Website intake must dispatch a server-confirmed Meta Lead event.');
+assert.ok(metaRfq.includes("new CustomEvent('hmatias:lead-confirmed'"),'SOURCE AO RFQ must dispatch a server-confirmed Meta Lead event.');
+assert.ok(metaIntake.indexOf("if(!response.ok||result?.saved!==true") < metaIntake.indexOf("new CustomEvent('hmatias:lead-confirmed'"),'Website Meta Lead must follow saved-response validation.');
+assert.ok(metaRfq.indexOf("if(result?.ok!==true") < metaRfq.indexOf("new CustomEvent('hmatias:lead-confirmed'"),'SOURCE AO Meta Lead must follow API confirmation.');
+for(const path of ['privacidade.html','privacy.html']){
+  const html=read(path);
+  assert.ok(html.includes('Meta Pixel') && /marketing/i.test(html),'Meta Pixel Marketing disclosure missing: '+path);
+}
+assert.ok(read('website-lead-client.js').includes('website-lead-intake.js?v=20261227-meta-lead1'));
+assert.ok(read('source-ao/rfq.html').includes('rfq.js?v=20261227-meta-lead1'));
