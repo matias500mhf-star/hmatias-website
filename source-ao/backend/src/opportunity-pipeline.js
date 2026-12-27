@@ -517,7 +517,7 @@ async function fetchSncpAngolaPage(source,page=1){
   if([301,302,303,307,308].includes(response.status))throw new Error('sncp_redirect_rejected');
   if(!response.ok)throw new Error(`sncp_http_${response.status}`);
   const body=await readLimited(response,1200000);
-  const normalizedBody=body.replace(/^\\uFEFF/,'').trim();
+  const normalizedBody=(body.charCodeAt(0)===0xFEFF?body.slice(1):body).trim();
   let payload;
   try{payload=JSON.parse(normalizedBody)}catch{
     const contentType=(response.headers.get('content-type')||'unknown').slice(0,100);
