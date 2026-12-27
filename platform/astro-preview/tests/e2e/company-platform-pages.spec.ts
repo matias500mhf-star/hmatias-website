@@ -190,21 +190,31 @@ test.describe("HMATIAS company and platform pages", () => {
     await expect(page.locator("#hm-contact-details")).toHaveAttribute("placeholder", /preferred date and time window/);
   });;
 
-  test("works catalogue keeps verified project photographs and sixteen archive records", async ({ page }) => {
+  test("works catalogue keeps the five approved original photographs and documented case-study links", async ({ page }) => {
     await page.goto("/catalogo-obras/");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Catálogo de obras");
-    await expect(page.locator("#pavilhao-industrial")).toHaveCount(0);
-    await expect(page.locator("#obra-privada-luanda .works-catalogue-featured-grid img[alt]")).toHaveCount(3);
-    await expect(page.locator("#obras .works-catalogue-card")).toHaveCount(13);
-    await expect(page.locator("#fornecimentos .works-catalogue-card")).toHaveCount(3);
-    await expect(page.locator(".works-catalogue-card:not(.works-catalogue-reference-card) img[alt]")).toHaveCount(16);
-    await expect(page.locator("#referencias-visuais .works-catalogue-reference-card")).toHaveCount(10);
-    await expect(page.locator("#referencias-visuais .works-catalogue-reference-card img[alt]")).toHaveCount(10);
-    await expect(page.locator(".works-catalogue-case-note").filter({ hasText: /não constituem, isoladamente, um auto de medição ou certificado técnico/i })).toContainText(/não constituem, isoladamente, um auto de medição ou certificado técnico/i);
-    await expect(page.locator(".works-catalogue-case-note").filter({ hasText: /confidencialidade do cliente/i })).toContainText("confidencialidade do cliente");
-    await expect(page.locator("#terceira-nave-avicultura img[alt]")).toHaveCount(0);
-    await expect(page.locator("#terceira-nave-avicultura .poultry-image-validation-note")).toBeVisible();
-    await expect(page.locator("#terceira-nave-avicultura .poultry-image-validation-note")).toContainText(/ficheiro original não puder ser descodificado/i);
+    const cards = page.locator("#obras .works-catalogue-card");
+    await expect(cards).toHaveCount(5);
+    await expect(cards.locator("img[alt]")).toHaveCount(5);
+    const imageSources = await cards.locator("img").evaluateAll((images) => images.map((image) => image.getAttribute("src") || ""));
+    for (const photo of [
+      "cobertura-metalica-substituicao",
+      "pavilhoes-rurais-concluidos",
+      "terraplanagem-preparacao-terreno",
+      "alvenaria-elementos-estruturais",
+      "instalacoes-embutidas-construcao"
+    ]) {
+      expect(imageSources.some((source) => source.includes(photo)), photo).toBe(true);
+    }
+    await expect(cards.nth(0).locator(".works-detail-link")).toHaveAttribute("href", "/blog/registo-intervencao-cobertura-metalica/");
+    await expect(cards.nth(1).locator(".works-detail-link")).toHaveAttribute("href", "/blog/registo-pavilhoes-cobertura-metalica/");
+    await expect(cards.nth(2).locator(".works-detail-link")).toHaveAttribute("href", "/blog/registo-preparacao-movimentacao-terreno/");
+    await expect(cards.nth(3).locator(".works-detail-link")).toHaveCount(0);
+    await expect(cards.nth(4).locator(".works-detail-link")).toHaveCount(0);
+    await expect(page.locator("#pavilhao-industrial, #obra-privada-luanda, #referencias-visuais, #terceira-nave-avicultura")).toHaveCount(0);
+    await expect.poll(() => cards.locator("img").evaluateAll((images) =>
+      images.every((image) => image.complete && image.naturalWidth > 0)
+    )).toBe(true);
     const heroEnquiry = page.locator(".works-catalogue-hero .button");
     await expect(heroEnquiry).toHaveCount(1);
     await expect(heroEnquiry).toContainText("Solicitar avaliação técnica");
