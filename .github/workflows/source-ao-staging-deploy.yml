@@ -444,8 +444,9 @@ jobs:
           const config=JSON.parse(readFileSync('wrangler.staging.runtime.jsonc','utf8'));
           if(config.name!=='source-ao-api-staging'||config.vars?.SOURCE_AO_ENV!=='staging'||
              config.vars?.SOURCE_AO_STAGING_TURNSTILE_TEST_MODE||
-             config.vars?.WEBSITE_LEADS_TURNSTILE_SITE_KEY!==process.env.WEBSITE_LEADS_TURNSTILE_SITE_KEY){
-            throw new Error('The original Staging Turnstile configuration was not reconstructed safely.');
+             config.vars?.WEBSITE_LEADS_TURNSTILE_SITE_KEY!==process.env.WEBSITE_LEADS_TURNSTILE_SITE_KEY||
+             config.vars?.PILOT_ADMIN_API_TOKEN!==process.env.SOURCE_AO_PILOT_TOKEN){
+            throw new Error('The original Staging Turnstile configuration or ephemeral admin validation token was not reconstructed safely.');
           }
           NODE
           restored=false
