@@ -31,12 +31,29 @@ function secureEqual(a,b){
   return diff===0;
 }
 
-export function isAdmin(request,env){
+export function adminAuthDiagnostics(request,env){
   const auth=request.headers.get('authorization')||'';
   const expected=env.ADMIN_API_TOKEN;
-  if(expected&&secureEqual(auth,`Bearer ${expected}`)) return true;
-  const pilot=env.SOURCE_AO_ENV==='staging'?env.PILOT_ADMIN_API_TOKEN:null;
-  return Boolean(pilot)&&secureEqual(auth,`Bearer ${pilot}`);
+  const pilotEnabled=env.SOURCE_AO_ENV==='staging';
+  const pilot=pilotEnabled?env.PILOT_ADMIN_API_TOKEN:null;
+  const primaryMatch=Boolean(expected)&&secureEqual(auth,`Bearer ${expected}`);
+  const pilotMatch=Boolean(pilot)&&secureEqual(auth,`Bearer ${pilot}`);
+
+  return {
+    authorization_present:Boolean(auth),
+    authorization_scheme:auth.startsWith('Bearer ')?'bearer':auth?'other':'missing',
+    source_ao_env:pilotEnabled?'staging':'non_staging',
+    primary_token_configured:Boolean(expected),
+    pilot_token_configured:Boolean(env.PILOT_ADMIN_API_TOKEN),
+    pilot_token_enabled:pilotEnabled,
+    primary_token_match:primaryMatch,
+    pilot_token_match:pilotMatch,
+    authorized:primaryMatch||pilotMatch
+  };
+}
+
+export function isAdmin(request,env){
+  return adminAuthDiagnostics(request,env).authorized;
 }
 
 async function bodyJson(request){
