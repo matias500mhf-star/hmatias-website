@@ -12,7 +12,7 @@ on:
         required: true
         type: string
       run_pilot:
-        description: 'Run synthetic end-to-end pilot after deploy'
+        description: 'Run synthetic end-to-end and contact-retention pilots after deploy'
         required: true
         default: true
         type: boolean
@@ -404,7 +404,7 @@ jobs:
         if: ${{ inputs.run_pilot }}
         run: npx wrangler d1 execute source-ao-staging --remote --file=staging/seed.sql --config wrangler.staging.runtime.jsonc
 
-      - name: Enable temporary Cloudflare Turnstile test keys for synthetic Staging pilot
+      - name: Enable temporary Cloudflare Turnstile test keys for synthetic and retention pilots
         id: enable_staging_turnstile_test_mode
         if: ${{ inputs.run_pilot }}
         shell: bash
