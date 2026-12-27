@@ -34,7 +34,7 @@ Um levantamento e projeto adequados devem considerar, conforme o caso:
 
 - Dimensões, vãos, pé-direito, modulação e implantação no terreno.
 - Características do solo e solução de fundações, com base em informação geotécnica adequada.
-- Acções de vento, estabilidade global, contraventamentos e ligações da estrutura.
+- Ações de vento, estabilidade global, contraventamentos e ligações da estrutura.
 - Tipo de perfil, proteção anticorrosiva, cobertura, remates e drenagem pluvial.
 - Ventilação, iluminação, aberturas, portões e circulação de pessoas ou equipamentos.
 - Requisitos de segurança, proteção contra incêndio e condições de utilização aplicáveis.
