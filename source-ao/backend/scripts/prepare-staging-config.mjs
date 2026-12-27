@@ -73,7 +73,8 @@ const config={
     SOURCE_AO_RELEASE:process.env.GITHUB_SHA||'source-ao-v1',
     CONTACT_RETENTION_DAYS:'30',
     SOURCE_AO_AI_PILOT_ENABLED:'true',
-    SOURCE_AO_DISCOVERY_DAILY_LIMIT:'5',
+    // Staging-only allowance for repeated QA runs; the backend hard cap remains 10.
+    SOURCE_AO_DISCOVERY_DAILY_LIMIT:'10',
     WEBSITE_LEAD_INTAKE_ENABLED:'true',
     WEBSITE_LEADS_TURNSTILE_SITE_KEY:websiteLeadsTurnstileSiteKey,
     ...(pilotAdminApiToken?{PILOT_ADMIN_API_TOKEN:pilotAdminApiToken}:{}),
