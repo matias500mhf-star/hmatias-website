@@ -310,6 +310,35 @@ test('SNCP scanner refreshes page one, rotates through older notices and persist
 });
 
 
+
+test('targeted opportunity scan selects the requested active Angola source even when its interval is not due',async t=>{
+  const previousFetch=globalThis.fetch;
+  t.after(()=>{globalThis.fetch=previousFetch});
+  globalThis.fetch=async()=>new Response(JSON.stringify({
+    codigoRetorno:200,
+    objetoRetorno:{data:{totalRegistros:0,lista:[]}}
+  }),{status:200,headers:{'content-type':'application/json'}});
+  const statements=[];
+  const env={SOURCE_AO_DB:{
+    prepare(sql){
+      const call={sql,values:[]};statements.push(call);
+      return {
+        bind(...values){call.values=values;return this;},
+        async first(){return sncpSource;},
+        async all(){return {results:[]};},
+        async run(){return {success:true};}
+      };
+    }
+  }};
+  const result=await scanOpportunitySources(env,{limitSources:1,sourceId:sncpSource.id});
+  assert.equal(result.sources_processed,1);
+  assert.equal(result.results[0].source_id,sncpSource.id);
+  assert.equal(result.results[0].status,'completed');
+  const selection=statements.find(x=>x.sql.includes('WHERE id=? AND active=1'));
+  assert.ok(selection,'Targeted scan must select the requested active Angola source directly');
+  assert.deepEqual(selection.values,[sncpSource.id]);
+});
+
 test('admin candidate listing supports a source filter for staging persistence verification',async()=>{
   let sql='',values=[];
   const env={
