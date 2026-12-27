@@ -1,5 +1,6 @@
 ---
-const cookieConfigurationActive = import.meta.env.PUBLIC_ANALYTICS_ENABLED === "true"
+const cookieConfigurationActive = (import.meta.env.PUBLIC_ANALYTICS_ENABLED === "true"
+  || import.meta.env.PUBLIC_META_PIXEL_ENABLED === "true")
   && import.meta.env.PUBLIC_INDEXING_ENABLED === "true"
   && Astro.site?.protocol === "https:"
   && Astro.site?.hostname === "comercialhmatiasps.com";
@@ -12,7 +13,7 @@ import SiteFooter from "../../components/SiteFooter.astro";
   <SiteHeader />
   <main class="legal-page section-pad">
     <article class="legal-content">
-      <p class="legal-meta">Última atualização: 17 de novembro de 2026</p>
+      <p class="legal-meta">Última atualização: 27 de dezembro de 2026</p>
       <h1>Política de Cookies</h1>
       <p>Esta política explica como o website público da HMATIAS utiliza cookies e tecnologias semelhantes, e como o visitante pode gerir as suas escolhas.</p>
       <h2>1. Gestão do consentimento</h2>
@@ -22,15 +23,17 @@ import SiteFooter from "../../components/SiteFooter.astro";
       <h2>3. Estatísticas e medição</h2>
       <p>As tecnologias classificadas como estatísticas permanecem bloqueadas até existir autorização do visitante para essa categoria. Após consentimento, o website pode utilizar o Google Tag Manager para gerir etiquetas autorizadas e o Google Analytics 4 para compreender a utilização das páginas, a origem das visitas, características técnicas do dispositivo e interações comerciais gerais.</p>
       <p>O Microsoft Clarity pode também ser utilizado para analisar padrões de navegação e usabilidade, apenas após consentimento para estatísticas. A configuração descrita na Política de Privacidade limita o seu carregamento em páginas noindex e em áreas operacionais ou privadas.</p>
-      <h2>4. Dados enviados às ferramentas</h2>
+      <h2>4. Marketing e publicidade</h2>
+      <p>O Meta Pixel é utilizado para medir a eficácia de campanhas e compreender interações comerciais no website. Só é carregado depois de o visitante autorizar a categoria Marketing. Os eventos configurados são PageView, ViewContent, Contact e Lead, sendo este último enviado apenas após confirmação de receção do pedido. A configuração não envia dados introduzidos em formulários nem utiliza correspondência avançada automática. A Meta pode, ainda assim, receber dados técnicos de navegação e identificadores de cookies necessários ao funcionamento do Pixel. Consulte a <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">Política de Privacidade da Meta</a>.</p>
+      <h2>5. Dados enviados às ferramentas</h2>
       <p>Os eventos analíticos destinam-se a registar categorias técnicas e comerciais. A configuração descrita pela HMATIAS não envia para o Google Analytics nomes, números de telefone, endereços de e-mail, conteúdo de formulários, mensagens preparadas para WhatsApp, pedidos de cotação ou conversas com o assistente como parâmetros personalizados.</p>
-      <h2>5. Lista e duração dos cookies</h2>
+      <h2>6. Lista e duração dos cookies</h2>
       <p>Os cookies e tecnologias efetivamente ativas, os respetivos fornecedores, finalidades e períodos de conservação podem variar conforme as funcionalidades disponibilizadas e as escolhas de consentimento. Consulte as informações apresentadas no mecanismo Cookiebot durante a visita para conhecer os elementos detectados na configuração ativa.</p>
-      <h2>6. Alteração das preferências</h2>
+      <h2>7. Alteração das preferências</h2>
       <p>O visitante pode recusar categorias opcionais ou alterar as escolhas no mecanismo de gestão de consentimento do website oficial. A retirada do consentimento não afeta a licitude do tratamento efetuado antes dessa retirada.</p>
-      <h2>7. Relação com a Política de Privacidade</h2>
+      <h2>8. Relação com a Política de Privacidade</h2>
       <p>Esta política complementa a <a href="/privacidade/">Política de Privacidade</a>, onde se encontram informações sobre os dados tratados, as finalidades, os canais de contacto e as práticas de conservação.</p>
-      {!cookieConfigurationActive && <p><strong>Nota sobre esta versão de avaliação:</strong> neste ambiente, o Cookiebot, o Google Tag Manager, o Google Analytics 4 e o Microsoft Clarity não são carregados. Esta página descreve a configuração do website oficial; a publicação só deve ocorrer depois de a integração e o consentimento serem validados no ambiente de produção.</p>}
+      {!cookieConfigurationActive && <p><strong>Nota sobre esta versão de avaliação:</strong> neste ambiente, o Cookiebot, o Google Tag Manager, o Google Analytics 4, o Meta Pixel e o Microsoft Clarity não são carregados. Esta página descreve a configuração do website oficial; a publicação só deve ocorrer depois de a integração e o consentimento serem validados no ambiente de produção.</p>}
       <a class="legal-back" href="/">← Voltar à HMATIAS</a>
     </article>
   </main>

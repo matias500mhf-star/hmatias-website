@@ -133,3 +133,40 @@ test("Architectural Solutions quotations and manufacturer catalogue clicks carry
     assert.equal((content.match(/data-analytics-catalogue="xiao_heng_product"/g) || []).length, 17);
   }
 });
+
+
+test("Meta Pixel is production-only and loaded only after Cookiebot marketing consent", async () => {
+  const metaPixel = await readFile(new URL("../src/scripts/meta-pixel.ts", import.meta.url), "utf8");
+  assert.match(metaPixel, /PUBLIC_META_PIXEL_ENABLED === "true"/);
+  assert.match(metaPixel, /1492867486297672/);
+  assert.match(metaPixel, /comercialhmatiasps\\.com/);
+  assert.match(metaPixel, /noindex/i);
+  assert.match(metaPixel, /Cookiebot\\?\\.consent\\?\\.marketing/);
+  assert.match(metaPixel, /fbq\\("consent", "revoke"\\)/);
+  assert.match(metaPixel, /fbq\\("consent", "grant"\\)/);
+  assert.match(metaPixel, /fbq\\("set", "autoConfig", false, pixelId\\)/);
+  assert.match(metaPixel, /connect\\.facebook\\.net\\/en_US\\/fbevents\\.js/);
+  assert.match(metaPixel, /fbq\\("track", eventName, params\\)/);
+  assert.match(metaPixel, /"PageView" \\| "ViewContent" \\| "Contact" \\| "Lead"/);
+  assert.match(metaPixel, /hmatias:lead-confirmed/);
+  assert.doesNotMatch(metaPixel, /FormData\\(|\\.value\\b|document\\.referrer|searchParams|<noscript>/);
+});
+
+test("Astro layout loads Cookiebot for either consent-gated integration and keeps previews disabled", () => {
+  assert.match(layout, /PUBLIC_META_PIXEL_ENABLED === "true" && indexingEnabled/);
+  assert.match(layout, /const consentManagerEnabled = analyticsEnabled \\|\\| metaPixelEnabled/);
+  assert.match(layout, /consentManagerEnabled && <script is:inline id="Cookiebot"/);
+  assert.match(layout, /metaPixelEnabled && <script data-cookieconsent="ignore">import "\\.\\.\\/scripts\\/meta-pixel"/);
+});
+
+test("privacy and cookie policies disclose Meta Pixel marketing consent in Portuguese and English", async () => {
+  const ptPrivacy = await readFile(new URL("../src/pages/privacidade/index.astro", import.meta.url), "utf8");
+  const enPrivacy = await readFile(new URL("../src/pages/en/privacy/index.astro", import.meta.url), "utf8");
+  const ptCookies = await readFile(new URL("../src/pages/cookies/index.astro", import.meta.url), "utf8");
+  const enCookies = await readFile(new URL("../src/pages/en/cookies/index.astro", import.meta.url), "utf8");
+  for (const content of [ptPrivacy, enPrivacy, ptCookies, enCookies]) {
+    assert.match(content, /Meta Pixel/);
+    assert.match(content, /marketing/i);
+  }
+  assert.match(ptCookies, /PUBLIC_META_PIXEL_ENABLED/);
+});

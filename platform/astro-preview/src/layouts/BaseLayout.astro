@@ -33,9 +33,10 @@ const indexingEnabled = import.meta.env.PUBLIC_INDEXING_ENABLED === "true"
   && siteUrl.protocol === "https:"
   && siteUrl.hostname === "comercialhmatiasps.com";
 const robotsContent = noindex ? "noindex, nofollow, noarchive" : indexingEnabled ? "index, follow" : "noindex, nofollow";
-// Analytics stays disabled unless the production release explicitly enables it.
-// The hostname and indexing checks prevent tracking on Render/Vercel/Cloudflare previews.
+// Analytics and advertising measurement are separate opt-ins. Both remain off on previews.
 const analyticsEnabled = !noindex && import.meta.env.PUBLIC_ANALYTICS_ENABLED === "true" && indexingEnabled;
+const metaPixelEnabled = !noindex && import.meta.env.PUBLIC_META_PIXEL_ENABLED === "true" && indexingEnabled;
+const consentManagerEnabled = analyticsEnabled || metaPixelEnabled;
 const cookiebotId = import.meta.env.PUBLIC_COOKIEBOT_ID || "897cdf5d-fed3-4b7d-874a-2c229775d46e";
 const canonicalUrl = new URL(Astro.url.pathname, siteUrl).toString();
 const languagePair = getLanguagePair(Astro.url.pathname);
@@ -223,7 +224,7 @@ const structuredData = JSON.stringify({
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content={robotsContent} />
     {noindex && <meta name="referrer" content="no-referrer" />}
-    {analyticsEnabled && <script is:inline id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid={cookiebotId} data-blockingmode="auto" type="text/javascript"></script>}
+    {consentManagerEnabled && <script is:inline id="Cookiebot" src="https://consent.cookiebot.com/uc.js" data-cbid={cookiebotId} data-blockingmode="auto" type="text/javascript"></script>}
     <meta name="theme-color" content="#062d56" />
     <meta name="description" content={description} />
     <meta property="og:type" content={ogType} />
@@ -254,6 +255,7 @@ const structuredData = JSON.stringify({
       <span>{isEnglish ? "WhatsApp" : "WhatsApp"}</span>
     </a>}
     {analyticsEnabled && <script data-cookieconsent="ignore">import "../scripts/analytics";</script>}
+    {metaPixelEnabled && <script data-cookieconsent="ignore">import "../scripts/meta-pixel";</script>}
     <style>
       .hm-floating-whatsapp{position:fixed;right:clamp(16px,2.4vw,30px);bottom:clamp(18px,2.8vh,28px);z-index:80;display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 18px 0 14px;border:1px solid #ffffff35;border-radius:999px;background:#087f55;color:#fff;box-shadow:0 8px 26px rgb(3 31 61 / 22%);font:700 12px/1 var(--hm-sans);text-decoration:none;transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
       .hm-floating-whatsapp svg{width:25px;height:25px;flex:0 0 25px}
