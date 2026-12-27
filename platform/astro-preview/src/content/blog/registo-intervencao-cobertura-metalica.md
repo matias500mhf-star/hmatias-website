@@ -47,7 +47,7 @@ Estes elementos não devem ser inferidos a partir da fotografia. Quando forem re
 
 ## Como preparar um pedido de intervenção
 
-Para avaliar uma cobertura semelhante, o cliente deve indicar a localização, tipo de instalação, dimensões aproximadas, tipo de chapa quando conhecido, sintomas observados e prazo pretendido. Fotografias tiradas a partir de um local seguro ajudam a preparar a vistoria, mas não substituem a inspecção técnica.
+Para avaliar uma cobertura semelhante, o cliente deve indicar a localização, tipo de instalação, dimensões aproximadas, tipo de chapa quando conhecido, sintomas observados e prazo pretendido. Fotografias tiradas a partir de um local seguro ajudam a preparar a vistoria, mas não substituem a inspeção técnica.
 
 A proposta deve discriminar a área e os materiais, trabalhos incluídos e excluídos, meios de acesso, medidas de segurança, logística, prazo e critérios de aceitação. A disponibilidade, o preço e a execução só podem ser confirmados após avaliação e validação comercial.
 
