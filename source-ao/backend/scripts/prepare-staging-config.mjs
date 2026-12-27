@@ -87,5 +87,5 @@ const config={
   }
 };
 
-await writeFile('wrangler.staging.runtime.jsonc',JSON.stringify(config,null,2)+'\\n',{mode:0o600});
+await writeFile('wrangler.staging.runtime.jsonc',JSON.stringify(config,null,2)+'\n',{mode:0o600});
 console.log('Generated protected staging config for source-ao-api-staging');
