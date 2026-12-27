@@ -2,6 +2,23 @@ name: Source AO Data Quality
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - qa-base/hmatias-astro-20261111
+    paths:
+      - 'source-ao/data/**'
+      - 'source-ao/schemas/**'
+      - 'source-ao/backend/**'
+      - 'source-ao/docs/**'
+      - 'source-ao/*.js'
+      - 'source-ao/*.html'
+      - 'source-ao/*.css'
+      - 'source-ao/data-contract.json'
+      - 'source-ao/validate-data.mjs'
+      - 'platform/astro-preview/scripts/generate-public-catalog.mjs'
+      - 'source-ao/backend/test/public-catalog-generation.test.mjs'
+      - '.github/workflows/source-ao-staging-deploy.yml'
+      - '.github/workflows/source-ao-data-quality.yml'
   pull_request:
     paths:
       - 'source-ao/data/**'
