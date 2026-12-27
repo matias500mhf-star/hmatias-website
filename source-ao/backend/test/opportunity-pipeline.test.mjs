@@ -258,12 +258,17 @@ test('SNCP scanner refreshes page one, rotates through older notices and persist
   const previousFetch=globalThis.fetch;
   t.after(()=>{globalThis.fetch=previousFetch});
   const requestPages=[];
+  let emptyPageOneResponses=1;
   let requestUrl=null,requestMethod=null,requestHeaders=null;
   globalThis.fetch=async(url,init)=>{
     requestUrl=String(url);requestMethod=init?.method;requestHeaders=init?.headers;
     const requestBody=JSON.parse(init?.body||'{}');
     requestPages.push(requestBody.paginaAtual);
     const page=requestBody.paginaAtual;
+    if(page===1&&emptyPageOneResponses>0){
+      emptyPageOneResponses--;
+      return new Response('',{status:200,headers:{'content-type':'text/plain; charset=UTF-8'}});
+    }
     return new Response(String.fromCharCode(0xFEFF)+JSON.stringify({
       codigoRetorno:200,
       objetoRetorno:{data:{totalRegistros:151,lista:[{
@@ -293,7 +298,8 @@ test('SNCP scanner refreshes page one, rotates through older notices and persist
   assert.equal(requestMethod,'POST');
   assert.equal(requestHeaders.origin,'https://compraspublicas.minfin.gov.ao');
   assert.equal(requestHeaders.referer,'https://compraspublicas.minfin.gov.ao/ComprasPublicas/');
-  assert.deepEqual(requestPages,[1,2,3]);
+  assert.deepEqual(requestPages,[1,1,2,3],'an empty SNCP response must be retried once before scanning the next page');
+  assert.equal(emptyPageOneResponses,0);
   assert.equal(result.sources_processed,1);
   assert.equal(result.results[0].status,'completed');
   assert.equal(result.results[0].pages_scanned,3);
