@@ -212,9 +212,15 @@ test.describe("HMATIAS company and platform pages", () => {
     await expect(cards.nth(3).locator(".works-detail-link")).toHaveCount(0);
     await expect(cards.nth(4).locator(".works-detail-link")).toHaveCount(0);
     await expect(page.locator("#pavilhao-industrial, #obra-privada-luanda, #referencias-visuais, #terceira-nave-avicultura")).toHaveCount(0);
-    await expect.poll(() => cards.locator("img").evaluateAll((images) =>
-      images.every((image) => image.complete && image.naturalWidth > 0)
-    )).toBe(true);
+    const catalogueImages = cards.locator("img");
+    for (let imageIndex = 0; imageIndex < await catalogueImages.count(); imageIndex += 1) {
+      const image = catalogueImages.nth(imageIndex);
+      // Trigger native lazy loading before asserting the image has decoded.
+      await image.scrollIntoViewIfNeeded();
+      await expect.poll(() => image.evaluate((element) =>
+        element instanceof HTMLImageElement && element.complete && element.naturalWidth > 0
+      )).toBe(true);
+    }
     const heroEnquiry = page.locator(".works-catalogue-hero .button");
     await expect(heroEnquiry).toHaveCount(1);
     await expect(heroEnquiry).toContainText("Solicitar avaliação técnica");
