@@ -1071,7 +1071,7 @@ function languageSwitchTarget(pageHtml, route) {
   return match[1];
 }
 
-assert.equal(languagePairs.length, 28, "All 28 active Portuguese/English page pairs must be verified");
+assert.equal(languagePairs.length, 31, "All 31 active Portuguese/English page pairs must be verified");
 
 for (const [ptRoute, enRoute, ptHref, enHref] of languagePairs) {
   const ptPath = join(outDir, ptRoute, "index.html");
