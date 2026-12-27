@@ -7,6 +7,9 @@ const webOrigin=(process.env.SOURCE_AO_STAGING_WEB_ORIGIN||'').trim();
 const additionalOriginsRaw=(process.env.SOURCE_AO_STAGING_ADDITIONAL_ORIGINS||'').trim();
 const websiteLeadsTurnstileSiteKey=(process.env.WEBSITE_LEADS_TURNSTILE_SITE_KEY||'').trim();
 const zohoAccountId=(process.env.ZOHO_ACCOUNT_ID||'').trim();
+// The validation token is created only inside the protected staging workflow.
+// Preserve it when the runtime config is regenerated during Turnstile restoration.
+const pilotAdminApiToken=process.env.SOURCE_AO_PILOT_TOKEN||'';
 
 if(!/^[0-9a-f-]{32,40}$/i.test(d1)){
   console.error('SOURCE_AO_STAGING_D1_ID is missing or invalid');
@@ -20,6 +23,11 @@ if(!/^[0-9]{6,24}$/.test(zohoAccountId)){
 
 if(!/^[0-9A-Za-z_-]{8,180}$/.test(websiteLeadsTurnstileSiteKey)){
   console.error('WEBSITE_LEADS_TURNSTILE_SITE_KEY is missing or invalid');
+  process.exit(2);
+}
+
+if(pilotAdminApiToken&&!/^[a-f0-9]{64}$/i.test(pilotAdminApiToken)){
+  console.error('SOURCE_AO_PILOT_TOKEN has an invalid staging validation-token format');
   process.exit(2);
 }
 
@@ -68,6 +76,7 @@ const config={
     SOURCE_AO_DISCOVERY_DAILY_LIMIT:'5',
     WEBSITE_LEAD_INTAKE_ENABLED:'true',
     WEBSITE_LEADS_TURNSTILE_SITE_KEY:websiteLeadsTurnstileSiteKey,
+    ...(pilotAdminApiToken?{PILOT_ADMIN_API_TOKEN:pilotAdminApiToken}:{}),
     ZOHO_ACCOUNT_ID:zohoAccountId,
     ZOHO_ACCOUNTS_BASE_URL:'https://accounts.zoho.com',
     ZOHO_MAIL_API_BASE_URL:'https://mail.zoho.com',
@@ -78,5 +87,5 @@ const config={
   }
 };
 
-await writeFile('wrangler.staging.runtime.jsonc',JSON.stringify(config,null,2)+'\n',{mode:0o600});
+await writeFile('wrangler.staging.runtime.jsonc',JSON.stringify(config,null,2)+'\\n',{mode:0o600});
 console.log('Generated protected staging config for source-ao-api-staging');
