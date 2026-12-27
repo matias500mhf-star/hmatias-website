@@ -39,7 +39,7 @@ Um levantamento e projeto adequados devem considerar, conforme o caso:
 - Ventilação, iluminação, aberturas, portões e circulação de pessoas ou equipamentos.
 - Requisitos de segurança, proteção contra incêndio e condições de utilização aplicáveis.
 
-A escolha de uma estrutura não deve ser feita apenas pela aparência exterior. As secções, ligações, fundações e protecções dependem de dimensionamento e da utilização real.
+A escolha de uma estrutura não deve ser feita apenas pela aparência exterior. As secções, ligações, fundações e proteções dependem de dimensionamento e da utilização real.
 
 ## Limites da informação pública
 
