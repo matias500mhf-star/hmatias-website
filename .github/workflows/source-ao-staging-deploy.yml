@@ -421,7 +421,7 @@ jobs:
             WEBSITE_LEADS_TURNSTILE_SITE_KEY:'1x00000000000000000000AA',
             SOURCE_AO_STAGING_TURNSTILE_TEST_MODE:'true'
           };
-          writeFileSync(path,JSON.stringify(config,null,2)+'\\n',{mode:0o600});
+          writeFileSync(path,JSON.stringify(config,null,2)+String.fromCharCode(10),{mode:0o600});
           console.log('Prepared temporary Cloudflare Turnstile dummy keys for isolated Staging pilot.');
           NODE
           printf '%s' '1x0000000000000000000000000000000AA' | npx wrangler secret put WEBSITE_LEADS_TURNSTILE_SECRET --config wrangler.staging.runtime.jsonc
@@ -485,7 +485,7 @@ jobs:
               const path="wrangler.staging.runtime.jsonc";
               const config=JSON.parse(readFileSync(path,"utf8"));
               config.vars={...(config.vars||{}),PILOT_ADMIN_API_TOKEN:""};
-              writeFileSync(path,JSON.stringify(config,null,2)+"\n",{mode:0o600});
+              writeFileSync(path,JSON.stringify(config,null,2)+String.fromCharCode(10),{mode:0o600});
             '
             npx wrangler deploy --config wrangler.staging.runtime.jsonc
             probe_file="$RUNNER_TEMP/source-ao-validation-cleanup-probe.json"
