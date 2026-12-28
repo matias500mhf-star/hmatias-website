@@ -48,7 +48,7 @@ Em espaços com superfícies rígidas, divisórias em vidro e muitas pessoas a f
 
 ### Unidades de saúde e edifícios de serviços
 
-Em recepções, salas de espera e áreas administrativas, uma acústica mais controlada pode favorecer conversas compreensíveis e reduzir a sensação de ruído acumulado. A selecção deve considerar limpeza, resistência à humidade, higiene, manutenção e compatibilidade com as exigências do espaço.
+Em receções, salas de espera e áreas administrativas, uma acústica mais controlada pode favorecer conversas compreensíveis e reduzir a sensação de ruído acumulado. A seleção deve considerar limpeza, resistência à humidade, higiene, manutenção e compatibilidade com as exigências do espaço.
 
 ### Auditórios, salas polivalentes e espaços comunitários
 
@@ -62,9 +62,9 @@ Uma consulta técnica deve começar pela sala e pela utilização, não pelo pro
 
 Reunir comprimento, largura, altura, volume aproximado, materiais do tecto, paredes e pavimento, número de utilizadores, mobiliário, fontes de ruído e actividade principal. Fotografias, plantas e cortes ajudam a compreender os pontos de reflexão e as limitações de instalação.
 
-### 2. Definição do objectivo acústico
+### 2. Definição do objetivo acústico
 
-É necessário perceber se o problema é reverberação, ruído de equipamento, transmissão entre salas ou uma combinação. Quando o projecto o exigir, devem ser feitas medições de ruído e de tempo de reverberação por profissional competente. Uma aplicação de telemóvel pode ajudar a registar observações preliminares, mas não substitui uma medição técnica válida.
+É necessário perceber se o problema é reverberação, ruído de equipamento, transmissão entre salas ou uma combinação. Quando o projeto o exigir, devem ser feitas medições de ruído e de tempo de reverberação por profissional competente. Uma aplicação de telemóvel pode ajudar a registar observações preliminares, mas não substitui uma medição técnica válida.
 
 ### 3. Desempenho do material
 
@@ -73,7 +73,7 @@ Solicitar ficha técnica que identifique, conforme aplicável:
 - Coeficiente de absorção sonora por frequência ou classificação de absorção.
 - NRC, quando declarado pelo fabricante e adequado ao método de ensaio.
 - Espessura, densidade, composição e dimensões.
-- Reacção ao fogo e documentação de conformidade exigida pelo projecto.
+- Reação ao fogo e documentação de conformidade exigida pelo projeto.
 - Resistência à humidade, limpeza, impacto e desgaste.
 - Emissões, acabamento, estabilidade da cor e vida útil declarada.
 
@@ -99,7 +99,7 @@ O plano deve identificar o suporte, estrutura de suspensão, fixações, cargas,
 | Superfícies | Tipo de tecto, paredes, pavimento e divisórias |
 | Produto pretendido | Painel de parede, tecto, baffle, PET, fibra de vidro ou outra referência |
 | Desempenho | Ficha técnica, absorção por frequência e classificação declarada |
-| Segurança | Reacção ao fogo, higiene, limpeza e resistência ambiental |
+| Segurança | Reação ao fogo, higiene, limpeza e resistência ambiental |
 | Quantidade | Área, número de unidades, dimensões e acessórios |
 | Execução | Fixação, estrutura, acessos, horário e prazo |
 
@@ -110,18 +110,18 @@ Uma proposta comparável deve identificar produto, espessura, acabamento, absor�
 A oportunidade está em ligar especificação, fornecimento e execução complementar a necessidades concretas:
 
 1. **Educação:** melhores condições de escuta e comunicação em salas de aula e formação, quando o diagnóstico confirma reverberação excessiva.
-2. **Serviços públicos e saúde:** maior conforto acústico em recepções, salas de espera e áreas de atendimento.
+2. **Serviços públicos e saúde:** maior conforto acústico em receções, salas de espera e áreas de atendimento.
 3. **Empresas:** ambientes de reunião e trabalho com menor acumulação de reflexões e maior privacidade operacional, sem confundir absorção com isolamento.
 4. **Reabilitação de edifícios:** possibilidade de integrar o tratamento acústico em remodelações e adaptações de interiores, em vez de o deixar para depois da obra.
-5. **Compras mais responsáveis:** selecção baseada em documentação, desempenho, durabilidade, manutenção e custo total, em vez de aparência ou preço unitário.
+5. **Compras mais responsáveis:** seleção baseada em documentação, desempenho, durabilidade, manutenção e custo total, em vez de aparência ou preço unitário.
 
-A contribuição para a sociedade depende da escolha correcta do produto, da instalação, da manutenção e da avaliação do resultado. O objectivo é resolver um problema real do espaço, e não acrescentar painéis apenas como elemento decorativo.
+A contribuição para a sociedade depende da escolha correcta do produto, da instalação, da manutenção e da avaliação do resultado. O objetivo é resolver um problema real do espaço, e não acrescentar painéis apenas como elemento decorativo.
 
 ## Como pode a HMATIAS participar?
 
-A HMATIAS pode receber os requisitos, organizar a consulta aos fornecedores, comparar referências, solicitar fichas técnicas e amostras e coordenar o fornecimento. Quando o contrato e o projecto o prevejam, os trabalhos complementares de construção, adaptação e instalação podem ser definidos no âmbito da intervenção.
+A HMATIAS pode receber os requisitos, organizar a consulta aos fornecedores, comparar referências, solicitar fichas técnicas e amostras e coordenar o fornecimento. Quando o contrato e o projeto o prevejam, os trabalhos complementares de construção, adaptação e instalação podem ser definidos no âmbito da intervenção.
 
-A selecção de um sistema deve ser confirmada caso a caso. A HMATIAS não deve afirmar que uma referência cumpre requisitos de incêndio, absorção, higiene ou durabilidade sem documentação válida do fabricante e validação para a aplicação prevista.
+A seleção de um sistema deve ser confirmada caso a caso. A HMATIAS não deve afirmar que uma referência cumpre requisitos de incêndio, absorção, higiene ou durabilidade sem documentação válida do fabricante e validação para a aplicação prevista.
 
 ## Perguntas frequentes
 
@@ -131,7 +131,7 @@ Não necessariamente. Painéis absorventes tratam principalmente reflexões dent
 
 ### É suficiente escolher um painel com NRC elevado?
 
-Não. O NRC não substitui a análise por frequência, o volume da sala, a posição dos painéis, o objectivo acústico e as condições de instalação. A proposta deve corresponder ao problema medido ou descrito.
+Não. O NRC não substitui a análise por frequência, o volume da sala, a posição dos painéis, o objetivo acústico e as condições de instalação. A proposta deve corresponder ao problema medido ou descrito.
 
 ### É melhor instalar no tecto ou nas paredes?
 
@@ -139,11 +139,11 @@ Depende da geometria, das superfícies existentes, das fontes sonoras, da ocupa�
 
 ### Que edifícios podem beneficiar?
 
-Escolas, salas de formação, escritórios, auditórios, recepções, centros de atendimento, bibliotecas e espaços polivalentes podem justificar uma avaliação. A necessidade deve ser confirmada no local.
+Escolas, salas de formação, escritórios, auditórios, receções, centros de atendimento, bibliotecas e espaços polivalentes podem justificar uma avaliação. A necessidade deve ser confirmada no local.
 
 ### A HMATIAS já executou instalações acústicas?
 
-Esta linha está em preparação para 2027. A HMATIAS não apresenta ainda estes sistemas como obra concluída ou instalação executada. As referências, documentação, condições de fornecimento e âmbito de instalação serão confirmados por projecto.
+Esta linha está em preparação para 2027. A HMATIAS não apresenta ainda estes sistemas como obra concluída ou instalação executada. As referências, documentação, condições de fornecimento e âmbito de instalação serão confirmados por projeto.
 
 ## Próximo passo
 
