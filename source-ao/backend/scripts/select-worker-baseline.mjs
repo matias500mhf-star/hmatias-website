@@ -1,6 +1,10 @@
 import {readFileSync,appendFileSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
+import {
+  getWorkerVersionReleaseSha,
+  resolveDeployableVersion
+} from './deploy-worker-version.mjs';
 
 function deploymentList(payload){
   if(Array.isArray(payload)) return payload;
@@ -47,22 +51,63 @@ export function selectActiveWorkerVersion(payload,workerName='Worker'){
   };
 }
 
+/**
+ * Verify the selected active version is still rollback-deployable before the
+ * workflow performs any staging writes. If it has aged out, resolve only to a
+ * deployable version carrying the same full release SHA.
+ */
+export async function resolveActiveWorkerBaseline({
+  payload,workerName,accountId,token,fetchImpl=fetch
+}){
+  const selected=selectActiveWorkerVersion(payload,workerName);
+  const releaseSha=await getWorkerVersionReleaseSha({
+    accountId,token,workerName,versionId:selected.versionId,fetchImpl
+  });
+  const deployableVersionId=await resolveDeployableVersion({
+    accountId,token,workerName,versionId:selected.versionId,releaseSha,fetchImpl
+  });
+  return {
+    ...selected,
+    versionId:deployableVersionId,
+    releaseSha:releaseSha||''
+  };
+}
+
 async function main(){
   const [apiPath,webPath,githubEnv]=process.argv.slice(2);
   if(!apiPath||!webPath||!githubEnv){
     throw new Error('Usage: node scripts/select-worker-baseline.mjs <api-json> <web-json> <github-env>');
   }
 
-  const api=selectActiveWorkerVersion(JSON.parse(readFileSync(apiPath,'utf8')),'API Worker');
-  const web=selectActiveWorkerVersion(JSON.parse(readFileSync(webPath,'utf8')),'web Worker');
+  const accountId=process.env.CLOUDFLARE_ACCOUNT_ID||'';
+  const token=process.env.CLOUDFLARE_API_TOKEN||'';
+  if(!accountId.trim()||!token.trim()){
+    throw new Error('CLOUDFLARE_ACCOUNT_ID and CLOUDFLARE_API_TOKEN are required to preflight rollback baselines');
+  }
+
+  const api=await resolveActiveWorkerBaseline({
+    payload:JSON.parse(readFileSync(apiPath,'utf8')),
+    workerName:'source-ao-api-staging',
+    accountId,token
+  });
+  const web=await resolveActiveWorkerBaseline({
+    payload:JSON.parse(readFileSync(webPath,'utf8')),
+    workerName:'source-ao-web-staging',
+    accountId,token
+  });
 
   appendFileSync(
     githubEnv,
-    `SOURCE_AO_BASELINE_API_VERSION=${api.versionId}\nSOURCE_AO_BASELINE_WEB_VERSION=${web.versionId}\n`
+    [
+      `SOURCE_AO_BASELINE_API_VERSION=${api.versionId}`,
+      `SOURCE_AO_BASELINE_WEB_VERSION=${web.versionId}`,
+      `SOURCE_AO_BASELINE_API_RELEASE_SHA=${api.releaseSha}`,
+      `SOURCE_AO_BASELINE_WEB_RELEASE_SHA=${web.releaseSha}`
+    ].join('\n')+'\n'
   );
 
-  console.log(`Selected latest API deployment ${api.deploymentId||'unknown'} at ${api.createdOn}: version ${api.versionId}`);
-  console.log(`Selected latest web deployment ${web.deploymentId||'unknown'} at ${web.createdOn}: version ${web.versionId}`);
+  console.log(`Selected deployable API baseline ${api.deploymentId||'unknown'} at ${api.createdOn}: version ${api.versionId}; release SHA ${api.releaseSha||'unavailable'}`);
+  console.log(`Selected deployable web baseline ${web.deploymentId||'unknown'} at ${web.createdOn}: version ${web.versionId}; release SHA ${web.releaseSha||'unavailable'}`);
 }
 
 if(process.argv[1]&&fileURLToPath(import.meta.url)===resolve(process.argv[1])){
