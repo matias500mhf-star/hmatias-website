@@ -15,7 +15,7 @@ export interface Project {
   altEn: string;
 }
 
-/** Four selected records: site preparation, rural pavilions, embedded installations and metal structures. */
+/** Three selected supporting records: site preparation, rural pavilions and embedded installations. The panoramic metal-structure photograph is used as the homepage hero. */
 export const projects: Project[] = [
   {
     category: "Infraestrutura",
