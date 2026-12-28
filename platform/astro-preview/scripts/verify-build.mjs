@@ -889,7 +889,7 @@ const englishRoutes = [
   ["en/clean", /Cleaning and hygiene products for business supply/, /Identify the item, required quantity, format and delivery location to request a quotation/],
   ["en/supply", /Technical catalogues\./, /Availability, compliance documents, price and lead time are confirmed before a proposal\./i],
   ["en/business-services", /Administrative,/, /Professional CV structuring/],
-  ["en/works-catalogue", /Works catalogue/, /Pavilions with metal roofing/],
+  ["en/works-catalogue", /Works catalogue/, /Metal roof intervention/],
   ["en/blog", /Practical Guides/, /FEATURED/],
   ["en/blog/how-to-prepare-a-comparable-supply-quotation", /How to prepare a quotation request/, /quantity and unit/i],
   ["en/blog/documented-metal-roof-intervention", /Documented metal roof intervention/, /localised replacement/i],
