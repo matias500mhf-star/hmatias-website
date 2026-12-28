@@ -129,8 +129,8 @@ assert.doesNotMatch(mainNavHtml, /instagram|wa\.me/i, "Social networks must rema
 const servicesSubmenuPt = mainNavHtml.match(/<div id="nav-services-submenu"[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? "";
 assert.match(servicesSubmenuPt, /href="\/supply\/"[^>]*>Aquisição e fornecimento/, "Supply & Procurement must remain a business area inside the Services submenu");
 assert.doesNotMatch(mainNavHtml, /class="nav-link nav-supply"/, "Supply must not appear as a duplicate top-level navigation item");
-const projectsSubmenuPt = mainNavHtml.match(/<div id="nav-projects-submenu"[^>]*>([\\s\\S]*?)<\\/div>/)?.[1] ?? "";
-assert.match(projectsSubmenuPt, /href="\\/#projetos-2027"[^>]*>Soluções 2027/, "Projects menu must link directly to the 2027 initiatives");
+const projectsSubmenuPt = mainNavHtml.split('id="nav-projects-submenu"')[1]?.split("</div>")[0] ?? "";
+assert.ok(projectsSubmenuPt.includes('href="/#projetos-2027"') && projectsSubmenuPt.includes("Soluções 2027"), "Projects menu must link directly to the 2027 initiatives");
 assert.match(html, /mailto:geral@comercialhmatiasps\.com/, "Footer commercial mail link is missing");
 assert.match(html, /tel:\+244948806673/, "Footer telephone link is missing");
 assert.match(html, /SOURCE AO/, "Source AO footer link is missing");
@@ -293,12 +293,12 @@ assert.match(englishHomeHtml, /Acoustic panels and ceiling systems/, "English ho
 assert.match(englishHomeHtml, /solar-powered options/, "English homepage supply summary must include solar pumping solutions");
 assert.match(html, /PROJETOS E SOLUÇÕES EM DESENVOLVIMENTO · 2027/, "Portuguese homepage must identify its 2027 acoustic and solar-pumping initiatives");
 assert.match(html, /id="projetos-2027"/, "Portuguese 2027 solutions section must have a stable navigation anchor");
-assert.match(html, /href="\\/contacto\\/?service=supply&amp;request=supply"/, "Portuguese acoustic and solar initiatives must lead to a preselected supply enquiry");
+assert.ok(html.includes('href="/contacto/?service=supply&amp;request=supply"'), "Portuguese acoustic and solar initiatives must lead to a preselected supply enquiry");
 assert.match(html, /href="\/blog\/paineis-acusticos-angola-especificacao-impacto\//, "Portuguese homepage must link to the acoustic technical guide");
 assert.match(html, /href="\/blog\/bombagem-solar-angola-dimensionamento-impacto\//, "Portuguese homepage must link to the solar pumping technical guide");
 assert.match(englishHomeHtml, /PROJECTS AND SOLUTIONS IN DEVELOPMENT · 2027/, "English homepage must identify its 2027 acoustic and solar-pumping initiatives");
 assert.match(englishHomeHtml, /id="projects-2027"/, "English 2027 solutions section must have a stable navigation anchor");
-assert.match(englishHomeHtml, /href="\\/en\\/contact\\/?service=supply&amp;request=supply"/, "English acoustic and solar initiatives must lead to a preselected supply enquiry");
+assert.ok(englishHomeHtml.includes('href="/en/contact/?service=supply&amp;request=supply"'), "English acoustic and solar initiatives must lead to a preselected supply enquiry");
 assert.match(englishHomeHtml, /href="\/en\/blog\/acoustic-panels-angola-specification-impact\//, "English homepage must link to the acoustic technical guide");
 assert.match(englishHomeHtml, /href="\/en\/blog\/solar-water-pumping-angola-sizing-impact\//, "English homepage must link to the solar pumping technical guide");
 assert.match(footerHtml ?? "", /<a\b[^>]*href="\/empresa\/"[^>]*>\s*Sobre a HMATIAS\s*<\/a>/, "Footer About link must point to the About page");
@@ -807,7 +807,7 @@ for (const fact of ["5001578065", "24.094-23", "2023", "Viana"]) {
 assert.equal((aboutHtml.match(/class="about-purpose-card(?:\s|")/g) || []).length, 0, "About page must not reintroduce repetitive purpose/process cards");
 assert.equal((aboutHtml.match(/class="about-process-list"/g) || []).length, 1, "About page must show one concise operating-method section");
 assert.equal((aboutHtml.match(/class="about-process-step"/g) || []).length, 4, "About page must explain the four operating stages");
-assert.match(aboutText, /Recepção e enquadramento/, "About page must explain how HMATIAS receives and defines requests");
+assert.match(aboutText, /Receção e enquadramento/, "About page must explain how HMATIAS receives and defines requests");
 assert.equal((aboutHtml.match(/class="about-profile-data"/g) || []).length, 1, "About page must present the registered company data block");
 assert.doesNotMatch(aboutHtml, /source-ao-highlight|portfolio|project-gallery/i, "About page must not duplicate homepage platform or project sections");
 const aboutMainHtml = aboutHtml.match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? aboutHtml;
