@@ -768,7 +768,7 @@ assert.ok(credibilityHtml.includes("5001578065"), "Company NIF is missing from c
 assert.ok(credibilityHtml.includes("24.094-23"), "Commercial registration is missing from credibility page");
 assert.ok(credibilityHtml.includes("IDENTIFICAÇÃO EMPRESARIAL"), "Company identification section is missing");
 assert.ok(credibilityHtml.includes("CONTACTO OFICIAL"), "Official contact section is missing");
-assert.ok(credibilityHtml.includes("HMATIAS - PRESTAÇÃO DE SERVIÇOS, (SU), LDA"), "Company legal name must match the official company profile");
+assert.ok(credibilityHtml.includes("HMATIAS – Prestação de Serviços, (SU), LDA."), "Company legal name must match the official company profile");
 assert.match(credibilityHtml, /Certificado n.º 3451\/2026/, "MPME certificate number must be displayed accurately");
 assert.match(credibilityHtml, /classificação Microempresa/, "MPME classification must be described accurately");
 assert.match(credibilityHtml, /A certificação ainda não foi emitida/, "ISO 9001 must not be presented as certified");
