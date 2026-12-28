@@ -241,7 +241,7 @@ for (const href of ["/en/#inicio", "/en/about/", "/en/credibility/", "/en/#partn
 }
 assert.doesNotMatch(englishNavHtml, /instagram|wa\.me/i, "Social networks must remain outside the English primary navigation");
 const servicesSubmenuEn = englishNavHtml.match(/<div id="nav-services-submenu"[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? "";
-assert.match(servicesSubmenuEn, /href="\/en\/supply\/"[^>]*>Supply & Procurement/, "Supply & Procurement must remain a business area inside the English Services submenu");
+assert.match(servicesSubmenuEn, /href="\/en\/supply\/"[^>]*>Supply &(?:amp;)? Procurement/, "Supply & Procurement must remain a business area inside the English Services submenu");
 const englishFooterHtml = englishHomeHtml.match(/<footer class="site-footer"[\s\S]*?<\/footer>/)?.[0];
 assert.ok(englishFooterHtml, "English homepage footer is missing");
 const englishFooterOrder = ["footer-identity", "footer-explore", "footer-operations", "footer-contacts"]
