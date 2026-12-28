@@ -287,7 +287,7 @@ assert.match(html, /Ferramentas diamantadas/, "Portuguese homepage Supply summar
 assert.match(html, /Shakti Pumps/, "Portuguese homepage Supply summary must identify the pumping catalogue");
 assert.match(html, /SYNVOR Industrial/, "Portuguese homepage Supply summary must identify the diamond-tool catalogue");
 assert.match(html, /ADY-FERRAZ/, "Portuguese homepage Supply summary must identify the PPE/workwear catalogue");
-assert.match(englishHomeHtml, /diamond tools/, "English homepage Supply summary must name the HMATIAS technical catalogue");
+assert.match(englishHomeHtml, /diamond-tool references/, "English homepage Supply summary must name the HMATIAS technical catalogue");
 assert.match(englishHomeHtml, /Shakti Pumps/, "English homepage Supply summary must identify the pumping catalogue");
 assert.match(englishHomeHtml, /SYNVOR Industrial/, "English homepage Supply summary must identify the diamond-tool catalogue");
 assert.match(englishHomeHtml, /ADY-FERRAZ/, "English homepage Supply summary must identify the PPE/workwear catalogue");
@@ -310,7 +310,7 @@ assert.doesNotMatch(html, /OBRA REAL HMATIAS|IMAGENS DE TRABALHOS REAIS/, "Portu
 for (const activity of ["Construção e remodelação", "Manutenção de instalações", "Aquisição e fornecimento", "Serviços empresariais"]) {
   assert.ok(html.includes(activity), `Activity missing: ${activity}`);
 }
-for (const project of ["Preparação de Terreno", "Pavilhões com Cobertura Metálica", "Montagem de Estrutura Metálica"]) {
+for (const project of ["Preparação de Terreno", "Pavilhões com Cobertura Metálica", "Instalações Técnicas Embutidas"]) {
   assert.ok(html.includes(project), `Selected homepage project missing: ${project}`);
 }
 assert.equal((html.match(/class="project-card"/g) || []).length, 3, "Portuguese homepage must show three selected supporting project photographs");
@@ -322,6 +322,8 @@ const blogHtml = readFileSync(blogPath, "utf8");
 assert.match(blogHtml, /Novidades e conhecimento técnico/, "Portuguese Blog must position updates and applied technical knowledge");
 assert.match(blogHtml, /Painéis acústicos/, "Portuguese Blog must include acoustic technical content");
 assert.match(blogHtml, /Bombagem solar/, "Portuguese Blog must include solar pumping technical content");
+assert.match(blogHtml, /Guias técnicos/, "Portuguese Blog must group evergreen articles as technical guides");
+assert.match(blogHtml, /Obras documentadas/, "Portuguese Blog must group work records separately from technical guides");
 assert.ok(blogHtml.includes("/blog/como-preparar-um-pedido-de-cotacao/"), "Blog must link to its published Supply guide");
 assert.ok(!blogHtml.includes("EM PREPARAÇÃO"), "The blog must not present the featured article as a placeholder");
 assert.match(blogHtml, /editorial-feature-visual/, "Featured Blog article must include an editorial image");
@@ -335,6 +337,8 @@ assert.match(englishBlogHtml, /images\.unsplash\.com/, "English Blog must use it
 assert.match(englishBlogHtml, /Updates and technical insight/, "English Blog must position updates and applied technical knowledge");
 assert.match(englishBlogHtml, /Acoustic panels/, "English Blog must include acoustic technical content");
 assert.match(englishBlogHtml, /solar water pumping/i, "English Blog must include solar water pumping technical content");
+assert.match(englishBlogHtml, /Technical guides/, "English Blog must group evergreen articles as technical guides");
+assert.match(englishBlogHtml, /Documented work/, "English Blog must group work records separately from technical guides");
 
 const brochurePtPath = join(outDir, "brochura-institucional", "index.html");
 const brochureEnPath = join(outDir, "en", "company-brochure", "index.html");
