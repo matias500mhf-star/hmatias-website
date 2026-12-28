@@ -7,7 +7,7 @@ import ProjectGallery from "../components/ProjectGallery.astro";
 import PartnerSection from "../components/PartnerSection.astro";
 import ContactSection from "../components/ContactSection.astro";
 import SiteFooter from "../components/SiteFooter.astro";
-import heroPhoto from "../../../../images/catalogue/instalacoes-embutidas-construcao.webp";
+import heroPhoto from "../../../../projeto-2.jpg";
 ---
 
 <BaseLayout
@@ -34,14 +34,14 @@ import heroPhoto from "../../../../images/catalogue/instalacoes-embutidas-constr
       <div class="hero-image-wrap">
         <Picture
           src={heroPhoto}
-          alt="Interior de edifício em construção com tubagens e caixas técnicas embutidas nas paredes"
+          alt="Vista panorâmica de uma estrutura metálica em montagem sobre apoios de alvenaria"
           widths={[480, 720, 960, 1120]}
           sizes="(max-width: 900px) 100vw, 50vw"
           formats={["avif", "webp"]} fallbackFormat="jpg"
           quality={92}
           loading="eager"
           fetchpriority="high" decoding="async" />
-        <div class="image-index"><span>01</span><span>INSTALAÇÕES TÉCNICAS · TUBAGENS E CAIXAS EMBUTIDAS</span></div>
+        <div class="image-index"><span>01</span><span>ESTRUTURA METÁLICA · MONTAGEM</span></div>
       </div>
       <div class="hero-side-note">CONSTRUÇÃO CIVIL · INSTALAÇÕES TÉCNICAS</div>
     </section>
@@ -86,7 +86,7 @@ import heroPhoto from "../../../../images/catalogue/instalacoes-embutidas-constr
       </div>
     </section>
 
-    <section class="home-2027 section-pad" aria-labelledby="home-2027-heading">
+    <section class="home-2027 section-pad" id="projetos-2027" aria-labelledby="home-2027-heading">
       <div class="home-2027-intro">
         <p class="section-kicker">PROJETOS E SOLUÇÕES EM DESENVOLVIMENTO · 2027</p>
         <h2 id="home-2027-heading">Duas frentes técnicas.<br /><em>Problemas concretos a resolver.</em></h2>
@@ -98,14 +98,14 @@ import heroPhoto from "../../../../images/catalogue/instalacoes-embutidas-constr
           <h3>Painéis acústicos para espaços de aprendizagem e trabalho</h3>
           <p>Tratamento de reverberação em salas de aula, formação, escritórios, auditórios e atendimento. O objectivo é apoiar a inteligibilidade da fala e o conforto sonoro, a partir da medição ou avaliação das condições da sala.</p>
           <p class="home-2027-impact"><strong>Impacto esperado</strong> Comunicação mais clara, menor acumulação de reflexões e melhores condições de utilização dos espaços. Painéis absorventes não substituem isolamento acústico entre compartimentos.</p>
-          <a href="/blog/paineis-acusticos-angola-especificacao-impacto/">Consultar critérios técnicos e aplicações <span aria-hidden="true">↗</span></a>
+          <div class="home-2027-actions"><a href="/blog/paineis-acusticos-angola-especificacao-impacto/">Consultar critérios técnicos e aplicações <span aria-hidden="true">↗</span></a><a class="home-2027-cta" href="/contacto/?service=supply&request=supply">Solicitar avaliação técnica e cotação <span aria-hidden="true">↗</span></a></div>
         </article>
         <article class="home-2027-card">
           <span class="home-2027-number">02 · ÁGUA E ENERGIA SOLAR</span>
           <h3>Sistemas de bombagem solar para agricultura e abastecimento</h3>
           <p>Consulta de bombas, motores, controladores, módulos fotovoltaicos e armazenamento de água, dimensionados pela fonte, caudal, altura manométrica e consumo real.</p>
           <p class="home-2027-impact"><strong>Impacto esperado</strong> Menor dependência de combustível em locais adequados, maior previsibilidade de abastecimento e apoio à produção agrícola, sempre com gestão sustentável da captação de água.</p>
-          <a href="/blog/bombagem-solar-angola-dimensionamento-impacto/">Consultar dimensionamento e impacto potencial <span aria-hidden="true">↗</span></a>
+          <div class="home-2027-actions"><a href="/blog/bombagem-solar-angola-dimensionamento-impacto/">Consultar dimensionamento e impacto potencial <span aria-hidden="true">↗</span></a><a class="home-2027-cta" href="/contacto/?service=supply&request=supply">Solicitar avaliação técnica e cotação <span aria-hidden="true">↗</span></a></div>
         </article>
       </div>
       <p class="home-2027-note">A selecção de equipamentos, o desempenho, o investimento, a disponibilidade e o âmbito de instalação serão confirmados caso a caso. A HMATIAS não apresenta estas iniciativas como obras executadas.</p>
@@ -161,8 +161,8 @@ import heroPhoto from "../../../../images/catalogue/instalacoes-embutidas-constr
 .home-2027-card>p{margin:0;color:#dceafa;font-size:12px;line-height:1.8}
 .home-2027-impact{margin-top:16px!important;padding-top:14px;border-top:1px solid #ffffff2b}
 .home-2027-impact strong{display:block;margin-bottom:4px;color:#e2c98e;font-size:9px;letter-spacing:.1em;text-transform:uppercase}
-.home-2027-card>a{display:inline-flex;justify-content:space-between;gap:12px;margin-top:auto;padding-top:22px;color:#fff;font-size:10px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.home-2027-actions{display:grid;gap:12px;margin-top:auto;padding-top:22px}.home-2027-card>a{display:inline-flex;justify-content:space-between;gap:12px;margin-top:0;padding-top:0;color:#fff;font-size:10px;font-weight:700;text-decoration:underline;text-underline-offset:4px}.home-2027-card>a.home-2027-cta{width:max-content;max-width:100%;padding:10px 12px;background:#fff;color:var(--hm-navy);text-decoration:none}.home-2027-card>a.home-2027-cta:hover{background:#dceafa}
 .home-2027-note{max-width:1200px;margin:22px auto 0;color:#b9d8ed;font-size:10px;line-height:1.7}
-@media(max-width:760px){.home-2027-grid{grid-template-columns:1fr}.home-2027-intro{text-align:left}.home-2027-intro>p:last-child{margin-inline:0}.home-2027-card{padding:22px}}
+@media(max-width:760px){.home-2027-grid{grid-template-columns:1fr}.home-2027-intro{text-align:left}.home-2027-intro>p:last-child{margin-inline:0}.home-2027-card{padding:22px}.home-2027-card>a.home-2027-cta{width:100%}}
 </style>
 </BaseLayout>
