@@ -119,10 +119,10 @@ assert.match(html, /Voltar ao topo/, "Footer back-to-top link is missing");
 const mainNavHtml = html.match(/<nav class="main-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
 assert.ok(mainNavHtml, "Primary navigation is missing");
 const expectedPrimaryContactLabel = "Solicitar proposta comercial";
-for (const label of ["Início", "Sobre nós", "Áreas de negócio", "Projetos", "SOURCE AO", "Blog", expectedPrimaryContactLabel]) {
+for (const label of ["Início", "Sobre nós", "Serviços", "Fornecimento", "Projetos", "SOURCE AO", expectedPrimaryContactLabel]) {
   assert.ok(mainNavHtml.includes(label), "Portuguese primary navigation is missing: " + label);
 }
-for (const href of ["/#inicio", "/empresa/", "/credibilidade/", "/#parceiros", "/#servicos", "/construcao/", "/facilities/", "/supply/", "/business-services/", "/#projetos", "/catalogo-obras/", "/estaleiro/", "/source-ao/", "/source-ao/radar/", "/source-ao/smart-rfq/", "/source-ao/parceiros/", "/blog/"]) {
+for (const href of ["/#inicio", "/empresa/", "/credibilidade/", "/#parceiros", "/#servicos", "/construcao/", "/facilities/", "/supply/", "/business-services/", "/#projetos", "/catalogo-obras/", "/estaleiro/", "/source-ao/", "/source-ao/radar/", "/source-ao/smart-rfq/", "/source-ao/parceiros/"]) {
   assert.ok(mainNavHtml.includes('href="' + href + '"'), "Portuguese primary navigation destination is missing: " + href);
 }
 assert.doesNotMatch(mainNavHtml, /instagram|wa\.me/i, "Social networks must remain outside the primary navigation");
@@ -231,10 +231,10 @@ assert.doesNotMatch(englishHomeHtml, /href=["\']https?:\/\/(?:www\.)?synvor-indu
 const englishNavHtml = englishHomeHtml.match(/<nav class="main-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
 assert.ok(englishNavHtml, "English primary navigation is missing");
 const expectedEnglishContactLabel = "Request a commercial quotation";
-for (const label of ["Home", "About us", "Business areas", "Projects", "SOURCE AO", "Blog", expectedEnglishContactLabel]) {
+for (const label of ["Home", "About us", "Services", "Supply", "Projects", "SOURCE AO", expectedEnglishContactLabel]) {
   assert.ok(englishNavHtml.includes(label), "English primary navigation is missing: " + label);
 }
-for (const href of ["/en/#inicio", "/en/about/", "/en/credibility/", "/en/#partners", "/en/#services", "/en/construction/", "/en/facilities/", "/en/supply/", "/en/business-services/", "/en/#projects", "/en/works-catalogue/", "/en/integrated-yard/", "/en/source-ao/", "/en/source-ao/radar/", "/en/source-ao/smart-rfq/", "/en/source-ao/partners/", "/en/blog/"]) {
+for (const href of ["/en/#inicio", "/en/about/", "/en/credibility/", "/en/#partners", "/en/#services", "/en/construction/", "/en/facilities/", "/en/supply/", "/en/business-services/", "/en/#projects", "/en/works-catalogue/", "/en/integrated-yard/", "/en/source-ao/", "/en/source-ao/radar/", "/en/source-ao/smart-rfq/", "/en/source-ao/partners/"]) {
   assert.ok(englishNavHtml.includes('href="' + href + '"'), "English primary navigation destination is missing: " + href);
 }
 assert.doesNotMatch(englishNavHtml, /instagram|wa\.me/i, "Social networks must remain outside the English primary navigation");
@@ -1351,14 +1351,14 @@ for (const pagePath of generatedPages) {
     ? "Request a commercial quotation"
     : "Solicitar proposta comercial";
   const expectedNavigationLabels = isEnglishPage
-    ? ["Home", "About us", "Business areas", "Projects", "SOURCE AO", "Blog", expectedNavigationContactLabel]
-    : ["Início", "Sobre nós", "Áreas de negócio", "Projetos", "SOURCE AO", "Blog", expectedNavigationContactLabel];
+    ? ["Home", "About us", "Services", "Supply", "Projects", "SOURCE AO", expectedNavigationContactLabel]
+    : ["Início", "Sobre nós", "Serviços", "Fornecimento", "Projetos", "SOURCE AO", expectedNavigationContactLabel];
   for (const label of expectedNavigationLabels) {
     assert.ok(pageNav.includes(label), "Primary navigation label " + label + " is missing: " + relativePagePath);
   }
   const expectedNavigationTargets = isEnglishPage
-    ? ["/en/#inicio", "/en/about/", "/en/credibility/", "/en/#partners", "/en/#services", "/en/construction/", "/en/facilities/", "/en/supply/", "/en/business-services/", "/en/#projects", "/en/works-catalogue/", "/en/integrated-yard/", "/en/source-ao/", "/en/source-ao/radar/", "/en/source-ao/smart-rfq/", "/en/source-ao/partners/", "/en/blog/"]
-    : ["/#inicio", "/empresa/", "/credibilidade/", "/#parceiros", "/#servicos", "/construcao/", "/facilities/", "/supply/", "/business-services/", "/#projetos", "/catalogo-obras/", "/estaleiro/", "/source-ao/", "/source-ao/radar/", "/source-ao/smart-rfq/", "/source-ao/parceiros/", "/blog/"];
+    ? ["/en/#inicio", "/en/about/", "/en/credibility/", "/en/#partners", "/en/#services", "/en/construction/", "/en/facilities/", "/en/supply/", "/en/business-services/", "/en/#projects", "/en/works-catalogue/", "/en/integrated-yard/", "/en/source-ao/", "/en/source-ao/radar/", "/en/source-ao/smart-rfq/", "/en/source-ao/partners/"]
+    : ["/#inicio", "/empresa/", "/credibilidade/", "/#parceiros", "/#servicos", "/construcao/", "/facilities/", "/supply/", "/business-services/", "/#projetos", "/catalogo-obras/", "/estaleiro/", "/source-ao/", "/source-ao/radar/", "/source-ao/smart-rfq/", "/source-ao/parceiros/"];
   for (const href of expectedNavigationTargets) {
     assert.ok(pageNav.includes('href="' + href + '"'), "Primary navigation destination " + href + " is missing: " + relativePagePath);
   }
