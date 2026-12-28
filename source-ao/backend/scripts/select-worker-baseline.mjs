@@ -64,7 +64,8 @@ export async function resolveActiveWorkerBaseline({
     accountId,token,workerName,versionId:selected.versionId,fetchImpl
   });
   const deployableVersionId=await resolveDeployableVersion({
-    accountId,token,workerName,versionId:selected.versionId,releaseSha,fetchImpl
+    accountId,token,workerName,versionId:selected.versionId,releaseSha,
+    minimumHeadroom:15,fetchImpl
   });
   return {
     ...selected,
