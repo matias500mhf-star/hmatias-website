@@ -92,14 +92,19 @@ async function listDeployableVersions({accountId,token,workerName,fetchImpl=fetc
  * same full Git commit SHA in its Worker version annotations.
  */
 export async function resolveDeployableVersion({
-  accountId,token,workerName,versionId,releaseSha,fetchImpl=fetch
+  accountId,token,workerName,versionId,releaseSha,minimumHeadroom=0,fetchImpl=fetch
 }){
   assertCredentials({accountId,token,workerName});
   if(typeof versionId!=='string'||!UUID.test(versionId)) throw new Error('A valid Worker version UUID is required');
+  if(!Number.isInteger(minimumHeadroom)||minimumHeadroom<0||minimumHeadroom>=DEPLOYABLE_WINDOW){
+    throw new Error(`minimumHeadroom must be an integer between 0 and ${DEPLOYABLE_WINDOW-1}`);
+  }
   const deployable=await listDeployableVersions({accountId,token,workerName,fetchImpl});
   const wanted=versionId.toLowerCase();
+  const safeWindow=DEPLOYABLE_WINDOW-minimumHeadroom;
+  const pinnedIndex=deployable.findIndex(version=>String(version?.id??'').toLowerCase()===wanted);
 
-  if(deployable.some(version=>String(version?.id??'').toLowerCase()===wanted)){
+  if(pinnedIndex>=0&&pinnedIndex<safeWindow){
     return versionId;
   }
 
@@ -112,17 +117,20 @@ export async function resolveDeployableVersion({
   }
 
   if(targetSha){
-    const match=deployable.find(version=>releaseShaFromVersion(version)===targetSha);
+    const match=deployable.find((version,index)=>index<safeWindow&&releaseShaFromVersion(version)===targetSha);
     if(match?.id){
-      console.warn(`Pinned ${workerName} version ${versionId} is no longer deployable; resolved commit ${targetSha} to available version ${match.id}.`);
+      console.warn(`Pinned ${workerName} version ${versionId} is outside the safe rollback headroom; resolved commit ${targetSha} to available version ${match.id}.`);
       return match.id;
     }
   }
 
+  const reason=pinnedIndex<0
+    ? `outside the ${DEPLOYABLE_WINDOW} most recent deployable versions`
+    : `inside the deployable window but only ${DEPLOYABLE_WINDOW-1-pinnedIndex} newer-version slots remain`;
   throw new Error(
-    `Version ${versionId} of ${workerName} is outside the ${DEPLOYABLE_WINDOW} most recent deployable versions. `
+    `Version ${versionId} of ${workerName} is ${reason}; ${minimumHeadroom} version slots must be reserved for this staging run. `
     +(targetSha
-      ? `No deployable version for commit ${targetSha} is available. Re-upload the known-good commit to mint a fresh version before continuing.`
+      ? `No deployable version for commit ${targetSha} has sufficient headroom. Re-upload the known-good commit to mint a fresh version before continuing.`
       : 'The original version has no readable full commit SHA annotation. Re-upload the known-good commit with a commit-bearing --message to mint a fresh version before continuing.')
   );
 }
