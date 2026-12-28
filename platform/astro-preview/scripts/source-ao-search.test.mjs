@@ -36,9 +36,10 @@ test("configured SOURCE AO search uses the public procurement mission endpoint",
   assert.ok(search.indexOf("SourceAOAPI.procurementMission") < search.indexOf("SourceAOAPI.search("), "structured review must run before public catalogue search");
 });
 
-test("HMATIAS PT/EN navigation uses localised supply labels without literal quotation marks", () => {
-  assert.ok(header.includes('class="nav-link nav-supply"'));
-  assert.ok(header.includes('isEnglish ? "Supply" : "Fornecimento"'));
+test("HMATIAS PT/EN navigation keeps Supply inside the Services submenu with localised labels", () => {
+  assert.ok(header.includes('id="nav-services-submenu"'));
+  assert.match(header, /<a href=\{isEnglish \? "\/en\/supply\/" : "\/supply\/"\}[^>]*>\{isEnglish \? "Supply & Procurement" : "Aquisição e fornecimento"\}<\/a>/);
+  assert.equal(header.includes('class="nav-link nav-supply"'), false);
   assert.equal(header.includes('class="nav-link nav-blog"'), false);
   assert.equal(header.includes('>"Supply & Procurement"</a>'), false);
 });
