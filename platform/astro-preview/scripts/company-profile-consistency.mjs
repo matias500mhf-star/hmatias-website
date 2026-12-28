@@ -39,6 +39,9 @@ for (const path of ["src/pages/empresa/index.astro", "src/pages/en/about/index.a
   assert.doesNotMatch(page, /<section class="about-purpose|<section class="about-process/, `${path} must not contain duplicate company-process sections.`);
 }
 
+const footer = readFileSync(resolve(process.cwd(), "src/components/SiteFooter.astro"), "utf8");
+assert.doesNotMatch(footer, /footer-slogan|We build trust\\. We deliver solutions\\.|Construímos confiança\\. Entregamos soluções\\./, "The institutional footer must remain factual rather than repeat a generic slogan.");
+
 const navigation = readFileSync(resolve(process.cwd(), "src/components/SiteHeader.astro"), "utf8");
 assert.match(navigation, /class="nav-link nav-supply"/, "Supply must be a direct primary-navigation destination.");
 assert.doesNotMatch(navigation, /class="nav-link nav-blog"/, "The Blog should remain outside the primary navigation.");
