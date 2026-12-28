@@ -8,16 +8,13 @@ import { getCollection } from "astro:content";
 const posts = (await getCollection("blog", ({ data }) => !data.draft && data.language === "pt-AO")).sort((a,b)=>b.data.pubDate.valueOf()-a.data.pubDate.valueOf());
 const featured = posts[0];
 const featuredDate = featured?.data.pubDate.toLocaleDateString("pt-AO",{day:"2-digit",month:"long",year:"numeric"});
-const normaliseCategory = (category) => {
-  const value = category.toLocaleLowerCase("en");
-  if (/document|work record|obra/.test(value)) return "Obras documentadas";
-  if (/supply|procurement|fornecimento|compras/.test(value)) return "Fornecimento e compras";
-  if (/acoust|acúst|solar|water|água|energy|energia/.test(value)) return "Soluções técnicas";
-  if (/maintenance|manutenção|construction|construção|metal|roof|cobertura|infrastructure|infraestrutura/.test(value)) return "Construção e manutenção";
-  return "Guias e operações";
+const editorialGroup = (post) => {
+  if (post.data.contentType === "case-study") return "Obras documentadas";
+  if (post.data.contentType === "news" || post.data.contentType === "update") return "Novidades e actualizações";
+  return "Guias técnicos";
 };
-const categories = [...new Set(posts.map((post)=>normaliseCategory(post.data.category)))];
-const categoryGroups = categories.map((category)=>({name:category,id:"categoria-"+category.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),items:posts.filter((post)=>normaliseCategory(post.data.category)===category&&post.id!==featured?.id)})).filter((group)=>group.items.length>0);
+const categories = [...new Set(posts.map(editorialGroup))];
+const categoryGroups = categories.map((category)=>({name:category,id:"categoria-"+category.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),items:posts.filter((post)=>editorialGroup(post)===category&&post.id!==featured?.id)})).filter((group)=>group.items.length>0);
 ---
 <BaseLayout title="Blog HMATIAS | Novidades, guias técnicos e obras documentadas" description="Guias técnicos e registos de obra sobre construção, manutenção, aquisição e fornecimento, acústica interior e bombagem solar em Angola, com critérios de especificação e controlo aplicáveis aos projetos da HMATIAS.">
   <div class="preview-bar"><span><i aria-hidden="true"></i> PUBLICAÇÕES HMATIAS</span><span>OBRAS · AQUISIÇÃO E FORNECIMENTO · OPERAÇÕES</span></div>
@@ -26,7 +23,7 @@ const categoryGroups = categories.map((category)=>({name:category,id:"categoria-
     <section class="editorial-hero" aria-labelledby="pages-blog-index-section-1-heading">
       <p class="section-kicker">HMATIAS / BLOG</p>
       <h1 id="pages-blog-index-section-1-heading">Novidades e conhecimento técnico.<br /><em>Registos de obra e guias práticos.</em></h1>
-      <p class="editorial-lead">Novidades da HMATIAS, guias técnicos e registos de obra documentados sobre construção, manutenção, fornecimento e soluções técnicas. As publicações mais recentes surgem por data e os artigos estão organizados em temas editoriais consistentes.</p>
+      <p class="editorial-lead">Actualizações da empresa, guias técnicos e registos de obra documentados. As publicações são ordenadas por data e separadas pela sua natureza editorial: novidades, conhecimento técnico e trabalhos documentados. Só os conteúdos classificados como novidade ou actualização aparecem nessa secção.</p>
     </section>
     <section class="editorial-body" aria-label="Artigos e temas">
       {featured && <>
