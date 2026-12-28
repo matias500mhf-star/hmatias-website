@@ -1458,13 +1458,17 @@ for (const [items, expectedPaths, label] of [
     assert.ok(items.some((item) => item.url.endsWith(path)), label + " portfolio must link to documented record " + path);
   }
 }
+const exposesPortfolioImage = (items, expectedPath) => items.some((item) => {
+  const images = Array.isArray(item.image) ? item.image : [item.image];
+  return images.some((image) => typeof image === "string" && image.endsWith(expectedPath));
+});
 for (const image of [
   "/images/hmatias/cobertura-metalica-substituicao.webp",
   "/images/hmatias/pavilhoes-rurais-concluidos.webp",
   "/images/hmatias/terraplanagem-preparacao-terreno.webp"
 ]) {
-  assert.ok(ptPortfolioItems.some((item) => item.image.endsWith(image)), "Portuguese ItemList must expose original portfolio image " + image);
-  assert.ok(enPortfolioItems.some((item) => item.image.endsWith(image)), "English ItemList must expose original portfolio image " + image);
+  assert.ok(exposesPortfolioImage(ptPortfolioItems, image), "Portuguese ItemList must expose original portfolio image " + image);
+  assert.ok(exposesPortfolioImage(enPortfolioItems, image), "English ItemList must expose original portfolio image " + image);
 }
 assert.doesNotMatch(cataloguePt, /id="obra-privada-luanda"|obra-privada-luanda/i, "Portuguese catalogue must not reintroduce the retired private Luanda photo record");
 assert.doesNotMatch(catalogueEn, /id="private-project-luanda"|obra-privada-luanda/i, "English catalogue must not reintroduce the retired private Luanda photo record");
