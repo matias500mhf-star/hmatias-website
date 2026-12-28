@@ -6,58 +6,123 @@ import SiteFooter from "../../components/SiteFooter.astro";
 import { company } from "../../data/site";
 import logo from "../../../../../logo-hmatias.png";
 import coverPhoto from "../../../../../images/catalogue/pavilhoes-rurais-concluidos.webp";
-import constructionPhoto from "../../../../../images/catalogue/alvenaria-elementos-estruturais.webp";
-import supplyPhoto from "../../../../../images/catalogue/chapas-cobertura-fornecimento.webp";
-import "../../styles/company-brochure.css";
+import warehousePhoto from "../../../../../images/catalogue/galpao-estrutura-metalica.webp";
+import earthworksPhoto from "../../../../../images/catalogue/terraplanagem-preparacao-terreno.webp";
+import roofPhoto from "../../../../../images/catalogue/cobertura-metalica-substituicao.webp";
+import pavilionsPhoto from "../../../../../images/catalogue/pavilhoes-rurais-concluidos.webp";
+import " ../../styles/company-brochure.css";
 ---
-<BaseLayout title="Brochura Institucional | HMATIAS" description="Brochura institucional HMATIAS: perfil empresarial, áreas de negócio, âmbito de serviços e contactos oficiais.">
-  <div class="preview-bar"><span><i aria-hidden="true"></i> HMATIAS · BROCHURA INSTITUCIONAL</span><span>DOCUMENTO DIGITAL · FORMATO DE IMPRESSÃO</span></div><SiteHeader />
-  <main class="brochure-page">
-    <div class="brochure-toolbar"><div><span class="brochure-toolbar-label">HMATIAS / PERFIL INSTITUCIONAL</span><p>Brochura preparada para impressão A4 ou gravação em PDF.</p></div><button class="button button-dark" type="button" id="brochure-print">Imprimir / guardar PDF <span>↗</span></button></div>
-    <section class="brochure-sheet brochure-cover">
-      <div class="brochure-head"><Image src={logo} alt="Logótipo oficial HMATIAS" widths={[160,240]} sizes="145px" format="webp" quality={90} /><span>PERFIL INSTITUCIONAL · ANGOLA</span></div>
-      <div class="brochure-cover-grid"><div class="brochure-cover-copy"><p class="brochure-kicker">CONSTRUÇÃO CIVIL · MANUTENÇÃO DE INSTALAÇÕES · FORNECIMENTO · SERVIÇOS EMPRESARIAIS</p><h1>Construção civil,<br /><em>manutenção e fornecimento técnico.</em></h1><p>A HMATIAS - Prestação de Serviços, (SU), Lda. é uma empresa angolana, em atividade desde 2023, que presta serviços a empresas, instituições e clientes particulares nas áreas de construção e remodelação, manutenção de instalações, Aquisição e fornecimento de materiais e serviços empresariais.</p><div class="brochure-meta"><span>LUANDA · ANGOLA</span><span>DESDE 2023</span><span>NIF 5001578065</span></div></div><figure class="brochure-cover-photo"><Picture src={coverPhoto} alt="Pavilhões com cobertura metálica e laterais abertas, registados no arquivo fotográfico HMATIAS" widths={[480,720,960,1120]} sizes="(max-width:760px) 100vw, 45vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={92} loading="eager" decoding="async" /><figcaption>PAVILHÕES · COBERTURA METÁLICA</figcaption></figure></div>
-      <div class="brochure-footer"><span>HMATIAS - PRESTAÇÃO DE SERVIÇOS, (SU), LDA</span><span>01 / 04</span></div>
-    </section>
-    <section class="brochure-sheet">
-      <div class="brochure-page-head"><Image src={logo} alt="HMATIAS" widths={[100,150]} sizes="98px" format="webp" quality={88} /><span>02 / ÁREAS DE NEGÓCIO</span></div>
-      <div class="brochure-title"><p class="brochure-kicker">QUATRO ÁREAS DE NEGÓCIO</p><h2>Serviços definidos<br /><em>por âmbito e requisitos.</em></h2><p>Construção civil, manutenção de instalações, aquisição de materiais e serviços empresariais. Cada pedido é avaliado segundo o âmbito, os requisitos técnicos, a localização, o prazo e os recursos necessários.</p></div>
-      <div class="brochure-area-grid">
-        <article><span>01</span><h3>Construção e remodelação</h3><p>Construção civil, remodelação, preparação de terrenos, pavimentos, coberturas, estruturas metálicas e intervenções em espaços de trabalho.</p></article>
-        <article><span>02</span><h3>Manutenção de instalações</h3><p>Manutenção preventiva e corretiva, limpeza profissional, conservação de edifícios e apoio operacional, definidos por instalação e frequência.</p></article>
-        <article><span>03</span><h3>Aquisição e fornecimento</h3><p>Consulta e cotação de materiais, perfis metálicos, consumíveis industriais, ferramentas, EPI, fardamento, sistemas de tetos, painéis acústicos e sistemas de bombagem, incluindo soluções solares sujeitas a especificação e dimensionamento.</p></article>
-        <article><span>04</span><h3>Serviços empresariais</h3><p>Preparação e revisão de documentos, correspondência institucional, CV, propostas comerciais, apresentações e organização documental.</p></article>
+<BaseLayout title="Brochura Institucional | HMATIAS" description="Perfil corporativo HMATIAS, competências, portfólio de obras, processo operacional, fornecimento e projectos em desenvolvimento para 2027.">
+  <div class="preview-bar"><span><i aria-hidden="true"></i> HMATIAS · BROCHURA INSTITUCIONAL</span><span>PERFIL CORPORATIVO · PORTFÓLIO 2026–2027</span></div>
+  <SiteHeader />
+  <main class="brochure-page brochure-v2">
+    <div class="brochure-toolbar"><div><span class="brochure-toolbar-label">HMATIAS / PERFIL CORPORATIVO</span><p>Documento digital preparado para impressão A4 ou gravação em PDF.</p></div><button class="button button-dark" type="button" id="brochure-print">Imprimir / guardar PDF <span>↗</span></button></div>
+
+    <section class="brochure-sheet brochure-v2-sheet brochure-v2-cover">
+      <div class="brochure-v2-brand"><Image src={logo} alt="Logótipo oficial HMATIAS" widths={[160,240]} sizes="145px" format="webp" quality={92} /><span>COMPANY · COMPETÊNCIAS · PROJECTOS</span></div>
+      <div class="brochure-v2-cover-grid">
+        <div class="brochure-v2-cover-copy">
+          <p class="brochure-v2-kicker">ANGOLA · 2026–2027</p>
+          <h1>Construção,<br /><em>manutenção e fornecimento.</em></h1>
+          <p>A HMATIAS – Prestação de Serviços (SU), Lda. é uma empresa angolana, constituída em 2023 e sediada operacionalmente em Viana, Luanda. Apoia empresas, instituições e clientes particulares em construção civil, manutenção de instalações, aquisição e fornecimento e serviços empresariais.</p>
+          <div class="brochure-v2-meta"><span>LUANDA · ANGOLA</span><span>DESDE 2023</span><span>NIF 5001578065</span></div>
+        </div>
+        <figure class="brochure-v2-cover-image"><Picture src={coverPhoto} alt="Pavilhões rurais com estruturas e cobertura metálicas, registados no portfólio fotográfico HMATIAS" widths={[480,720,960,1120]} sizes="(max-width:760px) 100vw, 45vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={93} loading="eager" decoding="async" /><figcaption>PORTFÓLIO DE CONSTRUÇÃO · PAVILHÕES COM COBERTURA METÁLICA</figcaption></figure>
       </div>
-      <div class="brochure-process"><p class="brochure-process-heading">SEQUÊNCIA DE TRABALHO</p><div class="brochure-process-grid"><article class="brochure-process-step"><span>01</span><strong>Pedido</strong><p>Necessidade, referência e prazo.</p></article><article class="brochure-process-step"><span>02</span><strong>Avaliação</strong><p>Âmbito, requisitos e recursos.</p></article><article class="brochure-process-step"><span>03</span><strong>Proposta</strong><p>Preço, condições e entregáveis.</p></article><article class="brochure-process-step"><span>04</span><strong>Execução</strong><p>Após aceitação e alinhamento.</p></article></div></div>
-      <div class="brochure-note"><strong>MPME · MICROEMPRESA</strong><p>Microempresa · Certificado n.º 3451/2026, emitido em 16 de Novembro de 2026.</p></div>
-      <div class="brochure-note"><strong>QUALIDADE · ISO 9001:2015</strong><p>Implementação do Sistema de Gestão da Qualidade em curso. A certificação ainda não foi emitida.</p></div>
-      <div class="brochure-page-footer"><span>HMATIAS · Viana · Luanda · Angola</span><span>02 / 04</span></div>
+      <div class="brochure-v2-footer"><span>HMATIAS – PRESTAÇÃO DE SERVIÇOS (SU), LDA.</span><span>01 / 06</span></div>
     </section>
-    <section class="brochure-sheet">
-      <div class="brochure-page-head"><Image src={logo} alt="HMATIAS" widths={[100,150]} sizes="98px" format="webp" quality={88} /><span>03 / CONSTRUÇÃO E OPERAÇÃO</span></div>
-      <div class="brochure-heading"><p class="brochure-kicker">01 · CONSTRUÇÃO E REMODELAÇÃO</p><h2>Construção, reabilitação<br /><em>e intervenção em instalações.</em></h2></div>
-      <div class="brochure-split"><div class="brochure-copy"><p>A HMATIAS intervém em trabalhos de construção civil e remodelação. O registo fotográfico de uma obra privada em Luanda documenta cofragem, armaduras de fundação e fases de alvenaria. A identificação do cliente é reservada, a seu pedido.</p><ul><li>Construção civil e remodelação de espaços</li><li>Preparação de terrenos e pavimentação</li><li>Coberturas e estruturas metálicas</li><li>Intervenções em escritórios e áreas de apoio</li></ul><a class="brochure-link" href="/construcao/">Consultar Construção e Remodelação ↗</a></div><figure class="brochure-photo"><Picture src={constructionPhoto} alt="Parede de alvenaria com vãos e elementos estruturais de betão numa fase de execução" widths={[480,720,960,1120]} sizes="(max-width:760px) 100vw, 45vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={92} loading="lazy" decoding="async" /><figcaption>ALVENARIA · VÃOS · ELEMENTOS ESTRUTURAIS</figcaption></figure></div>
-      <div class="brochure-divider"></div>
-      <div class="brochure-heading"><p class="brochure-kicker">02 · MANUTENÇÃO DE INSTALAÇÕES</p><h2>Conservação e apoio<br /><em>à operação diária.</em></h2></div>
-      <p class="brochure-description">A área abrange manutenção preventiva ou corretiva, limpeza profissional, conservação de edifícios, coberturas e estruturas, e apoio operacional. A frequência, as áreas abrangidas, os materiais, os recursos e as responsabilidades são definidos por instalação e por pedido.</p>
-      <div class="brochure-pills"><span>Manutenção de instalações</span><span>Limpeza e conservação</span><span>Apoio operacional</span><span>Coberturas e estruturas</span></div>
-      <a class="brochure-link" href="/facilities/">Consultar manutenção de instalações ↗</a>
-      <div class="brochure-page-footer"><span>Intervenções e mobilização sujeitas à avaliação do âmbito e dos recursos.</span><span>03 / 04</span></div>
-    </section>
-    <section class="brochure-sheet brochure-supply">
-      <div class="brochure-page-head"><Image src={logo} alt="HMATIAS" widths={[100,150]} sizes="98px" format="webp" quality={88} /><span>04 / FORNECIMENTO E APOIO EMPRESARIAL</span></div>
-      <div class="brochure-split">
-        <div><p class="brochure-kicker">03 · AQUISIÇÃO E FORNECIMENTO</p><h2>Fornecimento<br /><em>por especificação.</em></h2><p class="brochure-description">A HMATIAS pesquisa o mercado e prepara propostas de fornecimento. Cada pedido é analisado por referência, especificação técnica, quantidade, aplicação, destino e prazo pretendido.</p><ul class="brochure-list"><li>Materiais de construção, perfis metálicos e acabamentos</li><li>Consumíveis industriais e ferramentas</li><li>EPI e fardamento profissional</li><li>Sistemas de tetos e painéis acústicos</li><li>Sistemas de bombagem convencionais e solares</li><li>Equipamentos e lubrificantes</li></ul><p class="brochure-caution">A cotação é emitida após verificação de disponibilidade, preço, origem, documentação e logística. As fotografias de referência não constituem confirmação de stock.</p><a class="brochure-link" href="/supply/">Consultar Aquisição e fornecimento ↗</a></div>
-        <figure class="brochure-photo"><Picture src={supplyPhoto} alt="Chapas metálicas perfiladas organizadas para aplicação em coberturas" widths={[480,720,960,1120]} sizes="(max-width:760px) 100vw, 45vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={92} loading="lazy" decoding="async" /><figcaption>CHAPAS PERFILADAS · COBERTURAS</figcaption></figure>
+
+    <section class="brochure-sheet brochure-v2-sheet">
+      <div class="brochure-v2-head"><Image src={logo} alt="HMATIAS" widths={[100,150]} sizes="98px" format="webp" quality={90} /><span>02 / PERFIL E ÁREAS DE NEGÓCIO</span></div>
+      <div class="brochure-v2-title"><p class="brochure-v2-kicker">QUEM SOMOS</p><h2>Uma empresa angolana<br /><em>com quatro áreas de actuação.</em></h2><p>Transformamos requisitos específicos em propostas com âmbito, responsabilidades, recursos e condições comerciais definidos. A execução é acompanhada de acordo com o que foi contratado.</p></div>
+      <div class="brochure-v2-facts">
+        <div><span>DESIGNAÇÃO LEGAL</span><strong>HMATIAS – Prestação de Serviços (SU), Lda.</strong></div>
+        <div><span>ANO DE CONSTITUIÇÃO</span><strong>2023</strong></div>
+        <div><span>SEDE OPERACIONAL</span><strong>Viana · Luanda · Angola</strong></div>
+        <div><span>REGISTO COMERCIAL</span><strong>24.094-23</strong></div>
+        <div><span>NIF</span><strong>5001578065</strong></div>
+        <div><span>CLASSIFICAÇÃO MPME</span><strong>Microempresa · Certificado 3451/2026</strong></div>
       </div>
-      <div class="brochure-divider"></div>
-      <div class="brochure-business"><p class="brochure-kicker">04 · SERVIÇOS EMPRESARIAIS</p><h2>Apoio administrativo,<br /><em>documental e empresarial.</em></h2><p class="brochure-description">Organização documental, correspondência institucional e preparação de materiais comerciais para profissionais e pequenas e médias empresas.</p><div class="brochure-pills"><span>Redação e formatação institucional</span><span>CV profissional</span><span>Gestão documental</span><span>Propostas e cotações</span><span>Apresentações empresariais</span><span>Apoio administrativo recorrente</span></div><a class="brochure-link" href="/business-services/">Consultar serviços empresariais ↗</a></div>
-      <div class="brochure-contact"><div><p class="brochure-kicker">CONTACTO COMERCIAL</p><h2>Vamos analisar<br /><em>o seu pedido.</em></h2></div><div class="brochure-contact-lines"><a href={company.telephoneUri}>{company.phone}</a><a href={"mailto:"+company.commercialEmail}>{company.commercialEmail}</a><a href={"mailto:"+company.institutionalEmail}>{company.institutionalEmail}</a><span>{company.shortAddress}</span><span>NIF: {company.taxNumber} · Registo Comercial: {company.commercialRegistration}</span><a href="/">Voltar ao website HMATIAS ↗</a></div></div>
-      <div class="brochure-page-footer"><span>Âmbito, entregáveis, prazos e condições sujeitos a avaliação e confirmação.</span><span>04 / 04</span></div>
+      <div class="brochure-v2-area-grid">
+        <article><span>01</span><h3>Construção e infraestruturas</h3><p>Construção civil, remodelação, preparação de terrenos, pavimentação, drenagem, coberturas, estruturas metálicas e acabamentos.</p></article>
+        <article><span>02</span><h3>Instalações e manutenção</h3><p>Manutenção preventiva e correctiva, limpeza profissional, conservação de edifícios e apoio operacional.</p></article>
+        <article><span>03</span><h3>Aprovisionamento e fornecimento</h3><p>Pesquisa de mercado, identificação de fornecedores, análise de especificações, comparação de propostas e coordenação de fornecimentos.</p></article>
+        <article><span>04</span><h3>Serviços empresariais</h3><p>Apoio administrativo, documental e empresarial, definido por entregáveis e condições previamente acordados.</p></article>
+      </div>
+      <div class="brochure-v2-principles"><strong>PRINCÍPIOS DE ACTUAÇÃO</strong><span>Integridade</span><span>Disciplina técnica e segurança</span><span>Responsabilidade</span><span>Qualidade</span><span>Confidencialidade</span><span>Melhoria contínua</span></div>
+      <p class="brochure-v2-status">Sistema de Gestão da Qualidade ISO 9001:2015 em implementação. A certificação ainda não foi emitida.</p>
+      <div class="brochure-v2-footer"><span>Âmbito e condições confirmados antes de cada adjudicação.</span><span>02 / 06</span></div>
+    </section>
+
+    <section class="brochure-sheet brochure-v2-sheet">
+      <div class="brochure-v2-head"><Image src={logo} alt="HMATIAS" widths={[100,150]} sizes="98px" format="webp" quality={90} /><span>03 / PORTFÓLIO DE OBRAS</span></div>
+      <div class="brochure-v2-title"><p class="brochure-v2-kicker">REGISTOS FOTOGRÁFICOS SELECCIONADOS</p><h2>Trabalhos e intervenções<br /><em>documentados no portfólio.</em></h2><p>As imagens ilustram fases e elementos visíveis dos trabalhos. O âmbito, os materiais e as condições de cada intervenção são descritos de acordo com os registos disponíveis.</p></div>
+      <div class="brochure-v2-project-grid">
+        <article class="brochure-v2-project"><figure><Picture src={warehousePhoto} alt="Armazém em estrutura metálica, com cobertura e alvenaria de apoio" widths={[480,720,960,1120]} sizes="(max-width:760px) 100vw, 43vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={93} loading="lazy" decoding="async" /></figure><div><span>01 · CONSTRUÇÃO E INFRAESTRUTURAS</span><h3>Armazém em estrutura metálica</h3><p>Montagem da estrutura principal, cobertura e fechamento em chapa, incluindo trabalhos de alvenaria de apoio.</p></div></article>
+        <article class="brochure-v2-project"><figure><Picture src={earthworksPhoto} alt="Equipamento de movimentação de terras num terreno em preparação" widths={[480,720,960,1120]} sizes="(max-width:760px) 100vw, 43vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={93} loading="lazy" decoding="async" /></figure><div><span>02 · TERRAPLANAGEM</span><h3>Preparação e movimentação de terreno</h3><p>Mobilização de equipamento e preparação inicial do terreno no âmbito de trabalhos de infraestrutura.</p></div></article>
+        <article class="brochure-v2-project"><figure><Picture src={roofPhoto} alt="Cobertura metálica com secção de chapas substituída" widths={[480,720,960,1120]} sizes="(max-width:760px) 100vw, 43vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={93} loading="lazy" decoding="async" /></figure><div><span>03 · MANUTENÇÃO DE INSTALAÇÕES</span><h3>Substituição localizada de cobertura</h3><p>Intervenção em chapas de cobertura, fixação mecânica e integração com a estrutura existente.</p></div></article>
+        <article class="brochure-v2-project"><figure><Picture src={pavilionsPhoto} alt="Pavilhões rurais com estruturas e cobertura metálicas" widths={[480,720,960,1120]} sizes="(max-width:760px) 100vw, 43vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={93} loading="lazy" decoding="async" /></figure><div><span>04 · CONSTRUÇÃO RURAL</span><h3>Pavilhões com cobertura metálica</h3><p>Registo de instalações rurais com estrutura metálica e cobertura, em diferentes fases de execução e acabamento.</p></div></article>
+      </div>
+      <p class="brochure-v2-disclaimer">A selecção fotográfica não substitui autos de medição, desenhos, ensaios ou certificados. A associação de imagens a clientes ou localizações é publicada apenas quando confirmada e autorizada.</p>
+      <div class="brochure-v2-footer"><span>Consulte o Catálogo de Obras para registos adicionais.</span><span>03 / 06</span></div>
+    </section>
+
+    <section class="brochure-sheet brochure-v2-sheet">
+      <div class="brochure-v2-head"><Image src={logo} alt="HMATIAS" widths={[100,150]} sizes="98px" format="webp" quality={90} /><span>04 / CAPACIDADES E MÉTODO OPERACIONAL</span></div>
+      <div class="brochure-v2-title"><p class="brochure-v2-kicker">ORGANIZAÇÃO, PLANEAMENTO E ACOMPANHAMENTO</p><h2>Do levantamento inicial<br /><em>à entrega do trabalho.</em></h2><p>A HMATIAS avalia os requisitos, define o âmbito e coordena os recursos próprios e parceiros especializados de acordo com as condições de cada projecto.</p></div>
+      <div class="brochure-v2-process">
+        <article><span>01</span><h3>Avaliação</h3><p>Requisitos, especificações, localização e condições de execução.</p></article>
+        <article><span>02</span><h3>Planeamento</h3><p>Âmbito, recursos necessários, responsabilidades e condições comerciais.</p></article>
+        <article><span>03</span><h3>Coordenação</h3><p>Partes envolvidas e acompanhamento das actividades acordadas.</p></article>
+        <article><span>04</span><h3>Monitorização e controlo</h3><p>Revisão do progresso e comunicação dos desenvolvimentos relevantes.</p></article>
+        <article><span>05</span><h3>Entrega</h3><p>Acompanhamento da conclusão e avaliação face ao âmbito contratado.</p></article>
+      </div>
+      <div class="brochure-v2-capability-grid">
+        <article><h3>Construção civil e remodelação</h3><p>Preparação de terrenos, pavimentação, drenagem, alvenaria, estruturas metálicas, coberturas, acabamentos e adaptação de espaços.</p></article>
+        <article><h3>Instalações e manutenção</h3><p>Definição de frequência, áreas, materiais, recursos e responsabilidades por instalação. Intervenções preventivas ou correctivas de acordo com o serviço contratado.</p></article>
+        <article><h3>Coordenação de recursos</h3><p>Mobilização de recursos próprios e coordenação de parceiros especializados quando o projecto o exige, com responsabilidades e interfaces previamente definidas.</p></article>
+      </div>
+      <div class="brochure-v2-footer"><span>As intervenções dependem de levantamento e confirmação do âmbito.</span><span>04 / 06</span></div>
+    </section>
+
+    <section class="brochure-sheet brochure-v2-sheet">
+      <div class="brochure-v2-head"><Image src={logo} alt="HMATIAS" widths={[100,150]} sizes="98px" format="webp" quality={90} /><span>05 / FORNECIMENTO E SERVIÇOS EMPRESARIAIS</span></div>
+      <div class="brochure-v2-title"><p class="brochure-v2-kicker">AQUISIÇÃO · APROVISIONAMENTO · LOGÍSTICA</p><h2>Fornecimento<br /><em>por especificação técnica.</em></h2><p>A HMATIAS pesquisa o mercado nacional e internacional, identifica fornecedores e prepara propostas com base em referências, especificações, quantidades, origem, prazo e destino.</p></div>
+      <div class="brochure-v2-supply-grid">
+        <article><span>01</span><h3>Materiais e estruturas</h3><p>Materiais de construção, aço, perfis metálicos, chapas, tubos e acabamentos.</p></article>
+        <article><span>02</span><h3>Ferramentas e equipamento</h3><p>Ferramentas técnicas, equipamento industrial e consumíveis conforme aplicação.</p></article>
+        <article><span>03</span><h3>EPI e fardamento</h3><p>Equipamentos de protecção individual e vestuário profissional, mediante especificação e tamanhos.</p></article>
+        <article><span>04</span><h3>Sistemas técnicos e arquitectónicos</h3><p>Sistemas de tetos, painéis acústicos, revestimentos e sistemas de bombagem convencionais ou solares, sujeitos a validação técnica.</p></article>
+      </div>
+      <div class="brochure-v2-supply-note"><div><strong>COMPRAS INTERNACIONAIS</strong><p>Pesquisa de alternativas, consulta a fornecedores, avaliação de especificações, comparação de propostas e coordenação de fornecimento e logística, incluindo mercados da África Austral.</p></div><div><strong>SOURCE AO · EM DESENVOLVIMENTO</strong><p>Iniciativa tecnológica HMATIAS concebida para apoiar a organização de requisitos, pesquisa de fornecedores e processos de compra. Não é um motor automático de cotação ou confirmação de stock.</p></div></div>
+      <div class="brochure-v2-business"><span>04 · SERVIÇOS EMPRESARIAIS</span><p>Apoio administrativo e documental, correspondência institucional, preparação de CV, propostas comerciais, apresentações e organização de documentação empresarial, com entregáveis definidos antes do início.</p></div>
+      <p class="brochure-v2-disclaimer">Catálogos e fotografias de referência não confirmam stock, preço, disponibilidade, origem ou prazo. Cada proposta é emitida após verificação das condições aplicáveis.</p>
+      <div class="brochure-v2-footer"><span>Fornecimento sujeito a consulta e confirmação comercial.</span><span>05 / 06</span></div>
+    </section>
+
+    <section class="brochure-sheet brochure-v2-sheet brochure-v2-final">
+      <div class="brochure-v2-head"><Image src={logo} alt="HMATIAS" widths={[100,150]} sizes="98px" format="webp" quality={90} /><span>06 / DESENVOLVIMENTO 2027 · CONTACTOS</span></div>
+      <div class="brochure-v2-title"><p class="brochure-v2-kicker">DUAS FRENTES TÉCNICAS EM PREPARAÇÃO</p><h2>Novas soluções para<br /><em>necessidades concretas.</em></h2><p>Para 2027, a HMATIAS está a preparar o desenvolvimento comercial e técnico de duas famílias de soluções. São iniciativas em preparação, não obras concluídas nem instalações já contratadas.</p></div>
+      <div class="brochure-v2-2027-grid">
+        <article><span>01 · ACÚSTICA INTERIOR</span><h3>Painéis acústicos</h3><p>Aplicações potenciais em escolas, salas de formação, escritórios, auditórios e áreas de atendimento. A especificação considera reverberação, absorção por frequência, materiais, reacção ao fogo, limpeza, fixação e manutenção.</p><div><strong>Impacto esperado</strong><p>Melhor inteligibilidade da fala e conforto sonoro em espaços onde a avaliação confirme reverberação excessiva. Painéis absorventes não substituem isolamento acústico entre compartimentos.</p></div></article>
+        <article><span>02 · ÁGUA E ENERGIA SOLAR</span><h3>Solar pumps · Sistemas de bombagem solar</h3><p>Consulta de bombas, motores, controladores, módulos fotovoltaicos e armazenamento, dimensionados segundo fonte de água, caudal diário, altura manométrica, energia e condições de operação.</p><div><strong>Impacto esperado</strong><p>Potencial redução da dependência de geradores e apoio ao abastecimento agrícola ou comunitário, desde que a captação seja sustentável e exista manutenção adequada.</p></div></article>
+      </div>
+      <p class="brochure-v2-disclaimer">Desempenho, investimento, disponibilidade, documentação e âmbito de instalação serão confirmados por projecto. A bombagem solar exige gestão responsável da fonte de água.</p>
+      <div class="brochure-v2-contact">
+        <div><span>CONTACTO COMERCIAL</span><h3>Vamos avaliar<br />o seu requisito.</h3></div>
+        <div class="brochure-v2-contact-lines">
+          <a href={company.telephoneUri}>{company.phone} · Oficial</a>
+          <a href={company.alternateTelephoneUri}>{company.alternatePhone} · Alternativo</a>
+          <a href={"mailto:"+company.commercialEmail}>{company.commercialEmail}</a>
+          <a href={"mailto:"+company.institutionalEmail}>{company.institutionalEmail}</a>
+          <span>{company.address}</span>
+          <span>Registo Comercial {company.commercialRegistration} · NIF {company.taxNumber}</span>
+          <a href="/">comercialhmatiasps.com ↗</a>
+        </div>
+      </div>
+      <div class="brochure-v2-footer"><span>HMATIAS – Prestação de Serviços (SU), Lda. · Viana · Luanda · Angola</span><span>06 / 06</span></div>
     </section>
   </main>
   <SiteFooter />
 </BaseLayout>
-<script>
-  document.querySelector<HTMLButtonElement>("#brochure-print")?.addEventListener("click", () => window.print());
-</script>
+<script>document.querySelector<HTMLButtonElement>("#brochure-print")?.addEventListener("click", () => window.print());</script>
