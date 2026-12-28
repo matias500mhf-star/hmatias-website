@@ -16,8 +16,8 @@ const catalogueUrl = isEnglish ? "/en/works-catalogue/" : company.worksCatalogue
       </h2>
     </div>
     <p>{isEnglish
-      ? "Three selected visual records across site preparation, rural pavilions and embedded technical installations. Captions describe only what is visible."
-      : "Três registos visuais selecionados: preparação de terrenos, pavilhões rurais e instalações técnicas embutidas. As legendas descrevem apenas os elementos visíveis."}</p>
+      ? "Four selected visual records across site preparation, rural pavilions, embedded technical installations and metal structures. Captions describe only what is visible."
+      : "Quatro registos visuais selecionados: preparação de terrenos, pavilhões rurais, instalações técnicas embutidas e estruturas metálicas. As legendas descrevem apenas os elementos visíveis."}</p>
   </div>
 
   <div class="project-grid">
@@ -27,7 +27,7 @@ const catalogueUrl = isEnglish ? "/en/works-catalogue/" : company.worksCatalogue
           <Picture
             src={project.image}
             alt={isEnglish ? project.altEn : project.alt}
-            widths={[480, 720, 960]}
+            widths={[480, 720, 960, 1120]}
             sizes="(max-width: 650px) 100vw, (max-width: 1100px) 50vw, 33vw"
             formats={["avif", "webp"]} fallbackFormat="jpg"
             quality={92} decoding="async" loading="lazy" />
@@ -53,7 +53,7 @@ const catalogueUrl = isEnglish ? "/en/works-catalogue/" : company.worksCatalogue
   <style>
     .project-photo { display:grid; place-items:center; aspect-ratio:4/3; margin:0; overflow:hidden; background:var(--hm-light); }
     .project-photo :global(picture) { display:block; width:100%; height:100%; }
-    .project-photo :global(img) { display:block; width:100%; height:100%; object-fit:cover; object-position:center; }
+    .project-photo :global(img) { display:block; width:100%; height:100%; object-fit:contain; object-position:center; }
     .portfolio-catalogue-link { display:flex; justify-content:flex-end; margin-top:24px; }
     .portfolio-catalogue-link a { display:inline-flex; align-items:center; gap:18px; padding-bottom:9px; color:var(--hm-blue); border-bottom:1px solid var(--hm-blue); font-size:11px; font-weight:700; }
   </style>
