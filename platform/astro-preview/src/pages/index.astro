@@ -86,6 +86,31 @@ import heroPhoto from "../../../../images/catalogue/instalacoes-embutidas-constr
       </div>
     </section>
 
+    <section class="home-2027 section-pad" aria-labelledby="home-2027-heading">
+      <div class="home-2027-intro">
+        <p class="section-kicker">PROJECTOS E SOLUÇÕES EM DESENVOLVIMENTO · 2027</p>
+        <h2 id="home-2027-heading">Duas frentes técnicas.<br /><em>Problemas concretos a resolver.</em></h2>
+        <p>A HMATIAS está a preparar duas famílias de soluções para 2027. São iniciativas em desenvolvimento técnico e comercial, não instalações já concluídas. Cada aplicação dependerá de levantamento, especificação e validação do projecto.</p>
+      </div>
+      <div class="home-2027-grid">
+        <article class="home-2027-card">
+          <span class="home-2027-number">01 · ACÚSTICA INTERIOR</span>
+          <h3>Painéis acústicos para espaços de aprendizagem e trabalho</h3>
+          <p>Tratamento de reverberação em salas de aula, formação, escritórios, auditórios e atendimento. O objectivo é apoiar a inteligibilidade da fala e o conforto sonoro, a partir da medição ou avaliação das condições da sala.</p>
+          <p class="home-2027-impact"><strong>Impacto esperado</strong> Comunicação mais clara, menor acumulação de reflexões e melhores condições de utilização dos espaços. Painéis absorventes não substituem isolamento acústico entre compartimentos.</p>
+          <a href="/blog/paineis-acusticos-angola-especificacao-impacto/">Consultar critérios técnicos e aplicações <span aria-hidden="true">↗</span></a>
+        </article>
+        <article class="home-2027-card">
+          <span class="home-2027-number">02 · ÁGUA E ENERGIA SOLAR</span>
+          <h3>Sistemas de bombagem solar para agricultura e abastecimento</h3>
+          <p>Consulta de bombas, motores, controladores, módulos fotovoltaicos e armazenamento de água, dimensionados pela fonte, caudal, altura manométrica e consumo real.</p>
+          <p class="home-2027-impact"><strong>Impacto esperado</strong> Menor dependência de combustível em locais adequados, maior previsibilidade de abastecimento e apoio à produção agrícola, sempre com gestão sustentável da captação de água.</p>
+          <a href="/blog/bombagem-solar-angola-dimensionamento-impacto/">Consultar dimensionamento e impacto potencial <span aria-hidden="true">↗</span></a>
+        </article>
+      </div>
+      <p class="home-2027-note">A selecção de equipamentos, o desempenho, o investimento, a disponibilidade e o âmbito de instalação serão confirmados caso a caso. A HMATIAS não apresenta estas iniciativas como obras executadas.</p>
+    </section>
+
     <PartnerSection />
     <ContactSection />
   </main>
@@ -122,5 +147,22 @@ import heroPhoto from "../../../../images/catalogue/instalacoes-embutidas-constr
 .supply-home-points strong{color:var(--hm-ink);font-size:13px;font-weight:650}
 .supply-home-points small{color:var(--hm-muted);font-size:11px;line-height:1.65}
 .supply-home-points p a{width:max-content;max-width:100%;color:var(--hm-blue);font-size:10px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+
+.home-2027{background:var(--hm-navy);color:#fff}
+.home-2027-intro{max-width:780px;margin:0 auto 32px;text-align:center}
+.home-2027-intro .section-kicker{color:#b9d8ed}
+.home-2027-intro h2{margin:16px 0 15px;color:#fff;font-size:clamp(34px,4.8vw,58px);line-height:1.06;letter-spacing:-.05em;font-weight:520}
+.home-2027-intro h2 em{color:#b9d8ed;font-family:var(--hm-serif);font-weight:400}
+.home-2027-intro>p:last-child{max-width:690px;margin:0 auto;color:#dceafa;font-size:13px;line-height:1.8}
+.home-2027-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:1200px;margin:0 auto}
+.home-2027-card{display:flex;min-width:0;flex-direction:column;padding:clamp(22px,3vw,34px);border:1px solid #ffffff35;background:#10395e}
+.home-2027-number{color:#d8bd81;font:700 8px/1.5 var(--hm-mono);letter-spacing:.13em}
+.home-2027-card h3{margin:16px 0 10px;color:#fff;font-size:clamp(19px,2vw,25px);line-height:1.25;letter-spacing:-.03em}
+.home-2027-card>p{margin:0;color:#dceafa;font-size:12px;line-height:1.8}
+.home-2027-impact{margin-top:16px!important;padding-top:14px;border-top:1px solid #ffffff2b}
+.home-2027-impact strong{display:block;margin-bottom:4px;color:#e2c98e;font-size:9px;letter-spacing:.1em;text-transform:uppercase}
+.home-2027-card>a{display:inline-flex;justify-content:space-between;gap:12px;margin-top:auto;padding-top:22px;color:#fff;font-size:10px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.home-2027-note{max-width:1200px;margin:22px auto 0;color:#b9d8ed;font-size:10px;line-height:1.7}
+@media(max-width:760px){.home-2027-grid{grid-template-columns:1fr}.home-2027-intro{text-align:left}.home-2027-intro>p:last-child{margin-inline:0}.home-2027-card{padding:22px}}
 </style>
 </BaseLayout>
