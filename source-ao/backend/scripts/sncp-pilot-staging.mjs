@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {assertNonProductionHttpsTarget,assertStagingReadiness} from './staging-target-guards.mjs';
+import {isSncpUpstreamFailure} from './sncp-upstream-errors.mjs';
 
 const base=(process.env.SOURCE_AO_API_BASE||'').replace(/\/$/,'');
 const token=process.env.ADMIN_API_TOKEN||'';
@@ -63,7 +64,25 @@ assert.equal(scan.ok,true);
 assert.equal(Number(scan.sources_processed),1,'Exactly one due source should be scanned in this pilot');
 const result=(scan.results||[]).find(item=>item.source_id===sourceId);
 assert.ok(result,'The scan did not process the canonical SNCP source');
-assert.equal(result.status,'completed',`SNCP scan failed: ${result.error||'unknown'}`);
+
+if(result.status!=='completed'){
+  const upstreamError=String(result.error||'unknown');
+  if(!isSncpUpstreamFailure(upstreamError)){
+    assert.equal(result.status,'completed',`SNCP scan failed: ${upstreamError}`);
+  }
+
+  console.warn(`::warning::SNCP upstream unavailable (${upstreamError}) — skipping persistence read-back steps 4 and 5.`);
+  console.log(JSON.stringify({
+    sncp_staging_pilot:'SKIPPED_UPSTREAM_UNAVAILABLE',
+    environment:'staging',
+    source_id:sourceId,
+    upstream_error:upstreamError,
+    note:'The official SNCP portal returned a known transient upstream failure. The pilot was skipped; this is not a successful live scan.',
+    checked_at:new Date().toISOString()
+  },null,2));
+  process.exit(0);
+}
+
 assert.ok(Number(result.records_fetched)>0,'SNCP returned no notice records');
 assert.ok(Number(result.pages_scanned)>=1,'SNCP scan did not report scanned pages');
 assert.ok(Number(result.next_page)>=2,'SNCP pagination cursor was not advanced or reset safely');
