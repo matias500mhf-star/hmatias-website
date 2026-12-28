@@ -544,14 +544,14 @@ test.describe("HMATIAS company and platform pages", () => {
       {
         path: "/facilities/",
         language: "pt-AO",
-        titles: ["Intervenção em cobertura metálica", "Circulação e acabamento interior", "Instalações técnicas embutidas"],
+        titles: ["Intervenção em cobertura metálica", "Instalações técnicas embutidas"],
         archiveHref: "/catalogo-obras/#obras",
         archiveName: /Consultar o catálogo de obras e intervenções/
       },
       {
         path: "/en/facilities/",
         language: "en",
-        titles: ["Profiled roof sheets", "Circulation and interior finishes", "Embedded service points"],
+        titles: ["Profiled roof sheets", "Embedded service points"],
         archiveHref: "/en/works-catalogue/#works",
         archiveName: /View the works and interventions catalogue/
       }
@@ -561,10 +561,11 @@ test.describe("HMATIAS company and platform pages", () => {
       await page.goto(route.path);
       await expect(page.locator("html")).toHaveAttribute("lang", route.language);
       const cards = page.locator(".construction-work-grid .construction-work-card");
-      await expect(cards).toHaveCount(3);
+      await expect(cards).toHaveCount(2);
       for (const title of route.titles) {
         await expect(cards.filter({ hasText: title })).toBeVisible();
       }
+      await expect(cards.locator("img[alt]")).toHaveCount(2);
       const archiveLink = page.getByRole("link", { name: route.archiveName });
       await expect(archiveLink).toHaveAttribute("href", route.archiveHref);
     }
