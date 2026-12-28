@@ -244,31 +244,19 @@ test.describe("HMATIAS company and platform pages", () => {
     await expect(finalEnquiry).not.toHaveAttribute("target");
   });
 
-  test("company page presents the new institutional profile, working method and registered identity", async ({ page }) => {
+  test("company page presents a concise institutional profile and registered identity", async ({ page }) => {
     await page.goto("/empresa/");
     await expect(page.locator("html")).toHaveAttribute("lang", "pt-AO");
     await expect(page.locator(".about-hero h1")).toContainText(/Construção civil, manutenção de instalações/);
     await expect(page.locator(".about-lead").first()).toContainText(/A HMATIAS presta serviços de construção e remodelação/i);
-    await expect(page.getByRole("heading", { name: "Antes de cotar, confirmamos o que será feito." })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "O que confirmamos antes de avançar." })).toBeVisible();
-    await expect(page.locator(".about-purpose-card")).toHaveCount(3);
-    await expect(page.locator(".about-purpose-dark")).toContainText("ÂMBITO");
-    await expect(page.locator(".about-purpose-card").nth(1)).toContainText("RECURSOS E PRAZO");
-    await expect(page.locator(".about-values-card li")).toHaveCount(4);
-
-    const processCards = page.locator(".about-process-list article");
-    await expect(processCards).toHaveCount(4);
-    await expect(processCards).toContainText([
-      "Descrever",
-      "Avaliar",
-      "Apresentar proposta",
-      "Executar ou entregar",
-    ]);
+    await expect(page.getByRole("heading", { name: "Uma empresa angolana, com quatro áreas de serviço." })).toBeVisible();
+    await expect(page.locator(".about-purpose-card")).toHaveCount(0);
+    await expect(page.locator(".about-process-list article")).toHaveCount(0);
 
     await expect(page.getByRole("heading", { name: "Uma empresa identificada e contactável." })).toBeVisible();
     const registeredProfile = page.locator(".about-profile-data");
-    await expect(registeredProfile).toContainText("HMATIAS - PRESTAÇÃO DE SERVIÇOS, (SU), LDA");
-    for (const fact of ["12 de julho de 2023", "5001578065", "24.094-23", "Rua A, Casa n.º 31, Bairro 1.º de Maio"]) {
+    await expect(registeredProfile).toContainText("HMATIAS – Prestação de Serviços, (SU), LDA.");
+    for (const fact of ["2023", "5001578065", "24.094-23", "Rua A, Casa n.º 31, Bairro 1.º de Maio"]) {
       await expect(registeredProfile).toContainText(fact);
     }
     const institutionalContact = registeredProfile.locator('a[href^="mailto:"]');
@@ -281,8 +269,8 @@ test.describe("HMATIAS company and platform pages", () => {
     await page.setViewportSize({ width: 390, height: 844 });
     const aboutTitleSize = await page.locator(".about-hero h1").evaluate((element) => parseFloat(getComputedStyle(element).fontSize));
     expect(aboutTitleSize).toBeLessThanOrEqual(43);
-    await expect(page.locator(".about-purpose-grid")).toBeVisible();
-    await expect(page.locator(".about-process-list")).toBeVisible();
+    await expect(page.locator(".about-service-grid")).toBeVisible();
+    await expect(page.locator(".about-profile")).toBeVisible();
     const pageWidth = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
     expect(pageWidth.scroll).toBeLessThanOrEqual(pageWidth.client + 1);
   });
@@ -307,31 +295,19 @@ test.describe("HMATIAS company and platform pages", () => {
     ]);
   });
 
-  test("English About page presents the institutional profile, working method and registered identity", async ({ page }) => {
+  test("English About page presents a concise institutional profile and registered identity", async ({ page }) => {
     await page.goto("/en/about/");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     await expect(page.locator(".about-hero h1")).toContainText(/Civil construction, facilities maintenance and procurement/);
     await expect(page.locator(".about-lead").first()).toContainText(/HMATIAS is an Angolan service company delivering civil construction and remodelling/i);
-    await expect(page.getByRole("heading", { name: "Before quoting, we confirm what the work includes." })).toBeVisible();
-    await expect(page.getByRole("heading", { name: "What we confirm before proceeding." })).toBeVisible();
-    await expect(page.locator(".about-purpose-card")).toHaveCount(3);
-    await expect(page.locator(".about-purpose-dark")).toContainText("SCOPE");
-    await expect(page.locator(".about-purpose-card").nth(1)).toContainText("RESOURCES AND TIMING");
-    await expect(page.locator(".about-values-card li")).toHaveCount(4);
-
-    const processCards = page.locator(".about-process-list article");
-    await expect(processCards).toHaveCount(4);
-    await expect(processCards).toContainText([
-      "Describe",
-      "Check availability",
-      "Send a quotation",
-      "Complete the work or delivery",
-    ]);
+    await expect(page.getByRole("heading", { name: "An Angolan company across four business areas." })).toBeVisible();
+    await expect(page.locator(".about-purpose-card")).toHaveCount(0);
+    await expect(page.locator(".about-process-list article")).toHaveCount(0);
 
     await expect(page.getByRole("heading", { name: "A registered and contactable company." })).toBeVisible();
     const registeredProfile = page.locator(".about-profile-data");
-    await expect(registeredProfile).toContainText("HMATIAS - PRESTAÇÃO DE SERVIÇOS, (SU), LDA");
-    for (const fact of ["12 July 2023", "5001578065", "24.094-23", "Rua A, Casa n.º 31, Bairro 1.º de Maio"]) {
+    await expect(registeredProfile).toContainText("HMATIAS – Prestação de Serviços, (SU), LDA.");
+    for (const fact of ["2023", "5001578065", "24.094-23", "Rua A, Casa n.º 31, Bairro 1.º de Maio"]) {
       await expect(registeredProfile).toContainText(fact);
     }
     const institutionalContact = registeredProfile.locator('a[href^="mailto:"]');
@@ -344,8 +320,8 @@ test.describe("HMATIAS company and platform pages", () => {
     await page.setViewportSize({ width: 390, height: 844 });
     const aboutTitleSize = await page.locator(".about-hero h1").evaluate((element) => parseFloat(getComputedStyle(element).fontSize));
     expect(aboutTitleSize).toBeLessThanOrEqual(43);
-    await expect(page.locator(".about-purpose-grid")).toBeVisible();
-    await expect(page.locator(".about-process-list")).toBeVisible();
+    await expect(page.locator(".about-service-grid")).toBeVisible();
+    await expect(page.locator(".about-profile")).toBeVisible();
     const pageWidth = await page.evaluate(() => ({ scroll: document.documentElement.scrollWidth, client: document.documentElement.clientWidth }));
     expect(pageWidth.scroll).toBeLessThanOrEqual(pageWidth.client + 1);
   });
