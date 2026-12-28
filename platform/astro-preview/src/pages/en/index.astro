@@ -7,7 +7,7 @@ import ProjectGallery from "../../components/ProjectGallery.astro";
 import PartnerSection from "../../components/PartnerSection.astro";
 import ContactSection from "../../components/ContactSection.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
-import heroPhoto from "../../../../../images/catalogue/instalacoes-embutidas-construcao.webp";
+import heroPhoto from "../../../../../projeto-2.jpg";
 ---
 
 <BaseLayout
@@ -22,8 +22,7 @@ import heroPhoto from "../../../../../images/catalogue/instalacoes-embutidas-con
         <p class="hero-welcome">WELCOME TO HMATIAS</p>
         <p class="eyebrow"><span class="eyebrow-line"></span> HMATIAS · CONSTRUCTION · FACILITIES · SUPPLY & PROCUREMENT</p>
         <h1 id="pages-en-index-section-1-heading">Construction, remodelling, maintenance and technical supply.</h1>
-        <p class="hero-slogan">We build trust. We deliver solutions.</p>
-        <p class="hero-lead">From initial assessment to proposal, we define scope, quantities, technical specifications and the terms of execution or supply.</p>
+        <p class="hero-lead">We support businesses and institutions with construction, maintenance and technical supply, defining the scope and terms for each request.</p>
         <div class="hero-actions">
           <a class="button button-light" href="#contact">Request an assessment and quotation <span aria-hidden="true">↓</span></a>
           <a class="text-link text-link-light" href="#services">Review our service areas <span aria-hidden="true">↘</span></a>
@@ -36,14 +35,14 @@ import heroPhoto from "../../../../../images/catalogue/instalacoes-embutidas-con
       <div class="hero-image-wrap">
         <Picture
           src={heroPhoto}
-          alt="Building interior under construction with masonry, pipework and embedded service boxes"
+          alt="Metal roof structure being assembled over masonry supports"
           widths={[480, 720, 960, 1280, 1600]}
           sizes="(max-width: 900px) 100vw, 50vw"
           formats={["avif", "webp"]} fallbackFormat="jpg"
           quality={92}
           loading="eager"
           fetchpriority="high" decoding="async" />
-        <div class="image-index"><span>01</span><span>TECHNICAL INSTALLATIONS · BUILDING INTERIOR</span></div>
+        <div class="image-index"><span>01</span><span>METAL STRUCTURE · ROOF ASSEMBLY</span></div>
       </div>
       <div class="hero-side-note">CIVIL CONSTRUCTION · TECHNICAL INSTALLATIONS</div>
     </section>
@@ -70,25 +69,13 @@ import heroPhoto from "../../../../../images/catalogue/instalacoes-embutidas-con
         </a>
       </div>
     </section>
-    <section class="home-delivery-model section-pad" aria-labelledby="home-delivery-heading">
-      <div class="home-delivery-intro">
-        <p class="section-kicker">DELIVERY METHOD</p>
-        <h2 id="home-delivery-heading">From requirement to proposal.<br /><em>From proposal to delivery.</em></h2>
-        <p>We start by understanding what needs to be built, maintained or supplied. We identify quantities, technical specifications and target dates, then structure the proposal so customers can compare options and make informed decisions.</p>
-      </div>
-      <div class="home-delivery-grid">
-        <article><span>01 / SCOPE</span><h3>Work and quantities</h3><p>Site, measurements, references, drawings, quantities, units, materials and access conditions.</p></article>
-        <article><span>02 / QUOTATION</span><h3>Price and commercial terms</h3><p>Unit and total price, VAT, transport, programme, quotation validity, payment terms and exclusions.</p></article>
-        <article><span>03 / DELIVERY</span><h3>Execution and acceptance</h3><p>Responsible parties, work sequence, deliverables, control points and acceptance criteria.</p></article>
-      </div>
-    </section>
     <ProjectGallery />
 
     <section class="supply-home-highlight section-pad" aria-labelledby="supply-home-heading">
       <div class="supply-home-copy">
         <p class="section-kicker">SUPPLY & PROCUREMENT</p>
         <h2 id="supply-home-heading">Supply & Procurement<br /><em>for clearly defined requirements.</em></h2>
-        <p>We coordinate the supply of construction materials and structures, technical tools and equipment, pumping and water systems, and PPE/workwear. Validated catalogues are opened by QR; requirements outside the published catalogues move to a quotation request with clear references, quantities, specifications, destination and timing.</p>
+        <p>Supply on request of materials, tools, equipment, pumping systems and PPE/workwear. Each requirement is assessed against its reference, specification, quantity and destination.</p>
         <a class="button button-dark" href="/en/supply/">Open catalogues by QR <span aria-hidden="true">↗</span></a>
       </div>
       <div class="supply-home-points" aria-label="HMATIAS supply areas">
