@@ -7,23 +7,23 @@ const readRoot = (path) => readFileSync(resolve(root, path), "utf8");
 const profile = JSON.parse(readRoot("company-profile.json"));
 const siteData = readFileSync(resolve(process.cwd(), "src/data/site.ts"), "utf8");
 const alternatePhone = profile.contacts?.alternatePhone;
-const alternateDigits = String(alternatePhone ?? "").replace(/\\D/g, "");
+const alternateDigits = String(alternatePhone ?? "").replace(/\D/g, "");
 
 assert.equal(alternatePhone, "+244 974 429 090", "Company profile must contain the approved management contact.");
 assert.ok(siteData.includes(`alternatePhone: "${alternatePhone}"`), "Astro contact data must match the company profile.");
 assert.ok(siteData.includes(`alternateTelephoneUri: "tel:+${alternateDigits}"`), "Telephone URI must match the company profile.");
 assert.ok(siteData.includes(`alternateWhatsappUri: "https://wa.me/${alternateDigits}"`), "WhatsApp URI must match the company profile.");
-assert.doesNotMatch(siteData, /972\\s?429\\s?090|244972429090/, "Outdated management contact must not remain in Astro company data.");
+assert.doesNotMatch(siteData, /972\s?429\s?090|244972429090/, "Outdated management contact must not remain in Astro company data.");
 
 for (const path of ["index.html", "en.html", "credibilidade.html", "credibility.html"]) {
   const html = readRoot(path);
   assert.ok(html.includes("+244 974 429 090"), `${path} must show the approved management contact.`);
-  assert.doesNotMatch(html, /972\\s?429\\s?090|244972429090/, `${path} must not retain the outdated management contact.`);
+  assert.doesNotMatch(html, /972\s?429\s?090|244972429090/, `${path} must not retain the outdated management contact.`);
 }
 
 for (const path of ["src/pages/index.astro", "src/pages/en/index.astro"]) {
   const page = readFileSync(resolve(process.cwd(), path), "utf8");
-  assert.match(page, /projeto-2\\.jpg/, `${path} must use the approved real metal-structure hero photograph.`);
+  assert.match(page, /projeto-2\.jpg/, `${path} must use the approved real metal-structure hero photograph.`);
   assert.doesNotMatch(page, /<p class="hero-slogan">/, `${path} must not reintroduce the generic homepage slogan.`);
   assert.doesNotMatch(page, /home-delivery-model/, `${path} must not reintroduce the duplicated homepage delivery section.`);
 }
