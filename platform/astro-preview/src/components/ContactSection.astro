@@ -48,7 +48,7 @@ const headingId = standalone ? "commercial-contact-page-heading" : "components-c
       </div>
     </div>
     <div class="contact-form-column">
-      <ContactForm />
+      <ContactForm headingLevel={standalone ? 2 : 3} />
       <div class="contact-rfq-note">
         <span>{isEnglish ? "TECHNICAL SUPPLY REQUEST" : "PEDIDO TÉCNICO DE FORNECIMENTO"}</span>
         <p>{isEnglish ? "Need to quote several items with quantities, units and specifications?" : "Precisa de cotar vários artigos com quantidades, unidades e especificações?"}</p>
