@@ -16,6 +16,7 @@ const requiredAssistantAssets = ["assistant.css", "assistant-api-bridge.js", "as
 const requiredMachineReadableAssets = ["llms.txt", "company-profile.json"];
 const requiredCatalogues = ["hmatias-ferramentas-diamantadas-2026.pdf", "hmatias-diamond-tools-2026.pdf"];
 const approvedEpiCatalogue = "ady-ferraz-catalogo-epi.pdf";
+const requiredRootPhotos = ["projeto-01.jpg", "projeto-03.jpg"];
 const requiredPhotos = [
   "logistica-estrutura-metalica.webp",
   "perfis-metalicos-estrutura.webp",
@@ -55,6 +56,12 @@ for (const filename of requiredFonts) {
 if (!existsSync(repositoryPhotos)) throw new Error("HMATIAS project photo directory was not found.");
 mkdirSync(publicPhotos, { recursive: true });
 mkdirSync(publicCataloguePhotos, { recursive: true });
+for (const filename of requiredRootPhotos) {
+  const source = resolve(repositoryRoot, filename);
+  if (!existsSync(source)) throw new Error(`Required original HMATIAS project photograph is missing: ${filename}`);
+  cpSync(source, resolve(publicPhotos, filename));
+  cpSync(source, resolve(publicCataloguePhotos, filename));
+}
 for (const filename of requiredPhotos) {
   const source = resolve(repositoryPhotos, filename);
   if (!existsSync(source)) throw new Error(`Required HMATIAS project photo is missing: ${filename}`);
@@ -81,7 +88,7 @@ for (const filename of requiredCatalogues) {
   const generated = resolve(publicCatalogues, filename);
   if (!existsSync(generated)) throw new Error(`Generated HMATIAS catalogue is missing: ${filename}`);
 }
-console.log(`Prepared ${requiredFonts.length} licensed font assets and ${requiredPhotos.length} authentic HMATIAS project photos. The unreadable poultry-project source remains quarantined and is not published. Prepared ${requiredAssistantAssets.length} assistant assets, ${requiredMachineReadableAssets.length} machine-readable company profile assets and ${requiredCatalogues.length} generated HMATIAS supply catalogues.`);
+console.log(`Prepared ${requiredFonts.length} licensed font assets and ${requiredPhotos.length + requiredRootPhotos.length} authentic HMATIAS project photos. The unreadable poultry-project source remains quarantined and is not published. Prepared ${requiredAssistantAssets.length} assistant assets, ${requiredMachineReadableAssets.length} machine-readable company profile assets and ${requiredCatalogues.length} generated HMATIAS supply catalogues.`);
 
 
 // Preserve the existing private SOURCE AO workspaces inside the Astro deployment.
