@@ -16,7 +16,7 @@ export interface Project {
   altEn: string;
 }
 
-/** Three selected records: site preparation, rural pavilions and embedded technical installations. */
+/** Four selected records: site preparation, rural pavilions, embedded installations and metal structures. */
 export const projects: Project[] = [
   {
     category: "Infraestrutura",
