@@ -16,9 +16,9 @@ const normaliseCategory = (category) => {
   return "Guides and operations";
 };
 const categories = [...new Set(posts.map((post)=>normaliseCategory(post.data.category)))];
-const categoryGroups = categories.map((category)=>({name:category,id:"category-"+category.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),items:posts.filter((post)=>normaliseCategory(post.data.category)===category&&post.id!==featured?.id)})).filter((group)=>group.items.length>0);
+const categoryGroups = categories.map((category)=>({name:category,id:"category-"+category.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),items:posts.filter((post)=>normaliseCategory(post.data.category)===category&&post.id!==featured?.id)})).filter((group)=>group.items.length>0);
 ---
-<BaseLayout title="HMATIAS Blog | Technical Guides and Applied Knowledge" description="Technical guides and documented work records on construction, maintenance, procurement, acoustic treatment and solar water pumping in Angola, with project specification and control criteria relevant to HMATIAS activities." lang="en">
+<BaseLayout title="HMATIAS Blog | Updates, Technical Guides and Documented Work" description="Technical guides and documented work records on construction, maintenance, procurement, acoustic treatment and solar water pumping in Angola, with project specification and control criteria relevant to HMATIAS activities." lang="en">
   <div class="preview-bar"><span><i aria-hidden="true"></i> HMATIAS PUBLICATIONS</span><span>WORKS · SUPPLY & PROCUREMENT · OPERATIONS</span></div>
   <SiteHeader />
   <main class="editorial-page">
