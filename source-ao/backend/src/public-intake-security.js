@@ -17,20 +17,49 @@ export async function verifyPublicTurnstile(request,env,token,{fetchFn=fetch}={}
   const secret=typeof env?.WEBSITE_LEADS_TURNSTILE_SECRET==='string'
     ?env.WEBSITE_LEADS_TURNSTILE_SECRET.trim():'';
   const origin=request.headers.get('origin')||'';
-  if(!responseToken||responseToken.length>2048||!secret)return false;
+  const isStaging=env?.SOURCE_AO_ENV==='staging';
+  const stagingTestModeRequested=isStaging&&env?.SOURCE_AO_STAGING_TURNSTILE_TEST_MODE==='true';
+  const testSiteKeyMatches=env?.WEBSITE_LEADS_TURNSTILE_SITE_KEY===TURNSTILE_TEST_SITE_KEY;
+  const testSecretMatches=secret===TURNSTILE_TEST_SECRET_KEY;
+  const stagingDummyKeysEnabled=stagingTestModeRequested&&testSiteKeyMatches&&testSecretMatches;
+  const diagnostic=(stage,details={})=>{
+    if(!isStaging)return;
+    console.warn(JSON.stringify({
+      type:'source_ao_turnstile_diagnostic',
+      stage,
+      stagingTestModeRequested,
+      testSiteKeyMatches,
+      testSecretMatches,
+      stagingDummyKeysEnabled,
+      ...details
+    }));
+  };
+
+  if(!responseToken||responseToken.length>2048||!secret){
+    diagnostic('invalid_input',{
+      tokenPresent:Boolean(responseToken),
+      tokenLengthValid:responseToken.length>0&&responseToken.length<=2048,
+      secretConfigured:Boolean(secret)
+    });
+    return false;
+  }
 
   let expectedHost='';
   try{
     const parsed=new URL(origin);
-    if(parsed.protocol!=='https:')return false;
+    if(parsed.protocol!=='https:'){
+      diagnostic('invalid_origin_protocol');
+      return false;
+    }
     expectedHost=parsed.hostname.toLowerCase();
-  }catch{return false;}
-  if(!expectedHost)return false;
-
-  const stagingDummyKeysEnabled=env?.SOURCE_AO_ENV==='staging'&&
-    env?.SOURCE_AO_STAGING_TURNSTILE_TEST_MODE==='true'&&
-    env?.WEBSITE_LEADS_TURNSTILE_SITE_KEY===TURNSTILE_TEST_SITE_KEY&&
-    secret===TURNSTILE_TEST_SECRET_KEY;
+  }catch{
+    diagnostic('invalid_origin');
+    return false;
+  }
+  if(!expectedHost){
+    diagnostic('missing_origin_host');
+    return false;
+  }
 
   const challenge=new URLSearchParams({secret,response:responseToken});
   const ip=request.headers.get('CF-Connecting-IP')||'';
@@ -43,12 +72,33 @@ export async function verifyPublicTurnstile(request,env,token,{fetchFn=fetch}={}
       body:challenge,
       signal:AbortSignal.timeout(10000)
     });
-    if(!response.ok)return false;
+    if(!response.ok){
+      diagnostic('siteverify_http_error',{httpStatus:response.status,expectedHost});
+      return false;
+    }
     const confirmation=await response.json();
-    if(confirmation?.success!==true||typeof confirmation.hostname!=='string')return false;
+    if(confirmation?.success!==true||typeof confirmation.hostname!=='string'){
+      diagnostic('siteverify_rejected',{
+        success:confirmation?.success===true,
+        errorCodes:Array.isArray(confirmation?.['error-codes'])?confirmation['error-codes'].slice(0,8):[],
+        expectedHost
+      });
+      return false;
+    }
     const verifiedHost=confirmation.hostname.toLowerCase();
-    return verifiedHost===expectedHost||(stagingDummyKeysEnabled&&verifiedHost==='example.com');
-  }catch{return false;}
+    const accepted=verifiedHost===expectedHost||(stagingDummyKeysEnabled&&verifiedHost==='example.com');
+    if(!accepted){
+      diagnostic('hostname_mismatch',{expectedHost,verifiedHost});
+      return false;
+    }
+    if(isStaging&&stagingTestModeRequested){
+      console.info(JSON.stringify({type:'source_ao_turnstile_diagnostic',stage:'accepted',stagingDummyKeysEnabled,verifiedHost}));
+    }
+    return true;
+  }catch(error){
+    diagnostic('siteverify_exception',{errorName:error instanceof Error?error.name:'unknown_error'});
+    return false;
+  }
 }
 
 export function publicIntakeOriginAllowed(request,env={}) {
