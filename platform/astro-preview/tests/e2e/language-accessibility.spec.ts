@@ -91,7 +91,7 @@ test("primary navigation section links follow the active language", async ({ pag
 
   await page.goto("/en/");
   await openMobileMenu();
-  await expect(page.getByRole("link", { name: "Business areas", exact: true }))
+  await expect(page.getByRole("link", { name: "Services", exact: true }))
     .toHaveAttribute("href", "/en/#services");
   await expect(page.getByRole("link", { name: "Projects", exact: true }))
     .toHaveAttribute("href", "/en/#projects");
