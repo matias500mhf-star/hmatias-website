@@ -35,8 +35,9 @@ test.describe("HMATIAS general contact intake", () => {
       await expect(form).toBeVisible();
       const expectedFormHeading = entry.route === "/contacto/" || entry.route === "/en/contact/" ? "h2" : "h3";
       const otherFormHeading = expectedFormHeading === "h2" ? "h3" : "h2";
-      await expect(form.locator(".hm-contact-panel-heading " + expectedFormHeading)).toHaveCount(1);
-      await expect(form.locator(".hm-contact-panel-heading " + otherFormHeading)).toHaveCount(0);
+      const contactPanel = page.locator("[data-hm-contact-panel]");
+      await expect(contactPanel.locator(".hm-contact-panel-heading " + expectedFormHeading)).toHaveCount(1);
+      await expect(contactPanel.locator(".hm-contact-panel-heading " + otherFormHeading)).toHaveCount(0);
       await expect(form.locator("#hm-contact-name")).toBeVisible();
       await expect(form.locator("#hm-contact-phone")).toBeVisible();
       await expect(form.locator("#hm-contact-service")).toBeVisible();
