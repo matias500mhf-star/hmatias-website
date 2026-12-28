@@ -834,7 +834,7 @@ for (const removed of ["Cofragem e preparação de fundações", "Alvenaria na z
 const catalogueImgCount = (worksCatalogueHtml.match(/<img\b/g) || []).length;
 const catalogueImgWithAltCount = (worksCatalogueHtml.match(/<img\b[^>]*\balt=/g) || []).length;
 assert.equal(catalogueImgWithAltCount, catalogueImgCount, "Every Portuguese catalogue image must have alt text");
-assert.equal((worksPtSection.match(/<img\b/g) || []).length, 5, "Portuguese gallery must render exactly one photograph per approved record");
+assert.equal((worksPtSection.match(/<img\b/g) || []).length, 7, "Portuguese gallery must render all seven approved photographs across five work records");
 
 const worksCatalogueEnPath = join(outDir, "en", "works-catalogue", "index.html");
 assert.ok(existsSync(worksCatalogueEnPath), "English works catalogue must be generated");
@@ -847,7 +847,7 @@ assert.doesNotMatch(worksCatalogueEnHtml, /id="(?:third-poultry-house|supply-rec
 const catalogueImgEnCount = (worksCatalogueEnHtml.match(/<img\b/g) || []).length;
 const catalogueImgEnWithAltCount = (worksCatalogueEnHtml.match(/<img\b[^>]*\balt=/g) || []).length;
 assert.equal(catalogueImgEnWithAltCount, catalogueImgEnCount, "Every English catalogue image must have alt text");
-assert.equal((worksEnSection.match(/<img\b/g) || []).length, 5, "English gallery must render exactly one photograph per approved record");
+assert.equal((worksEnSection.match(/<img\b/g) || []).length, 7, "English gallery must render all seven approved photographs across five work records");
 
 const assetDir = join(outDir, "_astro");
 assert.ok(existsSync(assetDir), "Astro must emit processed assets");
