@@ -139,3 +139,8 @@
  .brochure-v2-footer{left:14mm;right:14mm;bottom:8mm}
  .brochure-v2-cover-copy h1{font-size:48px}
 }
+
+.brochure-v2-additional-records{display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;margin-top:9px;padding:10px 12px;background:#f1f5f8}
+.brochure-v2-additional-records strong{grid-column:1/-1;color:var(--hm-blue);font:700 7px var(--hm-mono);letter-spacing:.09em}
+.brochure-v2-additional-records span{color:var(--hm-muted);font-size:7.5px;line-height:1.45}
+@media(max-width:760px){.brochure-v2-additional-records{grid-template-columns:1fr}}
