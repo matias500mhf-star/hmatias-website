@@ -119,15 +119,18 @@ assert.match(html, /Voltar ao topo/, "Footer back-to-top link is missing");
 const mainNavHtml = html.match(/<nav class="main-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
 assert.ok(mainNavHtml, "Primary navigation is missing");
 const expectedPrimaryContactLabel = "Solicitar proposta comercial";
-for (const label of ["Início", "Sobre nós", "Serviços", "Fornecimento", "Projetos", "SOURCE AO", expectedPrimaryContactLabel]) {
+for (const label of ["Início", "Sobre nós", "Serviços", "Projetos", "SOURCE AO", expectedPrimaryContactLabel]) {
   assert.ok(mainNavHtml.includes(label), "Portuguese primary navigation is missing: " + label);
 }
-for (const href of ["/#inicio", "/empresa/", "/credibilidade/", "/#parceiros", "/#servicos", "/construcao/", "/facilities/", "/supply/", "/business-services/", "/#projetos", "/catalogo-obras/", "/estaleiro/", "/source-ao/", "/source-ao/radar/", "/source-ao/smart-rfq/", "/source-ao/parceiros/"]) {
+for (const href of ["/#inicio", "/empresa/", "/credibilidade/", "/#parceiros", "/#servicos", "/construcao/", "/facilities/", "/supply/", "/business-services/", "/#projetos", "/catalogo-obras/", "/estaleiro/", "/#projetos-2027", "/source-ao/", "/source-ao/radar/", "/source-ao/smart-rfq/", "/source-ao/parceiros/"]) {
   assert.ok(mainNavHtml.includes('href="' + href + '"'), "Portuguese primary navigation destination is missing: " + href);
 }
 assert.doesNotMatch(mainNavHtml, /instagram|wa\.me/i, "Social networks must remain outside the primary navigation");
 const servicesSubmenuPt = mainNavHtml.match(/<div id="nav-services-submenu"[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? "";
 assert.match(servicesSubmenuPt, /href="\/supply\/"[^>]*>Aquisição e fornecimento/, "Supply & Procurement must remain a business area inside the Services submenu");
+assert.doesNotMatch(mainNavHtml, /class="nav-link nav-supply"/, "Supply must not appear as a duplicate top-level navigation item");
+const projectsSubmenuPt = mainNavHtml.match(/<div id="nav-projects-submenu"[^>]*>([\\s\\S]*?)<\\/div>/)?.[1] ?? "";
+assert.match(projectsSubmenuPt, /href="\\/#projetos-2027"[^>]*>Soluções 2027/, "Projects menu must link directly to the 2027 initiatives");
 assert.match(html, /mailto:geral@comercialhmatiasps\.com/, "Footer commercial mail link is missing");
 assert.match(html, /tel:\+244948806673/, "Footer telephone link is missing");
 assert.match(html, /SOURCE AO/, "Source AO footer link is missing");
@@ -268,8 +271,10 @@ assert.doesNotMatch(html, /class="hero-slogan"/, "Portuguese homepage must not r
 assert.doesNotMatch(footerHtml ?? "", /class="footer-slogan"/, "Portuguese footer must remain factual and must not reintroduce a generic slogan");
 assert.doesNotMatch(englishHomeHtml, /class="hero-slogan"/, "English homepage must not reintroduce the generic hero slogan");
 assert.doesNotMatch(englishFooterHtml ?? "", /class="footer-slogan"/, "English footer must remain factual and must not reintroduce a generic slogan");
-assert.match(html, /Interior de edifício em construção com tubagens e caixas técnicas embutidas nas paredes/i, "Portuguese homepage must use the approved embedded technical installations photograph");
-assert.match(englishHomeHtml, /Building interior under construction with embedded pipework and service boxes/i, "English homepage must use the approved embedded technical installations photograph");
+assert.match(html, /Vista panorâmica de uma estrutura metálica em montagem sobre apoios de alvenaria/i, "Portuguese homepage hero must use the approved metal-structure photograph");
+assert.match(html, /Instalações Técnicas Embutidas/, "Portuguese homepage must retain the embedded-installations photograph in the supporting gallery");
+assert.match(englishHomeHtml, /Embedded Technical Installations/, "English homepage must retain the embedded-installations photograph in the supporting gallery");
+assert.match(englishHomeHtml, /Panoramic view of a metal structure being assembled over masonry supports/i, "English homepage hero must use the approved metal-structure photograph");
 const ptHeroStart = html.indexOf('<section class="hero"');
 const ptHeroEnd = html.indexOf("</section>", ptHeroStart);
 const ptServicesStart = html.indexOf('<section class="services');
@@ -287,9 +292,13 @@ assert.match(englishHomeHtml, /PPE and professional workwear/, "English homepage
 assert.match(englishHomeHtml, /Acoustic panels and ceiling systems/, "English homepage supply summary must include acoustic panels");
 assert.match(englishHomeHtml, /solar-powered options/, "English homepage supply summary must include solar pumping solutions");
 assert.match(html, /PROJETOS E SOLUÇÕES EM DESENVOLVIMENTO · 2027/, "Portuguese homepage must identify its 2027 acoustic and solar-pumping initiatives");
+assert.match(html, /id="projetos-2027"/, "Portuguese 2027 solutions section must have a stable navigation anchor");
+assert.match(html, /href="\\/contacto\\/?service=supply&amp;request=supply"/, "Portuguese acoustic and solar initiatives must lead to a preselected supply enquiry");
 assert.match(html, /href="\/blog\/paineis-acusticos-angola-especificacao-impacto\//, "Portuguese homepage must link to the acoustic technical guide");
 assert.match(html, /href="\/blog\/bombagem-solar-angola-dimensionamento-impacto\//, "Portuguese homepage must link to the solar pumping technical guide");
 assert.match(englishHomeHtml, /PROJECTS AND SOLUTIONS IN DEVELOPMENT · 2027/, "English homepage must identify its 2027 acoustic and solar-pumping initiatives");
+assert.match(englishHomeHtml, /id="projects-2027"/, "English 2027 solutions section must have a stable navigation anchor");
+assert.match(englishHomeHtml, /href="\\/en\\/contact\\/?service=supply&amp;request=supply"/, "English acoustic and solar initiatives must lead to a preselected supply enquiry");
 assert.match(englishHomeHtml, /href="\/en\/blog\/acoustic-panels-angola-specification-impact\//, "English homepage must link to the acoustic technical guide");
 assert.match(englishHomeHtml, /href="\/en\/blog\/solar-water-pumping-angola-sizing-impact\//, "English homepage must link to the solar pumping technical guide");
 assert.match(footerHtml ?? "", /<a\b[^>]*href="\/empresa\/"[^>]*>\s*Sobre a HMATIAS\s*<\/a>/, "Footer About link must point to the About page");
@@ -309,11 +318,11 @@ assert.doesNotMatch(html, /OBRA REAL HMATIAS|IMAGENS DE TRABALHOS REAIS/, "Portu
 for (const activity of ["Construção e remodelação", "Manutenção de instalações", "Aquisição e fornecimento", "Serviços empresariais"]) {
   assert.ok(html.includes(activity), `Activity missing: ${activity}`);
 }
-for (const project of ["Preparação de Terreno", "Pavilhões com Cobertura Metálica", "Instalações Técnicas Embutidas", "Estrutura metálica em montagem"]) {
+for (const project of ["Preparação de Terreno", "Pavilhões com Cobertura Metálica", "Instalações Técnicas Embutidas"]) {
   assert.ok(html.includes(project), `Selected homepage project missing: ${project}`);
 }
-assert.equal((html.match(/class="project-card"/g) || []).length, 4, "Portuguese homepage must show four selected high-resolution project cards");
-assert.match(englishHomeHtml, /Metal structure under assembly/, "English homepage must retain the current metal-structure photograph in its selected-work gallery");
+assert.equal((html.match(/class="project-card"/g) || []).length, 3, "Portuguese homepage must show three selected supporting project photographs");
+assert.equal((englishHomeHtml.match(/class="project-card"/g) || []).length, 3, "English homepage must show three selected supporting project photographs");
 assert.equal((englishHomeHtml.match(/class="project-card"/g) || []).length, 4, "English homepage must show four selected high-resolution project cards");
 
 const blogPath = join(outDir, "blog", "index.html");
@@ -334,7 +343,7 @@ assert.match(englishBlogHtml, /Photo credit/, "English Blog must credit editoria
 assert.match(englishBlogHtml, /images\.unsplash\.com/, "English Blog must use its approved illustrative image source");
 assert.match(englishBlogHtml, /Technical guides/, "English Blog must be positioned around technical guides");
 assert.match(englishBlogHtml, /Acoustic panels/, "English Blog must include acoustic technical content");
-assert.match(englishBlogHtml, /Solar pumping/, "English Blog must include solar pumping technical content");
+assert.match(englishBlogHtml, /solar water pumping/i, "English Blog must include solar water pumping technical content");
 
 const brochurePtPath = join(outDir, "brochura-institucional", "index.html");
 const brochureEnPath = join(outDir, "en", "company-brochure", "index.html");
@@ -790,13 +799,15 @@ assert.ok(aboutHtml.includes("SOBRE A HMATIAS"), "About page label is missing");
 assert.match(aboutText, /Uma empresa angolana, com quatro áreas de serviço/, "About page must identify the company and its business areas");
 assert.match(aboutText, /A HMATIAS iniciou ac?tividade em Angola em 2023 e presta serviços em quatro áreas/, "About page must identify the company and its service areas");
 assert.match(aboutText, /Com sede em Viana, Luanda, a HMATIAS recebe pedidos de diferentes províncias/, "About page must describe the company operating base and reach");
-assert.doesNotMatch(aboutText, /O que confirmamos antes de avançar|Da descrição do pedido à entrega|Apresentar proposta|Executar ou entregar/, "About page must not repeat the full commercial process");
+assert.doesNotMatch(aboutText, /O que confirmamos antes de avançar|Da descrição do pedido à entrega|Apresentar proposta|Executar ou entregar/, "About page must not repeat generic commercial process copy");
 assert.match(aboutText, /Uma empresa identificada e contactável/, "About page registered profile is missing");
 for (const fact of ["5001578065", "24.094-23", "2023", "Viana"]) {
   assert.ok(aboutText.includes(fact), "About page company identity is missing: " + fact);
 }
 assert.equal((aboutHtml.match(/class="about-purpose-card(?:\s|")/g) || []).length, 0, "About page must not reintroduce repetitive purpose/process cards");
-assert.equal([...aboutHtml.matchAll(/class="([^"]+)"/g)].filter(([, classes]) => classes.split(" ").includes("about-process-list")).length, 0, "About page must not reintroduce a separate working-method list");
+assert.equal((aboutHtml.match(/class="about-process-list"/g) || []).length, 1, "About page must show one concise operating-method section");
+assert.equal((aboutHtml.match(/class="about-process-step"/g) || []).length, 4, "About page must explain the four operating stages");
+assert.match(aboutText, /Recepção e enquadramento/, "About page must explain how HMATIAS receives and defines requests");
 assert.equal((aboutHtml.match(/class="about-profile-data"/g) || []).length, 1, "About page must present the registered company data block");
 assert.doesNotMatch(aboutHtml, /source-ao-highlight|portfolio|project-gallery/i, "About page must not duplicate homepage platform or project sections");
 const aboutMainHtml = aboutHtml.match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? aboutHtml;
@@ -1006,7 +1017,9 @@ for (const fact of ["5001578065", "24.094-23", "2023", "Viana"]) {
   assert.ok(englishAboutText.includes(fact), "English About company identity is missing: " + fact);
 }
 assert.equal((englishAbout.match(/class="about-purpose-card(?:\s|")/g) || []).length, 0, "English About page must not reintroduce repetitive purpose/process cards");
-assert.equal([...englishAbout.matchAll(/class="([^"]+)"/g)].filter(([, classes]) => classes.split(" ").includes("about-process-list")).length, 0, "English About page must not reintroduce a separate working-method list");
+assert.equal((englishAbout.match(/class="about-process-list"/g) || []).length, 1, "English About page must show one concise operating-method section");
+assert.equal((englishAbout.match(/class="about-process-step"/g) || []).length, 4, "English About page must explain the four operating stages");
+assert.match(englishAboutText, /Receiving and defining the request/, "English About page must explain how HMATIAS receives and defines requests");
 assert.equal((englishAbout.match(/class="about-profile-data"/g) || []).length, 1, "English About page must present the registered company data block");
 if (!productionIndexingEnabled) {
   for (const [pageName, pageHtml] of [
@@ -1386,18 +1399,19 @@ for (const pagePath of generatedPages) {
     ? "Request a commercial quotation"
     : "Solicitar proposta comercial";
   const expectedNavigationLabels = isEnglishPage
-    ? ["Home", "About us", "Services", "Supply", "Projects", "SOURCE AO", expectedNavigationContactLabel]
-    : ["Início", "Sobre nós", "Serviços", "Fornecimento", "Projetos", "SOURCE AO", expectedNavigationContactLabel];
+    ? ["Home", "About us", "Services", "Projects", "SOURCE AO", expectedNavigationContactLabel]
+    : ["Início", "Sobre nós", "Serviços", "Projetos", "SOURCE AO", expectedNavigationContactLabel];
   for (const label of expectedNavigationLabels) {
     assert.ok(pageNav.includes(label), "Primary navigation label " + label + " is missing: " + relativePagePath);
   }
   const expectedNavigationTargets = isEnglishPage
-    ? ["/en/#inicio", "/en/about/", "/en/credibility/", "/en/#partners", "/en/#services", "/en/construction/", "/en/facilities/", "/en/supply/", "/en/business-services/", "/en/#projects", "/en/works-catalogue/", "/en/integrated-yard/", "/en/source-ao/", "/en/source-ao/radar/", "/en/source-ao/smart-rfq/", "/en/source-ao/partners/"]
-    : ["/#inicio", "/empresa/", "/credibilidade/", "/#parceiros", "/#servicos", "/construcao/", "/facilities/", "/supply/", "/business-services/", "/#projetos", "/catalogo-obras/", "/estaleiro/", "/source-ao/", "/source-ao/radar/", "/source-ao/smart-rfq/", "/source-ao/parceiros/"];
+    ? ["/en/#inicio", "/en/about/", "/en/credibility/", "/en/#partners", "/en/#services", "/en/construction/", "/en/facilities/", "/en/supply/", "/en/business-services/", "/en/#projects", "/en/works-catalogue/", "/en/integrated-yard/", "/en/#projects-2027", "/en/source-ao/", "/en/source-ao/radar/", "/en/source-ao/smart-rfq/", "/en/source-ao/partners/"]
+    : ["/#inicio", "/empresa/", "/credibilidade/", "/#parceiros", "/#servicos", "/construcao/", "/facilities/", "/supply/", "/business-services/", "/#projetos", "/catalogo-obras/", "/estaleiro/", "/#projetos-2027", "/source-ao/", "/source-ao/radar/", "/source-ao/smart-rfq/", "/source-ao/parceiros/"];
   for (const href of expectedNavigationTargets) {
     assert.ok(pageNav.includes('href="' + href + '"'), "Primary navigation destination " + href + " is missing: " + relativePagePath);
   }
   assert.doesNotMatch(pageNav, /instagram|wa\.me/i, "Social channels must stay out of the primary navigation: " + relativePagePath);
+  assert.doesNotMatch(pageNav, /class="nav-link nav-supply"/, "Supply must not be repeated as a separate top-level link: " + relativePagePath);
 
   const pageFooter = pageFooterMatches[0][0];
   const columnNames = ["identity", "explore", "operations", "contacts"];
