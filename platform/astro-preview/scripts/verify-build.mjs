@@ -260,12 +260,12 @@ const englishContextualSupplyRfq = englishHomepageMain.match(/<div class=["']con
 assert.match(englishContextualSupplyRfq, /href=["']\/en\/source-ao\/smart-rfq\//,
   "The English commercial contact section must retain its contextual multi-item supply RFQ route");
 assert.doesNotMatch(englishHomeHtml, /<section class="karta-feature"/, "KARTA must not be an English homepage section");
-assert.match(html, /class="hero-slogan"[^>]*>\s*Construímos confiança\. Entregamos soluções\./, "Portuguese homepage institutional slogan is missing");
-assert.match(footerHtml ?? "", /class="footer-slogan"[^>]*>\s*Construímos confiança\. Entregamos soluções\./, "Portuguese footer institutional slogan is missing");
-assert.match(englishHomeHtml, /class="hero-slogan"[^>]*>\s*We build trust\. We deliver solutions\./, "English homepage institutional slogan is missing");
-assert.match(englishFooterHtml ?? "", /class="footer-slogan"[^>]*>\s*We build trust\. We deliver solutions\./, "English footer institutional slogan is missing");
-assert.match(html, /Interior em construção com alvenaria, tubagens e caixas técnicas embutidas/i, "Portuguese homepage cover must restore the approved embedded-installations photograph");
-assert.match(englishHomeHtml, /Building interior under construction with masonry, pipework and embedded service boxes/i, "English homepage cover must restore the approved embedded-installations photograph");
+assert.doesNotMatch(html, /class="hero-slogan"/, "Portuguese homepage must not reintroduce the generic hero slogan");
+assert.doesNotMatch(footerHtml ?? "", /class="footer-slogan"/, "Portuguese footer must remain factual and must not reintroduce a generic slogan");
+assert.doesNotMatch(englishHomeHtml, /class="hero-slogan"/, "English homepage must not reintroduce the generic hero slogan");
+assert.doesNotMatch(englishFooterHtml ?? "", /class="footer-slogan"/, "English footer must remain factual and must not reintroduce a generic slogan");
+assert.match(html, /Estrutura metálica de cobertura em fase de montagem sobre alvenaria de apoio/i, "Portuguese homepage must use the approved panoramic metal-structure photograph");
+assert.match(englishHomeHtml, /Metal roof structure being assembled over masonry supports/i, "English homepage must use the approved panoramic metal-structure photograph");
 const ptHeroStart = html.indexOf('<section class="hero"');
 const ptHeroEnd = html.indexOf("</section>", ptHeroStart);
 const ptServicesStart = html.indexOf('<section class="services');
