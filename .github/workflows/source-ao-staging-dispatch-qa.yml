@@ -1,0 +1,51 @@
+name: SOURCE AO staging dispatch — QA branch only
+
+on:
+  push:
+    branches:
+      - qa-base/hmatias-astro-20261111
+    paths:
+      - ".github/workflows/source-ao-staging-dispatch-qa.yml"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: source-ao-staging-dispatch-qa
+  cancel-in-progress: false
+
+jobs:
+  dispatch-staging:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/qa-base/hmatias-astro-20261111'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    steps:
+      - name: Dispatch the guarded SOURCE AO staging workflow for this exact QA commit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REPOSITORY: ${{ github.repository }}
+          QA_REF: ${{ github.ref_name }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$QA_REF" = "qa-base/hmatias-astro-20261111"
+          payload="$(jq -n \
+            --arg ref "$QA_REF" \
+            '{ref:$ref,inputs:{confirm:"DEPLOY-STAGING-QA",run_pilot:"true",rehearse_rollback:"true"}}')"
+          status="$(curl --silent --show-error --output "$RUNNER_TEMP/staging-dispatch-response.json" \
+            --write-out '%{http_code}' \
+            --request POST \
+            --header "Authorization: Bearer $GH_TOKEN" \
+            --header "Accept: application/vnd.github+json" \
+            --header "X-GitHub-Api-Version: 2022-11-28" \
+            --header "Content-Type: application/json" \
+            --data "$payload" \
+            "https://api.github.com/repos/$REPOSITORY/actions/workflows/source-ao-staging-deploy.yml/dispatches")
+          if [ "$status" != "204" ]; then
+            echo "SOURCE AO staging dispatch failed with HTTP $status." >&2
+            head -c 2000 "$RUNNER_TEMP/staging-dispatch-response.json" >&2 || true
+            exit 1
+          fi
+          echo "Dispatched Source AO Staging Deploy on $QA_REF with synthetic pilots and Worker rollback rehearsal enabled."
+          echo "The target workflow itself enforces DEPLOY-STAGING-QA and staging-only resource guards."
