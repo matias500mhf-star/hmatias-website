@@ -1,7 +1,7 @@
 import type { ImageMetadata } from "astro";
 import sitePreparation from "../../../../images/catalogue/terraplanagem-preparacao-terreno.webp";
 import ruralPavilions from "../../../../images/catalogue/pavilhoes-rurais-concluidos.webp";
-import embeddedInstallations from "../../../../images/catalogue/instalacoes-embutidas-construcao.webp";
+import metalStructure from "../../../../projeto-2.jpg";
 
 export interface Project {
   category: string;
@@ -15,7 +15,7 @@ export interface Project {
   altEn: string;
 }
 
-/** Three selected supporting records: site preparation, rural pavilions and embedded installations. The panoramic metal-structure photograph is used as the homepage hero. */
+/** Three selected supporting records: site preparation, rural pavilions and metal-structure assembly. Embedded technical installations are used as the homepage hero. */
 export const projects: Project[] = [
   {
     category: "Infraestrutura",
@@ -40,14 +40,14 @@ export const projects: Project[] = [
     altEn: "Completed rural pavilions with metal roofing and ventilated side areas"
   },
   {
-    category: "Construção · Instalações técnicas",
-    categoryEn: "CONSTRUCTION · TECHNICAL INSTALLATIONS",
-    title: "Instalações Técnicas Embutidas",
-    titleEn: "Embedded Technical Installations",
-    description: "Interior de edificação em construção, com tubagens e caixas técnicas integradas nas paredes.",
-    descriptionEn: "Interior of a building under construction, with pipework and service boxes integrated into the walls.",
-    image: embeddedInstallations,
-    alt: "Interior em construção com alvenaria, tubagens e caixas técnicas embutidas",
-    altEn: "Building interior under construction with masonry, pipework and embedded service boxes"
+    category: "Estrutura metálica · Montagem",
+    categoryEn: "METAL STRUCTURE · ASSEMBLY",
+    title: "Montagem de Estrutura Metálica",
+    titleEn: "Metal Structure Assembly",
+    description: "Vista panorâmica da estrutura metálica durante a fase de montagem, com apoios de alvenaria visíveis.",
+    descriptionEn: "Panoramic view of a metal structure during assembly, with masonry supports visible.",
+    image: metalStructure,
+    alt: "Vista panorâmica de uma estrutura metálica em montagem sobre apoios de alvenaria",
+    altEn: "Panoramic view of a metal structure being assembled over masonry supports"
   },
 ];
