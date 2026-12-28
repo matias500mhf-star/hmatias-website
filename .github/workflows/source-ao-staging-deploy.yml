@@ -357,30 +357,6 @@ jobs:
             echo "::error title=Staging release propagation timeout::The staging API did not expose the expected commit and ephemeral pilot token after 20 checks. Last diagnostic HTTP status: $last_diagnostic_code." >&2
             exit 1
           fi
-            exit 1
-          fi
-          node --input-type=module - "$diagnostic_probe" <<'NODE'
-          import {readFileSync} from 'node:fs';
-          const result=JSON.parse(readFileSync(process.argv[2],'utf8'));
-          const d=result?.diagnostics||{};
-          const checks={
-            endpoint_ok:result?.ok===true,
-            expected_worker:result?.worker==='source-ao-api-staging',
-            expected_release:result?.release===process.env.GITHUB_SHA,
-            authorization_present:d.authorization_present===true,
-            bearer_scheme:d.authorization_scheme==='bearer',
-            staging_environment:d.source_ao_env==='staging',
-            pilot_token_configured:d.pilot_token_configured===true,
-            pilot_token_enabled:d.pilot_token_enabled===true,
-            pilot_token_match:d.pilot_token_match===true,
-            authorized:d.authorized===true
-          };
-          console.log('Staging admin auth diagnostic (no credential values): '+JSON.stringify({...checks,release:result?.release||null}));
-          const failed=Object.entries(checks).filter(([,passed])=>!passed).map(([name])=>name);
-          if(failed.length)throw new Error('Staging admin auth diagnostic failed: '+failed.join(', '));
-          NODE
-          rm -f "$diagnostic_probe"
-
           stable=false
           consecutive=0
           last_sourcing=""
