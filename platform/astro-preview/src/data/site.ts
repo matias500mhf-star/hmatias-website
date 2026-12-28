@@ -40,14 +40,14 @@ export const services: Service[] = [
 ];
 
 export const company = {
-  name: "HMATIAS - PRESTAÇÃO DE SERVIÇOS, (SU), LDA",
-  legalName: "HMATIAS - PRESTAÇÃO DE SERVIÇOS, (SU), LDA",
+  name: "HMATIAS – Prestação de Serviços, (SU), LDA.",
+  legalName: "HMATIAS – Prestação de Serviços, (SU), LDA.",
   phone: "+244 948 806 673",
   telephoneUri: "tel:+244948806673",
   whatsappUri: "https://wa.me/244948806673",
-  alternatePhone: "+244 972 429 090",
-  alternateTelephoneUri: "tel:+244972429090",
-  alternateWhatsappUri: "https://wa.me/244972429090",
+  alternatePhone: "+244 974 429 090",
+  alternateTelephoneUri: "tel:+244974429090",
+  alternateWhatsappUri: "https://wa.me/244974429090",
   commercialEmail: "geral@comercialhmatiasps.com",
   institutionalEmail: "info@comercialhmatiasps.com",
   address: "Rua A, Casa n.º 31, Bairro 1.º de Maio, Viana, Luanda – Angola",
