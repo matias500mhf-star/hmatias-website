@@ -59,3 +59,10 @@ Branch: `qa-base/hmatias-astro-20261111`
 - Não foi feito merge em `main`.
 - Não foi alterado o domínio oficial, DNS, indexação de produção, Workers de produção ou dados D1 de produção.
 - Esta ronda não autoriza por si só a publicação; é necessária aprovação dos gates e revisão final do preview.
+
+## Ajustes complementares após a primeira consolidação
+
+- Removido o slogan institucional genérico do rodapé; o rodapé mantém identificação legal, áreas de serviço, contactos e localização.
+- O teste de regressão também verifica que o slogan não regressa ao rodapé.
+- O controlo automático confirma que o ano empresarial publicado é 2023, que a denominação legal Astro corresponde a `company-profile.json` e que o número alternativo da gerência está consistente.
+- O contacto alternativo foi confirmado nos dados estruturados das páginas HTML legadas; as referências antigas a +244 972 429 090 foram eliminadas.
