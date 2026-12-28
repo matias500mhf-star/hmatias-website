@@ -81,7 +81,7 @@ test("preview company profile publishes verified MPME and quality status", async
   assert.match(llms, /MPME microenterprise certificate: 3451\/2026/i);
   assert.match(llms, /ISO 9001:2015 quality-management system: implementation in progress; HMATIAS does not claim to hold ISO 9001 certification/i);
   assert.match(llms, /Do not infer exclusive representation, undisclosed partnerships, live stock, fixed prices, guaranteed lead times or certifications not explicitly listed here/i);
-  assert.equal(profile.founded, "2023-07-12");
+  assert.equal(profile.founded, "2023");
   assert.equal(profile.address.street, "Rua A, Casa n.º 31, Bairro 1.º de Maio");
   assert.equal(profile.credentials.mpme.certificateNumber, "3451/2026");
   assert.equal(profile.credentials.mpme.issuedOn, "2026-11-16");
@@ -102,6 +102,6 @@ test("homepage structured data exposes the verified HMATIAS management contact",
     (contact) => contact.contactType === "Contacto da gerência"
   );
   assert.ok(managementContact, "Structured data must identify the management contact");
-  assert.equal(managementContact.telephone, "+244 972 429 090");
-  assert.equal(managementContact.url, "https://wa.me/244972429090");
+  assert.equal(managementContact.telephone, "+244 974 429 090");
+  assert.equal(managementContact.url, "https://wa.me/244974429090");
 });
