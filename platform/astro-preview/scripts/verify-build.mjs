@@ -198,7 +198,7 @@ assert.ok(sourceAoLanding.includes('href="/source-ao/parceiros/"'), "SOURCE AO l
 const sourceAoLandingEn = readFileSync(join(outDir, "en", "source-ao", "index.html"), "utf8");
 assert.ok(sourceAoLandingEn.includes('href="/en/source-ao/radar/"'), "English SOURCE AO landing page must link to the opportunity Radar");
 assert.ok(sourceAoLandingEn.includes('href="/en/source-ao/partners/"'), "English SOURCE AO landing page must link to the partner application");
-assert.match(html, /Blog · Perspetivas empresariais/, "Blog footer link is missing");
+assert.match(html, /Blog · Guias técnicos/, "Blog footer link must identify technical guides");
 
 const footerHtml = html.match(/<footer class="site-footer"[\s\S]*?<\/footer>/)?.[0];
 assert.ok(footerHtml, "Homepage footer is missing");
