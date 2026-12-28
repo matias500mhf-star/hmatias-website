@@ -7,7 +7,7 @@ import ProjectGallery from "../components/ProjectGallery.astro";
 import PartnerSection from "../components/PartnerSection.astro";
 import ContactSection from "../components/ContactSection.astro";
 import SiteFooter from "../components/SiteFooter.astro";
-import heroPhoto from "../../../../images/catalogue/instalacoes-embutidas-construcao.webp";
+import heroPhoto from "../../../../projeto-2.jpg";
 ---
 
 <BaseLayout
@@ -21,8 +21,7 @@ import heroPhoto from "../../../../images/catalogue/instalacoes-embutidas-constr
         <p class="hero-welcome">BEM-VINDO À HMATIAS</p>
         <p class="eyebrow"><span class="eyebrow-line"></span> HMATIAS · CONSTRUÇÃO CIVIL · MANUTENÇÃO · AQUISIÇÃO E FORNECIMENTO</p>
         <h1 id="pages-index-section-1-heading">Construção, remodelação, manutenção e fornecimento técnico.</h1>
-        <p class="hero-slogan">Construímos confiança. Entregamos soluções.</p>
-        <p class="hero-lead">Da avaliação inicial à proposta, definimos o âmbito, as quantidades, as especificações técnicas e as condições de execução ou fornecimento.</p>
+        <p class="hero-lead">Apoiamos empresas e instituições em obras, manutenção e fornecimento técnico, com âmbito e condições definidos para cada pedido.</p>
         <div class="hero-actions">
           <a class="button button-light" href="#contacto">Solicitar avaliação e orçamento <span aria-hidden="true">↓</span></a>
           <a class="text-link text-link-light" href="#servicos">Ver áreas de serviço <span aria-hidden="true">↘</span></a>
@@ -35,14 +34,14 @@ import heroPhoto from "../../../../images/catalogue/instalacoes-embutidas-constr
       <div class="hero-image-wrap">
         <Picture
           src={heroPhoto}
-          alt="Interior em construção com alvenaria, tubagens e caixas técnicas embutidas"
+          alt="Estrutura metálica de cobertura em fase de montagem sobre alvenaria de apoio"
           widths={[480, 720, 960, 1280, 1600]}
           sizes="(max-width: 900px) 100vw, 50vw"
           formats={["avif", "webp"]} fallbackFormat="jpg"
           quality={92}
           loading="eager"
           fetchpriority="high" decoding="async" />
-        <div class="image-index"><span>01</span><span>INSTALAÇÕES TÉCNICAS · INTERIOR EM CONSTRUÇÃO</span></div>
+        <div class="image-index"><span>01</span><span>ESTRUTURA METÁLICA · COBERTURA EM MONTAGEM</span></div>
       </div>
       <div class="hero-side-note">CONSTRUÇÃO CIVIL · INSTALAÇÕES TÉCNICAS</div>
     </section>
@@ -69,25 +68,13 @@ import heroPhoto from "../../../../images/catalogue/instalacoes-embutidas-constr
         </a>
       </div>
     </section>
-    <section class="home-delivery-model section-pad" aria-labelledby="home-delivery-heading">
-      <div class="home-delivery-intro">
-        <p class="section-kicker">MÉTODO DE TRABALHO</p>
-        <h2 id="home-delivery-heading">Da necessidade à proposta.<br /><em>Da proposta à execução.</em></h2>
-        <p>Começamos por compreender o que precisa de ser executado ou fornecido. Identificamos quantidades, especificações técnicas e prazos, e organizamos a proposta para facilitar a comparação de opções e a decisão do cliente.</p>
-      </div>
-      <div class="home-delivery-grid">
-        <article><span>01 / ÂMBITO</span><h3>Trabalhos e quantidades</h3><p>Local, medições, referências, desenhos, quantidades, unidades, materiais e condições de acesso.</p></article>
-        <article><span>02 / PROPOSTA</span><h3>Preço e condições comerciais</h3><p>Preço unitário e total, IVA, transporte, prazo, validade da proposta, condições de pagamento e exclusões.</p></article>
-        <article><span>03 / ENTREGA</span><h3>Execução e receção</h3><p>Responsáveis, sequência dos trabalhos, entregáveis, pontos de controlo e critérios de receção.</p></article>
-      </div>
-    </section>
     <ProjectGallery />
 
     <section class="supply-home-highlight section-pad" aria-labelledby="supply-home-heading">
       <div class="supply-home-copy">
         <p class="section-kicker">AQUISIÇÃO E FORNECIMENTO</p>
         <h2 id="supply-home-heading">Materiais e equipamentos<br /><em>por especificação técnica.</em></h2>
-        <p>Coordenamos o fornecimento de materiais de construção e estruturas, ferramentas e equipamento técnico, sistemas de bombagem e EPI/fardamento. Os catálogos validados são consultados através de QR; os pedidos fora do catálogo seguem para cotação com referência, quantidade, especificação, destino e prazo definidos.</p>
+        <p>Fornecimento sob consulta de materiais, ferramentas, equipamentos, sistemas de bombagem e EPI. Cada pedido é avaliado por referência, especificação, quantidade e destino.</p>
         <a class="button button-dark" href="/supply/">Consultar catálogos por QR <span aria-hidden="true">↗</span></a>
       </div>
       <div class="supply-home-points" aria-label="Áreas de fornecimento HMATIAS">
