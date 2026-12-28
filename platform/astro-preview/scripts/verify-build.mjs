@@ -264,8 +264,8 @@ assert.doesNotMatch(html, /class="hero-slogan"/, "Portuguese homepage must not r
 assert.doesNotMatch(footerHtml ?? "", /class="footer-slogan"/, "Portuguese footer must remain factual and must not reintroduce a generic slogan");
 assert.doesNotMatch(englishHomeHtml, /class="hero-slogan"/, "English homepage must not reintroduce the generic hero slogan");
 assert.doesNotMatch(englishFooterHtml ?? "", /class="footer-slogan"/, "English footer must remain factual and must not reintroduce a generic slogan");
-assert.match(html, /Estrutura metálica de cobertura em fase de montagem sobre alvenaria de apoio/i, "Portuguese homepage must use the approved panoramic metal-structure photograph");
-assert.match(englishHomeHtml, /Metal roof structure being assembled over masonry supports/i, "English homepage must use the approved panoramic metal-structure photograph");
+assert.match(html, /Interior de edifício em construção com tubagens e caixas técnicas embutidas nas paredes/i, "Portuguese homepage must use the approved embedded technical installations photograph");
+assert.match(englishHomeHtml, /Building interior under construction with embedded pipework and service boxes/i, "English homepage must use the approved embedded technical installations photograph");
 const ptHeroStart = html.indexOf('<section class="hero"');
 const ptHeroEnd = html.indexOf("</section>", ptHeroStart);
 const ptServicesStart = html.indexOf('<section class="services');
@@ -276,8 +276,12 @@ const enServicesStart = englishHomeHtml.indexOf('<section class="services');
 assert.ok(enHeroStart >= 0 && enHeroEnd > enHeroStart && enServicesStart > enHeroEnd, "English homepage must proceed directly from its hero to the service areas");
 assert.match(html, /Sistemas de bombagem e água/, "Portuguese homepage supply summary must match the Supply page");
 assert.match(html, /EPI e fardamento profissional/, "Portuguese homepage supply summary must include PPE and workwear");
+assert.match(html, /Painéis acústicos e sistemas de teto/, "Portuguese homepage supply summary must include acoustic panels");
+assert.match(html, /opções solares/, "Portuguese homepage supply summary must include solar pumping solutions");
 assert.match(englishHomeHtml, /Pumping and water systems/, "English homepage supply summary must match the Supply page");
 assert.match(englishHomeHtml, /PPE and professional workwear/, "English homepage supply summary must include PPE and workwear");
+assert.match(englishHomeHtml, /Acoustic panels and ceiling systems/, "English homepage supply summary must include acoustic panels");
+assert.match(englishHomeHtml, /solar-powered options/, "English homepage supply summary must include solar pumping solutions");
 assert.match(footerHtml ?? "", /<a\b[^>]*href="\/empresa\/"[^>]*>\s*Sobre a HMATIAS\s*<\/a>/, "Footer About link must point to the About page");
 assert.match(footerHtml ?? "", /<a\b[^>]*href="\/credibilidade\/"[^>]*>\s*Credibilidade\s*<\/a>/, "Footer credibility link must point to the credibility page");
 assert.match(html, /Política de Privacidade/, "Privacy Policy footer link is missing");
@@ -295,10 +299,12 @@ assert.doesNotMatch(html, /OBRA REAL HMATIAS|IMAGENS DE TRABALHOS REAIS/, "Portu
 for (const activity of ["Construção e remodelação", "Manutenção de instalações", "Aquisição e fornecimento", "Serviços empresariais"]) {
   assert.ok(html.includes(activity), `Activity missing: ${activity}`);
 }
-for (const project of ["Preparação de Terreno", "Pavilhões com Cobertura Metálica", "Instalações Técnicas Embutidas"]) {
+for (const project of ["Preparação de Terreno", "Pavilhões com Cobertura Metálica", "Instalações Técnicas Embutidas", "Estrutura metálica em montagem"]) {
   assert.ok(html.includes(project), `Selected homepage project missing: ${project}`);
 }
-assert.equal((html.match(/class="project-card"/g) || []).length, 3, "Portuguese homepage must show exactly three selected project cards");
+assert.equal((html.match(/class="project-card"/g) || []).length, 4, "Portuguese homepage must show four selected high-resolution project cards");
+assert.match(englishHomeHtml, /Metal structure under assembly/, "English homepage must retain the current metal-structure photograph in its selected-work gallery");
+assert.equal((englishHomeHtml.match(/class="project-card"/g) || []).length, 4, "English homepage must show four selected high-resolution project cards");
 
 const blogPath = join(outDir, "blog", "index.html");
 assert.ok(existsSync(blogPath), "Blog page must be generated");
