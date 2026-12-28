@@ -293,12 +293,12 @@ assert.match(englishHomeHtml, /Acoustic panels and ceiling systems/, "English ho
 assert.match(englishHomeHtml, /solar-powered options/, "English homepage supply summary must include solar pumping solutions");
 assert.match(html, /PROJETOS E SOLUÇÕES EM DESENVOLVIMENTO · 2027/, "Portuguese homepage must identify its 2027 acoustic and solar-pumping initiatives");
 assert.match(html, /id="projetos-2027"/, "Portuguese 2027 solutions section must have a stable navigation anchor");
-assert.ok(html.includes('href="/contacto/?service=supply&amp;request=supply"'), "Portuguese acoustic and solar initiatives must lead to a preselected supply enquiry");
+assert.match(html, /href="\/contacto\/\?service=supply(?:&amp;|&)request=supply"/, "Portuguese acoustic and solar initiatives must lead to a preselected supply enquiry");
 assert.match(html, /href="\/blog\/paineis-acusticos-angola-especificacao-impacto\//, "Portuguese homepage must link to the acoustic technical guide");
 assert.match(html, /href="\/blog\/bombagem-solar-angola-dimensionamento-impacto\//, "Portuguese homepage must link to the solar pumping technical guide");
 assert.match(englishHomeHtml, /PROJECTS AND SOLUTIONS IN DEVELOPMENT · 2027/, "English homepage must identify its 2027 acoustic and solar-pumping initiatives");
 assert.match(englishHomeHtml, /id="projects-2027"/, "English 2027 solutions section must have a stable navigation anchor");
-assert.ok(englishHomeHtml.includes('href="/en/contact/?service=supply&amp;request=supply"'), "English acoustic and solar initiatives must lead to a preselected supply enquiry");
+assert.match(englishHomeHtml, /href="\/en\/contact\/\?service=supply(?:&amp;|&)request=supply"/, "English acoustic and solar initiatives must lead to a preselected supply enquiry");
 assert.match(englishHomeHtml, /href="\/en\/blog\/acoustic-panels-angola-specification-impact\//, "English homepage must link to the acoustic technical guide");
 assert.match(englishHomeHtml, /href="\/en\/blog\/solar-water-pumping-angola-sizing-impact\//, "English homepage must link to the solar pumping technical guide");
 assert.match(footerHtml ?? "", /<a\b[^>]*href="\/empresa\/"[^>]*>\s*Sobre a HMATIAS\s*<\/a>/, "Footer About link must point to the About page");
