@@ -826,7 +826,7 @@ assert.match(worksCatalogueHtml, /autos? de medição,[\s\S]*certificados? técn
 assert.match(worksCatalogueHtml, /Apresente o seu projeto/, "Catalogue CTA must use current Portuguese orthography");
 const worksPtSection = worksCatalogueHtml.match(/<section[^>]*id="obras"[^>]*>[\s\S]*?<\/section>/)?.[0];
 assert.ok(worksPtSection, "Portuguese selected works section must exist");
-assert.equal((worksPtSection.match(/<article class="works-catalogue-card"/g) || []).length, 5, "Portuguese gallery must contain the five approved photographic records");
+assert.equal((worksPtSection.match(/<article class="works-catalogue-card"/g) || []).length, 6, "Portuguese gallery must retain the five established records and the documented earthworks record");
 assert.doesNotMatch(worksCatalogueHtml, /id="(?:terceira-nave-avicultura|fornecimentos|referencias-visuais)"/, "Removed poultry, supply and low-resolution visual-reference sections must not render in Portuguese");
 for (const removed of ["Cofragem e preparação de fundações", "Alvenaria na zona de fundação", "Caixilharia de alumínio e vidro fumado", "Anexo com cobertura apoiada em estrutura metálica", "Perfis metálicos", "Chapas perfiladas para cobertura", "Transporte de elementos metálicos"]) {
   assert.ok(!worksPtSection.includes(removed), "Removed low-quality or worker-containing photograph/card must not render: " + removed);
@@ -834,7 +834,7 @@ for (const removed of ["Cofragem e preparação de fundações", "Alvenaria na z
 const catalogueImgCount = (worksCatalogueHtml.match(/<img\b/g) || []).length;
 const catalogueImgWithAltCount = (worksCatalogueHtml.match(/<img\b[^>]*\balt=/g) || []).length;
 assert.equal(catalogueImgWithAltCount, catalogueImgCount, "Every Portuguese catalogue image must have alt text");
-assert.equal((worksPtSection.match(/<img\b/g) || []).length, 7, "Portuguese gallery must render all seven approved photographs across five work records");
+assert.equal((worksPtSection.match(/<img\b/g) || []).length, 8, "Portuguese gallery must render all eight approved photographs across six work records");
 
 const worksCatalogueEnPath = join(outDir, "en", "works-catalogue", "index.html");
 assert.ok(existsSync(worksCatalogueEnPath), "English works catalogue must be generated");
@@ -842,12 +842,12 @@ const worksCatalogueEnHtml = readFileSync(worksCatalogueEnPath, "utf8");
 assert.match(worksCatalogueEnHtml, /Works catalogue/, "English catalogue heading must be present");
 const worksEnSection = worksCatalogueEnHtml.match(/<section[^>]*id="works"[^>]*>[\s\S]*?<\/section>/)?.[0];
 assert.ok(worksEnSection, "English selected works section must exist");
-assert.equal((worksEnSection.match(/<article class="works-catalogue-card"/g) || []).length, 5, "English gallery must contain the five approved photographic records");
+assert.equal((worksEnSection.match(/<article class="works-catalogue-card"/g) || []).length, 6, "English gallery must retain the five established records and the documented earthworks record");
 assert.doesNotMatch(worksCatalogueEnHtml, /id="(?:third-poultry-house|supply-records|visual-references)"/, "Removed poultry, supply and low-resolution visual-reference sections must not render in English");
 const catalogueImgEnCount = (worksCatalogueEnHtml.match(/<img\b/g) || []).length;
 const catalogueImgEnWithAltCount = (worksCatalogueEnHtml.match(/<img\b[^>]*\balt=/g) || []).length;
 assert.equal(catalogueImgEnWithAltCount, catalogueImgEnCount, "Every English catalogue image must have alt text");
-assert.equal((worksEnSection.match(/<img\b/g) || []).length, 7, "English gallery must render all seven approved photographs across five work records");
+assert.equal((worksEnSection.match(/<img\b/g) || []).length, 8, "English gallery must render all eight approved photographs across six work records");
 
 const assetDir = join(outDir, "_astro");
 assert.ok(existsSync(assetDir), "Astro must emit processed assets");
