@@ -7,7 +7,7 @@ import ProjectGallery from "../../components/ProjectGallery.astro";
 import PartnerSection from "../../components/PartnerSection.astro";
 import ContactSection from "../../components/ContactSection.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
-import heroPhoto from "../../../../../images/catalogue/instalacoes-embutidas-construcao.webp";
+import heroPhoto from "../../../../../projeto-2.jpg";
 ---
 
 <BaseLayout
@@ -35,14 +35,14 @@ import heroPhoto from "../../../../../images/catalogue/instalacoes-embutidas-con
       <div class="hero-image-wrap">
         <Picture
           src={heroPhoto}
-          alt="Building interior under construction with embedded pipework and service boxes"
+          alt="Panoramic view of a metal structure being assembled over masonry supports"
           widths={[480, 720, 960, 1120]}
           sizes="(max-width: 900px) 100vw, 50vw"
           formats={["avif", "webp"]} fallbackFormat="jpg"
           quality={92}
           loading="eager"
           fetchpriority="high" decoding="async" />
-        <div class="image-index"><span>01</span><span>TECHNICAL INSTALLATIONS · EMBEDDED PIPEWORK</span></div>
+        <div class="image-index"><span>01</span><span>METAL STRUCTURE · ASSEMBLY</span></div>
       </div>
       <div class="hero-side-note">CIVIL CONSTRUCTION · TECHNICAL INSTALLATIONS</div>
     </section>
@@ -87,7 +87,7 @@ import heroPhoto from "../../../../../images/catalogue/instalacoes-embutidas-con
       </div>
     </section>
 
-    <section class="home-2027 section-pad" aria-labelledby="home-2027-heading">
+    <section class="home-2027 section-pad" id="projects-2027" aria-labelledby="home-2027-heading">
       <div class="home-2027-intro">
         <p class="section-kicker">PROJECTS AND SOLUTIONS IN DEVELOPMENT · 2027</p>
         <h2 id="home-2027-heading">Two technical workstreams.<br /><em>Practical problems to address.</em></h2>
@@ -99,14 +99,14 @@ import heroPhoto from "../../../../../images/catalogue/instalacoes-embutidas-con
           <h3>Acoustic panels for learning and working environments</h3>
           <p>Reverberation treatment for classrooms, training rooms, offices, auditoriums and customer-service areas. The aim is to support speech intelligibility and acoustic comfort based on an assessment of the room.</p>
           <p class="home-2027-impact"><strong>Expected impact</strong> Clearer communication, fewer excessive sound reflections and more usable spaces. Absorptive panels do not replace sound insulation between rooms.</p>
-          <a href="/en/blog/acoustic-panels-angola-specification-impact/">Review technical criteria and applications <span aria-hidden="true">↗</span></a>
+          <div class="home-2027-actions"><a href="/en/blog/acoustic-panels-angola-specification-impact/">Review technical criteria and applications <span aria-hidden="true">↗</span></a><a class="home-2027-cta" href="/en/contact/?service=supply&request=supply">Request a technical assessment and quotation <span aria-hidden="true">↗</span></a></div>
         </article>
         <article class="home-2027-card">
           <span class="home-2027-number">02 · WATER AND SOLAR ENERGY</span>
           <h3>Solar water pumping for agriculture and supply</h3>
           <p>Enquiries for pumps, motors, controllers, photovoltaic modules and water storage, sized against source yield, flow, total dynamic head and actual demand.</p>
           <p class="home-2027-impact"><strong>Expected impact</strong> Lower fuel dependence at suitable sites, more predictable water supply and support for agricultural production, with sustainable water abstraction.</p>
-          <a href="/en/blog/solar-water-pumping-angola-sizing-impact/">Review sizing and potential impact <span aria-hidden="true">↗</span></a>
+          <div class="home-2027-actions"><a href="/en/blog/solar-water-pumping-angola-sizing-impact/">Review sizing and potential impact <span aria-hidden="true">↗</span></a><a class="home-2027-cta" href="/en/contact/?service=supply&request=supply">Request a technical assessment and quotation <span aria-hidden="true">↗</span></a></div>
         </article>
       </div>
       <p class="home-2027-note">Product selection, performance, investment, availability and installation scope will be confirmed project by project. HMATIAS does not present these initiatives as completed works.</p>
@@ -162,8 +162,8 @@ import heroPhoto from "../../../../../images/catalogue/instalacoes-embutidas-con
 .home-2027-card>p{margin:0;color:#dceafa;font-size:12px;line-height:1.8}
 .home-2027-impact{margin-top:16px!important;padding-top:14px;border-top:1px solid #ffffff2b}
 .home-2027-impact strong{display:block;margin-bottom:4px;color:#e2c98e;font-size:9px;letter-spacing:.1em;text-transform:uppercase}
-.home-2027-card>a{display:inline-flex;justify-content:space-between;gap:12px;margin-top:auto;padding-top:22px;color:#fff;font-size:10px;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.home-2027-actions{display:grid;gap:12px;margin-top:auto;padding-top:22px}.home-2027-card>a{display:inline-flex;justify-content:space-between;gap:12px;margin-top:0;padding-top:0;color:#fff;font-size:10px;font-weight:700;text-decoration:underline;text-underline-offset:4px}.home-2027-card>a.home-2027-cta{width:max-content;max-width:100%;padding:10px 12px;background:#fff;color:var(--hm-navy);text-decoration:none}.home-2027-card>a.home-2027-cta:hover{background:#dceafa}
 .home-2027-note{max-width:1200px;margin:22px auto 0;color:#b9d8ed;font-size:10px;line-height:1.7}
-@media(max-width:760px){.home-2027-grid{grid-template-columns:1fr}.home-2027-intro{text-align:left}.home-2027-intro>p:last-child{margin-inline:0}.home-2027-card{padding:22px}}
+@media(max-width:760px){.home-2027-grid{grid-template-columns:1fr}.home-2027-intro{text-align:left}.home-2027-intro>p:last-child{margin-inline:0}.home-2027-card{padding:22px}.home-2027-card>a.home-2027-cta{width:100%}}
 </style>
 </BaseLayout>
