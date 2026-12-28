@@ -196,7 +196,7 @@ jobs:
             echo "::error title=Missing staging Turnstile secret::Configure WEBSITE_LEADS_TURNSTILE_SECRET in the source-ao-staging GitHub Environment."
             exit 2
           }
-          printf '%s' "$WEBSITE_LEADS_TURNSTILE_SECRET" | npx wrangler versions secret put WEBSITE_LEADS_TURNSTILE_SECRET --config wrangler.staging.runtime.jsonc
+          printf '%s' "$WEBSITE_LEADS_TURNSTILE_SECRET" | npx wrangler versions secret put WEBSITE_LEADS_TURNSTILE_SECRET --message "HMATIAS Source AO staging commit ${GITHUB_SHA}" --config wrangler.staging.runtime.jsonc
           echo "Turnstile secret installed on the isolated staging API Worker (value withheld)."
 
       - name: Install Zoho OAuth secrets on isolated staging API Worker
@@ -209,7 +209,7 @@ jobs:
               echo "::error title=Missing Zoho OAuth secret::Configure $key in the source-ao-staging GitHub Environment."
               exit 2
             }
-            printf '%s' "${!key}" | npx wrangler versions secret put "$key" --config wrangler.staging.runtime.jsonc
+            printf '%s' "${!key}" | npx wrangler versions secret put "$key" --message "HMATIAS Source AO staging commit ${GITHUB_SHA}" --config wrangler.staging.runtime.jsonc
           done
           echo "Zoho OAuth secrets installed on the isolated staging API Worker (values withheld)."
 
@@ -283,7 +283,7 @@ jobs:
         run: |
           set -euo pipefail
           echo "SOURCE_AO_VALIDATION_DEPLOY_ATTEMPTED=true" >> "$GITHUB_ENV"
-          npx wrangler deploy --config wrangler.staging.runtime.jsonc
+          npx wrangler deploy --config wrangler.staging.runtime.jsonc --message "HMATIAS Source AO staging commit ${GITHUB_SHA}"
           echo "SOURCE_AO_VALIDATION_DEPLOYED=true" >> "$GITHUB_ENV"
 
       - name: Wait for staging validation credential
@@ -423,7 +423,7 @@ jobs:
         run: npm run build:web:staging
 
       - name: Deploy isolated staging frontend
-        run: npx wrangler deploy --config wrangler.web.staging.runtime.jsonc
+        run: npx wrangler deploy --config wrangler.web.staging.runtime.jsonc --message "HMATIAS Source AO staging commit ${GITHUB_SHA}"
 
       - name: Smoke test staging frontend isolation
         run: npm run smoke:web:staging
@@ -458,8 +458,8 @@ jobs:
           writeFileSync(path,JSON.stringify(config,null,2)+String.fromCharCode(10),{mode:0o600});
           console.log('Prepared temporary Cloudflare Turnstile dummy keys for isolated Staging pilot.');
           NODE
-          printf '%s' '1x0000000000000000000000000000000AA' | npx wrangler secret put WEBSITE_LEADS_TURNSTILE_SECRET --config wrangler.staging.runtime.jsonc
-          npx wrangler deploy --config wrangler.staging.runtime.jsonc
+          printf '%s' '1x0000000000000000000000000000000AA' | npx wrangler secret put WEBSITE_LEADS_TURNSTILE_SECRET --message "HMATIAS Source AO staging commit ${GITHUB_SHA}" --config wrangler.staging.runtime.jsonc
+          npx wrangler deploy --config wrangler.staging.runtime.jsonc --message "HMATIAS Source AO staging commit ${GITHUB_SHA}"
 
       - name: Run synthetic end-to-end pilot
         if: ${{ inputs.run_pilot }}
@@ -489,7 +489,7 @@ jobs:
           NODE
           restored=false
           for attempt in 1 2 3; do
-            if printf '%s' "$WEBSITE_LEADS_TURNSTILE_SECRET" | npx wrangler secret put WEBSITE_LEADS_TURNSTILE_SECRET --config wrangler.staging.runtime.jsonc; then
+            if printf '%s' "$WEBSITE_LEADS_TURNSTILE_SECRET" | npx wrangler secret put WEBSITE_LEADS_TURNSTILE_SECRET --message "HMATIAS Source AO staging commit ${GITHUB_SHA}" --config wrangler.staging.runtime.jsonc; then
               restored=true
               break
             fi
@@ -500,7 +500,7 @@ jobs:
             echo "::error title=Staging Turnstile restoration failed::The original Staging secret could not be restored. Do not use the Staging intake until it is restored." >&2
             exit 1
           fi
-          npx wrangler deploy --config wrangler.staging.runtime.jsonc
+          npx wrangler deploy --config wrangler.staging.runtime.jsonc --message "HMATIAS Source AO staging commit ${GITHUB_SHA}"
           echo "Restored the original Staging Turnstile site key and secret; the test-mode binding was removed."
 
       - name: Clean synthetic supplier-verification records from Staging D1
@@ -523,7 +523,7 @@ jobs:
               config.vars={...(config.vars||{}),PILOT_ADMIN_API_TOKEN:""};
               writeFileSync(path,JSON.stringify(config,null,2)+String.fromCharCode(10),{mode:0o600});
             '
-            npx wrangler deploy --config wrangler.staging.runtime.jsonc
+            npx wrangler deploy --config wrangler.staging.runtime.jsonc --message "HMATIAS Source AO staging commit ${GITHUB_SHA}"
             probe_file="$RUNNER_TEMP/source-ao-validation-cleanup-probe.json"
             rejected=false
             last_code=""
@@ -566,9 +566,9 @@ jobs:
             trap - ERR
             set +e
             echo "::error title=Rollback rehearsal failed::Attempting to restore the reviewed candidate immediately."
-            npx wrangler deploy --config wrangler.staging.runtime.jsonc
+            npx wrangler deploy --config wrangler.staging.runtime.jsonc --message "HMATIAS Source AO staging commit ${GITHUB_SHA}"
             local api_restore_status=$?
-            npx wrangler deploy --config wrangler.web.staging.runtime.jsonc
+            npx wrangler deploy --config wrangler.web.staging.runtime.jsonc --message "HMATIAS Source AO staging commit ${GITHUB_SHA}"
             local web_restore_status=$?
             local api_smoke_status=1
             local web_smoke_status=1
@@ -590,16 +590,16 @@ jobs:
           trap restore_candidate_on_error ERR
 
           echo "Rolling staging API back to the selected latest 100% baseline using Cloudflare's deployments API."
-          node scripts/deploy-worker-version.mjs source-ao-api-staging "$SOURCE_AO_BASELINE_API_VERSION" "Source AO staging rollback rehearsal: verified baseline API"
+          WORKER_RELEASE_SHA="$SOURCE_AO_BASELINE_API_RELEASE_SHA" node scripts/deploy-worker-version.mjs source-ao-api-staging "$SOURCE_AO_BASELINE_API_VERSION" "Source AO staging rollback rehearsal: verified baseline API"
           SOURCE_AO_SMOKE_PREFLIGHT_ONLY=true npm run smoke:staging
 
           echo "Rolling staging frontend back to the selected latest 100% baseline using Cloudflare's deployments API."
-          node scripts/deploy-worker-version.mjs source-ao-web-staging "$SOURCE_AO_BASELINE_WEB_VERSION" "Source AO staging rollback rehearsal: verified baseline web"
+          WORKER_RELEASE_SHA="$SOURCE_AO_BASELINE_WEB_RELEASE_SHA" node scripts/deploy-worker-version.mjs source-ao-web-staging "$SOURCE_AO_BASELINE_WEB_VERSION" "Source AO staging rollback rehearsal: verified baseline web"
           npm run smoke:web:staging
 
           echo "Restoring reviewed Source AO candidate."
-          npx wrangler deploy --config wrangler.staging.runtime.jsonc
-          npx wrangler deploy --config wrangler.web.staging.runtime.jsonc
+          npx wrangler deploy --config wrangler.staging.runtime.jsonc --message "HMATIAS Source AO staging commit ${GITHUB_SHA}"
+          npx wrangler deploy --config wrangler.web.staging.runtime.jsonc --message "HMATIAS Source AO staging commit ${GITHUB_SHA}"
           npm run smoke:staging
           npm run smoke:web:staging
 
@@ -635,10 +635,10 @@ jobs:
           fi
 
           echo "Restoring the previously verified staging API Worker version after a failed release step."
-          node scripts/deploy-worker-version.mjs source-ao-api-staging "$SOURCE_AO_BASELINE_API_VERSION" "Source AO staging failure recovery: verified baseline API"
+          WORKER_RELEASE_SHA="$SOURCE_AO_BASELINE_API_RELEASE_SHA" node scripts/deploy-worker-version.mjs source-ao-api-staging "$SOURCE_AO_BASELINE_API_VERSION" "Source AO staging failure recovery: verified baseline API"
 
           echo "Restoring the previously verified staging frontend Worker version after a failed release step."
-          node scripts/deploy-worker-version.mjs source-ao-web-staging "$SOURCE_AO_BASELINE_WEB_VERSION" "Source AO staging failure recovery: verified baseline web"
+          WORKER_RELEASE_SHA="$SOURCE_AO_BASELINE_WEB_RELEASE_SHA" node scripts/deploy-worker-version.mjs source-ao-web-staging "$SOURCE_AO_BASELINE_WEB_VERSION" "Source AO staging failure recovery: verified baseline web"
 
           SOURCE_AO_SMOKE_PREFLIGHT_ONLY=true npm run smoke:staging
           npm run smoke:web:staging
