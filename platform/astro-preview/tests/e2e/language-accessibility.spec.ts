@@ -68,7 +68,7 @@ test.describe("Bilingual brand and language accessibility", () => {
     await expect(toggle).toHaveAttribute("aria-label", "Close menu");
     await expect(nav).toHaveClass(/is-open/);
 
-    await nav.getByRole("link", { name: "Business areas" }).click();
+    await nav.getByRole("link", { name: "Services" }).click();
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
     await expect(toggle).toHaveAttribute("aria-label", "Open menu");
     await expect(nav).not.toHaveClass(/is-open/);
@@ -84,7 +84,7 @@ test("primary navigation section links follow the active language", async ({ pag
   };
   await page.goto("/");
   await openMobileMenu();
-  await expect(page.getByRole("link", { name: "Áreas de negócio", exact: true }))
+  await expect(page.getByRole("link", { name: "Serviços", exact: true }))
     .toHaveAttribute("href", "/#servicos");
   await expect(page.getByRole("link", { name: "Projetos", exact: true }))
     .toHaveAttribute("href", "/#projetos");
