@@ -1,4 +1,5 @@
 name: SOURCE AO staging dispatch — QA branch only
+# Retrigger after redacted Turnstile diagnostics were added.
 
 on:
   push:
