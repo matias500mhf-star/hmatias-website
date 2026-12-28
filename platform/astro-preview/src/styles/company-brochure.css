@@ -134,7 +134,7 @@
 @media print{
  .brochure-v2 .brochure-v2-sheet{width:210mm!important;height:297mm!important;min-height:297mm!important;padding:13mm 14mm 16mm!important;margin:0!important;overflow:hidden!important;box-shadow:none!important;break-after:page!important;page-break-after:always!important}
  .brochure-v2 .brochure-v2-sheet:last-child{break-after:auto!important;page-break-after:auto!important}
- .brochure-v2-project figure{height:70mm}
+ .brochure-v2-project figure{height:60mm}
  .brochure-v2-project figure img{height:100%;object-fit:cover}
  .brochure-v2-footer{left:14mm;right:14mm;bottom:8mm}
  .brochure-v2-cover-copy h1{font-size:48px}
