@@ -1437,7 +1437,7 @@ const parseItemList = (pageHtml, label) => {
   const entities = scriptTags.map((match) => JSON.parse(match[1]));
   const itemList = entities.find((entity) => entity["@type"] === "ItemList");
   assert.ok(itemList, label + " works catalogue must publish an ItemList JSON-LD entity");
-  assert.equal(itemList.itemListElement.length, 5, label + " ItemList must describe all five curated portfolio records");
+  assert.equal(itemList.itemListElement.length, 6, label + " ItemList must describe all six curated portfolio records");
   return itemList.itemListElement.map((entry) => entry.item);
 };
 const ptPortfolioItems = parseItemList(cataloguePt, "Portuguese");
