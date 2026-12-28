@@ -3,19 +3,20 @@ import { Picture } from "astro:assets";
 import BaseLayout from "../../../layouts/BaseLayout.astro";
 import SiteHeader from "../../../components/SiteHeader.astro";
 import SiteFooter from "../../../components/SiteFooter.astro";
-import roofMaintenance from "../../../../../../images/catalogue/cobertura-metalica-substituicao.webp";
-import ruralPavilions from "../../../../../../images/catalogue/pavilhoes-rurais-concluidos.webp";
-import sitePreparation from "../../../../../../images/catalogue/terraplanagem-preparacao-terreno.webp";
-import masonry from "../../../../../../images/catalogue/alvenaria-elementos-estruturais.webp";
-import embeddedServices from "../../../../../../images/catalogue/instalacoes-embutidas-construcao.webp";
-
+import roofBeforeAfter from "../../../../../../images/catalogue/cobertura-metalica-antes-depois-2026.webp";
+import industrialPavilion from "../../../../../../images/catalogue/pavilhao-industrial-vista-exterior-2026.webp";
+import industrialConcrete from "../../../../../../images/catalogue/ref-betonagem-misturadores.webp";
+import industrialFloor from "../../../../../../images/catalogue/ref-pavimento-pavilhao-comparativo.webp";
+import officeBeforeAfter from "../../../../../../images/catalogue/remodelacao-escritorio-antes-depois-2026.webp";
+import masonryFoundation from "../../../../../../images/catalogue/ref-fundacao-alvenaria.webp";
+import masonryOpening from "../../../../../../images/catalogue/alvenaria-vao-acesso-2026.webp";
 
 const works = [
-  {category:"Roofing · Maintenance",title:"Metal roof intervention",description:"Photographic record of a local replacement of profiled roofing sheets integrated with the existing roof.",image:roofMaintenance,imageUrl:"/images/hmatias/cobertura-metalica-substituicao.webp",detailHref:"/en/blog/documented-metal-roof-intervention/",alt:"New and existing profiled metal sheets on a roof under intervention"},
-  {category:"Steel structures",title:"Pavilions with metal roofing",description:"Exterior view of two elongated pavilions with metal roofing and partially open sides.",image:ruralPavilions,imageUrl:"/images/hmatias/pavilhoes-rurais-concluidos.webp",detailHref:"/en/blog/documented-metal-roof-pavilions/",alt:"Two elongated pavilions with metal roofing and partially open sides"},
-  {category:"Earthworks",title:"Site preparation and earthmoving",description:"Earthmoving equipment on natural ground, with excavated material and visible vehicle tracks.",image:sitePreparation,imageUrl:"/images/hmatias/terraplanagem-preparacao-terreno.webp",detailHref:"/en/blog/documented-site-preparation-earthworks/",alt:"Earthmoving equipment preparing red-soil ground"},
-  {category:"Masonry",title:"Masonry walls and openings",description:"Concrete-block walls with access openings and visible concrete elements.",image:masonry,imageUrl:"/images/hmatias/alvenaria-elementos-estruturais.webp",alt:"Concrete-block walls with openings and visible concrete elements"},
-  {category:"Building services",title:"Embedded building services",description:"Building interior during construction, with pipework and technical boxes visible in the walls.",image:embeddedServices,imageUrl:"/images/hmatias/instalacoes-embutidas-construcao.webp",alt:"Building interior under construction with masonry, pipework and technical boxes"}
+  {category:"Roofing · Maintenance",title:"Metal roof intervention",description:"Photographic comparison of the metal roof before and after the intervention.",images:[{id:"cobertura-metalica-antes-depois-2026",image:roofBeforeAfter,imageUrl:"/images/hmatias/cobertura-metalica-antes-depois-2026.webp",alt:"Metal roof before and after the intervention"}],detailHref:"/en/blog/documented-metal-roof-intervention/"},
+  {category:"Steel structures",title:"Industrial pavilion",description:"Exterior view of an industrial pavilion with a metal structure and roof.",images:[{id:"pavilhao-industrial-vista-exterior-2026",image:industrialPavilion,imageUrl:"/images/hmatias/pavilhao-industrial-vista-exterior-2026.webp",alt:"Exterior view of an industrial pavilion with metal roofing"}],detailHref:"/en/blog/documented-metal-roof-pavilions/"},
+  {category:"Concrete · Paving",title:"Industrial paving and flooring",description:"Two complementary records of concrete placement and the finishing of an industrial floor.",images:[{id:"pavimentacao-industrial-betonagem-2026",image:industrialConcrete,imageUrl:"/images/hmatias/ref-betonagem-misturadores.webp",alt:"Concrete placement work on an industrial floor"},{id:"piso-industrial-antes-depois-2026",image:industrialFloor,imageUrl:"/images/hmatias/ref-pavimento-pavilhao-comparativo.webp",alt:"Industrial floor before and after finishing"}]},
+  {category:"Office remodelling",title:"Office renovation",description:"Visual comparison of the interior space before and after the intervention.",images:[{id:"remodelacao-escritorio-antes-depois-2026",image:officeBeforeAfter,imageUrl:"/images/hmatias/remodelacao-escritorio-antes-depois-2026.webp",alt:"Office interior before and after renovation"}]},
+  {category:"Masonry · Foundations",title:"Masonry, foundations and openings",description:"Two complementary views of concrete-block masonry, including the foundation area and an access opening.",images:[{id:"alvenaria-fundacao-parede-2026",image:masonryFoundation,imageUrl:"/images/hmatias/ref-fundacao-alvenaria.webp",alt:"Masonry wall above the foundation area"},{id:"alvenaria-vao-acesso-2026",image:masonryOpening,imageUrl:"/images/hmatias/alvenaria-vao-acesso-2026.webp",alt:"Masonry wall with an access opening during construction"}]}
 ];
 const portfolioStructuredData = JSON.stringify({
   "@context": "https://schema.org",
@@ -29,7 +30,7 @@ const portfolioStructuredData = JSON.stringify({
       "@type": "CreativeWork",
       "name": work.title,
       "description": work.description,
-      "image": new URL(work.imageUrl, Astro.site ?? Astro.url).toString(),
+      "image": work.images.map((photo) => new URL(photo.imageUrl, Astro.site ?? Astro.url).toString()),
       "url": new URL(work.detailHref ?? "#works", Astro.url).toString()
     }
   }))
@@ -57,8 +58,14 @@ const portfolioStructuredData = JSON.stringify({
       <div class="works-catalogue-grid">
         {works.map((work,index) => (
           <article class="works-catalogue-card">
-            <figure><a class="works-photo-link" href={work.image.src} target="_blank" rel="noopener noreferrer" aria-label={`Open full-size photograph: ${work.title}`}><Picture src={work.image} alt={work.alt} widths={[480,720,960,1120]} sizes="(max-width:650px) 100vw, (max-width:1000px) 50vw, 48vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={94} decoding="async" loading="lazy" /></a></figure>
-            <div class="works-catalogue-copy"><span>{String(index+1).padStart(2,"0")} · {work.category}</span><h3>{work.title}</h3><p>{work.description}</p><a class="works-image-open" href={work.image.src} target="_blank" rel="noopener noreferrer">Open full-size photograph ↗</a>{work.detailHref && <a class="works-detail-link" href={work.detailHref}>Read documented work record ↗</a>}</div>
+            <div class:list={["works-catalogue-gallery", { "is-multiple": work.images.length > 1 }]}>
+              {work.images.map((photo) => (
+                <a class="works-photo-link" href={photo.image.src} target="_blank" rel="noopener noreferrer" data-catalogue-photo={photo.id} data-source={photo.imageUrl} aria-label={`Open full-size photograph: ${photo.alt}`}>
+                  <Picture src={photo.image} alt={photo.alt} widths={[320,480,720]} sizes="(max-width:650px) 50vw, (max-width:1000px) 25vw, 24vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={90} decoding="async" loading="lazy" />
+                </a>
+              ))}
+            </div>
+            <div class="works-catalogue-copy"><span>{String(index+1).padStart(2,"0")} · {work.category}</span><h3>{work.title}</h3><p>{work.description}</p>{work.detailHref && <a class="works-detail-link" href={work.detailHref}>Read documented work record ↗</a>}</div>
           </article>
         ))}
       </div>
@@ -109,10 +116,12 @@ const portfolioStructuredData = JSON.stringify({
 .works-catalogue-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; gap:30px 24px; margin-top:38px; }
 .works-catalogue-card { min-width:0; overflow:hidden; border:1px solid var(--hm-line); border-radius:18px; background:#fff; box-shadow:0 10px 28px rgb(4 13 33 / 6%); transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease; }
 .works-catalogue-card:hover { transform:translateY(-3px); border-color:#c8d5e2; box-shadow:0 16px 34px rgb(4 13 33 / 10%); }
-.works-catalogue-card figure { display:block; aspect-ratio:4/3; overflow:hidden; margin:0; background:#e9eef2; }
-.works-catalogue-card figure picture { display:block; width:100%; height:100%; }
-.works-catalogue-card figure img { display:block; width:100%; height:100%; object-fit:contain; object-position:center; transition:transform .45s ease; }
-.works-catalogue-card:hover figure img { transform:scale(1.025); }
+.works-catalogue-gallery { display:grid; grid-template-columns:1fr; gap:0; overflow:hidden; background:#e9eef2; }
+.works-catalogue-gallery.is-multiple { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.works-photo-link { display:block; width:100%; height:auto; aspect-ratio:4/3; overflow:hidden; cursor:zoom-in; background:#e9eef2; }
+.works-photo-link picture { display:block; width:100%; height:100%; }
+.works-photo-link img { display:block; width:100%; height:100%; object-fit:contain; object-position:center; transition:transform .45s ease; }
+.works-photo-link:hover img { transform:scale(1.025); }
 .works-catalogue-copy { padding:18px 20px 21px; }
 .works-catalogue-copy > span { color:var(--hm-blue); font-size:10px; font-weight:750; letter-spacing:.08em; text-transform:uppercase; }
 .works-catalogue-copy h3 { margin:9px 0 8px; color:var(--hm-ink); font-size:18px; line-height:1.3; font-weight:650; letter-spacing:-.025em; }

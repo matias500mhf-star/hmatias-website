@@ -190,32 +190,43 @@ test.describe("HMATIAS company and platform pages", () => {
     await expect(page.locator("#hm-contact-details")).toHaveAttribute("placeholder", /preferred date and time window/);
   });;
 
-  test("works catalogue keeps the five approved original photographs and documented case-study links", async ({ page }) => {
+  test("works catalogue displays the seven approved original photographs across five records", async ({ page }) => {
     await page.goto("/catalogo-obras/");
     await expect(page.getByRole("heading", { level: 1 })).toContainText("Catálogo de obras");
     const cards = page.locator("#obras .works-catalogue-card");
     await expect(cards).toHaveCount(5);
-    await expect(cards.locator("img[alt]")).toHaveCount(5);
-    const imageSources = await cards.locator("img").evaluateAll((images) => images.map((image) => image.getAttribute("src") || ""));
-    for (const photo of [
-      "cobertura-metalica-substituicao",
-      "pavilhoes-rurais-concluidos",
-      "terraplanagem-preparacao-terreno",
-      "alvenaria-elementos-estruturais",
-      "instalacoes-embutidas-construcao"
-    ]) {
-      expect(imageSources.some((source) => source.includes(photo)), photo).toBe(true);
-    }
+    const cataloguePhotos = cards.locator(".works-photo-link[data-catalogue-photo]");
+    await expect(cataloguePhotos).toHaveCount(7);
+    const photoIds = await cataloguePhotos.evaluateAll((links) => links.map((link) => link.getAttribute("data-catalogue-photo")));
+    expect(photoIds).toEqual([
+      "cobertura-metalica-antes-depois-2026",
+      "pavilhao-industrial-vista-exterior-2026",
+      "pavimentacao-industrial-betonagem-2026",
+      "piso-industrial-antes-depois-2026",
+      "remodelacao-escritorio-antes-depois-2026",
+      "alvenaria-fundacao-parede-2026",
+      "alvenaria-vao-acesso-2026"
+    ]);
+    const sourcePaths = await cataloguePhotos.evaluateAll((links) => links.map((link) => link.getAttribute("data-source") || ""));
+    for (const sourcePath of [
+      "/images/hmatias/cobertura-metalica-antes-depois-2026.webp",
+      "/images/hmatias/pavilhao-industrial-vista-exterior-2026.webp",
+      "/images/hmatias/ref-betonagem-misturadores.webp",
+      "/images/hmatias/ref-pavimento-pavilhao-comparativo.webp",
+      "/images/hmatias/remodelacao-escritorio-antes-depois-2026.webp",
+      "/images/hmatias/ref-fundacao-alvenaria.webp",
+      "/images/hmatias/alvenaria-vao-acesso-2026.webp"
+    ]) expect(sourcePaths).toContain(sourcePath);
     await expect(cards.nth(0).locator(".works-detail-link")).toHaveAttribute("href", "/blog/registo-intervencao-cobertura-metalica/");
     await expect(cards.nth(1).locator(".works-detail-link")).toHaveAttribute("href", "/blog/registo-pavilhoes-cobertura-metalica/");
-    await expect(cards.nth(2).locator(".works-detail-link")).toHaveAttribute("href", "/blog/registo-preparacao-movimentacao-terreno/");
+    await expect(cards.nth(2).locator(".works-detail-link")).toHaveCount(0);
     await expect(cards.nth(3).locator(".works-detail-link")).toHaveCount(0);
     await expect(cards.nth(4).locator(".works-detail-link")).toHaveCount(0);
     await expect(page.locator("#pavilhao-industrial, #obra-privada-luanda, #referencias-visuais, #terceira-nave-avicultura")).toHaveCount(0);
-    const catalogueImages = cards.locator("img");
+    const catalogueImages = cataloguePhotos.locator("img[alt]");
+    await expect(catalogueImages).toHaveCount(7);
     for (let imageIndex = 0; imageIndex < await catalogueImages.count(); imageIndex += 1) {
       const image = catalogueImages.nth(imageIndex);
-      // Trigger native lazy loading before asserting the image has decoded.
       await image.scrollIntoViewIfNeeded();
       await expect.poll(() => image.evaluate((element) =>
         element instanceof HTMLImageElement && element.complete && element.naturalWidth > 0

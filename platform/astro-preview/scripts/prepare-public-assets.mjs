@@ -24,7 +24,14 @@ const requiredPhotos = [
   "instalacoes-embutidas-construcao.webp",
   "pavilhoes-rurais-concluidos.webp",
   "terraplanagem-preparacao-terreno.webp",
-  "alvenaria-elementos-estruturais.webp"
+  "alvenaria-elementos-estruturais.webp",
+  "cobertura-metalica-antes-depois-2026.webp",
+  "pavilhao-industrial-vista-exterior-2026.webp",
+  "ref-betonagem-misturadores.webp",
+  "ref-pavimento-pavilhao-comparativo.webp",
+  "remodelacao-escritorio-antes-depois-2026.webp",
+  "ref-fundacao-alvenaria.webp",
+  "alvenaria-vao-acesso-2026.webp"
 ];
 const requiredFonts = [
   "inter-latin-variable.woff2",
