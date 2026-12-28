@@ -2,7 +2,6 @@ import type { ImageMetadata } from "astro";
 import sitePreparation from "../../../../images/catalogue/terraplanagem-preparacao-terreno.webp";
 import ruralPavilions from "../../../../images/catalogue/pavilhoes-rurais-concluidos.webp";
 import embeddedInstallations from "../../../../images/catalogue/instalacoes-embutidas-construcao.webp";
-import metalStructureAssembly from "../../../../projeto-2.jpg";
 
 export interface Project {
   category: string;
@@ -51,15 +50,4 @@ export const projects: Project[] = [
     alt: "Interior em construção com alvenaria, tubagens e caixas técnicas embutidas",
     altEn: "Building interior under construction with masonry, pipework and embedded service boxes"
   },
-  {
-    category: "Estruturas metálicas",
-    categoryEn: "METAL STRUCTURES",
-    title: "Estrutura metálica em montagem",
-    titleEn: "Metal structure under assembly",
-    description: "Vista panorâmica de uma estrutura metálica em montagem sobre apoios de alvenaria.",
-    descriptionEn: "Panoramic view of a metal structure under assembly on masonry supports.",
-    image: metalStructureAssembly,
-    alt: "Estrutura metálica em fase de montagem sobre apoios de alvenaria",
-    altEn: "Metal structure being assembled over masonry supports"
-  }
 ];
