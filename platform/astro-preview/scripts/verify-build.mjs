@@ -344,10 +344,10 @@ const brochurePt = readFileSync(brochurePtPath, "utf8");
 const brochureEn = readFileSync(brochureEnPath, "utf8");
 assert.equal((brochurePt.match(/class="brochure-sheet brochure-v2-sheet/g) || []).length, 6, "Portuguese institutional brochure must contain six A4 sheets");
 assert.equal((brochureEn.match(/class="brochure-sheet brochure-v2-sheet/g) || []).length, 6, "English company brochure must contain six A4 sheets");
-for (const label of ["Armazém em estrutura metálica", "Preparação e movimentação de terreno", "Substituição localizada de cobertura", "Pavilhões com cobertura metálica", "Avaliação", "Planeamento", "Coordenação", "Monitorização e controlo", "Painéis acústicos", "Sistemas de bombagem solar"]) {
+for (const label of ["Armazém em estrutura metálica", "Preparação e movimentação de terreno", "Substituição localizada de cobertura", "Pavilhões com cobertura metálica", "Avaliação", "Planeamento", "Coordenação", "Monitorização e controlo", "Painéis acústicos", "Sistemas de bombagem solar", "Drenagem e infraestruturas hidráulicas", "Pavimentação e pisos industriais", "Acabamentos interiores"]) {
   assert.ok(brochurePt.includes(label), "Portuguese brochure is missing portfolio/capability content: " + label);
 }
-for (const label of ["Steel-framed warehouse", "Site preparation and earthmoving", "Localised metal roof replacement", "Metal-roofed pavilions", "Assessment", "Planning", "Coordination", "Monitoring and control", "Acoustic panels", "Solar pumps"]) {
+for (const label of ["Steel-framed warehouse", "Site preparation and earthmoving", "Localised metal roof replacement", "Metal-roofed pavilions", "Assessment", "Planning", "Coordination", "Monitoring and control", "Acoustic panels", "Solar pumps", "Drainage and hydraulic infrastructure", "Industrial paving and flooring", "Interior finishes"]) {
   assert.ok(brochureEn.includes(label), "English brochure is missing portfolio/capability content: " + label);
 }
 assert.match(brochurePt, /Sistema de Gestão da Qualidade ISO 9001:2015 em implementação/, "Portuguese brochure must not imply ISO certification");
