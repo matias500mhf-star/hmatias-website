@@ -7,7 +7,7 @@ import ProjectGallery from "../components/ProjectGallery.astro";
 import PartnerSection from "../components/PartnerSection.astro";
 import ContactSection from "../components/ContactSection.astro";
 import SiteFooter from "../components/SiteFooter.astro";
-import heroPhoto from "../../../../projeto-2.jpg";
+import heroPhoto from "../../../../images/catalogue/instalacoes-embutidas-construcao.webp";
 ---
 
 <BaseLayout
@@ -34,81 +34,28 @@ import heroPhoto from "../../../../projeto-2.jpg";
       <div class="hero-image-wrap">
         <Picture
           src={heroPhoto}
-          alt="Vista panorâmica de uma estrutura metálica em montagem sobre apoios de alvenaria"
+          alt="Interior em construção com alvenaria, tubagens e caixas técnicas embutidas"
           widths={[480, 720, 960, 1120]}
           sizes="(max-width: 900px) 100vw, 50vw"
           formats={["avif", "webp"]} fallbackFormat="jpg"
           quality={92}
           loading="eager"
           fetchpriority="high" decoding="async" />
-        <div class="image-index"><span>01</span><span>ESTRUTURA METÁLICA · MONTAGEM</span></div>
+        <div class="image-index"><span>01</span><span>INSTALAÇÕES TÉCNICAS · EMBUTIDAS</span></div>
       </div>
       <div class="hero-side-note">CONSTRUÇÃO CIVIL · INSTALAÇÕES TÉCNICAS</div>
     </section>
 
     <ServiceSection />
-    <section class="home-specialist-services section-pad" aria-labelledby="home-specialist-heading">
-      <div class="home-specialist-intro">
-        <p class="section-kicker">SERVIÇOS ESPECIALIZADOS</p>
-        <h2 id="home-specialist-heading">Intervenções específicas.<br /><em>Aceda diretamente à área certa.</em></h2>
-        <p>Consulte as páginas especializadas de remodelação de escritórios e limpeza pós-obra; os restantes serviços estão organizados nas suas áreas principais.</p>
-      </div>
-      <div class="home-specialist-grid">
-        <a class="home-specialist-card" href="/remodelacao-de-escritorios/" data-astro-prefetch="hover">
-          <span class="home-specialist-category">CONSTRUÇÃO · ESPAÇOS</span>
-          <strong>Remodelação de escritórios</strong>
-          <small>Renovação e adaptação de escritórios e espaços comerciais.</small>
-          <span class="home-specialist-arrow" aria-hidden="true">↗</span>
-        </a>
-        <a class="home-specialist-card" href="/limpeza-pos-obra/" data-astro-prefetch="hover">
-          <span class="home-specialist-category">MANUTENÇÃO DE INSTALAÇÕES · LIMPEZA</span>
-          <strong>Limpeza pós-obra</strong>
-          <small>Preparação e limpeza de instalações após construção ou remodelação.</small>
-          <span class="home-specialist-arrow" aria-hidden="true">↗</span>
-        </a>
-      </div>
-    </section>
     <ProjectGallery />
 
-    <section class="supply-home-highlight section-pad" aria-labelledby="supply-home-heading">
-      <div class="supply-home-copy">
+    <section class="home-supply section-pad" aria-labelledby="home-supply-heading">
+      <div class="home-supply-copy">
         <p class="section-kicker">AQUISIÇÃO E FORNECIMENTO</p>
-        <h2 id="supply-home-heading">Materiais e equipamentos<br /><em>por especificação técnica.</em></h2>
-        <p>Fornecimento sob consulta de materiais, ferramentas, equipamentos, painéis acústicos, sistemas de tetos, EPI e sistemas de bombagem, incluindo opções solares. Cada pedido é avaliado por referência, especificação, quantidade e destino.</p>
-        <a class="button button-dark" href="/supply/">Consultar catálogos por QR <span aria-hidden="true">↗</span></a>
+        <h2 id="home-supply-heading">Catálogos técnicos.<br /><em>Pedidos com especificação.</em></h2>
+        <p>Consulte o catálogo HMATIAS de ferramentas diamantadas, a Shakti Pumps para equipamentos de bombagem, a SYNVOR Industrial para discos e coroas diamantadas e a ADY-FERRAZ para EPI e fardamento.</p>
+        <a class="button button-dark" href="/supply/">Consultar os quatro catálogos <span aria-hidden="true">↗</span></a>
       </div>
-      <div class="supply-home-points" aria-label="Áreas de fornecimento HMATIAS">
-        <div><span>01</span><p><strong>Materiais e estruturas</strong><small>Aço, cimento, argamassas, chapas, tubos, perfis e acabamentos conforme especificação.</small></p></div>
-        <div><span>02</span><p><strong>Ferramentas e equipamento técnico</strong><small>Referências, fabricantes, modelos e aplicações consultados no catálogo digital.</small></p></div>
-        <div><span>03</span><p><strong>Sistemas de bombagem e água</strong><small>Soluções convencionais e solares, com bombas, motores e componentes sujeitos a avaliação técnica e dimensionamento.</small></p></div>
-        <div><span>04</span><p><strong>EPI e fardamento profissional</strong><small>Equipamentos de proteção, vestuário profissional e quantidades sob consulta.</small><a href="/supply/#epi-fardamento">Consultar na área Supply ↗</a></p></div>
-        <div><span>05</span><p><strong>Painéis acústicos e sistemas de teto</strong><small>Soluções por especificação, área e desempenho acústico pretendido.</small><a href="/supply/solucoes-arquitetonicas/">Explorar soluções arquitetónicas ↗</a></p></div>
-      </div>
-    </section>
-
-    <section class="home-2027 section-pad" id="projetos-2027" aria-labelledby="home-2027-heading">
-      <div class="home-2027-intro">
-        <p class="section-kicker">PROJETOS E SOLUÇÕES EM DESENVOLVIMENTO · 2027</p>
-        <h2 id="home-2027-heading">Duas frentes técnicas.<br /><em>Problemas concretos a resolver.</em></h2>
-        <p>A HMATIAS está a preparar duas famílias de soluções para 2027. São iniciativas em desenvolvimento técnico e comercial, não instalações já concluídas. Cada aplicação dependerá de levantamento, especificação e validação do projecto.</p>
-      </div>
-      <div class="home-2027-grid">
-        <article class="home-2027-card">
-          <span class="home-2027-number">01 · ACÚSTICA INTERIOR</span>
-          <h3>Painéis acústicos para espaços de aprendizagem e trabalho</h3>
-          <p>Tratamento de reverberação em salas de aula, formação, escritórios, auditórios e atendimento. O objectivo é apoiar a inteligibilidade da fala e o conforto sonoro, a partir da medição ou avaliação das condições da sala.</p>
-          <p class="home-2027-impact"><strong>Impacto esperado</strong> Comunicação mais clara, menor acumulação de reflexões e melhores condições de utilização dos espaços. Painéis absorventes não substituem isolamento acústico entre compartimentos.</p>
-          <div class="home-2027-actions"><a href="/blog/paineis-acusticos-angola-especificacao-impacto/">Consultar critérios técnicos e aplicações <span aria-hidden="true">↗</span></a><a class="home-2027-cta" href="/contacto/?service=supply&request=supply">Solicitar avaliação técnica e cotação <span aria-hidden="true">↗</span></a></div>
-        </article>
-        <article class="home-2027-card">
-          <span class="home-2027-number">02 · ÁGUA E ENERGIA SOLAR</span>
-          <h3>Sistemas de bombagem solar para agricultura e abastecimento</h3>
-          <p>Consulta de bombas, motores, controladores, módulos fotovoltaicos e armazenamento de água, dimensionados pela fonte, caudal, altura manométrica e consumo real.</p>
-          <p class="home-2027-impact"><strong>Impacto esperado</strong> Menor dependência de combustível em locais adequados, maior previsibilidade de abastecimento e apoio à produção agrícola, sempre com gestão sustentável da captação de água.</p>
-          <div class="home-2027-actions"><a href="/blog/bombagem-solar-angola-dimensionamento-impacto/">Consultar dimensionamento e impacto potencial <span aria-hidden="true">↗</span></a><a class="home-2027-cta" href="/contacto/?service=supply&request=supply">Solicitar avaliação técnica e cotação <span aria-hidden="true">↗</span></a></div>
-        </article>
-      </div>
-      <p class="home-2027-note">A selecção de equipamentos, o desempenho, o investimento, a disponibilidade e o âmbito de instalação serão confirmados caso a caso. A HMATIAS não apresenta estas iniciativas como obras executadas.</p>
     </section>
 
     <PartnerSection />
@@ -118,51 +65,12 @@ import heroPhoto from "../../../../projeto-2.jpg";
 <style>
 .hero-welcome{display:inline-flex;align-items:center;gap:10px;margin:0 0 15px;padding:8px 12px;border:1px solid rgb(226 191 112 / 46%);border-radius:999px;background:rgb(255 255 255 / 5%);color:#efdba9;font-family:var(--hm-mono);font-size:9px;font-weight:700;letter-spacing:.14em;line-height:1;text-transform:uppercase}
 .hero-welcome:before{width:6px;height:6px;flex:0 0 6px;content:"";border-radius:50%;background:#dfbd75;box-shadow:0 0 0 4px rgb(223 189 117 / 12%)}
-
-.home-specialist-services{display:grid;grid-template-columns:minmax(230px,.78fr) minmax(0,1.22fr);gap:clamp(32px,6vw,84px);align-items:start;background:var(--hm-light)}
-.home-specialist-intro h2{margin:18px 0 20px;font-family:var(--hm-serif);font-size:clamp(34px,4.6vw,58px);font-weight:450;line-height:1.05;letter-spacing:-.045em}
-.home-specialist-intro h2 em{font-weight:400;color:var(--hm-blue-accessible)}
-.home-specialist-intro>p:last-child{max-width:430px;color:var(--hm-muted);font-size:13px;line-height:1.8}
-.home-specialist-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--hm-line);border-left:1px solid var(--hm-line)}
-.home-specialist-card{position:relative;display:flex;min-height:176px;flex-direction:column;gap:11px;padding:21px 22px 20px;border-right:1px solid var(--hm-line);border-bottom:1px solid var(--hm-line);color:var(--hm-ink);text-decoration:none;transition:background .18s ease}
-.home-specialist-card:hover{background:rgb(255 255 255 / 72%)}
-.home-specialist-card:focus-visible{z-index:1;outline:3px solid var(--hm-blue-accessible);outline-offset:-3px}
-.home-specialist-category{color:var(--hm-blue-accessible);font-family:var(--hm-mono);font-size:9px;font-weight:700;letter-spacing:.09em}
-.home-specialist-card strong{font-size:16px;font-weight:680;letter-spacing:-.025em}
-.home-specialist-card small{max-width:340px;color:var(--hm-muted);font-size:11px;line-height:1.7}
-.home-specialist-arrow{align-self:flex-end;margin-top:auto;color:var(--hm-blue-accessible);font-size:17px}
-@media(max-width:760px){.home-specialist-services{grid-template-columns:1fr;gap:24px}.home-specialist-grid{grid-template-columns:1fr}.home-specialist-card{min-height:145px;padding:18px}}
-@media(max-width:760px){.supply-home-highlight{grid-template-columns:1fr;gap:26px}}
-@media(prefers-reduced-motion:reduce){.home-specialist-card{transition:none}}
-
-.supply-home-highlight{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(260px,.85fr);gap:clamp(32px,7vw,100px);align-items:center;background:var(--hm-light)}
-.supply-home-copy h2{margin:18px 0 20px;font-family:var(--hm-serif);font-size:clamp(34px,5vw,62px);font-weight:450;line-height:1.04;letter-spacing:-.045em}
-.supply-home-copy h2 em{font-weight:400}
-.supply-home-copy>p:not(.section-kicker){max-width:650px;color:var(--hm-muted);font-size:14px;line-height:1.85}
-.supply-home-copy .button{margin-top:18px}
-.supply-home-points{border-top:1px solid var(--hm-line)}
-.supply-home-points>div{display:grid;grid-template-columns:38px 1fr;gap:14px;padding:17px 0;border-bottom:1px solid var(--hm-line)}
-.supply-home-points>div>span{color:var(--hm-blue);font-family:var(--hm-serif);font-size:18px}
-.supply-home-points p{display:grid;gap:5px;margin:0}
-.supply-home-points strong{color:var(--hm-ink);font-size:13px;font-weight:650}
-.supply-home-points small{color:var(--hm-muted);font-size:11px;line-height:1.65}
-.supply-home-points p a{width:max-content;max-width:100%;color:var(--hm-blue);font-size:10px;font-weight:650;text-decoration:underline;text-underline-offset:3px}
-
-.home-2027{background:var(--hm-navy);color:#fff}
-.home-2027-intro{max-width:780px;margin:0 auto 32px;text-align:center}
-.home-2027-intro .section-kicker{color:#b9d8ed}
-.home-2027-intro h2{margin:16px 0 15px;color:#fff;font-size:clamp(34px,4.8vw,58px);line-height:1.06;letter-spacing:-.05em;font-weight:520}
-.home-2027-intro h2 em{color:#b9d8ed;font-family:var(--hm-serif);font-weight:400}
-.home-2027-intro>p:last-child{max-width:690px;margin:0 auto;color:#dceafa;font-size:13px;line-height:1.8}
-.home-2027-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;max-width:1200px;margin:0 auto}
-.home-2027-card{display:flex;min-width:0;flex-direction:column;padding:clamp(22px,3vw,34px);border:1px solid #ffffff35;background:#10395e}
-.home-2027-number{color:#d8bd81;font:700 8px/1.5 var(--hm-mono);letter-spacing:.13em}
-.home-2027-card h3{margin:16px 0 10px;color:#fff;font-size:clamp(19px,2vw,25px);line-height:1.25;letter-spacing:-.03em}
-.home-2027-card>p{margin:0;color:#dceafa;font-size:12px;line-height:1.8}
-.home-2027-impact{margin-top:16px!important;padding-top:14px;border-top:1px solid #ffffff2b}
-.home-2027-impact strong{display:block;margin-bottom:4px;color:#e2c98e;font-size:9px;letter-spacing:.1em;text-transform:uppercase}
-.home-2027-actions{display:grid;gap:12px;margin-top:auto;padding-top:22px}.home-2027-actions>a{display:inline-flex;justify-content:space-between;gap:12px;margin-top:0;padding-top:0;color:#fff;font-size:10px;font-weight:700;text-decoration:underline;text-underline-offset:4px}.home-2027-actions>a.home-2027-cta{width:max-content;max-width:100%;padding:10px 12px;background:#fff;color:var(--hm-navy);text-decoration:none}.home-2027-actions>a.home-2027-cta:hover{background:#dceafa}
-.home-2027-note{max-width:1200px;margin:22px auto 0;color:#b9d8ed;font-size:10px;line-height:1.7}
-@media(max-width:760px){.home-2027-grid{grid-template-columns:1fr}.home-2027-intro{text-align:left}.home-2027-intro>p:last-child{margin-inline:0}.home-2027-card{padding:22px}.home-2027-actions>a.home-2027-cta{width:100%}}
+.home-supply{background:var(--hm-light)}
+.home-supply-copy{max-width:850px}
+.home-supply-copy h2{margin:18px 0 18px;font-family:var(--hm-serif);font-size:clamp(34px,5vw,58px);font-weight:450;line-height:1.05;letter-spacing:-.045em}
+.home-supply-copy h2 em{font-weight:400}
+.home-supply-copy>p:not(.section-kicker){max-width:720px;margin:0;color:var(--hm-muted);font-size:14px;line-height:1.8}
+.home-supply-copy .button{margin-top:22px}
+@media(max-width:650px){.home-supply{padding-top:54px;padding-bottom:54px}.home-supply-copy h2{font-size:clamp(32px,9vw,44px)}.home-supply-copy .button{width:100%;justify-content:space-between}}
 </style>
 </BaseLayout>
