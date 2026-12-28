@@ -489,7 +489,7 @@ jobs:
           writeFileSync(path,JSON.stringify(config,null,2)+String.fromCharCode(10),{mode:0o600});
           console.log('Prepared temporary Cloudflare Turnstile dummy keys for isolated Staging pilot.');
           NODE
-          printf '%s' '1x0000000000000000000000000000000AA' | npx wrangler secret put WEBSITE_LEADS_TURNSTILE_SECRET --message "HMATIAS Source AO staging Turnstile test secret update" --config wrangler.staging.runtime.jsonc
+          printf '%s' '1x0000000000000000000000000000000AA' | npx wrangler secret put WEBSITE_LEADS_TURNSTILE_SECRET --config wrangler.staging.runtime.jsonc
           npx wrangler deploy --config wrangler.staging.runtime.jsonc --message "HMATIAS Source AO staging commit ${GITHUB_SHA}"
 
       - name: Run synthetic end-to-end pilot
@@ -520,7 +520,7 @@ jobs:
           NODE
           restored=false
           for attempt in 1 2 3; do
-            if printf '%s' "$WEBSITE_LEADS_TURNSTILE_SECRET" | npx wrangler secret put WEBSITE_LEADS_TURNSTILE_SECRET --message "HMATIAS Source AO staging Turnstile secret restoration" --config wrangler.staging.runtime.jsonc; then
+            if printf '%s' "$WEBSITE_LEADS_TURNSTILE_SECRET" | npx wrangler secret put WEBSITE_LEADS_TURNSTILE_SECRET --config wrangler.staging.runtime.jsonc; then
               restored=true
               break
             fi
