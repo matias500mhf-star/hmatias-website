@@ -262,7 +262,11 @@
         // Consent-gated GA4 tracking receives no contact details or lead references.
         const leadTypes={contact:'general_quote',business:'business_services_request',
           appointment:'appointment_request',clean:'clean_quote_request',supply:'supply_quote_request'};
-        window.hmatiasAnalytics?.confirmLead?.(leadTypes[config.kind]||'general_quote','website');
+        const confirmedLeadType=leadTypes[config.kind]||'general_quote';
+        window.hmatiasAnalytics?.confirmLead?.(confirmedLeadType,'website');
+        window.dispatchEvent(new CustomEvent('hmatias:lead-confirmed',{
+          detail:{leadType:confirmedLeadType,method:'website'}
+        }));
       }catch{
         status.textContent=text(
           'Não foi possível confirmar o registo. Envie o pedido manualmente pelo WhatsApp ou por e-mail abaixo.',
