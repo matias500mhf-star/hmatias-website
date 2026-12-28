@@ -82,13 +82,12 @@ for (const homepage of homepageRoutes) {
     await expect(workSection).toContainText(homepage.language === "en" ? "Selected work" : "Trabalhos selecionados");
     await expect(page.locator(".hero-image-wrap img")).toHaveAttribute(
       "alt",
-      homepage.language === "en" ? /building interior under construction with masonry, pipework and embedded service boxes/i : /interior em construção com alvenaria, tubagens e caixas técnicas embutidas/i
+      homepage.language === "en" ? /metal roof structure being assembled over masonry supports/i : /estrutura metálica de cobertura em fase de montagem sobre alvenaria de apoio/i
     );
     await expect(page.locator(".supply-home-points > div")).toHaveCount(4);
-    const commercialCommitments = page.locator(".home-delivery-grid article");
-    await expect(commercialCommitments).toHaveCount(3);
-    await expect(commercialCommitments.nth(1)).toContainText(homepage.language === "en" ? "Price and commercial terms" : "Preço e condições comerciais");
-    await expect(commercialCommitments.nth(2)).toContainText(homepage.language === "en" ? "Execution and acceptance" : "Execução e receção");
+    await expect(page.locator(".supply-home-highlight")).toBeVisible();
+    await expect(page.locator(".supply-home-highlight")).toContainText(homepage.language === "en" ? "Supply on request" : "Fornecimento sob consulta");
+    await expect(page.locator(".home-delivery-model")).toHaveCount(0);
     await expect(page.locator(".supply-home-points")).toContainText(homepage.language === "en" ? "Materials and structures" : "Materiais e estruturas");
     await expect(page.locator(".supply-home-points")).toContainText(homepage.language === "en" ? "Pumping and water systems" : "Sistemas de bombagem e água");
     const contactForm = page.locator("#contactForm");
