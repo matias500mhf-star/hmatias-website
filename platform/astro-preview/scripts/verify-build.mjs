@@ -271,10 +271,10 @@ assert.doesNotMatch(html, /class="hero-slogan"/, "Portuguese homepage must not r
 assert.doesNotMatch(footerHtml ?? "", /class="footer-slogan"/, "Portuguese footer must remain factual and must not reintroduce a generic slogan");
 assert.doesNotMatch(englishHomeHtml, /class="hero-slogan"/, "English homepage must not reintroduce the generic hero slogan");
 assert.doesNotMatch(englishFooterHtml ?? "", /class="footer-slogan"/, "English footer must remain factual and must not reintroduce a generic slogan");
-assert.match(html, /Interior em construção com alvenaria, tubagens e caixas técnicas embutidas/i, "Portuguese homepage hero must use the embedded-installations photograph");
-assert.match(html, /Montagem de Estrutura Metálica/, "Portuguese homepage gallery must use the metal-structure photograph in place of embedded installations");
-assert.match(englishHomeHtml, /Building interior under construction with masonry, pipework and embedded service boxes/i, "English homepage hero must use the embedded-installations photograph");
-assert.match(englishHomeHtml, /Metal Structure Assembly/, "English homepage gallery must use the metal-structure photograph in place of embedded installations");
+assert.match(html, /Vista panorâmica de uma estrutura metálica em montagem sobre apoios de alvenaria/i, "Portuguese homepage hero must use the metal-structure photograph");
+assert.match(html, /Instalações Técnicas Embutidas/, "Portuguese homepage gallery must use embedded installations in place of the metal-structure photograph");
+assert.match(englishHomeHtml, /Panoramic view of a metal structure being assembled over masonry supports/i, "English homepage hero must use the metal-structure photograph");
+assert.match(englishHomeHtml, /Embedded Technical Installations/, "English homepage gallery must use embedded installations in place of the metal-structure photograph");
 const ptHeroStart = html.indexOf('<section class="hero"');
 const ptHeroEnd = html.indexOf("</section>", ptHeroStart);
 const ptServicesStart = html.indexOf('<section class="services');
