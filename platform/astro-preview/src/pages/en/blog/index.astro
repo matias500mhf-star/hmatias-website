@@ -7,16 +7,13 @@ import { getCollection } from "astro:content";
 const posts = (await getCollection("blog", ({ data }) => !data.draft && data.language === "en")).sort((a,b)=>b.data.pubDate.valueOf()-a.data.pubDate.valueOf());
 const featured = posts[0];
 const featuredDate = featured?.data.pubDate.toLocaleDateString("en",{day:"2-digit",month:"long",year:"numeric"});
-const normaliseCategory = (category) => {
-  const value = category.toLocaleLowerCase("en");
-  if (/document|work record|obra/.test(value)) return "Documented works";
-  if (/supply|procurement|fornecimento|compras/.test(value)) return "Supply and procurement";
-  if (/acoust|acúst|solar|water|água|energy|energia/.test(value)) return "Technical solutions";
-  if (/maintenance|manutenção|construction|construção|metal|roof|cobertura|infrastructure|infraestrutura/.test(value)) return "Construction and maintenance";
-  return "Guides and operations";
+const editorialGroup = (post) => {
+  if (post.data.contentType === "case-study") return "Documented work";
+  if (post.data.contentType === "news" || post.data.contentType === "update") return "News and updates";
+  return "Technical guides";
 };
-const categories = [...new Set(posts.map((post)=>normaliseCategory(post.data.category)))];
-const categoryGroups = categories.map((category)=>({name:category,id:"category-"+category.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),items:posts.filter((post)=>normaliseCategory(post.data.category)===category&&post.id!==featured?.id)})).filter((group)=>group.items.length>0);
+const categories = [...new Set(posts.map(editorialGroup))];
+const categoryGroups = categories.map((category)=>({name:category,id:"category-"+category.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,""),items:posts.filter((post)=>editorialGroup(post)===category&&post.id!==featured?.id)})).filter((group)=>group.items.length>0);
 ---
 <BaseLayout title="HMATIAS Blog | Updates, Technical Guides and Documented Work" description="Technical guides and documented work records on construction, maintenance, procurement, acoustic treatment and solar water pumping in Angola, with project specification and control criteria relevant to HMATIAS activities." lang="en">
   <div class="preview-bar"><span><i aria-hidden="true"></i> HMATIAS PUBLICATIONS</span><span>WORKS · SUPPLY & PROCUREMENT · OPERATIONS</span></div>
@@ -25,7 +22,7 @@ const categoryGroups = categories.map((category)=>({name:category,id:"category-"
     <section class="editorial-hero" aria-labelledby="pages-en-blog-index-section-1-heading">
       <p class="section-kicker">HMATIAS / BLOG</p>
       <h1 id="pages-en-blog-index-section-1-heading">Updates and technical insight.<br /><em>Work records and practical guides.</em></h1>
-      <p class="editorial-lead">Recent HMATIAS updates, technical guides and documented work records covering construction, maintenance, procurement and technical solutions. New publications are listed by date and grouped into consistent editorial themes.</p>
+      <p class="editorial-lead">Company updates, technical guides and documented work records. Publications are sorted by date and separated by editorial purpose: news, technical knowledge and documented work. Only posts classified as news or updates appear in the updates section.</p>
     </section>
     <section class="editorial-body" aria-label="Articles and topics">
       {featured && <>
