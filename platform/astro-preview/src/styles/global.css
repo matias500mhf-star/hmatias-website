@@ -1285,6 +1285,9 @@ main li {
     font-weight: 700;
   }
   .nav-quote span { color: var(--hm-sky); }
+  /* Keep the mobile quote CTA legible against its navy surface. */
+  .main-nav a.nav-quote,
+  .main-nav a.nav-quote:hover { color: #fff; }
 }
 
 @media (max-width: 650px) {
