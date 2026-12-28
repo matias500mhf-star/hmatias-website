@@ -52,7 +52,7 @@ Em receções, salas de espera e áreas administrativas, uma acústica mais cont
 
 ### Auditórios, salas polivalentes e espaços comunitários
 
-Estes espaços mudam de utilização: reuniões, formação, apresentações e eventos. A solução precisa de equilibrar inteligibilidade da fala, distribuição do som e características da actividade. Não se deve cobrir indiscriminadamente todas as superfícies absorventes sem avaliar o comportamento pretendido.
+Estes espaços mudam de utilização: reuniões, formação, apresentações e eventos. A solução precisa de equilibrar inteligibilidade da fala, distribuição do som e características da atividade. Não se deve cobrir indiscriminadamente todas as superfícies absorventes sem avaliar o comportamento pretendido.
 
 ## Como especificar um painel acústico?
 
@@ -60,7 +60,7 @@ Uma consulta técnica deve começar pela sala e pela utilização, não pelo pro
 
 ### 1. Levantamento do espaço
 
-Reunir comprimento, largura, altura, volume aproximado, materiais do tecto, paredes e pavimento, número de utilizadores, mobiliário, fontes de ruído e actividade principal. Fotografias, plantas e cortes ajudam a compreender os pontos de reflexão e as limitações de instalação.
+Reunir comprimento, largura, altura, volume aproximado, materiais do tecto, paredes e pavimento, número de utilizadores, mobiliário, fontes de ruído e atividade principal. Fotografias, plantas e cortes ajudam a compreender os pontos de reflexão e as limitações de instalação.
 
 ### 2. Definição do objetivo acústico
 
@@ -81,7 +81,7 @@ O NRC é um indicador resumido de absorção; não descreve sozinho o comportame
 
 ### 4. Tipo de painel e localização
 
-Podem existir painéis de fibra de vidro, lã mineral, PET, espuma técnica, revestimento têxtil, placas suspensas, baffles e sistemas modulares de tecto. Cada família tem características próprias de absorção, acabamento, resistência e fixação.
+Podem existir painéis de fibra de vidro, lã mineral, PET, espuma técnica, revestimento têxtil, placas suspensas, elementos absorventes suspensos e sistemas modulares de tecto. Cada família tem características próprias de absorção, acabamento, resistência e fixação.
 
 A posição é tão importante como o material. A distribuição deve considerar a altura do tecto, as superfícies reflectoras, a posição das pessoas e das fontes sonoras, os equipamentos de iluminação e climatização e o acesso para manutenção.
 
@@ -115,7 +115,7 @@ A oportunidade está em ligar especificação, fornecimento e execução complem
 4. **Reabilitação de edifícios:** possibilidade de integrar o tratamento acústico em remodelações e adaptações de interiores, em vez de o deixar para depois da obra.
 5. **Compras mais responsáveis:** seleção baseada em documentação, desempenho, durabilidade, manutenção e custo total, em vez de aparência ou preço unitário.
 
-A contribuição para a sociedade depende da escolha correcta do produto, da instalação, da manutenção e da avaliação do resultado. O objetivo é resolver um problema real do espaço, e não acrescentar painéis apenas como elemento decorativo.
+A contribuição para a sociedade depende da escolha correta do produto, da instalação, da manutenção e da avaliação do resultado. O objetivo é resolver um problema real do espaço, e não acrescentar painéis apenas como elemento decorativo.
 
 ## Como pode a HMATIAS participar?
 
