@@ -45,3 +45,41 @@
 .supply-other-needs p:not(.supply-kicker){margin:7px 0 0;color:var(--supply-muted);font-size:11px;line-height:1.7}
 .supply-other-needs>a{flex:0 0 auto;background:#0b3555;color:#fff!important}
 @media(max-width:720px){.supply-other-needs{align-items:flex-start;flex-direction:column;gap:14px;padding-top:22px;padding-bottom:22px}.supply-other-needs>a{width:100%}}
+
+
+/* Mobile conversion layout: stack actions and keep catalogue cards inside the viewport. */
+@media(max-width:720px){
+  .supply-hero-actions,
+  .supply-source-actions{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    align-items:stretch;
+    width:100%;
+  }
+  .supply-hero-actions .supply-button,
+  .supply-source-actions .supply-button{
+    width:100%;
+    min-width:0;
+    justify-content:space-between;
+    box-sizing:border-box;
+  }
+  .supply-hero-actions .supply-text-link,
+  .supply-source-actions .supply-text-link{
+    display:inline-flex;
+    align-items:center;
+    min-height:42px;
+  }
+  .supply-other-needs>a{
+    display:flex;
+    width:100%;
+    min-width:0;
+    justify-content:space-between;
+    box-sizing:border-box;
+  }
+  .supply-catalogue-qr-card{
+    align-items:start;
+  }
+  .supply-catalogue-qr-copy{
+    overflow-wrap:anywhere;
+  }
+}
