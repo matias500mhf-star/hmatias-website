@@ -126,6 +126,8 @@ for (const href of ["/#inicio", "/empresa/", "/credibilidade/", "/#parceiros", "
   assert.ok(mainNavHtml.includes('href="' + href + '"'), "Portuguese primary navigation destination is missing: " + href);
 }
 assert.doesNotMatch(mainNavHtml, /instagram|wa\.me/i, "Social networks must remain outside the primary navigation");
+const servicesSubmenuPt = mainNavHtml.match(/<div id="nav-services-submenu"[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? "";
+assert.match(servicesSubmenuPt, /href="\/supply\/"[^>]*>Aquisição e fornecimento/, "Supply & Procurement must remain a business area inside the Services submenu");
 assert.match(html, /mailto:geral@comercialhmatiasps\.com/, "Footer commercial mail link is missing");
 assert.match(html, /tel:\+244948806673/, "Footer telephone link is missing");
 assert.match(html, /SOURCE AO/, "Source AO footer link is missing");
@@ -238,6 +240,8 @@ for (const href of ["/en/#inicio", "/en/about/", "/en/credibility/", "/en/#partn
   assert.ok(englishNavHtml.includes('href="' + href + '"'), "English primary navigation destination is missing: " + href);
 }
 assert.doesNotMatch(englishNavHtml, /instagram|wa\.me/i, "Social networks must remain outside the English primary navigation");
+const servicesSubmenuEn = englishNavHtml.match(/<div id="nav-services-submenu"[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? "";
+assert.match(servicesSubmenuEn, /href="\/en\/supply\/"[^>]*>Supply & Procurement/, "Supply & Procurement must remain a business area inside the English Services submenu");
 const englishFooterHtml = englishHomeHtml.match(/<footer class="site-footer"[\s\S]*?<\/footer>/)?.[0];
 assert.ok(englishFooterHtml, "English homepage footer is missing");
 const englishFooterOrder = ["footer-identity", "footer-explore", "footer-operations", "footer-contacts"]
@@ -282,6 +286,12 @@ assert.match(englishHomeHtml, /Pumping and water systems/, "English homepage sup
 assert.match(englishHomeHtml, /PPE and professional workwear/, "English homepage supply summary must include PPE and workwear");
 assert.match(englishHomeHtml, /Acoustic panels and ceiling systems/, "English homepage supply summary must include acoustic panels");
 assert.match(englishHomeHtml, /solar-powered options/, "English homepage supply summary must include solar pumping solutions");
+assert.match(html, /PROJECTOS E SOLUÇÕES EM DESENVOLVIMENTO · 2027/, "Portuguese homepage must identify its 2027 acoustic and solar-pumping initiatives");
+assert.match(html, /href="\/blog\/paineis-acusticos-angola-especificacao-impacto\//, "Portuguese homepage must link to the acoustic technical guide");
+assert.match(html, /href="\/blog\/bombagem-solar-angola-dimensionamento-impacto\//, "Portuguese homepage must link to the solar pumping technical guide");
+assert.match(englishHomeHtml, /PROJECTS AND SOLUTIONS IN DEVELOPMENT · 2027/, "English homepage must identify its 2027 acoustic and solar-pumping initiatives");
+assert.match(englishHomeHtml, /href="\/en\/blog\/acoustic-panels-angola-specification-impact\//, "English homepage must link to the acoustic technical guide");
+assert.match(englishHomeHtml, /href="\/en\/blog\/solar-water-pumping-angola-sizing-impact\//, "English homepage must link to the solar pumping technical guide");
 assert.match(footerHtml ?? "", /<a\b[^>]*href="\/empresa\/"[^>]*>\s*Sobre a HMATIAS\s*<\/a>/, "Footer About link must point to the About page");
 assert.match(footerHtml ?? "", /<a\b[^>]*href="\/credibilidade\/"[^>]*>\s*Credibilidade\s*<\/a>/, "Footer credibility link must point to the credibility page");
 assert.match(html, /Política de Privacidade/, "Privacy Policy footer link is missing");
@@ -309,7 +319,9 @@ assert.equal((englishHomeHtml.match(/class="project-card"/g) || []).length, 4, "
 const blogPath = join(outDir, "blog", "index.html");
 assert.ok(existsSync(blogPath), "Blog page must be generated");
 const blogHtml = readFileSync(blogPath, "utf8");
-assert.match(blogHtml, /Perspetivas empresariais/, "Blog page content is missing");
+assert.match(blogHtml, /Guias técnicos/, "Portuguese Blog must be positioned around technical guides");
+assert.match(blogHtml, /Painéis acústicos/, "Portuguese Blog must include acoustic technical content");
+assert.match(blogHtml, /Bombagem solar/, "Portuguese Blog must include solar pumping technical content");
 assert.ok(blogHtml.includes("/blog/como-preparar-um-pedido-de-cotacao/"), "Blog must link to its published Supply guide");
 assert.ok(!blogHtml.includes("EM PREPARAÇÃO"), "The blog must not present the featured article as a placeholder");
 assert.match(blogHtml, /editorial-feature-visual/, "Featured Blog article must include an editorial image");
@@ -320,6 +332,29 @@ const englishBlogHtml = readFileSync(join(outDir, "en", "blog", "index.html"), "
 assert.match(englishBlogHtml, /Illustrative image only/, "English Blog must label editorial imagery as illustrative");
 assert.match(englishBlogHtml, /Photo credit/, "English Blog must credit editorial photography");
 assert.match(englishBlogHtml, /images\.unsplash\.com/, "English Blog must use its approved illustrative image source");
+assert.match(englishBlogHtml, /Technical guides/, "English Blog must be positioned around technical guides");
+assert.match(englishBlogHtml, /Acoustic panels/, "English Blog must include acoustic technical content");
+assert.match(englishBlogHtml, /Solar pumping/, "English Blog must include solar pumping technical content");
+
+const brochurePtPath = join(outDir, "brochura-institucional", "index.html");
+const brochureEnPath = join(outDir, "en", "company-brochure", "index.html");
+assert.ok(existsSync(brochurePtPath), "Portuguese institutional brochure must be generated");
+assert.ok(existsSync(brochureEnPath), "English company brochure must be generated");
+const brochurePt = readFileSync(brochurePtPath, "utf8");
+const brochureEn = readFileSync(brochureEnPath, "utf8");
+assert.equal((brochurePt.match(/class="brochure-sheet brochure-v2-sheet/g) || []).length, 6, "Portuguese institutional brochure must contain six A4 sheets");
+assert.equal((brochureEn.match(/class="brochure-sheet brochure-v2-sheet/g) || []).length, 6, "English company brochure must contain six A4 sheets");
+for (const label of ["Armazém em estrutura metálica", "Preparação e movimentação de terreno", "Substituição localizada de cobertura", "Pavilhões com cobertura metálica", "Avaliação", "Planeamento", "Coordenação", "Monitorização e controlo", "Painéis acústicos", "Sistemas de bombagem solar"]) {
+  assert.ok(brochurePt.includes(label), "Portuguese brochure is missing portfolio/capability content: " + label);
+}
+for (const label of ["Steel-framed warehouse", "Site preparation and earthmoving", "Localised metal roof replacement", "Metal-roofed pavilions", "Assessment", "Planning", "Coordination", "Monitoring and control", "Acoustic panels", "Solar pumps"]) {
+  assert.ok(brochureEn.includes(label), "English brochure is missing portfolio/capability content: " + label);
+}
+assert.match(brochurePt, /Sistema de Gestão da Qualidade ISO 9001:2015 em implementação/, "Portuguese brochure must not imply ISO certification");
+assert.match(brochureEn, /ISO 9001:2015 Quality Management System implementation is in progress/, "English brochure must not imply ISO certification");
+assert.match(brochurePt, /\+244 974 429 090/, "Portuguese brochure must use the current alternate management contact");
+assert.match(brochureEn, /\+244 974 429 090/, "English brochure must use the current alternate management contact");
+assert.doesNotMatch(brochurePt + brochureEn, /\+244 972 429 090|BNI\s*,?\s*C Tower/i, "Brochures must not repeat the outdated alternative phone or unverified additional address from the uploaded English PDF");
 
 for (const [archiveHtml, languageLabel] of [[blogHtml, "Portuguese"], [englishBlogHtml, "English"]]) {
   assert.match(archiveHtml, /width="1200" height="675"/, languageLabel + " Blog archive must reserve a 16:9 image frame");
