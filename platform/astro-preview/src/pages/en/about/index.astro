@@ -33,13 +33,12 @@ const commercialEmailHref = "mailto:" + company.commercialEmail + "?subject=" + 
     <section class="about-story section-pad" aria-labelledby="about-story-heading">
       <div class="about-section-intro">
         <p class="section-kicker">01 / WHO WE ARE</p>
-        <h2>Before quoting, we confirm what the work includes.</h2>
+        <h2>An Angolan company across four business areas.</h2>
       </div>
       <div class="about-story-content">
         <div class="about-story-copy">
           <p class="about-story-lead">HMATIAS began operating in Angola in 2023. Its four service areas are civil construction and remodelling, facilities maintenance, procurement and supply, and business support services.</p>
-          <p>Before preparing a quotation, we confirm the service or item, location, available resources and requested timing. Price, payment terms and logistics are presented for the client to review.</p>
-          <p>Our base is in Viana, Luanda. Mobilisation to other provinces depends on the resources, transport, timing and terms of each request.</p>
+          <p>Based in Viana, Luanda, HMATIAS receives enquiries from across Angola. Mobilisation is assessed individually against scope, resources, transport and timing.</p>
           <a class="about-inline-link" href="/en/company-brochure/">View the company brochure <span aria-hidden="true">↗</span></a>
         </div>
         <figure class="about-story-visual">
@@ -49,40 +48,12 @@ const commercialEmailHref = "mailto:" + company.commercialEmail + "?subject=" + 
       </div>
     </section>
 
-    <section class="about-purpose section-pad" aria-labelledby="about-purpose-heading">
-      <div class="about-section-intro">
-        <p class="section-kicker">02 / BEFORE WORK STARTS</p>
-        <h2>What we confirm before proceeding.</h2>
-        <p class="about-section-note">Each proposal sets out the service, resources, timing and commercial terms.</p>
-      </div>
-      <div class="about-purpose-grid">
-        <article class="about-purpose-card about-purpose-dark hm-scroll-reveal">
-          <span>SCOPE</span>
-          <h3>What the service includes.</h3>
-          <p>The proposal describes the work, materials and deliverables included.</p>
-        </article>
-        <article class="about-purpose-card hm-scroll-reveal">
-          <span>RESOURCES AND TIMING</span>
-          <h3>What can be mobilised and when.</h3>
-          <p>For each request, we assess the team, supplier, travel, availability and timing.</p>
-        </article>
-        <article class="about-purpose-card about-values-card hm-scroll-reveal">
-          <span>IN THE PROPOSAL</span>
-          <ul>
-            <li><strong>Price and payment</strong><p>Quoted value and payment terms for the client to review.</p></li>
-            <li><strong>Timing</strong><p>Dates or duration depend on confirmed availability.</p></li>
-            <li><strong>Logistics</strong><p>Delivery or work location and any applicable travel costs.</p></li>
-            <li><strong>Requirements</strong><p>Specifications, documents and deliverables agreed for the request.</p></li>
-          </ul>
-        </article>
-      </div>
-    </section>
 
     <section class="about-areas section-pad" aria-labelledby="about-areas-heading">
       <div class="about-section-intro">
-        <p class="section-kicker">03 / BUSINESS AREAS</p>
-        <h2>Four service areas in Angola.</h2>
-        <p class="about-section-note">When a request combines services, the proposal identifies the work, responsible party and applicable terms.</p>
+        <p class="section-kicker">02 / BUSINESS AREAS</p>
+        <h2>Four areas of activity.</h2>
+        <p class="about-section-note">Construction and remodelling, facilities maintenance, procurement and supply, and business support services.</p>
       </div>
       <div class="about-service-grid">
         {services.map((service) => (
@@ -96,29 +67,17 @@ const commercialEmailHref = "mailto:" + company.commercialEmail + "?subject=" + 
       </div>
     </section>
 
-    <section class="about-process section-pad" aria-labelledby="about-process-heading">
-      <div class="about-section-intro">
-        <p class="section-kicker">04 / OUR WORKING METHOD</p>
-        <h2>From request details to delivery.</h2>
-      </div>
-      <div class="about-process-list hm-scroll-reveal">
-        <article><span>01</span><div><h3>Describe</h3><p>We collect the service or item, location, quantity, specification and requested timing.</p></div></article>
-        <article><span>02</span><div><h3>Check availability</h3><p>We confirm whether the required team, supplier, equipment and logistics are available.</p></div></article>
-        <article><span>03</span><div><h3>Send a quotation</h3><p>We provide the price, timing, payment terms and deliverables for approval.</p></div></article>
-        <article><span>04</span><div><h3>Complete the work or delivery</h3><p>After approval, we carry out the work or coordinate delivery under the agreed terms.</p></div></article>
-      </div>
-    </section>
 
     <section class="about-profile section-pad" aria-labelledby="about-profile-heading">
       <div>
-        <p class="section-kicker">05 / COMPANY IDENTIFICATION</p>
+        <p class="section-kicker">03 / COMPANY IDENTIFICATION</p>
         <h2>A registered and contactable company.</h2>
         <p>HMATIAS company details and official contact channels are available for review and supplier assessment processes.</p>
         <a class="about-button about-button-light" href="/en/credibility/">View credibility and supplier information <span aria-hidden="true">↗</span></a>
       </div>
       <dl class="about-profile-data">
         <div><dt>Registered name</dt><dd>{company.legalName}</dd></div>
-        <div><dt>Incorporated</dt><dd>12 July 2023</dd></div>
+        <div><dt>Operating since</dt><dd>2023</dd></div>
         <div><dt>Tax number</dt><dd>{company.taxNumber}</dd></div>
         <div><dt>Commercial registration</dt><dd>{company.commercialRegistration}</dd></div>
         <div><dt>Registered address</dt><dd>{company.address}</dd></div>
