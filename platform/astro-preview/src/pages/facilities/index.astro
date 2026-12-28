@@ -121,7 +121,21 @@ const evidence = [
 
       <div class="construction-work-grid facilities-work-grid">
         {evidence.map((work, index) => (
-          <article class="construction-work-card facilities-work-card">            <div class="construction-work-caption">
+          <article class="construction-work-card facilities-work-card">
+            <figure>
+              <Picture
+                src={work.image}
+                alt={work.alt}
+                widths={[480, 720, 960]}
+                sizes="(max-width: 650px) 100vw, 50vw"
+                formats={["avif", "webp"]}
+                fallbackFormat="jpg"
+                quality={84}
+                decoding="async"
+                loading="lazy"
+              />
+            </figure>
+            <div class="construction-work-caption">
               <span>{String(index + 1).padStart(2, "0")} · {work.category}</span>
               <h3>{work.title}</h3>
               <p>{work.description}</p>
