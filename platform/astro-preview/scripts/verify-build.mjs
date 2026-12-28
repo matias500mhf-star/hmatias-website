@@ -286,7 +286,7 @@ assert.match(englishHomeHtml, /Pumping and water systems/, "English homepage sup
 assert.match(englishHomeHtml, /PPE and professional workwear/, "English homepage supply summary must include PPE and workwear");
 assert.match(englishHomeHtml, /Acoustic panels and ceiling systems/, "English homepage supply summary must include acoustic panels");
 assert.match(englishHomeHtml, /solar-powered options/, "English homepage supply summary must include solar pumping solutions");
-assert.match(html, /PROJECTOS E SOLUÇÕES EM DESENVOLVIMENTO · 2027/, "Portuguese homepage must identify its 2027 acoustic and solar-pumping initiatives");
+assert.match(html, /PROJETOS E SOLUÇÕES EM DESENVOLVIMENTO · 2027/, "Portuguese homepage must identify its 2027 acoustic and solar-pumping initiatives");
 assert.match(html, /href="\/blog\/paineis-acusticos-angola-especificacao-impacto\//, "Portuguese homepage must link to the acoustic technical guide");
 assert.match(html, /href="\/blog\/bombagem-solar-angola-dimensionamento-impacto\//, "Portuguese homepage must link to the solar pumping technical guide");
 assert.match(englishHomeHtml, /PROJECTS AND SOLUTIONS IN DEVELOPMENT · 2027/, "English homepage must identify its 2027 acoustic and solar-pumping initiatives");
