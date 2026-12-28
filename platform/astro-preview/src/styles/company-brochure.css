@@ -38,3 +38,104 @@
 .brochure-meta span{white-space:nowrap}
 .brochure-contact-lines span{overflow-wrap:anywhere}
 @media(max-width:760px){.brochure-process-grid{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:12px}}
+
+
+/* 2026–2027 bilingual corporate profile: six controlled A4 sheets. */
+.brochure-v2 .brochure-v2-sheet{
+  box-sizing:border-box;display:flex;flex-direction:column;gap:0;
+  width:min(100%,210mm);min-height:297mm;height:297mm;
+  padding:13mm 14mm 16mm;position:relative;overflow:hidden;
+  background:#fff;break-after:page;page-break-after:always;
+}
+.brochure-v2 .brochure-v2-sheet:last-child{break-after:auto;page-break-after:auto}
+.brochure-v2-brand,.brochure-v2-head{display:flex;justify-content:space-between;align-items:center;gap:18px;padding-bottom:9px;border-bottom:1px solid var(--hm-line)}
+.brochure-v2-brand img{width:145px;height:58px;object-fit:contain;object-position:left center}
+.brochure-v2-brand>span,.brochure-v2-head>span{color:var(--hm-blue);font:600 8px var(--hm-mono);letter-spacing:.12em;text-align:right}
+.brochure-v2-head img{width:96px;height:40px;object-fit:contain;object-position:left center}
+.brochure-v2-kicker{margin:0 0 10px;color:var(--hm-blue);font:700 8px/1.5 var(--hm-mono);letter-spacing:.13em;text-transform:uppercase}
+.brochure-v2-cover-grid{display:grid;grid-template-columns:1fr .95fr;gap:24px;align-items:center;margin:auto 0}
+.brochure-v2-cover-copy h1{margin:0;color:var(--hm-navy);font-size:clamp(42px,5vw,58px);font-weight:540;line-height:1.02;letter-spacing:-.06em}
+.brochure-v2-cover-copy h1 em,.brochure-v2-title h2 em{color:var(--hm-blue-accessible);font-family:var(--hm-serif);font-weight:400}
+.brochure-v2-cover-copy>p:not(.brochure-v2-kicker){max-width:430px;margin:18px 0 0;color:var(--hm-muted);font-size:11px;line-height:1.85}
+.brochure-v2-meta{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:27px;padding-top:12px;border-top:1px solid var(--hm-line);color:var(--hm-blue);font:700 8px var(--hm-mono);letter-spacing:.08em}
+.brochure-v2-cover-image,.brochure-v2-project figure{margin:0;overflow:hidden;background:#0a2c4b}
+.brochure-v2-cover-image img{display:block;width:100%;height:155mm;object-fit:cover}
+.brochure-v2-cover-image figcaption{padding:9px 11px;color:#dceafa;background:var(--hm-navy);font:600 7px var(--hm-mono);letter-spacing:.08em}
+.brochure-v2-title{max-width:680px;margin:18px 0 16px}
+.brochure-v2-title h2{margin:0;color:var(--hm-navy);font-size:clamp(31px,3.8vw,43px);font-weight:530;line-height:1.06;letter-spacing:-.05em}
+.brochure-v2-title>p:last-child{max-width:660px;margin:10px 0 0;color:var(--hm-muted);font-size:10px;line-height:1.75}
+.brochure-v2-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:13px}
+.brochure-v2-facts>div{min-width:0;padding:9px 10px;border:1px solid var(--hm-line);background:#f6f8fa}
+.brochure-v2-facts span,.brochure-v2-supply-grid article>span{display:block;color:var(--hm-blue);font:700 7px/1.45 var(--hm-mono);letter-spacing:.08em}
+.brochure-v2-facts strong{display:block;margin-top:5px;color:var(--hm-ink);font-size:9px;line-height:1.45;overflow-wrap:anywhere}
+.brochure-v2-area-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.brochure-v2-area-grid article{min-height:84px;padding:11px 12px;border:1px solid var(--hm-line);background:#f8fafc}
+.brochure-v2-area-grid article>span{color:var(--hm-blue);font:400 15px var(--hm-serif)}
+.brochure-v2-area-grid h3{margin:5px 0;color:var(--hm-navy);font-size:11px}
+.brochure-v2-area-grid p{margin:0;color:var(--hm-muted);font-size:8px;line-height:1.6}
+.brochure-v2-principles{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:12px}
+.brochure-v2-principles strong{width:100%;margin-bottom:1px;color:var(--hm-blue);font:700 7px var(--hm-mono);letter-spacing:.1em}
+.brochure-v2-principles span{padding:5px 7px;border:1px solid var(--hm-line);color:var(--hm-muted);font-size:7.5px}
+.brochure-v2-status{margin:10px 0 0;padding:8px 10px;border-left:2px solid var(--hm-blue);background:#eef5fa;color:var(--hm-muted);font-size:8px;line-height:1.55}
+.brochure-v2-project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-height:0}
+.brochure-v2-project{display:grid;grid-template-rows:auto 1fr;min-width:0;border:1px solid var(--hm-line);background:#f9fbfc;overflow:hidden}
+.brochure-v2-project figure{height:76mm}
+.brochure-v2-project figure img{display:block;width:100%;height:100%;object-fit:cover}
+.brochure-v2-project>div{padding:10px 12px}
+.brochure-v2-project>div>span{color:var(--hm-blue);font:700 7px/1.5 var(--hm-mono);letter-spacing:.08em}
+.brochure-v2-project h3{margin:6px 0;color:var(--hm-navy);font-size:12px;line-height:1.25}
+.brochure-v2-project p{margin:0;color:var(--hm-muted);font-size:8px;line-height:1.6}
+.brochure-v2-disclaimer{margin:11px 0 0;padding:8px 10px;background:#eef4f8;border-left:2px solid #b89550;color:var(--hm-muted);font-size:8px;line-height:1.55}
+.brochure-v2-process{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:6px 0 18px}
+.brochure-v2-process article{min-width:0;padding:10px 9px;border-top:2px solid #b89550;background:#f4f7fa}
+.brochure-v2-process article>span{color:var(--hm-blue);font:400 15px var(--hm-serif)}
+.brochure-v2-process h3{margin:6px 0 4px;color:var(--hm-navy);font-size:9px;line-height:1.25}
+.brochure-v2-process p{margin:0;color:var(--hm-muted);font-size:7.5px;line-height:1.5}
+.brochure-v2-capability-grid{display:grid;gap:9px}
+.brochure-v2-capability-grid article{padding:12px 14px;border:1px solid var(--hm-line)}
+.brochure-v2-capability-grid h3{margin:0 0 5px;color:var(--hm-navy);font-size:11px}
+.brochure-v2-capability-grid p{margin:0;color:var(--hm-muted);font-size:8.5px;line-height:1.6}
+.brochure-v2-supply-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.brochure-v2-supply-grid article{padding:12px;border:1px solid var(--hm-line);background:#f8fafc}
+.brochure-v2-supply-grid h3{margin:6px 0;color:var(--hm-navy);font-size:11px}
+.brochure-v2-supply-grid p{margin:0;color:var(--hm-muted);font-size:8px;line-height:1.6}
+.brochure-v2-supply-note{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:13px;padding:13px;background:#eef4f8}
+.brochure-v2-supply-note>div{min-width:0}
+.brochure-v2-supply-note strong{color:var(--hm-blue);font:700 7px var(--hm-mono);letter-spacing:.08em}
+.brochure-v2-supply-note p{margin:6px 0 0;color:var(--hm-muted);font-size:8px;line-height:1.6}
+.brochure-v2-business{margin-top:13px;padding:11px 13px;border-left:2px solid #b89550;background:#f8fafc}
+.brochure-v2-business>span{color:var(--hm-blue);font:700 7px var(--hm-mono);letter-spacing:.08em}
+.brochure-v2-business p{margin:5px 0 0;color:var(--hm-muted);font-size:8.5px;line-height:1.6}
+.brochure-v2-2027-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.brochure-v2-2027-grid>article{display:flex;min-width:0;flex-direction:column;padding:15px;border:1px solid var(--hm-line);background:#f8fafc}
+.brochure-v2-2027-grid>article>span{color:var(--hm-blue);font:700 7px var(--hm-mono);letter-spacing:.1em}
+.brochure-v2-2027-grid h3{margin:9px 0;color:var(--hm-navy);font-size:15px;line-height:1.25}
+.brochure-v2-2027-grid p{margin:0;color:var(--hm-muted);font-size:8.5px;line-height:1.65}
+.brochure-v2-2027-grid>article>div{margin-top:auto;padding-top:12px}
+.brochure-v2-2027-grid strong{display:block;margin-bottom:5px;color:#806027;font-size:8px;letter-spacing:.08em;text-transform:uppercase}
+.brochure-v2-contact{display:grid;grid-template-columns:.85fr 1.15fr;gap:16px;margin-top:13px;padding:15px 17px;background:var(--hm-navy);color:#fff}
+.brochure-v2-contact>div:first-child>span{color:#9acbed;font:700 7px var(--hm-mono);letter-spacing:.1em}
+.brochure-v2-contact h3{margin:8px 0 0;color:#fff;font-size:23px;line-height:1.1}
+.brochure-v2-contact-lines{display:grid;align-content:center;gap:5px;min-width:0}
+.brochure-v2-contact-lines a,.brochure-v2-contact-lines span{color:#e0edf7;font-size:8px;line-height:1.5;overflow-wrap:anywhere}
+.brochure-v2-footer{position:absolute;left:14mm;right:14mm;bottom:8mm;display:flex;justify-content:space-between;gap:10px;padding-top:8px;border-top:1px solid var(--hm-line);color:var(--hm-muted);font:600 7px var(--hm-mono);letter-spacing:.06em;text-transform:uppercase}
+@media(max-width:760px){
+ .brochure-v2 .brochure-v2-sheet{width:100%;height:auto;min-height:0;padding:23px 20px 64px;overflow:visible}
+ .brochure-v2-cover-grid,.brochure-v2-contact{grid-template-columns:1fr}
+ .brochure-v2-cover-image img{height:auto;max-height:none}
+ .brochure-v2-project-grid,.brochure-v2-supply-grid,.brochure-v2-2027-grid{grid-template-columns:1fr}
+ .brochure-v2-project figure{height:auto;aspect-ratio:16/10}
+ .brochure-v2-project figure img{height:100%}
+ .brochure-v2-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .brochure-v2-process{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .brochure-v2-supply-note{grid-template-columns:1fr}
+ .brochure-v2-footer{left:20px;right:20px;bottom:18px}
+}
+@media print{
+ .brochure-v2 .brochure-v2-sheet{width:210mm!important;height:297mm!important;min-height:297mm!important;padding:13mm 14mm 16mm!important;margin:0!important;overflow:hidden!important;box-shadow:none!important;break-after:page!important;page-break-after:always!important}
+ .brochure-v2 .brochure-v2-sheet:last-child{break-after:auto!important;page-break-after:auto!important}
+ .brochure-v2-project figure{height:70mm}
+ .brochure-v2-project figure img{height:100%;object-fit:cover}
+ .brochure-v2-footer{left:14mm;right:14mm;bottom:8mm}
+ .brochure-v2-cover-copy h1{font-size:48px}
+}
