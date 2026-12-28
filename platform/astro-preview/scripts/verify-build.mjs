@@ -745,20 +745,16 @@ assert.ok(existsSync(aboutPath), "About page must be generated");
 const aboutHtml = readFileSync(aboutPath, "utf8");
 const aboutText = aboutHtml.replace(/<[^>]*>/g, " ");
 assert.ok(aboutHtml.includes("SOBRE A HMATIAS"), "About page label is missing");
-assert.match(aboutText, /Antes de cotar, confirmamos o que será feito/, "About page must state how requests are assessed");
+assert.match(aboutText, /Uma empresa angolana, com quatro áreas de serviço/, "About page must identify the company and its business areas");
 assert.match(aboutText, /A HMATIAS iniciou ac?tividade em Angola em 2023 e presta serviços em quatro áreas/, "About page must identify the company and its service areas");
-assert.match(aboutText, /Cada proposta identifica o serviço, os recursos, o prazo e as condições comerciais/, "About page must explain what a proposal confirms");
-assert.match(aboutText, /O que confirmamos antes de avançar/, "About page must explain its request assessment");
-assert.match(aboutText, /Da descrição do pedido à entrega/, "About page working method is missing");
-for (const stage of ["Descrever", "Avaliar", "Apresentar proposta", "Executar ou entregar"]) {
-  assert.ok(aboutText.includes(stage), "About page working method is missing: " + stage);
-}
+assert.match(aboutText, /Com sede em Viana, Luanda, a HMATIAS recebe pedidos de diferentes províncias/, "About page must describe the company operating base and reach");
+assert.doesNotMatch(aboutText, /O que confirmamos antes de avançar|Da descrição do pedido à entrega|Apresentar proposta|Executar ou entregar/, "About page must not repeat the full commercial process");
 assert.match(aboutText, /Uma empresa identificada e contactável/, "About page registered profile is missing");
-for (const fact of ["5001578065", "24.094-23", "12 de julho de 2023", "Viana"]) {
+for (const fact of ["5001578065", "24.094-23", "2023", "Viana"]) {
   assert.ok(aboutText.includes(fact), "About page company identity is missing: " + fact);
 }
-assert.equal((aboutHtml.match(/class="about-purpose-card(?:\s|")/g) || []).length, 3, "About page must present three cards describing scope, resources and proposal terms");
-assert.equal([...aboutHtml.matchAll(/class="([^"]+)"/g)].filter(([, classes]) => classes.split(" ").includes("about-process-list")).length, 1, "About page must present one structured working-method list");
+assert.equal((aboutHtml.match(/class="about-purpose-card(?:\s|")/g) || []).length, 0, "About page must not reintroduce repetitive purpose/process cards");
+assert.equal([...aboutHtml.matchAll(/class="([^"]+)"/g)].filter(([, classes]) => classes.split(" ").includes("about-process-list")).length, 0, "About page must not reintroduce a separate working-method list");
 assert.equal((aboutHtml.match(/class="about-profile-data"/g) || []).length, 1, "About page must present the registered company data block");
 assert.doesNotMatch(aboutHtml, /source-ao-highlight|portfolio|project-gallery/i, "About page must not duplicate homepage platform or project sections");
 const aboutMainHtml = aboutHtml.match(/<main\b[\s\S]*?<\/main>/)?.[0] ?? aboutHtml;
@@ -959,20 +955,16 @@ assert.ok(englishHomepage.includes('href="/en/business-services/"'), "English ho
 
 const englishAbout = readFileSync(join(outDir, "en", "about", "index.html"), "utf8");
 const englishAboutText = englishAbout.replace(/<[^>]*>/g, " ");
-assert.match(englishAboutText, /Before quoting, we confirm what the work includes/, "English About page must state how requests are assessed");
+assert.match(englishAboutText, /An Angolan company across four business areas/, "English About page must identify the company and its business areas");
 assert.match(englishAboutText, /HMATIAS began operating in Angola in 2023/, "English About page must identify the company and its service areas");
-assert.match(englishAboutText, /Each proposal sets out the service, resources, timing and commercial terms/, "English About page must explain what a proposal confirms");
-assert.match(englishAboutText, /What we confirm before proceeding/, "English About page must explain its request assessment");
-assert.match(englishAboutText, /From request details to delivery/, "English About working method is missing");
-for (const stage of ["Describe", "Check availability", "Send a quotation", "Complete the work or delivery"]) {
-  assert.ok(englishAboutText.includes(stage), "English About working method is missing: " + stage);
-}
+assert.match(englishAboutText, /Based in Viana, Luanda, HMATIAS receives enquiries from across Angola/, "English About page must describe the company operating base and reach");
+assert.doesNotMatch(englishAboutText, /What we confirm before proceeding|From request details to delivery|Send a quotation|Complete the work or delivery/, "English About page must not repeat the full commercial process");
 assert.match(englishAboutText, /A registered and contactable company/, "English About registered profile is missing");
-for (const fact of ["5001578065", "24.094-23", "12 July 2023", "Viana"]) {
+for (const fact of ["5001578065", "24.094-23", "2023", "Viana"]) {
   assert.ok(englishAboutText.includes(fact), "English About company identity is missing: " + fact);
 }
-assert.equal((englishAbout.match(/class="about-purpose-card(?:\s|")/g) || []).length, 3, "English About page must present three cards describing scope, resources and proposal terms");
-assert.equal([...englishAbout.matchAll(/class="([^"]+)"/g)].filter(([, classes]) => classes.split(" ").includes("about-process-list")).length, 1, "English About page must present one structured working-method list");
+assert.equal((englishAbout.match(/class="about-purpose-card(?:\s|")/g) || []).length, 0, "English About page must not reintroduce repetitive purpose/process cards");
+assert.equal([...englishAbout.matchAll(/class="([^"]+)"/g)].filter(([, classes]) => classes.split(" ").includes("about-process-list")).length, 0, "English About page must not reintroduce a separate working-method list");
 assert.equal((englishAbout.match(/class="about-profile-data"/g) || []).length, 1, "English About page must present the registered company data block");
 if (!productionIndexingEnabled) {
   for (const [pageName, pageHtml] of [
