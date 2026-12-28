@@ -368,6 +368,10 @@ for (const [archiveHtml, languageLabel] of [[blogHtml, "Portuguese"], [englishBl
 const editorialStyles = readFileSync(join(repoRoot, "platform/astro-preview/src/styles/global.css"), "utf8");
 assert.match(editorialStyles, /\.editorial-feature-visual img,[\s\S]*?aspect-ratio:\s*16\s*\/\s*9/, "Blog archive imagery must keep a consistent 16:9 crop");
 assert.match(editorialStyles, /\.article-cover-figure img[\s\S]*?aspect-ratio:\s*16\s*\/\s*9/, "Blog article covers must keep a consistent 16:9 crop");
+assert.match(editorialStyles, /\.editorial-card-grid\s*\{[^}]*grid-template-columns:\s*minmax\(0,\s*1fr\)/, "Blog archive must use a readable single-column layout on mobile");
+const supplyStyles = readFileSync(join(repoRoot, "platform/astro-preview/src/styles/supply-enhancements.css"), "utf8");
+assert.match(supplyStyles, /\.supply-hero-actions,\s*\.supply-source-actions[\s\S]*?grid-template-columns:\s*minmax\(0,\s*1fr\)/, "Supply calls to action must stack on mobile");
+assert.match(supplyStyles, /\.supply-other-needs>a\s*\{[^}]*width:\s*100%/, "Off-catalogue Supply enquiry button must fit the mobile viewport");
 const supplyGuidePath = join(outDir, "blog", "como-preparar-um-pedido-de-cotacao", "index.html");
 assert.ok(existsSync(supplyGuidePath), "The published HMATIAS Supply guide must be generated");
 const supplyGuideHtml = readFileSync(supplyGuidePath, "utf8");
