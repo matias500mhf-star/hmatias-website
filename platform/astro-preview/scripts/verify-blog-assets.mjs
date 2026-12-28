@@ -18,7 +18,7 @@ function figuresWithClass(html, className) {
     })
     .map(([, , figureContent]) => figureContent);
 }
-assert.equal(files.length, 20, "The bilingual blog must contain ten PT/EN article pairs.");
+assert.equal(files.length, 22, "The bilingual blog must contain eleven PT/EN article pairs.");
 
 for (const filename of files) {
   const source = readFileSync(resolve(contentRoot, filename), "utf8");
@@ -76,8 +76,8 @@ for (const filename of files) {
   assert.ok(ogImage && new URL(ogImage).hostname === "images.unsplash.com", "Article social preview must use the assigned Unsplash image: " + filename);
 }
 
-assert.deepEqual(languageCounts, { pt: 10, en: 10 }, "The blog must contain ten articles in each language.");
-assert.equal(imageCounts.size, 10, "Each bilingual article pair must use a distinct editorial image.");
+assert.deepEqual(languageCounts, { pt: 11, en: 11 }, "The blog must contain eleven articles in each language.");
+assert.equal(imageCounts.size, 11, "Each bilingual article pair must use a distinct editorial image.");
 for (const [imagePath, count] of imageCounts) assert.equal(count, 2, "Each editorial image must be reused only by its PT/EN pair: " + imagePath);
 
 for (const languagePath of ["blog/index.html", "en/blog/index.html"]) {
@@ -97,4 +97,4 @@ for (const languagePath of ["blog/index.html", "en/blog/index.html"]) {
   assert.match(html, /illustrative|ilustrativas/i, "Blog index must label stock images as illustrative: " + languagePath);
 }
 
-console.log("PASS: the 20 bilingual blog articles use ten distinct, credited illustrative images; all three documented-work pairs also render their original HMATIAS photographs.");
+console.log("PASS: the 22 bilingual blog articles use eleven distinct, credited illustrative images; all three documented-work pairs also render their original HMATIAS photographs.");
