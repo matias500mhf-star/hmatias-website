@@ -1448,6 +1448,10 @@ const parseItemList = (pageHtml, label) => {
 };
 const ptPortfolioItems = parseItemList(cataloguePt, "Portuguese");
 const enPortfolioItems = parseItemList(catalogueEn, "English");
+for (const [items, label] of [[ptPortfolioItems, "Portuguese"], [enPortfolioItems, "English"]]) {
+  const photoCount = items.reduce((count, item) => count + (Array.isArray(item.image) ? item.image.length : 1), 0);
+  assert.equal(photoCount, 11, label + " works catalogue must expose all eleven selected high-resolution photographs");
+}
 for (const [items, expectedPaths, label] of [
   [ptPortfolioItems, [
     "/blog/registo-intervencao-cobertura-metalica/",
@@ -1471,7 +1475,9 @@ const exposesPortfolioImage = (items, expectedPath) => items.some((item) => {
 for (const image of [
   "/images/hmatias/cobertura-metalica-substituicao.webp",
   "/images/hmatias/pavilhoes-rurais-concluidos.webp",
-  "/images/hmatias/terraplanagem-preparacao-terreno.webp"
+  "/images/hmatias/terraplanagem-preparacao-terreno.webp",
+  "/images/hmatias/projeto-01.jpg",
+  "/images/hmatias/projeto-03.jpg"
 ]) {
   assert.ok(exposesPortfolioImage(ptPortfolioItems, image), "Portuguese ItemList must expose original portfolio image " + image);
   assert.ok(exposesPortfolioImage(enPortfolioItems, image), "English ItemList must expose original portfolio image " + image);
