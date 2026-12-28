@@ -130,6 +130,10 @@ Yes, if the source has sustainable yield and the system is sized for crop, area,
 
 Pump model and curve, motor-controller compatibility, photovoltaic capacity, accessories, documentation, warranty, availability, lead time, transport, installation, commissioning and maintenance arrangements.
 
+## Sustainable water management
+
+Solar pumping must be accompanied by demand management, source monitoring and suitable storage. The [FAO — Solar-Powered Irrigation Systems](https://www.fao.org/fileadmin/user_upload/gacsa/docs/GACSA_Practice_brief_SolarIrrigation_v5.pdf) warns that the expansion of solar pumping can increase pressure on aquifers where abstraction is not managed. Lower energy costs must not encourage withdrawal beyond the sustainable yield of the source.
+
 ## Next step
 
 To prepare an enquiry, provide the site location, source type, known depth and water levels, daily volume required, pumping head and intended use. HMATIAS can then structure the information review and supplier enquiry through the [SOURCE AO Smart RFQ](/en/source-ao/smart-rfq/) or the [Supply & Procurement page](/en/supply/).
