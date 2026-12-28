@@ -1,4 +1,4 @@
-name: Astro lockfile refresh — QA branch
+name: Astro lockfile refresh — QA branch (validated reproducible install)
 
 on:
   push:
