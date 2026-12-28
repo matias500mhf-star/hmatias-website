@@ -79,7 +79,7 @@
 .brochure-v2-status{margin:10px 0 0;padding:8px 10px;border-left:2px solid var(--hm-blue);background:#eef5fa;color:var(--hm-muted);font-size:8px;line-height:1.55}
 .brochure-v2-project-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;min-height:0}
 .brochure-v2-project{display:grid;grid-template-rows:auto 1fr;min-width:0;border:1px solid var(--hm-line);background:#f9fbfc;overflow:hidden}
-.brochure-v2-project figure{height:60mm}
+.brochure-v2-project figure{height:50mm}
 .brochure-v2-project figure img{display:block;width:100%;height:100%;object-fit:cover}
 .brochure-v2-project>div{padding:10px 12px}
 .brochure-v2-project>div>span{color:var(--hm-blue);font:700 7px/1.5 var(--hm-mono);letter-spacing:.08em}
@@ -134,7 +134,7 @@
 @media print{
  .brochure-v2 .brochure-v2-sheet{width:210mm!important;height:297mm!important;min-height:297mm!important;padding:13mm 14mm 16mm!important;margin:0!important;overflow:hidden!important;box-shadow:none!important;break-after:page!important;page-break-after:always!important}
  .brochure-v2 .brochure-v2-sheet:last-child{break-after:auto!important;page-break-after:auto!important}
- .brochure-v2-project figure{height:60mm}
+ .brochure-v2-project figure{height:50mm}
  .brochure-v2-project figure img{height:100%;object-fit:cover}
  .brochure-v2-footer{left:14mm;right:14mm;bottom:8mm}
  .brochure-v2-cover-copy h1{font-size:48px}
