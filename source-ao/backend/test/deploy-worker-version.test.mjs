@@ -201,3 +201,34 @@ test('rejects malformed version IDs, invalid commit SHAs and invalid deployment 
     }
   }),/read-back did not confirm the resolved version at 100%/);
 });
+
+
+test('uses same-commit version with safe headroom when the pinned version is near the 100-version boundary',async()=>{
+  const records=Array.from({length:100},(_,index)=>({
+    id:`00000000-0000-4000-8000-${String(index+1).padStart(12,'0')}`,
+    number:200-index,
+    annotations:{'workers/message':'unrelated commit'}
+  }));
+  records[20]={id:replacement,number:180,annotations:{'workers/message':`HMATIAS release ${releaseSha}`}};
+  records[90]={id:version,number:110,annotations:{'workers/message':`HMATIAS release ${releaseSha}`}};
+  const resolved=await resolveDeployableVersion({
+    accountId:'account-id',token:'secret-token',workerName:'source-ao-api-staging',
+    versionId:version,releaseSha,minimumHeadroom:15,
+    fetchImpl:async()=>versions(records)
+  });
+  assert.equal(resolved,replacement);
+});
+
+test('blocks a baseline without the required headroom before staging deployment',async()=>{
+  const records=Array.from({length:100},(_,index)=>({
+    id:`00000000-0000-4000-8000-${String(index+1).padStart(12,'0')}`,
+    number:200-index,
+    annotations:{'workers/message':'unrelated commit'}
+  }));
+  records[90]={id:version,number:110,annotations:{'workers/message':`HMATIAS release ${releaseSha}`}};
+  await assert.rejects(()=>resolveDeployableVersion({
+    accountId:'account-id',token:'secret-token',workerName:'source-ao-api-staging',
+    versionId:version,releaseSha,minimumHeadroom:15,
+    fetchImpl:async()=>versions(records)
+  }),/15 version slots must be reserved/);
+});
