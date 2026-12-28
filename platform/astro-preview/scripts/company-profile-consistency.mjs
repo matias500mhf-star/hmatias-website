@@ -21,7 +21,7 @@ for (const path of [
   "index.html", "en.html", "credibilidade.html", "credibility.html",
   "business-services.html", "catalogo-obras.html", "construcao.html", "construction.html",
   "estaleiro-integrado.html", "facilities-en.html", "facilities.html",
-  "fornecimento-de-epi-e-fardamento.html", "integrated-yard.html",
+  "fornecimento-de-epi-e-fardamento.html", "coberturas-industriais.html", "integrated-yard.html",
   "limpeza-pos-obra.html", "remodelacao-de-escritorios.html",
   "servicos-administrativos.html", "supply-en.html", "supply.html", "work-catalogue.html",
 ]) {
