@@ -2671,3 +2671,52 @@ main.specialist-page .specialist-cta {
   padding-block: 3px;
   box-sizing: border-box;
 }
+
+
+/* Final mobile alignment pass: preserve readable one-column editorial and supply layouts. */
+@media (max-width: 650px) {
+  .hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .hero-actions .button {
+    width: 100%;
+    justify-content: space-between;
+    box-sizing: border-box;
+  }
+  .hero-actions .text-link {
+    align-self: flex-start;
+    min-height: 40px;
+  }
+  .hero-image-wrap {
+    width: 100%;
+    max-width: none;
+    align-self: stretch;
+  }
+  .hero-image-wrap:before {
+    inset: 9px -8px -8px 8px;
+  }
+  .editorial-category-nav {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 7px;
+  }
+  .editorial-category-nav a {
+    justify-content: space-between;
+    min-height: 42px;
+  }
+  .editorial-category-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 7px;
+  }
+  .editorial-card-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+  .editorial-card {
+    min-height: 0;
+    padding: 18px;
+  }
+}
