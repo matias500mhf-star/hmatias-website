@@ -6,6 +6,8 @@ const root = resolve(process.cwd(), "../..");
 const readRoot = (path) => readFileSync(resolve(root, path), "utf8");
 const profile = JSON.parse(readRoot("company-profile.json"));
 const siteData = readFileSync(resolve(process.cwd(), "src/data/site.ts"), "utf8");
+assert.equal(profile.founded, "2023", "Use the verified operating year until the exact incorporation date is document-verified.");
+assert.ok(siteData.includes(`legalName: "${profile.legalName}"`), "Astro legal name must match the company profile.");
 const alternatePhone = profile.contacts?.alternatePhone;
 const alternateDigits = String(alternatePhone ?? "").replace(/\D/g, "");
 
