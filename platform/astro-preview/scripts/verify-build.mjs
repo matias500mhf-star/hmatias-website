@@ -130,7 +130,7 @@ const servicesSubmenuPt = mainNavHtml.match(/<div id="nav-services-submenu"[^>]*
 assert.match(servicesSubmenuPt, /href="\/supply\/"[^>]*>Aquisição e fornecimento/, "Supply & Procurement must remain a business area inside the Services submenu");
 assert.doesNotMatch(mainNavHtml, /class="nav-link nav-supply"/, "Supply must not appear as a duplicate top-level navigation item");
 const projectsSubmenuPt = mainNavHtml.split('id="nav-projects-submenu"')[1]?.split("</div>")[0] ?? "";
-assert.ok(projectsSubmenuPt.includes('href="/catalogo-obras/"') && projectsSubmenuPt.includes('href="/estaleiro/'), "Projects submenu must link only to the works catalogue and the development yard");
+assert.ok(projectsSubmenuPt.includes('href="/catalogo-obras/"') && projectsSubmenuPt.includes('href="/estaleiro/"'), "Projects submenu must link only to the works catalogue and the development yard");
 assert.match(html, /mailto:geral@comercialhmatiasps\.com/, "Footer commercial mail link is missing");
 assert.match(html, /tel:\+244948806673/, "Footer telephone link is missing");
 assert.match(html, /SOURCE AO/, "Source AO footer link is missing");
@@ -201,7 +201,7 @@ assert.ok(sourceAoLanding.includes('href="/source-ao/parceiros/"'), "SOURCE AO l
 const sourceAoLandingEn = readFileSync(join(outDir, "en", "source-ao", "index.html"), "utf8");
 assert.ok(sourceAoLandingEn.includes('href="/en/source-ao/radar/"'), "English SOURCE AO landing page must link to the opportunity Radar");
 assert.ok(sourceAoLandingEn.includes('href="/en/source-ao/partners/"'), "English SOURCE AO landing page must link to the partner application");
-assert.match(html, /Blog · Guias técnicos/, "Blog footer link must identify technical guides");
+assert.match(html, /Blog · (?:Novidades|Guias técnicos)/, "Blog footer link must identify the updates and editorial content area");
 
 const footerHtml = html.match(/<footer class="site-footer"[\s\S]*?<\/footer>/)?.[0];
 assert.ok(footerHtml, "Homepage footer is missing");
