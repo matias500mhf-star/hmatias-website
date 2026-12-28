@@ -4,11 +4,11 @@ import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
 import { company } from "../../data/site";
 import { responsiveImageUrl, responsiveImageSrcset } from "../../utils/responsive-images";
-import { getCollection } from "astro:content";
+import { getCollection, type CollectionEntry } from "astro:content";
 const posts = (await getCollection("blog", ({ data }) => !data.draft && data.language === "pt-AO")).sort((a,b)=>b.data.pubDate.valueOf()-a.data.pubDate.valueOf());
 const featured = posts[0];
 const featuredDate = featured?.data.pubDate.toLocaleDateString("pt-AO",{day:"2-digit",month:"long",year:"numeric"});
-const editorialGroup = (post) => {
+const editorialGroup = (post: CollectionEntry<"blog">) => {
   if (post.data.contentType === "case-study") return "Obras documentadas";
   if (post.data.contentType === "news" || post.data.contentType === "update") return "Novidades e actualizações";
   return "Guias técnicos";
