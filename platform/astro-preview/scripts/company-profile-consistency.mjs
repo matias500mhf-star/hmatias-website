@@ -19,6 +19,7 @@ for (const path of ["index.html", "en.html", "credibilidade.html", "credibility.
   const html = readRoot(path);
   assert.ok(html.includes("+244 974 429 090"), `${path} must show the approved management contact.`);
   assert.doesNotMatch(html, /972\s?429\s?090|244972429090/, `${path} must not retain the outdated management contact.`);
+  assert.ok(!html.includes('"foundingDate":"2023-07-14"') && !html.includes('"foundingDate":"2023-07-12"'), `${path} must not publish an unverified exact incorporation date.`);
 }
 
 for (const path of ["src/pages/index.astro", "src/pages/en/index.astro"]) {
