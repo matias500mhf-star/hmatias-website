@@ -492,7 +492,7 @@ for (const [label, pageHtml] of [
 ]) {
   assert.match(pageHtml, /id="contactForm"/, label + " must render the general contact form");
   assert.match(pageHtml, /href="tel:\+244974429090"[^>]*>\s*\+244 974 429 090/, label + " must display the confirmed management telephone number");
-  assert.doesNotMatch(pageHtml, /974[\s.-]*429[\s.-]*090/, label + " must not expose the obsolete alternate telephone number");
+  assert.doesNotMatch(pageHtml, /972[\s.-]*429[\s.-]*090/, label + " must not expose the obsolete alternate telephone number");
   assert.match(pageHtml, /hm-contact-consent/, label + " must include explicit privacy consent");
   assert.match(pageHtml, /hm-contact-details/, label + " must collect a structured request description");
   assert.doesNotMatch(pageHtml, /http-equiv=["']refresh["']/i, label + " must not redirect the visitor through a meta refresh");
