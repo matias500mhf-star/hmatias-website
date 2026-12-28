@@ -15,7 +15,7 @@ const blog = defineCollection({
     coverCredit: z.string().min(2).max(100),
     coverCreditUrl: z.url().refine((value) => new URL(value).hostname === "unsplash.com", "Photo credit must link to the original Unsplash photo page."),
     coverAlt: z.string().min(12).max(180),
-    contentType: z.enum(["guide", "case-study"]).default("guide"),
+    contentType: z.enum(["guide", "case-study", "news", "update"]).default("guide"),
     language: z.enum(["pt-AO", "en"]),
     draft: z.boolean().default(false),
   }),
