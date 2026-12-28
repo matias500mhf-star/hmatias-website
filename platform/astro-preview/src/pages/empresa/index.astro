@@ -36,13 +36,12 @@ const commercialEmailHref = "mailto:" + company.commercialEmail + "?subject=" + 
     <section class="about-story section-pad" aria-labelledby="about-story-heading">
       <div class="about-section-intro">
         <p class="section-kicker">01 / QUEM SOMOS</p>
-        <h2 id="about-story-heading">Antes de cotar, confirmamos o que será feito.</h2>
+        <h2 id="about-story-heading">Uma empresa angolana, com quatro áreas de serviço.</h2>
       </div>
       <div class="about-story-content">
         <div class="about-story-copy">
           <p class="about-story-lead">A HMATIAS iniciou atividade em Angola em 2023 e presta serviços em quatro áreas: construção e remodelação, manutenção de instalações, aquisição e fornecimento de materiais e serviços empresariais.</p>
-          <p>Antes de apresentar uma proposta, confirmamos o serviço ou material, a localização, os recursos disponíveis e o prazo. O preço, as condições de pagamento e a logística seguem para apreciação do cliente.</p>
-          <p>A sede fica em Viana, Luanda. A mobilização para outras províncias depende dos recursos, do transporte, do prazo e das condições de cada pedido.</p>
+          <p>Com sede em Viana, Luanda, a HMATIAS recebe pedidos de diferentes províncias. A mobilização é avaliada caso a caso, de acordo com o âmbito, os recursos, o transporte e o prazo.</p>
           <a class="about-inline-link" href="/brochura-institucional/">Consultar a brochura institucional <span aria-hidden="true">↗</span></a>
         </div>
         <figure class="about-story-visual">
@@ -52,40 +51,12 @@ const commercialEmailHref = "mailto:" + company.commercialEmail + "?subject=" + 
       </div>
     </section>
 
-    <section class="about-purpose section-pad" aria-labelledby="about-purpose-heading">
-      <div class="about-section-intro">
-        <p class="section-kicker">02 / COMO TRABALHAMOS</p>
-        <h2 id="about-purpose-heading">O que confirmamos antes de avançar.</h2>
-        <p class="about-section-note">Cada proposta identifica o serviço, os recursos, o prazo e as condições comerciais.</p>
-      </div>
-      <div class="about-purpose-grid">
-        <article class="about-purpose-card about-purpose-dark hm-scroll-reveal">
-          <span>ÂMBITO</span>
-          <h3>O que está incluído no serviço.</h3>
-          <p>A proposta descreve os trabalhos, os materiais e os entregáveis previstos.</p>
-        </article>
-        <article class="about-purpose-card hm-scroll-reveal">
-          <span>RECURSOS E PRAZO</span>
-          <h3>O que pode ser mobilizado e em que data.</h3>
-          <p>Avaliamos equipa, fornecedor, deslocação, disponibilidade e prazo para cada pedido.</p>
-        </article>
-        <article class="about-purpose-card about-values-card hm-scroll-reveal">
-          <span>NA PROPOSTA</span>
-          <ul>
-            <li><strong>Preço e pagamento</strong><p>Valor e condições de pagamento para apreciação do cliente.</p></li>
-            <li><strong>Prazo</strong><p>Data ou duração sujeita à disponibilidade confirmada.</p></li>
-            <li><strong>Logística</strong><p>Local de entrega ou execução e custos de deslocação aplicáveis.</p></li>
-            <li><strong>Requisitos</strong><p>Especificações, documentos e entregáveis acordados.</p></li>
-          </ul>
-        </article>
-      </div>
-    </section>
 
     <section class="about-areas section-pad" aria-labelledby="about-areas-heading">
       <div class="about-section-intro">
-        <p class="section-kicker">03 / ÁREAS DE NEGÓCIO</p>
-        <h2 id="about-areas-heading">Quatro áreas de serviço em Angola.</h2>
-        <p class="about-section-note">Quando um pedido combina serviços, a proposta identifica cada trabalho, o responsável e as condições aplicáveis.</p>
+        <p class="section-kicker">02 / ÁREAS DE NEGÓCIO</p>
+        <h2 id="about-areas-heading">As quatro áreas de atividade.</h2>
+        <p class="about-section-note">Construção e remodelação, manutenção de instalações, aquisição e fornecimento e serviços empresariais.</p>
       </div>
       <div class="about-service-grid">
         {services.map((service) => (
@@ -99,29 +70,17 @@ const commercialEmailHref = "mailto:" + company.commercialEmail + "?subject=" + 
       </div>
     </section>
 
-    <section class="about-process section-pad" aria-labelledby="about-process-heading">
-      <div class="about-section-intro">
-        <p class="section-kicker">04 / MÉTODO DE TRABALHO</p>
-        <h2 id="about-process-heading">Da descrição do pedido à entrega.</h2>
-      </div>
-      <div class="about-process-list hm-scroll-reveal">
-        <article><span>01</span><div><h3>Descrever</h3><p>Recolhemos o serviço ou material, o local, a quantidade, a especificação e o prazo.</p></div></article>
-        <article><span>02</span><div><h3>Avaliar</h3><p>Confirmamos se há equipa, fornecedor, equipamento e logística para o pedido.</p></div></article>
-        <article><span>03</span><div><h3>Apresentar proposta</h3><p>Enviamos preço, prazo, condições de pagamento e entregáveis para aprovação.</p></div></article>
-        <article><span>04</span><div><h3>Executar ou entregar</h3><p>Depois da aprovação, executamos o trabalho ou coordenamos a entrega nos termos acordados.</p></div></article>
-      </div>
-    </section>
 
     <section class="about-profile section-pad" aria-labelledby="about-profile-heading">
       <div>
-        <p class="section-kicker">05 / IDENTIDADE EMPRESARIAL</p>
+        <p class="section-kicker">03 / IDENTIDADE EMPRESARIAL</p>
         <h2 id="about-profile-heading">Uma empresa identificada e contactável.</h2>
         <p>Os dados legais e os canais institucionais da HMATIAS estão disponíveis para consulta e processos de avaliação empresarial.</p>
         <a class="about-button about-button-light" href="/credibilidade/">Consultar credibilidade e qualificação <span aria-hidden="true">↗</span></a>
       </div>
       <dl class="about-profile-data">
         <div><dt>Denominação social</dt><dd>{company.legalName}</dd></div>
-        <div><dt>Constituição</dt><dd>12 de julho de 2023</dd></div>
+        <div><dt>Início de atividade</dt><dd>2023</dd></div>
         <div><dt>NIF</dt><dd>{company.taxNumber}</dd></div>
         <div><dt>Registo Comercial</dt><dd>{company.commercialRegistration}</dd></div>
         <div><dt>Sede</dt><dd>{company.address}</dd></div>
