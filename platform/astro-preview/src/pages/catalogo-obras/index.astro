@@ -4,22 +4,25 @@ import BaseLayout from "../../layouts/BaseLayout.astro";
 import SiteHeader from "../../components/SiteHeader.astro";
 import SiteFooter from "../../components/SiteFooter.astro";
 import { company, getContactHref, isPublicProductionBuild } from "../../data/site";
-import roofBeforeAfter from "../../../../../images/catalogue/cobertura-metalica-antes-depois-2026.webp";
-import industrialPavilion from "../../../../../images/catalogue/pavilhao-industrial-vista-exterior-2026.webp";
-import industrialConcrete from "../../../../../images/catalogue/ref-betonagem-misturadores.webp";
-import industrialFloor from "../../../../../images/catalogue/ref-pavimento-pavilhao-comparativo.webp";
-import officeBeforeAfter from "../../../../../images/catalogue/remodelacao-escritorio-antes-depois-2026.webp";
-import masonryFoundation from "../../../../../images/catalogue/ref-fundacao-alvenaria.webp";
-import masonryOpening from "../../../../../images/catalogue/alvenaria-vao-acesso-2026.webp";
+import roofMaintenance from "../../../../../images/catalogue/cobertura-metalica-substituicao.webp";
+import industrialStructure from "../../../../../images/catalogue/galpao-estrutura-metalica.webp";
+import coveredAnnex from "../../../../../images/catalogue/anexo-coberto-estrutura-metalica.webp";
+import ruralPavilions from "../../../../../images/catalogue/pavilhoes-rurais-concluidos.webp";
 import sitePreparation from "../../../../../images/catalogue/terraplanagem-preparacao-terreno.webp";
+import embeddedInstallations from "../../../../../images/catalogue/instalacoes-embutidas-construcao.webp";
+import masonryElements from "../../../../../images/catalogue/alvenaria-elementos-estruturais.webp";
+import concreteReservoir from "../../../../../images/catalogue/reservatorio-compartimentado-betao.webp";
+import aluminiumGlazing from "../../../../../images/catalogue/caixilharia-vidro-fumado.webp";
 
 const works = [
-  {category:"Coberturas · Manutenção",title:"Intervenção em cobertura metálica",description:"Comparativo fotográfico da cobertura metálica, antes e depois da intervenção.",images:[{id:"cobertura-metalica-antes-depois-2026",image:roofBeforeAfter,imageUrl:"/images/hmatias/cobertura-metalica-antes-depois-2026.webp",alt:"Cobertura metálica antes e depois da intervenção"}],detailHref:"/blog/registo-intervencao-cobertura-metalica/"},
-  {category:"Estruturas metálicas",title:"Pavilhão industrial",description:"Vista exterior de um pavilhão industrial com estrutura e cobertura metálica.",images:[{id:"pavilhao-industrial-vista-exterior-2026",image:industrialPavilion,imageUrl:"/images/hmatias/pavilhao-industrial-vista-exterior-2026.webp",alt:"Vista exterior de pavilhão industrial com cobertura metálica"}],detailHref:"/blog/registo-pavilhoes-cobertura-metalica/"},
-  {category:"Infraestrutura · Terraplanagem",title:"Preparação e movimentação de terreno",description:"Registo de equipamento mobilizado sobre terreno natural, com solo movimentado e marcas de circulação visíveis.",images:[{id:"terraplanagem-preparacao-terreno",image:sitePreparation,imageUrl:"/images/hmatias/terraplanagem-preparacao-terreno.webp",alt:"Equipamento de movimentação de terras em terreno natural"}],detailHref:"/blog/registo-preparacao-movimentacao-terreno/"},
-  {category:"Pavimentação · Betão",title:"Pavimentação e piso industrial",description:"Dois registos complementares da betonagem e do acabamento de um pavimento em espaço industrial.",images:[{id:"pavimentacao-industrial-betonagem-2026",image:industrialConcrete,imageUrl:"/images/hmatias/ref-betonagem-misturadores.webp",alt:"Trabalhos de betonagem de pavimento em espaço industrial"},{id:"piso-industrial-antes-depois-2026",image:industrialFloor,imageUrl:"/images/hmatias/ref-pavimento-pavilhao-comparativo.webp",alt:"Piso industrial antes e depois do acabamento"}]},
-  {category:"Remodelação · Escritórios",title:"Remodelação de escritório",description:"Comparativo visual do espaço interior antes e depois da intervenção.",images:[{id:"remodelacao-escritorio-antes-depois-2026",image:officeBeforeAfter,imageUrl:"/images/hmatias/remodelacao-escritorio-antes-depois-2026.webp",alt:"Escritório antes e depois da remodelação"}]},
-  {category:"Alvenaria · Fundações",title:"Alvenaria, fundações e vãos",description:"Duas vistas complementares de alvenaria em blocos de betão, incluindo a zona de fundação e um vão de acesso.",images:[{id:"alvenaria-fundacao-parede-2026",image:masonryFoundation,imageUrl:"/images/hmatias/ref-fundacao-alvenaria.webp",alt:"Parede de alvenaria sobre zona de fundação"},{id:"alvenaria-vao-acesso-2026",image:masonryOpening,imageUrl:"/images/hmatias/alvenaria-vao-acesso-2026.webp",alt:"Parede de alvenaria com vão de acesso em fase de execução"}]}
+  {category:"Coberturas · Manutenção",title:"Intervenção em cobertura metálica",description:"Registo de chapas metálicas perfiladas numa cobertura em intervenção.",images:[{id:"cobertura-metalica-substituicao",image:roofMaintenance,imageUrl:"/images/hmatias/cobertura-metalica-substituicao.webp",alt:"Chapas de cobertura metálica em zona de intervenção"}],detailHref:"/blog/registo-intervencao-cobertura-metalica/"},
+  {category:"Estruturas metálicas",title:"Estrutura metálica e anexo coberto",description:"Duas vistas de estruturas metálicas e soluções de cobertura aplicadas em edifícios de apoio.",images:[{id:"galpao-estrutura-metalica",image:industrialStructure,imageUrl:"/images/hmatias/galpao-estrutura-metalica.webp",alt:"Estrutura metálica de pavilhão em fase de execução"},{id:"anexo-coberto-estrutura-metalica",image:coveredAnnex,imageUrl:"/images/hmatias/anexo-coberto-estrutura-metalica.webp",alt:"Anexo coberto com estrutura metálica junto a edifício existente"}]},
+  {category:"Infraestrutura rural",title:"Pavilhões com cobertura metálica",description:"Vista exterior de pavilhões alongados com cobertura metálica e laterais ventiladas.",images:[{id:"pavilhoes-rurais-concluidos",image:ruralPavilions,imageUrl:"/images/hmatias/pavilhoes-rurais-concluidos.webp",alt:"Pavilhões rurais com cobertura metálica e laterais ventiladas"}],detailHref:"/blog/registo-pavilhoes-cobertura-metalica/"},
+  {category:"Infraestrutura · Terraplanagem",title:"Preparação e movimentação de terreno",description:"Equipamento de movimentação de terras sobre terreno natural, com solo movimentado e marcas de circulação visíveis.",images:[{id:"terraplanagem-preparacao-terreno",image:sitePreparation,imageUrl:"/images/hmatias/terraplanagem-preparacao-terreno.webp",alt:"Equipamento de movimentação de terras em terreno natural"}],detailHref:"/blog/registo-preparacao-movimentacao-terreno/"},
+  {category:"Instalações técnicas",title:"Instalações técnicas embutidas",description:"Interior de edifício em construção com tubagens e caixas técnicas integradas nas paredes.",images:[{id:"instalacoes-embutidas-construcao",image:embeddedInstallations,imageUrl:"/images/hmatias/instalacoes-embutidas-construcao.webp",alt:"Interior em construção com tubagens e caixas técnicas embutidas"}]},
+  {category:"Alvenaria · Estruturas",title:"Alvenaria e elementos estruturais",description:"Registo de paredes em blocos de betão, vãos e elementos estruturais visíveis durante a execução.",images:[{id:"alvenaria-elementos-estruturais",image:masonryElements,imageUrl:"/images/hmatias/alvenaria-elementos-estruturais.webp",alt:"Alvenaria em blocos de betão e elementos estruturais em execução"}]},
+  {category:"Estruturas de betão",title:"Reservatório compartimentado em betão",description:"Estrutura em betão com divisórias internas visíveis numa fase de construção.",images:[{id:"reservatorio-compartimentado-betao",image:concreteReservoir,imageUrl:"/images/hmatias/reservatorio-compartimentado-betao.webp",alt:"Reservatório em betão com compartimentos internos"}]},
+  {category:"Caixilharia · Vidro",title:"Caixilharia em alumínio e vidro fumado",description:"Vãos com perfis de alumínio, painéis de vidro fumado e porta de correr.",images:[{id:"caixilharia-vidro-fumado",image:aluminiumGlazing,imageUrl:"/images/hmatias/caixilharia-vidro-fumado.webp",alt:"Caixilharia de alumínio com painéis de vidro fumado"}]}
 ];
 const portfolioStructuredData = JSON.stringify({
   "@context": "https://schema.org",
@@ -51,7 +54,7 @@ const isProductionBuild = isPublicProductionBuild(siteHostname);
       <div class="works-catalogue-hero-inner">
         <p class="eyebrow"><span class="eyebrow-line"></span> PORTFÓLIO TÉCNICO HMATIAS</p>
         <h1 id="pages-catalogo-obras-index-section-1-heading">Catálogo de obras<br /><em>e trabalhos documentados.</em></h1>
-        <p>Fotografias originais de trabalhos da HMATIAS, organizadas por obra e especialidade. Algumas imagens receberam apenas ajuste de luminosidade; o conteúdo fotografado foi preservado.</p>
+        <p>Fotografias originais de trabalhos da HMATIAS, organizadas por especialidade. A selecção privilegia os ficheiros de maior resolução disponíveis; imagens sem definição suficiente não são ampliadas para publicação.</p>
         <div class="hero-actions">
           <a class="button button-light" href={contactHref}>Solicitar avaliação técnica <span aria-hidden="true">↗</span></a>
           <a class="text-link text-link-light" href={company.constructionUrl}>Construção &amp; Infraestrutura <span aria-hidden="true">↗</span></a>
@@ -69,7 +72,7 @@ const isProductionBuild = isPublicProductionBuild(siteHostname);
             <div class:list={["works-catalogue-gallery", { "is-multiple": work.images.length > 1 }]}>
               {work.images.map((photo) => (
                 <a class="works-photo-link" href={photo.image.src} target="_blank" rel="noopener noreferrer" data-catalogue-photo={photo.id} data-source={photo.imageUrl} aria-label={`Abrir fotografia ampliada: ${photo.alt}`}>
-                  <Picture src={photo.image} alt={photo.alt} widths={[320,480,720]} sizes="(max-width:650px) 50vw, (max-width:1000px) 25vw, 24vw" formats={["avif","webp"]} fallbackFormat="jpg" quality={90} decoding="async" loading="lazy" />
+                  <Picture src={photo.image} alt={photo.alt} widths={[360,540,720,960,1120]} sizes={work.images.length > 1 ? "(max-width:650px) 46vw, (max-width:950px) 21vw, 21vw" : "(max-width:650px) 92vw, 42vw"} formats={["avif","webp"]} fallbackFormat="jpg" quality={92} decoding="async" loading="lazy" />
                 </a>
               ))}
             </div>
