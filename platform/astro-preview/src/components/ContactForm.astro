@@ -2,6 +2,7 @@
 import { company, resolveSourceAoRuntime } from "../data/site";
 
 const isEnglish = Astro.url.pathname.startsWith("/en/");
+const { headingLevel = 3 } = Astro.props;
 const configuredSourceAoApiBase = String(import.meta.env.PUBLIC_SOURCE_AO_API_BASE ?? "");
 const sourceAoRuntime = resolveSourceAoRuntime(
   configuredSourceAoApiBase,
@@ -14,7 +15,9 @@ const privacyHref = isEnglish ? "/en/privacy/" : "/privacidade/";
 <div class="hm-contact-panel" data-hm-contact-panel data-preview={isPreview ? "true" : "false"} data-whatsapp={company.whatsappUri} data-email={company.commercialEmail} data-supply-email={company.institutionalEmail}>
   <div class="hm-contact-panel-heading">
     <p class="hm-contact-kicker">{isEnglish ? "COMMERCIAL ENQUIRY" : "PEDIDO COMERCIAL"}</p>
-    <h3>{isEnglish ? "Submit a commercial request." : "Submeta o seu pedido comercial."}</h3>
+    {headingLevel === 2
+      ? <h2 class="hm-contact-form-heading">{isEnglish ? "Submit a commercial request." : "Submeta o seu pedido comercial."}</h2>
+      : <h3 class="hm-contact-form-heading">{isEnglish ? "Submit a commercial request." : "Submeta o seu pedido comercial."}</h3>}
     <p>{isEnglish
       ? "Identify the service area, location and required date. For supply requests, include the product, quantity, unit and technical specification. Share only the information needed to assess your request. Do not send passwords, banking details or identity documents."
       : "Indique a área de serviço, a localização e o prazo pretendido. Nos pedidos de fornecimento, identifique o produto, a quantidade, a unidade e a especificação técnica. Partilhe apenas as informações necessárias para avaliarmos o pedido. Não envie palavras-passe, dados bancários ou documentos de identificação."}</p>
@@ -308,7 +311,7 @@ window.HMATIAS_WEBSITE_LEADS_RUNTIME = Object.freeze({
 .hm-contact-panel{min-width:0;padding:clamp(22px,3vw,34px);border:1px solid var(--hm-line);background:#fff}
 .hm-contact-panel-heading{margin-bottom:22px}
 .hm-contact-kicker{margin:0 0 11px;color:var(--hm-blue-accessible);font-size:9px;font-weight:750;letter-spacing:.15em}
-.hm-contact-panel-heading h3{margin:0 0 10px;color:var(--hm-ink);font-size:clamp(21px,2.3vw,28px);font-weight:600;letter-spacing:-.04em}
+.hm-contact-panel-heading .hm-contact-form-heading{margin:0 0 10px;color:var(--hm-ink);font-size:clamp(21px,2.3vw,28px);font-weight:600;letter-spacing:-.04em}
 .hm-contact-panel-heading>p:last-child{max-width:58ch;margin:0;color:var(--hm-muted);font-size:11px;line-height:1.75}
 .hm-contact-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 14px}
 .hm-contact-fields label{min-width:0;display:flex;flex-direction:column;gap:7px}
