@@ -45,3 +45,72 @@ test('refuses latest deployment without a version ID',()=>{
   const current={id:'deployment-current',created_on:'2026-12-09T15:00:00.000Z',versions:[{percentage:100}]};
   assert.throws(()=>selectActiveWorkerVersion({deployments:[current]}),/no version_id/);
 });
+
+const releaseSha='45769594bbe3c50ec296871df82ba0b2243cc9f7';
+const currentVersion='a7a9a7b3-2fc9-4e97-bf5a-e7a1b82f1c12';
+const replacementVersion='b1a7a7b3-2fc9-4e97-bf5a-e7a1b82f1c13';
+
+test('preflights and retains the active baseline when it is in the deployable window',async()=>{
+  const {resolveActiveWorkerBaseline}=await import('../scripts/select-worker-baseline.mjs');
+  const calls=[];
+  const selected=await resolveActiveWorkerBaseline({
+    payload:{deployments:[deployment('deployment-current','2026-12-09T15:00:00.000Z',currentVersion)]},
+    workerName:'source-ao-api-staging',accountId:'account-id',token:'secret-token',
+    fetchImpl:async(url)=>{
+      const value=String(url);
+      calls.push(value);
+      if(value.endsWith('/versions/'+currentVersion)){
+        return new Response(JSON.stringify({success:true,result:{
+          id:currentVersion,annotations:{'workers/message':'HMATIAS staging commit '+releaseSha}
+        }}),{status:200,headers:{'content-type':'application/json'}});
+      }
+      return new Response(JSON.stringify({success:true,result:[{id:currentVersion,number:100}]}),{
+        status:200,headers:{'content-type':'application/json'}
+      });
+    }
+  });
+  assert.equal(selected.versionId,currentVersion);
+  assert.equal(selected.releaseSha,releaseSha);
+  assert.equal(calls.length,2);
+});
+
+test('resolves an aged-out active baseline to a deployable version from the same commit',async()=>{
+  const {resolveActiveWorkerBaseline}=await import('../scripts/select-worker-baseline.mjs');
+  const selected=await resolveActiveWorkerBaseline({
+    payload:{deployments:[deployment('deployment-old','2026-12-09T15:00:00.000Z',currentVersion)]},
+    workerName:'source-ao-web-staging',accountId:'account-id',token:'secret-token',
+    fetchImpl:async(url)=>{
+      const value=String(url);
+      if(value.endsWith('/versions/'+currentVersion)){
+        return new Response(JSON.stringify({success:true,result:{
+          id:currentVersion,annotations:{'workers/message':'HMATIAS staging commit '+releaseSha}
+        }}),{status:200,headers:{'content-type':'application/json'}});
+      }
+      return new Response(JSON.stringify({success:true,result:[
+        {id:replacementVersion,number:151,annotations:{'workers/message':'HMATIAS staging commit '+releaseSha}},
+        {id:'1c6d11a0-5e4d-4325-9c91-48b3d8c8f514',number:150,annotations:{'workers/message':'other release'}}
+      ]}),{status:200,headers:{'content-type':'application/json'}});
+    }
+  });
+  assert.equal(selected.versionId,replacementVersion);
+  assert.equal(selected.releaseSha,releaseSha);
+});
+
+test('blocks staging baseline selection when expired version has no known-good deployable equivalent',async()=>{
+  const {resolveActiveWorkerBaseline}=await import('../scripts/select-worker-baseline.mjs');
+  await assert.rejects(()=>resolveActiveWorkerBaseline({
+    payload:{deployments:[deployment('deployment-old','2026-12-09T15:00:00.000Z',currentVersion)]},
+    workerName:'source-ao-web-staging',accountId:'account-id',token:'secret-token',
+    fetchImpl:async(url)=>{
+      const value=String(url);
+      if(value.endsWith('/versions/'+currentVersion)){
+        return new Response(JSON.stringify({success:true,result:{id:currentVersion,annotations:{}}}),{
+          status:200,headers:{'content-type':'application/json'}
+        });
+      }
+      return new Response(JSON.stringify({success:true,result:[{id:replacementVersion,number:151,annotations:{'workers/message':'unrelated release'}}]}),{
+        status:200,headers:{'content-type':'application/json'}
+      });
+    }
+  }),/no readable full commit SHA annotation/);
+});
