@@ -37,7 +37,9 @@ test("configured SOURCE AO search uses the public procurement mission endpoint",
 });
 
 test("HMATIAS PT/EN navigation uses localised supply labels without literal quotation marks", () => {
-  assert.ok(header.includes('isEnglish ? "Supply & Procurement" : "Aquisição e fornecimento"'));
+  assert.ok(header.includes('class="nav-link nav-supply"'));
+  assert.ok(header.includes('isEnglish ? "Supply" : "Fornecimento"'));
+  assert.equal(header.includes('class="nav-link nav-blog"'), false);
   assert.equal(header.includes('>"Supply & Procurement"</a>'), false);
 });
 
