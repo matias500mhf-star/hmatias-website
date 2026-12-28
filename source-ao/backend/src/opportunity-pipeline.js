@@ -517,11 +517,14 @@ async function fetchSncpAngolaPage(source,page=1){
           body:JSON.stringify(buildSncpAngolaRequestBody({page,pageSize:SNCP_PAGE_SIZE}))
         });
       }catch(error){
-        const transient=error?.name==='AbortError'||error instanceof TypeError;
-        if(transient&&attempt<retryDelays.length){
+        const timedOut=error?.name==='AbortError';
+        const networkFailure=error instanceof TypeError;
+        if((timedOut||networkFailure)&&attempt<retryDelays.length){
           await new Promise(resolve=>setTimeout(resolve,retryDelays[attempt]));
           continue;
         }
+        if(timedOut) throw new Error('sncp_timeout');
+        if(networkFailure) throw new Error('sncp_network_error');
         throw error;
       }
     }finally{clearTimeout(timer)}
