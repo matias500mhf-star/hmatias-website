@@ -41,7 +41,7 @@ jobs:
             --header "X-GitHub-Api-Version: 2022-11-28" \
             --header "Content-Type: application/json" \
             --data "$payload" \
-            "https://api.github.com/repos/$REPOSITORY/actions/workflows/source-ao-staging-deploy.yml/dispatches")
+            "https://api.github.com/repos/$REPOSITORY/actions/workflows/source-ao-staging-deploy.yml/dispatches")"
           if [ "$status" != "204" ]; then
             echo "SOURCE AO staging dispatch failed with HTTP $status." >&2
             head -c 2000 "$RUNNER_TEMP/staging-dispatch-response.json" >&2 || true
