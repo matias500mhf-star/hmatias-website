@@ -130,6 +130,10 @@ Sim, se a fonte tiver disponibilidade sustentável e o sistema for dimensionado 
 
 Modelo e curva da bomba, compatibilidade entre motor e controlador, potência fotovoltaica, acessórios, documentação, garantia, disponibilidade, prazo, transporte, instalação, comissionamento e plano de manutenção.
 
+## Gestão sustentável da água
+
+A bombagem solar deve ser acompanhada por gestão da procura, monitorização da fonte e capacidade de armazenamento adequada. A [FAO — Solar-Powered Irrigation Systems](https://www.fao.org/fileadmin/user_upload/gacsa/docs/GACSA_Practice_brief_SolarIrrigation_v5.pdf) alerta que a expansão da bombagem solar pode aumentar a pressão sobre aquíferos quando não existe controlo da captação. A redução do custo de energia não deve incentivar a extracção acima da disponibilidade sustentável.
+
 ## Próximo passo
 
 Para preparar uma consulta, envie a localização, tipo de fonte, profundidade e níveis conhecidos, volume diário pretendido, altura de elevação e finalidade de utilização. A HMATIAS pode então estruturar o levantamento de informação e o pedido de cotação através do [SOURCE AO Smart RFQ](/source-ao/smart-rfq/) ou da [página de aquisição e fornecimento](/supply/).
