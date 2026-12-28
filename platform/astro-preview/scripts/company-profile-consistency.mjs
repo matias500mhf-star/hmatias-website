@@ -17,7 +17,14 @@ assert.ok(siteData.includes(`alternateTelephoneUri: "tel:+${alternateDigits}"`),
 assert.ok(siteData.includes(`alternateWhatsappUri: "https://wa.me/${alternateDigits}"`), "WhatsApp URI must match the company profile.");
 assert.doesNotMatch(siteData, /972\s?429\s?090|244972429090/, "Outdated management contact must not remain in Astro company data.");
 
-for (const path of ["index.html", "en.html", "credibilidade.html", "credibility.html"]) {
+for (const path of [
+  "index.html", "en.html", "credibilidade.html", "credibility.html",
+  "business-services.html", "catalogo-obras.html", "construcao.html", "construction.html",
+  "estaleiro-integrado.html", "facilities-en.html", "facilities.html",
+  "fornecimento-de-epi-e-fardamento.html", "integrated-yard.html",
+  "limpeza-pos-obra.html", "remodelacao-de-escritorios.html",
+  "servicos-administrativos.html", "supply-en.html", "supply.html", "work-catalogue.html",
+]) {
   const html = readRoot(path);
   assert.ok(html.includes("+244 974 429 090"), `${path} must show the approved management contact.`);
   assert.doesNotMatch(html, /972\s?429\s?090|244972429090/, `${path} must not retain the outdated management contact.`);
