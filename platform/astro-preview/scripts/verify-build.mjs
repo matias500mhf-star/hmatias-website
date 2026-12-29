@@ -127,8 +127,8 @@ for (const href of ["/#inicio", "/empresa/", "/credibilidade/", "/#parceiros", "
 }
 assert.doesNotMatch(mainNavHtml, /instagram|wa\.me/i, "Social networks must remain outside the primary navigation");
 const servicesSubmenuPt = mainNavHtml.match(/<div id="nav-services-submenu"[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? "";
-assert.match(servicesSubmenuPt, /href="\/supply\/"[^>]*>Aquisição e fornecimento/, "Supply & Procurement must remain a business area inside the Services submenu");
-assert.doesNotMatch(mainNavHtml, /class="nav-link nav-supply"/, "Supply must not appear as a duplicate top-level navigation item");
+assert.doesNotMatch(servicesSubmenuPt, /href="\/supply\//, "Supply must remain a direct primary-navigation destination, not a Services submenu item");
+assert.match(mainNavHtml, /class="nav-link nav-supply"[^>]*href="\/supply\/"[^>]*>Fornecimento/, "Portuguese primary navigation must provide direct access to Supply");
 const projectsSubmenuPt = mainNavHtml.split('id="nav-projects-submenu"')[1]?.split("</div>")[0] ?? "";
 assert.ok(projectsSubmenuPt.includes('href="/catalogo-obras/"') && projectsSubmenuPt.includes('href="/estaleiro/"'), "Projects submenu must link only to the works catalogue and the development yard");
 assert.match(html, /mailto:geral@comercialhmatiasps\.com/, "Footer commercial mail link is missing");
@@ -244,7 +244,8 @@ for (const href of ["/en/#inicio", "/en/about/", "/en/credibility/", "/en/#partn
 }
 assert.doesNotMatch(englishNavHtml, /instagram|wa\.me/i, "Social networks must remain outside the English primary navigation");
 const servicesSubmenuEn = englishNavHtml.match(/<div id="nav-services-submenu"[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? "";
-assert.match(servicesSubmenuEn, /href="\/en\/supply\/"[^>]*>Supply &(?:amp;)? Procurement/, "Supply & Procurement must remain a business area inside the English Services submenu");
+assert.doesNotMatch(servicesSubmenuEn, /href="\/en\/supply\//, "Supply must remain a direct English primary-navigation destination, not a Services submenu item");
+assert.match(englishNavHtml, /class="nav-link nav-supply"[^>]*href="\/en\/supply\/"[^>]*>Supply/, "English primary navigation must provide direct access to Supply");
 const englishFooterHtml = englishHomeHtml.match(/<footer class="site-footer"[\s\S]*?<\/footer>/)?.[0];
 assert.ok(englishFooterHtml, "English homepage footer is missing");
 const englishFooterOrder = ["footer-identity", "footer-explore", "footer-operations", "footer-contacts"]
@@ -1412,7 +1413,7 @@ for (const pagePath of generatedPages) {
     assert.ok(pageNav.includes('href="' + href + '"'), "Primary navigation destination " + href + " is missing: " + relativePagePath);
   }
   assert.doesNotMatch(pageNav, /instagram|wa\.me/i, "Social channels must stay out of the primary navigation: " + relativePagePath);
-  assert.doesNotMatch(pageNav, /class="nav-link nav-supply"/, "Supply must not be repeated as a separate top-level link: " + relativePagePath);
+  assert.match(pageNav, /class="nav-link nav-supply"/, "Supply must remain directly accessible in the primary navigation: " + relativePagePath);
 
   const pageFooter = pageFooterMatches[0][0];
   const columnNames = ["identity", "explore", "operations", "contacts"];
