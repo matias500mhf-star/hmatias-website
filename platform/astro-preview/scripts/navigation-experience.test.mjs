@@ -23,10 +23,10 @@ test("navigation is a bilingual, full-screen contextual mega menu", () => {
   assert.match(header, /pointerenter/);
   assert.match(header, /ArrowDown/);
   assert.match(header, /ArrowUp/);
-  assert.match(header, /About HMATIAS/);
+  assert.match(header, /"Company"/);
   assert.match(header, /Construction & remodelling/);
-  assert.match(header, /Materials & equipment/);
-  assert.match(header, /Projects & works/);
+  assert.match(header, /Supply catalogue/);
+  assert.match(header, /Works catalogue/);
   assert.match(header, /SOURCE AO/);
 });
 
