@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const source = resolve(root, "src/data/hmatias-architectural-hero.webp.b64");
 const destination = resolve(root, "public/images/hmatias-architectural-hero.webp");
-const encoded = (await readFile(source, "utf8")).replace(/\\s+/g, "");
+const encoded = (await readFile(source, "utf8")).replace(/\s+/g, "");
 const image = Buffer.from(encoded, "base64");
 
 if (
