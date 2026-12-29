@@ -4,14 +4,25 @@ import { readFile } from "node:fs/promises";
 
 const header = await readFile(new URL("../src/components/SiteHeader.astro", import.meta.url), "utf8");
 const styles = await readFile(new URL("../src/styles/global.css", import.meta.url), "utf8");
+const homePt = await readFile(new URL("../src/pages/index.astro", import.meta.url), "utf8");
+const homeEn = await readFile(new URL("../src/pages/en/index.astro", import.meta.url), "utf8");
+const heroPayload = await readFile(new URL("../src/data/hmatias-architectural-hero.webp.b64", import.meta.url), "utf8");
+const heroBuilder = await readFile(new URL("./prepare-hero-image.mjs", import.meta.url), "utf8");
 
-test("navigation is a bilingual, full-screen information architecture", () => {
+test("navigation is a bilingual, full-screen contextual mega menu", () => {
   assert.match(header, /id="hm-navigation-overlay"/);
   assert.match(header, /aria-hidden="true" inert/);
-  assert.match(header, /class="hm-navigation-groups"/);
-  for (const label of ["EMPRESA", "SOLUÇÕES", "FORNECIMENTO", "PROJECTOS", "DIGITAL PROCUREMENT"]) {
-    assert.ok(header.includes(label), `navigation should include the ${label} category`);
+  assert.match(header, /role="tablist"/);
+  for (const key of ["company", "solutions", "supply", "projects", "source"]) {
+    assert.match(header, new RegExp(`data-menu-tab="${key}"`));
+    assert.match(header, new RegExp(`data-menu-panel="${key}"`));
   }
+  assert.match(header, /role="tabpanel"/);
+  assert.match(header, /aria-selected="true"/);
+  assert.match(header, /activateMenuTab/);
+  assert.match(header, /pointerenter/);
+  assert.match(header, /ArrowDown/);
+  assert.match(header, /ArrowUp/);
   assert.match(header, /About HMATIAS/);
   assert.match(header, /Construction & remodelling/);
   assert.match(header, /Materials & equipment/);
@@ -19,7 +30,7 @@ test("navigation is a bilingual, full-screen information architecture", () => {
   assert.match(header, /SOURCE AO/);
 });
 
-test("navigation preserves the key institutional destinations in Portuguese and English", () => {
+test("contextual navigation preserves the key institutional destinations in Portuguese and English", () => {
   for (const href of [
     '"/empresa/"', '"/en/about/"',
     '"/construcao/"', '"/en/construction/"',
@@ -44,11 +55,24 @@ test("menu state is accessible and supports Escape, focus trapping and scroll lo
   assert.match(header, /closeButton\?\.focus\(\)/);
 });
 
-test("navigation adapts to tablets and mobile without relying on hover", () => {
+test("intelligent navigation adapts to desktop, tablet and mobile", () => {
   assert.match(styles, /\.hm-navigation-overlay\[data-open="true"\]/);
+  assert.match(styles, /\.hm-navigation-explorer/);
+  assert.match(styles, /\.hm-navigation-tab\[aria-selected="true"\]/);
   assert.match(styles, /@media \(max-width: 1120px\)/);
   assert.match(styles, /@media \(max-width: 760px\)/);
   assert.match(styles, /@media \(max-width: 470px\)/);
-  assert.match(styles, /\.hm-navigation-groups \{ grid-template-columns: minmax\(0, 1fr\);/);
   assert.match(styles, /prefers-reduced-motion: reduce/);
+});
+
+test("both homepages use the conceptual architectural background, not the old metal-structure hero", () => {
+  for (const home of [homePt, homeEn]) {
+    assert.match(home, /class="hero hero-architectural"/);
+    assert.doesNotMatch(home, /hero-image-wrap/);
+    assert.match(home, /IMAGEM ILUSTRATIVA|ILLUSTRATIVE BACKGROUND/);
+  }
+  assert.match(styles, /url\("\/images\/hmatias-architectural-hero\.webp"\)/);
+  assert.match(heroBuilder, /RIFF/);
+  assert.match(heroBuilder, /WEBP/);
+  assert.ok(heroPayload.trim().length > 15_000, "hero payload should be complete and not a truncated upload");
 });
