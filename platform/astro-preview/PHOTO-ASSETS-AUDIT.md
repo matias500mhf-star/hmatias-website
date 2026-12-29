@@ -1,6 +1,6 @@
 # PR #327 — Auditoria fotográfica e selecção do portfólio HMATIAS
 
-Última revisão: 15 de Dezembro de 2026  
+Última revisão: 30 de Dezembro de 2026  
 Branch: `qa-base/hmatias-astro-20261111`
 
 ## 1. Selecção para a homepage
@@ -106,3 +106,20 @@ O ficheiro `images/catalogue/avicultura-nave-03-vista-implantacao.webp` apresent
 ## 9. Fotografia de acabamento interior — ficheiro em quarentena
 
 O ficheiro `images/catalogue/facilities-interior-stair-finishing.webp` tem 6.907 bytes e não pode ser descodificado pelo visualizador de imagens nem pelo processador Sharp; o Astro avisava que a fotografia seria servida sem optimização. Não foi encontrado um original alternativo com proveniência confirmada no branch actual. A imagem foi retirada das páginas Facilities PT/EN. O cartão de circulação e acabamento interior permanece em texto, com indicação de validação fotográfica pendente. Não foi substituído por outra fotografia de interior que documente um trabalho diferente.
+
+
+## 10. Fotografias reais melhoradas pelo utilizador no Gemini — 30 de Dezembro de 2026
+
+O utilizador confirmou expressamente que as três fotografias seguintes são registos reais de trabalhos da HMATIAS e que as carregou no Gemini **apenas para melhorar a qualidade visual**. O Gemini não foi utilizado para gerar os cenários, acrescentar elementos ou substituir as fotografias por imagens sintéticas. Os nomes de upload são preservados como proveniência dos ficheiros recebidos.
+
+| Ficheiro recebido | Conteúdo visível | Utilização aprovada |
+|---|---|---|
+| `Gemini_Generated_Image_kqnlunkqnlunkqnl.jpeg` | Área interior delimitada por paredes de alvenaria, com pilares e piso em terra | Catálogo — preparação de área interior; não descrever como pavimento concluído. |
+| `Gemini_Generated_Image_kc65o9kc65o9kc65 (1).jpeg` | Treliças e perfis metálicos de cobertura apoiados em elementos verticais | Catálogo — estrutura de cobertura em execução. |
+| `Gemini_Generated_Image_myl6wlmyl6wlmyl6 (2).jpeg` | Parede em blocos de betão, com armaduras verticais e materiais de construção | Catálogo — execução de parede em alvenaria. |
+
+Os três registos estão aprovados para utilização no catálogo PT/EN, mas devem permanecer autónomos até ser confirmada a associação entre eles. A publicação não atribui cliente, município, data, área, dimensões ou estado de conclusão. As descrições devem limitar-se aos elementos visíveis.
+
+A imagem recebida `e18d9237-d7e0-4d2a-8cc3-a458b36a54eb.png` mostra um quarto acabado em visualização conceptual. Fica excluída do Catálogo de Obras executadas; só poderá ser usada noutro contexto mediante identificação explícita como visualização ilustrativa.
+
+**Estado técnico:** proveniência e selecção editorial confirmadas. A publicação das três fotografias nas páginas PT/EN depende da inclusão dos ficheiros WebP binários no repositório e da validação do build.
