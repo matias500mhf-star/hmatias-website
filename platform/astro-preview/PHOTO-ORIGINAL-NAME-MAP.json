@@ -1,6 +1,6 @@
 {
   "schema_version": "1.0",
-  "updated": "2026-12-15",
+  "updated": "2026-12-30",
   "policy": "Preserve exact upload filenames. Gemini_Generated_Image_* denotes the processed upload name, not an indication that the photograph is synthetic. Only mark an original-name match when visually verified.",
   "assets": [
     {
@@ -133,6 +133,61 @@
       "original_filename": null,
       "match_status": "original-name-not-recovered",
       "note": "Fotografia real de circulação interior em fase de execução; nome original anterior ao Gemini não identificado."
+    },
+    {
+      "upload_filename": "Gemini_Generated_Image_kqnlunkqnlunkqnl.jpeg",
+      "display_name": "area-interior-preparacao",
+      "category": "infraestrutura-preparacao-interior",
+      "recommended_use": [
+        "catalogue"
+      ],
+      "original_filename": null,
+      "match_status": "user-confirmed-real-photo-gemini-enhanced",
+      "note": "Fotografia real de trabalho HMATIAS confirmada pelo utilizador. Gemini foi usado apenas para melhorar a qualidade visual. Manter o nome exacto do upload; não inferir data, localização ou associação a outra empreitada.",
+      "repo_path": "images/catalogue/area-interior-preparacao.webp",
+      "integration_status": "approved-for-bilingual-works-catalogue-awaiting-binary-asset",
+      "processing": "Gemini quality enhancement confirmed by user; publish only after the actual WebP asset is committed and validated."
+    },
+    {
+      "upload_filename": "Gemini_Generated_Image_kc65o9kc65o9kc65 (1).jpeg",
+      "display_name": "estrutura-metalica-cobertura-execucao",
+      "category": "estruturas-metalicas",
+      "recommended_use": [
+        "catalogue"
+      ],
+      "original_filename": null,
+      "match_status": "user-confirmed-real-photo-gemini-enhanced",
+      "note": "Fotografia real de trabalho HMATIAS confirmada pelo utilizador. Gemini foi usado apenas para melhorar a qualidade visual. Manter o nome exacto do upload; não inferir data, localização ou associação a outra empreitada.",
+      "repo_path": "images/catalogue/estrutura-metalica-cobertura-execucao.webp",
+      "integration_status": "approved-for-bilingual-works-catalogue-awaiting-binary-asset",
+      "processing": "Gemini quality enhancement confirmed by user; publish only after the actual WebP asset is committed and validated."
+    },
+    {
+      "upload_filename": "Gemini_Generated_Image_myl6wlmyl6wlmyl6 (2).jpeg",
+      "display_name": "alvenaria-elementos-estruturais-novo-registo",
+      "category": "alvenaria",
+      "recommended_use": [
+        "catalogue"
+      ],
+      "original_filename": null,
+      "match_status": "user-confirmed-real-photo-gemini-enhanced",
+      "note": "Fotografia real de trabalho HMATIAS confirmada pelo utilizador. Gemini foi usado apenas para melhorar a qualidade visual. Manter o nome exacto do upload; não inferir data, localização ou associação a outra empreitada.",
+      "repo_path": "images/catalogue/alvenaria-elementos-estruturais-novo-registo.webp",
+      "integration_status": "approved-for-bilingual-works-catalogue-awaiting-binary-asset",
+      "processing": "Gemini quality enhancement confirmed by user; publish only after the actual WebP asset is committed and validated."
+    },
+    {
+      "upload_filename": "e18d9237-d7e0-4d2a-8cc3-a458b36a54eb.png",
+      "display_name": "quarto-visualizacao-conceptual",
+      "category": "visualizacoes-conceituais",
+      "recommended_use": [
+        "illustrative-only"
+      ],
+      "original_filename": null,
+      "match_status": "visualisation-not-executed-work",
+      "note": "Visualização conceptual de um quarto acabado; não é registo fotográfico de obra executada. Excluir do Catálogo de Obras.",
+      "integration_status": "excluded-from-works-catalogue",
+      "processing": "Not processed or published as an executed work."
     }
   ],
   "do_not_infer": [
