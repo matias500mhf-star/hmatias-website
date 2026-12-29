@@ -1,5 +1,4 @@
 ---
-import { Picture } from "astro:assets";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import ServiceSection from "../components/ServiceSection.astro";
@@ -7,7 +6,6 @@ import ProjectGallery from "../components/ProjectGallery.astro";
 import PartnerSection from "../components/PartnerSection.astro";
 import ContactSection from "../components/ContactSection.astro";
 import SiteFooter from "../components/SiteFooter.astro";
-import heroPhoto from "../../../../projeto-2.jpg";
 ---
 
 <BaseLayout
@@ -16,7 +14,7 @@ import heroPhoto from "../../../../projeto-2.jpg";
 >
   <SiteHeader />
   <main>
-    <section class="hero" id="inicio" aria-labelledby="pages-index-section-1-heading">
+    <section class="hero hero-architectural" id="inicio" aria-labelledby="pages-index-section-1-heading">
       <div class="hero-copy">
         <p class="hero-welcome">BEM-VINDO À HMATIAS</p>
         <p class="eyebrow"><span class="eyebrow-line"></span> HMATIAS · CONSTRUÇÃO CIVIL · MANUTENÇÃO · AQUISIÇÃO E FORNECIMENTO</p>
@@ -29,21 +27,10 @@ import heroPhoto from "../../../../projeto-2.jpg";
         <div class="hero-meta">
           <span>SEDE EM VIANA · LUANDA · ANGOLA</span>
           <span>EMPRESAS · INSTITUIÇÕES · PARTICULARES</span>
+          <span>ARQUITECTURA CONCEPTUAL · FUNDO ILUSTRATIVO</span>
         </div>
       </div>
-      <div class="hero-image-wrap">
-        <Picture
-          src={heroPhoto}
-          alt="Vista panorâmica de uma estrutura metálica em montagem sobre apoios de alvenaria"
-          widths={[480, 720, 960, 1120]}
-          sizes="(max-width: 900px) 100vw, 50vw"
-          formats={["avif", "webp"]} fallbackFormat="jpg"
-          quality={92}
-          loading="eager"
-          fetchpriority="high" decoding="async" />
-        <div class="image-index"><span>01</span><span>ESTRUTURA METÁLICA · MONTAGEM</span></div>
-      </div>
-      <div class="hero-side-note">CONSTRUÇÃO CIVIL · ESTRUTURAS METÁLICAS</div>
+      <div class="hero-side-note hero-concept-note">ARQUITECTURA CONCEPTUAL · IMAGEM ILUSTRATIVA</div>
     </section>
 
     <ServiceSection />
