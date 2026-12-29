@@ -235,6 +235,30 @@ const contactLabel = isEnglish ? "Request a proposal" : "Pedir proposta";
   const menuTabs = Array.from(overlay?.querySelectorAll<HTMLButtonElement>("[data-menu-tab]") ?? []);
   const menuPanels = Array.from(overlay?.querySelectorAll<HTMLElement>("[data-menu-panel]") ?? []);
   const desktopMenu = window.matchMedia("(min-width: 761px) and (hover: hover) and (pointer: fine)");
+  const spatialExplorer = overlay?.querySelector<HTMLElement>("[data-spatial-explorer]");
+  const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const pointerCapable = window.matchMedia("(hover: hover) and (pointer: fine)");
+  const resetSpatialTilt = () => {
+    spatialExplorer?.style.setProperty("--hm-tilt-x", "0deg");
+    spatialExplorer?.style.setProperty("--hm-tilt-y", "0deg");
+    spatialExplorer?.classList.remove("is-tilting");
+  };
+  if (spatialExplorer && pointerCapable.matches && !motionPreference.matches) {
+    spatialExplorer.addEventListener("pointermove", (event) => {
+      if (!desktopMenu.matches) return;
+      const bounds = spatialExplorer.getBoundingClientRect();
+      const x = (event.clientX - bounds.left) / bounds.width - 0.5;
+      const y = (event.clientY - bounds.top) / bounds.height - 0.5;
+      spatialExplorer.style.setProperty("--hm-tilt-x", String(y * -1.8) + "deg");
+      spatialExplorer.style.setProperty("--hm-tilt-y", String(x * 1.8) + "deg");
+      spatialExplorer.classList.add("is-tilting");
+    });
+    spatialExplorer.addEventListener("pointerleave", resetSpatialTilt);
+  }
+  motionPreference.addEventListener("change", (event) => {
+    if (event.matches) resetSpatialTilt();
+  });
+
   const menuTabList = overlay?.querySelector<HTMLElement>('[role="tablist"]');
   const updateMenuTabOrientation = () => {
     menuTabList?.setAttribute("aria-orientation", desktopMenu.matches ? "vertical" : "horizontal");
@@ -255,6 +279,15 @@ const contactLabel = isEnglish ? "Request a proposal" : "Pedir proposta";
       const active = panel.dataset.menuPanel === key;
       panel.hidden = !active;
       panel.setAttribute("aria-hidden", String(!active));
+      if (active && !motionPreference.matches) {
+        panel.animate(
+          [
+            { opacity: 0, transform: "translate3d(0, 12px, -18px) rotateX(-2deg)" },
+            { opacity: 1, transform: "translate3d(0, 0, 12px) rotateX(0deg)" }
+          ],
+          { duration: 360, easing: "cubic-bezier(.2,.75,.25,1)" }
+        );
+      }
     });
     if (moveFocus) tab.focus();
   };
