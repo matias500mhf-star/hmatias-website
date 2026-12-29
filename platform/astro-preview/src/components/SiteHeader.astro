@@ -210,6 +210,7 @@ const contactLabel = isEnglish ? "Request a proposal" : "Pedir proposta";
         <span>© HMATIAS · {new Date().getFullYear()}</span>
       </div>
       <div class="hm-navigation-footer-actions">
+        <a class="hm-overlay-profile" href={isEnglish ? "/en/about/" : "/empresa/"} data-astro-prefetch="hover">{isEnglish ? "Company profile" : "Perfil institucional"} <span aria-hidden="true">↗</span></a>
         <a class="hm-overlay-language" href={languageHref} lang={isEnglish ? "pt-AO" : "en"}>{isEnglish ? "PORTUGUÊS" : "ENGLISH"}</a>
         <a class="hm-overlay-cta" href={contactHref} target={contactTarget} rel={contactRel}>{isEnglish ? "Start a conversation" : "Iniciar contacto"} <span aria-hidden="true">↗</span></a>
       </div>
