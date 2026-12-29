@@ -70,72 +70,138 @@ const contactLabel = isEnglish ? "Request a proposal" : "Pedir proposta";
       </div>
     </div>
 
-    <div class="hm-navigation-main">
+    <div class="hm-navigation-main hm-navigation-main--intelligent">
       <section class="hm-navigation-intro" aria-labelledby="hm-navigation-title">
         <p class="hm-navigation-kicker">{isEnglish ? "HMATIAS · ANGOLA" : "HMATIAS · ANGOLA"}</p>
-        <h2 id="hm-navigation-title">{isEnglish ? "Solutions that move business forward." : "Soluções que fazem os negócios avançar."}</h2>
+        <h2 id="hm-navigation-title">{isEnglish ? "Find the right solution." : "Encontre a solução certa."}</h2>
         <p class="hm-navigation-description">
           {isEnglish
-            ? "Construction, maintenance and supply — connected through one accountable business partner."
-            : "Construção, manutenção e fornecimento — ligados por um parceiro empresarial responsável."}
+            ? "Choose a business area to explore relevant services, projects and next steps."
+            : "Escolha uma área para descobrir serviços, projectos e os próximos passos."}
         </p>
         <div class="hm-navigation-location">
           <span class="hm-status-dot" aria-hidden="true"></span>
           <span>{isEnglish ? "BASED IN LUANDA · SERVING ANGOLA" : "COM SEDE EM LUANDA · A SERVIR ANGOLA"}</span>
         </div>
+        <a class="hm-navigation-contact" href={contactHref} target={contactTarget} rel={contactRel}>
+          <span>{isEnglish ? "Need help choosing?" : "Precisa de orientação?"}</span>
+          <strong>{isEnglish ? "Talk to our team" : "Fale com a nossa equipa"} <i aria-hidden="true">↗</i></strong>
+        </a>
       </section>
 
-      <nav class="hm-navigation-groups" aria-label={isEnglish ? "Explore HMATIAS" : "Explorar HMATIAS"}>
-        <section class="hm-navigation-group">
-          <p class="hm-navigation-index">01 / {isEnglish ? "COMPANY" : "EMPRESA"}</p>
-          <a class="hm-navigation-heading" href={isEnglish ? "/en/about/" : "/empresa/"} data-astro-prefetch="hover">{isEnglish ? "About HMATIAS" : "A HMATIAS"}<span>↗</span></a>
-          <div class="hm-navigation-links">
-            <a href={isEnglish ? "/en/about/" : "/empresa/"} data-astro-prefetch="hover">{isEnglish ? "Company profile" : "Perfil da empresa"}</a>
-            <a href={isEnglish ? "/en/credibility/" : "/credibilidade/"} data-astro-prefetch="hover">{isEnglish ? "Credibility" : "Credibilidade"}</a>
-            <a href={isEnglish ? "/en/company-brochure/" : "/brochura-institucional/"} data-astro-prefetch="hover">{isEnglish ? "Company brochure" : "Brochura institucional"}</a>
-            <a href={isEnglish ? "/en/#partners" : "/#parceiros"} data-astro-prefetch="hover">{isEnglish ? "Referenced companies" : "Empresas referenciadas"}</a>
-          </div>
-        </section>
+      <div class="hm-navigation-explorer">
+        <nav class="hm-navigation-tabs" role="tablist" aria-orientation="vertical" aria-label={isEnglish ? "Choose a business area" : "Escolher área de negócio"}>
+          <button class="hm-navigation-tab" id="hm-tab-company" type="button" role="tab" aria-selected="true" aria-controls="hm-panel-company" tabindex="0" data-menu-tab="company">
+            <span class="hm-navigation-tab-number">01</span>
+            <span class="hm-navigation-tab-copy"><strong>{isEnglish ? "Company" : "Empresa"}</strong><small>{isEnglish ? "Profile and credibility" : "Perfil e credibilidade"}</small></span>
+            <span class="hm-navigation-tab-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="hm-navigation-tab" id="hm-tab-solutions" type="button" role="tab" aria-selected="false" aria-controls="hm-panel-solutions" tabindex="-1" data-menu-tab="solutions">
+            <span class="hm-navigation-tab-number">02</span>
+            <span class="hm-navigation-tab-copy"><strong>{isEnglish ? "Solutions" : "Soluções"}</strong><small>{isEnglish ? "Construction and facilities" : "Construção e facilities"}</small></span>
+            <span class="hm-navigation-tab-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="hm-navigation-tab" id="hm-tab-supply" type="button" role="tab" aria-selected="false" aria-controls="hm-panel-supply" tabindex="-1" data-menu-tab="supply">
+            <span class="hm-navigation-tab-number">03</span>
+            <span class="hm-navigation-tab-copy"><strong>{isEnglish ? "Supply" : "Fornecimento"}</strong><small>{isEnglish ? "Materials and equipment" : "Materiais e equipamentos"}</small></span>
+            <span class="hm-navigation-tab-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="hm-navigation-tab" id="hm-tab-projects" type="button" role="tab" aria-selected="false" aria-controls="hm-panel-projects" tabindex="-1" data-menu-tab="projects">
+            <span class="hm-navigation-tab-number">04</span>
+            <span class="hm-navigation-tab-copy"><strong>{isEnglish ? "Projects" : "Projectos"}</strong><small>{isEnglish ? "Works and portfolio" : "Obras e portfólio"}</small></span>
+            <span class="hm-navigation-tab-arrow" aria-hidden="true">↗</span>
+          </button>
+          <button class="hm-navigation-tab hm-navigation-tab--source" id="hm-tab-source" type="button" role="tab" aria-selected="false" aria-controls="hm-panel-source" tabindex="-1" data-menu-tab="source">
+            <span class="hm-navigation-tab-number">05</span>
+            <span class="hm-navigation-tab-copy"><strong>SOURCE AO</strong><small>{isEnglish ? "Digital procurement" : "Procurement digital"}</small></span>
+            <span class="hm-navigation-tab-arrow" aria-hidden="true">↗</span>
+          </button>
+        </nav>
 
-        <section class="hm-navigation-group">
-          <p class="hm-navigation-index">02 / {isEnglish ? "SOLUTIONS" : "SOLUÇÕES"}</p>
-          <a class="hm-navigation-heading" href={isEnglish ? "/en/construction/" : "/construcao/"} data-astro-prefetch="hover">{isEnglish ? "Services" : "Serviços"}<span>↗</span></a>
-          <div class="hm-navigation-links">
-            <a href={isEnglish ? "/en/construction/" : "/construcao/"} data-astro-prefetch="hover">{isEnglish ? "Construction & remodelling" : "Construção e remodelação"}</a>
-            <a href={isEnglish ? "/en/facilities/" : "/facilities/"} data-astro-prefetch="hover">{isEnglish ? "Facilities maintenance" : "Manutenção de instalações"}</a>
-            <a href={isEnglish ? "/en/business-services/" : "/business-services/"} data-astro-prefetch="hover">{isEnglish ? "Business Services" : "Serviços empresariais"}</a>
-          </div>
-        </section>
+        <div class="hm-navigation-content">
+          <section class="hm-menu-panel" id="hm-panel-company" role="tabpanel" aria-labelledby="hm-tab-company" data-menu-panel="company" tabindex="0">
+            <div class="hm-menu-panel-header">
+              <div>
+                <p class="hm-menu-panel-kicker">{isEnglish ? "01 / COMPANY" : "01 / EMPRESA"}</p>
+                <h3>{isEnglish ? "A business partner built on accountability." : "Um parceiro empresarial assente na responsabilidade."}</h3>
+                <p>{isEnglish ? "Get to know our capabilities, institutional information and the standards behind our work." : "Conheça as nossas capacidades, informação institucional e os critérios que orientam o nosso trabalho."}</p>
+              </div>
+              <a class="hm-menu-feature-link" href={isEnglish ? "/en/about/" : "/empresa/"} data-astro-prefetch="hover">{isEnglish ? "Explore the company" : "Conhecer a empresa"} <span>↗</span></a>
+            </div>
+            <div class="hm-menu-links">
+              <a class="hm-menu-link" href={isEnglish ? "/en/about/" : "/empresa/"} data-astro-prefetch="hover"><span>{isEnglish ? "OVERVIEW" : "VISÃO GERAL"}</span><strong>{isEnglish ? "Company profile" : "Perfil da empresa"}</strong><small>{isEnglish ? "Who we are and what we do" : "Quem somos e o que fazemos"}</small><i>↗</i></a>
+              <a class="hm-menu-link" href={isEnglish ? "/en/credibility/" : "/credibilidade/"} data-astro-prefetch="hover"><span>{isEnglish ? "TRUST" : "CONFIANÇA"}</span><strong>{isEnglish ? "Credibility" : "Credibilidade"}</strong><small>{isEnglish ? "Our operating standards" : "Os nossos padrões de actuação"}</small><i>↗</i></a>
+              <a class="hm-menu-link" href={isEnglish ? "/en/company-brochure/" : "/brochura-institucional/"} data-astro-prefetch="hover"><span>{isEnglish ? "DOCUMENTS" : "DOCUMENTOS"}</span><strong>{isEnglish ? "Company brochure" : "Brochura institucional"}</strong><small>{isEnglish ? "Download the company overview" : "Consulte a apresentação institucional"}</small><i>↗</i></a>
+              <a class="hm-menu-link" href={isEnglish ? "/en/#partners" : "/#parceiros"} data-astro-prefetch="hover"><span>{isEnglish ? "NETWORK" : "REDE"}</span><strong>{isEnglish ? "Referenced companies" : "Empresas referenciadas"}</strong><small>{isEnglish ? "Brands and business relationships" : "Marcas e relações empresariais"}</small><i>↗</i></a>
+            </div>
+          </section>
 
-        <section class="hm-navigation-group">
-          <p class="hm-navigation-index">03 / {isEnglish ? "SUPPLY & PROCUREMENT" : "FORNECIMENTO"}</p>
-          <a class="hm-navigation-heading" href={isEnglish ? "/en/supply/" : "/supply/"} data-astro-prefetch="hover">{isEnglish ? "Materials & equipment" : "Materiais e equipamentos"}<span>↗</span></a>
-          <div class="hm-navigation-links">
-            <a href={isEnglish ? "/en/supply/" : "/supply/"} data-astro-prefetch="hover">{isEnglish ? "Supply catalogue" : "Catálogo de fornecimento"}</a>
-            <a href={isEnglish ? "/en/supply/architectural-solutions/" : "/supply/solucoes-arquitetonicas/"} data-astro-prefetch="hover">{isEnglish ? "Architectural solutions" : "Soluções arquitectónicas"}</a>
-          </div>
-        </section>
+          <section class="hm-menu-panel" id="hm-panel-solutions" role="tabpanel" aria-labelledby="hm-tab-solutions" data-menu-panel="solutions" tabindex="0" hidden>
+            <div class="hm-menu-panel-header">
+              <div>
+                <p class="hm-menu-panel-kicker">{isEnglish ? "02 / SOLUTIONS" : "02 / SOLUÇÕES"}</p>
+                <h3>{isEnglish ? "From the built environment to daily operations." : "Da construção à operação diária das instalações."}</h3>
+                <p>{isEnglish ? "Explore technical services for buildings, industrial facilities and business environments." : "Explore serviços técnicos para edifícios, instalações industriais e ambientes empresariais."}</p>
+              </div>
+              <a class="hm-menu-feature-link" href={isEnglish ? "/en/construction/" : "/construcao/"} data-astro-prefetch="hover">{isEnglish ? "Explore our services" : "Explorar serviços"} <span>↗</span></a>
+            </div>
+            <div class="hm-menu-links">
+              <a class="hm-menu-link" href={isEnglish ? "/en/construction/" : "/construcao/"} data-astro-prefetch="hover"><span>{isEnglish ? "CIVIL WORKS" : "OBRAS CIVIS"}</span><strong>{isEnglish ? "Construction & remodelling" : "Construção e remodelação"}</strong><small>{isEnglish ? "Building, refurbishment and roofing" : "Edificação, reabilitação e coberturas"}</small><i>↗</i></a>
+              <a class="hm-menu-link" href={isEnglish ? "/en/facilities/" : "/facilities/"} data-astro-prefetch="hover"><span>FACILITIES</span><strong>{isEnglish ? "Facilities maintenance" : "Manutenção de instalações"}</strong><small>{isEnglish ? "Planned and responsive maintenance" : "Manutenção preventiva e correctiva"}</small><i>↗</i></a>
+              <a class="hm-menu-link" href={isEnglish ? "/en/business-services/" : "/business-services/"} data-astro-prefetch="hover"><span>{isEnglish ? "BUSINESS" : "EMPRESARIAL"}</span><strong>Business Services</strong><small>{isEnglish ? "Operational and business support" : "Apoio operacional e empresarial"}</small><i>↗</i></a>
+            </div>
+          </section>
 
-        <section class="hm-navigation-group">
-          <p class="hm-navigation-index">04 / {isEnglish ? "PORTFOLIO" : "PROJECTOS"}</p>
-          <a class="hm-navigation-heading" href={isEnglish ? "/en/works-catalogue/" : "/catalogo-obras/"} data-astro-prefetch="hover">{isEnglish ? "Projects & works" : "Projectos e obras"}<span>↗</span></a>
-          <div class="hm-navigation-links">
-            <a href={isEnglish ? "/en/works-catalogue/" : "/catalogo-obras/"} data-astro-prefetch="hover">{isEnglish ? "Works catalogue" : "Catálogo de obras"}</a>
-            <a href={isEnglish ? "/en/integrated-yard/" : "/estaleiro/"} data-astro-prefetch="hover">{isEnglish ? "Projects in development" : "Projectos em desenvolvimento"}</a>
-            <a href={isEnglish ? "/en/blog/" : "/blog/"} data-astro-prefetch="hover">{isEnglish ? "Insights & updates" : "Artigos e actualizações"}</a>
-          </div>
-        </section>
+          <section class="hm-menu-panel" id="hm-panel-supply" role="tabpanel" aria-labelledby="hm-tab-supply" data-menu-panel="supply" tabindex="0" hidden>
+            <div class="hm-menu-panel-header">
+              <div>
+                <p class="hm-menu-panel-kicker">{isEnglish ? "03 / SUPPLY & PROCUREMENT" : "03 / FORNECIMENTO"}</p>
+                <h3>{isEnglish ? "Technical supply, sourced with purpose." : "Fornecimento técnico, com pesquisa orientada."}</h3>
+                <p>{isEnglish ? "Browse selected references or submit a specification for sourcing and quotation." : "Consulte referências seleccionadas ou envie uma especificação para pesquisa e cotação."}</p>
+              </div>
+              <a class="hm-menu-feature-link" href={isEnglish ? "/en/supply/" : "/supply/"} data-astro-prefetch="hover">{isEnglish ? "Open supply centre" : "Abrir centro de fornecimento"} <span>↗</span></a>
+            </div>
+            <div class="hm-menu-links">
+              <a class="hm-menu-link" href={isEnglish ? "/en/supply/" : "/supply/"} data-astro-prefetch="hover"><span>{isEnglish ? "CATALOGUE" : "CATÁLOGO"}</span><strong>{isEnglish ? "Supply catalogue" : "Catálogo de fornecimento"}</strong><small>{isEnglish ? "Tools, equipment and product families" : "Ferramentas, equipamentos e famílias de produtos"}</small><i>↗</i></a>
+              <a class="hm-menu-link" href={isEnglish ? "/en/supply/architectural-solutions/" : "/supply/solucoes-arquitetonicas/"} data-astro-prefetch="hover"><span>{isEnglish ? "SPECIALIST" : "ESPECIALIZADO"}</span><strong>{isEnglish ? "Architectural solutions" : "Soluções arquitectónicas"}</strong><small>{isEnglish ? "Materials and systems for the built environment" : "Materiais e sistemas para o ambiente construído"}</small><i>↗</i></a>
+              <a class="hm-menu-link" href={contactHref} target={contactTarget} rel={contactRel}><span>{isEnglish ? "REQUEST" : "PEDIDO"}</span><strong>{isEnglish ? "Request a quotation" : "Solicitar cotação"}</strong><small>{isEnglish ? "Send quantity, specification and delivery point" : "Indique quantidade, especificação e local de entrega"}</small><i>↗</i></a>
+            </div>
+          </section>
 
-        <section class="hm-navigation-group hm-navigation-group-source">
-          <p class="hm-navigation-index">05 / DIGITAL PROCUREMENT</p>
-          <a class="hm-navigation-heading" href={isEnglish ? "/en/source-ao/" : "/source-ao/"} data-astro-prefetch="hover">SOURCE AO<span>↗</span></a>
-          <div class="hm-navigation-links">
-            <a href={isEnglish ? "/en/source-ao/radar/" : "/source-ao/radar/"} data-astro-prefetch="hover">{isEnglish ? "Opportunity Radar" : "Radar de oportunidades"}</a>
-            <a href={isEnglish ? "/en/source-ao/smart-rfq/" : "/source-ao/smart-rfq/"} data-astro-prefetch="hover">Smart RFQ</a>
-            <a href={isEnglish ? "/en/source-ao/partners/" : "/source-ao/parceiros/"} data-astro-prefetch="hover">{isEnglish ? "Partner application" : "Candidatura de parceiros"}</a>
-          </div>
-        </section>
-      </nav>
+          <section class="hm-menu-panel" id="hm-panel-projects" role="tabpanel" aria-labelledby="hm-tab-projects" data-menu-panel="projects" tabindex="0" hidden>
+            <div class="hm-menu-panel-header">
+              <div>
+                <p class="hm-menu-panel-kicker">{isEnglish ? "04 / PROJECTS & WORKS" : "04 / PROJECTOS E OBRAS"}</p>
+                <h3>{isEnglish ? "See the work, understand the capability." : "Veja o trabalho, conheça a capacidade."}</h3>
+                <p>{isEnglish ? "Explore documented work, project development and practical technical insights." : "Explore trabalhos documentados, projectos em desenvolvimento e conteúdos técnicos."}</p>
+              </div>
+              <a class="hm-menu-feature-link" href={isEnglish ? "/en/works-catalogue/" : "/catalogo-obras/"} data-astro-prefetch="hover">{isEnglish ? "View works catalogue" : "Ver catálogo de obras"} <span>↗</span></a>
+            </div>
+            <div class="hm-menu-links">
+              <a class="hm-menu-link" href={isEnglish ? "/en/works-catalogue/" : "/catalogo-obras/"} data-astro-prefetch="hover"><span>{isEnglish ? "PORTFOLIO" : "PORTFÓLIO"}</span><strong>{isEnglish ? "Works catalogue" : "Catálogo de obras"}</strong><small>{isEnglish ? "Photographic records of executed work" : "Registos fotográficos de trabalhos executados"}</small><i>↗</i></a>
+              <a class="hm-menu-link" href={isEnglish ? "/en/integrated-yard/" : "/estaleiro/"} data-astro-prefetch="hover"><span>{isEnglish ? "DEVELOPMENT" : "DESENVOLVIMENTO"}</span><strong>{isEnglish ? "Projects in development" : "Projectos em desenvolvimento"}</strong><small>{isEnglish ? "Facilities and operational capacity" : "Instalações e capacidade operacional"}</small><i>↗</i></a>
+              <a class="hm-menu-link" href={isEnglish ? "/en/blog/" : "/blog/"} data-astro-prefetch="hover"><span>{isEnglish ? "INSIGHTS" : "CONHECIMENTO"}</span><strong>{isEnglish ? "Insights & updates" : "Artigos e actualizações"}</strong><small>{isEnglish ? "Technical notes and business updates" : "Notas técnicas e actualizações empresariais"}</small><i>↗</i></a>
+            </div>
+          </section>
+
+          <section class="hm-menu-panel hm-menu-panel--source" id="hm-panel-source" role="tabpanel" aria-labelledby="hm-tab-source" data-menu-panel="source" tabindex="0" hidden>
+            <div class="hm-menu-panel-header">
+              <div>
+                <p class="hm-menu-panel-kicker">05 / DIGITAL PROCUREMENT</p>
+                <h3>SOURCE AO — {isEnglish ? "procurement, connected." : "procurement conectado."}</h3>
+                <p>{isEnglish ? "A digital sourcing platform connecting demand, supplier discovery and structured requests for quotation." : "Uma plataforma digital que liga necessidades de compra, descoberta de fornecedores e pedidos de cotação estruturados."}</p>
+              </div>
+              <a class="hm-menu-feature-link" href={isEnglish ? "/en/source-ao/" : "/source-ao/"} data-astro-prefetch="hover">{isEnglish ? "Explore SOURCE AO" : "Explorar SOURCE AO"} <span>↗</span></a>
+            </div>
+            <div class="hm-menu-links">
+              <a class="hm-menu-link" href={isEnglish ? "/en/source-ao/" : "/source-ao/"} data-astro-prefetch="hover"><span>{isEnglish ? "PLATFORM" : "PLATAFORMA"}</span><strong>SOURCE AO</strong><small>{isEnglish ? "Discover the platform" : "Conheça a plataforma"}</small><i>↗</i></a>
+              <a class="hm-menu-link" href={isEnglish ? "/en/source-ao/radar/" : "/source-ao/radar/"} data-astro-prefetch="hover"><span>{isEnglish ? "DISCOVERY" : "DESCOBERTA"}</span><strong>{isEnglish ? "Opportunity Radar" : "Radar de oportunidades"}</strong><small>{isEnglish ? "Track public procurement opportunities" : "Acompanhe oportunidades de contratação pública"}</small><i>↗</i></a>
+              <a class="hm-menu-link" href={isEnglish ? "/en/source-ao/smart-rfq/" : "/source-ao/smart-rfq/"} data-astro-prefetch="hover"><span>{isEnglish ? "REQUESTS" : "PEDIDOS"}</span><strong>Smart RFQ</strong><small>{isEnglish ? "Prepare structured enquiries" : "Prepare pedidos de cotação estruturados"}</small><i>↗</i></a>
+              <a class="hm-menu-link" href={isEnglish ? "/en/source-ao/partners/" : "/source-ao/parceiros/"} data-astro-prefetch="hover"><span>{isEnglish ? "NETWORK" : "REDE"}</span><strong>{isEnglish ? "Partner application" : "Candidatura de parceiros"}</strong><small>{isEnglish ? "Join the supplier network" : "Integre a rede de fornecedores"}</small><i>↗</i></a>
+            </div>
+          </section>
+        </div>
+      </div>
     </div>
 
     <div class="hm-navigation-footer">
@@ -166,6 +232,26 @@ const contactLabel = isEnglish ? "Request a proposal" : "Pedir proposta";
   const closeButton = document.querySelector<HTMLButtonElement>(".hm-menu-close");
   const isEnglish = siteHeader?.dataset.language === "en";
   const focusableSelector = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+  const menuTabs = Array.from(overlay?.querySelectorAll<HTMLButtonElement>("[data-menu-tab]") ?? []);
+  const menuPanels = Array.from(overlay?.querySelectorAll<HTMLElement>("[data-menu-panel]") ?? []);
+  const desktopMenu = window.matchMedia("(min-width: 761px) and (hover: hover) and (pointer: fine)");
+
+  const activateMenuTab = (tab: HTMLButtonElement, moveFocus = false) => {
+    const key = tab.dataset.menuTab;
+    if (!key) return;
+    menuTabs.forEach((item) => {
+      const active = item === tab;
+      item.setAttribute("aria-selected", String(active));
+      item.tabIndex = active ? 0 : -1;
+      item.classList.toggle("is-active", active);
+    });
+    menuPanels.forEach((panel) => {
+      const active = panel.dataset.menuPanel === key;
+      panel.hidden = !active;
+      panel.setAttribute("aria-hidden", String(!active));
+    });
+    if (moveFocus) tab.focus();
+  };
 
   const closeMenu = (restoreFocus = false) => {
     if (!menuTrigger || !overlay) return;
@@ -190,6 +276,28 @@ const contactLabel = isEnglish ? "Request a proposal" : "Pedir proposta";
   };
 
   if (siteHeader && menuTrigger && overlay && closeButton) {
+    menuTabs.forEach((tab, index) => {
+      tab.addEventListener("click", () => activateMenuTab(tab));
+      tab.addEventListener("pointerenter", () => {
+        if (desktopMenu.matches) activateMenuTab(tab);
+      });
+      tab.addEventListener("focus", () => {
+        if (desktopMenu.matches) activateMenuTab(tab);
+      });
+      tab.addEventListener("keydown", (event) => {
+        const nextKeys = ["ArrowDown", "ArrowRight"];
+        const previousKeys = ["ArrowUp", "ArrowLeft"];
+        let nextIndex = index;
+        if (nextKeys.includes(event.key)) nextIndex = (index + 1) % menuTabs.length;
+        else if (previousKeys.includes(event.key)) nextIndex = (index - 1 + menuTabs.length) % menuTabs.length;
+        else if (event.key === "Home") nextIndex = 0;
+        else if (event.key === "End") nextIndex = menuTabs.length - 1;
+        else return;
+        event.preventDefault();
+        activateMenuTab(menuTabs[nextIndex], true);
+      });
+    });
+
     menuTrigger.addEventListener("click", () => {
       if (menuTrigger.getAttribute("aria-expanded") === "true") closeMenu();
       else openMenu();
@@ -227,5 +335,8 @@ const contactLabel = isEnglish ? "Request a proposal" : "Pedir proposta";
     };
     updateHeaderState();
     window.addEventListener("scroll", updateHeaderState, { passive: true });
+
+    const initialTab = menuTabs.find((tab) => tab.getAttribute("aria-selected") === "true") ?? menuTabs[0];
+    if (initialTab) activateMenuTab(initialTab);
   }
 </script>
