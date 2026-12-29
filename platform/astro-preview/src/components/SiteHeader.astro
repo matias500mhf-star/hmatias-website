@@ -235,6 +235,12 @@ const contactLabel = isEnglish ? "Request a proposal" : "Pedir proposta";
   const menuTabs = Array.from(overlay?.querySelectorAll<HTMLButtonElement>("[data-menu-tab]") ?? []);
   const menuPanels = Array.from(overlay?.querySelectorAll<HTMLElement>("[data-menu-panel]") ?? []);
   const desktopMenu = window.matchMedia("(min-width: 761px) and (hover: hover) and (pointer: fine)");
+  const menuTabList = overlay?.querySelector<HTMLElement>('[role="tablist"]');
+  const updateMenuTabOrientation = () => {
+    menuTabList?.setAttribute("aria-orientation", desktopMenu.matches ? "vertical" : "horizontal");
+  };
+  updateMenuTabOrientation();
+  desktopMenu.addEventListener("change", updateMenuTabOrientation);
 
   const activateMenuTab = (tab: HTMLButtonElement, moveFocus = false) => {
     const key = tab.dataset.menuTab;
@@ -317,7 +323,7 @@ const contactLabel = isEnglish ? "Request a proposal" : "Pedir proposta";
       }
       if (event.key !== "Tab") return;
       const focusable = Array.from(overlay.querySelectorAll<HTMLElement>(focusableSelector))
-        .filter((element) => !element.hasAttribute("hidden") && element.getAttribute("aria-hidden") !== "true");
+        .filter((element) => !element.closest("[hidden]") && element.getAttribute("aria-hidden") !== "true");
       if (!focusable.length) return;
       const first = focusable[0];
       const last = focusable[focusable.length - 1];
