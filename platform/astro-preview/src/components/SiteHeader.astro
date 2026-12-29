@@ -3,12 +3,11 @@ import { Image } from "astro:assets";
 import logo from "../../../../logo-hmatias.png";
 import { getLanguageSwitchPath } from "../data/locales";
 import { getContactHref, getContactRel, getContactTarget } from "../data/site";
+
 const pathname = Astro.url.pathname.endsWith("/") ? Astro.url.pathname : `${Astro.url.pathname}/`;
 const isEnglish = pathname.startsWith("/en/");
 const languageHref = getLanguageSwitchPath(pathname, isEnglish);
 const homeUrl = isEnglish ? "/en/" : "/";
-const servicesHref = isEnglish ? "/en/#services" : "/#servicos";
-const projectsHref = isEnglish ? "/en/#projects" : "/#projetos";
 const siteHostname = Astro.site?.hostname;
 const isHomePage = pathname === "/" || pathname === "/en/";
 const isContactPage = isEnglish ? Astro.url.pathname === "/en/contact/" : Astro.url.pathname === "/contacto/";
@@ -17,142 +16,216 @@ const contactHref = isHomePage || isContactPage
   : getContactHref(isEnglish, siteHostname);
 const contactTarget = getContactTarget(siteHostname);
 const contactRel = getContactRel(siteHostname);
-const contactLabel = isEnglish ? "Request a commercial quotation" : "Solicitar proposta comercial";
+const contactLabel = isEnglish ? "Request a proposal" : "Pedir proposta";
 ---
 <a class="skip-link" href="#main-content">{isEnglish ? "Skip to main content" : "Saltar para o conteúdo principal"}</a>
-<header class="site-header" data-language={isEnglish ? "en" : "pt"}>
-  <div class="header-inner">
-    <a class="brand" data-astro-prefetch="hover" href={`${homeUrl}#inicio`} aria-label={isEnglish ? "HMATIAS — home" : "HMATIAS — início"}><Image src={logo} alt={isEnglish ? "HMATIAS — Construction, maintenance and materials supply" : "HMATIAS — Construção, manutenção e fornecimento técnico"} widths={[128,176]} sizes="88px" format="webp" quality={82} loading="eager" /></a>
-    <button class="menu-toggle" type="button" aria-label={isEnglish ? "Open menu" : "Abrir menu"} aria-expanded="false" aria-controls="main-nav"><span></span><span></span></button>
-    <nav class="main-nav" id="main-nav" aria-label={isEnglish ? "Main navigation" : "Navegação principal"}>
-      <a class="nav-link nav-home" data-astro-prefetch="hover" href={`${homeUrl}#inicio`}>{isEnglish ? "Home" : "Início"}</a>
-      <div class="nav-item"><a class="nav-link nav-about" data-astro-prefetch="hover" href={isEnglish ? "/en/about/" : "/empresa/"}>{isEnglish ? "About us" : "Sobre nós"}</a><button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="nav-about-submenu" data-label-open={isEnglish ? "Open About us submenu" : "Abrir submenu Sobre nós"} data-label-close={isEnglish ? "Close about us submenu" : "Fechar submenu Sobre nós"} aria-label={isEnglish ? "Open About us submenu" : "Abrir submenu Sobre nós"}><span aria-hidden="true"></span></button><div id="nav-about-submenu" class="nav-submenu" role="group" aria-label={isEnglish ? "Company information" : "Informação institucional"}><a href={isEnglish ? "/en/about/" : "/empresa/"} data-astro-prefetch="hover">{isEnglish ? "Company profile" : "Perfil da empresa"}</a><a href={isEnglish ? "/en/credibility/" : "/credibilidade/"} data-astro-prefetch="hover">{isEnglish ? "Credibility" : "Credibilidade"}</a><a href={isEnglish ? "/en/#partners" : "/#parceiros"} data-astro-prefetch="hover">{isEnglish ? "Referenced companies" : "Empresas referenciadas"}</a><a href={isEnglish ? "/en/company-brochure/" : "/brochura-institucional/"} data-astro-prefetch="hover">{isEnglish ? "Company brochure" : "Brochura institucional"}</a></div></div>
-      <div class="nav-item"><a class="nav-link nav-services" data-astro-prefetch="hover" href={servicesHref}>{isEnglish ? "Services" : "Serviços"}</a><button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="nav-services-submenu" data-label-open={isEnglish ? "Open Services submenu" : "Abrir submenu Serviços"} data-label-close={isEnglish ? "Close Services submenu" : "Fechar submenu Serviços"} aria-label={isEnglish ? "Open Services submenu" : "Abrir submenu Serviços"}><span aria-hidden="true"></span></button><div id="nav-services-submenu" class="nav-submenu" role="group" aria-label={isEnglish ? "HMATIAS services" : "Serviços HMATIAS"}><a href={isEnglish ? "/en/construction/" : "/construcao/"} data-astro-prefetch="hover">{isEnglish ? "Construction and remodelling" : "Construção e remodelação"}</a><a href={isEnglish ? "/en/facilities/" : "/facilities/"} data-astro-prefetch="hover">{isEnglish ? "Facilities maintenance" : "Manutenção de instalações"}</a>
-<a href={isEnglish ? "/en/business-services/" : "/business-services/"} data-astro-prefetch="hover">{isEnglish ? "Business Services" : "Serviços empresariais"}</a></div></div>
-      <a class="nav-link nav-supply" data-astro-prefetch="hover" href={isEnglish ? "/en/supply/" : "/supply/"}>{isEnglish ? "Supply" : "Fornecimento"}</a>
-      <div class="nav-item"><a class="nav-link nav-projects" data-astro-prefetch="hover" href={projectsHref}>{isEnglish ? "Projects" : "Projetos"}</a><button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="nav-projects-submenu" data-label-open={isEnglish ? "Open Projects submenu" : "Abrir submenu Projetos"} data-label-close={isEnglish ? "Close projects submenu" : "Fechar submenu Projetos"} aria-label={isEnglish ? "Open Projects submenu" : "Abrir submenu Projetos"}><span aria-hidden="true"></span></button><div id="nav-projects-submenu" class="nav-submenu" role="group" aria-label={isEnglish ? "Projects and work records" : "Projetos e registos de obras"}><a href={isEnglish ? "/en/works-catalogue/" : "/catalogo-obras/"} data-astro-prefetch="hover">{isEnglish ? "Works catalogue" : "Catálogo de obras"}</a><a href={isEnglish ? "/en/integrated-yard/" : "/estaleiro/"} data-astro-prefetch="hover">{isEnglish ? "Projects in development" : "Projetos em desenvolvimento"}</a></div></div>
-      <a class="nav-link nav-blog" data-astro-prefetch="hover" href={isEnglish ? "/en/blog/" : "/blog/"}>{isEnglish ? "Blog" : "Blog"}</a>
-      <div class="nav-item"><a class="nav-link nav-source" data-astro-prefetch="hover" href={isEnglish ? "/en/source-ao/" : "/source-ao/"}>SOURCE AO</a><button class="submenu-toggle" type="button" aria-expanded="false" aria-controls="nav-source-submenu" data-label-open={isEnglish ? "Open SOURCE AO submenu" : "Abrir submenu SOURCE AO"} data-label-close={isEnglish ? "Close SOURCE AO submenu" : "Fechar submenu SOURCE AO"} aria-label={isEnglish ? "Open SOURCE AO submenu" : "Abrir submenu SOURCE AO"}><span aria-hidden="true"></span></button><div id="nav-source-submenu" class="nav-submenu" role="group" aria-label={isEnglish ? "SOURCE AO platform" : "Plataforma SOURCE AO"}><a href={isEnglish ? "/en/source-ao/radar/" : "/source-ao/radar/"} data-astro-prefetch="hover">{isEnglish ? "Opportunity Radar" : "Radar de oportunidades"}</a><a href={isEnglish ? "/en/source-ao/smart-rfq/" : "/source-ao/smart-rfq/"} data-astro-prefetch="hover">Smart RFQ</a><a href={isEnglish ? "/en/source-ao/partners/" : "/source-ao/parceiros/"} data-astro-prefetch="hover">{isEnglish ? "Partner application" : "Candidatura de parceiros"}</a></div></div>
-<a class="nav-quote" href={contactHref} target={contactTarget} rel={contactRel}>{contactLabel} <span aria-hidden="true">↗</span></a>
-    </nav>
-    <div class="header-actions"><a class="language-switch" data-astro-prefetch="hover" href={languageHref} lang={isEnglish ? "pt-AO" : "en"} aria-label={isEnglish ? "PT — Switch to Portuguese" : "EN — Mudar para inglês"}>{isEnglish ? "PT" : "EN"}</a><a class="header-cta" href={contactHref} target={contactTarget} rel={contactRel}>{contactLabel} <span aria-hidden="true">↗</span></a></div>
+
+<header class="site-header hm-site-header" data-language={isEnglish ? "en" : "pt"}>
+  <div class="header-inner hm-header-inner">
+    <a class="brand hm-brand" data-astro-prefetch="hover" href={`${homeUrl}#inicio`} aria-label={isEnglish ? "HMATIAS — home" : "HMATIAS — início"}>
+      <Image
+        src={logo}
+        alt={isEnglish ? "HMATIAS — Construction, maintenance and materials supply" : "HMATIAS — Construção, manutenção e fornecimento técnico"}
+        widths={[128, 176]}
+        sizes="88px"
+        format="webp"
+        quality={84}
+        loading="eager"
+      />
+    </a>
+
+    <div class="header-actions hm-header-actions">
+      <span class="hm-header-descriptor">{isEnglish ? "ENGINEERING · FACILITIES · SUPPLY" : "ENGENHARIA · FACILITIES · FORNECIMENTO"}</span>
+      <a class="language-switch hm-language-switch" data-astro-prefetch="hover" href={languageHref} lang={isEnglish ? "pt-AO" : "en"} aria-label={isEnglish ? "Switch to Portuguese" : "Mudar para inglês"}>
+        {isEnglish ? "PT" : "EN"}
+      </a>
+      <a class="header-cta hm-header-cta" href={contactHref} target={contactTarget} rel={contactRel}>
+        {contactLabel}<span aria-hidden="true">↗</span>
+      </a>
+      <button
+        class="hm-menu-trigger"
+        type="button"
+        aria-label={isEnglish ? "Open navigation menu" : "Abrir menu de navegação"}
+        aria-expanded="false"
+        aria-controls="hm-navigation-overlay"
+      >
+        <span class="hm-menu-trigger-label">{isEnglish ? "MENU" : "MENU"}</span>
+        <span class="hm-menu-trigger-icon" aria-hidden="true"><i></i><i></i></span>
+      </button>
+    </div>
   </div>
 </header>
+
+<div class="hm-navigation-overlay" id="hm-navigation-overlay" data-open="false" aria-hidden="true" inert>
+  <div class="hm-navigation-shell">
+    <div class="hm-navigation-top">
+      <a class="hm-overlay-brand" href={`${homeUrl}#inicio`} aria-label="HMATIAS — home">
+        <Image src={logo} alt="" widths={[128, 176]} sizes="88px" format="webp" quality={82} loading="eager" />
+      </a>
+      <div class="hm-overlay-top-meta">
+        <span>{isEnglish ? "NAVIGATION / 01" : "NAVEGAÇÃO / 01"}</span>
+        <button class="hm-menu-close" type="button" aria-label={isEnglish ? "Close navigation menu" : "Fechar menu de navegação"}>
+          <span>{isEnglish ? "CLOSE" : "FECHAR"}</span><i aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="hm-navigation-main">
+      <section class="hm-navigation-intro" aria-labelledby="hm-navigation-title">
+        <p class="hm-navigation-kicker">{isEnglish ? "HMATIAS · ANGOLA" : "HMATIAS · ANGOLA"}</p>
+        <h2 id="hm-navigation-title">{isEnglish ? "Solutions that move business forward." : "Soluções que fazem os negócios avançar."}</h2>
+        <p class="hm-navigation-description">
+          {isEnglish
+            ? "Construction, maintenance and supply — connected through one accountable business partner."
+            : "Construção, manutenção e fornecimento — ligados por um parceiro empresarial responsável."}
+        </p>
+        <div class="hm-navigation-location">
+          <span class="hm-status-dot" aria-hidden="true"></span>
+          <span>{isEnglish ? "BASED IN LUANDA · SERVING ANGOLA" : "COM SEDE EM LUANDA · A SERVIR ANGOLA"}</span>
+        </div>
+      </section>
+
+      <nav class="hm-navigation-groups" aria-label={isEnglish ? "Explore HMATIAS" : "Explorar HMATIAS"}>
+        <section class="hm-navigation-group">
+          <p class="hm-navigation-index">01 / {isEnglish ? "COMPANY" : "EMPRESA"}</p>
+          <a class="hm-navigation-heading" href={isEnglish ? "/en/about/" : "/empresa/"} data-astro-prefetch="hover">{isEnglish ? "About HMATIAS" : "A HMATIAS"}<span>↗</span></a>
+          <div class="hm-navigation-links">
+            <a href={isEnglish ? "/en/about/" : "/empresa/"} data-astro-prefetch="hover">{isEnglish ? "Company profile" : "Perfil da empresa"}</a>
+            <a href={isEnglish ? "/en/credibility/" : "/credibilidade/"} data-astro-prefetch="hover">{isEnglish ? "Credibility" : "Credibilidade"}</a>
+            <a href={isEnglish ? "/en/company-brochure/" : "/brochura-institucional/"} data-astro-prefetch="hover">{isEnglish ? "Company brochure" : "Brochura institucional"}</a>
+            <a href={isEnglish ? "/en/#partners" : "/#parceiros"} data-astro-prefetch="hover">{isEnglish ? "Referenced companies" : "Empresas referenciadas"}</a>
+          </div>
+        </section>
+
+        <section class="hm-navigation-group">
+          <p class="hm-navigation-index">02 / {isEnglish ? "SOLUTIONS" : "SOLUÇÕES"}</p>
+          <a class="hm-navigation-heading" href={isEnglish ? "/en/construction/" : "/construcao/"} data-astro-prefetch="hover">{isEnglish ? "Services" : "Serviços"}<span>↗</span></a>
+          <div class="hm-navigation-links">
+            <a href={isEnglish ? "/en/construction/" : "/construcao/"} data-astro-prefetch="hover">{isEnglish ? "Construction & remodelling" : "Construção e remodelação"}</a>
+            <a href={isEnglish ? "/en/facilities/" : "/facilities/"} data-astro-prefetch="hover">{isEnglish ? "Facilities maintenance" : "Manutenção de instalações"}</a>
+            <a href={isEnglish ? "/en/business-services/" : "/business-services/"} data-astro-prefetch="hover">{isEnglish ? "Business Services" : "Serviços empresariais"}</a>
+          </div>
+        </section>
+
+        <section class="hm-navigation-group">
+          <p class="hm-navigation-index">03 / {isEnglish ? "SUPPLY & PROCUREMENT" : "FORNECIMENTO"}</p>
+          <a class="hm-navigation-heading" href={isEnglish ? "/en/supply/" : "/supply/"} data-astro-prefetch="hover">{isEnglish ? "Materials & equipment" : "Materiais e equipamentos"}<span>↗</span></a>
+          <div class="hm-navigation-links">
+            <a href={isEnglish ? "/en/supply/" : "/supply/"} data-astro-prefetch="hover">{isEnglish ? "Supply catalogue" : "Catálogo de fornecimento"}</a>
+            <a href={isEnglish ? "/en/supply/architectural-solutions/" : "/supply/solucoes-arquitetonicas/"} data-astro-prefetch="hover">{isEnglish ? "Architectural solutions" : "Soluções arquitectónicas"}</a>
+          </div>
+        </section>
+
+        <section class="hm-navigation-group">
+          <p class="hm-navigation-index">04 / {isEnglish ? "PORTFOLIO" : "PROJECTOS"}</p>
+          <a class="hm-navigation-heading" href={isEnglish ? "/en/works-catalogue/" : "/catalogo-obras/"} data-astro-prefetch="hover">{isEnglish ? "Projects & works" : "Projectos e obras"}<span>↗</span></a>
+          <div class="hm-navigation-links">
+            <a href={isEnglish ? "/en/works-catalogue/" : "/catalogo-obras/"} data-astro-prefetch="hover">{isEnglish ? "Works catalogue" : "Catálogo de obras"}</a>
+            <a href={isEnglish ? "/en/integrated-yard/" : "/estaleiro/"} data-astro-prefetch="hover">{isEnglish ? "Projects in development" : "Projectos em desenvolvimento"}</a>
+            <a href={isEnglish ? "/en/blog/" : "/blog/"} data-astro-prefetch="hover">{isEnglish ? "Insights & updates" : "Artigos e actualizações"}</a>
+          </div>
+        </section>
+
+        <section class="hm-navigation-group hm-navigation-group-source">
+          <p class="hm-navigation-index">05 / DIGITAL PROCUREMENT</p>
+          <a class="hm-navigation-heading" href={isEnglish ? "/en/source-ao/" : "/source-ao/"} data-astro-prefetch="hover">SOURCE AO<span>↗</span></a>
+          <div class="hm-navigation-links">
+            <a href={isEnglish ? "/en/source-ao/radar/" : "/source-ao/radar/"} data-astro-prefetch="hover">{isEnglish ? "Opportunity Radar" : "Radar de oportunidades"}</a>
+            <a href={isEnglish ? "/en/source-ao/smart-rfq/" : "/source-ao/smart-rfq/"} data-astro-prefetch="hover">Smart RFQ</a>
+            <a href={isEnglish ? "/en/source-ao/partners/" : "/source-ao/parceiros/"} data-astro-prefetch="hover">{isEnglish ? "Partner application" : "Candidatura de parceiros"}</a>
+          </div>
+        </section>
+      </nav>
+    </div>
+
+    <div class="hm-navigation-footer">
+      <div class="hm-navigation-footer-copy">
+        <span>{isEnglish ? "LET'S BUILD SOMETHING THAT LASTS." : "VAMOS CONSTRUIR ALGO QUE PERDURA."}</span>
+        <span>© HMATIAS · {new Date().getFullYear()}</span>
+      </div>
+      <div class="hm-navigation-footer-actions">
+        <a class="hm-overlay-language" href={languageHref} lang={isEnglish ? "pt-AO" : "en"}>{isEnglish ? "PORTUGUÊS" : "ENGLISH"}</a>
+        <a class="hm-overlay-cta" href={contactHref} target={contactTarget} rel={contactRel}>{isEnglish ? "Start a conversation" : "Iniciar contacto"} <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+</div>
+
 <script>
-const skipLink = document.querySelector<HTMLAnchorElement>(".skip-link");
+  const skipLink = document.querySelector<HTMLAnchorElement>(".skip-link");
   const mainContent = document.querySelector<HTMLElement>("main");
   if (skipLink && mainContent) {
     if (!mainContent.id) mainContent.id = "main-content";
     skipLink.href = `#${mainContent.id}`;
     if (!mainContent.hasAttribute("tabindex")) mainContent.tabIndex = -1;
   }
-  const menuToggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
-  const mainNav = document.querySelector<HTMLElement>("#main-nav");
-  const siteHeader = document.querySelector<HTMLElement>(".site-header");
+
+  const siteHeader = document.querySelector<HTMLElement>(".hm-site-header");
+  const menuTrigger = document.querySelector<HTMLButtonElement>(".hm-menu-trigger");
+  const overlay = document.querySelector<HTMLElement>("#hm-navigation-overlay");
+  const closeButton = document.querySelector<HTMLButtonElement>(".hm-menu-close");
   const isEnglish = siteHeader?.dataset.language === "en";
-  const desktopPointer = window.matchMedia("(min-width:1121px) and (hover:hover) and (pointer:fine)");
+  const focusableSelector = 'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
-  const setSubmenuExpanded = (item: HTMLElement, expanded: boolean) => {
-    if (!mainNav) return;
-    mainNav.querySelectorAll<HTMLElement>(".nav-item.submenu-open").forEach((other) => {
-      if (other === item) return;
-      other.classList.remove("submenu-open");
-      const otherButton = other.querySelector<HTMLButtonElement>(".submenu-toggle");
-      otherButton?.setAttribute("aria-expanded", "false");
-      if (otherButton?.dataset.labelOpen) otherButton.setAttribute("aria-label", otherButton.dataset.labelOpen);
-      const otherSubmenuId = otherButton?.getAttribute("aria-controls");
-      if (otherSubmenuId) document.getElementById(otherSubmenuId)?.setAttribute("aria-hidden", "true");
-    });
-    const button = item.querySelector<HTMLButtonElement>(".submenu-toggle");
-    const submenuId = button?.getAttribute("aria-controls");
-    const submenu = submenuId ? document.getElementById(submenuId) : null;
-    item.classList.toggle("submenu-open", expanded);
-    button?.setAttribute("aria-expanded", String(expanded));
-    if (button) {
-      const label = expanded ? button.dataset.labelClose : button.dataset.labelOpen;
-      if (label) button.setAttribute("aria-label", label);
-    }
-    submenu?.setAttribute("aria-hidden", String(!expanded));
+  const closeMenu = (restoreFocus = false) => {
+    if (!menuTrigger || !overlay) return;
+    menuTrigger.setAttribute("aria-expanded", "false");
+    menuTrigger.setAttribute("aria-label", isEnglish ? "Open navigation menu" : "Abrir menu de navegação");
+    overlay.dataset.open = "false";
+    overlay.setAttribute("aria-hidden", "true");
+    overlay.inert = true;
+    document.body.classList.remove("hm-navigation-open");
+    if (restoreFocus) menuTrigger.focus();
   };
 
-  const closeMenu = () => {
-    menuToggle?.setAttribute("aria-expanded", "false");
-    menuToggle?.setAttribute("aria-label", isEnglish ? "Open menu" : "Abrir menu");
-    mainNav?.classList.remove("is-open");
-    mainNav?.querySelectorAll<HTMLElement>(".nav-item.submenu-open").forEach((item) => {
-      setSubmenuExpanded(item, false);
-    });
+  const openMenu = () => {
+    if (!menuTrigger || !overlay) return;
+    menuTrigger.setAttribute("aria-expanded", "true");
+    menuTrigger.setAttribute("aria-label", isEnglish ? "Close navigation menu" : "Fechar menu de navegação");
+    overlay.inert = false;
+    overlay.setAttribute("aria-hidden", "false");
+    overlay.dataset.open = "true";
+    document.body.classList.add("hm-navigation-open");
+    window.requestAnimationFrame(() => closeButton?.focus());
   };
 
-  if (menuToggle && mainNav) {
-    const currentPath = window.location.pathname.replace(/\/+$/, "") || "/";
-    mainNav.querySelectorAll<HTMLAnchorElement>("a[href]").forEach((link) => {
-      const destination = new URL(link.href, window.location.origin);
-      const destinationPath = destination.pathname.replace(/\/+$/, "") || "/";
-      if (destinationPath === currentPath && (!destination.hash || destination.hash === "#inicio")) {
-        link.setAttribute("aria-current", "page");
-        link.closest<HTMLElement>(".nav-item")?.classList.add("has-current-page");
-      }
+  if (siteHeader && menuTrigger && overlay && closeButton) {
+    menuTrigger.addEventListener("click", () => {
+      if (menuTrigger.getAttribute("aria-expanded") === "true") closeMenu();
+      else openMenu();
     });
 
-    menuToggle.addEventListener("click", () => {
-      const open = menuToggle.getAttribute("aria-expanded") !== "true";
-      if (open) {
-        menuToggle.setAttribute("aria-expanded", "true");
-        menuToggle.setAttribute("aria-label", isEnglish ? "Close menu" : "Fechar menu");
-        mainNav.classList.add("is-open");
-      } else {
-        closeMenu();
-      }
-    });
-
-    mainNav.querySelectorAll<HTMLElement>(".nav-item").forEach((item) => {
-      item.addEventListener("mouseenter", () => {
-        if (desktopPointer.matches) setSubmenuExpanded(item, true);
-      });
-      item.addEventListener("mouseleave", () => {
-        if (desktopPointer.matches && !item.contains(document.activeElement)) {
-          setSubmenuExpanded(item, false);
-        }
-      });
-      item.addEventListener("focusin", (event) => {
-        const previousTarget = event.relatedTarget;
-        const focusEnteredItem = !(previousTarget instanceof Node && item.contains(previousTarget));
-        if (window.matchMedia("(min-width:1121px)").matches && focusEnteredItem) setSubmenuExpanded(item, true);
-      });
-      item.addEventListener("focusout", (event) => {
-        const nextTarget = event.relatedTarget;
-        const focusLeftItem = !(nextTarget instanceof Node && item.contains(nextTarget));
-        if (window.matchMedia("(min-width:1121px)").matches && focusLeftItem) setSubmenuExpanded(item, false);
-      });
-    });
-
-    mainNav.querySelectorAll<HTMLButtonElement>(".submenu-toggle").forEach((button) => {
-      button.addEventListener("click", () => {
-        const item = button.closest<HTMLElement>(".nav-item");
-        if (!item) return;
-        setSubmenuExpanded(item, desktopPointer.matches || button.getAttribute("aria-expanded") !== "true");
-      });
-    });
-
-    mainNav.querySelectorAll<HTMLAnchorElement>("a").forEach((link) => {
-      link.addEventListener("click", closeMenu);
+    closeButton.addEventListener("click", () => closeMenu(true));
+    overlay.querySelectorAll<HTMLAnchorElement>("a[href]").forEach((link) => {
+      link.addEventListener("click", () => closeMenu());
     });
 
     document.addEventListener("keydown", (event) => {
-      if (event.key !== "Escape") return;
-      const expandedItem = mainNav.querySelector<HTMLElement>(".nav-item.submenu-open");
-      if (expandedItem) {
-        setSubmenuExpanded(expandedItem, false);
-        expandedItem.querySelector<HTMLButtonElement>(".submenu-toggle")?.focus();
-      } else if (mainNav.classList.contains("is-open")) {
-        closeMenu();
-        menuToggle.focus();
+      if (menuTrigger.getAttribute("aria-expanded") !== "true") return;
+      if (event.key === "Escape") {
+        event.preventDefault();
+        closeMenu(true);
+        return;
+      }
+      if (event.key !== "Tab") return;
+      const focusable = Array.from(overlay.querySelectorAll<HTMLElement>(focusableSelector))
+        .filter((element) => !element.hasAttribute("hidden") && element.getAttribute("aria-hidden") !== "true");
+      if (!focusable.length) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
       }
     });
 
-    document.addEventListener("click", (event) => {
-      if (event.target instanceof Node && siteHeader && !siteHeader.contains(event.target)) closeMenu();
-    });
+    const updateHeaderState = () => {
+      siteHeader.classList.toggle("is-scrolled", window.scrollY > 28);
+    };
+    updateHeaderState();
+    window.addEventListener("scroll", updateHeaderState, { passive: true });
   }
 </script>
