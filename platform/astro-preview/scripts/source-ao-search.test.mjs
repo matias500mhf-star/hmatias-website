@@ -38,10 +38,9 @@ test("configured SOURCE AO search uses the public procurement mission endpoint",
 
 test("HMATIAS PT/EN navigation keeps Supply inside the Services submenu with localised labels", () => {
   assert.ok(header.includes('id="nav-services-submenu"'));
-  assert.match(header, /<a href=\{isEnglish \? "\/en\/supply\/" : "\/supply\/"\}[^>]*>\{isEnglish \? "Supply & Procurement" : "Aquisição e fornecimento"\}<\/a>/);
-  assert.equal(header.includes('class="nav-link nav-supply"'), false);
-  assert.equal(header.includes('class="nav-link nav-blog"'), false);
-  assert.equal(header.includes('>"Supply & Procurement"</a>'), false);
+  assert.match(header, /<a class="nav-link nav-supply"[^>]*href=\{isEnglish \? "\/en\/supply\/" : "\/supply\/"\}>\{isEnglish \? "Supply" : "Fornecimento"\}<\/a>/);
+  assert.match(header, /<a class="nav-link nav-blog"[^>]*href=\{isEnglish \? "\/en\/blog\/" : "\/blog\/"\}>/);
+  assert.match(header, /<a href=\{isEnglish \? "\/en\/business-services\/" : "\/business-services\/"\}[^>]*>\{isEnglish \? "Business Services" : "Serviços empresariais"\}<\/a>/);
 });
 
 test("Supply labels are localised in Portuguese and retained in English across home, footer, catalogue and contact form", () => {
@@ -49,18 +48,18 @@ test("Supply labels are localised in Portuguese and retained in English across h
   assert.ok(homePt.includes("Construção, remodelação, manutenção"));
   assert.ok(homePt.includes("clientes particulares em Angola"));
   assert.ok(homePt.includes("AQUISIÇÃO E FORNECIMENTO"));
-  assert.ok(homePt.includes('id="supply-home-heading">Materiais e equipamentos'));
-  assert.ok(homePt.includes("Consultar catálogos por QR"));
+  assert.ok(homePt.includes('id="home-supply-heading">Ferramentas, bombagem,'));
+  assert.ok(homePt.includes('href="/supply/">Ver referências e pedir cotação'));
   assert.ok(homeEn.includes("Construction, remodelling, maintenance and technical supply"));
   assert.ok(homeEn.includes("private clients in Angola"));
-  assert.ok(homeEn.includes('id="supply-home-heading">Supply & Procurement'));
-  assert.ok(homeEn.includes("Open catalogues by QR"));
-  assert.ok(supplyPt.includes('title="HMATIAS Supply | Fornecimento Técnico e Soluções Arquitetónicas"'));
+  assert.ok(homeEn.includes('id="home-supply-heading">Tools, pumping,'));
+  assert.ok(homeEn.includes('href="/en/supply/">View references and request a quote'));
+  assert.ok(supplyPt.includes('title="HMATIAS Supply | Ferramentas, bombagem, materiais e EPI"'));
   assert.ok(supplyPt.includes("HMATIAS · COMPRAS E FORNECIMENTO"));
-  assert.ok(supplyPt.includes('<h1 id="supply-main-heading">Catálogos técnicos. <em>Fornecimento sob consulta.</em></h1>'));
-  assert.ok(supplyEn.includes('title="HMATIAS Supply | Technical Sourcing and Architectural Solutions"'));
+  assert.ok(supplyPt.includes('<h1 id="supply-main-heading">Ferramentas, bombagem, corte e <em>protecção profissional.</em></h1>'));
+  assert.ok(supplyEn.includes('title="HMATIAS Supply | Tools, pumping, materials and PPE"'));
   assert.ok(supplyEn.includes("HMATIAS · PROCUREMENT & SUPPLY"));
-  assert.ok(supplyEn.includes('<h1 id="supply-main-heading">Technical catalogues. <em>Supply by enquiry.</em></h1>'));
+  assert.ok(supplyEn.includes('<h1 id="supply-main-heading">Tools, pumping, cutting and <em>professional protection.</em></h1>'))
   assert.ok(contactForm.includes('value={isEnglish ? "Supply & Procurement" : "Aquisição e fornecimento"}'));
   assert.ok(contactForm.includes('supply: isEnglish ? "Supply & Procurement" : "Aquisição e fornecimento"'));
   assert.equal(contactForm.includes("Technical Procurement"), false);
