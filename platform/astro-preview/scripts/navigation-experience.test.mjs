@@ -13,7 +13,7 @@ test("navigation is a bilingual, full-screen contextual mega menu", () => {
   assert.match(header, /id="hm-navigation-overlay"/);
   assert.match(header, /aria-hidden="true" inert/);
   assert.match(header, /role="tablist"/);
-  for (const key of ["company", "solutions", "supply", "projects", "source"]) {
+  for (const key of ["construction", "maintenance", "supply", "projects", "source"]) {
     assert.match(header, new RegExp(`data-menu-tab="${key}"`));
     assert.match(header, new RegExp(`data-menu-panel="${key}"`));
   }
@@ -23,7 +23,11 @@ test("navigation is a bilingual, full-screen contextual mega menu", () => {
   assert.match(header, /pointerenter/);
   assert.match(header, /ArrowDown/);
   assert.match(header, /ArrowUp/);
-  assert.match(header, /"Company"/);
+  assert.match(header, /Build or remodel/);
+  assert.match(header, /Maintain facilities/);
+  assert.match(header, /Adquirir materiais/);
+  assert.match(header, /O que precisa de resolver/);
+  assert.match(header, /hm-overlay-profile/);
   assert.match(header, /Construction & remodelling/);
   assert.match(header, /Supply catalogue/);
   assert.match(header, /Works catalogue/);
@@ -58,6 +62,11 @@ test("menu state is accessible and supports Escape, focus trapping and scroll lo
 test("intelligent navigation adapts to desktop, tablet and mobile", () => {
   assert.match(styles, /\.hm-navigation-overlay\[data-open="true"\]/);
   assert.match(styles, /\.hm-navigation-explorer/);
+  assert.match(styles, /perspective: 1500px/);
+  assert.match(styles, /translateZ\(34px\)/);
+  assert.match(styles, /backdrop-filter: blur\(22px\)/);
+  assert.match(header, /pointermove/);
+  assert.match(header, /prefers-reduced-motion/);
   assert.match(styles, /\.hm-navigation-tab\[aria-selected="true"\]/);
   assert.match(styles, /@media \(max-width: 1120px\)/);
   assert.match(styles, /@media \(max-width: 760px\)/);
