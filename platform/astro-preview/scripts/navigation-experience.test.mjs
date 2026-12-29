@@ -74,5 +74,6 @@ test("both homepages use the conceptual architectural background, not the old me
   assert.match(styles, /url\("\/images\/hmatias-architectural-hero\.webp"\)/);
   assert.match(heroBuilder, /RIFF/);
   assert.match(heroBuilder, /WEBP/);
+  assert.ok(heroBuilder.includes('.replace(/\\s+/g, "")'), "whitespace is removed before base64 decoding");
   assert.ok(heroPayload.trim().length > 15_000, "hero payload should be complete and not a truncated upload");
 });
