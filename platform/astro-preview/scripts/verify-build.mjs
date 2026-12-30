@@ -125,21 +125,42 @@ assert.ok(copyrightLine.includes("HMATIAS"), "Footer copyright must contain the 
 assert.doesNotMatch(copyrightLine, /[\u0370-\u03FF]/, "Footer copyright must not use Greek lookalike characters");
 assert.match(html, /Projectos em desenvolvimento/, "Portuguese footer must follow the established pre-agreement spelling");
 assert.match(html, /Voltar ao topo/, "Footer back-to-top link is missing");
-const mainNavHtml = html.match(/<nav class="main-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
-assert.ok(mainNavHtml, "Primary navigation is missing");
-const expectedPrimaryContactLabel = "Solicitar proposta comercial";
-for (const label of ["Início", "Sobre nós", "Serviços", "Projetos", "Blog", "SOURCE AO", expectedPrimaryContactLabel]) {
-  assert.ok(mainNavHtml.includes(label), "Portuguese primary navigation is missing: " + label);
+const menuTabsHtml = html.match(/<nav class="hm-navigation-tabs"[^>]*>([\\s\\S]*?)<\\/nav>/)?.[1];
+assert.ok(menuTabsHtml, "Contextual primary navigation tabs are missing");
+for (const label of ["Empresa", "Soluções", "Fornecimento", "Projectos", "SOURCE AO"]) {
+  assert.ok(menuTabsHtml.includes(label), "Portuguese contextual navigation is missing: " + label);
 }
-for (const href of ["/#inicio", "/empresa/", "/credibilidade/", "/#parceiros", "/#servicos", "/construcao/", "/facilities/", "/supply/", "/business-services/", "/#projetos", "/blog/", "/catalogo-obras/", "/estaleiro/", "/source-ao/", "/source-ao/radar/", "/source-ao/smart-rfq/", "/source-ao/parceiros/"]) {
-  assert.ok(mainNavHtml.includes('href="' + href + '"'), "Portuguese primary navigation destination is missing: " + href);
+for (const key of ["company", "solutions", "supply", "projects", "source"]) {
+  assert.ok(menuTabsHtml.includes('data-menu-tab="' + key + '"'), "Portuguese navigation tab is missing: " + key);
+  assert.ok(html.includes('data-menu-panel="' + key + '"'), "Portuguese navigation panel is missing: " + key);
 }
-assert.doesNotMatch(mainNavHtml, /instagram|wa\.me/i, "Social networks must remain outside the primary navigation");
-const servicesSubmenuPt = mainNavHtml.match(/<div id="nav-services-submenu"[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? "";
-assert.doesNotMatch(servicesSubmenuPt, /href="\/supply\//, "Supply must remain a direct primary-navigation destination, not a Services submenu item");
-assert.match(mainNavHtml, /class="nav-link nav-supply"[^>]*href="\/supply\/"[^>]*>Fornecimento/, "Portuguese primary navigation must provide direct access to Supply");
-const projectsSubmenuPt = mainNavHtml.split('id="nav-projects-submenu"')[1]?.split("</div>")[0] ?? "";
-assert.ok(projectsSubmenuPt.includes('href="/catalogo-obras/"') && projectsSubmenuPt.includes('href="/estaleiro/"'), "Projects submenu must link only to the works catalogue and the development yard");
+for (const href of [
+  "/empresa/", "/credibilidade/", "/brochura-institucional/",
+  "/construcao/", "/facilities/", "/business-services/",
+  "/supply/", "/supply/solucoes-arquitetonicas/", "/source-ao/smart-rfq/",
+  "/catalogo-obras/", "/estaleiro/", "/blog/",
+  "/source-ao/", "/source-ao/radar/"
+]) {
+  assert.ok(html.includes('href="' + href + '"'), "Portuguese contextual navigation destination is missing: " + href);
+}
+assert.match(html, /class="hm-menu-trigger"/, "Menu trigger is missing");
+assert.match(html, /class="hm-header-cta"[^>]*href="#contacto"/, "Portuguese header must provide direct commercial contact");
+const englishHomeHtml = readFileSync(join(outDir, "en", "index.html"), "utf8");
+const englishMenuTabsHtml = englishHomeHtml.match(/<nav class="hm-navigation-tabs"[^>]*>([\\s\\S]*?)<\\/nav>/)?.[1];
+assert.ok(englishMenuTabsHtml, "English contextual navigation tabs are missing");
+for (const label of ["Company", "Solutions", "Supply", "Projects", "SOURCE AO"]) {
+  assert.ok(englishMenuTabsHtml.includes(label), "English contextual navigation is missing: " + label);
+}
+for (const href of [
+  "/en/about/", "/en/credibility/", "/en/company-brochure/",
+  "/en/construction/", "/en/facilities/", "/en/business-services/",
+  "/en/supply/", "/en/supply/architectural-solutions/", "/en/source-ao/smart-rfq/",
+  "/en/works-catalogue/", "/en/integrated-yard/", "/en/blog/",
+  "/en/source-ao/", "/en/source-ao/radar/"
+]) {
+  assert.ok(englishHomeHtml.includes('href="' + href + '"'), "English contextual navigation destination is missing: " + href);
+}
+assert.match(englishHomeHtml, /class="hm-header-cta"[^>]*href="#contact"/, "English header must provide direct commercial contact");
 assert.match(html, /mailto:geral@comercialhmatiasps\.com/, "Footer commercial mail link is missing");
 assert.match(html, /tel:\+244948806673/, "Footer telephone link is missing");
 assert.match(html, /SOURCE AO/, "Source AO footer link is missing");
