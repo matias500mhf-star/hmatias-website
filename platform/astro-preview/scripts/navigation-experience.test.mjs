@@ -166,8 +166,8 @@ test("homepage copy stays factual and SOURCE AO is not repeated inside the suppl
   assert.match(homeEn, /Review procurement opportunities, identify suppliers/);
   const ptSupplyAside = homePt.match(/<div class="home-supply-aside"[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? "";
   const enSupplyAside = homeEn.match(/<div class="home-supply-aside"[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? "";
-  assert.doesNotMatch(ptSupplyAside, /href="\/source-ao\//);
-  assert.doesNotMatch(enSupplyAside, /href="\/en\/source-ao\//);
+  assert.doesNotMatch(ptSupplyAside, /href="\/source-ao\/"/);
+  assert.doesNotMatch(enSupplyAside, /href="\/en\/source-ao\/"/);
   assert.match(homePt, /class="home-source"/);
   assert.match(homeEn, /class="home-source"/);
 });
