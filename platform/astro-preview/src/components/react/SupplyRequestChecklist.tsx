@@ -84,7 +84,7 @@ export default function SupplyRequestChecklist({ language, rfqHref }: SupplyRequ
         <div className="supply-checklist-layout hmtw:grid hmtw:gap-8">
           <header className="hmtw:flex hmtw:flex-col hmtw:gap-3">
             <p className="hmtw:text-xs hmtw:font-bold hmtw:uppercase hmtw:tracking-[0.16em] hmtw:text-hm-gold">{content.eyebrow}</p>
-            <h2 id="supply-request-checklist-heading" className="hmtw:text-2xl hmtw:font-semibold hmtw:leading-tight hmtw:tracking-tight hmtw:text-hm-navy">{content.title}</h2>
+            <h2 id="supply-request-checklist-heading" className="hmtw:text-2xl hmtw:font-semibold hmtw:font-hm-display hmtw:leading-tight hmtw:tracking-tight hmtw:text-hm-navy">{content.title}</h2>
             <p className="hmtw:text-sm hmtw:leading-relaxed hmtw:text-hm-muted">{content.description}</p>
           </header>
           <div className="supply-checklist-content hmtw:flex hmtw:flex-col hmtw:gap-4">
