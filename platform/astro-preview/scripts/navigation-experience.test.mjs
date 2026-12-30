@@ -14,6 +14,9 @@ const projectsComponent = await readFile(new URL("../src/components/ProjectGalle
 const projectData = await readFile(new URL("../src/data/projects.ts", import.meta.url), "utf8");
 const contact = await readFile(new URL("../src/components/ContactSection.astro", import.meta.url), "utf8");
 const footer = await readFile(new URL("../src/components/SiteFooter.astro", import.meta.url), "utf8");
+const tailwindTheme = await readFile(new URL("../src/styles/tailwind.utilities.css", import.meta.url), "utf8");
+const semanticTokens = await readFile(new URL("../src/styles/design-tokens.css", import.meta.url), "utf8");
+const supplyChecklist = await readFile(new URL("../src/components/react/SupplyRequestChecklist.tsx", import.meta.url), "utf8");
 
 test("navigation is a clear bilingual institutional mega menu with five stable categories", () => {
   assert.match(header, /id="hm-navigation-overlay"/);
@@ -114,7 +117,9 @@ test("homepage service cards are concise and compact on desktop and mobile", () 
   assert.match(homeStyles, /min-height: 154px/);
   assert.match(homeStyles, /min-height: 124px/);
   assert.match(homeStyles, /\.service-list/);
-  assert.match(homeStyles, /padding-top: 45px/);
+  assert.match(homeStyles, /padding:45px 20px/);
+  assert.doesNotMatch(homeStyles, /min-height:238px|min-height:205px/);
+  assert.doesNotMatch(homeStyles, /Compact corporate homepage rhythm/);
 });
 
 test("homepage copy, contact punctuation and footer spelling follow the HMATIAS editorial standard", () => {
@@ -137,4 +142,31 @@ test("homepage work gallery includes all three verified authentic photographs", 
   assert.match(projectData, /title: "Instalações Técnicas Embutidas"/);
   assert.match(projectData, /alt: "Interior em construção com alvenaria, tubagens e caixas técnicas embutidas"/);
   assert.match(projectsComponent, /quality=\{92\}/);
+});
+
+test("Tailwind v4 and React use the shared HMATIAS design tokens", () => {
+  assert.match(tailwindTheme, /@theme prefix\(hmtw\)/);
+  for (const token of ["--color-hm-navy", "--color-hm-blue", "--color-hm-gold", "--color-hm-muted", "--radius-hm-panel", "--shadow-hm-panel"]) {
+    assert.ok(tailwindTheme.includes(token), "Missing Tailwind design token: " + token);
+  }
+  for (const token of ["--hm-surface-page", "--hm-border-subtle", "--hm-text-primary", "--hm-accent", "--hm-ease-premium"]) {
+    assert.ok(semanticTokens.includes(token), "Missing semantic design token: " + token);
+  }
+  assert.match(supplyChecklist, /hmtw:bg-hm-navy/);
+  assert.match(supplyChecklist, /hmtw:border-hm-line/);
+  assert.match(supplyChecklist, /hmtw:text-hm-muted/);
+  assert.doesNotMatch(supplyChecklist, /hmtw:[^" ]*#[0-9a-fA-F]{3,8}/, "React components should not duplicate arbitrary brand colours");
+});
+
+test("homepage copy stays factual and SOURCE AO is not repeated inside the supply block", () => {
+  assert.match(homePt, /Construção civil, remodelação, manutenção de instalações e fornecimento técnico para empresas e instituições/);
+  assert.match(homePt, /Consulte oportunidades de contratação, identifique fornecedores/);
+  assert.match(homeEn, /Civil construction, refurbishment, facilities maintenance and technical supply for businesses and institutions/);
+  assert.match(homeEn, /Review procurement opportunities, identify suppliers/);
+  const ptSupplyAside = homePt.match(/<div class="home-supply-aside"[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? "";
+  const enSupplyAside = homeEn.match(/<div class="home-supply-aside"[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? "";
+  assert.doesNotMatch(ptSupplyAside, /source-ao\//);
+  assert.doesNotMatch(enSupplyAside, /source-ao\//);
+  assert.match(homePt, /class="home-source"/);
+  assert.match(homeEn, /class="home-source"/);
 });
