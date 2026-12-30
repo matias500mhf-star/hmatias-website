@@ -305,8 +305,12 @@ assert.doesNotMatch(html, /class="hero-slogan"/, "Portuguese homepage must not r
 assert.doesNotMatch(footerHtml ?? "", /class="footer-slogan"/, "Portuguese footer must remain factual and must not reintroduce a generic slogan");
 assert.doesNotMatch(englishHomeHtml, /class="hero-slogan"/, "English homepage must not reintroduce the generic hero slogan");
 assert.doesNotMatch(englishFooterHtml ?? "", /class="footer-slogan"/, "English footer must remain factual and must not reintroduce a generic slogan");
-assert.match(html, /ARQUITECTURA CONCEPTUAL · IMAGEM ILUSTRATIVA/, "Portuguese conceptual Hero must be labelled as illustrative");
-assert.match(englishHomeHtml, /CONCEPTUAL ARCHITECTURE · ILLUSTRATIVE IMAGE/, "English conceptual Hero must be labelled as illustrative");
+assert.match(html, /class="hero-photo-note"/, "Portuguese hero must identify the authentic project photograph");
+assert.match(html, /projeto-2\./i, "Portuguese hero must use the approved HMATIAS project photograph");
+assert.doesNotMatch(html, /ARQUITECTURA CONCEPTUAL|IMAGEM ILUSTRATIVA/, "Portuguese hero must not retain the retired conceptual-image label");
+assert.match(englishHomeHtml, /class="hero-photo-note"/, "English hero must identify the authentic project photograph");
+assert.match(englishHomeHtml, /projeto-2\./i, "English hero must use the approved HMATIAS project photograph");
+assert.doesNotMatch(englishHomeHtml, /CONCEPTUAL ARCHITECTURE|ILLUSTRATIVE IMAGE/, "English hero must not retain the retired conceptual-image label");
 assert.match(html, /Instalações Técnicas Embutidas/, "Portuguese homepage gallery must include embedded technical installations");
 assert.match(englishHomeHtml, /Embedded Technical Installations/, "English homepage gallery must include embedded technical installations");
 
