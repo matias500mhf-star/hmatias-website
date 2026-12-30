@@ -987,7 +987,7 @@ const englishRoutes = [
   ["en/office-remodelling", /Office and commercial premises remodelling/, /Proposal after site assessment/],
   ["en/facilities", /Facilities and/, /Building maintenance/],
   ["en/clean", /Cleaning and hygiene products for business supply/, /Identify the item, required quantity, format and delivery location to request a quotation/],
-  ["en/supply", /Four catalogues\./, /Shakti Pumps.*SYNVOR Industrial/s],
+  ["en/supply", /Tools, pumping, cutting and <em>professional protection\./, /Shakti Pumps.*SYNVOR Industrial/s],
   ["en/business-services", /Administrative,/, /Professional CV structuring/],
   ["en/works-catalogue", /Works catalogue/, /Metal roof intervention/],
   ["en/blog", /Updates and technical insight/, /LATEST PUBLICATION/],
