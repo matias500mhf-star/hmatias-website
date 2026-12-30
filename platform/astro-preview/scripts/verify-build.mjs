@@ -1314,7 +1314,8 @@ for (const pagePath of generatedPages) {
   const canonicalMatch = pageHtml.match(/<link rel="canonical" href="([^"]+)"/);
   assert.ok(canonicalMatch, "Every generated page must have an absolute canonical URL: " + relativePagePath);
   assert.equal(new URL(canonicalMatch[1]).origin, configuredSite.origin, "Canonical must use the resolved site domain: " + relativePagePath);
-  assert.doesNotMatch(pageHtml, /href=["']https?:\/\/[^"']*\.vercel\.app/i, "Published navigation must not link to a Vercel preview: " + relativePagePath);
+  // Only anchors are navigation; canonical and social metadata legitimately use the preview origin during isolated QA.
+  assert.doesNotMatch(pageHtml, /<a\b[^>]*\bhref=["']https?:\/\/[^"']*\.vercel\.app/i, "Published navigation must not link to a Vercel preview: " + relativePagePath);
   assert.doesNotMatch(pageHtml, /href=["'][^"']*[?&]utm_source=/i, "Published navigation must not retain campaign tracking parameters: " + relativePagePath);
   if (productionIndexingEnabled) {
     assert.doesNotMatch(pageHtml, /https?:\/\/[^"']*\.vercel\.app/i, "Official production pages must not expose Vercel preview URLs: " + relativePagePath);
