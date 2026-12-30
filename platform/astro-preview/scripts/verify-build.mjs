@@ -144,7 +144,7 @@ for (const href of [
   assert.ok(html.includes('href="' + href + '"'), "Portuguese contextual navigation destination is missing: " + href);
 }
 assert.match(html, /class="hm-menu-trigger"/, "Menu trigger is missing");
-assert.match(html, /class="hm-header-cta"[^>]*href="#contacto"/, "Portuguese header must provide direct commercial contact");
+assert.match(html, /<a\b[^>]*class="[^"]*hm-header-cta[^"]*"[^>]*href="#contacto"/, "Portuguese header must provide direct commercial contact");
 const englishHomeHtml = readFileSync(join(outDir, "en", "index.html"), "utf8");
 const englishMenuTabsHtml = englishHomeHtml.match(/<nav class="hm-navigation-tabs"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
 assert.ok(englishMenuTabsHtml, "English contextual navigation tabs are missing");
@@ -160,7 +160,7 @@ for (const href of [
 ]) {
   assert.ok(englishHomeHtml.includes('href="' + href + '"'), "English contextual navigation destination is missing: " + href);
 }
-assert.match(englishHomeHtml, /class="hm-header-cta"[^>]*href="#contact"/, "English header must provide direct commercial contact");
+assert.match(englishHomeHtml, /<a\b[^>]*class="[^"]*hm-header-cta[^"]*"[^>]*href="#contact"/, "English header must provide direct commercial contact");
 assert.match(html, /mailto:geral@comercialhmatiasps\.com/, "Footer commercial mail link is missing");
 assert.match(html, /tel:\+244948806673/, "Footer telephone link is missing");
 assert.match(html, /SOURCE AO/, "Source AO footer link is missing");
