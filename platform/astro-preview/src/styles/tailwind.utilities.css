@@ -1,4 +1,29 @@
 @layer theme, base, components, utilities;
 @import "tailwindcss/theme.css" layer(theme) prefix(hmtw);
+
+/*
+ * HMATIAS design tokens for Tailwind CSS v4.
+ * The hmtw prefix isolates utilities from the existing institutional CSS.
+ */
+@theme prefix(hmtw) {
+  --color-hm-navy: #062d56;
+  --color-hm-navy-deep: #031f3d;
+  --color-hm-blue: #0b477c;
+  --color-hm-blue-accessible: #005aa8;
+  --color-hm-gold: #c99a38;
+  --color-hm-ink: #102d4d;
+  --color-hm-muted: #526273;
+  --color-hm-line: #d7e1eb;
+  --color-hm-paper: #f8fbfe;
+  --color-hm-surface: #eef4f8;
+  --font-hm-display: "HMATIAS Manrope", "HMATIAS Inter", Inter, Arial, sans-serif;
+  --font-hm-sans: "HMATIAS Inter", Inter, Arial, sans-serif;
+  --font-hm-mono: "HMATIAS IBM Plex Mono", "Courier New", monospace;
+  --radius-hm-card: 1rem;
+  --radius-hm-panel: 1.25rem;
+  --shadow-hm-panel: 0 12px 32px rgb(11 39 69 / 7%);
+  --ease-hm-premium: cubic-bezier(.2, .75, .25, 1);
+}
+
 /* Keep utilities outside named layers so they can coexist with the legacy unlayered stylesheet. */
 @import "tailwindcss/utilities.css" prefix(hmtw);
