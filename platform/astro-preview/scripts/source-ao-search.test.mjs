@@ -48,7 +48,7 @@ test("HMATIAS PT/EN navigation uses the contextual digital menu and localised pa
   assert.ok(header.includes('aria-controls="hm-panel-supply"'));
   assert.match(header, /data-menu-panel="supply"/);
   assert.match(header, /\{isEnglish \? "Supply" : "Fornecimento"\}/);
-  assert.match(header, /\{isEnglish \? "Construction, remodelling" : "Construção e remodelação"\}/);
+  assert.match(header, /\{isEnglish \? "Construction and remodelling" : "Construção e remodelação"\}/);
   assert.match(header, /\{isEnglish \? "Explore SOURCE AO" : "Conhecer SOURCE AO"\}/);
   assert.match(header, /aria-orientation/);
   assert.match(header, /ArrowDown/);
