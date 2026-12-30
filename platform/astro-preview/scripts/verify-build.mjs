@@ -1094,7 +1094,7 @@ const portugueseAbout = readFileSync(join(outDir, "empresa", "index.html"), "utf
 const portugueseArticle = readFileSync(join(outDir, "blog", "como-preparar-um-pedido-de-cotacao", "index.html"), "utf8");
 const englishBlogArticle = readFileSync(join(outDir, "en", "blog", "how-to-prepare-a-comparable-supply-quotation", "index.html"), "utf8");
 const languageSwitchHref = (pageHtml) => {
-  const anchor = pageHtml.match(/<a\b(?=[^>]*\bclass="language-switch")[^>]*>/)?.[0] ?? "";
+  const anchor = pageHtml.match(/<a\b(?=[^>]*\bclass="[^"]*\blanguage-switch\b[^"]*")[^>]*>/)?.[0] ?? "";
   return anchor.match(/\bhref="([^"]+)"/)?.[1] ?? null;
 };
 assert.equal(languageSwitchHref(html), "/en/", "Portuguese homepage must switch to the English homepage");
