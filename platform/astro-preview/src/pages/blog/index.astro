@@ -10,7 +10,7 @@ const featured = posts[0];
 const featuredDate = featured?.data.pubDate.toLocaleDateString("pt-AO",{day:"2-digit",month:"long",year:"numeric"});
 const editorialGroup = (post: CollectionEntry<"blog">) => {
   if (post.data.contentType === "case-study") return "Obras documentadas";
-  if (post.data.contentType === "news" || post.data.contentType === "update") return "Novidades e actualizações";
+  if (post.data.contentType === "news" || post.data.contentType === "update") return "Novidades e atualizações";
   return "Guias técnicos";
 };
 const categories = [...new Set(posts.map(editorialGroup))];
@@ -23,7 +23,7 @@ const categoryGroups = categories.map((category)=>({name:category,id:"categoria-
     <section class="editorial-hero" aria-labelledby="pages-blog-index-section-1-heading">
       <p class="section-kicker">HMATIAS / BLOG</p>
       <h1 id="pages-blog-index-section-1-heading">Novidades e conhecimento técnico.<br /><em>Registos de obra e guias práticos.</em></h1>
-      <p class="editorial-lead">Actualizações da empresa, guias técnicos e registos de obra documentados. As publicações são ordenadas por data e separadas pela sua natureza editorial: novidades, conhecimento técnico e trabalhos documentados. Só os conteúdos classificados como novidade ou actualização aparecem nessa secção.</p>
+      <p class="editorial-lead">Atualizações da empresa, guias técnicos e registos de obra documentados. As publicações são ordenadas por data e separadas pela sua natureza editorial: novidades, conhecimento técnico e trabalhos documentados. Só os conteúdos classificados como novidade ou atualização aparecem nessa secção.</p>
     </section>
     <section class="editorial-body" aria-label="Artigos e temas">
       {featured && <>
@@ -33,7 +33,7 @@ const categoryGroups = categories.map((category)=>({name:category,id:"categoria-
             <img src={responsiveImageUrl(featured.data.coverImage, 1200, 16 / 9)} srcset={responsiveImageSrcset(featured.data.coverImage, 16 / 9)} sizes="(max-width: 650px) calc(100vw - 88px), (max-width: 760px) calc(100vw - 112px), (max-width: 1100px) min(42vw, 420px), 440px" alt={featured.data.coverAlt} width="1200" height="675" loading="eager" fetchpriority="high" decoding="async" />
             <figcaption>Imagem ilustrativa; não representa um trabalho específico da HMATIAS. Crédito fotográfico: <a href={featured.data.coverCreditUrl} target="_blank" rel="noopener noreferrer">{featured.data.coverCredit}</a>, via Unsplash.</figcaption>
           </figure>
-          <p class="editorial-meta">{featured.data.contentType==="case-study"?"REGISTO DE OBRA DOCUMENTADA":featured.data.contentType==="news"||featured.data.contentType==="update"?"NOVIDADE / ACTUALIZAÇÃO":"GUIA TÉCNICO"} · {featured.data.category.toUpperCase()} · {featured.data.readingMinutes} MIN DE LEITURA</p>
+          <p class="editorial-meta">{featured.data.contentType==="case-study"?"REGISTO DE OBRA DOCUMENTADA":featured.data.contentType==="news"||featured.data.contentType==="update"?"NOVIDADE / ATUALIZAÇÃO":"GUIA TÉCNICO"} · {featured.data.category.toUpperCase()} · {featured.data.readingMinutes} MIN DE LEITURA</p>
           <h2><a href={"/blog/"+featured.id+"/"}>{featured.data.title}</a></h2>
           <p>{featured.data.description}</p>
           <a class="editorial-read-link" href={"/blog/"+featured.id+"/"}>Ler o artigo <span aria-hidden="true">↗</span></a>
@@ -51,7 +51,7 @@ const categoryGroups = categories.map((category)=>({name:category,id:"categoria-
                 <img src={responsiveImageUrl(post.data.coverImage, 1200, 16 / 9)} srcset={responsiveImageSrcset(post.data.coverImage, 16 / 9)} sizes="(max-width: 650px) calc(100vw - 76px), (max-width: 900px) calc((100vw - 142px) / 2), (max-width: 1119px) calc((100vw - 194px) / 3), 309px" alt={post.data.coverAlt} width="1200" height="675" loading="lazy" decoding="async" />
                 <figcaption>Imagem ilustrativa; não representa um trabalho específico da HMATIAS. Crédito fotográfico: <a href={post.data.coverCreditUrl} target="_blank" rel="noopener noreferrer">{post.data.coverCredit}</a>, via Unsplash.</figcaption>
               </figure>
-              <p class="editorial-card-type">{post.data.contentType==="case-study"?"Registo de obra documentada":post.data.contentType==="news"||post.data.contentType==="update"?"Novidade / actualização":"Guia técnico"}</p>
+              <p class="editorial-card-type">{post.data.contentType==="case-study"?"Registo de obra documentada":post.data.contentType==="news"||post.data.contentType==="update"?"Novidade / atualização":"Guia técnico"}</p>
               <h3><a href={"/blog/"+post.id+"/"}>{post.data.title}</a></h3>
               <p class="editorial-card-description">{post.data.description}</p>
               <div class="editorial-card-meta"><time datetime={post.data.pubDate.toISOString()}>{post.data.pubDate.toLocaleDateString("pt-AO",{day:"2-digit",month:"short",year:"numeric"})}</time><span>{post.data.readingMinutes} min de leitura</span></div>
