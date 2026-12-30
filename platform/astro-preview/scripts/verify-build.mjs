@@ -1515,7 +1515,8 @@ for (const [items, expectedPaths, label] of [
     "/en/blog/documented-site-preparation-earthworks/"
   ], "English"]
 ]) {
-  for (const [index, path] of expectedPaths.entries()) {
+  for (const expectedPath of expectedPaths) {
+    const path = expectedPath[1];
     assert.ok(items.some((item) => item.url.endsWith(path)), label + " portfolio must link to documented record " + path);
   }
 }
