@@ -1,5 +1,5 @@
 ---
-const shareUrl = new URL(Astro.url.pathname, Astro.site ?? new URL("https://comercialhmatiasps.com")).toString();
+const shareUrl = new URL(Astro.url.pathname, "https://comercialhmatiasps.com").toString();
 const shareTitle = "Soluções arquitetónicas | HMATIAS Supply";
 const encodedShareUrl = encodeURIComponent(shareUrl);
 const encodedShareText = encodeURIComponent(`${shareTitle} — ${shareUrl}`);
