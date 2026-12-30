@@ -261,21 +261,24 @@ const contextualSupplyRfq = portugueseHomepageMain.match(/<div class=["']contact
 assert.match(contextualSupplyRfq, /href=["']\/source-ao\/smart-rfq\//,
   "The commercial contact section must retain its contextual multi-item supply RFQ route");
 assert.match(footerHtml ?? "", /footer-source-link/, "SOURCE AO must remain accessible from the footer");
-const englishHomeHtml = readFileSync(join(outDir, "en", "index.html"), "utf8");
+
 assert.doesNotMatch(englishHomeHtml, /href=["\']https?:\/\/(?:www\.)?synvor-industrial\.com\/?["\']/i, "English homepage must not link the SYNVOR logo to its external website");
-const englishNavHtml = englishHomeHtml.match(/<nav class="main-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
-assert.ok(englishNavHtml, "English primary navigation is missing");
-const expectedEnglishContactLabel = "Request a commercial quotation";
-for (const label of ["Home", "About us", "Services", "Supply", "Projects", "Blog", "SOURCE AO", expectedEnglishContactLabel]) {
-  assert.ok(englishNavHtml.includes(label), "English primary navigation is missing: " + label);
+const englishNavHtml = englishHomeHtml.match(/<nav class="hm-navigation-tabs"[^>]*>([\\s\\S]*?)<\\/nav>/)?.[1];
+assert.ok(englishNavHtml, "English contextual navigation is missing");
+for (const label of ["Company", "Solutions", "Supply", "Projects", "SOURCE AO"]) {
+  assert.ok(englishNavHtml.includes(label), "English contextual navigation is missing: " + label);
 }
-for (const href of ["/en/#inicio", "/en/about/", "/en/credibility/", "/en/#partners", "/en/#services", "/en/construction/", "/en/facilities/", "/en/supply/", "/en/business-services/", "/en/#projects", "/en/works-catalogue/", "/en/integrated-yard/", "/en/source-ao/", "/en/source-ao/radar/", "/en/source-ao/smart-rfq/", "/en/source-ao/partners/"]) {
-  assert.ok(englishNavHtml.includes('href="' + href + '"'), "English primary navigation destination is missing: " + href);
+for (const href of [
+  "/en/about/", "/en/credibility/", "/en/company-brochure/",
+  "/en/construction/", "/en/facilities/", "/en/business-services/",
+  "/en/supply/", "/en/supply/architectural-solutions/", "/en/source-ao/smart-rfq/",
+  "/en/works-catalogue/", "/en/integrated-yard/", "/en/blog/",
+  "/en/source-ao/", "/en/source-ao/radar/"
+]) {
+  assert.ok(englishHomeHtml.includes('href="' + href + '"'), "English contextual navigation destination is missing: " + href);
 }
-assert.doesNotMatch(englishNavHtml, /instagram|wa\.me/i, "Social networks must remain outside the English primary navigation");
-const servicesSubmenuEn = englishNavHtml.match(/<div id="nav-services-submenu"[^>]*>([\s\S]*?)<\/div>/)?.[1] ?? "";
-assert.doesNotMatch(servicesSubmenuEn, /href="\/en\/supply\//, "Supply must remain a direct English primary-navigation destination, not a Services submenu item");
-assert.match(englishNavHtml, /class="nav-link nav-supply"[^>]*href="\/en\/supply\/"[^>]*>Supply/, "English primary navigation must provide direct access to Supply");
+assert.match(englishHomeHtml, /class="hm-menu-trigger"/, "English menu trigger is missing");
+assert.match(englishHomeHtml, /class="header-cta hm-header-cta"[^>]*href="#contact"/, "English header must retain direct commercial contact");
 const englishFooterHtml = englishHomeHtml.match(/<footer class="site-footer"[\s\S]*?<\/footer>/)?.[0];
 assert.ok(englishFooterHtml, "English homepage footer is missing");
 const englishFooterOrder = ["footer-identity", "footer-explore", "footer-operations", "footer-contacts"]
@@ -302,26 +305,39 @@ assert.doesNotMatch(html, /class="hero-slogan"/, "Portuguese homepage must not r
 assert.doesNotMatch(footerHtml ?? "", /class="footer-slogan"/, "Portuguese footer must remain factual and must not reintroduce a generic slogan");
 assert.doesNotMatch(englishHomeHtml, /class="hero-slogan"/, "English homepage must not reintroduce the generic hero slogan");
 assert.doesNotMatch(englishFooterHtml ?? "", /class="footer-slogan"/, "English footer must remain factual and must not reintroduce a generic slogan");
-assert.match(html, /Vista panorâmica de uma estrutura metálica em montagem sobre apoios de alvenaria/i, "Portuguese homepage hero must use the metal-structure photograph");
-assert.match(html, /Instalações Técnicas Embutidas/, "Portuguese homepage gallery must use embedded installations in place of the metal-structure photograph");
-assert.match(englishHomeHtml, /Panoramic view of a metal structure being assembled over masonry supports/i, "English homepage hero must use the metal-structure photograph");
-assert.match(englishHomeHtml, /Embedded Technical Installations/, "English homepage gallery must use embedded installations in place of the metal-structure photograph");
-const ptHeroStart = html.indexOf('<section class="hero"');
-const ptHeroEnd = html.indexOf("</section>", ptHeroStart);
-const ptServicesStart = html.indexOf('<section class="services');
-assert.ok(ptHeroStart >= 0 && ptHeroEnd > ptHeroStart && ptServicesStart > ptHeroEnd, "Portuguese homepage must proceed directly from its hero to the service areas");
-const enHeroStart = englishHomeHtml.indexOf('<section class="hero"');
-const enHeroEnd = englishHomeHtml.indexOf("</section>", enHeroStart);
-const enServicesStart = englishHomeHtml.indexOf('<section class="services');
-assert.ok(enHeroStart >= 0 && enHeroEnd > enHeroStart && enServicesStart > enHeroEnd, "English homepage must proceed directly from its hero to the service areas");
-assert.match(html, /Ferramentas diamantadas/, "Portuguese homepage Supply summary must name the HMATIAS technical catalogue");
-assert.match(html, /Shakti Pumps/, "Portuguese homepage Supply summary must identify the pumping catalogue");
-assert.match(html, /SYNVOR Industrial/, "Portuguese homepage Supply summary must identify the diamond-tool catalogue");
-assert.match(html, /ADY-FERRAZ/, "Portuguese homepage Supply summary must identify the PPE/workwear catalogue");
-assert.match(englishHomeHtml, /diamond-tool references/, "English homepage Supply summary must name the HMATIAS technical catalogue");
-assert.match(englishHomeHtml, /Shakti Pumps/, "English homepage Supply summary must identify the pumping catalogue");
-assert.match(englishHomeHtml, /SYNVOR Industrial/, "English homepage Supply summary must identify the diamond-tool catalogue");
-assert.match(englishHomeHtml, /ADY-FERRAZ/, "English homepage Supply summary must identify the PPE/workwear catalogue");
+assert.match(html, /ARQUITECTURA CONCEPTUAL · IMAGEM ILUSTRATIVA/, "Portuguese conceptual Hero must be labelled as illustrative");
+assert.match(englishHomeHtml, /CONCEPTUAL ARCHITECTURE · ILLUSTRATIVE IMAGE/, "English conceptual Hero must be labelled as illustrative");
+assert.match(html, /Instalações Técnicas Embutidas/, "Portuguese homepage gallery must include embedded technical installations");
+assert.match(englishHomeHtml, /Embedded Technical Installations/, "English homepage gallery must include embedded technical installations");
+
+const ptHeroStart = html.indexOf('<section class="hero hero-architectural hero-premium"');
+const ptIntroStart = html.indexOf('<section class="home-intro"');
+const ptServicesStart = html.indexOf('<section class="services section-pad"');
+const ptProjectsStart = html.indexOf('<section class="portfolio section-pad"');
+const ptSupplyStart = html.indexOf('<section class="home-supply"');
+const ptSourceStart = html.indexOf('<section class="home-source"');
+const ptSectionOrder = [ptHeroStart, ptIntroStart, ptServicesStart, ptProjectsStart, ptSupplyStart, ptSourceStart];
+assert.ok(ptSectionOrder.every((position) => position >= 0), "Portuguese homepage must render every approved section");
+assert.ok(ptSectionOrder.every((position, index) => index === 0 || position > ptSectionOrder[index - 1]),
+  "Portuguese homepage must preserve Hero, introduction, capabilities, work records, supply and SOURCE AO order");
+
+const enHeroStart = englishHomeHtml.indexOf('<section class="hero hero-architectural hero-premium"');
+const enIntroStart = englishHomeHtml.indexOf('<section class="home-intro"');
+const enServicesStart = englishHomeHtml.indexOf('<section class="services section-pad"');
+const enProjectsStart = englishHomeHtml.indexOf('<section class="portfolio section-pad"');
+const enSupplyStart = englishHomeHtml.indexOf('<section class="home-supply"');
+const enSourceStart = englishHomeHtml.indexOf('<section class="home-source"');
+const enSectionOrder = [enHeroStart, enIntroStart, enServicesStart, enProjectsStart, enSupplyStart, enSourceStart];
+assert.ok(enSectionOrder.every((position) => position >= 0), "English homepage must render every approved section");
+assert.ok(enSectionOrder.every((position, index) => index === 0 || position > enSectionOrder[index - 1]),
+  "English homepage must preserve Hero, introduction, capabilities, work records, supply and SOURCE AO order");
+
+for (const label of ["Ferramentas diamantadas", "sistemas de bombagem", "equipamentos de protecção individual", "fardamento profissional"]) {
+  assert.ok(html.includes(label), "Portuguese homepage Supply summary must identify the product family: " + label);
+}
+for (const label of ["Diamond tools", "pumping systems", "personal protective equipment", "professional workwear"]) {
+  assert.ok(englishHomeHtml.includes(label), "English homepage Supply summary must identify the product family: " + label);
+}
 assert.doesNotMatch(html, /home-2027|projetos-2027|Soluções 2027/i, "Portuguese homepage must keep dynamic initiatives in the Blog, not on the homepage");
 assert.doesNotMatch(englishHomeHtml, /home-2027|projects-2027|2027 solutions/i, "English homepage must keep dynamic initiatives in the Blog, not on the homepage");
 assert.match(footerHtml ?? "", /<a\b[^>]*href="\/empresa\/"[^>]*>\s*Sobre a HMATIAS\s*<\/a>/, "Footer About link must point to the About page");
