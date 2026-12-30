@@ -123,11 +123,11 @@ assert.match(html, /alt="Interior em construção com alvenaria, tubagens e caix
 const copyrightLine = html.match(/<p class="footer-legal-id">([\s\S]*?)<\/p>/)?.[1] ?? "";
 assert.ok(copyrightLine.includes("HMATIAS"), "Footer copyright must contain the Latin company name");
 assert.doesNotMatch(copyrightLine, /[\u0370-\u03FF]/, "Footer copyright must not use Greek lookalike characters");
-assert.match(html, /Projectos em desenvolvimento/, "Portuguese footer must follow the established pre-agreement spelling");
+assert.match(html, /Projetos em desenvolvimento/, "Portuguese footer must follow the established pre-agreement spelling");
 assert.match(html, /Voltar ao topo/, "Footer back-to-top link is missing");
 const menuTabsHtml = html.match(/<nav class="hm-navigation-tabs"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
 assert.ok(menuTabsHtml, "Contextual primary navigation tabs are missing");
-for (const label of ["Empresa", "Soluções", "Fornecimento", "Projectos", "SOURCE AO"]) {
+for (const label of ["Empresa", "Soluções", "Fornecimento", "Projetos", "SOURCE AO"]) {
   assert.ok(menuTabsHtml.includes(label), "Portuguese contextual navigation is missing: " + label);
 }
 for (const key of ["company", "solutions", "supply", "projects", "source"]) {
@@ -1456,7 +1456,7 @@ for (const pagePath of generatedPages) {
   assert.ok(pageNav, "Every generated corporate page must render the stable contextual navigation: " + relativePagePath);
   const expectedNavigationLabels = isEnglishPage
     ? ["Company", "Solutions", "Supply", "Projects", "SOURCE AO"]
-    : ["Empresa", "Soluções", "Fornecimento", "Projectos", "SOURCE AO"];
+    : ["Empresa", "Soluções", "Fornecimento", "Projetos", "SOURCE AO"];
   for (const label of expectedNavigationLabels) {
     assert.ok(pageNav.includes(label), "Contextual navigation label " + label + " is missing: " + relativePagePath);
   }
