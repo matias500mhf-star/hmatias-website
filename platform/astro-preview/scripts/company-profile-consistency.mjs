@@ -45,7 +45,8 @@ for (const path of ["src/pages/facilities/index.astro", "src/pages/en/facilities
 
 for (const path of ["src/pages/empresa/index.astro", "src/pages/en/about/index.astro"]) {
   const page = readFileSync(resolve(process.cwd(), path), "utf8");
-  assert.doesNotMatch(page, /<section class="about-purpose|<section class="about-process/, `${path} must not contain duplicate company-process sections.`);
+  assert.doesNotMatch(page, /<section class="about-purpose/, `${path} must not reintroduce the retired purpose-card section.`);
+  assert.equal((page.match(/<section class="about-process\b/g) || []).length, 1, `${path} must contain exactly one concise company-process section.`);
 }
 
 const footer = readFileSync(resolve(process.cwd(), "src/components/SiteFooter.astro"), "utf8");
