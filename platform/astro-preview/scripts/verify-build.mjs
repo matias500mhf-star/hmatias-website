@@ -263,7 +263,7 @@ assert.match(contextualSupplyRfq, /href=["']\/source-ao\/smart-rfq\//,
 assert.match(footerHtml ?? "", /footer-source-link/, "SOURCE AO must remain accessible from the footer");
 
 assert.doesNotMatch(englishHomeHtml, /href=["\']https?:\/\/(?:www\.)?synvor-industrial\.com\/?["\']/i, "English homepage must not link the SYNVOR logo to its external website");
-const englishNavHtml = englishHomeHtml.match(/<nav class="hm-navigation-tabs"[^>]*>([\\s\\S]*?)<\\/nav>/)?.[1];
+const englishNavHtml = englishMenuTabsHtml;
 assert.ok(englishNavHtml, "English contextual navigation is missing");
 for (const label of ["Company", "Solutions", "Supply", "Projects", "SOURCE AO"]) {
   assert.ok(englishNavHtml.includes(label), "English contextual navigation is missing: " + label);
@@ -1469,7 +1469,6 @@ for (const pagePath of generatedPages) {
     ? new RegExp('href="(?:#contact|/en/contact/)"')
     : new RegExp('href="(?:#contacto|/contacto/)"');
   assert.match(pageHeader, expectedHeaderContactHref,
-    "The header contact CTA must point to the correct language contact destination: " + relativePagePath);
     "The header contact CTA must point to the correct language contact destination: " + relativePagePath);
 
   const pageFooter = pageFooterMatches[0][0];
