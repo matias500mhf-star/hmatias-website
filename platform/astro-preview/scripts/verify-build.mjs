@@ -494,7 +494,7 @@ assert.ok(supplyHtml.includes("Não encontrou a referência?") && supplyHtml.inc
 assert.ok(!supplyHtml.includes("supplySearchInput") && !supplyHtml.includes("supplyProductGrid") && !supplyHtml.includes("supplyCatalogData") && !supplyHtml.includes("supplyQuoteCart") && !supplyHtml.includes("108 referências"), "Supply homepage must not carry the detailed catalogue or long product list");
 assert.ok(!supplyHtml.includes("hmatias-ferramentas-diamantadas-2026.pdf") && !supplyHtml.includes("PREVIEW · PRODUTO DIGITAL") && !supplyHtml.includes("IMAGEM DE REFERÊNCIA · PERFIS E LOGÍSTICA DE FORNECIMENTO"), "Supply must not publish broken PDFs or preview labels");
 const supplyImgCount = (supplyHtml.match(/<img/g) || []).length;
-const supplyImgWithAltCount = (supplyHtml.match(/<img[^>]*\balt(?:=|\\s|>)/g) || []).length;
+const supplyImgWithAltCount = (supplyHtml.match(/<img[^>]*\balt(?:=|\s|>)/g) || []).length;
 assert.equal(supplyImgWithAltCount, supplyImgCount, "Every Supply image must have alt text");
 
 const englishSupplyPath = join(outDir, "en", "supply", "index.html");
@@ -510,7 +510,7 @@ assert.ok(englishSupplyHtml.includes('href="/en/source-ao/smart-rfq/'), "English
 assert.ok(englishSupplyHtml.includes("Could not find the reference?") && englishSupplyHtml.includes("manufacturer or model") && englishSupplyHtml.includes("delivery location"), "English Supply must explain what to provide for an off-catalogue request");
 assert.ok(!englishSupplyHtml.includes("supplySearchInput") && !englishSupplyHtml.includes("supplyProductGrid") && !englishSupplyHtml.includes("supplyCatalogData") && !englishSupplyHtml.includes("supplyQuoteCart") && !englishSupplyHtml.includes("108 references"), "English Supply homepage must not carry the detailed catalogue or long product list");
 const englishSupplyImgCount = (englishSupplyHtml.match(/<img/g) || []).length;
-const englishSupplyImgWithAltCount = (englishSupplyHtml.match(/<img[^>]*\balt(?:=|\\s|>)/g) || []).length;
+const englishSupplyImgWithAltCount = (englishSupplyHtml.match(/<img[^>]*\balt(?:=|\s|>)/g) || []).length;
 assert.equal(englishSupplyImgWithAltCount, englishSupplyImgCount, "Every English Supply image must have alt text");
 
 for (const [route, heading, rfqPath] of [
