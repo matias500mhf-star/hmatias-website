@@ -9,39 +9,67 @@ import SiteFooter from "../components/SiteFooter.astro";
 ---
 
 <BaseLayout
-  title="HMATIAS | Construção, remodelação, manutenção e fornecimento em Angola"
-  description="A HMATIAS executa obras e remodelações, manutenção de instalações e fornecimento técnico de materiais e equipamentos para empresas, instituições e clientes particulares em Angola."
+  title="HMATIAS | Construção, remodelação, manutenção de instalações e fornecimento técnico em Angola"
+  description="A HMATIAS presta serviços de construção, remodelação, manutenção de instalações, fornecimento de materiais e equipamentos técnicos e apoio empresarial para empresas e instituições em Angola."
 >
   <SiteHeader />
-  <main>
-    <section class="hero hero-architectural" id="inicio" aria-labelledby="pages-index-section-1-heading">
+  <main class="homepage-redesign">
+    <section class="hero hero-architectural hero-premium" id="inicio" aria-labelledby="homepage-hero-heading">
       <div class="hero-copy">
-        <p class="hero-welcome">BEM-VINDO À HMATIAS</p>
-        <p class="eyebrow"><span class="eyebrow-line"></span> HMATIAS · CONSTRUÇÃO · REMODELAÇÃO · FACILITIES · FORNECIMENTO</p>
-        <h1 id="pages-index-section-1-heading">Construção, remodelação, manutenção e fornecimento técnico.</h1>
-        <p class="hero-lead">Executamos obras e remodelações, asseguramos a manutenção de instalações e fornecemos materiais e equipamentos técnicos a empresas e instituições.</p>
+        <p class="hero-welcome">HMATIAS · ANGOLA</p>
+        <p class="eyebrow"><span class="eyebrow-line"></span> CONSTRUÇÃO · FACILITIES · FORNECIMENTO</p>
+        <h1 id="homepage-hero-heading">Construção, remodelação <em>e manutenção.</em></h1>
+        <p class="hero-lead">Serviços técnicos e operacionais para empresas e instituições, complementados pelo fornecimento de materiais e equipamentos.</p>
         <div class="hero-actions">
-          <a class="button button-light" href="#contacto">Solicitar proposta <span aria-hidden="true">↓</span></a>
-          <a class="text-link text-link-light" href="#servicos">Explorar serviços <span aria-hidden="true">↘</span></a>
+          <a class="button button-light" href="#contacto">Solicitar proposta <span aria-hidden="true">↗</span></a>
+          <a class="text-link text-link-light" href="#projetos">Conhecer os trabalhos <span aria-hidden="true">↘</span></a>
         </div>
         <div class="hero-meta">
-          <span>SEDE EM VIANA · LUANDA · ANGOLA</span>
-          <span>EMPRESAS · INSTITUIÇÕES · PARTICULARES</span>
-          <span>ARQUITECTURA CONCEPTUAL · FUNDO ILUSTRATIVO</span>
+          <span>VIANA · LUANDA · ANGOLA</span>
+          <span>EMPRESAS · INSTITUIÇÕES</span>
+          <span>PORTUGUÊS / ENGLISH</span>
         </div>
       </div>
       <div class="hero-side-note hero-concept-note">ARQUITECTURA CONCEPTUAL · IMAGEM ILUSTRATIVA</div>
     </section>
 
+    <section class="home-intro" aria-labelledby="home-intro-heading">
+      <p class="home-intro-kicker">UM PARCEIRO EMPRESARIAL PRÁTICO</p>
+      <div class="home-intro-content">
+        <h2 id="home-intro-heading">Da execução do projecto à <em>operação diária.</em></h2>
+        <div class="home-intro-copy">
+          <p>A HMATIAS reúne construção civil, remodelação, manutenção de instalações e fornecimento técnico num único ponto de contacto comercial. Apoiamos empresas e instituições que valorizam um âmbito claro, execução organizada e comunicação responsável.</p>
+          <a href="/empresa/">Conhecer a HMATIAS <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
     <ServiceSection />
     <ProjectGallery />
 
-    <section class="home-supply section-pad" aria-labelledby="home-supply-heading">
+    <section class="home-supply" aria-labelledby="home-supply-heading">
       <div class="home-supply-copy">
         <p class="section-kicker">AQUISIÇÃO E FORNECIMENTO</p>
-        <h2 id="home-supply-heading">Ferramentas, bombagem,<br /><em>materiais e equipamento.</em></h2>
-        <p>Aceda às referências HMATIAS de ferramentas diamantadas, bombas e motores Shakti Pumps, discos e coroas Carbodiam e SAMEDIA, e EPI e fardamento ADY-FERRAZ. Para outras necessidades, envie a especificação, quantidade, local de entrega e prazo.</p>
-        <a class="button button-dark" href="/supply/">Ver referências e pedir cotação <span aria-hidden="true">↗</span></a>
+        <h2 id="home-supply-heading">Produtos técnicos. <em>Pesquisa orientada.</em></h2>
+        <p>Consulte referências de ferramentas diamantadas, sistemas de bombagem, produtos de corte e furação, equipamentos de protecção individual e fardamento profissional. Para outras necessidades, envie a especificação técnica, quantidade, local de entrega e prazo pretendido.</p>
+        <a class="button button-dark" href="/supply/">Explorar referências de fornecimento <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="home-supply-aside" aria-label="Destinos de aquisição e fornecimento">
+        <a href="/supply/">Catálogo de fornecimento <span aria-hidden="true">↗</span></a>
+        <a href="/source-ao/smart-rfq/">Enviar pedido de cotação estruturado <span aria-hidden="true">↗</span></a>
+        <a href="/source-ao/">Conhecer SOURCE AO <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <section class="home-source" aria-labelledby="home-source-heading">
+      <div>
+        <p class="home-source-kicker">PLATAFORMA DIGITAL DE PROCUREMENT</p>
+        <h2 id="home-source-heading">SOURCE AO. <span>Procurement conectado.</span></h2>
+        <p>Descubra oportunidades de contratação, ligue-se a fornecedores e prepare pedidos de cotação estruturados através de uma plataforma digital desenvolvida para o mercado angolano.</p>
+      </div>
+      <div class="home-source-actions">
+        <a href="/source-ao/">Explorar SOURCE AO <span aria-hidden="true">↗</span></a>
+        <a href="/source-ao/radar/">Radar de oportunidades <span aria-hidden="true">↗</span></a>
       </div>
     </section>
 
@@ -49,15 +77,4 @@ import SiteFooter from "../components/SiteFooter.astro";
     <ContactSection />
   </main>
   <SiteFooter />
-<style>
-.hero-welcome{display:inline-flex;align-items:center;gap:10px;margin:0 0 15px;padding:8px 12px;border:1px solid rgb(226 191 112 / 46%);border-radius:999px;background:rgb(255 255 255 / 5%);color:#efdba9;font-family:var(--hm-mono);font-size:9px;font-weight:700;letter-spacing:.14em;line-height:1;text-transform:uppercase}
-.hero-welcome:before{width:6px;height:6px;flex:0 0 6px;content:"";border-radius:50%;background:#dfbd75;box-shadow:0 0 0 4px rgb(223 189 117 / 12%)}
-.home-supply{background:var(--hm-light)}
-.home-supply-copy{max-width:850px}
-.home-supply-copy h2{margin:18px 0 18px;font-family:var(--hm-serif);font-size:clamp(34px,5vw,58px);font-weight:450;line-height:1.05;letter-spacing:-.045em}
-.home-supply-copy h2 em{font-weight:400}
-.home-supply-copy>p:not(.section-kicker){max-width:720px;margin:0;color:var(--hm-muted);font-size:14px;line-height:1.8}
-.home-supply-copy .button{margin-top:22px}
-@media(max-width:650px){.home-supply{padding-top:54px;padding-bottom:54px}.home-supply-copy h2{font-size:clamp(32px,9vw,44px)}.home-supply-copy .button{width:100%;justify-content:space-between}}
-</style>
 </BaseLayout>
