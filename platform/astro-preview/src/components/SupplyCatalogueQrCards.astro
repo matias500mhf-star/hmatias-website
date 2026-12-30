@@ -2,9 +2,23 @@
 interface Props {
   lang?: "pt-AO" | "en";
 }
+
+interface CatalogueItem {
+  id: string;
+  quoteHref?: string;
+  brandFamily: string;
+  analyticsCatalogue: string;
+  eyebrow: string;
+  title: string;
+  description: string;
+  href: string;
+  qr: string;
+  alt: string;
+  action: string;
+}
 const { lang = "pt-AO" } = Astro.props;
 const english = lang === "en";
-const items = english
+const items: CatalogueItem[] = english
   ? [
       {
         id: "technical-tools",
