@@ -114,8 +114,8 @@ test("homepage service cards are concise and compact on desktop and mobile", () 
   assert.match(services, /Quatro áreas de actuação, com âmbito definido/);
   assert.match(services, /Materiais · Equipamentos · EPI · Fardamento/);
   assert.match(services, /Buildings · Refurbishment · Roofing/);
-  assert.match(homeStyles, /min-height: 154px/);
-  assert.match(homeStyles, /min-height: 124px/);
+  assert.match(homeStyles, /min-height:\s*154px/);
+  assert.match(homeStyles, /min-height:\s*124px/);
   assert.match(homeStyles, /\.service-list/);
   assert.match(homeStyles, /padding:45px 20px/);
   assert.doesNotMatch(homeStyles, /min-height:238px|min-height:205px/);
