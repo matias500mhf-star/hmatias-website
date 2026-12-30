@@ -9,6 +9,11 @@ const homePt = await readFile(new URL("../src/pages/index.astro", import.meta.ur
 const homeEn = await readFile(new URL("../src/pages/en/index.astro", import.meta.url), "utf8");
 const heroPayload = await readFile(new URL("../src/data/hmatias-architectural-hero.webp.b64", import.meta.url), "utf8");
 const heroBuilder = await readFile(new URL("./prepare-hero-image.mjs", import.meta.url), "utf8");
+const services = await readFile(new URL("../src/components/ServiceSection.astro", import.meta.url), "utf8");
+const projectsComponent = await readFile(new URL("../src/components/ProjectGallery.astro", import.meta.url), "utf8");
+const projectData = await readFile(new URL("../src/data/projects.ts", import.meta.url), "utf8");
+const contact = await readFile(new URL("../src/components/ContactSection.astro", import.meta.url), "utf8");
+const footer = await readFile(new URL("../src/components/SiteFooter.astro", import.meta.url), "utf8");
 
 test("navigation is a clear bilingual institutional mega menu with five stable categories", () => {
   assert.match(header, /id="hm-navigation-overlay"/);
@@ -100,4 +105,36 @@ test("architectural hero asset is prepared as a valid WebP before Astro compilat
   assert.ok(heroBuilder.includes('.replace(/\\s+/g, "")'), "whitespace is removed before base64 decoding");
   assert.ok(heroPayload.trim().length > 15_000, "hero payload should be complete and not a truncated upload");
   assert.match(homeStyles, /url\("\/images\/hmatias-architectural-hero\.webp"\)/);
+});
+
+test("homepage service cards are concise and compact on desktop and mobile", () => {
+  assert.match(services, /Quatro áreas de actuação, com âmbito definido/);
+  assert.match(services, /Materiais · Equipamentos · EPI · Fardamento/);
+  assert.match(services, /Buildings · Refurbishment · Roofing/);
+  assert.match(homeStyles, /min-height: 154px/);
+  assert.match(homeStyles, /min-height: 124px/);
+  assert.match(homeStyles, /\.service-list/);
+  assert.match(homeStyles, /padding-top: 45px/);
+});
+
+test("homepage copy, contact punctuation and footer spelling follow the HMATIAS editorial standard", () => {
+  assert.match(homePt, /Pesquisa orientada/);
+  assert.doesNotMatch(homePt, /Posouisa orientada/);
+  assert.match(contact, /Atendemos empresas, instituições e clientes particulares\. Descreva a obra, o serviço ou o fornecimento pretendido, a localização e o prazo\. Para materiais, indique a referência, quantidade e especificação técnica\./);
+  assert.match(contact, /\{company\.institutionalEmail\} · \{isEnglish/);
+  assert.doesNotMatch(contact, /\{company\.institutionalEmail\}\.\s*·/);
+  assert.match(footer, /Projetos in development/);
+  assert.match(footer, /Projectos em desenvolvimento/);
+  assert.match(footer, /© \{new Date\(\)\.getFullYear\(\)\} \{company\.legalName\}/);
+  assert.match(footer, /company\.legalName/);
+});
+
+test("homepage work gallery includes all three verified authentic photographs", () => {
+  assert.match(projectsComponent, /projects\.map/);
+  assert.match(projectData, /terraplanagem-preparacao-terreno\.webp/);
+  assert.match(projectData, /pavilhoes-rurais-concluidos\.webp/);
+  assert.match(projectData, /instalacoes-embutidas-construcao\.webp/);
+  assert.match(projectData, /title: "Instalações Técnicas Embutidas"/);
+  assert.match(projectData, /alt: "Interior em construção com alvenaria, tubagens e caixas técnicas embutidas"/);
+  assert.match(projectsComponent, /quality=\{92\}/);
 });
