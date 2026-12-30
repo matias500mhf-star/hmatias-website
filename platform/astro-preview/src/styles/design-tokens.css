@@ -1,0 +1,36 @@
+/*
+ * HMATIAS semantic design tokens.
+ * Shared aliases keep Astro component styles and Tailwind utilities aligned.
+ */
+:root {
+  --hm-surface-page: #f6f8fb;
+  --hm-surface-card: #ffffff;
+  --hm-surface-muted: #eef3f7;
+  --hm-surface-dark: #061b31;
+  --hm-border-subtle: #dce5ed;
+  --hm-text-primary: #102d4d;
+  --hm-text-secondary: #607286;
+  --hm-text-on-dark: #e1e9ef;
+  --hm-accent: #c99a38;
+  --hm-radius-control: 9px;
+  --hm-radius-card: 14px;
+  --hm-radius-panel: 20px;
+  --hm-shadow-card: 0 8px 24px rgb(11 39 69 / 5%);
+  --hm-shadow-panel: 0 18px 48px rgb(4 24 45 / 12%);
+  --hm-motion-fast: 160ms;
+  --hm-motion-standard: 220ms;
+  --hm-ease-premium: cubic-bezier(.2, .75, .25, 1);
+  --hm-page-max: 1500px;
+}
+
+:where(main.homepage-redesign) {
+  color: var(--hm-text-primary);
+  background: var(--hm-surface-page);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --hm-motion-fast: 0ms;
+    --hm-motion-standard: 0ms;
+  }
+}
