@@ -115,6 +115,15 @@ assert.match(html, /Construção/, "Footer construction links are missing");
 assert.match(html, /Serviços/, "Footer services links are missing");
 assert.match(html, /Contacto e localização/, "Footer contact column is missing");
 assert.match(html, /Todos os direitos reservados/, "Footer legal copyright line is missing");
+assert.match(html, /Pesquisa orientada/, "Homepage supply section must use the approved wording");
+assert.doesNotMatch(html, /Posouisa orientada/, "Homepage must not contain the corrupted supply heading");
+assert.match(html, /Atendemos empresas, instituições e clientes particulares\. Descreva a obra, o serviço ou o fornecimento pretendido, a localização e o prazo\. Para materiais, indique a referência, quantidade e especificação técnica\./, "Homepage contact introduction must remain complete and readable");
+assert.doesNotMatch(html, /info@comercialhmatiasps\.com\.\s*·/, "Institutional email must not contain an extra full stop");
+assert.match(html, /alt="Interior em construção com alvenaria, tubagens e caixas técnicas embutidas"/, "Homepage must render the third authentic embedded-installations photograph");
+const copyrightLine = html.match(/<p class="footer-legal-id">([\s\S]*?)<\/p>/)?.[1] ?? "";
+assert.ok(copyrightLine.includes("HMATIAS"), "Footer copyright must contain the Latin company name");
+assert.doesNotMatch(copyrightLine, /[\u0370-\u03FF]/, "Footer copyright must not use Greek lookalike characters");
+assert.match(html, /Projectos em desenvolvimento/, "Portuguese footer must follow the established pre-agreement spelling");
 assert.match(html, /Voltar ao topo/, "Footer back-to-top link is missing");
 const mainNavHtml = html.match(/<nav class="main-nav"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
 assert.ok(mainNavHtml, "Primary navigation is missing");
@@ -1265,7 +1274,14 @@ for (const pagePath of generatedPages) {
   }
   assert.match(pageHtml, /<title>[^<]+<\/title>/, "Every generated page must have a non-empty title: " + relativePagePath);
   assert.match(pageHtml, /<meta name="description" content="[^"]+"/, "Every generated page must have a meta description: " + relativePagePath);
-  assert.match(pageHtml, /<link rel="canonical" href="https:\/\//, "Every generated page must have an absolute canonical URL: " + relativePagePath);
+  const canonicalMatch = pageHtml.match(/<link rel="canonical" href="([^"]+)"/);
+  assert.ok(canonicalMatch, "Every generated page must have an absolute canonical URL: " + relativePagePath);
+  assert.equal(new URL(canonicalMatch[1]).origin, configuredSite.origin, "Canonical must use the resolved site domain: " + relativePagePath);
+  assert.doesNotMatch(pageHtml, /href=["']https?:\/\/[^"']*\.vercel\.app/i, "Published navigation must not link to a Vercel preview: " + relativePagePath);
+  assert.doesNotMatch(pageHtml, /href=["'][^"']*[?&]utm_source=/i, "Published navigation must not retain campaign tracking parameters: " + relativePagePath);
+  if (productionIndexingEnabled) {
+    assert.doesNotMatch(pageHtml, /https?:\/\/[^"']*\.vercel\.app/i, "Official production pages must not expose Vercel preview URLs: " + relativePagePath);
+  }
   assert.match(pageHtml, /<meta property="og:title" content="[^"]+"/, "Every generated page must have an Open Graph title: " + relativePagePath);
   assert.match(pageHtml, /<meta property="og:description" content="[^"]+"/, "Every generated page must have an Open Graph description: " + relativePagePath);
   assert.match(pageHtml, /<meta name="twitter:card" content="summary_large_image"/, "Every generated page must have a Twitter card: " + relativePagePath);
