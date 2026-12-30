@@ -1019,7 +1019,7 @@ for (const [route, heading, marker] of englishRoutes) {
   } else if (route === "en/source-ao/operations") {
     assert.ok(content.includes('class="hub-language" href="/source-ao/operations/"'), "Operations hub language switch missing: " + route);
   } else {
-    assert.ok(content.includes('class="language-switch"'), `Language switch is missing: /${route}/`);
+    assert.match(content, /class="[^"]*\\blanguage-switch\\b[^"]*"/, `Language switch is missing: /${route}/`);
   }
 }
 
