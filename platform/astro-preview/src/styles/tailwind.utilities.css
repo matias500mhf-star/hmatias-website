@@ -1,5 +1,6 @@
 @layer theme, base, components, utilities;
 @import "tailwindcss/theme.css" layer(theme) prefix(hmtw);
+@import "tailwindcss/utilities.css" prefix(hmtw);
 
 /*
  * HMATIAS design tokens for Tailwind CSS v4.
@@ -24,6 +25,3 @@
   --shadow-hm-panel: 0 12px 32px rgb(11 39 69 / 7%);
   --ease-hm-premium: cubic-bezier(.2, .75, .25, 1);
 }
-
-/* Keep utilities outside named layers so they can coexist with the legacy unlayered stylesheet. */
-@import "tailwindcss/utilities.css" prefix(hmtw);
