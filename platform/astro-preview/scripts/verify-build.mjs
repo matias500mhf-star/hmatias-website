@@ -125,7 +125,7 @@ assert.ok(copyrightLine.includes("HMATIAS"), "Footer copyright must contain the 
 assert.doesNotMatch(copyrightLine, /[\u0370-\u03FF]/, "Footer copyright must not use Greek lookalike characters");
 assert.match(html, /Projectos em desenvolvimento/, "Portuguese footer must follow the established pre-agreement spelling");
 assert.match(html, /Voltar ao topo/, "Footer back-to-top link is missing");
-const menuTabsHtml = html.match(/<nav class="hm-navigation-tabs"[^>]*>([\\s\\S]*?)<\\/nav>/)?.[1];
+const menuTabsHtml = html.match(/<nav class="hm-navigation-tabs"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
 assert.ok(menuTabsHtml, "Contextual primary navigation tabs are missing");
 for (const label of ["Empresa", "Soluções", "Fornecimento", "Projectos", "SOURCE AO"]) {
   assert.ok(menuTabsHtml.includes(label), "Portuguese contextual navigation is missing: " + label);
@@ -146,7 +146,7 @@ for (const href of [
 assert.match(html, /class="hm-menu-trigger"/, "Menu trigger is missing");
 assert.match(html, /class="hm-header-cta"[^>]*href="#contacto"/, "Portuguese header must provide direct commercial contact");
 const englishHomeHtml = readFileSync(join(outDir, "en", "index.html"), "utf8");
-const englishMenuTabsHtml = englishHomeHtml.match(/<nav class="hm-navigation-tabs"[^>]*>([\\s\\S]*?)<\\/nav>/)?.[1];
+const englishMenuTabsHtml = englishHomeHtml.match(/<nav class="hm-navigation-tabs"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
 assert.ok(englishMenuTabsHtml, "English contextual navigation tabs are missing");
 for (const label of ["Company", "Solutions", "Supply", "Projects", "SOURCE AO"]) {
   assert.ok(englishMenuTabsHtml.includes(label), "English contextual navigation is missing: " + label);
