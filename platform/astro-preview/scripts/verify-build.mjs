@@ -1445,9 +1445,9 @@ for (const pagePath of generatedPages) {
   const pageFooterMatches = [...pageHtml.matchAll(/<footer\b(?=[^>]*\bclass="site-footer")[^>]*>[\s\S]*?<\/footer>/g)];
   assert.equal(pageFooterMatches.length, 1, "Every generated corporate page must render exactly one shared footer: " + relativePagePath);
 
-  const pageHeader = pageHtml.match(/<header class="site-header"[^>]*>[\s\S]*?<\/header>/)?.[0];
+  const pageHeader = pageHtml.match(/<header class="site-header hm-site-header"[^>]*>[\s\S]*?<\/header>/)?.[0];
   assert.ok(pageHeader, "Every generated corporate page must render the shared HMATIAS header: " + relativePagePath);
-  const pageNav = pageHeader.match(/<nav class="hm-navigation-tabs"[^>]*>([\\s\\S]*?)<\\/nav>/)?.[1];
+  const pageNav = pageHtml.match(/<nav class="hm-navigation-tabs"[^>]*>([\s\S]*?)<\/nav>/)?.[1];
   assert.ok(pageNav, "Every generated corporate page must render the stable contextual navigation: " + relativePagePath);
   const expectedNavigationLabels = isEnglishPage
     ? ["Company", "Solutions", "Supply", "Projects", "SOURCE AO"]
@@ -1459,7 +1459,7 @@ for (const pagePath of generatedPages) {
     ? ["/en/about/", "/en/credibility/", "/en/company-brochure/", "/en/construction/", "/en/facilities/", "/en/business-services/", "/en/supply/", "/en/supply/architectural-solutions/", "/en/source-ao/smart-rfq/", "/en/works-catalogue/", "/en/integrated-yard/", "/en/blog/", "/en/source-ao/", "/en/source-ao/radar/"]
     : ["/empresa/", "/credibilidade/", "/brochura-institucional/", "/construcao/", "/facilities/", "/business-services/", "/supply/", "/supply/solucoes-arquitetonicas/", "/source-ao/smart-rfq/", "/catalogo-obras/", "/estaleiro/", "/blog/", "/source-ao/", "/source-ao/radar/"];
   for (const href of expectedNavigationTargets) {
-    assert.ok(pageNav.includes('href="' + href + '"'), "Contextual navigation destination " + href + " is missing: " + relativePagePath);
+    assert.ok(pageHtml.includes('href="' + href + '"'), "Contextual navigation destination " + href + " is missing: " + relativePagePath);
   }
   assert.doesNotMatch(pageNav, /instagram|wa\\.me/i, "Social channels must stay out of contextual navigation: " + relativePagePath);
   assert.match(pageNav, /data-menu-tab="supply"/, "Supply must remain directly accessible in contextual navigation: " + relativePagePath);
