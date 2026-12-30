@@ -54,7 +54,7 @@ jobs:
     timeout-minutes: 45
     # Use the stable Cloudflare Pages branch-preview hostname for canonical/hreflang checks.
     env:
-      ASTRO_PREVIEW_SITE_URL: https://pr-327.hmatias-pr316-preview.pages.dev
+      ASTRO_PREVIEW_SITE_URL: ${{ github.ref == 'refs/heads/experiment/hmatias-digital-navigation' && 'https://hm-experiment.hmatias-pr316-preview.pages.dev' || 'https://pr-327.hmatias-pr316-preview.pages.dev' }}
       PUBLIC_INDEXING_ENABLED: "false"
       PUBLIC_ANALYTICS_ENABLED: "false"
       # Only the dedicated SOURCE AO staging Worker is valid for this isolated preview.
@@ -233,7 +233,7 @@ jobs:
 
   deploy-cloudflare-pages-preview:
     name: Deploy isolated Cloudflare Pages preview
-    if: (github.event_name == 'pull_request' && github.event.pull_request.number == 327) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/qa-base/hmatias-astro-20261111') || (github.event_name == 'push' && github.ref == 'refs/heads/qa-base/hmatias-astro-20261111')
+    if: (github.event_name == 'pull_request' && github.event.pull_request.number == 327) || (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/qa-base/hmatias-astro-20261111') || (github.event_name == 'push' && github.ref == 'refs/heads/qa-base/hmatias-astro-20261111') || (github.event_name == 'push' && github.ref == 'refs/heads/experiment/hmatias-digital-navigation')
     needs: build-and-verify
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -242,7 +242,7 @@ jobs:
       CLOUDFLARE_PAGES_API_TOKEN: ${{ secrets.CLOUDFLARE_PAGES_API_TOKEN }}
       CLOUDFLARE_ACCOUNT_ID: 080c9eefe0c4dd70619fa213756e69ca
       CF_PAGES_PROJECT: hmatias-pr316-preview
-      CF_PAGES_BRANCH: pr-327
+      CF_PAGES_BRANCH: ${{ github.ref == 'refs/heads/experiment/hmatias-digital-navigation' && 'hm-experiment' || 'pr-327' }}
     steps:
       - name: Check Cloudflare credentials
         id: credentials
@@ -313,10 +313,10 @@ jobs:
           name: hmatias-astro-preview
           path: ./cloudflare-pages-dist
 
-      - name: Publish Pull Request preview
+      - name: Publish isolated Pages preview
         if: steps.credentials.outputs.ready == 'true' && steps.token.outputs.active == 'true'
         uses: cloudflare/wrangler-action@v4
         with:
           apiToken: ${{ secrets.CLOUDFLARE_PAGES_API_TOKEN }}
           accountId: 080c9eefe0c4dd70619fa213756e69ca
-          command: pages deploy ./cloudflare-pages-dist --project-name=hmatias-pr316-preview --branch=pr-327
+          command: pages deploy ./cloudflare-pages-dist --project-name=hmatias-pr316-preview --branch=$CF_PAGES_BRANCH
