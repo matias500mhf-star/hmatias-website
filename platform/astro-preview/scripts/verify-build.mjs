@@ -945,7 +945,7 @@ assert.ok(worksEnSection, "English selected works section must exist");
 assert.equal((worksEnSection.match(/<article class="works-catalogue-card"/g) || []).length, 8, "English gallery must contain all eight high-resolution curated work records");
 assert.doesNotMatch(worksCatalogueEnHtml, /id="(?:third-poultry-house|supply-records|visual-references)"/, "Removed poultry, supply and low-resolution visual-reference sections must not render in English");
 const catalogueImgEnCount = (worksCatalogueEnHtml.match(/<img\b/g) || []).length;
-const catalogueImgEnWithAltCount = (worksCatalogueEnHtml.match(/<img\b[^>]*\balt=/g) || []).length;
+const catalogueImgEnWithAltCount = (worksCatalogueEnHtml.match(/<img\b[^>]*\balt(?:=|\s|>)/g) || []).length;
 assert.equal(catalogueImgEnWithAltCount, catalogueImgEnCount, "Every English catalogue image must have alt text");
 assert.equal((worksEnSection.match(/<img\b/g) || []).length, 11, "English gallery must render all eleven approved photographs across eight work records");
 
