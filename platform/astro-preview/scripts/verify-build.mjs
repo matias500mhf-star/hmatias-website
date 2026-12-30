@@ -979,7 +979,7 @@ for (const route of ["construcao", "facilities", "coberturas-industriais", "limp
 
 // English routes must exist as independently translated pages, not as Portuguese pages with a changed label.
 const englishRoutes = [
-  ["en", /Construction, refurbishment/, /Technical and operational services for businesses and institutions/],
+  ["en", /Construction, refurbishment <em>and maintenance\.<\/em>/, /Technical and operational services for businesses and institutions/],
   ["en/about", /An Angolan company across four business areas/, /HMATIAS began operating in Angola in 2023/],
   ["en/credibility", /HMATIAS CREDIBILITY/, /COMPANY IDENTIFICATION/],
   ["en/construction", /Construction and/, /Metal-frame building/],
