@@ -17,6 +17,7 @@ const footer = await readFile(new URL("../src/components/SiteFooter.astro", impo
 const tailwindTheme = await readFile(new URL("../src/styles/tailwind.utilities.css", import.meta.url), "utf8");
 const semanticTokens = await readFile(new URL("../src/styles/design-tokens.css", import.meta.url), "utf8");
 const supplyChecklist = await readFile(new URL("../src/components/react/SupplyRequestChecklist.tsx", import.meta.url), "utf8");
+const supplyCatalogueCards = await readFile(new URL("../src/components/SupplyCatalogueQrCards.astro", import.meta.url), "utf8");
 
 test("navigation is a clear bilingual institutional mega menu with five stable categories", () => {
   assert.match(header, /id="hm-navigation-overlay"/);
@@ -169,4 +170,12 @@ test("homepage copy stays factual and SOURCE AO is not repeated inside the suppl
   assert.doesNotMatch(enSupplyAside, /source-ao\//);
   assert.match(homePt, /class="home-source"/);
   assert.match(homeEn, /class="home-source"/);
+});
+
+test("ADY-FERRAZ EPI/PPE catalogue links directly to prefilled Smart RFQ in both languages", () => {
+  assert.match(supplyCatalogueCards, /id=\{item\.id === "ppe" \? \(english \? "ppe-workwear" : "epi-fardamento"\) : undefined\}/);
+  assert.match(supplyCatalogueCards, /quoteHref: "\/source-ao\/smart-rfq\/\?category=industrial-supply&request=EPI%20e%20fardamento%20profissional"/);
+  assert.match(supplyCatalogueCards, /quoteHref: "\/en\/source-ao\/smart-rfq\/\?category=industrial-supply&request=PPE%20and%20professional%20workwear"/);
+  assert.match(supplyCatalogueCards, /href=\{item\.quoteHref\}/);
+  assert.match(supplyCatalogueCards, /href: "\/catalogos\/ady-ferraz-catalogo-epi\.pdf"/);
 });
