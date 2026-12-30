@@ -450,3 +450,16 @@ body.hm-navigation-open { overflow:hidden; }
 @media (prefers-reduced-motion: reduce) {
   .hm-header-inner,.hm-menu-trigger,.hm-navigation-overlay,.hm-navigation-tab,.hm-menu-simple-links a { transition:none !important; }
 }
+
+/* Explicitly suppress experimental spatial layers from the previous menu iteration. */
+.hm-navigation-explorer--stable::before,
+.hm-navigation-explorer--stable::after {
+  display:none !important;
+  content:none !important;
+}
+.hm-navigation-explorer--stable,
+.hm-navigation-explorer--stable * {
+  perspective:none;
+  transform-style:flat;
+}
+.hm-menu-panel { transform:none !important; }
