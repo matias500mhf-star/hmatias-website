@@ -595,10 +595,10 @@ for (const [label, pageHtml] of [
   assert.match(pageHtml, /hm-contact-details/, label + " must collect a structured request description");
   assert.doesNotMatch(pageHtml, /http-equiv=["']refresh["']/i, label + " must not redirect the visitor through a meta refresh");
 }
-assert.match(html, /<a class="nav-quote" href="#contacto"/, "Portuguese homepage navigation CTA must remain on the homepage contact section");
-assert.match(html, /<a class="header-cta" href="#contacto"/, "Portuguese homepage header CTA must remain on the homepage contact section");
-assert.match(englishHomepageHtml, /<a class="nav-quote" href="#contact"/, "English homepage navigation CTA must remain on the homepage contact section");
-assert.match(englishHomepageHtml, /<a class="header-cta" href="#contact"/, "English homepage header CTA must remain on the homepage contact section");
+assert.match(html, /class="header-cta hm-header-cta"[^>]*href="#contacto"/, "Portuguese homepage header CTA must remain on the homepage contact section");
+assert.match(englishHomepageHtml, /class="header-cta hm-header-cta"[^>]*href="#contact"/, "English homepage header CTA must remain on the homepage contact section");
+assert.match(html, /class="hm-menu-trigger"/, "Portuguese homepage must expose the contextual menu trigger");
+assert.match(englishHomepageHtml, /class="hm-menu-trigger"/, "English homepage must expose the contextual menu trigger");
 const privacyPtHtml = readFileSync(join(outDir, "privacidade", "index.html"), "utf8");
 const privacyEnHtml = readFileSync(join(outDir, "en", "privacy", "index.html"), "utf8");
 assert.doesNotMatch(privacyPtHtml, /Nota sobre esta pré-visualização|protótipo Astro em avaliação/i, "Portuguese privacy copy must not expose preview-only notices");
