@@ -80,28 +80,28 @@ export default function SupplyRequestChecklist({ language, rfqHref }: SupplyRequ
 
   return (
     <section className="supply-request-checklist hmtw:mx-auto hmtw:max-w-7xl hmtw:px-5 hmtw:py-10" aria-labelledby="supply-request-checklist-heading" data-hydrated={hydrated ? "true" : "false"}>
-      <div className="supply-checklist-shell hmtw:rounded-2xl hmtw:border hmtw:border-[#d7e1eb] hmtw:bg-white hmtw:p-6 hmtw:shadow-sm">
+      <div className="supply-checklist-shell hmtw:rounded-hm-panel hmtw:border hmtw:border-hm-line hmtw:bg-white hmtw:p-6 hmtw:shadow-hm-panel">
         <div className="supply-checklist-layout hmtw:grid hmtw:gap-8">
           <header className="hmtw:flex hmtw:flex-col hmtw:gap-3">
-            <p className="hmtw:text-xs hmtw:font-bold hmtw:uppercase hmtw:tracking-[0.16em] hmtw:text-[#8b6728]">{content.eyebrow}</p>
-            <h2 id="supply-request-checklist-heading" className="hmtw:text-2xl hmtw:font-semibold hmtw:leading-tight hmtw:tracking-tight hmtw:text-[#062d56]">{content.title}</h2>
-            <p className="hmtw:text-sm hmtw:leading-relaxed hmtw:text-[#526273]">{content.description}</p>
+            <p className="hmtw:text-xs hmtw:font-bold hmtw:uppercase hmtw:tracking-[0.16em] hmtw:text-hm-gold">{content.eyebrow}</p>
+            <h2 id="supply-request-checklist-heading" className="hmtw:text-2xl hmtw:font-semibold hmtw:leading-tight hmtw:tracking-tight hmtw:text-hm-navy">{content.title}</h2>
+            <p className="hmtw:text-sm hmtw:leading-relaxed hmtw:text-hm-muted">{content.description}</p>
           </header>
           <div className="supply-checklist-content hmtw:flex hmtw:flex-col hmtw:gap-4">
             <div className="supply-checklist-items">
               {content.items.map((item) => {
                 const checked = checkedItems.includes(item.id);
                 return (
-                  <label key={item.id} className={`supply-checklist-item hmtw:flex hmtw:items-start hmtw:gap-3 hmtw:rounded-xl hmtw:border hmtw:border-[#d7e1eb] hmtw:bg-[#f8fbfe] hmtw:p-3 hmtw:transition-colors hmtw:hover:bg-[#eef4f8]${checked ? " is-checked" : ""}`} data-checklist-item={item.id}>
+                  <label key={item.id} className={`supply-checklist-item hmtw:flex hmtw:items-start hmtw:gap-3 hmtw:rounded-xl hmtw:border hmtw:border-hm-line hmtw:bg-hm-paper hmtw:p-3 hmtw:transition-colors hmtw:hover:bg-hm-surface${checked ? " is-checked" : ""}`} data-checklist-item={item.id}>
                     <input
                       type="checkbox"
                       checked={checked}
                       onChange={() => toggleItem(item.id)}
-                      className="hmtw:mt-1 hmtw:shrink-0 hmtw:accent-[#0b477c]"
+                      className="hmtw:mt-1 hmtw:shrink-0 hmtw:accent-hm-blue"
                     />
                     <span className="hmtw:flex hmtw:min-w-0 hmtw:flex-col hmtw:gap-1">
-                      <strong className="hmtw:text-sm hmtw:font-semibold hmtw:text-[#062d56]">{item.title}</strong>
-                      <span className="hmtw:text-xs hmtw:leading-relaxed hmtw:text-[#526273]">{item.detail}</span>
+                      <strong className="hmtw:text-sm hmtw:font-semibold hmtw:text-hm-navy">{item.title}</strong>
+                      <span className="hmtw:text-xs hmtw:leading-relaxed hmtw:text-hm-muted">{item.detail}</span>
                     </span>
                   </label>
                 );
@@ -125,14 +125,14 @@ export default function SupplyRequestChecklist({ language, rfqHref }: SupplyRequ
               </div>
             </div>
             <div className="supply-checklist-actions hmtw:flex hmtw:flex-wrap hmtw:items-center hmtw:gap-4">
-              <a className="supply-checklist-cta hmtw:inline-flex hmtw:items-center hmtw:justify-center hmtw:rounded-full hmtw:bg-[#062d56] hmtw:px-5 hmtw:py-3 hmtw:text-sm hmtw:font-semibold hmtw:text-white hmtw:no-underline hmtw:transition-colors hmtw:hover:bg-[#0b477c] hmtw:focus-visible:outline-2 hmtw:focus-visible:outline-offset-4 hmtw:focus-visible:outline-[#0b477c]" href={rfqHref} data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq">
+              <a className="supply-checklist-cta hmtw:inline-flex hmtw:items-center hmtw:justify-center hmtw:rounded-full hmtw:bg-hm-navy hmtw:px-5 hmtw:py-3 hmtw:text-sm hmtw:font-semibold hmtw:text-white hmtw:no-underline hmtw:transition-colors hmtw:hover:bg-hm-blue hmtw:focus-visible:outline-2 hmtw:focus-visible:outline-offset-4 hmtw:focus-visible:outline-hm-blue" href={rfqHref} data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq">
                 {content.openRfq} <span aria-hidden="true">↗</span>
               </a>
-              <button className="supply-checklist-clear hmtw:text-sm hmtw:font-medium hmtw:text-[#526273] hmtw:underline hmtw:underline-offset-4" type="button" onClick={() => setCheckedItems([])} disabled={checkedItems.length === 0}>
+              <button className="supply-checklist-clear hmtw:text-sm hmtw:font-medium hmtw:text-hm-muted hmtw:underline hmtw:underline-offset-4" type="button" onClick={() => setCheckedItems([])} disabled={checkedItems.length === 0}>
                 {content.clear}
               </button>
             </div>
-            <p className="supply-checklist-privacy hmtw:text-xs hmtw:leading-relaxed hmtw:text-[#667b8e]">{content.privacyNote}</p>
+            <p className="supply-checklist-privacy hmtw:text-xs hmtw:leading-relaxed hmtw:text-hm-muted">{content.privacyNote}</p>
           </div>
         </div>
       </div>
