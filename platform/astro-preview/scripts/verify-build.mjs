@@ -1461,11 +1461,15 @@ for (const pagePath of generatedPages) {
   for (const href of expectedNavigationTargets) {
     assert.ok(pageHtml.includes('href="' + href + '"'), "Contextual navigation destination " + href + " is missing: " + relativePagePath);
   }
-  assert.doesNotMatch(pageNav, /instagram|wa\\.me/i, "Social channels must stay out of contextual navigation: " + relativePagePath);
+  assert.doesNotMatch(pageNav, new RegExp("instagram|wa\\.me", "i"), "Social channels must stay out of contextual navigation: " + relativePagePath);
   assert.match(pageNav, /data-menu-tab="supply"/, "Supply must remain directly accessible in contextual navigation: " + relativePagePath);
   assert.match(pageHeader, /class="hm-menu-trigger"/, "Every generated corporate page must expose the menu trigger: " + relativePagePath);
   assert.match(pageHeader, /class="header-cta hm-header-cta"/, "Every generated corporate page must expose a direct commercial contact CTA: " + relativePagePath);
-  assert.match(pageHeader, isEnglishPage ? /href="(?:#contact|\\/en\\/contact\\/)"/ : /href="(?:#contacto|\\/contacto\\/)"/,
+  const expectedHeaderContactHref = isEnglishPage
+    ? new RegExp('href="(?:#contact|/en/contact/)"')
+    : new RegExp('href="(?:#contacto|/contacto/)"');
+  assert.match(pageHeader, expectedHeaderContactHref,
+    "The header contact CTA must point to the correct language contact destination: " + relativePagePath);
     "The header contact CTA must point to the correct language contact destination: " + relativePagePath);
 
   const pageFooter = pageFooterMatches[0][0];
