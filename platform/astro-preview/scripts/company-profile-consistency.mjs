@@ -52,7 +52,9 @@ const footer = readFileSync(resolve(process.cwd(), "src/components/SiteFooter.as
 assert.doesNotMatch(footer, /footer-slogan|We build trust\\. We deliver solutions\\.|Construímos confiança\\. Entregamos soluções\\./, "The institutional footer must remain factual rather than repeat a generic slogan.");
 
 const navigation = readFileSync(resolve(process.cwd(), "src/components/SiteHeader.astro"), "utf8");
-assert.match(navigation, /class="nav-link nav-supply"/, "Supply must be a direct primary-navigation destination.");
-assert.doesNotMatch(navigation, /class="nav-link nav-blog"/, "The Blog should remain outside the primary navigation.");
+assert.ok(navigation.includes('data-menu-tab="supply"'), "Supply must remain a dedicated top-level digital navigation category.");
+assert.ok(navigation.includes('data-menu-panel="supply"'), "The Supply navigation category must expose its own content panel.");
+assert.match(navigation, /href=\{isEnglish \? "\/en\/supply\/" : "\/supply\/"\}/, "Supply must retain its localised PT/EN destination.");
+assert.doesNotMatch(navigation, /data-menu-tab="blog"/, "The Blog must not become a separate top-level navigation category.");
 
 console.log("Company profile consistency PASS: official management contact, homepage hero, concise company profile, Facilities public copy and primary navigation.");
