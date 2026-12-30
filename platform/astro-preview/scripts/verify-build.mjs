@@ -449,7 +449,7 @@ assert.match(yardHtml, /projetos de arquitetura, estruturas, drenagem, seguranç
 assert.doesNotMatch(yardHtml, /378,53 m²|15,141 × 25 m|Armazém compacto com cobertura lateral|Armazém ampliado com acesso lateral/, "Obsolete plot measurements and superseded layout alternatives must not be published");
 assert.doesNotMatch(yardHtml, /yard-plan-image|planta definitiva|plantas de execução/i, "Preliminary project material must not be presented as an approved execution plan");
 assert.doesNotMatch(yardHtml, /obra concluída|instalação concluída/i, "Integrated Yard must not be presented as completed");
-assert.equal((yardHtml.match(/<img\b[^>]*\balt=/g) || []).length, (yardHtml.match(/<img\b/g) || []).length, "Every yard image must have alt text");
+assert.equal((yardHtml.match(/<img\b[^>]*\balt(?:=|\s|>)/g) || []).length, (yardHtml.match(/<img\b/g) || []).length, "Every yard image must have alt text");
 
 const constructionPath = join(outDir, "construcao", "index.html");
 assert.ok(existsSync(constructionPath), "Construction page must be generated");
@@ -459,7 +459,7 @@ assert.match(constructionHtml, /Pavilhões com cobertura metálica/, "Constructi
 assert.match(constructionHtml, /Pedido de orçamento/i, "Construction page contact section is missing");
 assert.match(constructionHtml, /href="https:\/\/wa\.me\/244948806673\?text=/, "Construction WhatsApp enquiry must include a prefilled service brief");
 const constructionImgCount = (constructionHtml.match(/<img\b/g) || []).length;
-const constructionImgWithAltCount = (constructionHtml.match(/<img\b[^>]*\balt=/g) || []).length;
+const constructionImgWithAltCount = (constructionHtml.match(/<img\b[^>]*\balt(?:=|\s|>)/g) || []).length;
 assert.equal(constructionImgWithAltCount, constructionImgCount, "Every construction page image must have an alt attribute");
 assert.match(constructionHtml, /anexo-coberto-estrutura-metalica/i, "Construction hero must use its distinct construction-archive photograph");
 assert.doesNotMatch(constructionHtml, /instalacoes-embutidas-construcao/i, "Construction hero must not reuse the homepage photograph");
@@ -476,7 +476,7 @@ assert.doesNotMatch(facilitiesHtml, /facilities-interior-stair-finishing/i, "Und
 assert.match(facilitiesHtml, /Pedido de serviço/i, "Facilities contact section is missing");
 assert.match(facilitiesHtml, /href="https:\/\/wa\.me\/244948806673\?text=/, "Facilities WhatsApp enquiry must include a prefilled service brief");
 const facilitiesImgCount = (facilitiesHtml.match(/<img\b/g) || []).length;
-const facilitiesImgWithAltCount = (facilitiesHtml.match(/<img\b[^>]*\balt=/g) || []).length;
+const facilitiesImgWithAltCount = (facilitiesHtml.match(/<img\b[^>]*\balt(?:=|\s|>)/g) || []).length;
 assert.equal(facilitiesImgWithAltCount, facilitiesImgCount, "Every Facilities page image must have an alt attribute");
 
 
@@ -494,7 +494,7 @@ assert.ok(supplyHtml.includes("Não encontrou a referência?") && supplyHtml.inc
 assert.ok(!supplyHtml.includes("supplySearchInput") && !supplyHtml.includes("supplyProductGrid") && !supplyHtml.includes("supplyCatalogData") && !supplyHtml.includes("supplyQuoteCart") && !supplyHtml.includes("108 referências"), "Supply homepage must not carry the detailed catalogue or long product list");
 assert.ok(!supplyHtml.includes("hmatias-ferramentas-diamantadas-2026.pdf") && !supplyHtml.includes("PREVIEW · PRODUTO DIGITAL") && !supplyHtml.includes("IMAGEM DE REFERÊNCIA · PERFIS E LOGÍSTICA DE FORNECIMENTO"), "Supply must not publish broken PDFs or preview labels");
 const supplyImgCount = (supplyHtml.match(/<img/g) || []).length;
-const supplyImgWithAltCount = (supplyHtml.match(/<img[^>]*\\balt(?:=|\\s|>)/g) || []).length;
+const supplyImgWithAltCount = (supplyHtml.match(/<img[^>]*\balt(?:=|\\s|>)/g) || []).length;
 assert.equal(supplyImgWithAltCount, supplyImgCount, "Every Supply image must have alt text");
 
 const englishSupplyPath = join(outDir, "en", "supply", "index.html");
@@ -510,7 +510,7 @@ assert.ok(englishSupplyHtml.includes('href="/en/source-ao/smart-rfq/'), "English
 assert.ok(englishSupplyHtml.includes("Could not find the reference?") && englishSupplyHtml.includes("manufacturer or model") && englishSupplyHtml.includes("delivery location"), "English Supply must explain what to provide for an off-catalogue request");
 assert.ok(!englishSupplyHtml.includes("supplySearchInput") && !englishSupplyHtml.includes("supplyProductGrid") && !englishSupplyHtml.includes("supplyCatalogData") && !englishSupplyHtml.includes("supplyQuoteCart") && !englishSupplyHtml.includes("108 references"), "English Supply homepage must not carry the detailed catalogue or long product list");
 const englishSupplyImgCount = (englishSupplyHtml.match(/<img/g) || []).length;
-const englishSupplyImgWithAltCount = (englishSupplyHtml.match(/<img[^>]*\\balt(?:=|\\s|>)/g) || []).length;
+const englishSupplyImgWithAltCount = (englishSupplyHtml.match(/<img[^>]*\balt(?:=|\\s|>)/g) || []).length;
 assert.equal(englishSupplyImgWithAltCount, englishSupplyImgCount, "Every English Supply image must have alt text");
 
 for (const [route, heading, rfqPath] of [
@@ -932,7 +932,7 @@ for (const removed of ["Cofragem e preparação de fundações", "Alvenaria na z
   assert.ok(!worksPtSection.includes(removed), "Removed low-quality or worker-containing photograph/card must not render: " + removed);
 }
 const catalogueImgCount = (worksCatalogueHtml.match(/<img\b/g) || []).length;
-const catalogueImgWithAltCount = (worksCatalogueHtml.match(/<img\b[^>]*\balt=/g) || []).length;
+const catalogueImgWithAltCount = (worksCatalogueHtml.match(/<img\b[^>]*\balt(?:=|\s|>)/g) || []).length;
 assert.equal(catalogueImgWithAltCount, catalogueImgCount, "Every Portuguese catalogue image must have alt text");
 assert.equal((worksPtSection.match(/<img\b/g) || []).length, 11, "Portuguese gallery must render all eleven approved photographs across eight work records");
 
@@ -1085,7 +1085,7 @@ if (!productionIndexingEnabled) {
 for (const [route] of englishRoutes) {
   const content = readFileSync(join(outDir, route, "index.html"), "utf8");
   const imageCount = (content.match(/<img\b/g) || []).length;
-  const imageAltCount = (content.match(/<img\b[^>]*\balt=/g) || []).length;
+  const imageAltCount = (content.match(/<img\b[^>]*\balt(?:=|\s|>)/g) || []).length;
   assert.equal(imageAltCount, imageCount, `Every image in English route /${route}/ must have alt text`);
   assert.doesNotMatch(content, /Lorem ipsum|This is a space to share|Coming soon|EM PREPARAÇÃO|Publicação em preparação/i, `Placeholder copy must not appear in /${route}/`);
 }
@@ -1123,7 +1123,7 @@ const englishArticle = readFileSync(join(outDir, "en", "blog", "how-to-prepare-a
 assert.ok(englishArticle.includes('href="/en/source-ao/smart-rfq/"'), "English article must link to the English SOURCE AO RFQ page");
 
 const htmlImgCount = (html.match(/<img\b/g) || []).length;
-const htmlImgWithAltCount = (html.match(/<img\b[^>]*\balt=/g) || []).length;
+const htmlImgWithAltCount = (html.match(/<img\b[^>]*\balt(?:=|\s|>)/g) || []).length;
 assert.equal(htmlImgWithAltCount, htmlImgCount, "Every image must have an alt attribute");
 
 
@@ -1307,7 +1307,7 @@ for (const pagePath of generatedPages) {
   const isEnglishPage = relativePagePath.startsWith("en/");
   const imageTags = [...pageHtml.matchAll(/<img\b[^>]*>/g)].map((match) => match[0]);
   for (const imageTag of imageTags) {
-    assert.match(imageTag, /\balt=/, "Every image must declare alternative text, including decorative empty alt: " + relativePagePath);
+    assert.match(imageTag, /\balt(?:=|\s|>)/, "Every image must declare alternative text, including decorative empty alt: " + relativePagePath);
   }
   assert.match(pageHtml, /<title>[^<]+<\/title>/, "Every generated page must have a non-empty title: " + relativePagePath);
   assert.match(pageHtml, /<meta name="description" content="[^"]+"/, "Every generated page must have a meta description: " + relativePagePath);
