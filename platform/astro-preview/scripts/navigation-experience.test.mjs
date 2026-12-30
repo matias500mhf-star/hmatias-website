@@ -7,8 +7,6 @@ const navigationStyles = await readFile(new URL("../src/styles/navigation-stable
 const homeStyles = await readFile(new URL("../src/styles/homepage-experience.css", import.meta.url), "utf8");
 const homePt = await readFile(new URL("../src/pages/index.astro", import.meta.url), "utf8");
 const homeEn = await readFile(new URL("../src/pages/en/index.astro", import.meta.url), "utf8");
-const heroPayload = await readFile(new URL("../src/data/hmatias-architectural-hero.webp.b64", import.meta.url), "utf8");
-const heroBuilder = await readFile(new URL("./prepare-hero-image.mjs", import.meta.url), "utf8");
 const services = await readFile(new URL("../src/components/ServiceSection.astro", import.meta.url), "utf8");
 const projectsComponent = await readFile(new URL("../src/components/ProjectGallery.astro", import.meta.url), "utf8");
 const projectData = await readFile(new URL("../src/data/projects.ts", import.meta.url), "utf8");
@@ -92,7 +90,7 @@ test("Portuguese and English homepages share the complete corporate information 
     assert.match(home, /home-source/);
     assert.match(home, /PartnerSection/);
     assert.match(home, /ContactSection/);
-    assert.match(home, /hero-concept-note/);
+    assert.match(home, /hero-photo-note/);
   }
   assert.match(homePt, /Construção, remodelação/);
   assert.match(homeEn, /Construction, refurbishment/);
@@ -103,12 +101,19 @@ test("Portuguese and English homepages share the complete corporate information 
   assert.match(homeStyles, /\.home-source/);
 });
 
-test("architectural hero asset is prepared as a valid WebP before Astro compilation", () => {
-  assert.match(heroBuilder, /RIFF/);
-  assert.match(heroBuilder, /WEBP/);
-  assert.ok(heroBuilder.includes('.replace(/\\s+/g, "")'), "whitespace is removed before base64 decoding");
-  assert.ok(heroPayload.trim().length > 15_000, "hero payload should be complete and not a truncated upload");
-  assert.match(homeStyles, /url\("\/images\/hmatias-architectural-hero\.webp"\)/);
+test("the approved real metal-structure photograph anchors both responsive homepages", () => {
+  assert.match(homePt, /import heroPhoto from "\.\.\/\.\.\/\.\.\/\.\.\/projeto-2\.jpg"/);
+  assert.match(homeEn, /import heroPhoto from "\.\.\/\.\.\/\.\.\/\.\.\/\.\.\/projeto-2\.jpg"/);
+  for (const home of [homePt, homeEn]) {
+    assert.match(home, /<Picture/);
+    assert.match(home, /src=\{heroPhoto\}/);
+    assert.match(home, /quality=\{92\}/);
+    assert.match(home, /fetchpriority="high"/);
+    assert.match(home, /hero-photo-note/);
+  }
+  assert.match(homeStyles, /hero-image-wrap--background/);
+  assert.match(homeStyles, /object-fit:cover/);
+  assert.doesNotMatch(homeStyles, /hmatias-architectural-hero\.webp/);
 });
 
 test("homepage service cards are concise and compact on desktop and mobile", () => {
