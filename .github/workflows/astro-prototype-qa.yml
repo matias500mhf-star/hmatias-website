@@ -1,6 +1,12 @@
 name: Astro prototype QA
 
 on:
+  push:
+    branches:
+      - "experiment/hmatias-digital-navigation"
+    paths:
+      - "platform/astro-preview/**"
+      - ".github/workflows/astro-prototype-qa.yml"
   pull_request:
     types: [opened, synchronize, reopened]
     paths:
