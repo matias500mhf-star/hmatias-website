@@ -1572,7 +1572,7 @@ for (const [items, expectedPaths, label] of [
   ], "English"]
 ]) {
   for (const expectedPath of expectedPaths) {
-    const path = expectedPath[1];
+    const path = expectedPath;
     assert.ok(items.some((item) => item.url.endsWith(path)), label + " portfolio must link to documented record " + path);
   }
 }
