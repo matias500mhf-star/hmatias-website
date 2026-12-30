@@ -30,7 +30,7 @@ test("navigation is a clear bilingual institutional mega menu with five stable c
   assert.match(header, /Empresa/);
   assert.match(header, /Soluções/);
   assert.match(header, /Fornecimento/);
-  assert.match(header, /Projectos/);
+  assert.match(header, /Projetos/);
   assert.match(header, /SOURCE AO/);
   assert.match(header, /Company/);
   assert.match(header, /Solutions/);
@@ -135,7 +135,7 @@ test("homepage copy, contact punctuation and footer spelling follow the HMATIAS 
   assert.match(contact, /\{company\.institutionalEmail\} · \{isEnglish/);
   assert.doesNotMatch(contact, /\{company\.institutionalEmail\}\.\s*·/);
   assert.match(footer, /Projects in development/);
-  assert.match(footer, /Projectos em desenvolvimento/);
+  assert.match(footer, /Projetos em desenvolvimento/);
   assert.match(footer, /© \{new Date\(\)\.getFullYear\(\)\} \{company\.legalName\}/);
   assert.match(footer, /company\.legalName/);
 });
