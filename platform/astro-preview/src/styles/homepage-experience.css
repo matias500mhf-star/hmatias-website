@@ -1,12 +1,12 @@
 /* HMATIAS homepage experience — editorial corporate system, scoped to the home pages */
 main.homepage-redesign {
-  --home-ink:#0b2745;
-  --home-muted:#607286;
-  --home-line:#dce5ed;
-  --home-paper:#f6f8fb;
-  --home-blue:#075da8;
-  --home-gold:#c9a15c;
-  background:#f7f9fc;
+  --home-ink:var(--hm-text-primary);
+  --home-muted:var(--hm-text-secondary);
+  --home-line:var(--hm-border-subtle);
+  --home-paper:var(--hm-surface-page);
+  --home-blue:var(--hm-blue-accessible);
+  --home-gold:var(--hm-accent);
+  background:var(--hm-surface-page);
   overflow:clip;
 }
 main.homepage-redesign .section-pad {
@@ -168,7 +168,7 @@ main.homepage-redesign .hero-premium .hero-concept-note {
   padding-bottom:7px;
   border-bottom:1px solid #b58c43;
   color:#123c60;
-  font-size:9px; line-height:1.4;
+  font-size:10px;
   font-weight:700;
 }
 
@@ -181,7 +181,7 @@ main.homepage-redesign .service-list {
   margin-top:28px;
   display:grid;
   grid-template-columns:repeat(2,minmax(0,1fr));
-  gap:14px;
+  gap:12px;
   border:0;
 }
 main.homepage-redesign .service-item { min-width:0; border:0; }
@@ -419,7 +419,7 @@ main.homepage-redesign .contact-form-column { padding:clamp(18px,2.5vw,30px); bo
   main.homepage-redesign .service-row { min-height:124px; padding:15px 16px; grid-template-columns:22px 32px minmax(0,1fr) 27px; grid-template-rows:32px auto; gap:8px; border-radius:12px; }
   main.homepage-redesign .service-row:hover { padding-left:16px; }
   main.homepage-redesign .service-main strong { font-size:17px; line-height:1.18; }
-  main.homepage-redesign .service-main small { font-size:10px; }
+  main.homepage-redesign .service-main small { font-size:9px; line-height:1.4; }
   main.homepage-redesign .project-grid { grid-template-columns:1fr; gap:14px; }
   main.homepage-redesign .project-card:nth-child(n) { grid-column:1/-1; }
   main.homepage-redesign .project-photo { aspect-ratio:16/10; }
