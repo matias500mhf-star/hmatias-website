@@ -442,3 +442,150 @@ main.homepage-redesign .contact-form-column { padding:clamp(18px,2.5vw,30px); bo
   main.homepage-redesign .project-card:hover,
   main.homepage-redesign .project-card:hover .project-photo img { transform:none; }
 }
+
+
+/* Compact corporate homepage rhythm — same section order, less vertical weight. */
+main.homepage-redesign .section-pad {
+  padding-top: clamp(54px, 5.7vw, 82px);
+  padding-bottom: clamp(54px, 5.7vw, 82px);
+}
+main.homepage-redesign .home-intro {
+  padding-top: clamp(50px, 5.5vw, 76px);
+  padding-bottom: clamp(46px, 5.1vw, 70px);
+}
+main.homepage-redesign .home-intro-content { gap: clamp(22px, 3.4vw, 46px); }
+main.homepage-redesign .home-intro-copy p { font-size: 11px; line-height: 1.72; }
+main.homepage-redesign .section-heading h2,
+main.homepage-redesign .portfolio h2 { margin-top: 14px; }
+main.homepage-redesign .section-heading > p,
+main.homepage-redesign .portfolio-top > p { font-size: 11px; line-height: 1.7; }
+
+/* Four service cards retain the 2×2 system but become short, scannable entry points. */
+main.homepage-redesign .service-list {
+  margin-top: 28px;
+  gap: 12px;
+}
+main.homepage-redesign .service-row,
+main.homepage-redesign .service-item:first-child .service-row {
+  min-height: 154px;
+  padding: 18px 21px;
+  grid-template-columns: 26px 36px minmax(0, 1fr) 30px;
+  grid-template-rows: 36px auto;
+  align-content: center;
+  align-items: center;
+  gap: 11px 10px;
+  border-radius: 14px;
+  box-shadow: 0 5px 18px rgb(11 39 69 / 4%);
+}
+main.homepage-redesign .service-row:hover {
+  padding-left: 21px;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 24px rgb(11 39 69 / 8%);
+}
+main.homepage-redesign .service-number {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+  font-size: 10px;
+}
+main.homepage-redesign .service-icon {
+  grid-column: 2;
+  grid-row: 1;
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+}
+main.homepage-redesign .service-icon svg { width: 19px; height: 19px; }
+main.homepage-redesign .service-main {
+  grid-column: 1 / 4;
+  grid-row: 2;
+  align-self: start;
+  gap: 5px;
+}
+main.homepage-redesign .service-main strong {
+  font-size: clamp(17px, 1.65vw, 21px);
+  line-height: 1.2;
+}
+main.homepage-redesign .service-main small {
+  max-width: 48ch;
+  font-size: 9px;
+  line-height: 1.5;
+}
+main.homepage-redesign .service-arrow {
+  grid-column: 4;
+  grid-row: 1;
+  align-self: center;
+  width: 29px;
+  height: 29px;
+  font-size: 13px;
+}
+main.homepage-redesign .service-item:first-child .service-arrow {
+  grid-column: 4;
+  grid-row: 1;
+}
+main.homepage-redesign .services-foot { margin-top: 12px; }
+
+/* Tighten supporting sections without changing their order or purpose. */
+main.homepage-redesign .portfolio-top { margin-bottom: 27px; }
+main.homepage-redesign .project-caption { padding: 15px 16px 17px; }
+main.homepage-redesign .project-caption h3 { font-size: 15px; }
+main.homepage-redesign .project-caption p { font-size: 9px; line-height: 1.6; }
+main.homepage-redesign .home-supply { padding: clamp(32px, 4.3vw, 56px); gap: clamp(24px, 3.7vw, 50px); }
+main.homepage-redesign .home-source {
+  padding-top: clamp(48px, 5.5vw, 76px);
+  padding-bottom: clamp(48px, 5.5vw, 76px);
+}
+main.homepage-redesign .partner-section {
+  padding-top: clamp(54px, 6vw, 82px);
+  padding-bottom: clamp(54px, 6vw, 82px);
+}
+main.homepage-redesign .contact.section-pad {
+  padding-top: clamp(54px, 6vw, 82px);
+  padding-bottom: clamp(54px, 6vw, 82px);
+}
+main.homepage-redesign .partner-section-head h2 { margin-top: 14px; }
+main.homepage-redesign .partner-logos { margin-top: 23px; }
+
+@media (max-width: 900px) {
+  main.homepage-redesign .service-row,
+  main.homepage-redesign .service-item:first-child .service-row {
+    min-height: 148px;
+    padding: 17px;
+    grid-template-columns: 24px 34px minmax(0, 1fr) 28px;
+    gap: 10px 8px;
+  }
+  main.homepage-redesign .service-row:hover { padding-left: 17px; }
+  main.homepage-redesign .service-main strong { font-size: 18px; }
+}
+@media (max-width: 650px) {
+  main.homepage-redesign .section-pad {
+    padding-top: 45px;
+    padding-bottom: 45px;
+  }
+  main.homepage-redesign .home-intro {
+    padding: 43px 20px 38px;
+  }
+  main.homepage-redesign .section-heading h2,
+  main.homepage-redesign .portfolio h2 { margin-top: 11px; }
+  main.homepage-redesign .service-list { gap: 8px; margin-top: 22px; }
+  main.homepage-redesign .service-row,
+  main.homepage-redesign .service-item:first-child .service-row {
+    min-height: 124px;
+    padding: 15px 16px;
+    grid-template-columns: 22px 32px minmax(0, 1fr) 27px;
+    grid-template-rows: 32px auto;
+    gap: 8px;
+    border-radius: 12px;
+  }
+  main.homepage-redesign .service-row:hover { padding-left: 16px; }
+  main.homepage-redesign .service-icon { width: 31px; height: 31px; }
+  main.homepage-redesign .service-icon svg { width: 17px; height: 17px; }
+  main.homepage-redesign .service-main { grid-column: 1 / 4; grid-row: 2; gap: 4px; }
+  main.homepage-redesign .service-main strong { font-size: 17px; line-height: 1.18; }
+  main.homepage-redesign .service-main small { font-size: 9px; line-height: 1.4; }
+  main.homepage-redesign .service-arrow { grid-column: 4; grid-row: 1; width: 27px; height: 27px; }
+  main.homepage-redesign .home-supply { padding: 25px 19px; gap: 19px; }
+  main.homepage-redesign .home-source { padding: 43px 20px; }
+  main.homepage-redesign .partner-section { padding-top: 45px; padding-bottom: 45px; }
+  main.homepage-redesign .contact.section-pad { padding-top: 45px; padding-bottom: 45px; }
+}
