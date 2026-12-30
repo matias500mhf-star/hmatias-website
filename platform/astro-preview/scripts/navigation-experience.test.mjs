@@ -123,7 +123,7 @@ test("homepage copy, contact punctuation and footer spelling follow the HMATIAS 
   assert.match(contact, /Atendemos empresas, instituições e clientes particulares\. Descreva a obra, o serviço ou o fornecimento pretendido, a localização e o prazo\. Para materiais, indique a referência, quantidade e especificação técnica\./);
   assert.match(contact, /\{company\.institutionalEmail\} · \{isEnglish/);
   assert.doesNotMatch(contact, /\{company\.institutionalEmail\}\.\s*·/);
-  assert.match(footer, /Projetos in development/);
+  assert.match(footer, /Projects in development/);
   assert.match(footer, /Projectos em desenvolvimento/);
   assert.match(footer, /© \{new Date\(\)\.getFullYear\(\)\} \{company\.legalName\}/);
   assert.match(footer, /company\.legalName/);
