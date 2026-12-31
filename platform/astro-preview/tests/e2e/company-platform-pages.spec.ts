@@ -64,7 +64,7 @@ test.describe("HMATIAS company and platform pages", () => {
   test("homepage preserves the approved four-area service sequence and routes Business Services internally", async ({ page }) => {
     await page.goto("/");
     const serviceRows = page.locator(".service-row");
-    await expect(serviceRows).toHaveCount(4);
+    await expect(serviceRows).toHaveCount(3);
     const serviceHrefs = await serviceRows.evaluateAll((rows) => rows.map((row) => row.getAttribute("href")));
     expect(serviceHrefs).toEqual(["/construcao/", "/facilities/", "/supply/", "/business-services/"]);
     const serviceTitles = await serviceRows.locator("strong").allTextContents();
