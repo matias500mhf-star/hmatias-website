@@ -117,7 +117,7 @@ test("the approved real metal-structure photograph anchors both responsive homep
 });
 
 test("homepage service cards are concise and compact on desktop and mobile", () => {
-  assert.match(services, /Quatro áreas de actuação, com âmbito definido/);
+  assert.match(services, /Quatro áreas de serviço, com âmbito definido/);
   assert.match(services, /Materiais · Equipamentos · EPI · Fardamento/);
   assert.match(services, /Buildings · Refurbishment · Roofing/);
   assert.match(homeStyles, /min-height:\s*154px/);
