@@ -64,7 +64,7 @@ test.describe("HMATIAS company and platform pages", () => {
   test("homepage preserves the approved four-area service sequence and routes Business Services internally", async ({ page }) => {
     await page.goto("/");
     const serviceRows = page.locator(".service-row");
-    await expect(serviceRows).toHaveCount(3);
+    await expect(serviceRows).toHaveCount(4);
     const serviceHrefs = await serviceRows.evaluateAll((rows) => rows.map((row) => row.getAttribute("href")));
     expect(serviceHrefs).toEqual(["/construcao/", "/facilities/", "/supply/", "/business-services/"]);
     const serviceTitles = await serviceRows.locator("strong").allTextContents();
@@ -110,7 +110,7 @@ test.describe("HMATIAS company and platform pages", () => {
       .toHaveAttribute("href", "/source-ao/smart-rfq/?from=supply");
     await expect(page.locator(".supply-source-panel .supply-button-light"))
       .toHaveAttribute("href", "/source-ao/smart-rfq/?from=supply");
-    await expect(page.locator(".supply-catalogue-qr-card")).toHaveCount(4);
+    await expect(page.locator(".supply-catalogue-qr-card")).toHaveCount(3);
     await expect(page.locator(".supply-hero-actions .supply-text-link"))
       .toHaveAttribute("href", /^https:\/\/wa\.me\/244948806673/);
 
@@ -119,7 +119,7 @@ test.describe("HMATIAS company and platform pages", () => {
       .toHaveAttribute("href", "/en/source-ao/smart-rfq/?from=supply");
     await expect(page.locator(".supply-source-panel .supply-button-light"))
       .toHaveAttribute("href", "/en/source-ao/smart-rfq/?from=supply");
-    await expect(page.locator(".supply-catalogue-qr-card")).toHaveCount(4);
+    await expect(page.locator(".supply-catalogue-qr-card")).toHaveCount(3);
     await expect(page.locator(".supply-hero-actions .supply-text-link"))
       .toHaveAttribute("href", /^https:\/\/wa\.me\/244948806673/);
   });
