@@ -76,7 +76,8 @@ test.describe("HMATIAS Supply QR catalogue access", () => {
       }
 
       await expect(page.locator(".supply-hero-actions a[href*='smart-rfq']")).toBeVisible();
-      await expect(page.locator(".supply-other-needs")).toBeVisible();
+      await expect(page.locator("#epi-fardamento")).toBeVisible();
+      await expect(page.locator("section[aria-labelledby='supply-other-needs-heading']")).toBeVisible();
       expect(pageErrors).toEqual([]);
     });
 
