@@ -60,12 +60,12 @@ for (const homepage of homepageRoutes) {
     await expect(page.locator(".header-actions .header-cta")).toHaveAttribute("href", homepage.language === "en" ? "#contact" : "#contacto");
     await expect(page.locator("a[href*='synvor-industrial.com']")).toHaveCount(0);
     const hero = page.locator(".hero");
-    await expect(hero.locator("h1")).toContainText(homepage.language === "en" ? "Construction, remodelling, maintenance and technical supply" : "Construção, remodelação, manutenção e fornecimento técnico");
+    await expect(hero.locator("h1")).toContainText(homepage.language === "en" ? "Construction, refurbishment and maintenance" : "Construção, remodelação e manutenção");
     const heroExplore = hero.locator(".hero-actions .button");
-    await expect(heroExplore).toContainText(homepage.language === "en" ? "Request an assessment and quotation" : "Solicitar avaliação e orçamento");
+    await expect(heroExplore).toContainText(homepage.language === "en" ? "Request a proposal" : "Solicitar proposta");
     await expect(heroExplore).toHaveAttribute("href", homepage.language === "en" ? "#contact" : "#contacto");
-    await expect(hero.locator(".hero-actions .text-link")).toContainText(homepage.language === "en" ? "Review our service areas" : "Ver áreas de serviço");
-    await expect(hero.locator(".hero-actions .text-link")).toHaveAttribute("href", homepage.language === "en" ? "#services" : "#servicos");
+    await expect(hero.locator(".hero-actions .text-link")).toContainText(homepage.language === "en" ? "Explore our work" : "Conhecer os trabalhos");
+    await expect(hero.locator(".hero-actions .text-link")).toHaveAttribute("href", homepage.language === "en" ? "#projects" : "#projetos");
     const serviceSection = page.locator(homepage.language === "en" ? "#services" : "#servicos");
     const workSection = page.locator(homepage.language === "en" ? "#projects" : "#projetos");
     await expect(serviceSection.locator(".service-row")).toHaveCount(4);
@@ -79,17 +79,17 @@ for (const homepage of homepageRoutes) {
     expect(workImageSources.some((source) => /galpao-estrutura-metalica|cobertura-metalica-substituicao|projeto-2|projeto-06|projeto-07|projeto-08|reservatorio-compartimentado/i.test(source))).toBe(false);
     const highestPortfolioSrcset = await workSection.locator(".project-card img").first().getAttribute("srcset");
     expect(highestPortfolioSrcset).toContain("960w");
-    await expect(workSection).toContainText(homepage.language === "en" ? "Selected work" : "Trabalhos selecionados");
+    await expect(workSection).toContainText(homepage.language === "en" ? "Documented work" : "Trabalhos documentados");
     await expect(page.locator(".hero-image-wrap img")).toHaveAttribute(
       "alt",
-      homepage.language === "en" ? /metal roof structure being assembled over masonry supports/i : /estrutura metálica de cobertura em fase de montagem sobre alvenaria de apoio/i
+      homepage.language === "en" ? /Panoramic view of a metal structure under assembly on masonry supports/i : /Vista panorâmica de uma estrutura metálica em montagem sobre apoios de alvenaria/i
     );
-    await expect(page.locator(".supply-home-points > div")).toHaveCount(4);
-    await expect(page.locator(".supply-home-highlight")).toBeVisible();
-    await expect(page.locator(".supply-home-highlight")).toContainText(homepage.language === "en" ? "Supply on request" : "Fornecimento sob consulta");
+    await expect(page.locator(".home-supply")).toBeVisible();
+    await expect(page.locator(".home-supply")).toContainText(homepage.language === "en" ? "Diamond tools, pumping systems" : "Ferramentas diamantadas, sistemas de bombagem");
+    await expect(page.locator(".home-supply")).toContainText(homepage.language === "en" ? "personal protective equipment and professional workwear" : "equipamentos de proteção individual e fardamento profissional");
+    await expect(page.locator(".home-supply-aside a")).toHaveCount(3);
+    await expect(page.locator(".home-supply-aside a").nth(2)).toHaveAttribute("href", homepage.language === "en" ? "/en/supply/#ppe-workwear" : "/supply/#epi-fardamento");
     await expect(page.locator(".home-delivery-model")).toHaveCount(0);
-    await expect(page.locator(".supply-home-points")).toContainText(homepage.language === "en" ? "Materials and structures" : "Materiais e estruturas");
-    await expect(page.locator(".supply-home-points")).toContainText(homepage.language === "en" ? "Pumping and water systems" : "Sistemas de bombagem e água");
     const contactForm = page.locator("#contactForm");
     await expect(contactForm).toBeVisible();
     await expect(contactForm.locator("[name='nome']")).toBeVisible();
@@ -108,73 +108,26 @@ for (const homepage of homepageRoutes) {
       "https://www.miliart-angola.com/",
       "https://www.lolaeng.pt/",
     ]);
-    // Inspect menu links in a desktop layout even when this test runs in the mobile browser project.
+    // Validate the current accessible five-panel navigation on desktop and mobile.
     await page.setViewportSize({ width: 1280, height: 900 });
-
-    const nav = page.locator(".main-nav");
     const isEnglish = homepage.language === "en";
-    await expect(nav.locator(":scope > .nav-link")).toHaveCount(2);
-    await expect(nav.locator(".nav-item")).toHaveCount(4);
-    await expect(nav.locator(".nav-home")).toHaveAttribute("href", isEnglish ? "/en/#inicio" : "/#inicio");
-    await expect(nav.locator(".nav-about")).toHaveAttribute("href", isEnglish ? "/en/about/" : "/empresa/");
-    await expect(nav.locator(".nav-blog")).toHaveCount(0);
-    await expect(nav.locator(".nav-supply")).toHaveAttribute("href", isEnglish ? "/en/supply/" : "/supply/");
-    await expect(nav.locator(".nav-services")).toHaveAttribute("href", isEnglish ? "/en/#services" : "/#servicos");
-    await expect(nav.locator(".nav-item").nth(2).locator(":scope > .nav-link")).toHaveAttribute("href", isEnglish ? "/en/#projects" : "/#projetos");
-    await expect(nav.getByRole("link", { name: "SOURCE AO", exact: true })).toHaveAttribute("href", homepage.sourceHref);
-    await expect(nav.locator(".nav-item").nth(0).locator(".nav-submenu a")).toHaveCount(4);
-    await expect(nav.locator(".nav-item").nth(1).locator(".nav-submenu a")).toHaveCount(3);
-    await expect(nav.locator(".nav-item").nth(2).locator(".nav-submenu a")).toHaveCount(2);
-    await expect(nav.locator(".nav-item").nth(3).locator(".nav-submenu a")).toHaveCount(3);
-    const expectedAboutTargets = isEnglish
-      ? ["/en/about/", "/en/credibility/", "/en/#partners", "/en/company-brochure/"]
-      : ["/empresa/", "/credibilidade/", "/#parceiros", "/brochura-institucional/"];
-    const aboutTargets = await nav.locator(".nav-item").nth(0).locator(".nav-submenu a").evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).getAttribute("href")));
-    expect(aboutTargets).toEqual(expectedAboutTargets);
-    const expectedServiceTargets = isEnglish
-      ? ["/en/construction/", "/en/facilities/", "/en/supply/", "/en/business-services/"]
-      : ["/construcao/", "/facilities/", "/supply/", "/business-services/"];
-    const serviceTargets = await nav.locator(".nav-item").nth(1).locator(".nav-submenu a").evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).getAttribute("href")));
-    expect(serviceTargets).toEqual(expectedServiceTargets);
-    const expectedProjectTargets = isEnglish
-      ? ["/en/works-catalogue/", "/en/integrated-yard/"]
-      : ["/catalogo-obras/", "/estaleiro/"];
-    const projectTargets = await nav.locator(".nav-item").nth(2).locator(".nav-submenu a").evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).getAttribute("href")));
-    expect(projectTargets).toEqual(expectedProjectTargets);
-    const expectedSourceTargets = isEnglish
-      ? ["/en/source-ao/radar/", "/en/source-ao/smart-rfq/", "/en/source-ao/partners/"]
-      : ["/source-ao/radar/", "/source-ao/smart-rfq/", "/source-ao/parceiros/"];
-    const sourceTargets = await nav.locator(".nav-item").nth(3).locator(".nav-submenu a").evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).getAttribute("href")));
-    expect(sourceTargets).toEqual(expectedSourceTargets);
-    const quoteLink = nav.locator(".nav-quote");
-    await expect(quoteLink).toHaveAttribute("href", homepage.language === "en" ? "#contact" : "#contacto");
-    await expect(quoteLink).not.toHaveAttribute("target");
-    await expect(quoteLink).not.toHaveAttribute("rel", /noopener noreferrer/);
-
-    if (!testInfo.project.use.isMobile) {
-      const aboutItem = nav.locator(".nav-item").nth(0);
-      const aboutToggle = aboutItem.locator(".submenu-toggle");
-      await aboutItem.hover();
-      await expect(aboutToggle).toHaveAttribute("aria-expanded", "true");
-      await expect(aboutItem.locator(".nav-submenu a").first()).toBeVisible();
-      await page.mouse.move(0, 0);
-      await expect(aboutToggle).toHaveAttribute("aria-expanded", "false");
-    }
-
-    await page.setViewportSize({ width: 390, height: 844 });
-    const menuToggle = page.locator(".menu-toggle");
-    await expect(menuToggle).toHaveAttribute("aria-expanded", "false");
+    const menuToggle = page.locator(".hm-menu-trigger");
+    const overlay = page.locator("#hm-navigation-overlay");
+    await expect(menuToggle).toHaveAttribute("aria-controls", "hm-navigation-overlay");
     await menuToggle.click();
-    await expect(menuToggle).toHaveAttribute("aria-expanded", "true");
-    await expect(nav).toBeVisible();
-    const servicesToggle = nav.locator(".nav-item").nth(1).locator(".submenu-toggle");
-    await expect(servicesToggle).toHaveAttribute("aria-expanded", "false");
-    await servicesToggle.click();
-    await expect(servicesToggle).toHaveAttribute("aria-expanded", "true");
-    await expect(nav.locator(".nav-item").nth(1).locator(".nav-submenu a").first()).toBeVisible();
-    await menuToggle.click();
+    await expect(overlay).toHaveAttribute("aria-hidden", "false");
+    await expect(overlay.locator("[data-menu-tab]")).toHaveCount(5);
+    await expect(overlay.locator('[data-menu-tab="company"]')).toContainText(isEnglish ? "Company" : "Empresa");
+    await expect(overlay.locator('[data-menu-tab="solutions"]')).toContainText(isEnglish ? "Solutions" : "Soluções");
+    await expect(overlay.locator('[data-menu-tab="supply"]')).toContainText(isEnglish ? "Supply" : "Fornecimento");
+    await expect(overlay.locator('[data-menu-tab="projects"]')).toContainText(isEnglish ? "Projects" : "Projetos");
+    await expect(overlay.locator('[data-menu-tab="source"]')).toContainText("SOURCE AO");
+    await overlay.locator('[data-menu-tab="supply"]').click();
+    await expect(overlay.locator('[data-menu-panel="supply"]')).toBeVisible();
+    await expect(overlay.locator('[data-menu-panel="supply"] a').first()).toHaveAttribute("href", isEnglish ? "/en/supply/" : "/supply/");
+    await page.keyboard.press("Escape");
     await expect(menuToggle).toHaveAttribute("aria-expanded", "false");
-    await expect(nav).toBeHidden();
+    await expect(overlay).toHaveAttribute("aria-hidden", "true");
 
     const footerColumns = page.locator(".footer-main > .footer-column");
     await expect(footerColumns).toHaveCount(4);

@@ -2,8 +2,8 @@ import {expect,test} from "@playwright/test";
 
 test.describe("HMATIAS homepage visual selection",()=>{
   for(const route of [
-    {path:"/",lang:"pt-AO",welcome:"BEM-VINDO À HMATIAS",hero:"Estrutura metálica de cobertura em fase de montagem sobre alvenaria de apoio",image:"projeto-2",alts:["Retroescavadora","Pavilhões rurais","tubagens"]},
-    {path:"/en/",lang:"en",welcome:"WELCOME TO HMATIAS",hero:"Metal roof structure being assembled over masonry supports",image:"projeto-2",alts:["Backhoe","Completed rural pavilions","embedded service boxes"]},
+    {path:"/",lang:"pt-AO",welcome:"HMATIAS · ANGOLA",hero:"Vista panorâmica de uma estrutura metálica em montagem sobre apoios de alvenaria",image:"projeto-2",alts:["Retroescavadora","Pavilhões rurais","tubagens"]},
+    {path:"/en/",lang:"en",welcome:"HMATIAS · ANGOLA",hero:"Panoramic view of a metal structure under assembly on masonry supports",image:"projeto-2",alts:["Backhoe","Completed rural pavilions","embedded service boxes"]},
   ]){
     test("keeps the approved metal-structure cover and exactly three selected project photographs in "+route.lang,async({page})=>{
       const response=await page.goto(route.path);

@@ -272,10 +272,10 @@ test.describe("HMATIAS company and platform pages", () => {
     ]);
     const serviceTitles = await serviceRows.locator("strong").allTextContents();
     expect(serviceTitles).toEqual([
-      "Civil construction and remodelling",
+      "Construction & remodelling",
       "Facilities maintenance",
       "Supply & Procurement",
-      "Business support services",
+      "Business services",
     ]);
   });
 
@@ -480,13 +480,13 @@ test.describe("HMATIAS company and platform pages", () => {
 
     await page.goto("/supply/");
     await expect(page.locator("#epi-fardamento")).toBeVisible();
-    await expect(page.locator("#epi-fardamento h3")).toContainText(/EPI e fardamento/i);
+    await expect(page.locator("#epi-fardamento")).toContainText(/EPI e fardamento profissional/i);
     await expect(page.locator('#epi-fardamento a[href^="/source-ao/smart-rfq/?category=industrial-supply&request="]')).toBeVisible();
     await expect(page.locator('#epi-fardamento a[href="/catalogos/ady-ferraz-catalogo-epi.pdf"]')).toBeVisible();
 
     await page.goto("/en/supply/");
     await expect(page.locator("#ppe-workwear")).toBeVisible();
-    await expect(page.locator("#ppe-workwear h3")).toContainText(/PPE and professional workwear/i);
+    await expect(page.locator("#ppe-workwear")).toContainText(/PPE and professional workwear/i);
     await expect(page.locator('#ppe-workwear a[href^="/en/source-ao/smart-rfq/?category=industrial-supply&request="]')).toBeVisible();
     await expect(page.locator('#ppe-workwear a[href="/catalogos/ady-ferraz-catalogo-epi.pdf"]')).toBeVisible();
 
@@ -501,13 +501,13 @@ test.describe("HMATIAS company and platform pages", () => {
       {
         path: "/brochura-institucional/",
         language: "pt-AO",
-        certificate: /Certificado n\.º 3451\/2026, emitido em 16 de Novembro de 2026/i,
+        certificate: /Microempresa · Certificado 3451\/2026/i,
         quality: /Implementação do Sistema de Gestão da Qualidade em curso\. A certificação ainda não foi emitida/i
       },
       {
         path: "/en/company-brochure/",
         language: "en",
-        certificate: /Certificate No\. 3451\/2026, issued on 16 November 2026/i,
+        certificate: /Microenterprise · Certificate 3451\/2026/i,
         quality: /Quality Management System implementation is in progress\. Certification has not been issued/i
       }
     ] as const;
@@ -515,11 +515,9 @@ test.describe("HMATIAS company and platform pages", () => {
     for (const route of routes) {
       await page.goto(route.path);
       await expect(page.locator("html")).toHaveAttribute("lang", route.language);
-      await expect(page.locator(".brochure-sheet")).toHaveCount(4);
-      const disclosures = page.locator(".brochure-note");
-      await expect(disclosures).toHaveCount(2);
-      await expect(disclosures.nth(0)).toContainText(route.certificate);
-      await expect(disclosures.nth(1)).toContainText(route.quality);
+      await expect(page.locator(".brochure-sheet")).toHaveCount(6);
+      await expect(page.locator(".brochure-v2-facts")).toContainText(route.certificate);
+      await expect(page.locator(".brochure-v2-status")).toContainText(route.quality);
     }
   });
 

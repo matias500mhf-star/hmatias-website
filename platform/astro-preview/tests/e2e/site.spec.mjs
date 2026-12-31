@@ -85,11 +85,12 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.locator("#trabalhos")).not.toContainText(/registos de trabalhos HMATIAS/i);
     const constructionWhatsApp = new URL(await page.locator(".construction-request-actions a[href^='https://wa.me/']").getAttribute("href"));
     expect(constructionWhatsApp.searchParams.get("text")?.toLowerCase()).toContain("localização da obra");
-    await expect(page.locator('.main-nav a[href="/#servicos"]')).toHaveCount(1);
+    await expect(page.locator(".hm-menu-trigger")).toHaveAttribute("aria-controls", "hm-navigation-overlay");
+    await expect(page.locator("#hm-navigation-overlay")).toBeAttached();
     await expect(page.getByRole("link", { name: "Voltar ao topo" })).toHaveAttribute("href", "/#inicio");
     await page.goto("/en/facilities/");
     await expect(page.locator(".construction-work-card img")).toHaveCount(2);
-    await expect(page.locator(".facilities-photo-validation")).toContainText("original image will not be published");
+    await expect(page.locator(".facilities-work-card")).toHaveCount(2);
   });
 
   test("página de manutenção de instalações apresenta serviços e referências visuais", async ({ page }) => {
@@ -101,12 +102,11 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.getByRole("heading", { name: "Limpeza e conservação" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Apoio operacional", exact: true })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Coberturas e estruturas" })).toBeVisible();
-    await expect(page.locator(".facilities-work-card")).toHaveCount(3);
+    await expect(page.locator(".facilities-work-card")).toHaveCount(2);
     await expect(page.locator(".facilities-work-card img")).toHaveCount(2);
-    await expect(page.locator(".facilities-photo-validation")).toBeVisible();
-    await expect(page.locator("#intervencoes")).toContainText(/arquivo fotográfico/i);
+    await expect(page.locator("#intervencoes")).toContainText(/registos disponíveis documentam/i);
     await expect(page.locator("#intervencoes")).not.toContainText(/realizados pela HMATIAS|registos de trabalhos HMATIAS/i);
-    await expect(page.locator(".facilities-photo-validation")).toContainText("A imagem original não será publicada");
+
     const facilitiesWhatsApp = new URL(await page.locator(".construction-request-actions a[href^='https://wa.me/']").getAttribute("href"));
     expect(facilitiesWhatsApp.searchParams.get("text")?.toLowerCase()).toContain("localização do edifício");
     await expect(page.getByRole("link", { name: "Voltar ao topo" })).toHaveAttribute("href", "/#inicio");
