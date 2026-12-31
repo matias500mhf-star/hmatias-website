@@ -3698,3 +3698,12 @@ body.hm-navigation-open { overflow: hidden; }
   .hm-navigation-tab[aria-selected="true"],
   .hm-menu-link:hover { transform: none !important; }
 }
+
+
+/* Contrast corrections for the 2027 institutional navigation and homepage. */
+.hm-header-descriptor { color: #102d4d; }
+.service-item:not(:first-child) .service-number { color: #062d56; }
+.services-foot, .portfolio-note { color: #344b63; font-size: 10px; letter-spacing: .12em; }
+.project-caption > span { color: #06477e; }
+.home-source-kicker { color: #e2c47e; }
+.home-source > div:first-child > p:last-child { color: #e7eef7; }
