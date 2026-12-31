@@ -90,7 +90,7 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.getByRole("link", { name: "Voltar ao topo" })).toHaveAttribute("href", "/#inicio");
     await page.goto("/en/facilities/");
     await expect(page.locator(".construction-work-card img")).toHaveCount(2);
-    await expect(page.locator(".facilities-work-card")).toHaveCount(2);
+    await expect(page.locator(".construction-work-card")).toHaveCount(2);
   });
 
   test("página de manutenção de instalações apresenta serviços e referências visuais", async ({ page }) => {
@@ -102,8 +102,8 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.getByRole("heading", { name: "Limpeza e conservação" })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Apoio operacional", exact: true })).toBeVisible();
     await expect(page.getByRole("heading", { name: "Coberturas e estruturas" })).toBeVisible();
-    await expect(page.locator(".facilities-work-card")).toHaveCount(2);
-    await expect(page.locator(".facilities-work-card img")).toHaveCount(2);
+    await expect(page.locator(".construction-work-card")).toHaveCount(2);
+    await expect(page.locator(".construction-work-card img")).toHaveCount(2);
     await expect(page.locator("#intervencoes")).toContainText(/registos disponíveis documentam/i);
     await expect(page.locator("#intervencoes")).not.toContainText(/realizados pela HMATIAS|registos de trabalhos HMATIAS/i);
 
