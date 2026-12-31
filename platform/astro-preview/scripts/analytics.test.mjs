@@ -102,9 +102,9 @@ test("Supply catalogue search, three published QR destinations and PPE quotation
     "The bilingual QR component must contain exactly three catalogue families in each language.");
   assert.doesNotMatch(catalogueCards, /ADY-FERRAZ|ady-ferraz|ppe_workwear/i,
     "The removed partner catalogue must not remain in the published QR component.");
-  assert.match(supply, /id="epi-fardamento"[\\s\\S]*?data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq"/,
+  assert.match(supply, /id="epi-fardamento"[\s\S]*?data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq"/,
     "The Portuguese PPE enquiry must retain privacy-safe quotation measurement.");
-  assert.match(englishSupply, /id="ppe-workwear"[\\s\\S]*?data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq"/,
+  assert.match(englishSupply, /id="ppe-workwear"[\s\S]*?data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq"/,
     "The English PPE enquiry must retain privacy-safe quotation measurement.");
   assert.match(catalogueCards, /data-analytics-event="catalogue_open" data-analytics-catalogue=\{item\.analyticsCatalogue\}/);
   assert.match(catalogueCards, /target="_blank" rel="noopener noreferrer"/,
