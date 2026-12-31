@@ -480,7 +480,7 @@ test.describe("HMATIAS company and platform pages", () => {
 
     await page.goto("/supply/");
     await expect(page.locator("#epi-fardamento")).toBeVisible();
-    await expect(page.locator("#epi-fardamento")).toContainText(/EPI e fardamento profissional/i);
+    await expect(page.locator("#epi-fardamento")).toContainText(/equipamentos de proteção individual e fardamento profissional/i);
     await expect(page.locator('#epi-fardamento a[href^="/source-ao/smart-rfq/?category=industrial-supply&request="]')).toBeVisible();
     await expect(page.locator('#epi-fardamento a[href="/catalogos/ady-ferraz-catalogo-epi.pdf"]')).toBeVisible();
 

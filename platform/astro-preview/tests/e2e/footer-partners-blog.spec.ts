@@ -196,7 +196,7 @@ for (const homepage of homepageRoutes) {
     const responsiveWidths = [
       { width: 1280, footerColumns: 4, partnerColumns: 3 },
       { width: 768, footerColumns: 2, partnerColumns: 2 },
-      { width: 390, footerColumns: 1, partnerColumns: 1 },
+      { width: 390, footerColumns: 1, partnerColumns: 2 },
     ];
     for (const layout of responsiveWidths) {
       await page.setViewportSize({ width: layout.width, height: 900 });
@@ -284,7 +284,7 @@ for (const route of [
     expect(response?.status()).toBe(200);
     await expect(page.locator("html")).toHaveAttribute("lang", route.language);
     const covers = page.locator(".editorial-feature-visual img, .editorial-card-cover img");
-    await expect(covers).toHaveCount(14);
+    await expect(covers).toHaveCount(11);
     const missingCredits = await page.locator(".editorial-feature-visual, .editorial-card-cover").evaluateAll((figures) =>
       figures.filter((figure) => !figure.querySelector("img[alt]")?.getAttribute("alt")?.trim() ||
         !figure.querySelector("figcaption a[href^='https://unsplash.com/']"))
