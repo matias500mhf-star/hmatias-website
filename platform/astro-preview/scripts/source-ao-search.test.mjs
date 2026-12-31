@@ -74,7 +74,7 @@ test("Supply labels and commercial routes are localised across the new PT/EN exp
 
   assert.ok(supplyPt.includes('title="HMATIAS Supply | Ferramentas, bombagem, materiais e EPI"'));
   assert.ok(supplyPt.includes("HMATIAS · COMPRAS E FORNECIMENTO"));
-  assert.ok(supplyPt.includes('<h1 id="supply-main-heading">Ferramentas, bombagem, corte e <em>protecção profissional.</em></h1>'));
+  assert.ok(supplyPt.includes('<h1 id="supply-main-heading">Ferramentas, bombagem, corte e <em>proteção profissional.</em></h1>'));
   assert.ok(supplyEn.includes('title="HMATIAS Supply | Tools, pumping, materials and PPE"'));
   assert.ok(supplyEn.includes("HMATIAS · PROCUREMENT & SUPPLY"));
   assert.ok(supplyEn.includes('<h1 id="supply-main-heading">Tools, pumping, cutting and <em>professional protection.</em></h1>'));
