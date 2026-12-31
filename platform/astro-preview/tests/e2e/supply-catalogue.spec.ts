@@ -49,7 +49,7 @@ test.describe("HMATIAS Supply QR catalogue access", () => {
         const card = page.locator(`[data-catalogue-id="${catalogue.id}"]`);
         await expect(card).toBeVisible();
         const qrLink = card.locator("a.supply-catalogue-qr-code");
-        const actionLink = card.locator(".supply-catalogue-qr-copy > a");
+        const actionLink = card.locator(".supply-catalogue-qr-copy > a:not(.supply-catalogue-quote)");
         const expectedHref = catalogue.href;
         await expect(qrLink).toHaveAttribute("href", expectedHref);
         await expect(actionLink).toHaveAttribute("href", expectedHref);
