@@ -486,7 +486,7 @@ test.describe("HMATIAS company and platform pages", () => {
 
     await page.goto("/en/supply/");
     await expect(page.locator("#ppe-workwear")).toBeVisible();
-    await expect(page.locator("#ppe-workwear")).toContainText(/PPE and professional workwear/i);
+    await expect(page.locator("#ppe-workwear")).toContainText(/personal protective equipment and professional workwear/i);
     await expect(page.locator('#ppe-workwear a[href^="/en/source-ao/smart-rfq/?category=industrial-supply&request="]')).toBeVisible();
     await expect(page.locator('#ppe-workwear a[href="/catalogos/ady-ferraz-catalogo-epi.pdf"]')).toBeVisible();
 

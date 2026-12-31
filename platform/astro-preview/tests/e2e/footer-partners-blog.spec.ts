@@ -284,7 +284,7 @@ for (const route of [
     expect(response?.status()).toBe(200);
     await expect(page.locator("html")).toHaveAttribute("lang", route.language);
     const covers = page.locator(".editorial-feature-visual img, .editorial-card-cover img");
-    await expect(covers).toHaveCount(10);
+    await expect(covers).toHaveCount(14);
     const missingCredits = await page.locator(".editorial-feature-visual, .editorial-card-cover").evaluateAll((figures) =>
       figures.filter((figure) => !figure.querySelector("img[alt]")?.getAttribute("alt")?.trim() ||
         !figure.querySelector("figcaption a[href^='https://unsplash.com/']"))

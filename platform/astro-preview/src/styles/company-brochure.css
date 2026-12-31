@@ -144,3 +144,7 @@
 .brochure-v2-additional-records strong{grid-column:1/-1;color:var(--hm-blue);font:700 7px var(--hm-mono);letter-spacing:.09em}
 .brochure-v2-additional-records span{color:var(--hm-muted);font-size:7.5px;line-height:1.45}
 @media(max-width:760px){.brochure-v2-additional-records{grid-template-columns:1fr}}
+
+
+/* WCAG 2.2 target-size: make every brochure contact link comfortably tappable. */
+.brochure-v2-contact-lines a{display:inline-flex;align-items:center;min-height:24px;padding:2px 0;box-sizing:border-box}
