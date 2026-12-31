@@ -502,7 +502,7 @@ test.describe("HMATIAS company and platform pages", () => {
         path: "/brochura-institucional/",
         language: "pt-AO",
         certificate: /Microempresa · Certificado 3451\/2026/i,
-        quality: /Implementação do Sistema de Gestão da Qualidade em curso\. A certificação ainda não foi emitida/i
+        quality: /Sistema de Gestão da Qualidade ISO 9001:2015 em implementação\. A certificação ainda não foi emitida/i
       },
       {
         path: "/en/company-brochure/",
