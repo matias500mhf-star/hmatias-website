@@ -394,19 +394,19 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     test(`menu móvel abre e fecha em ${route}`, async ({ page }, testInfo) => {
       test.skip(testInfo.project.name !== "mobile-webkit", "Teste exclusivo do viewport móvel.");
       await page.goto(route);
-      const toggle = page.locator(".menu-toggle");
-      const nav = page.locator("#main-nav");
+      const toggle = page.locator(".hm-menu-trigger");
+      const nav = page.locator("#hm-navigation-overlay");
       await expect(toggle).toBeVisible();
       await expect(toggle).toHaveAttribute("aria-expanded", "false");
       await toggle.click();
       await expect(toggle).toHaveAttribute("aria-expanded", "true");
       const englishRoute = route.startsWith("/en/");
-      await expect(toggle).toHaveAttribute("aria-label", englishRoute ? "Close menu" : "Fechar menu");
-      await expect(nav).toHaveClass(/is-open/);
-      await nav.locator(".nav-services").click();
+      await expect(toggle).toHaveAttribute("aria-label", englishRoute ? "Close navigation menu" : "Fechar menu de navegação");
+      await expect(nav).toHaveAttribute("aria-hidden", "false");
+      await page.keyboard.press("Escape");
       await expect(toggle).toHaveAttribute("aria-expanded", "false");
-      await expect(toggle).toHaveAttribute("aria-label", englishRoute ? "Open menu" : "Abrir menu");
-      await expect(nav).not.toHaveClass(/is-open/);
+      await expect(toggle).toHaveAttribute("aria-label", englishRoute ? "Open navigation menu" : "Abrir menu de navegação");
+      await expect(nav).toHaveAttribute("aria-hidden", "true");
     });
   }
 
