@@ -1,4 +1,4 @@
-import { cpSync, mkdirSync, existsSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, mkdirSync, existsSync, readFileSync, writeFileSync, rmSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { dirname, resolve } from "node:path";
 import { resolveSiteUrl } from "./site-url.mjs";
@@ -15,7 +15,6 @@ const repositoryRoot = resolve(scriptDir, "../../../");
 const requiredAssistantAssets = ["assistant.css", "assistant-api-bridge.js", "assistant.js", "source-ao-assistant-knowledge.js", "website-lead-client.js", "website-lead-intake.js"];
 const requiredMachineReadableAssets = ["llms.txt", "company-profile.json"];
 const requiredCatalogues = ["hmatias-ferramentas-diamantadas-2026.pdf", "hmatias-diamond-tools-2026.pdf"];
-const approvedEpiCatalogue = "ady-ferraz-catalogo-epi.pdf";
 const requiredRootPhotos = ["projeto-01.jpg", "projeto-03.jpg"];
 const requiredPhotos = [
   "logistica-estrutura-metalica.webp",
@@ -81,9 +80,10 @@ for (const filename of requiredMachineReadableAssets) {
   cpSync(source, resolve(scriptDir, "../public", filename));
 }
 mkdirSync(publicCatalogues, { recursive: true });
-const epiSource = resolve(repositoryRoot, "catalogos", approvedEpiCatalogue);
-if (!existsSync(epiSource)) throw new Error("Approved EPI catalogue is missing: " + approvedEpiCatalogue);
-cpSync(epiSource, resolve(publicCatalogues, approvedEpiCatalogue));
+const retiredEpiCatalogue = resolve(publicCatalogues, "ady-ferraz-catalogo-epi.pdf");
+if (existsSync(retiredEpiCatalogue)) rmSync(retiredEpiCatalogue);
+const retiredPpeQr = resolve(scriptDir, "../public/qr-catalogue-ppe-ady-ferraz.svg");
+if (existsSync(retiredPpeQr)) rmSync(retiredPpeQr);
 for (const filename of requiredCatalogues) {
   const generated = resolve(publicCatalogues, filename);
   if (!existsSync(generated)) throw new Error(`Generated HMATIAS catalogue is missing: ${filename}`);
