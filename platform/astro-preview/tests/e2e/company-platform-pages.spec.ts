@@ -110,7 +110,7 @@ test.describe("HMATIAS company and platform pages", () => {
       .toHaveAttribute("href", "/source-ao/smart-rfq/?from=supply");
     await expect(page.locator(".supply-source-panel .supply-button-light"))
       .toHaveAttribute("href", "/source-ao/smart-rfq/?from=supply");
-    await expect(page.locator(".supply-family-card")).toHaveCount(4);
+    await expect(page.locator(".supply-catalogue-qr-card")).toHaveCount(4);
     await expect(page.locator(".supply-hero-actions .supply-text-link"))
       .toHaveAttribute("href", /^https:\/\/wa\.me\/244948806673/);
 
@@ -119,7 +119,7 @@ test.describe("HMATIAS company and platform pages", () => {
       .toHaveAttribute("href", "/en/source-ao/smart-rfq/?from=supply");
     await expect(page.locator(".supply-source-panel .supply-button-light"))
       .toHaveAttribute("href", "/en/source-ao/smart-rfq/?from=supply");
-    await expect(page.locator(".supply-family-card")).toHaveCount(4);
+    await expect(page.locator(".supply-catalogue-qr-card")).toHaveCount(4);
     await expect(page.locator(".supply-hero-actions .supply-text-link"))
       .toHaveAttribute("href", /^https:\/\/wa\.me\/244948806673/);
   });
