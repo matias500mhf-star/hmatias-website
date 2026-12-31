@@ -88,8 +88,9 @@ test("commercial service pages expose measurable, service-specific quotation act
     "Business Services assessment CTA must be tracked as the website enquiry form used in preview and production");
 });
 
-test("Supply catalogue search and direct catalogue QR codes expose privacy-safe measurement hooks", async () => {
+test("Supply catalogue search, three published QR destinations and PPE quotation expose privacy-safe measurement hooks", async () => {
   const supply = await readFile(new URL("../src/pages/supply/index.astro", import.meta.url), "utf8");
+  const englishSupply = await readFile(new URL("../src/pages/en/supply/index.astro", import.meta.url), "utf8");
   const technicalCatalogue = await readFile(new URL("../src/components/SupplyTechnicalCatalogue.astro", import.meta.url), "utf8");
   const catalogueCards = await readFile(new URL("../src/components/SupplyCatalogueQrCards.astro", import.meta.url), "utf8");
   assert.doesNotMatch(supply, /supplySearchInput|supplyProductGrid|supplyQuoteCart/,
@@ -97,7 +98,14 @@ test("Supply catalogue search and direct catalogue QR codes expose privacy-safe 
   assert.match(technicalCatalogue, /data-analytics-form="supply_catalogue_search"/,
     "The dedicated technical catalogue must retain measurable catalogue search.");
   assert.match(catalogueCards, /analyticsCatalogue: "diamond_tools"/);
-  assert.match(catalogueCards, /analyticsCatalogue: "ppe_workwear"/);
+  assert.equal((catalogueCards.match(/id: "(?:technical-tools|shakti-pumps|synvor-industrial)"/g) || []).length, 6,
+    "The bilingual QR component must contain exactly three catalogue families in each language.");
+  assert.doesNotMatch(catalogueCards, /ADY-FERRAZ|ady-ferraz|ppe_workwear/i,
+    "The removed partner catalogue must not remain in the published QR component.");
+  assert.match(supply, /id="epi-fardamento"[\\s\\S]*?data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq"/,
+    "The Portuguese PPE enquiry must retain privacy-safe quotation measurement.");
+  assert.match(englishSupply, /id="ppe-workwear"[\\s\\S]*?data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq"/,
+    "The English PPE enquiry must retain privacy-safe quotation measurement.");
   assert.match(catalogueCards, /data-analytics-event="catalogue_open" data-analytics-catalogue=\{item\.analyticsCatalogue\}/);
   assert.match(catalogueCards, /target="_blank" rel="noopener noreferrer"/,
     "Each QR and direct catalogue link must open separately.");
