@@ -16,6 +16,8 @@ const tailwindTheme = await readFile(new URL("../src/styles/tailwind.utilities.c
 const semanticTokens = await readFile(new URL("../src/styles/design-tokens.css", import.meta.url), "utf8");
 const supplyChecklist = await readFile(new URL("../src/components/react/SupplyRequestChecklist.tsx", import.meta.url), "utf8");
 const supplyCatalogueCards = await readFile(new URL("../src/components/SupplyCatalogueQrCards.astro", import.meta.url), "utf8");
+const supplyPagePt = await readFile(new URL("../src/pages/supply/index.astro", import.meta.url), "utf8");
+const supplyPageEn = await readFile(new URL("../src/pages/en/supply/index.astro", import.meta.url), "utf8");
 
 test("navigation is a clear bilingual institutional mega menu with five stable categories", () => {
   assert.match(header, /id="hm-navigation-overlay"/);
@@ -177,10 +179,17 @@ test("homepage copy stays factual and SOURCE AO is not repeated inside the suppl
   assert.match(homeEn, /class="home-source"/);
 });
 
-test("ADY-FERRAZ EPI/PPE catalogue links directly to prefilled Smart RFQ in both languages", () => {
-  assert.match(supplyCatalogueCards, /id=\{item\.id === "ppe" \? \(english \? "ppe-workwear" : "epi-fardamento"\) : undefined\}/);
-  assert.match(supplyCatalogueCards, /quoteHref: "\/source-ao\/smart-rfq\/\?category=industrial-supply&request=EPI%20e%20fardamento%20profissional"/);
-  assert.match(supplyCatalogueCards, /quoteHref: "\/en\/source-ao\/smart-rfq\/\?category=industrial-supply&request=PPE%20and%20professional%20workwear"/);
-  assert.match(supplyCatalogueCards, /href=\{item\.quoteHref\}/);
-  assert.match(supplyCatalogueCards, /href: "\/catalogos\/ady-ferraz-catalogo-epi\.pdf"/);
+test("EPI/PPE remains a quotation category without publishing the ADY-FERRAZ catalogue", () => {
+  assert.match(supplyPagePt, /id="epi-fardamento"/);
+  assert.match(supplyPagePt, /href="\/source-ao\/smart-rfq\/\?category=industrial-supply&request=EPI%20e%20fardamento%20profissional"/);
+  assert.match(supplyPagePt, /Equipamentos de proteção individual e fardamento profissional/);
+  assert.doesNotMatch(supplyPagePt, /ADY-FERRAZ|ady-ferraz/);
+
+  assert.match(supplyPageEn, /id="ppe-workwear"/);
+  assert.match(supplyPageEn, /href="\/en\/source-ao\/smart-rfq\/\?category=industrial-supply&request=PPE%20and%20professional%20workwear"/);
+  assert.match(supplyPageEn, /Personal protective equipment and professional workwear/);
+  assert.doesNotMatch(supplyPageEn, /ADY-FERRAZ|ady-ferraz/);
+
+  assert.doesNotMatch(supplyCatalogueCards, /ADY-FERRAZ|ady-ferraz|quoteHref/);
+  assert.equal((supplyCatalogueCards.match(/id: "(?:technical-tools|shakti-pumps|synvor-industrial)"/g) || []).length, 6);
 });
