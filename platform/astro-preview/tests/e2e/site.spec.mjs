@@ -8,13 +8,14 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     const response = await page.goto("/");
     expect(response?.status()).toBe(200);
     await expect(page).toHaveTitle(/HMATIAS/);
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Construção, remodelação, manutenção");
-    await expect(page.locator("#main-nav")).toBeAttached();
+    await expect(page.getByRole("heading", { level: 1 })).toContainText("Construção, remodelação e manutenção");
+    await expect(page.locator("#hm-navigation-overlay")).toBeAttached();
+    await expect(page.locator(".hm-menu-trigger")).toHaveAttribute("aria-controls", "hm-navigation-overlay");
     await expect(page.locator(".contact-details a[href^='https://wa.me/']")).toBeVisible();
     await expect(page.getByText("geral@comercialhmatiasps.com").first()).toBeAttached();
     await expect(page.locator("#servicos .service-row")).toHaveCount(4);
-    await expect(page.locator("#projetos")).toContainText("Trabalhos selecionados");
-    await expect(page.locator("#projetos")).toContainText("TRABALHOS SELECIONADOS");
+    await expect(page.locator("#projetos")).toContainText("Trabalhos documentados");
+    await expect(page.locator("#projetos")).toContainText("REGISTOS DE OBRA");
     await expect(page.locator("#projetos")).toContainText("As legendas descrevem apenas os elementos visíveis.");
     await expect(page.locator("#projetos")).not.toContainText("Luanda, Angola");
     await expect(page.locator("#projetos .project-card img")).toHaveCount(3);
@@ -24,8 +25,8 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.locator("#projetos")).not.toContainText("Estrutura de betão compartimentada");
     await expect(page.locator(".partner-logo-synvor img")).toBeVisible();
     await expect(page.locator('a[href*="synvor-industrial.com"]')).toHaveCount(0);
-    await expect(page.locator(".hero-image-wrap img")).toHaveAttribute("alt", /instalações técnicas|tubagens|caixas técnicas embutidas/i);
-    await expect(page.locator(".supply-home-points > div")).toHaveCount(4);
+    await expect(page.locator(".hero-image-wrap img")).toHaveAttribute("alt", /estrutura metálica em montagem/i);
+    await expect(page.locator(".home-supply")).toContainText("Ferramentas diamantadas");
     await expect(page.locator(".intro, .statement")).toHaveCount(0);
   });
   test("formulário comercial está disponível na homepage e nas páginas de contacto PT/EN", async ({ page }) => {
