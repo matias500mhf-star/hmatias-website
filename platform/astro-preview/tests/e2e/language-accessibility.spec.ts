@@ -184,7 +184,7 @@ test("the new navigation tabs expose their controlled panels and support keyboar
   await toggle.click();
   const solutionsTab = overlay.locator('[data-menu-tab="solutions"]');
   await solutionsTab.focus();
-  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("ArrowRight");
   await expect(overlay.locator('[data-menu-tab="supply"]')).toBeFocused();
   await page.keyboard.press("Home");
   await expect(overlay.locator('[data-menu-tab="company"]')).toBeFocused();
