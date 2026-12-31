@@ -112,33 +112,34 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     await expect(page.getByRole("link", { name: "Voltar ao topo" })).toHaveAttribute("href", "/#inicio");
   });
 
-  test("catalogue EPI opens as a public PDF in Portuguese and English", async ({ page }) => {
-    for (const route of ["/supply/", "/en/supply/"]) {
-      await page.goto(route);
-      const catalogueLinks = page.locator('a[href="/catalogos/ady-ferraz-catalogo-epi.pdf"]');
-      await expect(catalogueLinks).toHaveCount(2);
-      for (let index = 0; index < 2; index += 1) {
-        await expect(catalogueLinks.nth(index)).toHaveAttribute("target", "_blank");
-        await expect(catalogueLinks.nth(index)).toHaveAttribute("rel", "noopener noreferrer");
-      }
-      const response = await page.request.get(new URL("/catalogos/ady-ferraz-catalogo-epi.pdf", page.url()).href);
-      expect(response.status()).toBe(200);
-      expect(response.headers()["content-type"]).toContain("application/pdf");
-      const pdf = await response.body();
-      expect(pdf.subarray(0, 5).toString("ascii")).toBe("%PDF-");
+  test("PPE and workwear can be quoted without publishing the ADY-FERRAZ catalogue", async ({ page }) => {
+    const routes = [
+      { path: "/supply/", section: "#epi-fardamento", language: "pt-AO", quote: "/source-ao/smart-rfq/?category=industrial-supply&request=" },
+      { path: "/en/supply/", section: "#ppe-workwear", language: "en", quote: "/en/source-ao/smart-rfq/?category=industrial-supply&request=" }
+    ];
+    for (const route of routes) {
+      await page.goto(route.path);
+      await expect(page.locator("html")).toHaveAttribute("lang", route.language);
+      const section = page.locator(route.section);
+      await expect(section).toBeVisible();
+      await expect(section.locator('a[href^="' + route.quote + '"]')).toBeVisible();
+      await expect(section.locator('a[href*="ady-ferraz"], img[src*="ady-ferraz"]')).toHaveCount(0);
+      await expect(page.locator('a[href*="ady-ferraz"], img[src*="ady-ferraz"]')).toHaveCount(0);
+      const removedPdf = await page.request.get(new URL("/catalogos/ady-ferraz-catalogo-epi.pdf", page.url()).href);
+      expect(removedPdf.status()).toBe(404);
     }
   });
 
-  test("Supply presents four source-linked catalogues and structured quotation routes in Portuguese and English", async ({ page }) => {
+  test("Supply presents three source-linked catalogues and structured quotation routes in Portuguese and English", async ({ page }) => {
     const routes = [
-      { landing: "/supply/", catalogue: "/supply/catalogos/ferramentas-tecnicas/", language: "pt-AO", ids: ["technical-tools", "shakti-pumps", "synvor-industrial", "ppe"], quote: "/source-ao/smart-rfq/?from=supply", truth: /não confirma stock, preço ou prazo/ },
-      { landing: "/en/supply/", catalogue: "/en/supply/catalogues/technical-tools/", language: "en", ids: ["technical-tools", "shakti-pumps", "synvor-industrial", "ppe"], quote: "/en/source-ao/smart-rfq/?from=supply", truth: /does not confirm stock, price or lead time/ }
+      { landing: "/supply/", catalogue: "/supply/catalogos/ferramentas-tecnicas/", language: "pt-AO", ids: ["technical-tools", "shakti-pumps", "synvor-industrial"], quote: "/source-ao/smart-rfq/?from=supply", truth: /não confirma stock, preço ou prazo/ },
+      { landing: "/en/supply/", catalogue: "/en/supply/catalogues/technical-tools/", language: "en", ids: ["technical-tools", "shakti-pumps", "synvor-industrial"], quote: "/en/source-ao/smart-rfq/?from=supply", truth: /does not confirm stock, price or lead time/ }
     ];
     for (const route of routes) {
       await page.goto(route.landing);
       await expect(page.locator("html")).toHaveAttribute("lang", route.language);
       await expect(page).toHaveTitle(/HMATIAS Supply/);
-      await expect(page.locator(".supply-catalogue-qr-card")).toHaveCount(4);
+      await expect(page.locator(".supply-catalogue-qr-card")).toHaveCount(3);
       const ids = await page.locator(".supply-catalogue-qr-card").evaluateAll((cards) => cards.map((card) => card.getAttribute("data-catalogue-id")));
       expect(ids).toEqual(route.ids);
       await expect(page.locator(".supply-commercial-truth")).toContainText(route.truth);
@@ -146,7 +147,8 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
       await expect(page.locator(".supply-source-panel .supply-button-light")).toHaveAttribute("href", route.quote);
       await expect(page.locator(".supply-architectural-promo-link")).toBeVisible();
       await expect(page.locator(".supply-architectural-promo-link")).toHaveAttribute("href", route.language === "en" ? "/en/supply/architectural-solutions/" : "/supply/solucoes-arquitetonicas/");
-      await expect(page.locator('[data-catalogue-id="ppe"] a[href="/catalogos/ady-ferraz-catalogo-epi.pdf"]')).toHaveCount(2);
+      await expect(page.locator('a[href*="ady-ferraz"]')).toHaveCount(0);
+      await expect(page.locator(route.language === "en" ? "#ppe-workwear" : "#epi-fardamento")).toBeVisible();
       await expect(page.locator(".supply-hero-actions .supply-text-link")).toHaveAttribute("href", /^https:\/\/wa\.me\/244948806673/);
       const technicalCatalogueLink = page.locator('[data-catalogue-id="technical-tools"] a.supply-catalogue-qr-code');
       await expect(technicalCatalogueLink).toHaveAttribute("href", route.catalogue);

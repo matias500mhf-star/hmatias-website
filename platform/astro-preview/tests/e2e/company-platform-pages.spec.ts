@@ -482,13 +482,13 @@ test.describe("HMATIAS company and platform pages", () => {
     await expect(page.locator("#epi-fardamento")).toBeVisible();
     await expect(page.locator("#epi-fardamento")).toContainText(/equipamentos de proteção individual e fardamento profissional/i);
     await expect(page.locator('#epi-fardamento a[href^="/source-ao/smart-rfq/?category=industrial-supply&request="]')).toBeVisible();
-    await expect(page.locator('#epi-fardamento a[href="/catalogos/ady-ferraz-catalogo-epi.pdf"]')).toBeVisible();
+    await expect(page.locator('#epi-fardamento a[href*="ady-ferraz"]')).toHaveCount(0);
 
     await page.goto("/en/supply/");
     await expect(page.locator("#ppe-workwear")).toBeVisible();
     await expect(page.locator("#ppe-workwear")).toContainText(/personal protective equipment and professional workwear/i);
     await expect(page.locator('#ppe-workwear a[href^="/en/source-ao/smart-rfq/?category=industrial-supply&request="]')).toBeVisible();
-    await expect(page.locator('#ppe-workwear a[href="/catalogos/ady-ferraz-catalogo-epi.pdf"]')).toBeVisible();
+    await expect(page.locator('#ppe-workwear a[href*="ady-ferraz"]')).toHaveCount(0);
 
     await page.goto("/facilities/");
     await expect(page.locator('a[href="/limpeza-pos-obra/"]')).toBeVisible();

@@ -19,20 +19,19 @@ const expectedCatalogues = (route: typeof routes[number]) => [
   { id: "technical-tools", href: route.technicalCatalogue },
   { id: "shakti-pumps", href: "https://shaktipumps.com/all-products/" },
   { id: "synvor-industrial", href: "https://synvor-industrial.com/" },
-  { id: "ppe", href: "/catalogos/ady-ferraz-catalogo-epi.pdf" }
 ];
 
 test.describe("HMATIAS Supply QR catalogue access", () => {
   for (const route of routes) {
-    test(`shows four direct, clickable catalogue QR codes in ${route.language}`, async ({ page }) => {
+    test(`shows three direct, clickable catalogue QR codes in ${route.language}`, async ({ page }) => {
       const pageErrors: string[] = [];
       page.on("pageerror", error => pageErrors.push(error.message));
 
       const response = await page.goto(route.landing);
       expect(response?.status()).toBe(200);
       await expect(page.locator("html")).toHaveAttribute("lang", route.language);
-      await expect(page.locator(".supply-catalogue-qr-card")).toHaveCount(4);
-      await expect(page.locator(".supply-catalogue-brand")).toHaveCount(4);
+      await expect(page.locator(".supply-catalogue-qr-card")).toHaveCount(3);
+      await expect(page.locator(".supply-catalogue-brand")).toHaveCount(3);
       for (const catalogue of expectedCatalogues(route)) {
         const brand = page.locator(`[data-catalogue-id="${catalogue.id}"] .supply-catalogue-brand`);
         await expect(brand).toContainText("HMATIAS");
@@ -40,9 +39,8 @@ test.describe("HMATIAS Supply QR catalogue access", () => {
       }
       await expect(page.locator('[data-catalogue-id="shakti-pumps"] .supply-catalogue-qr-copy > p')).toContainText("SHAKTI PUMPS");
       await expect(page.locator('[data-catalogue-id="synvor-industrial"] .supply-catalogue-qr-copy > p')).toContainText("SYNVOR INDUSTRIAL");
-      await expect(page.locator('[data-catalogue-id="ppe"] .supply-catalogue-qr-copy > h3')).toContainText("ADY-FERRAZ");
       await expect(page.locator(".supply-catalogue-qr-grid")).toHaveCount(1);
-      await expect(page.locator(".supply-catalogue-qr-card")).toHaveCount(4);
+      await expect(page.locator(".supply-catalogue-qr-card")).toHaveCount(3);
       await expect(page.locator("#supplyProductGrid")).toHaveCount(0);
 
       for (const catalogue of expectedCatalogues(route)) {
@@ -141,7 +139,7 @@ test.describe("HMATIAS Supply QR catalogue access", () => {
   test("Supply landing remains usable on a narrow mobile viewport", async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 800 });
     await page.goto("/supply/");
-    await expect(page.locator(".supply-catalogue-qr-card")).toHaveCount(4);
+    await expect(page.locator(".supply-catalogue-qr-card")).toHaveCount(3);
     const widths = await page.evaluate(() => ({
       viewport: document.documentElement.clientWidth,
       document: document.documentElement.scrollWidth
