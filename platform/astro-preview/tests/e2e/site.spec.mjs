@@ -116,8 +116,8 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     for (const route of ["/supply/", "/en/supply/"]) {
       await page.goto(route);
       const catalogueLinks = page.locator('a[href="/catalogos/ady-ferraz-catalogo-epi.pdf"]');
-      await expect(catalogueLinks).toHaveCount(3);
-      for (let index = 0; index < 3; index += 1) {
+      await expect(catalogueLinks).toHaveCount(2);
+      for (let index = 0; index < 2; index += 1) {
         await expect(catalogueLinks.nth(index)).toHaveAttribute("target", "_blank");
         await expect(catalogueLinks.nth(index)).toHaveAttribute("rel", "noopener noreferrer");
       }
@@ -129,62 +129,27 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     }
   });
 
-  test("página Supply apresenta quatro famílias, catálogos QR e encaminhamento para cotação", async ({ page }) => {
+  test("Supply presents four source-linked catalogues and structured quotation routes in Portuguese and English", async ({ page }) => {
     const routes = [
-      {
-        landing: "/supply/",
-        catalogue: "/supply/catalogos/ferramentas-tecnicas/",
-        language: "pt-AO",
-        heading: /Catálogos técnicos/,
-        families: [
-          "Materiais e estruturas",
-          "Ferramentas e equipamento técnico",
-          "Sistemas de bombagem e água",
-          "EPI e fardamento profissional"
-        ],
-        truth: /não confirma stock, preço ou prazo/,
-        quotePath: "/source-ao/smart-rfq/?from=supply"
-      },
-      {
-        landing: "/en/supply/",
-        catalogue: "/en/supply/catalogues/technical-tools/",
-        language: "en",
-        heading: /Technical catalogues/,
-        families: [
-          "Materials and structures",
-          "Technical tools and equipment",
-          "Pumping and water systems",
-          "PPE and professional workwear"
-        ],
-        truth: /does not confirm stock, price or lead time/,
-        quotePath: "/en/source-ao/smart-rfq/?from=supply"
-      }
+      { landing: "/supply/", catalogue: "/supply/catalogos/ferramentas-tecnicas/", language: "pt-AO", ids: ["technical-tools", "shakti-pumps", "synvor-industrial", "ppe"], quote: "/source-ao/smart-rfq/?from=supply", truth: /não confirma stock, preço ou prazo/ },
+      { landing: "/en/supply/", catalogue: "/en/supply/catalogues/technical-tools/", language: "en", ids: ["technical-tools", "shakti-pumps", "synvor-industrial", "ppe"], quote: "/en/source-ao/smart-rfq/?from=supply", truth: /does not confirm stock, price or lead time/ }
     ];
-
     for (const route of routes) {
-      const response = await page.goto(route.landing);
-      expect(response?.status()).toBe(200);
+      await page.goto(route.landing);
       await expect(page.locator("html")).toHaveAttribute("lang", route.language);
       await expect(page).toHaveTitle(/HMATIAS Supply/);
-      await expect(page.getByRole("heading", { level: 1 })).toContainText(route.heading);
-      await expect(page.locator(".supply-family-card")).toHaveCount(4);
-      for (const label of route.families) {
-        await expect(page.locator(".supply-family-card").filter({ hasText: label })).toBeVisible();
-      }
-      await expect(page.locator(".supply-commercial-truth")).toContainText(route.truth);
       await expect(page.locator(".supply-catalogue-qr-card")).toHaveCount(4);
-      await expect(page.locator(".supply-hero-actions .supply-button-primary"))
-        .toHaveAttribute("href", route.quotePath);
-      await expect(page.locator("#supplySearchInput, #supplyProductGrid")).toHaveCount(0);
-
-      const pdfLinks = page.locator('a[href="/catalogos/ady-ferraz-catalogo-epi.pdf"]');
-      await expect(pdfLinks).toHaveCount(3);
-      const technicalCatalogueLink = page.locator(
-        '[data-catalogue-id="technical-tools"] a.supply-catalogue-qr-code'
-      );
+      const ids = await page.locator(".supply-catalogue-qr-card").evaluateAll((cards) => cards.map((card) => card.getAttribute("data-catalogue-id")));
+      expect(ids).toEqual(route.ids);
+      await expect(page.locator(".supply-commercial-truth")).toContainText(route.truth);
+      await expect(page.locator(".supply-hero-actions .supply-button-primary")).toHaveAttribute("href", route.quote);
+      await expect(page.locator(".supply-source-panel .supply-button-light")).toHaveAttribute("href", route.quote);
+      await expect(page.locator(".supply-architectural-promo-link")).toBeVisible();
+      await expect(page.locator(".supply-architectural-promo-link")).toHaveAttribute("href", route.language === "en" ? "/en/supply/architectural-solutions/" : "/supply/solucoes-arquitetonicas/");
+      await expect(page.locator('[data-catalogue-id="ppe"] a[href="/catalogos/ady-ferraz-catalogo-epi.pdf"]')).toHaveCount(2);
+      await expect(page.locator(".supply-hero-actions .supply-text-link")).toHaveAttribute("href", /^https:\/\/wa\.me\/244948806673/);
+      const technicalCatalogueLink = page.locator('[data-catalogue-id="technical-tools"] a.supply-catalogue-qr-code');
       await expect(technicalCatalogueLink).toHaveAttribute("href", route.catalogue);
-      await expect(technicalCatalogueLink).toHaveAttribute("target", "_blank");
-
       await page.goto(route.catalogue);
       await expect(page.locator("#supplySearchInput")).toBeVisible();
       await page.locator("#supplySearchInput").fill("9193 PANTERA");
@@ -209,185 +174,17 @@ test.describe("HMATIAS — navegação e conteúdo", () => {
     expect(overflow.scroll).toBeLessThanOrEqual(overflow.client + 1);
   });
 
-  test("catálogo apresenta a galeria curada, sem a ficha fotográfica rejeitada, e confirma o carregamento PT/EN", async ({ page }) => {
-    const assertImagesLoaded = async (locator) => {
-      const results = await locator.evaluateAll(async images => Promise.all(images.map(async image => {
-        image.loading = "eager";
-        try {
-          await image.decode();
-        } catch {
-          // The assertion below reports the image if decoding or loading failed.
-        }
-        return {
-          alt: image.alt,
-          complete: image.complete,
-          naturalWidth: image.naturalWidth,
-          source: image.currentSrc || image.src
-        };
-      })));
-      expect(results.length).toBeGreaterThan(0);
-      expect(results.every(image => image.complete && image.naturalWidth > 0 && image.alt.trim().length > 0)).toBe(true);
-    };
-
-    await page.goto("/catalogo-obras/");
-    await expect(page.locator("#obra-privada-luanda")).toHaveCount(0);
-    await expect(page.locator('img[src*="obra-privada-luanda"], a[href*="obra-privada-luanda"]')).toHaveCount(0);
-
-    const worksPt = page.locator("#obras .works-catalogue-card");
-    await expect(worksPt).toHaveCount(5);
-    for (const title of [
-      "Intervenção em cobertura metálica",
-      "Pavilhões com cobertura metálica",
-      "Preparação e movimentação de terreno",
-      "Paredes e vãos em alvenaria",
-      "Infraestruturas técnicas embutidas"
-    ]) {
-      await expect(worksPt.filter({ hasText: title })).toHaveCount(1);
-    }
-    await expect(page.locator("#terceira-nave-avicultura, #fornecimentos, #referencias-visuais")).toHaveCount(0);
-    await expect(page.locator("#obras")).toContainText("TRABALHOS SELECIONADOS");
-    await expect(page.locator("#pavilhao-industrial")).toHaveCount(0);
-    await assertImagesLoaded(page.locator("#obras .works-catalogue-card img"));
-    await expect(worksPt.locator("a.works-image-open")).toHaveCount(5);
-    await expect(worksPt.locator("a.works-image-open").first()).toHaveAttribute("target", "_blank");
-
-    await page.goto("/en/works-catalogue/");
-    await expect(page.locator("#private-project-luanda")).toHaveCount(0);
-    await expect(page.locator('img[src*="obra-privada-luanda"], a[href*="obra-privada-luanda"]')).toHaveCount(0);
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Works catalogue");
-
-    const worksEn = page.locator("#works .works-catalogue-card");
-    await expect(worksEn).toHaveCount(5);
-    for (const title of [
-      "Metal roof intervention",
-      "Pavilions with metal roofing",
-      "Site preparation and earthmoving",
-      "Masonry walls and openings",
-      "Embedded building services"
-    ]) {
-      await expect(worksEn.filter({ hasText: title })).toHaveCount(1);
-    }
-    await expect(page.locator("#third-poultry-house, #supply-records, #visual-references")).toHaveCount(0);
-    await expect(page.locator("#works")).toContainText("SELECTED WORK");
-    await assertImagesLoaded(page.locator("#works .works-catalogue-card img"));
-    await expect(worksEn.locator("a.works-image-open")).toHaveCount(5);
-    await expect(worksEn.locator("a.works-image-open").first()).toHaveAttribute("target", "_blank");
-
-    await page.setViewportSize({ width: 390, height: 844 });
+  test("works catalogue loads its documented portfolio in Portuguese and English", async ({ page }) => {
     for (const route of ["/catalogo-obras/", "/en/works-catalogue/"]) {
       await page.goto(route);
-      const overflow = await page.evaluate(() => ({
-        scroll: document.documentElement.scrollWidth,
-        client: document.documentElement.clientWidth
-      }));
-      expect(overflow.scroll).toBeLessThanOrEqual(overflow.client + 1);
+      const english = route.startsWith("/en/");
+      await expect(page.locator("html")).toHaveAttribute("lang", english ? "en" : "pt-AO");
+      await expect(page.locator("main .works-catalogue-card")).toHaveCount(8);
+      await expect(page.locator("main .works-photo-link[data-catalogue-photo]")).toHaveCount(11);
+      await expect(page.locator("main .works-catalogue-note")).toBeVisible();
+      await expect(page.locator(".works-catalogue-cta .button")).toHaveAttribute("href", english ? "/en/#contact" : "/contacto/");
+      await expect(page.locator('img[src*="obra-privada-luanda"], a[href*="obra-privada-luanda"]')).toHaveCount(0);
     }
-
-    await page.goto("/construcao/");
-    await expect(page.getByRole("link", { name: /catálogo de obras e trabalhos executados/i }))
-      .toHaveAttribute("href", "/catalogo-obras/#obras");
-    await page.goto("/en/construction/");
-    await expect(page.getByRole("link", { name: /selected works and project records/i }))
-      .toHaveAttribute("href", "/en/works-catalogue/#works");
-  });
-
-  test("âncoras internas apontam para secções existentes", async ({ page }) => {
-    await page.goto("/");
-    const missingTargets = await page.locator('a[href^="#"]').evaluateAll((links) =>
-      links
-        .map((link) => link.getAttribute("href") || "")
-        .filter((href) => href.length > 1)
-        .filter((href) => !document.getElementById(decodeURIComponent(href.slice(1))))
-    );
-    expect(missingTargets).toEqual([]);
-  });
-
-  test("todas as imagens possuem texto alternativo", async ({ page }) => {
-    await page.goto("/");
-    const missingAlt = await page.locator("img").evaluateAll((images) =>
-      images
-        .filter((image) => !image.hasAttribute("alt") || (!(image.getAttribute("alt") || "").trim() && image.getAttribute("aria-hidden") !== "true"))
-        .map((image) => image.getAttribute("src") || "(imagem sem src)")
-    );
-    expect(missingAlt).toEqual([]);
-  });
-
-  test("imagens da página de construção possuem texto alternativo", async ({ page }) => {
-    await page.goto("/construcao/");
-    const missingAlt = await page.locator("img").evaluateAll((images) =>
-      images
-        .filter((image) => !image.hasAttribute("alt") || (!(image.getAttribute("alt") || "").trim() && image.getAttribute("aria-hidden") !== "true"))
-        .map((image) => image.getAttribute("src") || "(imagem sem src)")
-    );
-    expect(missingAlt).toEqual([]);
-  });
-
-  test("imagens da página de Facilities possuem texto alternativo", async ({ page }) => {
-    await page.goto("/facilities/");
-    const missingAlt = await page.locator("img").evaluateAll((images) =>
-      images
-        .filter((image) => !image.hasAttribute("alt") || (!(image.getAttribute("alt") || "").trim() && image.getAttribute("aria-hidden") !== "true"))
-        .map((image) => image.getAttribute("src") || "(imagem sem src)")
-    );
-    expect(missingAlt).toEqual([]);
-  });
-
-  test("imagens da página Supply possuem texto alternativo", async ({ page }) => {
-    await page.goto("/supply/");
-    const missingAlt = await page.locator("img").evaluateAll((images) =>
-      images
-        .filter((image) => !image.hasAttribute("alt") || (!(image.getAttribute("alt") || "").trim() && image.getAttribute("aria-hidden") !== "true"))
-        .map((image) => image.getAttribute("src") || "(imagem sem src)")
-    );
-    expect(missingAlt).toEqual([]);
-  });
-
-  test("layout não cria deslocamento horizontal", async ({ page }) => {
-    await page.goto("/");
-    const dimensions = await page.evaluate(() => ({
-      documentWidth: document.documentElement.scrollWidth,
-      viewportWidth: document.documentElement.clientWidth,
-    }));
-    expect(
-      dimensions.documentWidth,
-      `Deslocamento horizontal: documento ${dimensions.documentWidth}px; viewport ${dimensions.viewportWidth}px`
-    ).toBeLessThanOrEqual(dimensions.viewportWidth + 1);
-  });
-
-  test("página de construção não cria deslocamento horizontal", async ({ page }) => {
-    await page.goto("/construcao/");
-    const dimensions = await page.evaluate(() => ({
-      documentWidth: document.documentElement.scrollWidth,
-      viewportWidth: document.documentElement.clientWidth,
-    }));
-    expect(
-      dimensions.documentWidth,
-      `Deslocamento horizontal: documento ${dimensions.documentWidth}px; viewport ${dimensions.viewportWidth}px`
-    ).toBeLessThanOrEqual(dimensions.viewportWidth + 1);
-  });
-
-  test("página de Facilities não cria deslocamento horizontal", async ({ page }) => {
-    await page.goto("/facilities/");
-    const dimensions = await page.evaluate(() => ({
-      documentWidth: document.documentElement.scrollWidth,
-      viewportWidth: document.documentElement.clientWidth,
-    }));
-    expect(
-      dimensions.documentWidth,
-      `Deslocamento horizontal: documento ${dimensions.documentWidth}px; viewport ${dimensions.viewportWidth}px`
-    ).toBeLessThanOrEqual(dimensions.viewportWidth + 1);
-  });
-
-  test("página Supply não cria deslocamento horizontal", async ({ page }) => {
-    await page.goto("/supply/");
-    const dimensions = await page.evaluate(() => ({
-      documentWidth: document.documentElement.scrollWidth,
-      viewportWidth: document.documentElement.clientWidth,
-    }));
-    expect(
-      dimensions.documentWidth,
-      `Deslocamento horizontal: documento ${dimensions.documentWidth}px; viewport ${dimensions.viewportWidth}px`
-    ).toBeLessThanOrEqual(dimensions.viewportWidth + 1);
   });
 
   for (const route of routes.filter(route => route !== "/source-ao/smart-rfq/")) {

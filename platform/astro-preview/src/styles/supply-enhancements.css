@@ -83,3 +83,13 @@
     overflow-wrap:anywhere;
   }
 }
+
+
+/* Architectural solutions are surfaced as a distinct technical supply route. */
+.supply-architectural-promo{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:clamp(24px,3.5vw,38px) clamp(18px,4vw,58px);border-top:1px solid var(--supply-line);border-bottom:1px solid var(--supply-line);background:#edf3f7}
+.supply-architectural-promo>div{max-width:760px}
+.supply-architectural-promo h2{margin:0;color:var(--supply-ink);font-size:clamp(22px,2.8vw,32px);line-height:1.15;letter-spacing:-.035em}
+.supply-architectural-promo p:not(.supply-kicker){margin:8px 0 0;color:var(--supply-muted);font-size:11px;line-height:1.7}
+.supply-architectural-promo .supply-kicker{color:#806027}
+.supply-architectural-promo-link{flex:0 0 auto;background:#0b3555;color:#fff!important}
+@media(max-width:720px){.supply-architectural-promo{align-items:stretch;flex-direction:column;gap:14px}.supply-architectural-promo-link{display:flex;width:100%;justify-content:space-between;box-sizing:border-box}}

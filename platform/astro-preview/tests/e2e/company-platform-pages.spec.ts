@@ -29,7 +29,7 @@ test.describe("HMATIAS company and platform pages", () => {
       await page.goto(route);
       const contactPath = route.startsWith("/en/") ? "/en/contact/" : "/contacto/";
       await expect(page.locator(".header-cta")).toHaveAttribute("href", contactPath);
-      await expect(page.locator(".nav-quote")).toHaveAttribute("href", contactPath);
+      await expect(page.locator(".hm-navigation-contact")).toHaveAttribute("href", contactPath);
       await expect(page.locator(".footer-contacts a[href^='mailto:geral@comercialhmatiasps.com']").last()).toHaveAttribute("href", /^mailto:geral@comercialhmatiasps\.com$/);
       await expect(page.locator('.header-cta[href^="https://comercialhmatiasps.com"], .nav-quote[href^="https://comercialhmatiasps.com"], .footer-contacts a[href^="https://comercialhmatiasps.com"]')).toHaveCount(0);
       if (route === "/empresa/" || route === "/en/about/") {
@@ -190,61 +190,42 @@ test.describe("HMATIAS company and platform pages", () => {
     await expect(page.locator("#hm-contact-details")).toHaveAttribute("placeholder", /preferred date and time window/);
   });;
 
-  test("works catalogue displays the eight approved original photographs across six records", async ({ page }) => {
-    await page.goto("/catalogo-obras/");
-    await expect(page.getByRole("heading", { level: 1 })).toContainText("Catálogo de obras");
-    const cards = page.locator("#obras .works-catalogue-card");
-    await expect(cards).toHaveCount(6);
-    const cataloguePhotos = cards.locator(".works-photo-link[data-catalogue-photo]");
-    await expect(cataloguePhotos).toHaveCount(8);
-    const photoIds = await cataloguePhotos.evaluateAll((links) => links.map((link) => link.getAttribute("data-catalogue-photo")));
-    expect(photoIds).toEqual([
-      "cobertura-metalica-antes-depois-2026",
-      "pavilhao-industrial-vista-exterior-2026",
+  test("works catalogue displays eight documented records and all eleven original photographs in both languages", async ({ page }) => {
+    const expectedPhotoIds = [
+      "cobertura-metalica-substituicao",
+      "galpao-estrutura-metalica",
+      "anexo-coberto-estrutura-metalica",
+      "pavilhoes-rurais-concluidos",
+      "projeto-03",
       "terraplanagem-preparacao-terreno",
-      "pavimentacao-industrial-betonagem-2026",
-      "piso-industrial-antes-depois-2026",
-      "remodelacao-escritorio-antes-depois-2026",
-      "alvenaria-fundacao-parede-2026",
-      "alvenaria-vao-acesso-2026"
-    ]);
-    const sourcePaths = await cataloguePhotos.evaluateAll((links) => links.map((link) => link.getAttribute("data-source") || ""));
-    for (const sourcePath of [
-      "/images/hmatias/cobertura-metalica-antes-depois-2026.webp",
-      "/images/hmatias/pavilhao-industrial-vista-exterior-2026.webp",
-      "/images/hmatias/terraplanagem-preparacao-terreno.webp",
-      "/images/hmatias/ref-betonagem-misturadores.webp",
-      "/images/hmatias/ref-pavimento-pavilhao-comparativo.webp",
-      "/images/hmatias/remodelacao-escritorio-antes-depois-2026.webp",
-      "/images/hmatias/ref-fundacao-alvenaria.webp",
-      "/images/hmatias/alvenaria-vao-acesso-2026.webp"
-    ]) expect(sourcePaths).toContain(sourcePath);
-    await expect(cards.nth(0).locator(".works-detail-link")).toHaveAttribute("href", "/blog/registo-intervencao-cobertura-metalica/");
-    await expect(cards.nth(1).locator(".works-detail-link")).toHaveAttribute("href", "/blog/registo-pavilhoes-cobertura-metalica/");
-    await expect(cards.nth(2).locator(".works-detail-link")).toHaveAttribute("href", "/blog/registo-preparacao-movimentacao-terreno/");
-    await expect(cards.nth(3).locator(".works-detail-link")).toHaveCount(0);
-    await expect(cards.nth(4).locator(".works-detail-link")).toHaveCount(0);
-    await expect(cards.nth(5).locator(".works-detail-link")).toHaveCount(0);
-    await expect(page.locator("#pavilhao-industrial, #obra-privada-luanda, #referencias-visuais, #terceira-nave-avicultura")).toHaveCount(0);
-    const catalogueImages = cataloguePhotos.locator("img[alt]");
-    await expect(catalogueImages).toHaveCount(8);
-    for (let imageIndex = 0; imageIndex < await catalogueImages.count(); imageIndex += 1) {
-      const image = catalogueImages.nth(imageIndex);
-      await image.scrollIntoViewIfNeeded();
-      await expect.poll(() => image.evaluate((element) =>
-        element instanceof HTMLImageElement && element.complete && element.naturalWidth > 0
-      )).toBe(true);
+      "instalacoes-embutidas-construcao",
+      "alvenaria-elementos-estruturais",
+      "projeto-01",
+      "reservatorio-compartimentado-betao",
+      "caixilharia-vidro-fumado"
+    ];
+    for (const route of ["/catalogo-obras/", "/en/works-catalogue/"]) {
+      await page.goto(route);
+      const english = route.startsWith("/en/");
+      await expect(page.locator("html")).toHaveAttribute("lang", english ? "en" : "pt-AO");
+      await expect(page.locator("main .works-catalogue-card")).toHaveCount(8);
+      const photos = page.locator("main .works-photo-link[data-catalogue-photo]");
+      await expect(photos).toHaveCount(11);
+      const ids = await photos.evaluateAll((links) => links.map((link) => link.getAttribute("data-catalogue-photo")));
+      expect(ids).toEqual(expectedPhotoIds);
+      await expect(page.locator('img[src*="obra-privada-luanda"], a[href*="obra-privada-luanda"]')).toHaveCount(0);
+      const images = photos.locator("img[alt]");
+      await expect(images).toHaveCount(11);
+      for (let index = 0; index < await images.count(); index += 1) {
+        const image = images.nth(index);
+        await image.scrollIntoViewIfNeeded();
+        await expect.poll(() => image.evaluate((element) =>
+          element instanceof HTMLImageElement && element.complete && element.naturalWidth > 0 && element.alt.trim().length > 0
+        )).toBe(true);
+      }
+      await expect(page.locator(".works-catalogue-hero .button")).toHaveCount(1);
+      await expect(page.locator(".works-catalogue-cta .button")).toHaveCount(1);
     }
-    const heroEnquiry = page.locator(".works-catalogue-hero .button");
-    await expect(heroEnquiry).toHaveCount(1);
-    await expect(heroEnquiry).toContainText("Solicitar avaliação técnica");
-    await expect(heroEnquiry).toHaveAttribute("href", "/contacto/");
-    await expect(heroEnquiry).not.toHaveAttribute("target");
-    const finalEnquiry = page.locator(".works-catalogue-cta .button");
-    await expect(finalEnquiry).toHaveCount(1);
-    await expect(finalEnquiry).toContainText("Abrir formulário de contacto");
-    await expect(finalEnquiry).toHaveAttribute("href", "/contacto/");
-    await expect(finalEnquiry).not.toHaveAttribute("target");
   });
 
   test("company page presents a concise institutional profile and registered identity", async ({ page }) => {
@@ -254,7 +235,7 @@ test.describe("HMATIAS company and platform pages", () => {
     await expect(page.locator(".about-lead").first()).toContainText(/A HMATIAS presta serviços de construção e remodelação/i);
     await expect(page.getByRole("heading", { name: "Uma empresa angolana, com quatro áreas de serviço." })).toBeVisible();
     await expect(page.locator(".about-purpose-card")).toHaveCount(0);
-    await expect(page.locator(".about-process-list article")).toHaveCount(0);
+    await expect(page.locator(".about-process-list article")).toHaveCount(4);
 
     await expect(page.getByRole("heading", { name: "Uma empresa identificada e contactável." })).toBeVisible();
     const registeredProfile = page.locator(".about-profile-data");
@@ -305,7 +286,7 @@ test.describe("HMATIAS company and platform pages", () => {
     await expect(page.locator(".about-lead").first()).toContainText(/HMATIAS is an Angolan service company delivering civil construction and remodelling/i);
     await expect(page.getByRole("heading", { name: "An Angolan company across four business areas." })).toBeVisible();
     await expect(page.locator(".about-purpose-card")).toHaveCount(0);
-    await expect(page.locator(".about-process-list article")).toHaveCount(0);
+    await expect(page.locator(".about-process-list article")).toHaveCount(4);
 
     await expect(page.getByRole("heading", { name: "A registered and contactable company." })).toBeVisible();
     const registeredProfile = page.locator(".about-profile-data");
