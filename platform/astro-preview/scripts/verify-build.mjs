@@ -336,7 +336,7 @@ assert.ok(enSectionOrder.every((position) => position >= 0), "English homepage m
 assert.ok(enSectionOrder.every((position, index) => index === 0 || position > enSectionOrder[index - 1]),
   "English homepage must preserve Hero, introduction, capabilities, work records, supply and SOURCE AO order");
 
-for (const label of ["Ferramentas diamantadas", "sistemas de bombagem", "equipamentos de protecção individual", "fardamento profissional"]) {
+for (const label of ["Ferramentas diamantadas", "sistemas de bombagem", "equipamentos de proteção individual", "fardamento profissional"]) {
   assert.ok(html.includes(label), "Portuguese homepage Supply summary must identify the product family: " + label);
 }
 for (const label of ["Diamond tools", "pumping systems", "personal protective equipment", "professional workwear"]) {
