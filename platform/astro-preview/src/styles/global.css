@@ -2752,7 +2752,7 @@ main.specialist-page .specialist-cta {
 .hm-header-actions { display: flex; align-items: center; gap: clamp(9px, 1.2vw, 17px); }
 .hm-header-descriptor {
   padding-right: clamp(8px, 1.2vw, 18px);
-  color: #65778b;
+  color: #43566b;
   border-right: 1px solid #dce6f0;
   font-family: var(--hm-mono);
   font-size: 8px;
