@@ -474,3 +474,15 @@ main.homepage-redesign .contact-form-column { padding:clamp(18px,2.5vw,30px); bo
   main.homepage-redesign .project-card:hover,
   main.homepage-redesign .project-card:hover .project-photo img { transform:none; }
 }
+
+
+/* WCAG AA contrast corrections for small editorial labels and supporting copy. */
+.hm-header-descriptor { color: #102d4d !important; }
+main.homepage-redesign .services-foot,
+main.homepage-redesign .services-foot > span,
+main.homepage-redesign .portfolio-note { color: #344b63 !important; }
+main.homepage-redesign .project-caption > span { color: #6b4c13 !important; }
+main.homepage-redesign .home-source-kicker,
+main.homepage-redesign .home-source > div:first-child > p:last-child { color: #344b63 !important; }
+main.homepage-redesign .home-source-kicker { color: #6b4c13 !important; }
+main.homepage-redesign .home-source h2 span { color: #07558a !important; }
