@@ -17,7 +17,7 @@ test.describe("Bilingual brand and language accessibility", () => {
     const languageSwitch = page.locator(".language-switch");
     await expect(languageSwitch).toHaveAttribute("href", "/");
     await expect(languageSwitch).toHaveAttribute("lang", "pt-AO");
-    await expect(languageSwitch).toHaveAttribute("aria-label", "PT — Switch to Portuguese");
+    await expect(languageSwitch).toHaveAttribute("aria-label", "Switch to Portuguese");
 
     await expect(page.locator('meta[property="og:image:alt"]')).toHaveAttribute(
       "content",
@@ -47,7 +47,7 @@ test.describe("Bilingual brand and language accessibility", () => {
     const languageSwitch = page.locator(".language-switch");
     await expect(languageSwitch).toHaveAttribute("href", "/en/");
     await expect(languageSwitch).toHaveAttribute("lang", "en");
-    await expect(languageSwitch).toHaveAttribute("aria-label", "EN — Mudar para inglês");
+    await expect(languageSwitch).toHaveAttribute("aria-label", "Mudar para inglês");
 
     await expect(page.locator(".footer-legal-id")).toContainText("NIF");
     await expect(page.locator(".footer-legal-id")).toContainText("Registo Comercial");
@@ -56,45 +56,36 @@ test.describe("Bilingual brand and language accessibility", () => {
   test("English mobile navigation announces its state in English", async ({ page }, testInfo) => {
     test.skip(testInfo.project.name !== "mobile-webkit", "Mobile viewport test only.");
     await page.goto("/en/");
-
-    const toggle = page.locator(".menu-toggle");
-    const nav = page.locator("#main-nav");
-
+    const toggle = page.locator(".hm-menu-trigger");
+    const overlay = page.locator("#hm-navigation-overlay");
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
-    await expect(toggle).toHaveAttribute("aria-label", "Open menu");
-
+    await expect(toggle).toHaveAttribute("aria-label", "Open navigation menu");
     await toggle.click();
     await expect(toggle).toHaveAttribute("aria-expanded", "true");
-    await expect(toggle).toHaveAttribute("aria-label", "Close menu");
-    await expect(nav).toHaveClass(/is-open/);
-
-    await nav.getByRole("link", { name: "Services" }).click();
+    await expect(toggle).toHaveAttribute("aria-label", "Close navigation menu");
+    await expect(overlay).toHaveAttribute("aria-hidden", "false");
+    await expect(overlay.getByRole("tab", { name: /Solutions/ })).toBeVisible();
+    await page.keyboard.press("Escape");
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
-    await expect(toggle).toHaveAttribute("aria-label", "Open menu");
-    await expect(nav).not.toHaveClass(/is-open/);
+    await expect(overlay).toHaveAttribute("aria-hidden", "true");
   });
 });
 
-test("primary navigation section links follow the active language", async ({ page }, testInfo) => {
-  const openMobileMenu = async () => {
-    if (testInfo.project.name === "mobile-webkit") {
-      await page.locator(".menu-toggle").click();
-      await expect(page.locator("#main-nav")).toHaveClass(/is-open/);
-    }
-  };
-  await page.goto("/");
-  await openMobileMenu();
-  await expect(page.getByRole("link", { name: "Serviços", exact: true }))
-    .toHaveAttribute("href", "/#servicos");
-  await expect(page.getByRole("link", { name: "Projetos", exact: true }))
-    .toHaveAttribute("href", "/#projetos");
-
-  await page.goto("/en/");
-  await openMobileMenu();
-  await expect(page.getByRole("link", { name: "Services", exact: true }))
-    .toHaveAttribute("href", "/en/#services");
-  await expect(page.getByRole("link", { name: "Projects", exact: true }))
-    .toHaveAttribute("href", "/en/#projects");
+test("primary navigation panels follow the active language", async ({ page }) => {
+  for (const route of [
+    { path: "/", tab: "Soluções", href: "/construcao/" },
+    { path: "/en/", tab: "Solutions", href: "/en/construction/" },
+  ]) {
+    await page.goto(route.path);
+    const toggle = page.locator(".hm-menu-trigger");
+    const overlay = page.locator("#hm-navigation-overlay");
+    await toggle.click();
+    await overlay.locator('[data-menu-tab="solutions"]').click();
+    await expect(overlay.locator('[data-menu-panel="solutions"]')).toBeVisible();
+    await expect(overlay.locator('[data-menu-panel="solutions"] a').first()).toHaveAttribute("href", route.href);
+    await page.keyboard.press("Escape");
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  }
 });
 
 test("retired KARTA URLs redirect to the SOURCE AO institutional pages", async ({ page }) => {
@@ -186,60 +177,32 @@ test("all English routes expose matching language, brand descriptions and recipr
 });
 
 
-test("navigation submenus expose their controlled panel and support Escape in both layouts", async ({ page }, testInfo) => {
-  const isMobile = testInfo.project.name === "mobile-webkit";
-  await page.goto("/credibilidade/");
-
-  const activeNavItem = page.locator(".nav-item.has-current-page");
-  await expect(activeNavItem).toHaveCount(1);
-  const disclosure = activeNavItem.locator(".submenu-toggle");
-  const submenuId = await disclosure.getAttribute("aria-controls");
-  expect(submenuId).toBe("nav-about-submenu");
-  await expect(disclosure).toHaveAttribute("aria-expanded", "false");
-  await expect(disclosure).toHaveAttribute("aria-label", "Abrir submenu Sobre nós");
-  await expect(activeNavItem.locator(".nav-submenu a[aria-current='page']")).toHaveAttribute("href", "/credibilidade/");
-
-  if (isMobile) {
-    await page.locator(".menu-toggle").click();
-    await expect(page.locator("#main-nav")).toHaveClass(/is-open/);
-  }
-
-  const submenu = page.locator(`#${submenuId}`);
-  await disclosure.click();
-  await expect(disclosure).toHaveAttribute("aria-expanded", "true");
-  await expect(disclosure).toHaveAttribute("aria-label", "Fechar submenu Sobre nós");
-  await expect(submenu).toHaveAttribute("aria-hidden", "false");
-  await expect(submenu).toBeVisible();
-
-  await submenu.getByRole("link", { name: "Credibilidade" }).focus();
+test("the new navigation tabs expose their controlled panels and support keyboard navigation", async ({ page }) => {
+  await page.goto("/");
+  const toggle = page.locator(".hm-menu-trigger");
+  const overlay = page.locator("#hm-navigation-overlay");
+  await toggle.click();
+  const solutionsTab = overlay.locator('[data-menu-tab="solutions"]');
+  await solutionsTab.focus();
+  await page.keyboard.press("ArrowDown");
+  await expect(overlay.locator('[data-menu-tab="supply"]')).toBeFocused();
+  await page.keyboard.press("Home");
+  await expect(overlay.locator('[data-menu-tab="company"]')).toBeFocused();
   await page.keyboard.press("Escape");
-  await expect(disclosure).toHaveAttribute("aria-expanded", "false");
-  await expect(disclosure).toHaveAttribute("aria-label", "Abrir submenu Sobre nós");
-  await expect(submenu).toHaveAttribute("aria-hidden", "true");
-  await expect(submenu).toBeHidden();
-
-  if (isMobile) {
-    await expect(page.locator("#main-nav")).toHaveClass(/is-open/);
-    await page.keyboard.press("Escape");
-    await expect(page.locator("#main-nav")).not.toHaveClass(/is-open/);
-    await expect(page.locator(".menu-toggle")).toHaveAttribute("aria-expanded", "false");
-  }
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
 });
 
-test("English navigation submenus keep labels and controlled panels in English", async ({ page }, testInfo) => {
-  test.skip(testInfo.project.name !== "desktop-chromium", "Desktop English disclosure check.");
-  await page.goto("/en/credibility/");
-
-  const activeNavItem = page.locator(".nav-item.has-current-page");
-  const disclosure = activeNavItem.locator(".submenu-toggle");
-  const submenuId = await disclosure.getAttribute("aria-controls");
-  expect(submenuId).toBe("nav-about-submenu");
-  await expect(disclosure).toHaveAttribute("aria-label", "Open About us submenu");
-
-  await disclosure.focus();
-  await expect(disclosure).toHaveAttribute("aria-expanded", "true");
-  await expect(disclosure).toHaveAttribute("aria-label", "Close about us submenu");
-  await expect(page.locator(`#${submenuId}`)).toHaveAttribute("aria-hidden", "false");
+test("English navigation tabs retain English labels and controlled panels", async ({ page }) => {
+  await page.goto("/en/");
+  const toggle = page.locator(".hm-menu-trigger");
+  const overlay = page.locator("#hm-navigation-overlay");
+  await toggle.click();
+  const solutionsTab = overlay.locator('[data-menu-tab="solutions"]');
+  await expect(solutionsTab).toContainText("Solutions");
+  await solutionsTab.click();
+  await expect(overlay.locator('[data-menu-panel="solutions"]')).toContainText("Construction, maintenance and business support.");
+  await page.keyboard.press("Escape");
+  await expect(toggle).toHaveAttribute("aria-expanded", "false");
 });
 
 
