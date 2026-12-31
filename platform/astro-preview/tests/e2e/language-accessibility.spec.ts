@@ -128,7 +128,7 @@ test("all English routes expose matching language, brand descriptions and recipr
     ["/en/facilities/", "/facilities/"],
     ["/en/industrial-roofing/", "/construcao/"],
     ["/en/post-construction-cleaning/", "/limpeza-pos-obra/"],
-    ["/en/ppe-workwear/", "/supply/#epi-fardamento"],
+    ["/en/ppe-workwear/", "/supply/"],
     ["/en/office-remodelling/", "/remodelacao-de-escritorios/"],
     ["/en/clean/", "/clean/"],
     ["/en/supply/", "/supply/"],
