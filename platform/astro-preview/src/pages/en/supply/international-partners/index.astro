@@ -2,6 +2,12 @@
 import BaseLayout from "../../../../layouts/BaseLayout.astro";
 import SiteHeader from "../../../../components/SiteHeader.astro";
 import SiteFooter from "../../../../components/SiteFooter.astro";
+import { resolveSourceAoRuntime } from "../../../../data/site";
+
+const sourceAoRuntime = resolveSourceAoRuntime(
+  String(import.meta.env.PUBLIC_SOURCE_AO_API_BASE ?? ""),
+  Astro.site?.hostname,
+);
 ---
 <BaseLayout
   title="International manufacturer and supplier network | HMATIAS"
@@ -39,6 +45,27 @@ import SiteFooter from "../../../../components/SiteFooter.astro";
         <article><b>IN</b><div><h3>India</h3><p>Pumping, motors, solar energy, technical equipment, components and export-capable manufacturers, subject to verification.</p></div></article>
         <article><b>AF</b><div><h3>Southern Africa and other markets</h3><p>Regional and international suppliers selected according to requirements, availability, compliance and logistics feasibility.</p></div></article>
       </div>
+    </section>
+
+    <section
+      class="international-directory"
+      aria-labelledby="international-directory-title"
+      data-approved-partner-directory
+      data-api-base={sourceAoRuntime.apiBase}
+      data-empty-message="There are no approved companies available for public display yet. Applications are verified and only join the network after HMATIAS commercial approval."
+      data-loading-message="Loading approved companies..."
+      data-error-message="The approved network could not be loaded right now. Private applications remain available."
+    >
+      <div class="international-directory-heading">
+        <div>
+          <p class="international-kicker">07 / NETWORK DIRECTORY</p>
+          <h2 id="international-directory-title">Companies approved for collaboration.</h2>
+          <p>This directory displays only manufacturers, suppliers and partners whose review is complete and whose relationship has been approved by HMATIAS. Applications under review are not shown publicly.</p>
+        </div>
+        <span class="international-directory-status" data-partners-status role="status" aria-live="polite">Loading approved companies...</span>
+      </div>
+      <div class="international-directory-grid" data-partners-grid></div>
+      <noscript><p class="international-directory-empty">Enable JavaScript to view the current approved partner list. You can submit a private application through SOURCE AO.</p></noscript>
     </section>
 
     <section class="international-models" aria-labelledby="international-models-title">
@@ -101,6 +128,104 @@ import SiteFooter from "../../../../components/SiteFooter.astro";
   </main>
   <SiteFooter />
 </BaseLayout>
+
+<script>
+  const directory = document.querySelector("[data-approved-partner-directory]");
+  if (directory) {
+    const status = directory.querySelector("[data-partners-status]");
+    const grid = directory.querySelector("[data-partners-grid]");
+    const apiBase = directory.dataset.apiBase || "";
+    const countryNames = { AO: "Angola", CN: "China", IN: "India", NA: "Namibia", ZA: "South Africa", PT: "Portugal", AE: "United Arab Emirates" };
+    const typeNames = {
+      supplier: "Supplier",
+      subcontractor: "Subcontractor",
+      service_provider: "Service provider",
+      technical_partner: "Technical partner",
+      strategic_partner: "Strategic partner",
+      commercial_intermediary: "Commercial intermediary"
+    };
+    const make = (tag, className, value) => {
+      const element = document.createElement(tag);
+      if (className) element.className = className;
+      element.textContent = value || "";
+      return element;
+    };
+    if (!apiBase) {
+      status.textContent = directory.dataset.emptyMessage;
+    } else {
+      fetch(new URL("/api/partners", apiBase), {
+        headers: { Accept: "application/json" },
+        cache: "no-store"
+      })
+        .then(async response => {
+          if (!response.ok) throw new Error("Directory request failed");
+          return response.json();
+        })
+        .then(data => {
+          if (!data || data.ok !== true || !Array.isArray(data.partners)) throw new Error("Invalid directory response");
+          const partners = data.partners;
+          grid.replaceChildren();
+          if (!partners.length) {
+            status.textContent = directory.dataset.emptyMessage;
+            return;
+          }
+          status.textContent = partners.length + (partners.length === 1 ? " approved company" : " approved companies");
+          for (const partner of partners) {
+            const card = make("article", "international-directory-card", "");
+            const meta = make("p", "international-directory-meta",
+              (countryNames[partner.country_code] || partner.country_code || "International market") +
+              (partner.locality ? " · " + partner.locality : ""));
+            const name = make("h3", "", partner.name);
+            const type = make("p", "international-directory-type", typeNames[partner.partner_type] || "Approved partner");
+            card.append(meta, name, type);
+            if (Array.isArray(partner.capabilities) && partner.capabilities.length) {
+              const capabilities = make("p", "international-directory-capabilities", partner.capabilities.slice(0, 5).join(" · "));
+              card.append(capabilities);
+            }
+            if (partner.website) {
+              try {
+                const website = new URL(partner.website);
+                if (website.protocol === "https:" || website.protocol === "http:") {
+                  const link = make("a", "international-directory-link", "Official website ↗");
+                  link.href = website.toString();
+                  link.target = "_blank";
+                  link.rel = "noopener noreferrer";
+                  card.append(link);
+                }
+              } catch {
+                // Malformed external URLs are omitted rather than rendered.
+              }
+            }
+            grid.append(card);
+          }
+        })
+        .catch(() => {
+          status.textContent = directory.dataset.errorMessage;
+        });
+    }
+  }
+</script>
+
+
+<style>
+.international-page .international-directory{padding:clamp(48px,6vw,76px) clamp(20px,7vw,104px);background:#f4f7f9;border-top:1px solid #d7e0e8;border-bottom:1px solid #d7e0e8}
+.international-page .international-directory-heading{display:grid;grid-template-columns:1fr auto;gap:28px;align-items:end}
+.international-page .international-directory-heading .international-kicker{color:#806027}
+.international-page .international-directory-heading h2{margin-bottom:12px}
+.international-page .international-directory-heading>div>p:last-child{max-width:740px;margin:0;color:#5d6d7d;font-size:12px;line-height:1.8}
+.international-page .international-directory-status{max-width:330px;color:#536779;font-size:10px;line-height:1.7;text-align:right}
+.international-page .international-directory-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:30px}
+.international-page .international-directory-card{padding:22px;border:1px solid #d5e0e8;background:#fff}
+.international-page .international-directory-meta{margin:0 0 16px;color:#806027;font:700 9px/1.5 var(--hm-mono);letter-spacing:.06em}
+.international-page .international-directory-card h3{margin:0 0 8px;font-size:17px;line-height:1.35}
+.international-page .international-directory-type{margin:0 0 14px;color:#52687b;font-size:11px}
+.international-page .international-directory-capabilities{margin:0 0 18px;color:#6d7d89;font-size:10px;line-height:1.7}
+.international-page .international-directory-link{color:#0b568f;font-size:10px;font-weight:750;text-decoration:none}
+.international-page .international-directory-empty{color:#536779;font-size:11px;line-height:1.8}
+@media(max-width:900px){.international-page .international-directory{padding:48px 24px}.international-page .international-directory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.international-page .international-directory{padding:42px 20px}.international-page .international-directory-heading{grid-template-columns:1fr}.international-page .international-directory-status{text-align:left}.international-page .international-directory-grid{grid-template-columns:1fr}}
+</style>
+
 <style>
 .international-page{color:#10283b;background:#fff}
 .international-page :where(h1,h2,h3,p){margin-top:0}
