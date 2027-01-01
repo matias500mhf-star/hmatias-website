@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {listPublicCommercialPartners,scoreCommercialPartner} from '../src/partner-network.js';
+import {listPublicCommercialPartners,scoreCommercialPartner,upsertCommercialPartner} from '../src/partner-network.js';
 
 const partner=(overrides={})=>({
   id:'partner-test',
@@ -130,4 +130,69 @@ test('public directory rejects an unlisted origin without querying D1',async()=>
   assert.equal(response.status,403);
   assert.equal(response.headers.get('access-control-allow-origin'),null);
   assert.equal(queried,false);
+});
+
+
+test('commercial partner approval supports China and India',async()=>{
+  for(const country of ['CN','IN']){
+    let insertedArgs=null;
+    const env={
+      PUBLIC_ORIGIN:'https://comercialhmatiasps.com',
+      ADMIN_API_TOKEN:'synthetic-admin-token',
+      SOURCE_AO_DB:{
+        prepare(sql){
+          return {
+            bind(...args){
+              if(sql.includes('INSERT INTO commercial_partners')){
+                insertedArgs=args;
+                return {run:async()=>({success:true})};
+              }
+              if(sql.includes('SELECT * FROM commercial_partners WHERE name=?')){
+                const [name]=args;
+                return {first:async()=>({
+                  id:'partner-'+country,
+                  name,
+                  country_code:country,
+                  partner_type:'supplier',
+                  relationship_stage:'introduced',
+                  source_channel:'manual',
+                  locality:country==='CN'?'Guangdong':'Indore',
+                  website:'https://example.com/',
+                  capabilities_json:'["manufacturer-exporter","oem-odm"]',
+                  sectors_json:'["industrial-supply"]',
+                  source_note:'private review',
+                  commercial_priority:3,
+                  next_action:'Review commercial terms',
+                  next_action_due:'2027-02-01',
+                  last_interaction_at:null,
+                  updated_at:'2027-01-01'
+                })};
+              }
+              throw new Error('Unexpected commercial partner query: '+sql);
+            }
+          };
+        }
+      }
+    };
+    const response=await upsertCommercialPartner(new Request('https://api.example/api/admin/commercial-partners',{
+      method:'POST',
+      headers:{Authorization:'Bearer synthetic-admin-token','Content-Type':'application/json'},
+      body:JSON.stringify({
+        name:country==='CN'?'China Export Manufacturer':'India Technical Manufacturer',
+        country_code:country,
+        partner_type:'supplier',
+        relationship_stage:'introduced',
+        source_channel:'manual',
+        locality:country==='CN'?'Guangdong':'Indore',
+        website:'https://example.com/',
+        capabilities:['manufacturer-exporter','oem-odm'],
+        sectors:['industrial-supply']
+      })
+    }),env);
+    assert.equal(response.status,201);
+    const body=await response.json();
+    assert.equal(body.ok,true);
+    assert.equal(body.partner.country_code,country);
+    assert.equal(insertedArgs?.[2],country);
+  }
 });
