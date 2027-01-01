@@ -1649,9 +1649,15 @@ for (const [page, label] of [[internationalPt, "Portuguese"], [internationalEn, 
   assert.ok(page.includes("data-api-base"), label + " network page must be connected to the configured SOURCE AO API");
   assert.ok(page.includes("data-partners-status"), label + " network page must expose an accessible directory status");
 }
-const internationalEnStructuredData = internationalEn.match(/<script type="application\\/ld\\+json">(.*?)<\\/script>/s);
-assert.ok(internationalEnStructuredData, "English international network page must include structured metadata");
-const internationalEnGraph = JSON.parse(internationalEnStructuredData[1]);
+const internationalEnStructuredStart = internationalEn.indexOf('<script type="application/ld+json">');
+const internationalEnStructuredEnd = internationalEn.indexOf("</script>", internationalEnStructuredStart);
+assert.ok(internationalEnStructuredStart >= 0 && internationalEnStructuredEnd > internationalEnStructuredStart,
+  "English international network page must include structured metadata");
+const internationalEnStructuredJson = internationalEn.slice(
+  internationalEnStructuredStart + '<script type="application/ld+json">'.length,
+  internationalEnStructuredEnd
+);
+const internationalEnGraph = JSON.parse(internationalEnStructuredJson);
 const internationalEnWebPage = internationalEnGraph["@graph"].find(item => item["@type"] === "WebPage");
 assert.equal(internationalEnWebPage?.inLanguage, "en", "English structured metadata must identify the page as English");
 assert.ok(html.includes('href="/supply/parceiros-internacionais/"'), "Portuguese main navigation must expose the international network");
