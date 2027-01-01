@@ -319,4 +319,4 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_PAGES_API_TOKEN }}
           accountId: 080c9eefe0c4dd70619fa213756e69ca
-          command: pages deploy ./cloudflare-pages-dist --project-name=hmatias-pr316-preview --branch=$CF_PAGES_BRANCH
+          command: pages deploy ./cloudflare-pages-dist --project-name=hmatias-pr316-preview --branch=${{ env.CF_PAGES_BRANCH }}
