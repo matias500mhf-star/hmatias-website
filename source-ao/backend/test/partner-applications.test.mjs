@@ -150,7 +150,7 @@ test('partner application does not expose private contact in response',async()=>
     note:'Disponível para manutenção e pequenas obras.',
     privacy_consent:true,
     turnstileToken:'synthetic-valid-turnstile-token'
-  }),renderOrigin),env,{fetchFn:async()=>new Response(JSON.stringify({success:true,hostname:'hmatias-experiment-preview.onrender.com'}),{status:200})});
+  },renderOrigin),env,{fetchFn:async()=>new Response(JSON.stringify({success:true,hostname:'hmatias-experiment-preview.onrender.com'}),{status:200})});
   assert.equal(res.status,201);
   assert.equal(res.headers.get('access-control-allow-origin'),renderOrigin,
     'A successful Render submission must receive CORS permission on its final response.');
