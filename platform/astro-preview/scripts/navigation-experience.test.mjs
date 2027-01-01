@@ -47,6 +47,7 @@ test("menu preserves the main PT/EN destinations", () => {
     '"/construcao/"', '"/en/construction/"',
     '"/facilities/"', '"/en/facilities/"',
     '"/supply/"', '"/en/supply/"',
+    '"/supply/parceiros-internacionais/"', '"/en/supply/international-partners/"',
     '"/catalogo-obras/"', '"/en/works-catalogue/"',
     '"/source-ao/"', '"/en/source-ao/"',
     '"/source-ao/smart-rfq/"', '"/en/source-ao/smart-rfq/"'
