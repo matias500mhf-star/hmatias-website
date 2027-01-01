@@ -4,6 +4,7 @@ import BaseLayout from "../../../layouts/BaseLayout.astro";
 import SiteHeader from "../../../components/SiteHeader.astro";
 import SiteFooter from "../../../components/SiteFooter.astro";
 import SupplyCatalogueQrCards from "../../../components/SupplyCatalogueQrCards.astro";
+import SupplyRequestChecklist from "../../../components/react/SupplyRequestChecklist";
 import { company } from "../../../data/site";
 import roofingSheets from "../../../../../../images/catalogue/chapas-cobertura-fornecimento.webp";
 import "../../../styles/supply-enhancements.css";
@@ -56,6 +57,8 @@ import "../../../styles/supply-enhancements.css";
       </div>
       <a class="supply-button" href="/en/source-ao/smart-rfq/?category=industrial-supply&request=PPE%20and%20professional%20workwear">Request a PPE and workwear quotation ↗</a>
     </section>
+
+    <SupplyRequestChecklist language="en" rfqHref="/en/source-ao/smart-rfq/?from=supply" client:visible />
 
     <section class="supply-other-needs" aria-labelledby="supply-other-needs-heading">
       <div>
