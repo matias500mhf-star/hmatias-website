@@ -3,14 +3,14 @@ import {allowedConfiguredPublicOrigin} from './public-cors.js';
 import {verifyPublicTurnstile} from './public-intake-security.js';
 
 const ALLOWED_ORIGINS=new Set(['https://comercialhmatiasps.com','https://www.comercialhmatiasps.com']);
-const STAGING_PREVIEW_ORIGIN='https://pr-327.hmatias-pr316-preview.pages.dev';
 const STAGING_API_HOST=/^source-ao-api-staging\.[a-z0-9-]+\.workers\.dev$/i;
 const KINDS=new Set(['contact','business','appointment','clean','supply','rfq']);
 const STATUSES=new Set(['received','triage','responded','closed']);
 const iso=()=>new Date().toISOString();
 
-// The temporary PR form origin is accepted only by the isolated staging Worker.
-// Production keeps the two institutional origins and never trusts Origin alone.
+// Staging origins are accepted only when explicitly configured through the
+// isolated Worker's PUBLIC_ORIGIN, SOURCE_AO_STAGING_WEB_ORIGIN or
+// SOURCE_AO_STAGING_ADDITIONAL_ORIGINS bindings. Production remains fixed.
 function isStagingWorker(request){
   try{return STAGING_API_HOST.test(new URL(request.url).hostname.toLowerCase());}
   catch{return false;}
@@ -19,15 +19,13 @@ function allowedPublicOrigin(request,env={}){
   const origin=request.headers.get('origin')||'';
   if(isStagingWorker(request)) {
     if(env.SOURCE_AO_ENV!=='staging')return false;
-    return origin===STAGING_PREVIEW_ORIGIN||allowedConfiguredPublicOrigin(request,env)===origin;
+    return Boolean(origin)&&allowedConfiguredPublicOrigin(request,env)===origin;
   }
   return ALLOWED_ORIGINS.has(origin);
 }
-function headers(request){
+function headers(request,env={}){
   const origin=request.headers.get('origin')||'';
-  const allowed=isStagingWorker(request)
-    ? origin===STAGING_PREVIEW_ORIGIN
-    : ALLOWED_ORIGINS.has(origin);
+  const allowed=allowedPublicOrigin(request,env);
   return {
     'content-type':'application/json; charset=utf-8','cache-control':'no-store',
     'vary':'Origin','x-content-type-options':'nosniff',
@@ -38,11 +36,11 @@ function headers(request){
     }:{})
   };
 }
-function result(request,body,status=200){
-  return new Response(JSON.stringify(body),{status,headers:headers(request)});
+function result(request,body,status=200,env={}){
+  return new Response(JSON.stringify(body),{status,headers:headers(request,env)});
 }
-function fail(request,status,code){
-  return result(request,{ok:false,error:{code}},status);
+function fail(request,status,code,env={}){
+  return result(request,{ok:false,error:{code}},status,env);
 }
 const clean=(value,max)=>typeof value==='string'?value.trim().replace(/[\u0000-\u0008\u000b\u000e-\u001f]/g,'').slice(0,max):'';
 
@@ -96,14 +94,14 @@ export function validateWebsiteLead(value){
 }
 
 export function websiteLeadConfig(request,env){
-  if(!allowedPublicOrigin(request,env))return fail(request,403,'origin_not_allowed');
+  if(!allowedPublicOrigin(request,env))return fail(request,403,'origin_not_allowed',env);
   const active=enabled(env);
   return result(request,{ok:true,enabled:active,
-    ...(active?{turnstileSiteKey:env.WEBSITE_LEADS_TURNSTILE_SITE_KEY}:{})});
+    ...(active?{turnstileSiteKey:env.WEBSITE_LEADS_TURNSTILE_SITE_KEY}:{})},200,env);
 }
 export function websiteLeadCors(request,env={}){
-  if(!allowedPublicOrigin(request,env))return fail(request,403,'origin_not_allowed');
-  return new Response(null,{status:204,headers:headers(request)});
+  if(!allowedPublicOrigin(request,env))return fail(request,403,'origin_not_allowed',env);
+  return new Response(null,{status:204,headers:headers(request,env)});
 }
 function enabled(env){
   return env.WEBSITE_LEAD_INTAKE_ENABLED==='true'&&Boolean(
@@ -122,18 +120,18 @@ export async function verifyWebsiteLeadChallenge(request,env,raw,{fetchFn=fetch}
 const ref=()=> 'HM-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-'+crypto.randomUUID().replace(/-/g,'').slice(0,8).toUpperCase();
 
 export async function createWebsiteLead(request,env,{fetchFn=fetch}={}){
-  if(!allowedPublicOrigin(request,env))return fail(request,403,'origin_not_allowed');
-  if(!enabled(env))return fail(request,503,'website_intake_disabled');
-  if(!(request.headers.get('content-type')||'').startsWith('application/json'))return fail(request,415,'json_required');
-  if(Number(request.headers.get('content-length')||0)>6500)return fail(request,413,'payload_too_large');
+  if(!allowedPublicOrigin(request,env))return fail(request,403,'origin_not_allowed',env);
+  if(!enabled(env))return fail(request,503,'website_intake_disabled',env);
+  if(!(request.headers.get('content-type')||'').startsWith('application/json'))return fail(request,415,'json_required',env);
+  if(Number(request.headers.get('content-length')||0)>6500)return fail(request,413,'payload_too_large',env);
   let payload,submissionInput;
   try{
     const raw=await request.text();
-    if(new TextEncoder().encode(raw).length>6500)return fail(request,413,'payload_too_large');
+    if(new TextEncoder().encode(raw).length>6500)return fail(request,413,'payload_too_large',env);
     submissionInput=JSON.parse(raw);
     payload=validateWebsiteLead(submissionInput);
-  }catch{return fail(request,400,'invalid_json');}
-  if(!payload)return fail(request,400,'invalid_fields_or_consent');
+  }catch{return fail(request,400,'invalid_json',env);}
+  if(!payload)return fail(request,400,'invalid_fields_or_consent',env);
   const {submission,...fields}=payload;
   const nonceHash=await sha256Hex('hm-website-lead|'+submission);
   const payloadHash=await sha256Hex(JSON.stringify(fields));
@@ -141,11 +139,11 @@ export async function createWebsiteLead(request,env,{fetchFn=fetch}={}){
     'SELECT reference,payload_hash FROM website_leads WHERE submission_hash=?'
   ).bind(nonceHash).first();
   if(existing){
-    if(existing.payload_hash!==payloadHash)return fail(request,409,'submission_changed');
-    return result(request,{ok:true,saved:true,reference:existing.reference,notification:'not_confirmed'},200);
+    if(existing.payload_hash!==payloadHash)return fail(request,409,'submission_changed',env);
+    return result(request,{ok:true,saved:true,reference:existing.reference,notification:'not_confirmed'},200,env);
   }
   if(!(await verifyWebsiteLeadChallenge(request,env,submissionInput,{fetchFn})))
-    return fail(request,403,'turnstile_verification_failed');
+    return fail(request,403,'turnstile_verification_failed',env);
   const reference=ref(),id='wl_'+crypto.randomUUID();
   const encrypted=await encryptPrivateText(JSON.stringify(fields),env.PII_ENCRYPTION_KEY);
   await env.SOURCE_AO_DB.prepare(`
@@ -156,9 +154,9 @@ export async function createWebsiteLead(request,env,{fetchFn=fetch}={}){
   const saved=await env.SOURCE_AO_DB.prepare(
     'SELECT reference,payload_hash FROM website_leads WHERE submission_hash=?'
   ).bind(nonceHash).first();
-  if(!saved)return fail(request,503,'storage_not_confirmed');
-  if(saved.payload_hash!==payloadHash)return fail(request,409,'submission_changed');
-  return result(request,{ok:true,saved:true,reference:saved.reference,notification:'not_confirmed'},saved.reference===reference?201:200);
+  if(!saved)return fail(request,503,'storage_not_confirmed',env);
+  if(saved.payload_hash!==payloadHash)return fail(request,409,'submission_changed',env);
+  return result(request,{ok:true,saved:true,reference:saved.reference,notification:'not_confirmed'},saved.reference===reference?201:200,env);
 }
 
 export async function listWebsiteLeads(request,env){
