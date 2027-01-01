@@ -4,7 +4,7 @@ import {allowedConfiguredPublicOrigin} from './public-cors.js';
 const PARTNER_TYPES=new Set(['strategic_partner','supplier','subcontractor','service_provider','technical_partner','commercial_intermediary']);
 const STAGES=new Set(['introduced','under_review','approved','active','paused','archived']);
 const CHANNELS=new Set(['whatsapp','email','document','manual']);
-const COUNTRIES=new Set(['AO','NA','ZA']);
+const COUNTRIES=new Set(['AO','NA','ZA','CN','IN','TR','AE','PT','ES','DE','GB','US','BR','EG','ZM','CD','MZ','OT']);
 
 const json=(env,data,status=200)=>new Response(JSON.stringify(data),{status,headers:{
   'content-type':'application/json; charset=utf-8',
