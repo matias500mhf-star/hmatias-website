@@ -87,10 +87,19 @@ test('blocks cross-origin preflights and production writes',async()=>{
   assert.equal(res.status,503);
   assert.equal((await res.json()).error.code,'website_intake_disabled');
 });
-test('isolated PR preview and staging web Worker origins are accepted only by the staging API Worker',async()=>{
-  const stageOrigin='https://pr-327.hmatias-pr316-preview.pages.dev';
+test('current Cloudflare Pages preview and staging web Worker origins require exact staging allowlisting',async()=>{
+  const stageOrigin='https://cf-pages-branch.hmatias-pr316-preview.pages.dev';
   const webOrigin='https://source-ao-web-staging.matias500-mhf.workers.dev';
-  const stageEnv={SOURCE_AO_ENV:'staging',PUBLIC_ORIGIN:stageOrigin,SOURCE_AO_STAGING_WEB_ORIGIN:webOrigin};
+  const stageEnv={
+    SOURCE_AO_ENV:'staging',
+    PUBLIC_ORIGIN:'https://hmatias-pr327-validation.onrender.com',
+    SOURCE_AO_STAGING_WEB_ORIGIN:webOrigin,
+    SOURCE_AO_STAGING_ADDITIONAL_ORIGINS:[
+      stageOrigin,
+      'https://pr-327.hmatias-pr316-preview.pages.dev',
+      'https://hmatias-astro-preview-git-qa-base-hmatias-astro-ebe7d7-hmatias.vercel.app'
+    ].join(',')
+  };
   const stageRequest=new Request('https://source-ao-api-staging.matias500-mhf.workers.dev/api/website-leads',{
     method:'OPTIONS',headers:{origin:stageOrigin}
   });
@@ -107,6 +116,8 @@ test('isolated PR preview and staging web Worker origins are accepted only by th
   const config=await websiteLeadConfig(configRequest,{...stageEnv,WEBSITE_LEAD_INTAKE_ENABLED:'false'}).json();
   assert.equal(config.ok,true);
   assert.equal(config.enabled,false);
+  assert.equal(configRequest.headers.get('origin'),stageOrigin);
+  assert.equal((await websiteLeadConfig(configRequest,{...stageEnv,WEBSITE_LEAD_INTAKE_ENABLED:'false'})).headers.get('access-control-allow-origin'),stageOrigin);
 
   const accountSpecificStageRequest=new Request('https://source-ao-api-staging.alternate-account.workers.dev/api/website-leads/config',{
     headers:{origin:stageOrigin}
@@ -119,6 +130,10 @@ test('isolated PR preview and staging web Worker origins are accepted only by th
     method:'OPTIONS',headers:{origin:'https://attacker.example'}
   });
   assert.equal(websiteLeadCors(wrongStageOrigin,stageEnv).status,403);
+  const unlistedPreviewRequest=new Request('https://source-ao-api-staging.matias500-mhf.workers.dev/api/website-leads/config',{
+    headers:{origin:'https://unlisted-preview.hmatias-pr316-preview.pages.dev'}
+  });
+  assert.equal(websiteLeadConfig(unlistedPreviewRequest,stageEnv).status,403);
 
   const productionWorkerRequest=new Request('https://source-ao-api.matias500-mhf.workers.dev/api/website-leads',{
     method:'OPTIONS',headers:{origin:stageOrigin}
@@ -131,7 +146,7 @@ test('isolated PR preview and staging web Worker origins are accepted only by th
     }),
     {...stageEnv,WEBSITE_LEADS_TURNSTILE_SECRET:'staging-secret'},
     {turnstileToken:'valid-stage-token'},
-    {fetchFn:async()=>new Response(JSON.stringify({success:true,hostname:'pr-327.hmatias-pr316-preview.pages.dev'}),{status:200})}
+    {fetchFn:async()=>new Response(JSON.stringify({success:true,hostname:'cf-pages-branch.hmatias-pr316-preview.pages.dev'}),{status:200})}
   );
   assert.equal(stageChallenge,true);
 
