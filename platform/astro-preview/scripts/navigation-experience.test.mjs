@@ -18,6 +18,7 @@ const supplyChecklist = await readFile(new URL("../src/components/react/SupplyRe
 const supplyCatalogueCards = await readFile(new URL("../src/components/SupplyCatalogueQrCards.astro", import.meta.url), "utf8");
 const supplyPagePt = await readFile(new URL("../src/pages/supply/index.astro", import.meta.url), "utf8");
 const supplyPageEn = await readFile(new URL("../src/pages/en/supply/index.astro", import.meta.url), "utf8");
+const locales = await readFile(new URL("../src/data/locales.ts", import.meta.url), "utf8");
 
 test("navigation is a clear bilingual institutional mega menu with five stable categories", () => {
   assert.match(header, /id="hm-navigation-overlay"/);
@@ -193,4 +194,9 @@ test("EPI/PPE remains a quotation category without publishing the ADY-FERRAZ cat
 
   assert.doesNotMatch(supplyCatalogueCards, /ADY-FERRAZ|ady-ferraz|quoteHref/);
   assert.equal((supplyCatalogueCards.match(/id: "(?:technical-tools|shakti-pumps|synvor-industrial)"/g) || []).length, 6);
+});
+
+test("international supply pages have a direct Portuguese and English language pair", () => {
+  assert.match(locales, /"\/supply\/parceiros-internacionais\/": "\/en\/supply\/international-partners\//);
+  assert.match(locales, /"\/en\/supply\/international-partners\/": "\/supply\/parceiros-internacionais\//);
 });
