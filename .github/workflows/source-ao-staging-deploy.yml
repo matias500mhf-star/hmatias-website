@@ -55,7 +55,7 @@ jobs:
       SOURCE_AO_ALERT_FROM: geral@comercialhmatiasps.com
       SOURCE_AO_ALERT_TO: geral@comercialhmatiasps.com
       SOURCE_AO_API_BASE: ${{ vars.SOURCE_AO_STAGING_API_BASE || secrets.SOURCE_AO_STAGING_API_BASE }}
-      SOURCE_AO_STAGING_ADDITIONAL_ORIGINS: https://pr-327.hmatias-pr316-preview.pages.dev, https://hmatias-astro-preview-git-qa-base-hmatias-astro-ebe7d7-hmatias.vercel.app
+      SOURCE_AO_STAGING_ADDITIONAL_ORIGINS: https://cf-pages-branch.hmatias-pr316-preview.pages.dev, https://pr-327.hmatias-pr316-preview.pages.dev, https://hmatias-astro-preview-git-qa-base-hmatias-astro-ebe7d7-hmatias.vercel.app
       SOURCE_AO_RUN_PILOT: ${{ inputs.run_pilot }}
       SOURCE_AO_REHEARSE_ROLLBACK: ${{ inputs.rehearse_rollback }}
 
@@ -137,8 +137,8 @@ jobs:
           node --input-type=module <<'NODE'
           import {parseStagingAdditionalOrigins} from './scripts/staging-target-guards.mjs';
           const origins=parseStagingAdditionalOrigins(process.env.SOURCE_AO_STAGING_ADDITIONAL_ORIGINS);
-          if(!origins.includes('https://pr-327.hmatias-pr316-preview.pages.dev')) {
-            throw new Error('The Astro PR #327 Pages preview origin is not explicitly allowed for staging CORS.');
+          if(!origins.includes('https://cf-pages-branch.hmatias-pr316-preview.pages.dev')) {
+            throw new Error('The current Cloudflare Pages preview origin is not explicitly allowed for staging CORS.');
           }
           if(!origins.includes('https://hmatias-astro-preview-git-qa-base-hmatias-astro-ebe7d7-hmatias.vercel.app')) {
             throw new Error('The Vercel PR #327 preview origin is not explicitly allowed for staging CORS.');
