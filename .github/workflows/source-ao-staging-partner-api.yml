@@ -1,0 +1,184 @@
+name: Source AO Staging Partner API
+
+# Deploys only source-ao-api-staging. No D1 migrations, D1 writes, pilots,
+# mail sends, frontend Worker deployments, production resources or DNS changes.
+
+on:
+  push:
+    branches:
+      - "experiment/hmatias-digital-navigation"
+    paths:
+      - "source-ao/backend/src/partner-applications.js"
+      - ".github/workflows/source-ao-staging-partner-api.yml"
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: "Type DEPLOY-STAGING-PARTNER-API"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: source-ao-staging-partner-api
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: ${{ github.ref == 'refs/heads/experiment/hmatias-digital-navigation' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.confirm == 'DEPLOY-STAGING-PARTNER-API')) }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    environment: source-ao-staging
+    defaults:
+      run:
+        working-directory: source-ao/backend
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID || vars.CLOUDFLARE_ACCOUNT_ID || '080c9eefe0c4dd70619fa213756e69ca' }}
+      SOURCE_AO_STAGING_D1_ID: ${{ secrets.SOURCE_AO_STAGING_D1_ID || vars.SOURCE_AO_STAGING_D1_ID }}
+      SOURCE_AO_STAGING_PUBLIC_ORIGIN: https://hmatias-experiment-preview.onrender.com
+      SOURCE_AO_STAGING_WEB_ORIGIN: ${{ vars.SOURCE_AO_STAGING_WEB_ORIGIN || secrets.SOURCE_AO_STAGING_WEB_ORIGIN }}
+      SOURCE_AO_STAGING_ADDITIONAL_ORIGINS: https://hm-experiment.hmatias-pr316-preview.pages.dev,https://pr-327.hmatias-pr316-preview.pages.dev,https://hmatias-pr327-validation.onrender.com,https://hmatias-astro-preview-git-qa-base-hmatias-astro-ebe7d7-hmatias.vercel.app
+      SOURCE_AO_API_BASE: ${{ vars.SOURCE_AO_STAGING_API_BASE || secrets.SOURCE_AO_STAGING_API_BASE || 'https://source-ao-api-staging.matias500-mhf.workers.dev' }}
+      WEBSITE_LEADS_TURNSTILE_SITE_KEY: ${{ vars.WEBSITE_LEADS_TURNSTILE_SITE_KEY }}
+      ZOHO_ACCOUNT_ID: ${{ vars.ZOHO_ACCOUNT_ID }}
+
+    steps:
+      - name: Checkout experimental branch
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+
+      - name: Setup Node 22
+        uses: actions/setup-node@v7
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: source-ao/backend/package-lock.json
+
+      - name: Install backend tooling
+        run: npm ci --no-audit --no-fund
+
+      - name: Run backend regression tests
+        run: npm run check
+
+      - name: Validate isolated targets and build staging runtime configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          for key in CLOUDFLARE_API_TOKEN CLOUDFLARE_ACCOUNT_ID SOURCE_AO_STAGING_D1_ID SOURCE_AO_STAGING_PUBLIC_ORIGIN SOURCE_AO_API_BASE WEBSITE_LEADS_TURNSTILE_SITE_KEY ZOHO_ACCOUNT_ID; do
+            if [ -z "${!key:-}" ]; then echo "Missing protected staging value: $key" >&2; exit 2; fi
+          done
+          if [[ "$CLOUDFLARE_API_TOKEN" =~ [[:space:]] ]]; then echo "Cloudflare API token contains whitespace." >&2; exit 2; fi
+          node scripts/resolve-staging-web-origin.mjs
+          GITHUB_SHA="$GITHUB_SHA" node scripts/prepare-staging-config.mjs
+          node --input-type=module <<'NODE'
+          import {readFileSync} from 'node:fs';
+          import {assertStagingApiTarget,assertNonProductionHttpsTarget,parseStagingAdditionalOrigins} from './scripts/staging-target-guards.mjs';
+          const cfg=JSON.parse(readFileSync('wrangler.staging.runtime.jsonc','utf8'));
+          if(cfg.name!=='source-ao-api-staging'||cfg.vars?.SOURCE_AO_ENV!=='staging') throw new Error('Refusing non-staging Worker target.');
+          if(cfg.d1_databases?.length!==1||cfg.d1_databases[0].database_name!=='source-ao-staging'||cfg.d1_databases[0].database_id!==process.env.SOURCE_AO_STAGING_D1_ID) throw new Error('D1 binding is not the existing source-ao-staging database.');
+          if(cfg.vars.PUBLIC_ORIGIN!=='https://hmatias-experiment-preview.onrender.com') throw new Error('Unexpected primary Render preview origin.');
+          assertStagingApiTarget(process.env.SOURCE_AO_API_BASE);
+          assertNonProductionHttpsTarget(cfg.vars.SOURCE_AO_STAGING_WEB_ORIGIN);
+          const origins=parseStagingAdditionalOrigins(cfg.vars.SOURCE_AO_STAGING_ADDITIONAL_ORIGINS);
+          for(const origin of ['https://hm-experiment.hmatias-pr316-preview.pages.dev','https://pr-327.hmatias-pr316-preview.pages.dev']){
+            if(!origins.includes(origin)) throw new Error('Existing preview origin missing: '+origin);
+          }
+          console.log('PASS: isolated staging Worker, D1 binding, Render primary origin and preview allowlist.');
+          NODE
+
+      - name: Verify required existing Worker secret names only
+        shell: bash
+        run: |
+          set -euo pipefail
+          npx wrangler secret list --format json --config wrangler.staging.runtime.jsonc > "$RUNNER_TEMP/staging-secrets.json"
+          node --input-type=module - "$RUNNER_TEMP/staging-secrets.json" <<'NODE'
+          import {readFileSync} from 'node:fs';
+          const rows=JSON.parse(readFileSync(process.argv[2],'utf8'));
+          const names=new Set(rows.map(x=>x.name));
+          const required=['ADMIN_API_TOKEN','CONFIRMATION_SECRET','PII_ENCRYPTION_KEY','RATE_LIMIT_SECRET','BRAVE_SEARCH_API_KEY','WEBSITE_LEADS_TURNSTILE_SECRET','ZOHO_CLIENT_ID','ZOHO_CLIENT_SECRET','ZOHO_REFRESH_TOKEN'];
+          const missing=required.filter(x=>!names.has(x));
+          if(missing.length) throw new Error('Required staging Worker secret names missing: '+missing.join(', '));
+          console.log('PASS: required staging secret names exist; values remain untouched.');
+          NODE
+
+      - name: Record current API and web Worker versions for rollback
+        shell: bash
+        run: |
+          set -euo pipefail
+          npx wrangler deployments list --json --config wrangler.staging.runtime.jsonc > "$RUNNER_TEMP/api-deployments.json"
+          npx wrangler deployments list --json --name source-ao-web-staging > "$RUNNER_TEMP/web-deployments.json"
+          node scripts/select-worker-baseline.mjs "$RUNNER_TEMP/api-deployments.json" "$RUNNER_TEMP/web-deployments.json" "$GITHUB_ENV"
+
+      - name: Deploy only source-ao-api-staging
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "SOURCE_AO_PARTNER_API_DEPLOY_ATTEMPTED=true" >> "$GITHUB_ENV"
+          npx wrangler deploy --config wrangler.staging.runtime.jsonc --message "HMATIAS partner API CORS staging $GITHUB_SHA"
+          echo "SOURCE_AO_PARTNER_API_DEPLOYED=true" >> "$GITHUB_ENV"
+
+      - name: Verify Render partner application CORS without submitting a record
+        shell: bash
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from 'node:assert/strict';
+          const api=new URL(process.env.SOURCE_AO_API_BASE);
+          const origin=new URL(process.env.SOURCE_AO_STAGING_PUBLIC_ORIGIN).origin;
+          const unlisted='https://unlisted-preview.invalid';
+          const config=await fetch(new URL('/api/public-intake/config',api),{
+            headers:{Origin:origin,Accept:'application/json'},cache:'no-store',signal:AbortSignal.timeout(12000)
+          });
+          assert.equal(config.status,200);
+          assert.equal(config.headers.get('access-control-allow-origin'),origin);
+          const cfg=await config.json();
+          assert.equal(cfg.enabled,true);
+          assert.match(cfg.turnstileSiteKey||'',/^[0-9A-Za-z_-]{8,180}$/);
+
+          const options=await fetch(new URL('/api/partner-applications',api),{
+            method:'OPTIONS',
+            headers:{Origin:origin,'Access-Control-Request-Method':'POST','Access-Control-Request-Headers':'content-type'},
+            cache:'no-store',signal:AbortSignal.timeout(12000)
+          });
+          assert.equal(options.status,204);
+          assert.equal(options.headers.get('access-control-allow-origin'),origin);
+
+          // Empty JSON is rejected before Turnstile and D1; it tests the final POST response header.
+          const invalid=await fetch(new URL('/api/partner-applications',api),{
+            method:'POST',headers:{Origin:origin,'Content-Type':'application/json',Accept:'application/json'},
+            body:'{}',cache:'no-store',signal:AbortSignal.timeout(12000)
+          });
+          assert.equal(invalid.status,400);
+          assert.equal(invalid.headers.get('access-control-allow-origin'),origin);
+          assert.equal((await invalid.json()).ok,false);
+
+          const denied=await fetch(new URL('/api/partner-applications',api),{
+            method:'POST',headers:{Origin:unlisted,'Content-Type':'application/json',Accept:'application/json'},
+            body:'{}',cache:'no-store',signal:AbortSignal.timeout(12000)
+          });
+          assert.equal(denied.status,403);
+          assert.equal(denied.headers.get('access-control-allow-origin'),null);
+          console.log('PASS: Render partner-intake config, OPTIONS, final POST CORS and unlisted-origin rejection. No application submitted.');
+          NODE
+
+      - name: Roll back the API Worker if staging verification fails
+        if: ${{ failure() && env.SOURCE_AO_PARTNER_API_DEPLOY_ATTEMPTED == 'true' }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -z "${SOURCE_AO_BASELINE_API_VERSION:-}" ] || [ -z "${SOURCE_AO_BASELINE_API_RELEASE_SHA:-}" ]; then
+            echo "::error title=Staging rollback baseline unavailable::Cannot safely restore the API Worker." >&2
+            exit 1
+          fi
+          WORKER_RELEASE_SHA="$SOURCE_AO_BASELINE_API_RELEASE_SHA" node scripts/deploy-worker-version.mjs source-ao-api-staging "$SOURCE_AO_BASELINE_API_VERSION" "HMATIAS partner API verification rollback"
+          echo "Restored previous staging API Worker version. D1 was not changed."
+
+      - name: Remove generated staging files
+        if: ${{ always() }}
+        shell: bash
+        run: |
+          rm -f wrangler.staging.runtime.jsonc
+          rm -f "$RUNNER_TEMP/staging-secrets.json" "$RUNNER_TEMP/api-deployments.json" "$RUNNER_TEMP/web-deployments.json"
