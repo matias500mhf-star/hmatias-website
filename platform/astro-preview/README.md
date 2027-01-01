@@ -9,7 +9,9 @@ Este projeto é um protótipo isolado para avaliar uma arquitetura Astro para o 
 - Utilizar tipografia local: Manrope nos títulos, Inter no texto e IBM Plex Mono nos elementos técnicos.
 - Preservar as proporções das fotografias; a galeria não impõe cortes para preencher cartões.
 - Manter conteúdos e contactos em dados tipados.
-- Gerar HTML estático para as páginas institucionais, sem adicionar runtime React onde não existe necessidade de interação complexa.
+- Gerar HTML estático com Astro e usar React apenas em ilhas de interação onde acrescenta valor real.
+- Aplicar TypeScript ao frontend e aos dados partilhados.
+- Usar Tailwind CSS 4 com prefixo local `hmtw:` para utilitários isolados, preservando o sistema visual institucional.
 - Disponibilizar 29 rotas em Português (pt-AO) e 29 rotas em Inglês (58 páginas estáticas).
 - Validar tipos, build e estrutura do artefacto em CI.
 - Testar navegação em Chromium desktop e WebKit móvel com Playwright.
@@ -45,7 +47,7 @@ O lockfile `package-lock.json` está versionado. As instalações repetíveis de
 
 ## Decisão sobre React
 
-React não foi instalado nesta etapa. As páginas institucionais são maioritariamente conteúdo e navegação; Astro produz HTML estático e evita enviar um runtime de interface desnecessário. A página Smart RFQ contém agora um formulário bilingue próprio para Construção, Facilities e Supply. Valida os campos da área escolhida, gera no navegador um resumo estruturado e uma referência local e permite ao utilizador optar pelo envio por e-mail ou WhatsApp. Não submete dados a um servidor, não cria encomendas, não calcula cotações e não confirma stock ou prazos. O RFQ multi-produto operacional do SOURCE AO em `/source-ao/rfq.html` mantém-se separado. React não foi adicionado porque a interação atual não justifica um runtime adicional. A HMATIAS Clean inclui um catálogo de 100 referências Taurus e um carrinho de preparação de pedido multiartigo (máximo de 20 itens), com handoff manual por WhatsApp ou e-mail; não submete dados a servidor nem regista encomendas. As páginas especializadas de Coberturas Industriais, Limpeza Pós-Obra, EPI/Fardamento e Remodelação de Escritórios usam Smart RFQ com área e serviço pré-seleccionados por query string; a confirmação e o envio continuam sempre sob controlo do visitante.
+**Stack implementada:** Astro 7.5.0 gera as páginas estáticas; React 19.3.1, através de `@astrojs/react`, fornece componentes interactivos pontuais; TypeScript 5.9.x assegura tipagem; Tailwind CSS 4.3.5 é integrado através do plugin Vite, com prefixo `hmtw:` para evitar conflitos com o CSS institucional. A checklist React `SupplyRequestChecklist.tsx` é usada nas páginas Supply em português e inglês e hidrata apenas quando fica próxima da área visível (`client:visible`). As restantes páginas continuam em Astro/HTML estático e não carregam React sem necessidade.\n\nA checklist permite assinalar localmente os dados reunidos antes de solicitar cotação: produto e referência, aplicação, dimensões, quantidade, destino e prazo. Não guarda nem transmite as marcações; encaminha para o Smart RFQ, que é preenchido e submetido separadamente pelo visitante. O Smart RFQ geral continua a preparar pedidos no navegador e a abrir o canal escolhido pelo utilizador, sem registar pedidos nem calcular cotações. O RFQ operacional multiartigo do SOURCE AO mantém-se separado e só regista pedidos quando existe API HTTPS de staging configurada. A HMATIAS Clean inclui um catálogo de 100 referências Taurus e carrinho de preparação multiartigo (máximo 20 itens), com envio manual por WhatsApp ou e-mail.
 
 ## Limites de publicação
 
