@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {scoreCommercialPartner} from '../src/partner-network.js';
+import {listPublicCommercialPartners,scoreCommercialPartner} from '../src/partner-network.js';
 
 const partner=(overrides={})=>({
   id:'partner-test',
@@ -66,4 +66,68 @@ test('unrelated partner remains below match threshold baseline',()=>{
     country_code:'AO'
   },partner());
   assert.ok(result.score<30);
+});
+
+
+test('public directory exposes only approved partner fields and exact allowlisted CORS',async()=>{
+  const origin='https://hmatias-experiment-preview.onrender.com';
+  let sqlSeen='';
+  const env={
+    PUBLIC_ORIGIN:'https://comercialhmatiasps.com',
+    SOURCE_AO_ENV:'staging',
+    SOURCE_AO_STAGING_ADDITIONAL_ORIGINS:origin,
+    SOURCE_AO_DB:{
+      prepare(sql){
+        sqlSeen=sql;
+        return {all:async()=>({results:[{
+          name:'Verified Export Manufacturer',
+          country_code:'CN',
+          partner_type:'supplier',
+          locality:'Guangdong',
+          website:'https://example.cn/',
+          capabilities_json:'["manufacturer-exporter","oem-odm"]',
+          sectors_json:'["industrial-supply"]',
+          email:'private@example.cn',
+          phone:'+8600000000',
+          whatsapp:'+8600000000',
+          source_note:'internal screening note',
+          commercial_priority:1,
+          next_action:'Negotiate protected account',
+          next_action_due:'2027-01-15'
+        }]})};
+      }
+    }
+  };
+  const response=await listPublicCommercialPartners(new Request('https://api.example/api/partners',{
+    headers:{Origin:origin}
+  }),env);
+  assert.equal(response.status,200);
+  assert.equal(response.headers.get('access-control-allow-origin'),origin);
+  assert.equal(response.headers.get('cache-control'),'no-store');
+  assert.match(sqlSeen,/relationship_stage IN \\('approved','active'\\)/);
+  assert.doesNotMatch(sqlSeen,/email|phone|whatsapp|source_note|next_action|commercial_priority/i);
+  const body=await response.json();
+  assert.equal(body.count,1);
+  assert.equal(body.partners[0].name,'Verified Export Manufacturer');
+  assert.equal(body.partners[0].country_code,'CN');
+  assert.deepEqual(body.partners[0].capabilities,['manufacturer-exporter','oem-odm']);
+  for(const key of ['email','phone','whatsapp','source_note','commercial_priority','next_action','next_action_due','relationship_stage']){
+    assert.equal(Object.hasOwn(body.partners[0],key),false,'Public partner response must not expose '+key);
+  }
+});
+
+test('public directory rejects an unlisted origin without querying D1',async()=>{
+  let queried=false;
+  const env={
+    PUBLIC_ORIGIN:'https://comercialhmatiasps.com',
+    SOURCE_AO_ENV:'staging',
+    SOURCE_AO_STAGING_ADDITIONAL_ORIGINS:'https://hmatias-experiment-preview.onrender.com',
+    SOURCE_AO_DB:{prepare(){queried=true;throw new Error('D1 must not be queried for an unlisted origin');}}
+  };
+  const response=await listPublicCommercialPartners(new Request('https://api.example/api/partners',{
+    headers:{Origin:'https://unlisted-preview.invalid'}
+  }),env);
+  assert.equal(response.status,403);
+  assert.equal(response.headers.get('access-control-allow-origin'),null);
+  assert.equal(queried,false);
 });
