@@ -38,7 +38,7 @@ jobs:
       SOURCE_AO_STAGING_WEB_ORIGIN: ${{ vars.SOURCE_AO_STAGING_WEB_ORIGIN || secrets.SOURCE_AO_STAGING_WEB_ORIGIN }}
       WEBSITE_LEADS_TURNSTILE_SITE_KEY: ${{ vars.WEBSITE_LEADS_TURNSTILE_SITE_KEY }}
       SOURCE_AO_API_BASE: ${{ vars.SOURCE_AO_STAGING_API_BASE || secrets.SOURCE_AO_STAGING_API_BASE }}
-      SOURCE_AO_STAGING_ADDITIONAL_ORIGINS: https://cf-pages-branch.hmatias-pr316-preview.pages.dev, https://pr-327.hmatias-pr316-preview.pages.dev, https://hmatias-astro-preview-git-qa-base-hmatias-astro-ebe7d7-hmatias.vercel.app
+      SOURCE_AO_STAGING_ADDITIONAL_ORIGINS: https://hm-experiment.hmatias-pr316-preview.pages.dev, https://pr-327.hmatias-pr316-preview.pages.dev, https://hmatias-astro-preview-git-experiment-hmatias-dig-e02f70-hmatias.vercel.app, https://hmatias-astro-preview-git-qa-base-hmatias-astro-ebe7d7-hmatias.vercel.app
 
     steps:
       - name: Checkout reviewed QA branch
@@ -119,16 +119,19 @@ jobs:
           node --input-type=module <<'NODE'
           import {parseStagingAdditionalOrigins} from './scripts/staging-target-guards.mjs';
           const origins=parseStagingAdditionalOrigins(process.env.SOURCE_AO_STAGING_ADDITIONAL_ORIGINS);
-          if(!origins.includes('https://cf-pages-branch.hmatias-pr316-preview.pages.dev')) {
-            throw new Error('The current Cloudflare Pages branch preview origin is not explicitly allowed for staging CORS.');
+          if(!origins.includes('https://hm-experiment.hmatias-pr316-preview.pages.dev')) {
+            throw new Error('The hm-experiment Cloudflare Pages origin is not explicitly allowed for staging CORS.');
           }
           if(!origins.includes('https://pr-327.hmatias-pr316-preview.pages.dev')) {
             throw new Error('The previous PR #327 Pages preview origin is not explicitly allowed for staging CORS.');
           }
+          if(!origins.includes('https://hmatias-astro-preview-git-experiment-hmatias-dig-e02f70-hmatias.vercel.app')) {
+            throw new Error('The hm-experiment Vercel preview origin is not explicitly allowed for staging CORS.');
+          }
           if(!origins.includes('https://hmatias-astro-preview-git-qa-base-hmatias-astro-ebe7d7-hmatias.vercel.app')) {
             throw new Error('The Vercel PR #327 preview origin is not explicitly allowed for staging CORS.');
           }
-          console.log('Exact current and previous Pages previews plus the Vercel preview are included in the staging-only CORS allowlist.');
+          console.log('Exact hm-experiment and PR #327 Pages previews plus the experimental and QA Vercel previews are explicitly allowed for staging CORS.');
           NODE
           case "$CLOUDFLARE_API_TOKEN" in
             Bearer\ *|bearer\ *|\\"*\\"|\\'*\\')
