@@ -58,6 +58,35 @@ test('partner application preflight allows only the configured origin and JSON P
   assert.equal(wrongMethod.status,403);
 });
 
+test('partner application preflight allows the isolated Render experimental origin only',()=>{
+  const env={
+    PUBLIC_ORIGIN:'https://comercialhmatiasps.com',
+    SOURCE_AO_ENV:'staging',
+    SOURCE_AO_STAGING_ADDITIONAL_ORIGINS:'https://hm-experiment.hmatias-pr316-preview.pages.dev,https://hmatias-experiment-preview.onrender.com'
+  };
+  const allowed=partnerApplicationCors(new Request('https://source.example/api/partner-applications',{
+    method:'OPTIONS',
+    headers:{
+      origin:'https://hmatias-experiment-preview.onrender.com',
+      'access-control-request-method':'POST',
+      'access-control-request-headers':'content-type'
+    }
+  }),env);
+  assert.equal(allowed.status,204);
+  assert.equal(allowed.headers.get('access-control-allow-origin'),'https://hmatias-experiment-preview.onrender.com');
+
+  const unlisted=partnerApplicationCors(new Request('https://source.example/api/partner-applications',{
+    method:'OPTIONS',
+    headers:{
+      origin:'https://not-allowlisted.invalid',
+      'access-control-request-method':'POST',
+      'access-control-request-headers':'content-type'
+    }
+  }),env);
+  assert.equal(unlisted.status,403);
+  assert.equal(unlisted.headers.get('access-control-allow-origin'),null);
+});
+
 test('partner application rejects incomplete commercial identity',async()=>{
   const env={
     PII_ENCRYPTION_KEY:'test-private-key',
