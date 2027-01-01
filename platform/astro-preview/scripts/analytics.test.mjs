@@ -90,6 +90,7 @@ test("commercial service pages expose measurable, service-specific quotation act
 
 test("Supply catalogue search and direct catalogue QR codes expose privacy-safe measurement hooks", async () => {
   const supply = await readFile(new URL("../src/pages/supply/index.astro", import.meta.url), "utf8");
+  const englishSupply = await readFile(new URL("../src/pages/en/supply/index.astro", import.meta.url), "utf8");
   const technicalCatalogue = await readFile(new URL("../src/components/SupplyTechnicalCatalogue.astro", import.meta.url), "utf8");
   const catalogueCards = await readFile(new URL("../src/components/SupplyCatalogueQrCards.astro", import.meta.url), "utf8");
   assert.doesNotMatch(supply, /supplySearchInput|supplyProductGrid|supplyQuoteCart/,
@@ -97,11 +98,21 @@ test("Supply catalogue search and direct catalogue QR codes expose privacy-safe 
   assert.match(technicalCatalogue, /data-analytics-form="supply_catalogue_search"/,
     "The dedicated technical catalogue must retain measurable catalogue search.");
   assert.match(catalogueCards, /analyticsCatalogue: "diamond_tools"/);
-  assert.match(catalogueCards, /analyticsCatalogue: "ppe_workwear"/);
+  assert.doesNotMatch(catalogueCards, /analyticsCatalogue: "ppe_workwear"/,
+    "PPE and workwear must not be presented as a third-party catalogue card.");
   assert.match(catalogueCards, /data-analytics-event="catalogue_open" data-analytics-catalogue=\{item\.analyticsCatalogue\}/);
   assert.match(catalogueCards, /target="_blank" rel="noopener noreferrer"/,
     "Each QR and direct catalogue link must open separately.");
+  assert.match(supply, /id="epi-fardamento"/,
+    "Portuguese Supply must retain PPE and workwear as an enquiry-only category.");
+  assert.match(supply, /request=EPI%20e%20fardamento%20profissional/,
+    "Portuguese PPE requests must route to the Smart RFQ.");
+  assert.match(englishSupply, /id="ppe-workwear"/,
+    "English Supply must retain PPE and workwear as an enquiry-only category.");
+  assert.match(englishSupply, /request=PPE%20and%20professional%20workwear/,
+    "English PPE requests must route to the Smart RFQ.");
   assert.match(supply, /data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq"/);
+  assert.match(englishSupply, /data-analytics-event="quote_cta_click" data-analytics-service="supply" data-analytics-method="smart_rfq"/);
   assert.match(analytics, /form_id: formId/);
   assert.doesNotMatch(analytics, /form\.elements|FormData\(/);
 });
