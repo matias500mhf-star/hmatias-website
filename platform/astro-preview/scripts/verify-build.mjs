@@ -489,6 +489,7 @@ assert.ok(supplyHtml.includes("Ferramentas, bombagem, corte e"), "Portuguese Sup
 assert.ok(supplyHtml.includes("Shakti Pumps") && supplyHtml.includes("SYNVOR Industrial") && !supplyHtml.includes("ADY-FERRAZ"), "Portuguese Supply must identify the three remaining catalogue sources without ADY-FERRAZ");
 assert.ok(supplyHtml.includes("qr-catalogue-technical-tools.svg"), "Portuguese Supply must display the direct technical catalogue QR");
 assert.ok(supplyHtml.includes('id="epi-fardamento"') && supplyHtml.includes("Pedir cotação de EPI e fardamento"), "Portuguese Supply must retain a generic PPE quotation route without a partner catalogue");
+assert.ok(supplyHtml.includes("Reúna os dados antes de pedir cotação.") && supplyHtml.includes("supply-request-checklist"), "Portuguese Supply must render the interactive React request-preparation checklist.");
 assert.ok(!supplyHtml.includes("qr-catalogue-ppe-ady-ferraz.svg"), "Portuguese Supply must not display the retired ADY-FERRAZ QR");
 assert.ok(supplyHtml.includes('href="/supply/catalogos/ferramentas-tecnicas/"'), "Portuguese Supply must link directly to the technical catalogue");
 assert.ok(!supplyHtml.includes("ady-ferraz-catalogo-epi.pdf"), "Portuguese Supply must not expose the retired ADY-FERRAZ PDF link");
@@ -507,6 +508,7 @@ assert.ok(englishSupplyHtml.includes("Tools, pumping, cutting and"), "English Su
 assert.ok(englishSupplyHtml.includes("Shakti Pumps") && englishSupplyHtml.includes("SYNVOR Industrial") && !englishSupplyHtml.includes("ADY-FERRAZ"), "English Supply must identify the three remaining catalogue sources without ADY-FERRAZ");
 assert.ok(englishSupplyHtml.includes("qr-catalogue-technical-tools-en.svg"), "English Supply must display the direct technical catalogue QR");
 assert.ok(englishSupplyHtml.includes('id="ppe-workwear"') && englishSupplyHtml.includes("Request a PPE and workwear quotation"), "English Supply must retain a generic PPE quotation route without a partner catalogue");
+assert.ok(englishSupplyHtml.includes("Gather the details before requesting a quote.") && englishSupplyHtml.includes("supply-request-checklist"), "English Supply must render the interactive React request-preparation checklist.");
 assert.ok(!englishSupplyHtml.includes("qr-catalogue-ppe-ady-ferraz.svg"), "English Supply must not display the retired ADY-FERRAZ QR");
 assert.ok(englishSupplyHtml.includes('href="/en/supply/catalogues/technical-tools/"'), "English Supply must link directly to the technical catalogue");
 assert.ok(!englishSupplyHtml.includes("ady-ferraz-catalogo-epi.pdf"), "English Supply must not expose the retired ADY-FERRAZ PDF link");
