@@ -198,5 +198,5 @@ test("EPI/PPE remains a quotation category without publishing the ADY-FERRAZ cat
 
 test("international supply pages have a direct Portuguese and English language pair", () => {
   assert.match(locales, /"\/supply\/parceiros-internacionais\/": "\/en\/supply\/international-partners\//);
-  assert.match(locales, /"\/en\/supply\/international-partners\/": "\/supply\/parceiros-internacionais\//);
+  assert.match(locales, /const enToPt: Record<string, string> = Object\.fromEntries/);
 });
