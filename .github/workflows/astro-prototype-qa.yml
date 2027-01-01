@@ -146,6 +146,64 @@ jobs:
           console.log("PASS: exact hm-experiment origin, enabled staging intake, Turnstile site key and POST preflight; unlisted origin rejected. No RFQ submitted.");
           NODE
 
+      - name: Verify Render preview partner-intake CORS and Turnstile configuration
+        env:
+          SOURCE_AO_STAGING_API_BASE: ${{ env.PUBLIC_SOURCE_AO_API_BASE }}
+          EXPECTED_RENDER_ORIGIN: https://hmatias-experiment-preview.onrender.com
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from "node:assert/strict";
+
+          const api = new URL(process.env.SOURCE_AO_STAGING_API_BASE);
+          const origin = new URL(process.env.EXPECTED_RENDER_ORIGIN).origin;
+          const configResponse = await fetch(new URL("/api/public-intake/config", api), {
+            headers: { Origin: origin, Accept: "application/json" },
+            cache: "no-store",
+            signal: AbortSignal.timeout(12000),
+          });
+          assert.equal(configResponse.status, 200, "Render origin must be allowed to read private-intake security configuration.");
+          assert.equal(configResponse.headers.get("access-control-allow-origin"), origin,
+            "Private-intake config must echo the exact Render preview origin.");
+          const config = await configResponse.json();
+          assert.equal(config.enabled, true, "Partner application intake must be enabled in staging.");
+          assert.match(config.turnstileSiteKey || "", /^[0-9A-Za-z_-]{8,180}$/,
+            "Staging Turnstile site key must be present for Render.");
+
+          const preflight = await fetch(new URL("/api/partner-applications", api), {
+            method: "OPTIONS",
+            headers: {
+              Origin: origin,
+              "Access-Control-Request-Method": "POST",
+              "Access-Control-Request-Headers": "content-type",
+            },
+            cache: "no-store",
+            signal: AbortSignal.timeout(12000),
+          });
+          assert.equal(preflight.status, 204, "Render partner-application preflight must return HTTP 204.");
+          assert.equal(preflight.headers.get("access-control-allow-origin"), origin,
+            "Partner-application CORS must echo the exact Render origin.");
+          assert.match(preflight.headers.get("access-control-allow-methods") || "", /POST/i,
+            "Partner-application preflight must allow POST.");
+          assert.match(preflight.headers.get("access-control-allow-headers") || "", /content-type/i,
+            "Partner-application preflight must allow Content-Type.");
+
+          const unlisted = await fetch(new URL("/api/partner-applications", api), {
+            method: "OPTIONS",
+            headers: {
+              Origin: "https://unlisted-preview.invalid",
+              "Access-Control-Request-Method": "POST",
+              "Access-Control-Request-Headers": "content-type",
+            },
+            cache: "no-store",
+            signal: AbortSignal.timeout(12000),
+          });
+          assert.equal(unlisted.status, 403, "Unlisted origins must be rejected by partner-application intake.");
+          assert.equal(unlisted.headers.get("access-control-allow-origin"), null,
+            "Unlisted origins must never receive partner-application CORS permission.");
+
+          console.log("PASS: Render preview can initialise the secure partner form; exact-origin CORS and Turnstile verified. No application was submitted.");
+          NODE
+
       - name: Setup Node.js from project pin
         uses: actions/setup-node@v7
         with:
