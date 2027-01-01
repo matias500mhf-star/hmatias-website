@@ -47,27 +47,6 @@ const sourceAoRuntime = resolveSourceAoRuntime(
       </div>
     </section>
 
-    <section
-      class="international-directory"
-      aria-labelledby="international-directory-title"
-      data-approved-partner-directory
-      data-api-base={sourceAoRuntime.apiBase}
-      data-empty-message="Ainda não existem empresas aprovadas para apresentação pública. As candidaturas são verificadas e só passam a integrar a rede após aprovação comercial."
-      data-loading-message="A carregar empresas aprovadas..."
-      data-error-message="Não foi possível carregar a rede aprovada neste momento. As candidaturas continuam disponíveis."
-    >
-      <div class="international-directory-heading">
-        <div>
-          <p class="international-kicker">07 / DIRECTÓRIO DA REDE</p>
-          <h2 id="international-directory-title">Empresas aprovadas para colaboração.</h2>
-          <p>Este directório apresenta apenas fabricantes, fornecedores e parceiros com avaliação concluída e relação aprovada pela HMATIAS. Candidaturas em análise não aparecem publicamente.</p>
-        </div>
-        <span class="international-directory-status" data-partners-status role="status" aria-live="polite">A carregar empresas aprovadas...</span>
-      </div>
-      <div class="international-directory-grid" data-partners-grid></div>
-      <noscript><p class="international-directory-empty">Para consultar a lista actualizada de parceiros aprovados, active JavaScript. Pode submeter uma candidatura privada através do SOURCE AO.</p></noscript>
-    </section>
-
     <section class="international-models" aria-labelledby="international-models-title">
       <p class="international-kicker">02 / MODELOS DE COLABORAÇÃO</p>
       <h2 id="international-models-title">Uma estrutura comercial clara para cada parceria.</h2>
@@ -125,18 +104,53 @@ const sourceAoRuntime = resolveSourceAoRuntime(
         <a class="international-text-link" href="/source-ao/smart-rfq/">Sou comprador — enviar pedido de cotação ↗</a>
       </div>
     </section>
+    <section
+      class="international-directory"
+      aria-labelledby="international-directory-title"
+      data-approved-partner-directory
+      data-api-base={sourceAoRuntime.apiBase}
+      data-empty-message="Ainda não existem empresas aprovadas para apresentação pública. As candidaturas são verificadas e só passam a integrar a rede após aprovação comercial."
+      data-loading-message="A carregar empresas aprovadas..."
+      data-error-message="Não foi possível carregar a rede aprovada neste momento. As candidaturas continuam disponíveis."
+    >
+      <div class="international-directory-heading">
+        <div>
+          <p class="international-kicker">07 / DIRECTÓRIO DA REDE</p>
+          <h2 id="international-directory-title">Empresas aprovadas para colaboração.</h2>
+          <p>Este directório apresenta apenas fabricantes, fornecedores e parceiros com avaliação concluída e relação aprovada pela HMATIAS. Candidaturas em análise não aparecem publicamente.</p>
+        </div>
+        <span class="international-directory-status" data-partners-status role="status" aria-live="polite">A carregar empresas aprovadas...</span>
+      </div>
+      <div class="international-directory-grid" data-partners-grid></div>
+      <noscript><p class="international-directory-empty">Para consultar a lista actualizada de parceiros aprovados, active JavaScript. Pode submeter uma candidatura privada através do SOURCE AO.</p></noscript>
+    </section>
+
   </main>
   <SiteFooter />
 </BaseLayout>
 
 <script>
-  const directory = document.querySelector("[data-approved-partner-directory]");
-  if (directory) {
-    const status = directory.querySelector("[data-partners-status]");
-    const grid = directory.querySelector("[data-partners-grid]");
+  type DirectoryPartner = {
+    name: string;
+    country_code: string;
+    partner_type: string;
+    locality?: string | null;
+    website?: string | null;
+    capabilities?: string[];
+    sectors?: string[];
+  };
+
+  const renderApprovedPartnerDirectory = async (): Promise<void> => {
+    const directory = document.querySelector<HTMLElement>("[data-approved-partner-directory]");
+    if (!directory) return;
+
+    const status = directory.querySelector<HTMLElement>("[data-partners-status]");
+    const grid = directory.querySelector<HTMLElement>("[data-partners-grid]");
+    if (!status || !grid) return;
+
     const apiBase = directory.dataset.apiBase || "";
-    const countryNames = { AO: "Angola", CN: "China", IN: "Índia", NA: "Namíbia", ZA: "África do Sul", PT: "Portugal", AE: "Emirados Árabes Unidos" };
-    const typeNames = {
+    const countryNames: Record<string, string> = { AO: "Angola", CN: "China", IN: "Índia", NA: "Namíbia", ZA: "África do Sul", PT: "Portugal", AE: "Emirados Árabes Unidos" };
+    const typeNames: Record<string, string> = {
       supplier: "Fornecedor",
       subcontractor: "Subempreiteiro",
       service_provider: "Prestador de serviços",
@@ -144,66 +158,69 @@ const sourceAoRuntime = resolveSourceAoRuntime(
       strategic_partner: "Parceiro estratégico",
       commercial_intermediary: "Intermediário comercial"
     };
-    const make = (tag, className, value) => {
+    const make = (tag: string, className: string, value: string): HTMLElement => {
       const element = document.createElement(tag);
       if (className) element.className = className;
-      element.textContent = value || "";
+      element.textContent = value;
       return element;
     };
+
     if (!apiBase) {
-      status.textContent = directory.dataset.emptyMessage;
-    } else {
-      fetch(new URL("/api/partners", apiBase), {
+      status.textContent = directory.dataset.emptyMessage || "Não existem empresas aprovadas para apresentação pública.";
+      return;
+    }
+
+    try {
+      const response = await fetch(new URL("/api/partners", apiBase), {
         headers: { Accept: "application/json" },
         cache: "no-store"
-      })
-        .then(async response => {
-          if (!response.ok) throw new Error("Directory request failed");
-          return response.json();
-        })
-        .then(data => {
-          if (!data || data.ok !== true || !Array.isArray(data.partners)) throw new Error("Invalid directory response");
-          const partners = data.partners;
-          grid.replaceChildren();
-          if (!partners.length) {
-            status.textContent = directory.dataset.emptyMessage;
-            return;
-          }
-          status.textContent = partners.length + (partners.length === 1 ? " empresa aprovada" : " empresas aprovadas");
-          for (const partner of partners) {
-            const card = make("article", "international-directory-card", "");
-            const meta = make("p", "international-directory-meta",
-              (countryNames[partner.country_code] || partner.country_code || "Mercado internacional") +
-              (partner.locality ? " · " + partner.locality : ""));
-            const name = make("h3", "", partner.name);
-            const type = make("p", "international-directory-type", typeNames[partner.partner_type] || "Parceiro aprovado");
-            card.append(meta, name, type);
-            if (Array.isArray(partner.capabilities) && partner.capabilities.length) {
-              const capabilities = make("p", "international-directory-capabilities", partner.capabilities.slice(0, 5).join(" · "));
-              card.append(capabilities);
+      });
+      if (!response.ok) throw new Error("Directory request failed");
+      const data = await response.json() as { ok?: boolean; partners?: DirectoryPartner[] };
+      if (data.ok !== true || !Array.isArray(data.partners)) throw new Error("Invalid directory response");
+
+      grid.replaceChildren();
+      if (!data.partners.length) {
+        status.textContent = directory.dataset.emptyMessage || "Ainda não existem empresas aprovadas.";
+        return;
+      }
+
+      status.textContent = data.partners.length + (data.partners.length === 1 ? " empresa aprovada" : " empresas aprovadas");
+      for (const partner of data.partners) {
+        const card = make("article", "international-directory-card", "");
+        const meta = make("p", "international-directory-meta",
+          (countryNames[partner.country_code] || partner.country_code || "Mercado internacional") +
+          (partner.locality ? " · " + partner.locality : ""));
+        const name = make("h3", "", partner.name);
+        const type = make("p", "international-directory-type", typeNames[partner.partner_type] || "Parceiro aprovado");
+        card.append(meta, name, type);
+
+        if (Array.isArray(partner.capabilities) && partner.capabilities.length) {
+          card.append(make("p", "international-directory-capabilities", partner.capabilities.slice(0, 5).join(" · ")));
+        }
+
+        if (partner.website) {
+          try {
+            const website = new URL(partner.website);
+            if (website.protocol === "https:" || website.protocol === "http:") {
+              const link = make("a", "international-directory-link", "Website oficial ↗") as HTMLAnchorElement;
+              link.href = website.toString();
+              link.target = "_blank";
+              link.rel = "noopener noreferrer";
+              card.append(link);
             }
-            if (partner.website) {
-              try {
-                const website = new URL(partner.website);
-                if (website.protocol === "https:" || website.protocol === "http:") {
-                  const link = make("a", "international-directory-link", "Website oficial ↗");
-                  link.href = website.toString();
-                  link.target = "_blank";
-                  link.rel = "noopener noreferrer";
-                  card.append(link);
-                }
-              } catch {
-                // Malformed external URLs are omitted rather than rendered.
-              }
-            }
-            grid.append(card);
+          } catch {
+            // Malformed external URLs are omitted rather than rendered.
           }
-        })
-        .catch(() => {
-          status.textContent = directory.dataset.errorMessage;
-        });
+        }
+        grid.append(card);
+      }
+    } catch {
+      status.textContent = directory.dataset.errorMessage || "Não foi possível carregar a rede aprovada.";
     }
-  }
+  };
+
+  void renderApprovedPartnerDirectory();
 </script>
 
 
