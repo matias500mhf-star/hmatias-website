@@ -103,7 +103,7 @@ jobs:
           assert.equal(configResponse.status, 200, "Staging website-lead config must return HTTP 200 for the exact preview origin.");
           assert.equal(configResponse.headers.get("access-control-allow-origin"), origin,
             "Website-lead config must echo the exact allowlisted preview origin.");
-          assert.match(configResponse.headers.get("content-type") || "", /application\\/json/i);
+          assert.ok((configResponse.headers.get("content-type") || "").toLowerCase().includes("application/json"), "Config response must be JSON.");
           const config = await configResponse.json();
           assert.equal(config.ok, true, "Website-lead config must return ok=true.");
           assert.equal(config.enabled, true, "Website-lead intake must be enabled in staging.");
