@@ -115,7 +115,11 @@ test('partner application requires explicit privacy consent',async()=>{
 
 test('partner application does not expose private contact in response',async()=>{
   let inserted=false,insertSql='',insertArgs=[];
+  const renderOrigin='https://hmatias-experiment-preview.onrender.com';
   const env={
+    PUBLIC_ORIGIN:'https://comercialhmatiasps.com',
+    SOURCE_AO_ENV:'staging',
+    SOURCE_AO_STAGING_ADDITIONAL_ORIGINS:renderOrigin,
     PII_ENCRYPTION_KEY:'test-private-key',
     WEBSITE_LEADS_TURNSTILE_SECRET:'synthetic-turnstile-secret',
     SOURCE_AO_DB:{
@@ -146,8 +150,11 @@ test('partner application does not expose private contact in response',async()=>
     note:'Disponível para manutenção e pequenas obras.',
     privacy_consent:true,
     turnstileToken:'synthetic-valid-turnstile-token'
-  }),env,{fetchFn:async()=>new Response(JSON.stringify({success:true,hostname:'comercialhmatiasps.com'}),{status:200})});
+  }),renderOrigin),env,{fetchFn:async()=>new Response(JSON.stringify({success:true,hostname:'hmatias-experiment-preview.onrender.com'}),{status:200})});
   assert.equal(res.status,201);
+  assert.equal(res.headers.get('access-control-allow-origin'),renderOrigin,
+    'A successful Render submission must receive CORS permission on its final response.');
+  assert.equal(res.headers.get('vary'),'Origin');
   const body=await res.json();
   assert.equal(body.ok,true);
   assert.match(body.reference,/^PAR-[0-9]{8}-[A-Z0-9]{6}$/);
@@ -167,6 +174,8 @@ test('partner application rejects untrusted origins and failed Turnstile without
     capabilities:['facilities'],privacy_consent:true,turnstileToken:'synthetic-token'};
   const originDenied=await createPartnerApplication(request(payload,'https://attacker.example'),env,{fetchFn:async()=>new Response(JSON.stringify({success:true,hostname:'comercialhmatiasps.com'}),{status:200})});
   assert.equal(originDenied.status,403);
+  assert.equal(originDenied.headers.get('access-control-allow-origin'),null,
+    'A rejected origin must not receive a permissive CORS response.');
   const captchaDenied=await createPartnerApplication(request(payload),env,{fetchFn:async()=>new Response(JSON.stringify({success:false,hostname:'comercialhmatiasps.com'}),{status:200})});
   assert.equal(captchaDenied.status,403);
   assert.equal(writes,0);
