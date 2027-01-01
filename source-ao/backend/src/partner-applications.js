@@ -1,10 +1,13 @@
 import {isAdmin,normalizeSearch} from './index.js';
 import {encryptPrivateText,decryptPrivateText,sha256Hex} from './sourcing.js';
+import {allowedConfiguredPublicOrigin} from './public-cors.js';
+import {verifyPublicTurnstile} from './public-intake-security.js';
 
 const PARTNER_TYPES=new Set(['supplier','subcontractor','service_provider','technical_partner','strategic_partner']);
-const COUNTRIES=new Set(['AO','NA','ZA']);
+const COUNTRIES=new Set(['AO','NA','ZA','CN','IN','TR','AE','PT','ES','DE','GB','US','BR','EG','ZM','CD','MZ','OT']);
 const STATUSES=new Set(['pending_review','under_review','accepted','rejected']);
 const enc=new TextEncoder();
+const PRIVACY_NOTICE_VERSION='source-ao-partner-privacy-2026-11';
 
 const headers=env=>({
   'content-type':'application/json; charset=utf-8',
@@ -13,6 +16,26 @@ const headers=env=>({
   'access-control-allow-methods':'GET,POST,OPTIONS',
   'access-control-allow-headers':'content-type,authorization'
 });
+
+export function partnerApplicationCors(request,env){
+  const allowedOrigin=allowedConfiguredPublicOrigin(request,env);
+  const origin=request.headers.get('origin')||'';
+  const requestedMethod=(request.headers.get('access-control-request-method')||'').toUpperCase();
+  const requestedHeaders=(request.headers.get('access-control-request-headers')||'')
+    .split(',').map(value=>value.trim().toLowerCase()).filter(Boolean);
+  if(!allowedOrigin||origin!==allowedOrigin||requestedMethod!=='POST'||requestedHeaders.some(value=>value!=='content-type')){
+    return new Response(null,{status:403,headers:{'cache-control':'no-store','vary':'Origin'}});
+  }
+  return new Response(null,{status:204,headers:{
+    'content-type':'application/json; charset=utf-8',
+    'cache-control':'no-store',
+    'access-control-allow-origin':allowedOrigin,
+    'access-control-allow-methods':'POST, OPTIONS',
+    'access-control-allow-headers':'content-type',
+    'access-control-max-age':'600',
+    'vary':'Origin'
+  }});
+}
 const json=(env,data,status=200)=>new Response(JSON.stringify(data),{status,headers:headers(env)});
 const fail=(env,status,code,message)=>json(env,{ok:false,error:{code,message}},status);
 const clean=(value,max=500)=>{
@@ -48,7 +71,7 @@ const contactHint=value=>{
 };
 
 function validate(input={}){
-  let companyName,country,locality,website,type,registration,contactName,role,email,whatsapp,note,portfolio;
+  let companyName,country,locality,website,type,registration,contactName,role,email,whatsapp,note,portfolio,privacyConsent;
   try{
     companyName=clean(input.company_name,220);
     country=clean(input.country_code,2).toUpperCase()||'AO';
@@ -62,6 +85,7 @@ function validate(input={}){
     whatsapp=clean(input.whatsapp,80);
     note=clean(input.note,1600);
     portfolio=clean(input.portfolio_url,600);
+    privacyConsent=input.privacy_consent===true;
   }catch{return {ok:false,code:'field_too_long'}}
   if(companyName.length<2)return {ok:false,code:'company_required'};
   if(!COUNTRIES.has(country))return {ok:false,code:'country_invalid'};
@@ -77,13 +101,15 @@ function validate(input={}){
   const capabilities=list(input.capabilities,30,100);
   const sectors=list(input.sectors,20,100);
   if(!capabilities.length)return {ok:false,code:'capabilities_required'};
+  if(!privacyConsent)return {ok:false,code:'privacy_consent_required'};
   return {ok:true,value:{
     companyName,country,locality,website:web,type,registration,contactName,role,email,whatsapp,note,
-    portfolio:port,capabilities,sectors
+    portfolio:port,capabilities,sectors,privacyConsent
   }};
 }
 
-export async function createPartnerApplication(request,env){
+export async function createPartnerApplication(request,env,{fetchFn=fetch}={}){
+  if(!allowedConfiguredPublicOrigin(request,env))return fail(env,403,'origin_not_allowed','This request origin is not allowed.');
   if(!(request.headers.get('content-type')||'').includes('application/json'))
     return fail(env,415,'json_required','JSON body required.');
   const raw=await request.text();
@@ -91,6 +117,7 @@ export async function createPartnerApplication(request,env){
   let input;
   try{input=JSON.parse(raw)}catch{return fail(env,400,'invalid_json','Invalid JSON request.')}
   if(!input||typeof input!=='object'||Array.isArray(input))return fail(env,400,'invalid_request','Invalid application.');
+  if(typeof input.website_url==='string'&&input.website_url.trim())return fail(env,400,'invalid_submission','Invalid application submission.');
   const valid=validate(input);
   if(!valid.ok){
     const messages={
@@ -105,11 +132,13 @@ export async function createPartnerApplication(request,env){
       website_invalid:'Website must be a valid HTTP/HTTPS URL.',
       portfolio_invalid:'Portfolio/reference URL must be a valid HTTP/HTTPS URL.',
       capabilities_required:'Select at least one business capability.',
+      privacy_consent_required:'Privacy consent is required.',
       field_too_long:'One or more fields exceed the allowed length.'
     };
     return fail(env,400,valid.code,messages[valid.code]||'Invalid partner application.');
   }
   if(!env.PII_ENCRYPTION_KEY)return fail(env,503,'privacy_key_unavailable','Secure application intake is not configured.');
+  if(!(await verifyPublicTurnstile(request,env,input.turnstileToken,{fetchFn})))return fail(env,403,'turnstile_verification_failed','Complete the security check before submitting the application.');
   const v=valid.value;
   const normalized=normalizeSearch(v.companyName).replace(/\s+/g,' ').trim();
   const dedupeKey=await sha256Hex(normalized+'|'+normalizeSearch(v.registration));
@@ -134,11 +163,11 @@ export async function createPartnerApplication(request,env){
   await env.SOURCE_AO_DB.prepare(`
     INSERT INTO partner_applications(
       id,reference,company_name,normalized_name,country_code,locality,website,partner_type,
-      capabilities_json,sectors_json,private_profile_ciphertext,contact_hint,dedupe_key,status
-    ) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,'pending_review')
+      capabilities_json,sectors_json,private_profile_ciphertext,contact_hint,dedupe_key,privacy_consent_at,privacy_notice_version,status
+    ) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,CURRENT_TIMESTAMP,?,'pending_review')
   `).bind(
     applicationId,ref,v.companyName,normalized,v.country,v.locality,v.website,v.type,
-    JSON.stringify(v.capabilities),JSON.stringify(v.sectors),privateProfile,hint,dedupeKey
+    JSON.stringify(v.capabilities),JSON.stringify(v.sectors),privateProfile,hint,dedupeKey,PRIVACY_NOTICE_VERSION
   ).run();
 
   return json(env,{ok:true,reference:ref,status:'pending_review'},201);
@@ -158,6 +187,8 @@ const publicRow=row=>({
   status:row.status,
   commercial_partner_id:row.commercial_partner_id,
   submitted_at:row.submitted_at,
+  privacy_consent_at:row.privacy_consent_at||null,
+  privacy_notice_version:row.privacy_notice_version||null,
   reviewed_at:row.reviewed_at,
   reviewed_by:row.reviewed_by
 });

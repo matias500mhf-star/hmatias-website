@@ -19,13 +19,38 @@
     </header>
 
     <section class="track-intro" aria-label="Informação do pedido privado">
-      <span class="eyebrow">PEDIDO DE SOURCING</span>
+      <span class="eyebrow">PEDIDO DE APROVISIONAMENTO</span>
       <h1>Acompanhe sem expor os seus dados.</h1>
       <p>Este link privado mostra apenas o estado e os detalhes comerciais essenciais do seu pedido. O contacto enviado não é devolvido nesta página.</p>
     </section>
 
     <section id="loadingState" class="state-card" aria-live="polite" aria-label="Estado de carregamento do pedido"><span class="spinner" aria-hidden="true"></span><div><strong>A carregar pedido…</strong><p>A validar a referência privada.</p></div></section>
     <section id="errorState" class="state-card error" hidden aria-live="assertive" aria-label="Erro ao abrir o pedido"><span aria-hidden="true">!</span><div><strong id="errorTitle">Não foi possível abrir o pedido.</strong><p id="errorMessage">O link pode ter expirado ou ser inválido.</p></div></section>
+
+    <section id="poPanel" hidden aria-label="Acompanhamento da Ordem de Compra">
+      <article class="request-card" aria-label="Resumo da Ordem de Compra">
+        <div class="request-top"><span>Ordem de Compra</span><strong id="poPublicCode">—</strong></div>
+        <h2 id="poStatusTitle">—</h2>
+        <div class="status-row"><span id="poStatusBadge">—</span><small id="poUpdatedAt">—</small></div>
+        <dl>
+          <div><dt>Entrega estimada</dt><dd id="poEstimatedDelivery">—</dd></div>
+          <div><dt>Conformidade documental</dt><dd id="poCompliance">—</dd></div>
+          <div><dt>Última atualização</dt><dd id="poLastUpdate">—</dd></div>
+        </dl>
+      </article>
+      <article class="timeline-card" aria-label="Estado logístico da Ordem de Compra">
+        <h3>Percurso da Ordem de Compra</h3>
+        <ol id="poTimeline">
+          <li data-po-stage="PO_EMITIDA"><span></span><div><strong>PO emitida</strong><small>Ordem de Compra registada.</small></div></li>
+          <li data-po-stage="CONFIRMADA"><span></span><div><strong>Confirmada</strong><small>Ordem confirmada para execução.</small></div></li>
+          <li data-po-stage="EM_PREPARACAO"><span></span><div><strong>Em preparação</strong><small>Preparação e expedição em curso.</small></div></li>
+          <li data-po-stage="EM_TRANSITO"><span></span><div><strong>Em trânsito</strong><small>Transporte para o local de entrega.</small></div></li>
+          <li data-po-stage="DESEMBARACO"><span></span><div><strong>Desembaraço</strong><small>Formalidades de entrada em curso.</small></div></li>
+          <li data-po-stage="ENTREGUE"><span></span><div><strong>Entregue</strong><small>Entrega registada.</small></div></li>
+        </ol>
+        <p id="poCancelledNote" hidden>Esta Ordem de Compra foi cancelada.</p>
+      </article>
+    </section>
 
     <section id="requestPanel" hidden aria-label="Detalhes do pedido registado">
       <article class="request-card" aria-label="Resumo do pedido">
@@ -48,7 +73,7 @@
         <ol id="timeline">
           <li data-stage="received"><span></span><div><strong>Recebido</strong><small>Pedido registado no Source AO.</small></div></li>
           <li data-stage="triage"><span></span><div><strong>Triagem</strong><small>Necessidade organizada e preparada.</small></div></li>
-          <li data-stage="sourcing"><span></span><div><strong>Sourcing</strong><small>Pesquisa de opções e fornecedores.</small></div></li>
+          <li data-stage="sourcing"><span></span><div><strong>Aprovisionamento</strong><small>Pesquisa de opções e fornecedores.</small></div></li>
           <li data-stage="verifying"><span></span><div><strong>Verificação</strong><small>Informação comercial em confirmação.</small></div></li>
           <li data-stage="verified"><span></span><div><strong>Verificado</strong><small>Dados relevantes confirmados.</small></div></li>
           <li data-stage="quoted"><span></span><div><strong>Cotação</strong><small>Condições comerciais preparadas.</small></div></li>

@@ -228,3 +228,59 @@ body.hmatias-catalogue .work-card img[src*="logistica-estrutura-metalica"]{objec
   body.hmatias-catalogue .work-card img,
   body.hmatias-catalogue .work-card:nth-child(1) img{aspect-ratio:4/3;max-height:none}
 }
+
+/* HMATIAS Works Catalogue — curated six-photo layout, full-frame images. */
+body.hmatias-catalogue .works-grid{
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:30px 24px;
+  align-items:stretch;
+}
+body.hmatias-catalogue .work-card:nth-child(1){grid-column:auto}
+body.hmatias-catalogue .work-card{
+  overflow:hidden;
+  border:1px solid #dce5ed;
+  border-radius:16px;
+  background:#fff;
+  box-shadow:0 10px 26px rgba(6,45,86,.07);
+}
+body.hmatias-catalogue .work-card img,
+body.hmatias-catalogue .work-card:nth-child(1) img{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:4/3;
+  max-height:none;
+  object-fit:contain;
+  object-position:center;
+  background:#edf1f4;
+  transform:none;
+  filter:none;
+}
+body.hmatias-catalogue .work-card:hover img{transform:none;filter:none}
+body.hmatias-catalogue .work-card-copy{
+  padding:18px 20px 22px;
+  border-top:1px solid #e2e9ef;
+}
+body.hmatias-catalogue .work-card-copy h3{
+  font-size:clamp(1.08rem,1.35vw,1.32rem);
+  line-height:1.25;
+}
+body.hmatias-catalogue .work-card-copy p{
+  font-size:.9rem;
+  line-height:1.65;
+}
+@media(max-width:920px){
+  body.hmatias-catalogue .works-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 18px}
+}
+@media(max-width:640px){
+  body.hmatias-catalogue .works-grid{grid-template-columns:1fr;gap:22px}
+  body.hmatias-catalogue .work-card-copy{padding:16px 17px 20px}
+}
+
+/* HMATIAS works catalogue — larger cards and accessible original photographs */
+body.hmatias-catalogue .works-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 24px}
+body.hmatias-catalogue .work-photo-link{display:block;overflow:hidden;background:#edf1f4}
+body.hmatias-catalogue .work-photo-link img{height:auto;aspect-ratio:4/3;object-fit:contain;object-position:center;background:#edf1f4;cursor:zoom-in;transition:none}
+body.hmatias-catalogue .work-photo-link:focus-visible{outline:3px solid #0a68ba;outline-offset:3px}
+body.hmatias-catalogue .work-image-open{display:inline-flex;margin-top:12px;color:#0a68ba;font-size:.75rem;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:760px){body.hmatias-catalogue .works-grid{grid-template-columns:1fr}}

@@ -1,5 +1,6 @@
 import {buildSmartSearchPlan} from './smart-search.js';
 import {isAdmin,normalizeSearch} from './index.js';
+import {encryptPrivateText,decryptPrivateText} from './sourcing.js';
 
 const SOURCE_TYPES=new Set(['supplier_website','catalog','directory','marketplace','social','search_result','other']);
 
@@ -60,7 +61,7 @@ export function scoreCollectorCandidate(run,candidate){
   if(['supplier_website','catalog'].includes(candidate.source_type))score+=20;
   else if(candidate.source_type==='directory')score+=10;
   else if(['marketplace','social'].includes(candidate.source_type))score+=5;
-  if(candidate.whatsapp||candidate.phone||candidate.email||candidate.website)score+=10;
+  if(candidate.private_contact_encrypted||candidate.whatsapp||candidate.phone||candidate.email||candidate.website)score+=10;
   const a=normalizeSearch(run.location||''),b=normalizeSearch(candidate.location||'');
   if(a&&b&&(a.includes(b)||b.includes(a)))score+=10;
   else if(b.includes('angola'))score+=5;
@@ -115,25 +116,32 @@ export async function addCollectorCandidate(request,env,runId){
   catch(error){return fail(env,400,error instanceof Error?error.message:'invalid_candidate','Invalid collector candidate.');}
   const score=scoreCollectorCandidate(run,candidate);
   const id='candidate_'+crypto.randomUUID();
+  const contact={
+    ...(candidate.phone?{phone:candidate.phone}:{}),
+    ...(candidate.whatsapp?{whatsapp:candidate.whatsapp}:{}),
+    ...(candidate.email?{email:candidate.email}:{})
+  };
+  const encrypted=Object.keys(contact).length
+    ?await encryptPrivateText(JSON.stringify(contact),env.PII_ENCRYPTION_KEY)
+    :null;
+  if(Object.keys(contact).length&&!encrypted)return fail(env,503,'private_contact_unavailable','Private contact encryption is unavailable.');
   await env.SOURCE_AO_DB.prepare(`
     INSERT INTO search_candidates(
       id,search_run_id,supplier_name,normalized_supplier_name,source_url,source_type,location,
-      phone,whatsapp,email,website,matched_variant,evidence_text,relevance_score
-    ) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?)
+      phone,whatsapp,email,private_contact_encrypted,website,matched_variant,evidence_text,relevance_score
+    ) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)
     ON CONFLICT(search_run_id,source_url,normalized_supplier_name)
     DO UPDATE SET
       location=excluded.location,
-      phone=coalesce(excluded.phone,search_candidates.phone),
-      whatsapp=coalesce(excluded.whatsapp,search_candidates.whatsapp),
-      email=coalesce(excluded.email,search_candidates.email),
+      phone=NULL,whatsapp=NULL,email=NULL,
+      private_contact_encrypted=COALESCE(excluded.private_contact_encrypted,search_candidates.private_contact_encrypted),
       website=coalesce(excluded.website,search_candidates.website),
       matched_variant=coalesce(excluded.matched_variant,search_candidates.matched_variant),
       evidence_text=coalesce(excluded.evidence_text,search_candidates.evidence_text),
       relevance_score=max(search_candidates.relevance_score,excluded.relevance_score)
   `).bind(
     id,runId,candidate.supplier_name,candidate.normalized_supplier_name,candidate.source_url,candidate.source_type,
-    candidate.location,candidate.phone,candidate.whatsapp,candidate.email,candidate.website,
-    candidate.matched_variant,candidate.evidence_text,score
+    candidate.location,null,null,null,encrypted,candidate.website,candidate.matched_variant,candidate.evidence_text,score
   ).run();
   const count=await env.SOURCE_AO_DB.prepare(
     'SELECT count(*) total FROM search_candidates WHERE search_run_id=?'
@@ -166,12 +174,22 @@ export async function getCollectorRun(request,env,runId){
   const run=await runById(env,runId);
   if(!run)return fail(env,404,'search_run_not_found','Collector search run not found.');
   const candidates=await env.SOURCE_AO_DB.prepare(
-    'SELECT * FROM search_candidates WHERE search_run_id=? ORDER BY relevance_score DESC,discovered_at ASC LIMIT 100'
+    'SELECT id,search_run_id,supplier_name,normalized_supplier_name,source_url,source_type,location,website,matched_variant,evidence_text,relevance_score,discovery_status,discovered_at,reviewed_at,private_contact_encrypted FROM search_candidates WHERE search_run_id=? ORDER BY relevance_score DESC,discovered_at ASC LIMIT 100'
   ).bind(runId).all();
+  const privateCandidates=await Promise.all((candidates.results||[]).map(async row=>{
+    let contact={};
+    if(row.private_contact_encrypted){
+      if(!env.PII_ENCRYPTION_KEY)throw new Error('private_supplier_contact_unavailable');
+      try{contact=JSON.parse(await decryptPrivateText(row.private_contact_encrypted,env.PII_ENCRYPTION_KEY));}
+      catch{throw new Error('private_supplier_contact_unavailable');}
+    }
+    const {private_contact_encrypted,...safeRow}=row;
+    return {...safeRow,...contact};
+  }));
   return json(env,{
     ok:true,
     run:{...run,query_variants:parse(run.query_variants_json,[])},
-    candidates:candidates.results||[],
+    candidates:privateCandidates,
     truth_rule:'Candidates remain unverified until supplier/product availability is confirmed.'
   });
 }

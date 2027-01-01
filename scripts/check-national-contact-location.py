@@ -44,7 +44,7 @@ require("location:get(config.location)," in auto,
         "Automatic intake must preserve supplied location")
 require("location:get(config.location)||'Luanda'" not in auto,
         "Automatic intake must not invent a Luanda location")
-require("get(config.service),get(config.location),detail(form,config,fd)" in auto,
+require("get(config.service),get(config.location),detail(config,fd)" in auto,
         "Automatic intake manual fallback must include requested location")
 require("location:get(d,'location'),details:get(d,'mensagem')" in legacy,
         "Legacy gated transport must preserve location if ever activated")

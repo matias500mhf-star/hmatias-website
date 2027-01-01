@@ -3,6 +3,9 @@ const enc = new TextEncoder();
 export function rateLimitPolicy(request, pathname='') {
   if (request.method === 'OPTIONS' || pathname === '/health' || pathname === '/ready') return null;
 
+  if (request.method === 'POST' && pathname === '/api/webhooks/zoho/mail') {
+    return {bucket:'zoho-mail-webhook', limit:120, windowSeconds:60};
+  }
   if (request.method === 'POST' && pathname === '/api/website-leads') {
     return {bucket:'website-lead-create', limit:4, windowSeconds:600};
   }
@@ -26,8 +29,13 @@ export function rateLimitPolicy(request, pathname='') {
   if (request.method === 'GET' && pathname === '/api/opportunities') {
     return {bucket:'public-opportunities', limit:60, windowSeconds:60};
   }
+  if (request.method === 'POST' && /^\/api\/sourcing-requests\/sr_[0-9a-f-]{36}\/proposal\/decision$/.test(pathname)) return {bucket:'proposal-decision',limit:6,windowSeconds:3600};
+  if (request.method === 'GET' && /^\/api\/sourcing-requests\/sr_[0-9a-f-]{36}\/proposal$/.test(pathname)) return {bucket:'private-proposal-view',limit:30,windowSeconds:600};
   if (request.method === 'GET' && /^\/api\/sourcing-requests\/[^/]+$/.test(pathname)) {
     return {bucket:'private-tracking', limit:45, windowSeconds:600};
+  }
+  if (request.method === 'GET' && /^\/api\/purchase-orders\/po_[0-9a-f-]{36}$/.test(pathname)) {
+    return {bucket:'private-po-tracking', limit:45, windowSeconds:600};
   }
   if (request.method === 'POST' && pathname === '/api/admin/supplier-discovery') {
     return {bucket:'admin-external-discovery', limit:6, windowSeconds:3600};

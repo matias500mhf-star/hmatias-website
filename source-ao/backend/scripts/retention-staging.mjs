@@ -2,12 +2,23 @@ import {execFileSync} from 'node:child_process';
 
 const base=(process.env.SOURCE_AO_API_BASE||'').replace(/\/$/,'');
 const token=process.env.ADMIN_API_TOKEN||'';
-if(!base||!token){
-  console.error('Required: SOURCE_AO_API_BASE, ADMIN_API_TOKEN');
+const publicOrigin=(process.env.SOURCE_AO_STAGING_PUBLIC_ORIGIN||'').replace(/\/$/,'');
+if(!base||!token||!publicOrigin){
+  console.error('Required: SOURCE_AO_API_BASE, ADMIN_API_TOKEN, SOURCE_AO_STAGING_PUBLIC_ORIGIN');
+  process.exit(2);
+}
+let parsedPublicOrigin;
+try{
+  parsedPublicOrigin=new URL(publicOrigin);
+  if(parsedPublicOrigin.protocol!=='https:'||parsedPublicOrigin.origin!==publicOrigin){
+    throw new Error('invalid origin');
+  }
+}catch{
+  console.error('SOURCE_AO_STAGING_PUBLIC_ORIGIN must be a canonical HTTPS origin');
   process.exit(2);
 }
 
-const headers={accept:'application/json','content-type':'application/json'};
+const headers={accept:'application/json','content-type':'application/json',origin:publicOrigin};
 const adminHeaders={...headers,authorization:`Bearer ${token}`};
 
 const sleep=ms=>new Promise(resolve=>setTimeout(resolve,ms));
@@ -53,7 +64,9 @@ const created=await request('/api/sourcing-requests',{
     unit:'test',
     location:'Luanda',
     requester_contact:syntheticContact,
-    contact_channel:'email'
+    contact_channel:'email',
+    // Accepted only while the isolated staging Worker has its documented dummy Turnstile keys enabled.
+    turnstileToken:'XXXX.DUMMY.TOKEN.XXXX'
   }
 });
 const row=created?.request;

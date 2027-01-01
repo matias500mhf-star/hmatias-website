@@ -93,7 +93,7 @@
     $('#cockpitOutstanding').textContent=fmtMoney(d.collections?.outstanding_aoa);
     $('#cockpitOverdue').textContent=fmtMoney(d.collections?.overdue_aoa);
     $('#cockpitOverdueCount').textContent=(d.collections?.overdue_count||0)+' vencida(s) · '+(d.collections?.paid_count||0)+' paga(s)';
-    $('#cockpitAsOf').textContent=d.as_of?'Atualizado '+fmtDate(d.as_of):'Atualizado';
+    $('#cockpitAsOf').textContent=d.as_of?'Actualizado '+fmtDate(d.as_of):'Actualizado';
     $('#realizedProfit').classList.toggle('negative',Number(d.execution?.realized_gross_profit_aoa)<0);
   }
 
@@ -105,11 +105,11 @@
     if(actionLoadState!=='ready'){
       count.textContent='—';
       list.innerHTML=actionLoadState==='error'
-        ?'<div class="cockpit-empty" role="alert">Não foi possível carregar as ações comerciais. Atualize os pedidos para tentar novamente.</div>'
+        ?'<div class="cockpit-empty" role="alert">Não foi possível carregar as ações comerciais. Actualize os pedidos para tentar novamente.</div>'
         :'<div class="cockpit-empty">A carregar ações comerciais…</div>';
       return;
     }
-    count.textContent=String(commercialActions.length)+' ação(ões)';
+    count.textContent=String(commercialActions.length)+' acção(ões)';
     if(!commercialActions.length){
       list.innerHTML='<div class="cockpit-empty">Sem ações comerciais prioritárias nesta janela.</div>';
       return;
@@ -122,7 +122,7 @@
       const badge=document.createElement('span');badge.className='commercial-action-priority';badge.textContent=labels[action.priority]||action.priority||'Normal';
       const ref=document.createElement('small');ref.textContent=action.reference||action.request_id;
       top.append(badge,ref);
-      const title=document.createElement('strong');title.textContent=action.title||'Ação comercial';
+      const title=document.createElement('strong');title.textContent=action.title||'Acção comercial';
       const requirement=document.createElement('p');requirement.textContent=action.requirement_text||'—';
       const why=document.createElement('p');why.className='commercial-action-why';why.textContent=action.why||'';
       const next=document.createElement('p');next.className='commercial-action-next';next.textContent=action.recommended_action||'';
@@ -144,7 +144,7 @@
     const row=requests.find(item=>item.id===action.request_id);
     const card=[...document.querySelectorAll('.request-card')].find(item=>item.dataset.requestId===action.request_id);
     if(!row||!card){
-      setApiStatus('A ação refere um pedido fora da janela atual. Atualize a fila ou filtre pelo estado.','error');
+      setApiStatus('A ação refere um pedido fora da janela actual. Actualize a fila ou filtre pelo estado.','error');
       return;
     }
     card.scrollIntoView({behavior:'smooth',block:'start'});
@@ -246,7 +246,7 @@
         <div class="collections-head">
           <div>
             <small>COBRANÇA & CAIXA</small>
-            <h4>Fatura → pagamentos → saldo → atraso</h4>
+            <h4>Factura → pagamentos → saldo → atraso</h4>
             <p>Receita final não é tratada como dinheiro recebido. Cada pagamento exige referência, valor e data confirmados.</p>
           </div>
           <button class="btn btn-outline btn-small open-collections" type="button">Abrir cobrança</button>
@@ -543,9 +543,9 @@
         <label>Alfândega real (AOA)<input class="fulfillment-customs" type="number" min="0" step="0.01" placeholder="0 ou valor real"></label>
         <label>Impostos/taxas reais (AOA)<input class="fulfillment-tax" type="number" min="0" step="0.01" placeholder="0 ou valor real"></label>
         <label>Outros custos reais (AOA)<input class="fulfillment-other" type="number" min="0" step="0.01" placeholder="0 ou valor real"></label>
-        <label>Ref. entrega<input class="fulfillment-delivery-ref" maxlength="160" placeholder="Guia / receção / entrega"></label>
+        <label>Ref. entrega<input class="fulfillment-delivery-ref" maxlength="160" placeholder="Guia / recepção / entrega"></label>
         <label>Data entrega<input class="fulfillment-delivered-at" type="datetime-local"></label>
-        <label>Receita final (AOA)<input class="fulfillment-final-revenue" type="number" min="0" step="0.01" placeholder="Valor final faturado/aceite"></label>
+        <label>Receita final (AOA)<input class="fulfillment-final-revenue" type="number" min="0" step="0.01" placeholder="Valor final facturado/aceite"></label>
         <label class="commercial-notes">Notas internas<textarea class="fulfillment-notes" rows="2" maxlength="1600" placeholder="Ocorrências, confirmação de entrega, desvios e fecho"></textarea></label>
       </div>
       <div class="fulfillment-actions">
@@ -633,7 +633,7 @@
     try{
       const payload=await api('/api/admin/sourcing-requests/'+encodeURIComponent(row.id)+'/fulfillment');
       renderFulfillment(card,row,commercialPanel,payload);
-      button.textContent='Atualizar execução';
+      button.textContent='Actualizar execução';
     }catch(error){
       panel.hidden=false;
       panel.innerHTML='<div class="empty-state compact"><strong>Não foi possível carregar a execução.</strong><p>Confirme a sessão privada e tente novamente.</p></div>';
@@ -657,7 +657,7 @@
     const invoice=payload?.invoice||{};
     const summary=payload?.summary||{};
     const request=payload?.request||{};
-    const statusLabels={not_invoiced:'Não faturado',issued:'Emitida',partial:'Pagamento parcial',overdue:'Vencida',paid:'Paga'};
+    const statusLabels={not_invoiced:'Não facturado',issued:'Emitida',partial:'Pagamento parcial',overdue:'Vencida',paid:'Paga'};
     panel.innerHTML=`
       <div class="collections-statusbar">
         <span>Execução: <strong class="collections-stage"></strong></span>
@@ -671,13 +671,13 @@
         <article><small>ATRASO</small><strong class="collections-overdue">—</strong></article>
       </div>
       <form class="invoice-form">
-        <div class="collections-subhead"><small>FATURA</small><strong>Registo de faturação</strong></div>
+        <div class="collections-subhead"><small>FATURA</small><strong>Registo de facturação</strong></div>
         <label>Referência fatura<input class="invoice-ref" maxlength="160" placeholder="Ex.: FT 2026/..." required></label>
         <label>Data fatura<input class="invoice-date" type="date" required></label>
         <label>Vencimento<input class="invoice-due-date" type="date"></label>
-        <label>Valor faturado (AOA)<input class="invoice-amount" type="number" min="0.01" step="0.01" placeholder="Valor confirmado" required></label>
+        <label>Valor facturado (AOA)<input class="invoice-amount" type="number" min="0.01" step="0.01" placeholder="Valor confirmado" required></label>
         <label class="commercial-notes">Notas internas<textarea class="invoice-notes" rows="2" maxlength="1600" placeholder="Condições, documento emitido, observações"></textarea></label>
-        <div class="collections-actions"><button class="btn btn-primary btn-small save-invoice" type="submit">Guardar fatura</button><span class="collections-message invoice-message"></span></div>
+        <div class="collections-actions"><button class="btn btn-primary btn-small save-invoice" type="submit">Guardar factura</button><span class="collections-message invoice-message"></span></div>
       </form>
       <form class="payment-form">
         <div class="collections-subhead"><small>PAGAMENTO</small><strong>Registar recebimento confirmado</strong></div>
@@ -814,7 +814,7 @@
     try{
       const payload=await api('/api/admin/sourcing-requests/'+encodeURIComponent(row.id)+'/collections');
       renderCollections(card,row,commercialPanel,payload);
-      button.textContent='Atualizar cobrança';
+      button.textContent='Actualizar cobrança';
     }catch(error){
       panel.hidden=false;
       panel.innerHTML='<div class="empty-state compact"><strong>Não foi possível carregar a cobrança.</strong><p>Confirme a sessão privada e tente novamente.</p></div>';
@@ -830,12 +830,350 @@
     try{
       const payload=await api('/api/admin/sourcing-requests/'+encodeURIComponent(row.id)+'/commercial-case');
       renderCommercialCase(card,row,payload);
-      button.textContent='Atualizar caso comercial';
+      button.textContent='Actualizar caso comercial';
     }catch(error){
       panel.hidden=false;
       panel.innerHTML='<div class="empty-state compact"><strong>Não foi possível carregar o caso comercial.</strong><p>Confirme a sessão privada e tente novamente.</p></div>';
       if(error.status===401){adminToken='';setInternalAccess(false);setApiStatus('Token rejected','error');}
     }finally{button.disabled=false;}
+  }
+
+  const purchaseOrderStatusLabels={
+    PO_EMITIDA:'PO emitida',
+    CONFIRMADA:'Confirmada',
+    EM_PREPARACAO:'Em preparação',
+    EM_TRANSITO:'Em trânsito',
+    DESEMBARACO:'Em desembaraço',
+    ENTREGUE:'Entregue',
+    CANCELADA:'Cancelada'
+  };
+  const purchaseOrderTransitions={
+    PO_EMITIDA:['PO_EMITIDA','CONFIRMADA','CANCELADA'],
+    CONFIRMADA:['CONFIRMADA','EM_PREPARACAO','CANCELADA'],
+    EM_PREPARACAO:['EM_PREPARACAO','EM_TRANSITO','CANCELADA'],
+    EM_TRANSITO:['EM_TRANSITO','DESEMBARACO','ENTREGUE','CANCELADA'],
+    DESEMBARACO:['DESEMBARACO','EM_TRANSITO','ENTREGUE','CANCELADA'],
+    ENTREGUE:['ENTREGUE'],
+    CANCELADA:['CANCELADA']
+  };
+  const complianceStatusLabels={
+    PENDENTE:'Pendente',
+    DIVERGENCIA:'Em divergência',
+    APROVADO:'Aprovado'
+  };
+  const complianceTransitions={
+    PENDENTE:['PENDENTE','DIVERGENCIA','APROVADO'],
+    DIVERGENCIA:['DIVERGENCIA','PENDENTE','APROVADO'],
+    APROVADO:['APROVADO','DIVERGENCIA']
+  };
+
+  function setPurchaseOrderMessage(card,message,state=''){
+    const el=card.querySelector('.purchase-order-message');
+    el.textContent=message;
+    el.className='purchase-order-message'+(state?' '+state:'');
+  }
+
+  function handlePurchaseOrderAuthError(error){
+    if(error.status===401){
+      adminToken='';
+      setInternalAccess(false);
+      setApiStatus('Token rejected','error');
+      $('#refreshRequests').disabled=true;
+      $('#refreshDemand').disabled=true;
+    }
+  }
+
+  function purchaseOrderMeta(label,value){
+    const wrapper=document.createElement('div');
+    const small=document.createElement('small');
+    small.textContent=label;
+    const strong=document.createElement('strong');
+    strong.textContent=value||'—';
+    wrapper.append(small,strong);
+    return wrapper;
+  }
+
+  function purchaseOrderField(labelText,className,type='text',value='',placeholder=''){
+    const label=document.createElement('label');
+    label.textContent=labelText;
+    const input=document.createElement(type==='textarea'?'textarea':'input');
+    input.className=className;
+    if(type==='textarea'){
+      input.rows=2;
+      input.maxLength=1200;
+    }else{
+      input.type=type;
+      if(type==='text')input.maxLength=200;
+      if(type==='number'){input.min='0';input.step='0.01';}
+    }
+    input.value=value??'';
+    input.placeholder=placeholder;
+    label.append(input);
+    return label;
+  }
+
+  function purchaseOrderSelect(labelText,className,options,selected){
+    const label=document.createElement('label');
+    label.textContent=labelText;
+    const select=document.createElement('select');
+    select.className=className;
+    for(const [value,text] of options)addOption(select,value,text,value===selected);
+    label.append(select);
+    return label;
+  }
+
+  function renderPurchaseOrderCard(card,row,po){
+    const article=document.createElement('article');
+    article.className='po-admin-card';
+    const head=document.createElement('div');
+    head.className='po-admin-head';
+    const headCopy=document.createElement('div');
+    const ref=document.createElement('small');
+    ref.textContent='ORDEM DE COMPRA · '+(po.po_code||po.id);
+    const title=document.createElement('strong');
+    title.textContent=purchaseOrderStatusLabels[po.tracking_status]||po.tracking_status||'—';
+    headCopy.append(ref,title);
+    const badge=document.createElement('span');
+    badge.className='po-admin-status';
+    badge.textContent=purchaseOrderStatusLabels[po.tracking_status]||po.tracking_status||'—';
+    head.append(headCopy,badge);
+    article.append(head);
+
+    const amount=Number(po.total_amount);
+    const amountText=Number.isFinite(amount)
+      ?amount.toLocaleString('pt-AO',{minimumFractionDigits:2,maximumFractionDigits:2})+' '+(po.currency||'AOA')
+      :'—';
+    const meta=document.createElement('div');
+    meta.className='po-admin-meta';
+    meta.append(
+      purchaseOrderMeta('Valor interno',amountText),
+      purchaseOrderMeta('Fornecedor · referência privada',po.supplier_ref||'Não indicada'),
+      purchaseOrderMeta('Entrega estimada',po.estimated_delivery||'A confirmar'),
+      purchaseOrderMeta('3-Way Matching',complianceStatusLabels[po.three_way_match_status]||'Pendente')
+    );
+    article.append(meta);
+
+    const statusForm=document.createElement('form');
+    statusForm.className='po-status-form';
+    statusForm.append(purchaseOrderSelect(
+      'Estado logístico',
+      'po-status-select',
+      (purchaseOrderTransitions[po.tracking_status]||[po.tracking_status]).map(value=>[value,purchaseOrderStatusLabels[value]||value]),
+      po.tracking_status
+    ));
+    statusForm.append(purchaseOrderField('Entrega estimada','po-status-delivery','date',po.estimated_delivery||''));
+    statusForm.append(purchaseOrderField('Notas logísticas internas','po-status-notes','textarea',po.logistics_notes||'','Transporte, expedição e entrega'));
+    const saveStatus=document.createElement('button');
+    saveStatus.type='submit';saveStatus.className='btn btn-primary btn-small';saveStatus.textContent='Guardar estado logístico';
+    statusForm.append(saveStatus);
+    statusForm.addEventListener('submit',async event=>{
+      event.preventDefault();
+      saveStatus.disabled=true;
+      setPurchaseOrderMessage(card,'A actualizar o estado da PO…');
+      try{
+        const payload=await api('/api/admin/purchase-orders/'+encodeURIComponent(po.id)+'/status',{
+          method:'POST',
+          headers:{'content-type':'application/json'},
+          body:JSON.stringify({
+            tracking_status:statusForm.querySelector('.po-status-select').value,
+            estimated_delivery:statusForm.querySelector('.po-status-delivery').value||null,
+            logistics_notes:statusForm.querySelector('.po-status-notes').value.trim()||null
+          })
+        });
+        if(payload?.ok!==true)throw new Error('invalid_purchase_order_update');
+        setPurchaseOrderMessage(card,'Estado logístico actualizado.','success');
+        await loadPurchaseOrders(card,row);
+      }catch(error){
+        handlePurchaseOrderAuthError(error);
+        setPurchaseOrderMessage(card,'Não foi possível actualizar a PO. Confirme a sessão e o percurso permitido.','error');
+      }finally{saveStatus.disabled=false;}
+    });
+    article.append(statusForm);
+
+    const complianceForm=document.createElement('form');
+    complianceForm.className='po-compliance-form';
+    const complianceHeading=document.createElement('div');
+    complianceHeading.className='po-form-heading';
+    complianceHeading.innerHTML='<small>CONFORMIDADE DOCUMENTAL</small><strong>3-Way Matching · PO + guia de entrega + factura</strong>';
+    complianceForm.append(complianceHeading);
+
+    const poDoc=purchaseOrderField('Referência do documento PO','po-compliance-po','text',po.po_document_ref||'','Identificador interno do documento');
+    const deliveryDoc=purchaseOrderField('Referência da guia de entrega','po-compliance-delivery','text',po.delivery_note_document_ref||'','Identificador interno do documento');
+    const invoiceDoc=purchaseOrderField('Referência da factura','po-compliance-invoice','text',po.invoice_document_ref||'','Identificador interno do documento');
+    const certDoc=purchaseOrderField('Referência de certificados','po-compliance-certificates','text',po.certificates_document_ref||'','Opcional');
+    for(const field of [poDoc,deliveryDoc,invoiceDoc,certDoc])complianceForm.append(field);
+    const currentCompliance=po.three_way_match_status||'PENDENTE';
+    const complianceOptions=(complianceTransitions[currentCompliance]||[currentCompliance])
+      .map(value=>[value,complianceStatusLabels[value]||value]);
+    const complianceSelect=purchaseOrderSelect('Decisão da conferência','po-compliance-status',complianceOptions,currentCompliance);
+    const reviewerField=purchaseOrderField('Responsável pela conferência','po-compliance-reviewer','text','','Introduza o nome ao alterar documentos ou decisão');
+    const reviewerInput=reviewerField.querySelector('input');
+    const notesField=purchaseOrderField('Nota de conferência / divergência','po-compliance-notes','textarea',po.verification_notes||'','Descreva a divergência ou observação');
+    const notesInput=notesField.querySelector('textarea');
+    complianceForm.append(complianceSelect,reviewerField,notesField);
+    const evidenceInputs=[
+      poDoc.querySelector('input'),deliveryDoc.querySelector('input'),
+      invoiceDoc.querySelector('input'),certDoc.querySelector('input')
+    ];
+    const originalEvidence=evidenceInputs.map(input=>input.value);
+    const originalNotes=notesInput.value;
+    const statusSelect=complianceSelect.querySelector('select');
+    function syncComplianceRequirements(){
+      const changed=evidenceInputs.some((input,index)=>input.value!==originalEvidence[index])||
+        notesInput.value!==originalNotes||statusSelect.value!==currentCompliance;
+      reviewerInput.required=statusSelect.value!=='PENDENTE'&&changed;
+      notesInput.required=statusSelect.value==='DIVERGENCIA';
+    }
+    for(const input of evidenceInputs)input.addEventListener('input',syncComplianceRequirements);
+    notesInput.addEventListener('input',syncComplianceRequirements);
+    statusSelect.addEventListener('change',syncComplianceRequirements);
+    const reviewerHint=document.createElement('small');
+    reviewerHint.className='po-reviewer-hint';
+    reviewerHint.textContent=po.verified_by?'Última conferência registada por: '+po.verified_by:'A aprovação exige um responsável identificado.';
+    complianceForm.append(reviewerHint);
+    const saveCompliance=document.createElement('button');
+    saveCompliance.type='submit';saveCompliance.className='btn btn-outline btn-small';saveCompliance.textContent='Guardar conferência documental';
+    complianceForm.append(saveCompliance);
+    complianceForm.addEventListener('submit',async event=>{
+      event.preventDefault();
+      syncComplianceRequirements();
+      if(!complianceForm.reportValidity())return;
+      saveCompliance.disabled=true;
+      setPurchaseOrderMessage(card,'A guardar a conferência documental…');
+      try{
+        const payload=await api('/api/admin/purchase-orders/'+encodeURIComponent(po.id)+'/compliance',{
+          method:'POST',
+          headers:{'content-type':'application/json'},
+          body:JSON.stringify({
+            po_document_ref:evidenceInputs[0].value.trim()||null,
+            delivery_note_document_ref:evidenceInputs[1].value.trim()||null,
+            invoice_document_ref:evidenceInputs[2].value.trim()||null,
+            certificates_document_ref:evidenceInputs[3].value.trim()||null,
+            three_way_match_status:statusSelect.value,
+            verified_by:reviewerInput.value.trim()||null,
+            verification_notes:notesInput.value.trim()||null
+          })
+        });
+        if(payload?.ok!==true)throw new Error('invalid_compliance_update');
+        setPurchaseOrderMessage(card,'Conferência documental actualizada.','success');
+        await loadPurchaseOrders(card,row);
+      }catch(error){
+        handlePurchaseOrderAuthError(error);
+        setPurchaseOrderMessage(card,error.message==='invalid_review'
+          ?'Indique um novo responsável e, em caso de divergência, descreva o motivo.'
+          :'Não foi possível guardar a conferência. Confirme os três documentos antes de aprovar.','error');
+      }finally{saveCompliance.disabled=false;}
+    });
+    article.append(complianceForm);
+
+    const internalNote=document.createElement('p');
+    internalNote.className='po-admin-truth-note';
+    internalNote.textContent='Referências documentais e decisão registadas pela equipa. O sistema não confirma a existência ou o conteúdo de ficheiros R2.';
+    article.append(internalNote);
+    return article;
+  }
+
+  function renderPurchaseOrders(card,row,results){
+    const list=card.querySelector('.purchase-orders-list');
+    const count=card.querySelector('.purchase-orders-count');
+    list.replaceChildren();
+    count.textContent=results.length+' PO(s)';
+    if(!results.length){
+      const empty=document.createElement('div');empty.className='empty-state compact';
+      const title=document.createElement('strong');title.textContent='Nenhuma Ordem de Compra registada.';
+      const description=document.createElement('p');description.textContent='A criação de PO fica disponível após a adjudicação do pedido.';
+      empty.append(title,description);list.append(empty);
+    }else{
+      for(const po of results)list.append(renderPurchaseOrderCard(card,row,po));
+    }
+    const eligible=['awarded','purchased'].includes(row.status);
+    card.querySelector('.purchase-order-create-form').hidden=!eligible;
+    const note=card.querySelector('.po-eligibility-note');
+    note.hidden=eligible;
+    note.textContent=eligible
+      ?''
+      :'A criação de uma PO exige adjudicação comercial. Actualize o estado do pedido após a aceitação formal da proposta.';
+  }
+
+  async function loadPurchaseOrders(card,row){
+    const panel=card.querySelector('.purchase-orders-panel');
+    const list=card.querySelector('.purchase-orders-list');
+    panel.hidden=false;
+    list.innerHTML='<div class="empty-state compact"><strong>A consultar Ordens de Compra…</strong></div>';
+    try{
+      const payload=await api('/api/admin/sourcing-requests/'+encodeURIComponent(row.id)+'/purchase-orders');
+      if(payload?.ok!==true||!Array.isArray(payload.results))throw new Error('invalid_purchase_order_list');
+      renderPurchaseOrders(card,row,payload.results);
+    }catch(error){
+      handlePurchaseOrderAuthError(error);
+      list.innerHTML='<div class="empty-state compact" role="alert"><strong>Não foi possível carregar as POs.</strong><p>Confirme a sessão privada e tente novamente.</p></div>';
+    }
+  }
+
+  function showPurchaseOrderTrackingLink(card,path){
+    if(!path)return;
+    let url;
+    try{url=new URL(path,location.origin).toString();}catch{return;}
+    const box=card.querySelector('.po-tracking-link');
+    box.querySelector('.po-tracking-url').value=url;
+    box.querySelector('.open-po-tracking').href=url;
+    box.hidden=false;
+  }
+
+  function initializePurchaseOrderControls(card,row){
+    const open=card.querySelector('.open-purchase-orders');
+    const panel=card.querySelector('.purchase-orders-panel');
+    open.addEventListener('click',async()=>{
+      const shouldOpen=panel.hidden;
+      panel.hidden=!shouldOpen;
+      open.textContent=shouldOpen?'Fechar POs':'Gerir POs';
+      if(shouldOpen)await loadPurchaseOrders(card,row);
+    });
+    card.querySelector('.purchase-order-create-form').addEventListener('submit',async event=>{
+      event.preventDefault();
+      const form=event.currentTarget;
+      if(!['awarded','purchased'].includes(row.status)){
+        setPurchaseOrderMessage(card,'A PO só pode ser emitida após adjudicação formal.','error');return;
+      }
+      const button=form.querySelector('.create-purchase-order');
+      button.disabled=true;
+      setPurchaseOrderMessage(card,'A registar a Ordem de Compra…');
+      try{
+        const result=await api('/api/admin/sourcing-requests/'+encodeURIComponent(row.id)+'/purchase-orders',{
+          method:'POST',
+          headers:{'content-type':'application/json'},
+          body:JSON.stringify({
+            currency:form.querySelector('.po-currency').value,
+            total_amount:form.querySelector('.po-total-amount').value,
+            supplier_ref:form.querySelector('.po-supplier-ref').value.trim()||null,
+            estimated_delivery:form.querySelector('.po-estimated-delivery').value||null,
+            logistics_notes:form.querySelector('.po-logistics-notes').value.trim()||null
+          })
+        });
+        if(result?.ok!==true||!result.purchase_order?.id)throw new Error('purchase_order_not_confirmed');
+        showPurchaseOrderTrackingLink(card,result.purchase_order.tracking_page_path);
+        form.reset();
+        form.querySelector('.po-currency').value='AOA';
+        setPurchaseOrderMessage(card,'PO criada. Copie agora o link privado de acompanhamento.','success');
+        await loadPurchaseOrders(card,row);
+      }catch(error){
+        handlePurchaseOrderAuthError(error);
+        setPurchaseOrderMessage(card,error.message==='request_not_awarded'
+          ?'Adjudique formalmente o pedido antes de emitir uma PO.'
+          :'Não foi possível criar a PO. Confirme a moeda, o valor e a adjudicação.','error');
+      }finally{button.disabled=false;}
+    });
+    card.querySelector('.copy-po-tracking').addEventListener('click',async()=>{
+      const input=card.querySelector('.po-tracking-url');
+      if(!input.value)return;
+      try{
+        await navigator.clipboard.writeText(input.value);
+        setPurchaseOrderMessage(card,'Link privado copiado.','success');
+      }catch{
+        input.focus();input.select();
+        setPurchaseOrderMessage(card,'Copie manualmente o link seleccionado.','error');
+      }
+    });
   }
 
   function renderRequest(row){
@@ -856,14 +1194,47 @@
     card.querySelector('.internal-notes').value=row.internal_notes||'';
     if(row.rfq){
       const rfq=row.rfq;card.querySelector('.rfq-qualification').hidden=false;
-      const labels={company:'Empresa',individual:'Particular',institution:'Instituição',ready:'Compra após aprovação',budgeting:'Consulta de orçamento',recurring:'Fornecimento recorrente',urgent:'Urgente',normal:'Prazo normal',planned:'Compra programada',yes:'Aceita equivalentes',no:'Referência exata',discuss:'Consultar antes de substituir'};
-      card.querySelector('.rfq-buyer').textContent=[rfq.requester_name,rfq.company,labels[rfq.buyer_type]].filter(Boolean).join(' · ');
-      for(const item of rfq.items||[]){const li=document.createElement('li');li.textContent=`${item.quantity} ${item.unit} · ${item.description}${item.specification?' — '+item.specification:''}`;card.querySelector('.rfq-lines').append(li);}
-      card.querySelector('.rfq-conditions').textContent=[labels[rfq.intent],labels[rfq.urgency],labels[rfq.alternatives],rfq.budget==null?'Orçamento a confirmar':Number(rfq.budget).toLocaleString('pt-AO')+' Kz',rfq.origin].filter(Boolean).join(' · ');
+      const labels={
+        company:'Empresa',individual:'Particular',institution:'Instituição pública / estatal',
+        ready:'Compra após aprovação',budgeting:'Consulta de orçamento para projecto / instalação',
+        recurring:'Fornecimento recorrente',urgent:'Urgente',normal:'Prazo normal',planned:'Compra programada',
+        yes:'Aceita equivalentes',no:'Referência exacta',discuss:'Consultar antes de substituir'
+      };
+      const sectors={
+        construction_infrastructure:'Construção Civil e Infraestruturas',
+        oil_gas_energy:'Oil & Gas e Energia',
+        industrial_mro:'Manutenção industrial e MRO',
+        corporate_services:'Logística e serviços empresariais'
+      };
+      const certifications={
+        origin_certificate:'Certificado de origem',
+        quality_mtr:'Certificado de qualidade / MTR',
+        msds:'Ficha de dados de segurança (FDS / MSDS)',
+        three_way_matching:'Conferência documental 3-Way Matching'
+      };
+      card.querySelector('.rfq-buyer').textContent=[
+        rfq.requester_name,rfq.company,labels[rfq.buyer_type],
+        rfq.tax_id?'NIF: '+rfq.tax_id:null
+      ].filter(Boolean).join(' · ');
+      for(const item of rfq.items||[]){
+        const li=document.createElement('li');
+        li.textContent=`${item.quantity} ${item.unit} · ${item.description}${item.specification?' — '+item.specification:''}`;
+        card.querySelector('.rfq-lines').append(li);
+      }
+      const requiredDocuments=(rfq.required_certifications||[]).map(code=>certifications[code]||code);
+      card.querySelector('.rfq-conditions').textContent=[
+        sectors[rfq.sector],
+        rfq.incoterm?'Incoterm: '+rfq.incoterm:null,
+        labels[rfq.intent],labels[rfq.urgency],labels[rfq.alternatives],
+        rfq.budget==null?'Orçamento a confirmar':Number(rfq.budget).toLocaleString('pt-AO')+' Kz',
+        requiredDocuments.length?'Documentação exigida: '+requiredDocuments.join(', '):null,
+        rfq.origin
+      ].filter(Boolean).join(' · ');
       card.querySelector('.rfq-notes').textContent=rfq.notes||'';
     }
 
     card.querySelector('.open-commercial-case').addEventListener('click',()=>loadCommercialCase(card,row));
+    initializePurchaseOrderControls(card,row);
 
     card.querySelector('.copy-contact').addEventListener('click',async()=>{
       const value=row.contact||'';
@@ -904,7 +1275,7 @@
     const list=$('#requestList');list.innerHTML='';
     if(requestLoadState!=='ready'){
       list.innerHTML=requestLoadState==='error'
-        ?'<div class="empty-state" role="alert"><strong>Não foi possível carregar os pedidos.</strong><p>Volte a ligar a sessão ou atualize a fila. A quantidade de pedidos está indisponível.</p></div>'
+        ?'<div class="empty-state" role="alert"><strong>Não foi possível carregar os pedidos.</strong><p>Volte a ligar a sessão ou actualize a fila. A quantidade de pedidos está indisponível.</p></div>'
         :'<div class="empty-state"><strong>A carregar pedidos…</strong><p>Os contactos permanecem apenas na sessão autenticada.</p></div>';
       return;
     }
@@ -916,7 +1287,7 @@
     const list=$('#demandList');list.innerHTML='';
     if(demandLoadState!=='ready'){
       list.innerHTML=demandLoadState==='error'
-        ?'<div class="empty-state" role="alert"><strong>Não foi possível carregar a procura.</strong><p>Volte a ligar a sessão ou atualize para tentar novamente.</p></div>'
+        ?'<div class="empty-state" role="alert"><strong>Não foi possível carregar a procura.</strong><p>Volte a ligar a sessão ou actualize para tentar novamente.</p></div>'
         :'<div class="empty-state"><strong>A carregar procura…</strong></div>';
       return;
     }
@@ -1009,7 +1380,7 @@
     if(!adminToken)setApiStatus('Token rejected','error');
     else if(requestLoadState!=='ready')setApiStatus('Não foi possível carregar os pedidos. Volte a ligar a sessão.','error');
     else if(demandLoadState!=='ready')setApiStatus('Não foi possível carregar a procura. Volte a ligar a sessão.','error');
-    else if(!commercialDashboard||actionLoadState!=='ready')setApiStatus('Sessão ligada · informação comercial incompleta. Atualize os pedidos.','error');
+    else if(!commercialDashboard||actionLoadState!=='ready')setApiStatus('Sessão ligada · informação comercial incompleta. Actualize os pedidos.','error');
     else setApiStatus('Connected · private operations loaded','connected');
     return authorized;
   }

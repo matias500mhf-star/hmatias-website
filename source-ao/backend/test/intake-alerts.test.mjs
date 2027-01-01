@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 import {sendPendingIntakeAlerts,deliveryReady,retryMinutes,alertText} from '../src/intake-alerts.js';
 import {encryptPrivateText} from '../src/sourcing.js';
 
@@ -61,6 +62,75 @@ test('stored Source AO requests notify HMATIAS only after provider accepts messa
   assert.match(calls[0].body.text,/procurement@example.test/);
  }finally{globalThis.fetch=before}
 });
+test('new partner applications are queued and notify the commercial mailbox after provider acceptance',async()=>{
+ const secret='partner_private_test_key';
+ let state='pending',attempts=0,sentAt=null;
+ const profile={
+  registration_number:'5000000000',contact_name:'Responsável Teste',contact_role:'Commercial',
+  email:'partner@example.test',whatsapp:'+244900000000',portfolio_url:'https://partner.example.test',
+  note:'Electrical and facilities capacity'
+ };
+ const privateProfile=await encryptPrivateText(JSON.stringify(profile),secret);
+ const alert={id:'alert_pa_pa_test',source_type:'partner_application',source_id:'pa_test',
+  reference:'PA-20261216-TEST01',state:'pending',attempts:0};
+ const db={
+  get state(){return state},
+  get attempts(){return attempts},
+  get sentAt(){return sentAt},
+  prepare(sql){
+   let values=[];
+   return {
+    bind(...args){values=args;return this},
+    async all(){return {results:[alert]}},
+    async first(){
+     if(sql.includes('FROM partner_applications WHERE id='))return {
+      id:'pa_test',reference:alert.reference,company_name:'Empresa Parceira Teste',
+      partner_type:'service_provider',locality:'Viana, Luanda',status:'pending_review',
+      private_profile_ciphertext:privateProfile
+     };
+     return null;
+    },
+    async run(){
+     if(sql.includes("SET state='sent'")){state='sent';sentAt=values[0];}
+     else if(sql.includes('SET attempts=?'))attempts=values[0];
+     return {success:true};
+    }
+   };
+  }
+ };
+ const calls=[],previous=globalThis.fetch;
+ globalThis.fetch=async(url,args)=>{
+  calls.push({url:String(url),body:JSON.parse(args.body),key:args.headers['Idempotency-Key']});
+  return new Response(JSON.stringify({id:'email_partner_test'}),{status:200});
+ };
+ try{
+  const result=await sendPendingIntakeAlerts({
+    SOURCE_AO_DB:db,RESEND_API_KEY:'synthetic-resend-token',
+    SOURCE_AO_ALERT_FROM:'HMATIAS <hello@example.test>',
+    SOURCE_AO_ALERT_TO:'commercial@example.test',PII_ENCRYPTION_KEY:secret
+  });
+  assert.equal(result.sent,1);
+  assert.equal(result.failed,0);
+  assert.equal(db.state,'sent');
+  assert.ok(db.sentAt);
+  assert.equal(calls.length,1);
+  assert.equal(calls[0].url,'https://api.resend.com/emails');
+  assert.equal(calls[0].body.to[0],'commercial@example.test');
+  assert.match(calls[0].body.subject,/Nova parceria Source AO/);
+  assert.match(calls[0].body.text,/Empresa Parceira Teste/);
+  assert.match(calls[0].body.text,/Responsável: Responsável Teste/);
+  assert.match(calls[0].body.text,/partner@example.test/);
+  assert.match(calls[0].body.text,/5000000000/);
+  assert.equal(calls[0].key,'sourceao-'+alert.reference);
+ }finally{globalThis.fetch=previous}
+});
+
+test('the D1 partner application insert trigger creates a private outbox alert',()=>{
+ const migration=readFileSync(new URL('../migrations/0023_intake_alert_queue.sql',import.meta.url),'utf8');
+ assert.match(migration,/CREATE TRIGGER IF NOT EXISTS queue_partner_application_alert AFTER INSERT ON partner_applications/);
+ assert.match(migration,/VALUES\('alert_pa_'\|\|NEW.id,'partner_application',NEW.id,NEW.reference\)/);
+});
+
 test('failed email remains pending with retry',async()=>{
  const db=makeDb('test-key');
  const env={SOURCE_AO_DB:db,RESEND_API_KEY:'test',SOURCE_AO_ALERT_FROM:'test@example.test',SOURCE_AO_ALERT_TO:'sales@example.test',PII_ENCRYPTION_KEY:'test-key'};

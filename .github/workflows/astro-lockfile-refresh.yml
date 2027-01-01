@@ -1,0 +1,64 @@
+name: Astro lockfile refresh — QA branch (validated reproducible install)
+
+on:
+  push:
+    branches:
+      - qa-base/hmatias-astro-20261111
+    paths:
+      - ".github/workflows/astro-lockfile-refresh.yml"
+      - "platform/astro-preview/package.json"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: astro-lockfile-refresh-qa
+  cancel-in-progress: false
+
+jobs:
+  refresh-lockfile:
+    if: github.ref == 'refs/heads/qa-base/hmatias-astro-20261111'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    defaults:
+      run:
+        working-directory: platform/astro-preview
+    steps:
+      - name: Checkout QA branch without persistent credentials
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js from the Astro project pin
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: platform/astro-preview/.node-version
+          cache: npm
+          cache-dependency-path: platform/astro-preview/package-lock.json
+
+      - name: Regenerate the lockfile from the pinned manifest and overrides
+        run: |
+          npm install --package-lock-only --ignore-scripts --no-audit --no-fund
+          npm update css-select domutils css-what --package-lock-only --ignore-scripts --no-audit --no-fund
+
+      - name: Validate clean installation and dependency security
+        run: |
+          npm ci --no-audit --no-fund
+          npm audit --audit-level=high
+
+      - name: Commit the verified lockfile to this QA branch
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if git diff --quiet -- platform/astro-preview/package-lock.json; then
+            echo "The committed lockfile is already synchronized."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add platform/astro-preview/package-lock.json
+          git commit -m "chore(astro): sync verified dependency lockfile"
+          git -c http.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$GH_TOKEN" | base64 -w0)" push origin "HEAD:${GITHUB_REF_NAME}"

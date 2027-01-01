@@ -1,0 +1,101 @@
+---
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+---
+<BaseLayout
+  title="Estaleiro Integrado HMATIAS | Projeto em Desenvolvimento"
+  description="Estudo preliminar do Estaleiro Integrado HMATIAS, em Viana–Capalanga, num terreno de 1.200 m² (40 × 30 m), para armazenamento, distribuição e apoio operacional."
+>
+  <div class="preview-bar"><span><i aria-hidden="true"></i> PROJETOS HMATIAS</span><span>ESTUDO PRELIMINAR · EM DESENVOLVIMENTO</span></div>
+  <SiteHeader />
+  <main class="yard-page">
+    <section class="yard-hero" aria-labelledby="yard-hero-heading">
+      <div class="yard-hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> PROJETO EM DESENVOLVIMENTO</p>
+        <h1 id="yard-hero-heading">Estaleiro Integrado HMATIAS</h1>
+        <p class="yard-lead">A HMATIAS está a desenvolver uma nova base para armazenamento de materiais, distribuição, atendimento e apoio às operações comerciais e às obras da empresa.</p>
+        <dl class="yard-facts">
+          <div><dt>Área do terreno</dt><dd>1.200 m²</dd></div>
+          <div><dt>Dimensões do lote</dt><dd>40 × 30 m</dd></div>
+          <div><dt>Estado da implantação</dt><dd>Em revisão</dd></div>
+        </dl>
+      </div>
+      <aside class="yard-purpose-panel" aria-label="Finalidade prevista do projeto">
+        <span>FINALIDADE PREVISTA</span>
+        <ul>
+          <li>Armazenamento e gestão de existências de materiais</li>
+          <li>Distribuição e operações de carga</li>
+          <li>Apoio administrativo e atendimento</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="yard-section yard-program" aria-labelledby="yard-program-heading">
+      <div class="yard-section-heading">
+        <p class="section-kicker">PROGRAMA FUNCIONAL EM ESTUDO</p>
+        <h2 id="yard-program-heading">Áreas previstas para a base operacional.</h2>
+        <p>O programa preliminar considera armazenamento, receção e expedição de materiais, circulação de viaturas e apoio administrativo. A implantação e as áreas construídas serão definidas após levantamento topográfico e validação técnica do lote de 1.200 m².</p>
+      </div>
+      <div class="yard-operation-grid">
+        <article><span>01</span><h3>Armazenamento e controlo</h3><p>Receção, arrumação por categoria e registo de entradas e saídas de materiais.</p></article>
+        <article><span>02</span><h3>Carga e distribuição</h3><p>Acessos, descarga, manobras e expedição de materiais, dimensionados para o terreno.</p></article>
+        <article><span>03</span><h3>Atendimento e apoio</h3><p>Área administrativa para atendimento, documentação e coordenação das operações.</p></article>
+      </div>
+    </section>
+
+    <section class="yard-disclaimer-section" aria-labelledby="yard-status-heading">
+      <div class="yard-disclaimer">
+        <p class="section-kicker">ESTADO ATUAL DO PROJETO</p>
+        <h2 id="yard-status-heading">Estudo preliminar de implantação.</h2>
+        <p>O projeto encontra-se em estudo preliminar para um terreno de 1.200 m², com 40 × 30 m. A implantação, as áreas construídas e os acessos permanecem em revisão; não são apresentados desenhos anteriores como plantas definitivas de execução.</p>
+        <p>Antes da construção, será necessário realizar o levantamento topográfico, confirmar os limites e afastamentos legais e desenvolver os projetos de arquitetura, estruturas, drenagem, segurança contra incêndios e instalações técnicas.</p>
+      </div>
+    </section>
+
+    <section class="yard-contact" aria-labelledby="yard-contact-heading">
+      <div>
+        <p class="section-kicker">CONTACTOS SOBRE O PROJETO</p>
+        <h2 id="yard-contact-heading">Informação, fornecimentos e parcerias técnicas.</h2>
+        <p>Para esclarecimentos, propostas de fornecimento ou parcerias técnicas, contacte a HMATIAS. A configuração final e a data de início da construção serão definidas após a conclusão dos estudos e validações necessários.</p>
+      </div>
+      <a class="button button-dark" href="mailto:geral@comercialhmatiasps.com?subject=Estaleiro%20Integrado%20HMATIAS">Contactar a HMATIAS <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+  <SiteFooter />
+</BaseLayout>
+
+<style>
+.yard-hero{padding:clamp(62px,8vw,108px) var(--hm-gutter);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.65fr);align-items:center;gap:clamp(36px,6vw,82px);color:#fff;background:var(--hm-navy)}
+.yard-hero-copy{max-width:760px}
+.yard-hero h1{max-width:760px;margin:0;font-size:clamp(43px,6.2vw,78px);font-weight:520;line-height:1.03;letter-spacing:-.065em}
+.yard-lead{max-width:680px;margin:22px 0 0;color:#edf5fc;font-size:14px;line-height:1.85}
+.yard-facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin:34px 0 0;padding:0}
+.yard-facts>div{padding:4px 0 4px 14px;border-left:2px solid #e98b2a}
+.yard-facts dt{color:#d4e3ef;font-size:9px;letter-spacing:.08em;text-transform:uppercase}
+.yard-facts dd{margin:8px 0 0;color:#fff;font-family:var(--hm-mono);font-size:clamp(16px,1.8vw,22px);font-weight:600}
+.yard-purpose-panel{padding:28px;border:1px solid #ffffff38;background:#ffffff0b}
+.yard-purpose-panel>span{color:#b9d8ed;font-size:9px;font-weight:750;letter-spacing:.14em}
+.yard-purpose-panel ul{display:grid;gap:16px;margin:23px 0 0;padding:0;list-style:none}
+.yard-purpose-panel li{padding-top:14px;border-top:1px solid #ffffff2b;color:#f1f6fb;font-size:12px;line-height:1.65}
+.yard-section{padding:clamp(58px,7.5vw,96px) var(--hm-gutter)}
+.yard-program{background:var(--hm-light)}
+.yard-section-heading{max-width:780px}
+.yard-section-heading h2{margin:18px 0 0;color:var(--hm-ink);font-size:clamp(32px,4.5vw,55px);font-weight:520;line-height:1.08;letter-spacing:-.055em}
+.yard-section-heading>p:last-child{max-width:680px;margin:17px 0 0;color:var(--hm-muted);font-size:13px;line-height:1.85}
+.yard-operation-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+.yard-operation-grid article{min-height:185px;padding:24px;border:1px solid var(--hm-line);background:#fff}
+.yard-operation-grid article>span{color:var(--hm-blue);font-family:var(--hm-mono);font-size:12px}
+.yard-operation-grid h3{margin:22px 0 9px;color:var(--hm-ink);font-size:16px;font-weight:600}
+.yard-operation-grid p{margin:0;color:var(--hm-muted);font-size:11px;line-height:1.8}
+.yard-disclaimer-section{padding:0 var(--hm-gutter) clamp(58px,7vw,86px);background:var(--hm-paper)}
+.yard-disclaimer{max-width:1050px;padding:clamp(24px,4vw,42px);border-left:3px solid var(--hm-blue);background:var(--hm-light)}
+.yard-disclaimer h2{margin:12px 0 17px;color:var(--hm-navy);font-size:clamp(25px,3.2vw,38px);font-weight:550;line-height:1.15}
+.yard-disclaimer p:not(.section-kicker){max-width:880px;margin:12px 0 0;color:#3a5368;font-size:12px;line-height:1.85}
+.yard-contact{padding:clamp(48px,6vw,72px) var(--hm-gutter);display:flex;justify-content:space-between;align-items:center;gap:30px;background:var(--hm-sky-soft)}
+.yard-contact>div{max-width:700px}
+.yard-contact h2{margin:12px 0 0;color:var(--hm-navy);font-size:clamp(28px,4vw,43px);font-weight:520;line-height:1.1;letter-spacing:-.05em}
+.yard-contact p:not(.section-kicker){margin:13px 0 0;color:#34536d;font-size:12px;line-height:1.8}
+@media(max-width:900px){.yard-hero{grid-template-columns:1fr}.yard-purpose-panel{max-width:580px}.yard-operation-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.yard-hero h1{font-size:clamp(39px,11vw,58px)}.yard-facts{grid-template-columns:1fr;gap:13px}.yard-facts>div{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:12px}.yard-facts dd{margin:0;text-align:right}.yard-contact{align-items:flex-start;flex-direction:column}.yard-contact .button{width:100%;justify-content:center}}
+</style>

@@ -37,7 +37,10 @@
       const data=await response.json();
       if(!response.ok)throw new Error(data?.error?.message||'Pedido rejeitado pelo servidor.');
       const rows=Array.isArray(data.candidates)?data.candidates:[];
-      info.textContent=`${rows.length} fontes potenciais identificadas. Pesquisa: ${data.search_status}. Análise IA: ${data.ai_status}. Nenhum resultado confirma preço, stock ou compatibilidade.`;
+      const historyInfo=data.search_run_id
+        ? ` Histórico SOURCE AO: ${Number(data.persisted_candidates||0)} candidato(s) registado(s), referência ${data.search_run_id}.`
+        : '';
+      info.textContent=`${rows.length} fontes potenciais identificadas. Pesquisa: ${data.search_status}. Análise IA: ${data.ai_status}.${historyInfo} Nenhum resultado confirma preço, stock ou compatibilidade.`;
       for(const result of rows){
         const article=document.createElement('article');article.className='discovery-result';
         article.append(node('h3',result.source_title));

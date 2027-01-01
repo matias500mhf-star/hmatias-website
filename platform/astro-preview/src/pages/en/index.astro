@@ -1,0 +1,77 @@
+---
+import { Picture } from "astro:assets";
+import BaseLayout from "../../layouts/BaseLayout.astro";
+import SiteHeader from "../../components/SiteHeader.astro";
+import ServiceSection from "../../components/ServiceSection.astro";
+import ProjectGallery from "../../components/ProjectGallery.astro";
+import PartnerSection from "../../components/PartnerSection.astro";
+import ContactSection from "../../components/ContactSection.astro";
+import SiteFooter from "../../components/SiteFooter.astro";
+import heroPhoto from "../../../../../projeto-2.jpg";
+---
+
+<BaseLayout
+  title="HMATIAS | Construction, remodelling, maintenance and technical supply in Angola"
+  description="HMATIAS carries out construction and remodelling, facilities maintenance and technical supply of materials and equipment for businesses, institutions and private clients in Angola."
+  lang="en"
+>
+  <SiteHeader />
+  <main>
+    <section class="hero" id="inicio" aria-labelledby="pages-en-index-section-1-heading">
+      <div class="hero-copy">
+        <p class="hero-welcome">WELCOME TO HMATIAS</p>
+        <p class="eyebrow"><span class="eyebrow-line"></span> HMATIAS · CONSTRUCTION · FACILITIES · SUPPLY & PROCUREMENT</p>
+        <h1 id="pages-en-index-section-1-heading">Construction, remodelling, maintenance and technical supply.</h1>
+        <p class="hero-lead">We carry out construction and remodelling, maintain facilities and coordinate technical supply requests for businesses and institutions.</p>
+        <div class="hero-actions">
+          <a class="button button-light" href="#contact">Request an assessment and quotation <span aria-hidden="true">↓</span></a>
+          <a class="text-link text-link-light" href="#services">Review our service areas <span aria-hidden="true">↘</span></a>
+        </div>
+        <div class="hero-meta">
+          <span>HMATIAS · VIANA, LUANDA · ANGOLA</span>
+          <span>BUSINESSES · INSTITUTIONS · PRIVATE CLIENTS</span>
+        </div>
+      </div>
+      <div class="hero-image-wrap">
+        <Picture
+          src={heroPhoto}
+          alt="Panoramic view of a metal structure being assembled over masonry supports"
+          widths={[480, 720, 960, 1120]}
+          sizes="(max-width: 900px) 100vw, 50vw"
+          formats={["avif", "webp"]} fallbackFormat="jpg"
+          quality={92}
+          loading="eager"
+          fetchpriority="high" decoding="async" />
+        <div class="image-index"><span>01</span><span>METAL STRUCTURE · ASSEMBLY</span></div>
+      </div>
+      <div class="hero-side-note">CIVIL CONSTRUCTION · METAL STRUCTURES</div>
+    </section>
+
+    <ServiceSection />
+    <ProjectGallery />
+
+    <section class="home-supply section-pad" aria-labelledby="home-supply-heading">
+      <div class="home-supply-copy">
+        <p class="section-kicker">SUPPLY & PROCUREMENT</p>
+        <h2 id="home-supply-heading">Tools, pumping,<br /><em>materials and equipment.</em></h2>
+        <p>Diamond tools from HMATIAS, Shakti Pumps pumping systems and SYNVOR Industrial discs, crowns and drilling tools (Carbodiam and SAMEDIA), plus personal protective equipment and professional workwear. For other requirements, submit the specification, quantity, delivery location and required date.</p>
+        <a class="button button-dark" href="/en/supply/">View references and request a quote <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+
+    <PartnerSection />
+    <ContactSection />
+  </main>
+  <SiteFooter />
+<style>
+.hero-welcome{display:inline-flex;align-items:center;gap:10px;margin:0 0 15px;padding:8px 12px;border:1px solid rgb(226 191 112 / 46%);border-radius:999px;background:rgb(255 255 255 / 5%);color:#efdba9;font-family:var(--hm-mono);font-size:9px;font-weight:700;letter-spacing:.14em;line-height:1;text-transform:uppercase}
+.hero-welcome:before{width:6px;height:6px;flex:0 0 6px;content:"";border-radius:50%;background:#dfbd75;box-shadow:0 0 0 4px rgb(223 189 117 / 12%)}
+.home-supply{background:var(--hm-light)}
+.home-supply-copy{max-width:850px}
+.home-supply-copy h2{margin:18px 0 18px;font-family:var(--hm-serif);font-size:clamp(34px,5vw,58px);font-weight:450;line-height:1.05;letter-spacing:-.045em}
+.home-supply-copy h2 em{font-weight:400}
+.home-supply-copy>p:not(.section-kicker){max-width:720px;margin:0;color:var(--hm-muted);font-size:14px;line-height:1.8}
+.home-supply-copy .button{margin-top:22px}
+@media(max-width:650px){.home-supply{padding-top:54px;padding-bottom:54px}.home-supply-copy h2{font-size:clamp(32px,9vw,44px)}.home-supply-copy .button{width:100%;justify-content:space-between}}
+</style>
+</BaseLayout>

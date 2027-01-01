@@ -1,0 +1,35 @@
+---
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import SourceAoAssistant from "../../../components/SourceAoAssistant.astro";
+import SourceAoRfqForm from "../../../components/SourceAoRfqForm.astro";
+import { resolveSourceAoRuntime } from "../../../data/site";
+
+const sourceAoRuntime = resolveSourceAoRuntime(
+  String(import.meta.env.PUBLIC_SOURCE_AO_API_BASE ?? ""),
+  Astro.site?.hostname,
+);
+const previewNotePt = sourceAoRuntime.apiBase
+  ? "Pré-visualização isolada: os pedidos são registados apenas na API de staging, nunca na base de dados de produção."
+  : "Pré-visualização isolada: o registo online está desativado até configurar a API de staging. Nenhum pedido é enviado para produção.";
+const previewNoteEn = sourceAoRuntime.apiBase
+  ? "Isolated preview: requests are registered only in the staging API, never in the production database."
+  : "Isolated preview: online registration is disabled until the staging API is configured. No request is sent to production.";
+---
+<BaseLayout
+  title="Pedido de Cotação / RFQ · SOURCE AO"
+  description="Envie um pedido de cotação com materiais ou serviços, especificações, quantidades, local de entrega e prazo. A HMATIAS confirma as opções e as condições antes de apresentar uma proposta."
+>
+  <div class="source-rfq-preview-bar">
+    <a id="sourceAoPreviewHomeLink" href="/source-ao/" aria-label="Voltar ao SOURCE AO">SOURCE AO</a>
+    <span data-pt="PEDIDO DE COTAÇÃO · HMATIAS" data-en="QUOTATION REQUEST · HMATIAS">PEDIDO DE COTAÇÃO · HMATIAS</span>
+  </div>
+  {sourceAoRuntime.environment !== "production" && <p class="source-rfq-stage-note" role="status" data-pt={previewNotePt} data-en={previewNoteEn}>{previewNotePt}</p>}
+  <SourceAoRfqForm apiBase={sourceAoRuntime.apiBase} environment={sourceAoRuntime.environment} />
+  <SourceAoAssistant />
+</BaseLayout>
+<style>
+.source-rfq-preview-bar{display:flex;justify-content:space-between;align-items:center;gap:18px;padding:12px clamp(16px,5vw,72px);background:#061827;color:#c8d7e4;font-size:10px;font-weight:750;letter-spacing:.13em}
+.source-rfq-preview-bar a{color:#fff;text-decoration:none}
+.source-rfq-stage-note{margin:0;padding:12px clamp(16px,5vw,72px);background:#fff7e8;border-bottom:1px solid #ead8b8;color:#654a1d;font-size:12px;line-height:1.6}
+@media(max-width:520px){.source-rfq-preview-bar{align-items:flex-start;flex-direction:column;gap:5px}}
+</style>

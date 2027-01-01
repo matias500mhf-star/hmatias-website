@@ -1,0 +1,139 @@
+---
+import { Picture } from "astro:assets";
+import BaseLayout from "../../../layouts/BaseLayout.astro";
+import SiteHeader from "../../../components/SiteHeader.astro";
+import SiteFooter from "../../../components/SiteFooter.astro";
+import roofMaintenance from "../../../../../../images/catalogue/cobertura-metalica-substituicao.webp";
+import industrialStructure from "../../../../../../images/catalogue/galpao-estrutura-metalica.webp";
+import coveredAnnex from "../../../../../../images/catalogue/anexo-coberto-estrutura-metalica.webp";
+import ruralPavilions from "../../../../../../images/catalogue/pavilhoes-rurais-concluidos.webp";
+import sitePreparation from "../../../../../../images/catalogue/terraplanagem-preparacao-terreno.webp";
+import embeddedInstallations from "../../../../../../images/catalogue/instalacoes-embutidas-construcao.webp";
+import masonryElements from "../../../../../../images/catalogue/alvenaria-elementos-estruturais.webp";
+import concreteReservoir from "../../../../../../images/catalogue/reservatorio-compartimentado-betao.webp";
+import aluminiumGlazing from "../../../../../../images/catalogue/caixilharia-vidro-fumado.webp";
+import masonryOverview from "../../../../../../projeto-01.jpg";
+import pavilionProgress from "../../../../../../projeto-03.jpg";
+
+const works = [
+  {category:"Roofing · Maintenance",title:"Metal roof intervention",description:"Photographic record of profiled metal sheets on a roof under intervention.",images:[{id:"cobertura-metalica-substituicao",image:roofMaintenance,imageUrl:"/images/hmatias/cobertura-metalica-substituicao.webp",alt:"Profiled metal roofing sheets in an area under intervention"}],detailHref:"/en/blog/documented-metal-roof-intervention/"},
+  {category:"Metal structures",title:"Metal structure and covered annex",description:"Two views of metal structures and roofing solutions applied to supporting buildings.",images:[{id:"galpao-estrutura-metalica",image:industrialStructure,imageUrl:"/images/hmatias/galpao-estrutura-metalica.webp",alt:"Metal pavilion structure during construction"},{id:"anexo-coberto-estrutura-metalica",image:coveredAnnex,imageUrl:"/images/hmatias/anexo-coberto-estrutura-metalica.webp",alt:"Covered annex with a metal structure beside an existing building"}]},
+  {category:"Rural infrastructure",title:"Pavilions with metal roofing",description:"Complementary records of pavilions with metal roofing, from the construction stage to the exterior view.",images:[{id:"pavilhoes-rurais-concluidos",image:ruralPavilions,imageUrl:"/images/hmatias/pavilhoes-rurais-concluidos.webp",alt:"Rural pavilions with metal roofing and ventilated sides"},{id:"projeto-03",image:pavilionProgress,imageUrl:"/images/hmatias/projeto-03.jpg",alt:"Industrial pavilion with metal roofing and construction blocks in the exterior area"}],detailHref:"/en/blog/documented-metal-roof-pavilions/"},
+  {category:"Infrastructure · Earthworks",title:"Site preparation and earthmoving",description:"Earthmoving equipment on natural ground, with visible soil movement and machinery tracks.",images:[{id:"terraplanagem-preparacao-terreno",image:sitePreparation,imageUrl:"/images/hmatias/terraplanagem-preparacao-terreno.webp",alt:"Earthmoving equipment on natural ground"}],detailHref:"/en/blog/documented-site-preparation-earthworks/"},
+  {category:"Technical installations",title:"Embedded technical installations",description:"Building interior under construction with pipework and service boxes integrated into the walls.",images:[{id:"instalacoes-embutidas-construcao",image:embeddedInstallations,imageUrl:"/images/hmatias/instalacoes-embutidas-construcao.webp",alt:"Building interior with embedded pipework and technical service boxes"}]},
+  {category:"Masonry · Structures",title:"Masonry and structural elements",description:"Photographic record of concrete-block walls, openings and visible structural elements during construction.",images:[{id:"alvenaria-elementos-estruturais",image:masonryElements,imageUrl:"/images/hmatias/alvenaria-elementos-estruturais.webp",alt:"Concrete-block masonry and structural elements during construction"},{id:"projeto-01",image:masonryOverview,imageUrl:"/images/hmatias/projeto-01.jpg",alt:"Concrete-block façade with an access opening during construction"}]},
+  {category:"Concrete structures",title:"Compartmented concrete reservoir",description:"Concrete structure with internal divisions visible during construction.",images:[{id:"reservatorio-compartimentado-betao",image:concreteReservoir,imageUrl:"/images/hmatias/reservatorio-compartimentado-betao.webp",alt:"Concrete reservoir with internal compartments"}]},
+  {category:"Aluminium · Glazing",title:"Aluminium frames and tinted glass",description:"Window openings with aluminium profiles, tinted glass panels and a sliding door.",images:[{id:"caixilharia-vidro-fumado",image:aluminiumGlazing,imageUrl:"/images/hmatias/caixilharia-vidro-fumado.webp",alt:"Aluminium framing with tinted glass panels"}]}
+];
+const portfolioStructuredData = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  "name": "HMATIAS Works Catalogue",
+  "description": "Selected HMATIAS photographic work records, with descriptions limited to published evidence.",
+  "itemListElement": works.map((work, index) => ({
+    "@type": "ListItem",
+    "position": index + 1,
+    "item": {
+      "@type": "CreativeWork",
+      "name": work.title,
+      "description": work.description,
+      "image": work.images.map((photo) => new URL(photo.imageUrl, Astro.site ?? Astro.url).toString()),
+      "url": new URL(work.detailHref ?? "#works", Astro.url).toString()
+    }
+  }))
+}).replace(/</g, "\\u003c");
+
+---
+<BaseLayout title="Works and Projects Catalogue | HMATIAS" description="Curated photographic portfolio of selected construction work and interventions in Angola." lang="en">
+  <div class="preview-bar"><span><i aria-hidden="true"></i> WORKS CATALOGUE</span><span>CONSTRUCTION · STRUCTURES · INTERVENTIONS</span></div>
+  <SiteHeader />
+  <script type="application/ld+json" set:html={portfolioStructuredData}></script>
+  <main class="works-catalogue">
+    <section class="works-catalogue-hero" aria-labelledby="pages-en-works-catalogue-index-section-1-heading">
+      <div class="works-catalogue-hero-inner">
+        <p class="eyebrow"><span class="eyebrow-line"></span> HMATIAS TECHNICAL PORTFOLIO</p>
+        <h1 id="pages-en-works-catalogue-index-section-1-heading">Works catalogue<br /><em>selected project records.</em></h1>
+        <p>Original HMATIAS project photographs, organised by construction specialism. Selection favours the highest-resolution source files available; images without sufficient definition are not enlarged for publication.</p>
+        <div class="hero-actions"><a class="button button-light" href="/en/#contact">Request an assessment <span aria-hidden="true">↗</span></a><a class="text-link text-link-light" href="/en/construction/">Construction and Infrastructure <span aria-hidden="true">↗</span></a></div>
+      </div>
+    </section>
+    <section class="works-catalogue-body section-pad" id="works" aria-labelledby="pages-en-works-catalogue-index-section-2-heading">
+      <div class="section-heading">
+        <div><div class="section-kicker">01 / SELECTED WORK</div><h2 id="pages-en-works-catalogue-index-section-2-heading">Selected execution<br /><em>and construction records.</em></h2></div>
+        <p>A curated selection of photographic records, organised by construction specialism. Captions describe only what is visible in each original photograph.</p>
+      </div>
+      <div class="works-catalogue-grid">
+        {works.map((work,index) => (
+          <article class="works-catalogue-card">
+            <div class:list={["works-catalogue-gallery", { "is-multiple": work.images.length > 1 }]}>
+              {work.images.map((photo) => (
+                <a class="works-photo-link" href={photo.image.src} target="_blank" rel="noopener noreferrer" data-catalogue-photo={photo.id} data-source={photo.imageUrl} aria-label={`Open full-size photograph: ${photo.alt}`}>
+                  <Picture src={photo.image} alt={photo.alt} widths={[360,540,720,960,1120]} sizes={work.images.length > 1 ? "(max-width:650px) 46vw, (max-width:950px) 21vw, 21vw" : "(max-width:650px) 92vw, 42vw"} formats={["avif","webp"]} fallbackFormat="jpg" quality={92} decoding="async" loading="lazy" />
+                </a>
+              ))}
+            </div>
+            <div class="works-catalogue-copy"><span>{String(index+1).padStart(2,"0")} · {work.category}</span><h3>{work.title}</h3><p>{work.description}</p>{work.detailHref && <a class="works-detail-link" href={work.detailHref}>Read documented work record ↗</a>}</div>
+          </article>
+        ))}
+      </div>
+      <p class="works-catalogue-note">Photographs show only the visible elements and execution stages. An image is linked to a specific project, client or location only when that association has been confirmed and authorised. Photographs do not replace measurement records, drawings, tests or technical certificates.</p>
+    </section>
+    
+    
+    <section class="works-catalogue-cta" aria-labelledby="pages-en-works-catalogue-index-section-3-heading">
+      <div><p class="section-kicker">PLANNING A PROJECT OR INTERVENTION?</p><h2 id="pages-en-works-catalogue-index-section-3-heading">Present your project<br /><em>to HMATIAS.</em></h2><p>Send the location, photographs, approximate measurements and a brief description so we can assess the next step.</p></div>
+      <a class="button button-light" href="/en/#contact">Request an assessment <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+  <SiteFooter />
+</BaseLayout>
+<style>
+.works-catalogue-index { display:flex; flex-wrap:wrap; gap:10px 24px; padding:16px var(--hm-gutter); border-bottom:1px solid var(--hm-line); background:var(--hm-paper); }
+.works-catalogue-index a { display:inline-flex; align-items:center; min-height:38px; color:var(--hm-blue); border-bottom:1px solid var(--hm-line); font-size:10px; font-weight:700; letter-spacing:.035em; }
+.works-catalogue-index a:hover { border-color:var(--hm-blue); color:var(--hm-navy); }
+.works-catalogue-hero { padding:clamp(70px,9vw,115px) var(--hm-gutter); color:#fff; background:var(--hm-navy); }
+.works-catalogue-hero-inner { max-width:900px; }
+.works-catalogue-hero h1 { margin:0; font-size:clamp(44px,6vw,82px); font-weight:520; line-height:1.02; letter-spacing:-.065em; }
+.works-catalogue-hero h1 em { color:#b9d8ed; font-family:var(--hm-serif); font-weight:400; }
+.works-catalogue-hero > div > p:not(.eyebrow) { max-width:680px; margin:26px 0 0; color:#dceafa; font-size:13px; line-height:1.85; }
+.works-catalogue-hero .hero-actions { margin-top:32px; }
+.works-catalogue-body,.works-catalogue-supply { background:var(--hm-paper); }
+.works-catalogue-featured { background:#f2f6f9; }
+.works-catalogue-featured-heading { display:grid; grid-template-columns:minmax(0,1.4fr) minmax(220px,.8fr); gap:36px; align-items:end; }
+.works-catalogue-featured-heading h2 { margin:0; color:var(--hm-ink); font-size:clamp(30px,4vw,48px); font-weight:550; line-height:1.08; letter-spacing:-.055em; }
+.works-catalogue-featured-heading h2 em { color:var(--hm-blue); font-family:var(--hm-serif); font-weight:400; }
+.works-catalogue-project-meta { margin:0; display:grid; gap:12px; }
+.works-catalogue-project-meta div { padding:0 0 10px; border-bottom:1px solid var(--hm-line); }
+.works-catalogue-project-meta dt { color:var(--hm-muted); font-size:9px; font-weight:750; letter-spacing:.1em; text-transform:uppercase; }
+.works-catalogue-project-meta dd { margin:5px 0 0; color:var(--hm-ink); font-size:12px; line-height:1.5; font-weight:600; }
+.works-catalogue-featured-description { max-width:920px; margin:24px 0 0; color:var(--hm-muted); font-size:13px; line-height:1.85; }
+.works-catalogue-featured-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-top:32px; }
+.works-catalogue-featured-grid figure { display:flex; flex-direction:column; min-width:0; margin:0; background:#fff; border:1px solid var(--hm-line); }
+.works-catalogue-featured-grid figure picture { display:block; width:100%; }
+.works-photo-link { display:block; width:100%; height:100%; cursor:zoom-in; }
+.works-photo-link:focus-visible { outline:3px solid var(--hm-blue); outline-offset:3px; }
+.works-image-open,.works-detail-link { display:inline-flex; margin-top:12px; color:var(--hm-blue); font-size:11px; font-weight:700; text-decoration:underline; text-underline-offset:3px; }
+.works-detail-link { margin-left:16px; }
+.works-catalogue-featured-grid img { display:block; width:100%; height:auto; aspect-ratio:4/3; object-fit:contain; background:#edf1f4; }
+.works-catalogue-featured-grid figcaption { display:grid; gap:5px; padding:13px 14px 16px; }
+.works-catalogue-featured-grid figcaption strong { color:var(--hm-ink); font-size:12px; line-height:1.4; }
+.works-catalogue-featured-grid figcaption span { color:var(--hm-muted); font-size:10px; line-height:1.5; }
+.works-catalogue-case-note { margin:24px 0 0; color:var(--hm-muted); font-size:10px; line-height:1.75; }
+.works-catalogue-supply { border-top:1px solid var(--hm-line); }
+.works-catalogue-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-items:stretch; gap:30px 24px; margin-top:38px; }
+.works-catalogue-card { min-width:0; overflow:hidden; border:1px solid var(--hm-line); border-radius:18px; background:#fff; box-shadow:0 10px 28px rgb(4 13 33 / 6%); transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease; }
+.works-catalogue-card:hover { transform:translateY(-3px); border-color:#c8d5e2; box-shadow:0 16px 34px rgb(4 13 33 / 10%); }
+.works-catalogue-gallery { display:grid; grid-template-columns:1fr; gap:0; overflow:hidden; background:#e9eef2; }
+.works-catalogue-gallery.is-multiple { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.works-photo-link { display:block; width:100%; height:auto; aspect-ratio:4/3; overflow:hidden; cursor:zoom-in; background:#e9eef2; }
+.works-photo-link picture { display:block; width:100%; height:100%; }
+.works-photo-link img { display:block; width:100%; height:100%; object-fit:contain; object-position:center; transition:transform .45s ease; }
+.works-photo-link:hover img { transform:scale(1.025); }
+.works-catalogue-copy { padding:18px 20px 21px; }
+.works-catalogue-copy > span { color:var(--hm-blue); font-size:10px; font-weight:750; letter-spacing:.08em; text-transform:uppercase; }
+.works-catalogue-copy h3 { margin:9px 0 8px; color:var(--hm-ink); font-size:18px; line-height:1.3; font-weight:650; letter-spacing:-.025em; }
+.works-catalogue-copy p { margin:0; color:var(--hm-muted); font-size:13px; line-height:1.7; }
+.works-catalogue-note { max-width:900px; margin:38px auto 0; padding:20px 22px; color:var(--hm-muted); background:var(--hm-light); border-left:3px solid var(--hm-blue); font-size:12px; line-height:1.75; }
+@media(max-width:950px) { .works-catalogue-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 18px; } }
+@media(max-width:650px) { .works-catalogue-index { gap:8px 16px; } .works-catalogue-index a { font-size:11px; } .works-catalogue-grid { grid-template-columns:1fr; gap:22px; margin-top:28px; } .works-catalogue-copy { padding:16px 17px 19px; } .works-catalogue-copy h3 { font-size:17px; } .works-catalogue-copy p { font-size:13px; } .works-catalogue-featured-heading { grid-template-columns:1fr; gap:22px; } .works-catalogue-featured-grid { grid-template-columns:1fr; } }
+</style>

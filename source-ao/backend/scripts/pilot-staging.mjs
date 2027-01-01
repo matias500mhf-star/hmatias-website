@@ -6,7 +6,13 @@ if(!base||!token||!supplierId){
   process.exit(2);
 }
 
-const headers={accept:'application/json','content-type':'application/json'};
+const stagingOrigin=(process.env.SOURCE_AO_STAGING_WEB_ORIGIN||'').trim();
+let parsedStagingOrigin;
+try{parsedStagingOrigin=new URL(stagingOrigin);}catch{throw new Error('SOURCE_AO_STAGING_WEB_ORIGIN must be set to the approved Staging web Worker origin');}
+if(parsedStagingOrigin.protocol!=='https:'||parsedStagingOrigin.origin!==stagingOrigin||parsedStagingOrigin.pathname!=='/'||parsedStagingOrigin.search||parsedStagingOrigin.hash){
+  throw new Error('SOURCE_AO_STAGING_WEB_ORIGIN is not a canonical HTTPS origin');
+}
+const headers={accept:'application/json','content-type':'application/json',origin:stagingOrigin};
 const adminHeaders={...headers,authorization:`Bearer ${token}`};
 const request=async(path,{method='GET',body,admin=false}={})=>{
   const res=await fetch(base+path,{method,headers:admin?adminHeaders:headers,body:body?JSON.stringify(body):undefined});
@@ -22,16 +28,17 @@ if(ready?.environment!=='staging'||ready?.ready!==true){
 
 const stamp=new Date().toISOString().replace(/[-:.TZ]/g,'').slice(0,14);
 const itemId=`item_test_staging_${stamp}`;
-const itemName=`TEST STAGING PVC Pipe 110 mm ${stamp}`;
+const itemName=`TEST STAGING Reference Sample 110 mm ${stamp}`;
 
 console.log('1/15 create TEST item');
 await request('/api/admin/items',{method:'POST',admin:true,body:{
   id:itemId,
   name:itemName,
   category:'construction',
-  specification:'PVC 110 mm — staging test only',
+  specification:'Synthetic staging reference sample only — 110 mm',
   unit:'unit',
-  aliases:['TEST PVC 110 mm','staging pipe']
+  aliases:['TEST STAGING SAMPLE','staging pilot sample'],
+  public_visible:true
 }});
 
 console.log('2/15 create verification request');
@@ -67,14 +74,15 @@ const approved=await request(`/api/admin/verification/${encodeURIComponent(vr.id
   item_id:itemId,
   reviewer:'SOURCE AO STAGING TEST'
 }});
-if(approved?.observation?.verification_status!=='in_stock_confirmed') throw new Error('pilot did not create in_stock_confirmed observation');
+if(approved?.observation?.verification_status!=='supplier_confirmed') throw new Error('pilot expected supplier_confirmed without reviewed physical stock evidence');
+if(approved?.observation?.evidence_verified!==false) throw new Error('pilot unexpectedly treated the supplier statement as physical stock evidence');
 
 console.log('6/15 verify public search result');
 const found=await request('/api/search?q='+encodeURIComponent(itemName)+'&location=Luanda');
 const results=found.results||[];
 const row=results.find(x=>x.id===itemId||x.name===itemName);
 if(!row) throw new Error('approved TEST item not returned by public search');
-if(row.status!=='in_stock_confirmed') throw new Error(`unexpected public status: ${row.status}`);
+if(row.status!=='supplier_confirmed') throw new Error(`unexpected public status: ${row.status}`);
 if(!row.verified_at||!row.expires_at) throw new Error('confirmed TEST result missing freshness timestamps');
 
 console.log('7/15 create synthetic customer sourcing request');
@@ -86,7 +94,8 @@ const sourcing=await request('/api/sourcing-requests',{method:'POST',body:{
   unit:'unit',
   location:'Luanda',
   requester_contact:syntheticContact,
-  contact_channel:'email'
+  contact_channel:'email',
+  turnstileToken:'XXXX.DUMMY.TOKEN.XXXX'
 }});
 if(!sourcing?.request?.id||!sourcing?.request?.reference||!sourcing?.request?.status_path) throw new Error('sourcing request missing private tracking fields');
 

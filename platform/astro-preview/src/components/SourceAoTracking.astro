@@ -1,0 +1,185 @@
+---
+import sourceLogo from "../../../../images/source-ao-logo.svg";
+
+interface Props {
+  apiBase?: string;
+  lang?: "pt-AO" | "en";
+  environment?: "preview" | "staging" | "production";
+}
+
+const { apiBase = "", lang = "pt-AO", environment = "preview" } = Astro.props;
+const english = lang === "en";
+const homeHref = english ? "/en/source-ao/" : "/source-ao/";
+const languageHref = english ? "/source-ao/track/" : "/en/source-ao/track/";
+const privacyHref = english ? "/en/source-ao/privacy.html" : "/source-ao/privacy.html";
+const termsHref = english ? "/en/source-ao/terms.html" : "/source-ao/terms.html";
+---
+
+<main class="track-shell" aria-label={english ? "SOURCE AO private request tracking" : "Acompanhamento privado de pedidos SOURCE AO"}>
+  <header class="track-header">
+    <a class="brand" href={homeHref} aria-label="SOURCE AO by HMATIAS">
+      <img class="brand-logo" src={sourceLogo.src} width="190" height="90" alt="SOURCE AO by HMATIAS" />
+    </a>
+    <div class="track-header-actions">
+      <span class="private-label">{english ? "Private tracking" : "Acompanhamento privado"}</span>
+      <a class="language-switch" href={languageHref} aria-label={english ? "Switch to Portuguese" : "Mudar para inglês"}>{english ? "PT" : "EN"}</a>
+    </div>
+  </header>
+
+  <section class="track-intro" aria-label={english ? "Private request information" : "Informação do pedido privado"}>
+    <span class="eyebrow">{english ? "SOURCING REQUEST" : "PEDIDO DE APROVISIONAMENTO"}</span>
+    <h1>{english ? "Track your request without exposing your details." : "Acompanhe o pedido sem expor os seus dados."}</h1>
+    <p>{english
+      ? "This private link shows the status and essential commercial details of your request. Your submitted contact information is not displayed here."
+      : "Este link privado apresenta o estado e os dados comerciais essenciais do pedido. Os contactos enviados não são apresentados nesta página."}</p>
+  </section>
+
+  <section id="loadingState" class="state-card" aria-live="polite" aria-label={english ? "Loading request" : "A carregar pedido"}>
+    <span class="spinner" aria-hidden="true"></span>
+    <div>
+      <strong>{english ? "Loading request…" : "A carregar pedido…"}</strong>
+      <p>{english ? "Validating the private reference." : "A validar a referência privada."}</p>
+    </div>
+  </section>
+
+  <section id="errorState" class="state-card error" hidden aria-live="assertive" aria-label={english ? "Unable to open request" : "Não foi possível abrir o pedido"}>
+    <span aria-hidden="true">!</span>
+    <div>
+      <strong id="errorTitle">{english ? "Unable to open the request." : "Não foi possível abrir o pedido."}</strong>
+      <p id="errorMessage">{english ? "The link may be invalid or expired." : "O link pode ser inválido ou ter expirado."}</p>
+    </div>
+  </section>
+
+  <section id="poPanel" hidden aria-label={english ? "Purchase order tracking" : "Acompanhamento da Ordem de Compra"}>
+    <article class="request-card" aria-label={english ? "Purchase order summary" : "Resumo da Ordem de Compra"}>
+      <div class="request-top"><span>{english ? "Purchase Order" : "Ordem de Compra"}</span><strong id="poPublicCode">—</strong></div>
+      <h2 id="poStatusTitle">—</h2>
+      <div class="status-row"><span id="poStatusBadge">—</span><small id="poUpdatedAt">—</small></div>
+      <dl>
+        <div><dt>{english ? "Estimated delivery" : "Entrega estimada"}</dt><dd id="poEstimatedDelivery">—</dd></div>
+        <div><dt>{english ? "Document compliance" : "Conformidade documental"}</dt><dd id="poCompliance">—</dd></div>
+        <div><dt>{english ? "Last updated" : "Última atualização"}</dt><dd id="poLastUpdate">—</dd></div>
+      </dl>
+    </article>
+    <article class="timeline-card" aria-label={english ? "Purchase order logistics status" : "Estado logístico da Ordem de Compra"}>
+      <h3>{english ? "Purchase order journey" : "Percurso da Ordem de Compra"}</h3>
+      <ol id="poTimeline">
+        <li data-po-stage="PO_EMITIDA"><span></span><div><strong>{english ? "PO issued" : "PO emitida"}</strong><small>{english ? "Purchase order recorded." : "Ordem de Compra registada."}</small></div></li>
+        <li data-po-stage="CONFIRMADA"><span></span><div><strong>{english ? "Confirmed" : "Confirmada"}</strong><small>{english ? "Order confirmed for processing." : "Ordem confirmada para execução."}</small></div></li>
+        <li data-po-stage="EM_PREPARACAO"><span></span><div><strong>{english ? "In preparation" : "Em preparação"}</strong><small>{english ? "Preparation and dispatch underway." : "Preparação e expedição em curso."}</small></div></li>
+        <li data-po-stage="EM_TRANSITO"><span></span><div><strong>{english ? "In transit" : "Em trânsito"}</strong><small>{english ? "Transport to the delivery location." : "Transporte para o local de entrega."}</small></div></li>
+        <li data-po-stage="DESEMBARACO"><span></span><div><strong>{english ? "Customs clearance" : "Desembaraço"}</strong><small>{english ? "Import formalities underway." : "Formalidades de entrada em curso."}</small></div></li>
+        <li data-po-stage="ENTREGUE"><span></span><div><strong>{english ? "Delivered" : "Entregue"}</strong><small>{english ? "Delivery recorded." : "Entrega registada."}</small></div></li>
+      </ol>
+      <p id="poCancelledNote" hidden>{english ? "This purchase order has been cancelled." : "Esta Ordem de Compra foi cancelada."}</p>
+    </article>
+  </section>
+
+  <section id="requestPanel" hidden aria-label={english ? "Registered request details" : "Detalhes do pedido registado"}>
+    <article class="request-card" aria-label={english ? "Request summary" : "Resumo do pedido"}>
+      <div class="request-top"><span>{english ? "Reference" : "Referência"}</span><strong id="publicRef">—</strong></div>
+      <h2 id="requirement">—</h2>
+      <div class="status-row"><span id="statusBadge">—</span><small id="updatedAt">—</small></div>
+      <dl>
+        <div><dt>{english ? "Category" : "Categoria"}</dt><dd id="category">—</dd></div>
+        <div><dt>{english ? "Specification" : "Especificação"}</dt><dd id="specification">—</dd></div>
+        <div><dt>{english ? "Quantity" : "Quantidade"}</dt><dd id="quantity">—</dd></div>
+        <div><dt>{english ? "Location" : "Local"}</dt><dd id="location">—</dd></div>
+        <div><dt>{english ? "Required by" : "Necessário até"}</dt><dd id="neededBy">—</dd></div>
+        <div><dt>{english ? "Created" : "Criado"}</dt><dd id="createdAt">—</dd></div>
+      </dl>
+      <div id="trackedItems" hidden>
+        <h3>{english ? "Requested items" : "Artigos do pedido"}</h3>
+        <ul id="trackedItemList"></ul>
+      </div>
+    </article>
+
+    <article class="timeline-card" aria-label={english ? "Request process status" : "Estado do processo do pedido"}>
+      <h3>{english ? "Request progress" : "Estado do processo"}</h3>
+      <ol id="timeline">
+        <li data-stage="received"><span></span><div><strong>{english ? "Received" : "Recebido"}</strong><small>{english ? "Request registered in SOURCE AO." : "Pedido registado no SOURCE AO."}</small></div></li>
+        <li data-stage="triage"><span></span><div><strong>{english ? "Triage" : "Triagem"}</strong><small>{english ? "Requirement organised for review." : "Necessidade organizada e preparada."}</small></div></li>
+        <li data-stage="sourcing"><span></span><div><strong>{english ? "Sourcing" : "Aprovisionamento"}</strong><small>{english ? "Supply options and suppliers being researched." : "Pesquisa de opções de fornecimento e fornecedores."}</small></div></li>
+        <li data-stage="verifying"><span></span><div><strong>{english ? "Verification" : "Verificação"}</strong><small>{english ? "Commercial information being confirmed." : "Informação comercial em confirmação."}</small></div></li>
+        <li data-stage="verified"><span></span><div><strong>{english ? "Verified" : "Verificado"}</strong><small>{english ? "Relevant details confirmed." : "Dados relevantes confirmados."}</small></div></li>
+        <li data-stage="quoted"><span></span><div><strong>{english ? "Quotation" : "Cotação"}</strong><small>{english ? "Commercial terms prepared." : "Condições comerciais preparadas."}</small></div></li>
+        <li data-stage="awarded"><span></span><div><strong>{english ? "Awarded" : "Adjudicado"}</strong><small>{english ? "Proposal accepted by the client." : "Proposta aceite pelo cliente."}</small></div></li>
+        <li data-stage="purchased"><span></span><div><strong>{english ? "Being purchased" : "Em aquisição"}</strong><small>{english ? "Purchase proceeding after award." : "Compra em curso após adjudicação."}</small></div></li>
+        <li data-stage="delivered"><span></span><div><strong>{english ? "Delivered" : "Entregue"}</strong><small>{english ? "Delivery recorded by HMATIAS." : "Entrega registada pela HMATIAS."}</small></div></li>
+        <li data-stage="completed"><span></span><div><strong>{english ? "Completed" : "Concluído"}</strong><small>{english ? "Process completed." : "Processo finalizado."}</small></div></li>
+      </ol>
+    </article>
+    <p class="privacy-note"><strong>{english ? "Privacy:" : "Privacidade:"}</strong> {english ? "This address contains a private access key. Do not publish or share it in public groups." : "Este endereço contém uma chave privada. Não o publique nem o partilhe em grupos públicos."}</p>
+  </section>
+
+  <section id="proposalPanel" class="proposal-card" hidden aria-labelledby="proposalHeading">
+    <div class="proposal-card-head"><div><span class="eyebrow">{english ? "COMMERCIAL PROPOSAL" : "PROPOSTA COMERCIAL"}</span><h2 id="proposalHeading">{english ? "Review the proposal" : "Consulte a proposta"}</h2></div><span id="proposalStatus" class="proposal-status">—</span></div>
+    <p class="proposal-reference"><span>{english ? "Proposal reference" : "Referência da proposta"}</span><strong id="proposalReference">—</strong></p>
+    <dl class="proposal-terms">
+      <div><dt>{english ? "Total price" : "Valor total"}</dt><dd id="proposalTotal">—</dd></div>
+      <div><dt>{english ? "Valid until" : "Válida até"}</dt><dd id="proposalValidity">—</dd></div>
+      <div><dt>{english ? "Delivery location" : "Local de entrega"}</dt><dd id="proposalDelivery">—</dd></div>
+      <div><dt>{english ? "Required by" : "Prazo pretendido"}</dt><dd id="proposalRequiredBy">—</dd></div>
+      <div><dt>{english ? "Payment terms" : "Condições de pagamento"}</dt><dd id="proposalPayment">—</dd></div>
+      <div><dt>{english ? "Delivery terms" : "Condições de entrega"}</dt><dd id="proposalDeliveryTerms">—</dd></div>
+      <div><dt>{english ? "Tax treatment" : "Tratamento fiscal"}</dt><dd id="proposalTax">—</dd></div>
+    </dl>
+    <div class="proposal-items-wrap"><h3>{english ? "Items included" : "Artigos incluídos"}</h3><ol id="proposalItems"></ol></div>
+    <p id="proposalCustomerNotes" class="proposal-notes" hidden></p>
+    <p id="proposalFeedback" class="proposal-feedback" role="status" aria-live="polite"></p>
+    <div id="proposalDecisionActions" class="proposal-actions" hidden>
+      <button id="proposalAccept" type="button" class="proposal-accept" disabled>{english ? "Accept proposal" : "Aceitar proposta"}</button>
+      <button id="proposalReject" type="button" class="proposal-reject" disabled>{english ? "Decline proposal" : "Recusar proposta"}</button>
+    </div>
+    <p class="proposal-disclaimer">{english ? "Accepting records your award decision. HMATIAS will then complete its internal checks before issuing a purchase order." : "A aceitação regista a sua decisão de adjudicação. A HMATIAS concluirá as verificações internas antes de emitir uma Ordem de Compra."}</p>
+  </section>
+  <footer class="track-footer">
+    <span>SOURCE AO · {english ? "Search. Verify. Source." : "Pesquisar. Verificar. Fornecer."}</span>
+    <div>
+      <a href={privacyHref}>{english ? "Privacy" : "Privacidade"}</a>
+      <a href={termsHref}>{english ? "Terms" : "Termos"}</a>
+      <a href="mailto:geral@comercialhmatiasps.com">{english ? "Commercial contact" : "Contacto comercial"}</a>
+    </div>
+    <span>HMATIAS</span>
+  </footer>
+</main>
+
+<script is:inline define:vars={{ apiBase, environment }}>
+  window.SOURCE_AO_RUNTIME = Object.freeze({
+    apiBase: typeof apiBase === "string" ? apiBase : "",
+    environment: typeof environment === "string" ? environment : "preview"
+  });
+</script>
+<script>
+  import "../../../../source-ao/track.js";
+</script>
+<style>
+  @import "../../../../source-ao/track.css";
+  .proposal-card{margin-top:16px;padding:24px;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 18px 50px rgba(6,45,86,.06)}
+  .proposal-card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:18px}
+  .proposal-card-head h2{font-size:23px;letter-spacing:-.03em;margin:5px 0 0}
+  .proposal-status{display:inline-flex;padding:7px 10px;border-radius:999px;background:#eaf3f9;color:var(--blue);font-size:10px;font-weight:850;text-transform:uppercase;letter-spacing:.05em}
+  .proposal-reference{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:12px;color:var(--muted)}
+  .proposal-reference strong{color:var(--navy);text-align:right}
+  .proposal-terms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 18px;margin:18px 0}
+  .proposal-terms div{padding-top:10px;border-top:1px solid var(--line)}
+  .proposal-terms dt{font-size:9px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
+  .proposal-terms dd{margin:5px 0 0;font-size:13px;font-weight:650;line-height:1.5;overflow-wrap:anywhere}
+  .proposal-items-wrap{border-top:1px solid var(--line);padding-top:15px}.proposal-items-wrap h3{margin:0 0 10px;font-size:14px}
+  .proposal-items-wrap ol{padding-left:20px;margin:0}.proposal-items-wrap li{padding:5px 0;font-size:12px;line-height:1.6}
+  .proposal-notes{margin:16px 0 0;padding:12px;background:var(--soft);font-size:12px;line-height:1.6}
+  .proposal-feedback{min-height:20px;margin:14px 0 0;font-size:12px;line-height:1.5;color:var(--ok)}
+  .proposal-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+  .proposal-actions button{min-height:46px;padding:11px 16px;border-radius:9px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+  .proposal-actions button:disabled{opacity:.6;cursor:wait}
+  .proposal-accept{border:1px solid var(--navy);background:var(--navy);color:white}.proposal-reject{border:1px solid #bdcbd7;background:white;color:var(--ink)}
+  .proposal-disclaimer{margin:16px 0 0;color:var(--muted);font-size:10px;line-height:1.6}
+  .brand-logo{display:block;width:142px;height:auto;object-fit:contain}
+  .track-header-actions{display:flex;align-items:center;gap:14px}
+  .track-header-actions .language-switch{display:inline-flex;align-items:center;justify-content:center;min-width:42px;min-height:40px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;color:var(--navy);font-size:11px;font-weight:750;text-decoration:none}
+  .track-footer{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-top:26px;color:var(--muted);font-size:11px;flex-wrap:wrap}
+  .track-footer div{display:flex;gap:18px;flex-wrap:wrap}
+  .track-footer a{color:var(--blue);text-decoration:none}
+  .track-footer a:hover{text-decoration:underline}
+  @media(max-width:620px){.proposal-card{padding:18px}.proposal-terms{grid-template-columns:1fr}.proposal-card-head{align-items:flex-start;flex-direction:column}.proposal-actions{display:grid;grid-template-columns:1fr}.proposal-actions button{width:100%}.track-shell{padding-top:18px}.brand-logo{width:116px}.track-header-actions{gap:8px}.private-label{display:none}.track-footer{align-items:flex-start;flex-direction:column;gap:10px}}
+</style>

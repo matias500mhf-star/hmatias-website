@@ -127,6 +127,32 @@
           <button class="btn btn-outline btn-small view-sourcing-workflow" type="button">Ver última pesquisa</button>
           <small>Privado HMATIAS · candidatos não significam stock confirmado. Verificar antes de cotar.</small>
         </div>
+        <section class="purchase-orders-block" aria-label="Gestão privada de Ordens de Compra">
+          <div class="purchase-orders-toolbar">
+            <div><small>SUPPLY CHAIN · PRIVATE</small><strong>Ordens de Compra</strong><span class="purchase-orders-count">Ainda não carregadas</span></div>
+            <button class="btn btn-outline btn-small open-purchase-orders" type="button">Gerir POs</button>
+          </div>
+          <div class="purchase-orders-panel" hidden>
+            <div class="purchase-orders-list"><div class="empty-state compact"><strong>A aguardar consulta.</strong><p>Carregue as Ordens de Compra deste pedido.</p></div></div>
+            <p class="po-eligibility-note" hidden></p>
+            <form class="purchase-order-create-form">
+              <div class="po-form-heading"><small>CRIAR ORDEM DE COMPRA</small><strong>Registar uma PO adjudicada</strong></div>
+              <label>Moeda<select class="po-currency"><option value="AOA">AOA · Kwanza</option><option value="USD">USD · Dólar</option><option value="EUR">EUR · Euro</option><option value="ZAR">ZAR · Rand</option></select></label>
+              <label>Valor total<input class="po-total-amount" type="number" min="0.01" step="0.01" inputmode="decimal" required placeholder="Valor confirmado na PO"></label>
+              <label>Referência interna do fornecedor<input class="po-supplier-ref" type="text" maxlength="160" placeholder="Identificação interna · não pública"></label>
+              <label>Entrega estimada<input class="po-estimated-delivery" type="date"></label>
+              <label class="po-notes-field">Notas logísticas internas<textarea class="po-logistics-notes" rows="2" maxlength="1200" placeholder="Condições de expedição, transporte e entrega"></textarea></label>
+              <div class="po-create-actions"><button class="btn btn-primary btn-small create-purchase-order" type="submit">Criar PO</button><span class="purchase-order-message" role="status" aria-live="polite"></span></div>
+            </form>
+            <div class="po-tracking-link" hidden>
+              <div><small>LINK PRIVADO DE ACOMPANHAMENTO</small><strong>Entregue ao cliente apenas através de um canal privado.</strong></div>
+              <input class="po-tracking-url" type="text" readonly aria-label="Link privado de acompanhamento da PO">
+              <div class="po-tracking-actions"><button class="btn btn-outline btn-small copy-po-tracking" type="button">Copiar link</button><a class="btn btn-primary btn-small open-po-tracking" href="#" target="_blank" rel="noopener noreferrer">Abrir acompanhamento</a></div>
+              <p>A chave só é apresentada na criação da PO. Copie o link agora; por segurança, a API não devolve novamente o token.</p>
+            </div>
+            <p class="po-truth-note">Os registos documentais são referências internas. Esta versão não carrega ficheiros para R2 nem verifica automaticamente o conteúdo dos documentos; a aprovação 3-Way Matching é uma conferência administrativa identificada.</p>
+          </div>
+        </section>
         <section class="workflow-result" hidden aria-live="polite"></section>
         <section class="commercial-case-panel" hidden aria-live="polite"></section>
         <div class="private-contact"><div><small>PRIVATE REQUESTER CONTACT</small><strong class="contact">—</strong><span class="contact-channel">—</span></div><button class="btn btn-outline btn-small copy-contact" type="button">Copy</button></div>

@@ -1,0 +1,17 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import SourceAoPartnerApplication from "../../../../components/SourceAoPartnerApplication.astro";
+import { resolveSourceAoRuntime } from "../../../../data/site";
+
+const sourceAoRuntime = resolveSourceAoRuntime(
+  String(import.meta.env.PUBLIC_SOURCE_AO_API_BASE ?? ""),
+  Astro.site?.hostname,
+);
+---
+<BaseLayout
+  title="Partner Application · SOURCE AO"
+  description="Submit your company's capabilities for HMATIAS assessment as a supplier, subcontractor or service provider. Every application is reviewed."
+  lang="en"
+>
+  <SourceAoPartnerApplication apiBase={sourceAoRuntime.apiBase} environment={sourceAoRuntime.environment} lang="en" />
+</BaseLayout>

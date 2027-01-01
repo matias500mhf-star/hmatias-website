@@ -1,26 +1,46 @@
 import {encryptPrivateText,decryptPrivateText,sha256Hex,isAdmin} from './sourcing.js';
+import {allowedConfiguredPublicOrigin} from './public-cors.js';
+import {verifyPublicTurnstile} from './public-intake-security.js';
 
 const ALLOWED_ORIGINS=new Set(['https://comercialhmatiasps.com','https://www.comercialhmatiasps.com']);
-const KINDS=new Set(['contact','business','appointment','clean','rfq']);
+const STAGING_API_HOST=/^source-ao-api-staging\.[a-z0-9-]+\.workers\.dev$/i;
+const KINDS=new Set(['contact','business','appointment','clean','supply','rfq']);
 const STATUSES=new Set(['received','triage','responded','closed']);
 const iso=()=>new Date().toISOString();
-function headers(request){
+
+// Staging origins are accepted only when explicitly configured through the
+// isolated Worker's PUBLIC_ORIGIN, SOURCE_AO_STAGING_WEB_ORIGIN or
+// SOURCE_AO_STAGING_ADDITIONAL_ORIGINS bindings. Production remains fixed.
+function isStagingWorker(request){
+  try{return STAGING_API_HOST.test(new URL(request.url).hostname.toLowerCase());}
+  catch{return false;}
+}
+function allowedPublicOrigin(request,env={}){
   const origin=request.headers.get('origin')||'';
+  if(isStagingWorker(request)) {
+    if(env.SOURCE_AO_ENV!=='staging')return false;
+    return Boolean(origin)&&allowedConfiguredPublicOrigin(request,env)===origin;
+  }
+  return ALLOWED_ORIGINS.has(origin);
+}
+function headers(request,env={}){
+  const origin=request.headers.get('origin')||'';
+  const allowed=allowedPublicOrigin(request,env);
   return {
     'content-type':'application/json; charset=utf-8','cache-control':'no-store',
     'vary':'Origin','x-content-type-options':'nosniff',
-    ...(ALLOWED_ORIGINS.has(origin)?{
+    ...(allowed?{
       'access-control-allow-origin':origin,
       'access-control-allow-methods':'GET,POST,OPTIONS',
       'access-control-allow-headers':'authorization,content-type'
     }:{})
   };
 }
-function result(request,body,status=200){
-  return new Response(JSON.stringify(body),{status,headers:headers(request)});
+function result(request,body,status=200,env={}){
+  return new Response(JSON.stringify(body),{status,headers:headers(request,env)});
 }
-function fail(request,status,code){
-  return result(request,{ok:false,error:{code}},status);
+function fail(request,status,code,env={}){
+  return result(request,{ok:false,error:{code}},status,env);
 }
 const clean=(value,max)=>typeof value==='string'?value.trim().replace(/[\u0000-\u0008\u000b\u000e-\u001f]/g,'').slice(0,max):'';
 
@@ -74,17 +94,14 @@ export function validateWebsiteLead(value){
 }
 
 export function websiteLeadConfig(request,env){
-  if(!allowedPublicOrigin(request))return fail(request,403,'origin_not_allowed');
+  if(!allowedPublicOrigin(request,env))return fail(request,403,'origin_not_allowed',env);
   const active=enabled(env);
   return result(request,{ok:true,enabled:active,
-    ...(active?{turnstileSiteKey:env.WEBSITE_LEADS_TURNSTILE_SITE_KEY}:{})});
+    ...(active?{turnstileSiteKey:env.WEBSITE_LEADS_TURNSTILE_SITE_KEY}:{})},200,env);
 }
-export function websiteLeadCors(request){
-  if(!ALLOWED_ORIGINS.has(request.headers.get('origin')||''))return fail(request,403,'origin_not_allowed');
-  return new Response(null,{status:204,headers:headers(request)});
-}
-function allowedPublicOrigin(request){
-  return ALLOWED_ORIGINS.has(request.headers.get('origin')||'');
+export function websiteLeadCors(request,env={}){
+  if(!allowedPublicOrigin(request,env))return fail(request,403,'origin_not_allowed',env);
+  return new Response(null,{status:204,headers:headers(request,env)});
 }
 function enabled(env){
   return env.WEBSITE_LEAD_INTAKE_ENABLED==='true'&&Boolean(
@@ -95,41 +112,26 @@ function enabled(env){
   );
 }
 
-export async function verifyWebsiteLeadChallenge(request,env,raw,{fetchFn=fetch}={}){
-  const token=typeof raw?.turnstileToken==='string'?raw.turnstileToken.trim():'';
-  if(!token||token.length>2048||!env.WEBSITE_LEADS_TURNSTILE_SECRET)return false;
-  const challenge=new URLSearchParams({secret:env.WEBSITE_LEADS_TURNSTILE_SECRET,response:token});
-  const ip=request.headers.get('CF-Connecting-IP')||'';
-  if(ip)challenge.set('remoteip',ip);
-  try{
-    const response=await fetchFn('https://challenges.cloudflare.com/turnstile/v0/siteverify',{
-      method:'POST',
-      headers:{'content-type':'application/x-www-form-urlencoded'},
-      body:challenge,
-      signal:AbortSignal.timeout(10000)
-    });
-    if(!response.ok)return false;
-    const confirmation=await response.json();
-    return confirmation?.success===true&&
-      ['comercialhmatiasps.com','www.comercialhmatiasps.com'].includes(confirmation.hostname);
-  }catch{return false;}
+export async function verifyWebsiteLeadChallenge(request,env,raw,{fetchFn=fetch}={}) {
+  if(!allowedPublicOrigin(request,env))return false;
+  return verifyPublicTurnstile(request,env,raw?.turnstileToken,{fetchFn});
 }
 
 const ref=()=> 'HM-'+new Date().toISOString().slice(0,10).replace(/-/g,'')+'-'+crypto.randomUUID().replace(/-/g,'').slice(0,8).toUpperCase();
 
 export async function createWebsiteLead(request,env,{fetchFn=fetch}={}){
-  if(!allowedPublicOrigin(request))return fail(request,403,'origin_not_allowed');
-  if(!enabled(env))return fail(request,503,'website_intake_disabled');
-  if(!(request.headers.get('content-type')||'').startsWith('application/json'))return fail(request,415,'json_required');
-  if(Number(request.headers.get('content-length')||0)>6500)return fail(request,413,'payload_too_large');
+  if(!allowedPublicOrigin(request,env))return fail(request,403,'origin_not_allowed',env);
+  if(!enabled(env))return fail(request,503,'website_intake_disabled',env);
+  if(!(request.headers.get('content-type')||'').startsWith('application/json'))return fail(request,415,'json_required',env);
+  if(Number(request.headers.get('content-length')||0)>6500)return fail(request,413,'payload_too_large',env);
   let payload,submissionInput;
   try{
     const raw=await request.text();
-    if(new TextEncoder().encode(raw).length>6500)return fail(request,413,'payload_too_large');
+    if(new TextEncoder().encode(raw).length>6500)return fail(request,413,'payload_too_large',env);
     submissionInput=JSON.parse(raw);
     payload=validateWebsiteLead(submissionInput);
-  }catch{return fail(request,400,'invalid_json');}
-  if(!payload)return fail(request,400,'invalid_fields_or_consent');
+  }catch{return fail(request,400,'invalid_json',env);}
+  if(!payload)return fail(request,400,'invalid_fields_or_consent',env);
   const {submission,...fields}=payload;
   const nonceHash=await sha256Hex('hm-website-lead|'+submission);
   const payloadHash=await sha256Hex(JSON.stringify(fields));
@@ -137,11 +139,11 @@ export async function createWebsiteLead(request,env,{fetchFn=fetch}={}){
     'SELECT reference,payload_hash FROM website_leads WHERE submission_hash=?'
   ).bind(nonceHash).first();
   if(existing){
-    if(existing.payload_hash!==payloadHash)return fail(request,409,'submission_changed');
-    return result(request,{ok:true,saved:true,reference:existing.reference,notification:'not_confirmed'},200);
+    if(existing.payload_hash!==payloadHash)return fail(request,409,'submission_changed',env);
+    return result(request,{ok:true,saved:true,reference:existing.reference,notification:'not_confirmed'},200,env);
   }
   if(!(await verifyWebsiteLeadChallenge(request,env,submissionInput,{fetchFn})))
-    return fail(request,403,'turnstile_verification_failed');
+    return fail(request,403,'turnstile_verification_failed',env);
   const reference=ref(),id='wl_'+crypto.randomUUID();
   const encrypted=await encryptPrivateText(JSON.stringify(fields),env.PII_ENCRYPTION_KEY);
   await env.SOURCE_AO_DB.prepare(`
@@ -152,9 +154,9 @@ export async function createWebsiteLead(request,env,{fetchFn=fetch}={}){
   const saved=await env.SOURCE_AO_DB.prepare(
     'SELECT reference,payload_hash FROM website_leads WHERE submission_hash=?'
   ).bind(nonceHash).first();
-  if(!saved)return fail(request,503,'storage_not_confirmed');
-  if(saved.payload_hash!==payloadHash)return fail(request,409,'submission_changed');
-  return result(request,{ok:true,saved:true,reference:saved.reference,notification:'not_confirmed'},saved.reference===reference?201:200);
+  if(!saved)return fail(request,503,'storage_not_confirmed',env);
+  if(saved.payload_hash!==payloadHash)return fail(request,409,'submission_changed',env);
+  return result(request,{ok:true,saved:true,reference:saved.reference,notification:'not_confirmed'},saved.reference===reference?201:200,env);
 }
 
 export async function listWebsiteLeads(request,env){
@@ -195,15 +197,87 @@ export async function updateWebsiteLeadStatus(request,env,id){
   return done?result(request,{ok:true,lead:done}):fail(request,404,'not_found');
 }
 
-export function websiteDeliveryReady(env){
-  return Boolean(env.SOURCE_AO_DB&&env.PII_ENCRYPTION_KEY&&env.RESEND_API_KEY&&env.SOURCE_AO_ALERT_FROM&&env.SOURCE_AO_ALERT_TO);
+const ZOHO_DATA_CENTERS = Object.freeze({
+  "https://accounts.zoho.com": "https://mail.zoho.com",
+  "https://accounts.zoho.eu": "https://mail.zoho.eu",
+  "https://accounts.zoho.in": "https://mail.zoho.in",
+  "https://accounts.zoho.com.au": "https://mail.zoho.com.au",
+  "https://accounts.zoho.jp": "https://mail.zoho.jp",
+  "https://accounts.zohocloud.ca": "https://mail.zohocloud.ca",
+  "https://accounts.zoho.com.cn": "https://mail.zoho.com.cn",
+  "https://accounts.zoho.ae": "https://mail.zoho.ae",
+  "https://accounts.zoho.sa": "https://mail.zoho.sa"
+});
+
+function zohoMailEndpoints(env){
+  const accounts=String(env.ZOHO_ACCOUNTS_BASE_URL||"").replace(/\/$/,"");
+  const mail=String(env.ZOHO_MAIL_API_BASE_URL||"").replace(/\/$/,"");
+  return ZOHO_DATA_CENTERS[accounts]===mail?{accounts,mail}:null;
 }
+
+export function websiteDeliveryReady(env){
+  return Boolean(env.SOURCE_AO_DB&&env.PII_ENCRYPTION_KEY&&
+    env.ZOHO_CLIENT_ID&&env.ZOHO_CLIENT_SECRET&&env.ZOHO_REFRESH_TOKEN&&
+    env.ZOHO_ACCOUNT_ID&&env.ZOHO_ACCOUNTS_BASE_URL&&env.ZOHO_MAIL_API_BASE_URL&&
+    env.SOURCE_AO_ALERT_FROM&&env.SOURCE_AO_ALERT_TO&&zohoMailEndpoints(env));
+}
+
+export function websiteLeadNotificationRecipient(_lead,env){
+  return env.SOURCE_AO_ALERT_TO;
+}
+
+async function zohoAccessToken(env,fetchFn){
+  const endpoints=zohoMailEndpoints(env);
+  if(!endpoints)throw Error("zoho_datacenter_not_configured");
+  const tokenUrl=new URL(endpoints.accounts+"/oauth/v2/token");
+  tokenUrl.searchParams.set("grant_type","refresh_token");
+  tokenUrl.searchParams.set("client_id",String(env.ZOHO_CLIENT_ID));
+  tokenUrl.searchParams.set("client_secret",String(env.ZOHO_CLIENT_SECRET));
+  tokenUrl.searchParams.set("refresh_token",String(env.ZOHO_REFRESH_TOKEN));
+  const response=await fetchFn(tokenUrl.toString(),{
+    method:"POST",
+    headers:{accept:"application/json"},
+    signal:AbortSignal.timeout(10000)
+  });
+  if(!response.ok)throw Error("zoho_oauth_not_accepted");
+  const data=await response.json().catch(()=>null);
+  if(typeof data?.access_token!=="string"||!data.access_token)throw Error("zoho_oauth_token_missing");
+  return data.access_token;
+}
+
+async function sendZohoMail(env,accessToken,to,subject,content,fetchFn){
+  const endpoints=zohoMailEndpoints(env);
+  if(!endpoints)throw Error("zoho_datacenter_not_configured");
+  const response=await fetchFn(
+    endpoints.mail+"/api/accounts/"+encodeURIComponent(String(env.ZOHO_ACCOUNT_ID))+"/messages",
+    {
+      method:"POST",
+      headers:{
+        authorization:"Zoho-oauthtoken "+accessToken,
+        accept:"application/json",
+        "content-type":"application/json"
+      },
+      body:JSON.stringify({
+        fromAddress:String(env.SOURCE_AO_ALERT_FROM),
+        toAddress:String(to),
+        subject,
+        content
+      }),
+      signal:AbortSignal.timeout(10000)
+    }
+  );
+  const data=await response.json().catch(()=>null);
+  if(!response.ok||Number(data?.status?.code)!==200)throw Error("zoho_mail_not_accepted");
+  return data;
+}
+
 export async function deliverWebsiteLeadAlerts(env,{limit=5,now=new Date(),fetchFn=fetch}={}){
   if(!websiteDeliveryReady(env))return {configured:false,processed:0,accepted:0,failed:0};
   const rows=await env.SOURCE_AO_DB.prepare(
     "SELECT id,reference,kind,service,encrypted_payload,alert_attempts FROM website_leads WHERE alert_state='pending' AND datetime(next_alert_attempt)<=datetime(?) ORDER BY created_at ASC LIMIT ?"
   ).bind(now.toISOString(),Math.max(1,Math.min(10,limit))).all();
   let accepted=0,failed=0;
+  let zohoTokenPromise=null;
   for(const row of rows.results||[]){
     try{
       const details=JSON.parse(await decryptPrivateText(row.encrypted_payload,env.PII_ENCRYPTION_KEY));
@@ -222,17 +296,11 @@ export async function deliverWebsiteLeadAlerts(env,{limit=5,now=new Date(),fetch
         '',
         'Registado na D1. Atribuir responsável comercial e verificar os detalhes na área interna.'
       ];
-      const response=await fetchFn('https://api.resend.com/emails',{
-        method:'POST',headers:{
-          authorization:'Bearer '+env.RESEND_API_KEY,
-          'content-type':'application/json','Idempotency-Key':'hmatias-website-'+row.reference
-        },
-        body:JSON.stringify({
-          from:env.SOURCE_AO_ALERT_FROM,to:[env.SOURCE_AO_ALERT_TO],
-          subject:'Novo pedido HMATIAS · '+row.reference,text:lines.join('\n')
-        }),signal:AbortSignal.timeout(10000)
-      });
-      if(!response.ok)throw Error('provider_not_accepted');
+      const accessToken=await (zohoTokenPromise||(zohoTokenPromise=zohoAccessToken(env,fetchFn)));
+      await sendZohoMail(
+        env,accessToken,websiteLeadNotificationRecipient(row,env),
+        'Novo pedido HMATIAS · '+row.reference,lines.join('\n'),fetchFn
+      );
       await env.SOURCE_AO_DB.prepare(
         "UPDATE website_leads SET alert_state='accepted',alert_accepted_at=?,alert_attempts=alert_attempts+1 WHERE id=? AND alert_state='pending'"
       ).bind(now.toISOString(),row.id).run();

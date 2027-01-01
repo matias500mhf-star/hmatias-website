@@ -1,0 +1,18 @@
+---
+import BaseLayout from "../../../../layouts/BaseLayout.astro";
+import SourceAoTracking from "../../../../components/SourceAoTracking.astro";
+import { resolveSourceAoRuntime } from "../../../../data/site";
+
+const sourceAoRuntime = resolveSourceAoRuntime(
+  String(import.meta.env.PUBLIC_SOURCE_AO_API_BASE ?? ""),
+  Astro.site?.hostname,
+);
+---
+<BaseLayout
+  title="Private Request Tracking · SOURCE AO"
+  description="Track the status of a SOURCE AO request using the private link provided after registration."
+  lang="en"
+  noindex
+>
+  <SourceAoTracking apiBase={sourceAoRuntime.apiBase} lang="en" environment={sourceAoRuntime.environment} />
+</BaseLayout>
