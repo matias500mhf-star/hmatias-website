@@ -21,3 +21,6 @@
 .supply-checklist-shell .supply-checklist-cta{color:#fff;background-color:#062d56}
 .supply-checklist-shell .supply-checklist-cta:hover{background-color:#0b477c}
 .supply-checklist-privacy{color:#526273}
+
+/* Accessible institutional gold for small uppercase eyebrow text on the pale checklist surface. */
+.supply-request-checklist .supply-checklist-layout > header > p:first-child{color:#76520f}
