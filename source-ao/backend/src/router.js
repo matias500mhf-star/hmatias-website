@@ -31,7 +31,7 @@ import {
   reviewOpportunityCandidate,
   scanOpportunitySources
 } from './opportunity-pipeline.js';
-import {listCommercialPartners,upsertCommercialPartner} from './partner-network.js';
+import {listPublicCommercialPartners,listCommercialPartners,upsertCommercialPartner} from './partner-network.js';
 import {createPartnerApplication,partnerApplicationCors,listPartnerApplications,getPartnerApplication,reviewPartnerApplication} from './partner-applications.js';
 import {
   listPrivateSourcingSuppliers,
@@ -196,6 +196,8 @@ export default {
               status:200,headers:alertHeaders
             });
           }
+        }else if(request.method==='GET' && url.pathname==='/api/partners'){
+          response=await listPublicCommercialPartners(request,env);
         }else if(request.method==='GET' && url.pathname==='/api/public-intake/config'){
           response=publicIntakeConfig(request,env);
         }else if(request.method==='POST' && url.pathname==='/api/webhooks/zoho/mail'){
