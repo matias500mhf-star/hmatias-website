@@ -1,4 +1,5 @@
 import {isAdmin,normalizeSearch} from './index.js';
+import {allowedConfiguredPublicOrigin} from './public-cors.js';
 
 const PARTNER_TYPES=new Set(['strategic_partner','supplier','subcontractor','service_provider','technical_partner','commercial_intermediary']);
 const STAGES=new Set(['introduced','under_review','approved','active','paused','archived']);
@@ -166,6 +167,45 @@ export async function matchCommercialPartners(env,record,{limit=6}={}){
       matched_capabilities:x.matched_capabilities,
       reasons:x.reasons
     }));
+}
+
+
+/**
+ * Public directory of reviewed partners.
+ * Only approved/active records are exposed, and only the allowlisted fields below.
+ * Customer contacts, internal notes, commercial priority and next actions stay private.
+ */
+export async function listPublicCommercialPartners(request,env){
+  const origin=allowedConfiguredPublicOrigin(request,env);
+  if(!origin){
+    return new Response(JSON.stringify({ok:false,error:{code:'origin_not_allowed'}}),{
+      status:403,
+      headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store','vary':'Origin'}
+    });
+  }
+  const rows=await env.SOURCE_AO_DB.prepare(
+    "SELECT name,country_code,partner_type,locality,website,capabilities_json,sectors_json FROM commercial_partners WHERE relationship_stage IN ('approved','active') ORDER BY name ASC LIMIT 80"
+  ).all();
+  const partners=(rows.results||[]).map(row=>({
+    name:String(row.name||''),
+    country_code:String(row.country_code||''),
+    partner_type:String(row.partner_type||''),
+    locality:row.locality?String(row.locality):null,
+    website:safeUrl(row.website),
+    capabilities:parse(row.capabilities_json,[]).filter(value=>typeof value==='string').slice(0,30),
+    sectors:parse(row.sectors_json,[]).filter(value=>typeof value==='string').slice(0,20)
+  }));
+  return new Response(JSON.stringify({ok:true,count:partners.length,partners}),{
+    status:200,
+    headers:{
+      'content-type':'application/json; charset=utf-8',
+      'cache-control':'no-store',
+      'access-control-allow-origin':origin,
+      'access-control-allow-methods':'GET, OPTIONS',
+      'access-control-allow-headers':'content-type',
+      'vary':'Origin'
+    }
+  });
 }
 
 export async function listCommercialPartners(request,env){
