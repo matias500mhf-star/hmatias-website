@@ -113,11 +113,11 @@ test('current Cloudflare Pages preview and staging web Worker origins require ex
   const configRequest=new Request('https://source-ao-api-staging.matias500-mhf.workers.dev/api/website-leads/config',{
     headers:{origin:stageOrigin}
   });
-  const config=await websiteLeadConfig(configRequest,{...stageEnv,WEBSITE_LEAD_INTAKE_ENABLED:'false'}).json();
+  const configResponse=websiteLeadConfig(configRequest,{...stageEnv,WEBSITE_LEAD_INTAKE_ENABLED:'false'});
+  const config=await configResponse.json();
   assert.equal(config.ok,true);
   assert.equal(config.enabled,false);
-  assert.equal(configRequest.headers.get('origin'),stageOrigin);
-  assert.equal((await websiteLeadConfig(configRequest,{...stageEnv,WEBSITE_LEAD_INTAKE_ENABLED:'false'})).headers.get('access-control-allow-origin'),stageOrigin);
+  assert.equal(configResponse.headers.get('access-control-allow-origin'),stageOrigin);
 
   const accountSpecificStageRequest=new Request('https://source-ao-api-staging.alternate-account.workers.dev/api/website-leads/config',{
     headers:{origin:stageOrigin}
