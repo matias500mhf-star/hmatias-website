@@ -31,11 +31,8 @@ for (const route of [
 }
 
 
-const epiCataloguePath = join(outDir, "catalogos", "ady-ferraz-catalogo-epi.pdf");
-assert.ok(existsSync(epiCataloguePath), "Approved EPI catalogue PDF must be copied into the public static output");
-const epiCatalogue = readFileSync(epiCataloguePath);
-assert.ok(epiCatalogue.length > 1000, "EPI catalogue PDF must not be empty or truncated");
-assert.equal(epiCatalogue.subarray(0, 5).toString("ascii"), "%PDF-", "EPI catalogue asset must have a valid PDF signature");
+const retiredEpiCataloguePath = join(outDir, "catalogos", "ady-ferraz-catalogo-epi.pdf");
+assert.ok(!existsSync(retiredEpiCataloguePath), "Retired ADY-FERRAZ partner catalogue must not be published");
 const configuredSite = new URL(resolveSiteUrl(process.env));
 const expectedHomepageCanonical = new URL("/", configuredSite).toString();
 assert.ok(
@@ -160,13 +157,13 @@ const constructionEn = readFileSync(join(outDir, "en", "construction", "index.ht
 assert.ok(constructionEn.includes('id="industrial-roofing"'), "English Construction must contain the consolidated industrial-roofing section");
 assert.match(constructionEn, /href="\/en\/contact\/\?service=construction(?:&amp;|&)request=project"/, "English industrial-roofing CTA must route to the construction contact form");
 const supplyPt = readFileSync(join(outDir, "supply", "index.html"), "utf8");
-assert.ok(supplyPt.includes('id="epi-fardamento"'), "Supply must contain the consolidated EPI and workwear family");
+assert.ok(supplyPt.includes('id="epi-fardamento"'), "Supply must contain the generic EPI and workwear family");
 assert.match(supplyPt, /href="\/source-ao\/smart-rfq\/\?category=industrial-supply(?:&amp;|&)request=EPI%20e%20fardamento%20profissional"/, "EPI and workwear must prefill the Portuguese SOURCE AO quotation");
-assert.ok(supplyPt.includes('href="/catalogos/ady-ferraz-catalogo-epi.pdf"'), "Supply must link the approved ADY-FERRAZ EPI catalogue");
+assert.doesNotMatch(supplyPt, /ADY[- ]FERRAZ|ady-ferraz-catalogo-epi\.pdf|qr-catalogue-ppe-ady-ferraz/i, "Supply must not publish the retired ADY-FERRAZ partner catalogue");
 const supplyEn = readFileSync(join(outDir, "en", "supply", "index.html"), "utf8");
-assert.ok(supplyEn.includes('id="ppe-workwear"'), "English Supply must contain the consolidated PPE and workwear family");
+assert.ok(supplyEn.includes('id="ppe-workwear"'), "English Supply must contain the generic PPE and workwear family");
 assert.match(supplyEn, /href="\/en\/source-ao\/smart-rfq\/\?category=industrial-supply(?:&amp;|&)request=PPE%20and%20professional%20workwear"/, "PPE and workwear must prefill the English SOURCE AO quotation");
-assert.ok(supplyEn.includes('href="/catalogos/ady-ferraz-catalogo-epi.pdf"'), "English Supply must link the approved ADY-FERRAZ EPI catalogue");
+assert.doesNotMatch(supplyEn, /ADY[- ]FERRAZ|ady-ferraz-catalogo-epi\.pdf|qr-catalogue-ppe-ady-ferraz/i, "English Supply must not publish the retired ADY-FERRAZ partner catalogue");
 
 const publicSourceAoCatalogPath = join(outDir, "api", "source-ao", "catalog.json");
 assert.ok(existsSync(publicSourceAoCatalogPath), "Sanitised static SOURCE AO catalogue endpoint must be generated");
