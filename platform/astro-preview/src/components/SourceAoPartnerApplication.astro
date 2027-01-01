@@ -21,7 +21,12 @@ const capabilities = [
   ["industrial-supply", "Fornecimento industrial", "Industrial supply"],
   ["equipment", "Equipamentos / ferramentas", "Equipment / tools"],
   ["uniforms", "Uniformes / fardamento", "Uniforms / workwear"],
-  ["professional-services", "Serviços empresariais / técnicos", "Business / technical services"]
+  ["professional-services", "Serviços empresariais / técnicos", "Business / technical services"],
+  ["manufacturer-exporter", "Fabricante / exportador", "Manufacturer / exporter"],
+  ["oem-odm", "Fabricação OEM / ODM", "OEM / ODM manufacturing"],
+  ["quality-certification", "Controlo de qualidade / certificações", "Quality control / certifications"],
+  ["technical-training", "Formação / assistência técnica", "Technical training / support"],
+  ["export-logistics", "Logística / documentação de exportação", "Export logistics / documentation"]
 ];
 ---
 
@@ -63,7 +68,7 @@ const capabilities = [
         </div>
         <div class="grid">
           <label class="wide">{english ? "Legal company name" : "Nome legal da empresa"}<input name="company_name" maxlength="220" required /></label>
-          <label>{english ? "Tax / registration number" : "NIF / Registo comercial"}<input name="registration_number" maxlength="120" required /></label>
+          <label>{english ? "Tax / company registration number" : "NIF / registo comercial ou equivalente no país de origem"}<input name="registration_number" maxlength="120" required /></label>
           <label>{english ? "Partner type" : "Tipo de parceiro"}
             <select name="partner_type" required>
               <option value="">{english ? "Select" : "Selecionar"}</option>
@@ -120,7 +125,7 @@ const capabilities = [
           <label>{english ? "Email" : "Email"}<input name="email" type="email" maxlength="180" /></label>
           <label>{english ? "WhatsApp / phone" : "WhatsApp / telefone"}<input name="whatsapp" maxlength="80" inputmode="tel" /></label>
           <label class="wide">{english ? "Portfolio / references URL" : "Portfólio / página de referências"}<input name="portfolio_url" type="url" maxlength="600" placeholder="https://" /></label>
-          <label class="wide">{english ? "Commercial note" : "Nota comercial"}<textarea name="note" maxlength="1600" rows="5" placeholder={english ? "Experience, geographic coverage, team and main capabilities" : "Experiência, cobertura geográfica, equipa e principais capacidades"}></textarea></label>
+          <label class="wide">{english ? "Commercial note" : "Nota comercial"}<textarea name="note" maxlength="1600" rows="5" placeholder={english ? "Manufacturing lines, OEM/ODM capability, export markets, standards, production capacity and after-sales support" : "Linhas de fabrico, capacidade OEM/ODM, mercados de exportação, normas, capacidade produtiva e assistência pós-venda"}></textarea></label>
         </div>
 
         <div class="partner-honeypot" aria-hidden="true">
