@@ -33,6 +33,7 @@ for (const route of [
 
 const retiredEpiCataloguePath = join(outDir, "catalogos", "ady-ferraz-catalogo-epi.pdf");
 assert.ok(!existsSync(retiredEpiCataloguePath), "Retired ADY-FERRAZ partner catalogue must not be published");
+assert.ok(!existsSync(join(outDir, "qr-catalogue-ppe-ady-ferraz.svg")), "Retired ADY-FERRAZ QR must not be published");
 const configuredSite = new URL(resolveSiteUrl(process.env));
 const expectedHomepageCanonical = new URL("/", configuredSite).toString();
 assert.ok(
@@ -281,14 +282,14 @@ const enHeroStart = englishHomeHtml.indexOf('<section class="hero"');
 const enHeroEnd = englishHomeHtml.indexOf("</section>", enHeroStart);
 const enServicesStart = englishHomeHtml.indexOf('<section class="services');
 assert.ok(enHeroStart >= 0 && enHeroEnd > enHeroStart && enServicesStart > enHeroEnd, "English homepage must proceed directly from its hero to the service areas");
-assert.match(html, /Ferramentas diamantadas/, "Portuguese homepage Supply summary must name the HMATIAS technical catalogue");
-assert.match(html, /Shakti Pumps/, "Portuguese homepage Supply summary must identify the pumping catalogue");
-assert.match(html, /SYNVOR Industrial/, "Portuguese homepage Supply summary must identify the diamond-tool catalogue");
-assert.match(html, /ADY-FERRAZ/, "Portuguese homepage Supply summary must identify the PPE/workwear catalogue");
-assert.match(englishHomeHtml, /diamond-tool references/, "English homepage Supply summary must name the HMATIAS technical catalogue");
-assert.match(englishHomeHtml, /Shakti Pumps/, "English homepage Supply summary must identify the pumping catalogue");
-assert.match(englishHomeHtml, /SYNVOR Industrial/, "English homepage Supply summary must identify the diamond-tool catalogue");
-assert.match(englishHomeHtml, /ADY-FERRAZ/, "English homepage Supply summary must identify the PPE/workwear catalogue");
+for (const label of ["Ferramentas diamantadas", "sistemas de bombagem", "equipamentos de proteção individual", "fardamento profissional", "Shakti Pumps", "SYNVOR Industrial"]) {
+  assert.ok(html.includes(label), "Portuguese homepage Supply summary must identify the product family: " + label);
+}
+for (const label of ["Diamond tools", "pumping systems", "personal protective equipment", "professional workwear", "Shakti Pumps", "SYNVOR Industrial"]) {
+  assert.ok(englishHomeHtml.includes(label), "English homepage Supply summary must identify the product family: " + label);
+}
+assert.doesNotMatch(html, /ADY[- ]FERRAZ|ady-ferraz-catalogo-epi\.pdf/i, "Portuguese homepage must not identify or link the retired ADY-FERRAZ partner catalogue");
+assert.doesNotMatch(englishHomeHtml, /ADY[- ]FERRAZ|ady-ferraz-catalogo-epi\.pdf/i, "English homepage must not identify or link the retired ADY-FERRAZ partner catalogue");
 assert.doesNotMatch(html, /home-2027|projetos-2027|Soluções 2027/i, "Portuguese homepage must keep dynamic initiatives in the Blog, not on the homepage");
 assert.doesNotMatch(englishHomeHtml, /home-2027|projects-2027|2027 solutions/i, "English homepage must keep dynamic initiatives in the Blog, not on the homepage");
 assert.match(footerHtml ?? "", /<a\b[^>]*href="\/empresa\/"[^>]*>\s*Sobre a HMATIAS\s*<\/a>/, "Footer About link must point to the About page");
@@ -435,11 +436,12 @@ const supplyPath = join(outDir, "supply", "index.html");
 assert.ok(existsSync(supplyPath), "Supply page must be generated");
 const supplyHtml = readFileSync(supplyPath, "utf8");
 assert.ok(supplyHtml.includes("Ferramentas, bombagem, corte e"), "Portuguese Supply must identify the actual product families in its opening");
-assert.ok(supplyHtml.includes("Shakti Pumps") && supplyHtml.includes("SYNVOR Industrial") && supplyHtml.includes("ADY-FERRAZ"), "Portuguese Supply must identify its actual catalogue sources");
+assert.ok(supplyHtml.includes("Shakti Pumps") && supplyHtml.includes("SYNVOR Industrial") && !supplyHtml.includes("ADY-FERRAZ"), "Portuguese Supply must identify the three remaining catalogue sources without ADY-FERRAZ");
 assert.ok(supplyHtml.includes("qr-catalogue-technical-tools.svg"), "Portuguese Supply must display the direct technical catalogue QR");
-assert.ok(supplyHtml.includes("qr-catalogue-ppe-ady-ferraz.svg"), "Portuguese Supply must display the direct PPE catalogue QR");
+assert.ok(supplyHtml.includes('id="epi-fardamento"') && supplyHtml.includes("Solicitar cotação de EPI e fardamento"), "Portuguese Supply must retain a generic PPE quotation route without a partner catalogue");
+assert.ok(!supplyHtml.includes("qr-catalogue-ppe-ady-ferraz.svg"), "Portuguese Supply must not display the retired ADY-FERRAZ QR");
 assert.ok(supplyHtml.includes('href="/supply/catalogos/ferramentas-tecnicas/"'), "Portuguese Supply must link directly to the technical catalogue");
-assert.ok(supplyHtml.includes('href="/catalogos/ady-ferraz-catalogo-epi.pdf"') && supplyHtml.includes('target="_blank"'), "Portuguese Supply must open the PPE PDF in a new tab");
+assert.ok(!supplyHtml.includes("ady-ferraz-catalogo-epi.pdf"), "Portuguese Supply must not expose the retired ADY-FERRAZ PDF link");
 assert.ok(supplyHtml.includes('href="/source-ao/smart-rfq/'), "Supply quotation requests must route to SOURCE AO");
 assert.ok(supplyHtml.includes("Não encontrou a referência?") && supplyHtml.includes("fabricante ou modelo") && supplyHtml.includes("local de entrega"), "Portuguese Supply must explain what to provide for an off-catalogue request");
 assert.ok(!supplyHtml.includes("supplySearchInput") && !supplyHtml.includes("supplyProductGrid") && !supplyHtml.includes("supplyCatalogData") && !supplyHtml.includes("supplyQuoteCart") && !supplyHtml.includes("108 referências"), "Supply homepage must not carry the detailed catalogue or long product list");
@@ -452,11 +454,12 @@ const englishSupplyPath = join(outDir, "en", "supply", "index.html");
 assert.ok(existsSync(englishSupplyPath), "English Supply page must be generated");
 const englishSupplyHtml = readFileSync(englishSupplyPath, "utf8");
 assert.ok(englishSupplyHtml.includes("Tools, pumping, cutting and"), "English Supply must identify the actual product families in its opening");
-assert.ok(englishSupplyHtml.includes("Shakti Pumps") && englishSupplyHtml.includes("SYNVOR Industrial") && englishSupplyHtml.includes("ADY-FERRAZ"), "English Supply must identify its actual catalogue sources");
+assert.ok(englishSupplyHtml.includes("Shakti Pumps") && englishSupplyHtml.includes("SYNVOR Industrial") && !englishSupplyHtml.includes("ADY-FERRAZ"), "English Supply must identify the three remaining catalogue sources without ADY-FERRAZ");
 assert.ok(englishSupplyHtml.includes("qr-catalogue-technical-tools-en.svg"), "English Supply must display the direct technical catalogue QR");
-assert.ok(englishSupplyHtml.includes("qr-catalogue-ppe-ady-ferraz.svg"), "English Supply must display the direct PPE catalogue QR");
+assert.ok(englishSupplyHtml.includes('id="ppe-workwear"') && englishSupplyHtml.includes("Request a PPE and workwear quotation"), "English Supply must retain a generic PPE quotation route without a partner catalogue");
+assert.ok(!englishSupplyHtml.includes("qr-catalogue-ppe-ady-ferraz.svg"), "English Supply must not display the retired ADY-FERRAZ QR");
 assert.ok(englishSupplyHtml.includes('href="/en/supply/catalogues/technical-tools/"'), "English Supply must link directly to the technical catalogue");
-assert.ok(englishSupplyHtml.includes('href="/catalogos/ady-ferraz-catalogo-epi.pdf"') && englishSupplyHtml.includes('target="_blank"'), "English Supply must open the PPE PDF in a new tab");
+assert.ok(!englishSupplyHtml.includes("ady-ferraz-catalogo-epi.pdf"), "English Supply must not expose the retired ADY-FERRAZ PDF link");
 assert.ok(englishSupplyHtml.includes('href="/en/source-ao/smart-rfq/'), "English Supply must route quotation requests through SOURCE AO");
 assert.ok(englishSupplyHtml.includes("Could not find the reference?") && englishSupplyHtml.includes("manufacturer or model") && englishSupplyHtml.includes("delivery location"), "English Supply must explain what to provide for an off-catalogue request");
 assert.ok(!englishSupplyHtml.includes("supplySearchInput") && !englishSupplyHtml.includes("supplyProductGrid") && !englishSupplyHtml.includes("supplyCatalogData") && !englishSupplyHtml.includes("supplyQuoteCart") && !englishSupplyHtml.includes("108 references"), "English Supply homepage must not carry the detailed catalogue or long product list");
@@ -483,22 +486,25 @@ for (const [route, heading, rfqPath] of [
   assert.equal(index.length, 108, "Dedicated catalogue must preserve all 108 reviewed technical references: " + route);
 }
 
-for (const [route, heading, technical, pdf, qrTechnical, qrPpe] of [
-  ["supply/catalogos/index.html", "Catálogos técnicos por QR.", "/supply/catalogos/ferramentas-tecnicas/", "/catalogos/ady-ferraz-catalogo-epi.pdf", "qr-catalogue-technical-tools.svg", "qr-catalogue-ppe-ady-ferraz.svg"],
-  ["en/supply/catalogues/index.html", "Technical catalogues by QR.", "/en/supply/catalogues/technical-tools/", "/catalogos/ady-ferraz-catalogo-epi.pdf", "qr-catalogue-technical-tools-en.svg", "qr-catalogue-ppe-ady-ferraz.svg"]
+for (const [route, heading, technical, qrTechnical] of [
+  ["supply/catalogos/index.html", "Catálogos técnicos por QR.", "/supply/catalogos/ferramentas-tecnicas/", "qr-catalogue-technical-tools.svg"],
+  ["en/supply/catalogues/index.html", "Technical catalogues by QR.", "/en/supply/catalogues/technical-tools/", "qr-catalogue-technical-tools-en.svg"]
 ]) {
   const routePath = join(outDir, route);
   assert.ok(existsSync(routePath), "Catalogue library route must be generated: " + route);
   const routeHtml = readFileSync(routePath, "utf8");
   assert.ok(routeHtml.includes(heading), "Catalogue library heading is missing: " + route);
   assert.ok(routeHtml.includes(technical), "Catalogue library must link to the dedicated technical catalogue: " + route);
-  assert.ok(routeHtml.includes(pdf), "Catalogue library must link to the validated EPI PDF: " + route);
-  assert.ok(routeHtml.includes(qrTechnical) && routeHtml.includes(qrPpe), "Each catalogue must have its own QR asset: " + route);
+  assert.ok(routeHtml.includes(qrTechnical), "Catalogue library must display its technical catalogue QR: " + route);
+  assert.equal((routeHtml.match(/class="supply-catalogue-qr-card"/g) || []).length, 3, "Catalogue library must expose exactly three catalogue cards: " + route);
+  assert.doesNotMatch(routeHtml, /ADY[- ]FERRAZ|ady-ferraz/i, "Catalogue library must not contain the retired ADY-FERRAZ catalogue: " + route);
   assert.ok(routeHtml.includes('target="_blank"'), "Catalogue links must open in a new tab: " + route);
 }
 for (const [filename, destination] of [
   ["qr-catalogue-technical-tools.svg", "https://comercialhmatiasps.com/supply/catalogos/ferramentas-tecnicas/"],
-  ["qr-catalogue-ppe-ady-ferraz.svg", "https://comercialhmatiasps.com/catalogos/ady-ferraz-catalogo-epi.pdf"]
+  ["qr-catalogue-technical-tools-en.svg", "https://comercialhmatiasps.com/en/supply/catalogues/technical-tools/"],
+  ["qr-catalogue-shakti-pumps.svg", "https://shaktipumps.com/all-products/"],
+  ["qr-catalogue-synvor-industrial.svg", "https://synvor-industrial.com/"]
 ]) {
   const qrPath = join(outDir, filename);
   assert.ok(existsSync(qrPath), "Direct catalogue QR SVG must be published: " + filename);
