@@ -255,7 +255,7 @@ const contactLabel = isEnglish ? "Request a proposal" : "Pedir proposta";
     document.body.classList.add("hm-navigation-open");
     window.requestAnimationFrame(() => {
       // Do not steal focus if the visitor has already moved to a navigation tab.
-      if (document.activeElement === menuTrigger || document.activeElement === document.body) {
+      if (closeButton && (document.activeElement === menuTrigger || document.activeElement === document.body)) {
         closeButton.focus();
       }
     });
