@@ -1625,4 +1625,37 @@ for (const pagePath of generatedPages) {
   }
 }
 
+const internationalPtPath = join(outDir, "supply", "parceiros-internacionais", "index.html");
+const internationalEnPath = join(outDir, "en", "supply", "international-partners", "index.html");
+assert.ok(existsSync(internationalPtPath), "Portuguese international manufacturers page must be generated");
+assert.ok(existsSync(internationalEnPath), "English international manufacturers page must be generated");
+const internationalPt = readFileSync(internationalPtPath, "utf8");
+const internationalEn = readFileSync(internationalEnPath, "utf8");
+assert.match(internationalPt, /<html lang="pt-AO"/, "Portuguese international network page must use pt-AO");
+assert.match(internationalEn, /<html lang="en"/, "English international network page must use en");
+for (const page of [internationalPt, internationalEn]) {
+  assert.match(page, /China/i, "International network page must identify China as a priority sourcing market");
+  assert.match(page, /India/i, "International network page must identify India as a priority sourcing market");
+  assert.match(page, /non-circumvention|não contorno/i, "International network must explain commercial non-circumvention protection");
+  assert.match(page, /commission|comissão/i, "International network must explain that commissions are contract-based");
+  assert.match(page, /verification|validat/i, "International network must explain supplier verification");
+}
+assert.ok(internationalPt.includes('href="/source-ao/parceiros/"'), "Portuguese network page must link to the private partner application");
+assert.ok(internationalPt.includes('href="/source-ao/smart-rfq/"'), "Portuguese network page must link to Smart RFQ");
+assert.ok(internationalEn.includes('href="/en/source-ao/partners/"'), "English network page must link to the private partner application");
+assert.ok(internationalEn.includes('href="/en/source-ao/smart-rfq/"'), "English network page must link to Smart RFQ");
+assert.ok(html.includes('href="/supply/parceiros-internacionais/"'), "Portuguese main navigation must expose the international network");
+assert.ok(englishHomeHtml.includes('href="/en/supply/international-partners/"'), "English main navigation must expose the international network");
+const supplyPtInternational = readFileSync(join(outDir, "supply", "index.html"), "utf8");
+const supplyEnInternational = readFileSync(join(outDir, "en", "supply", "index.html"), "utf8");
+assert.ok(supplyPtInternational.includes('href="/supply/parceiros-internacionais/"'), "Portuguese Supply must link to the international network");
+assert.ok(supplyEnInternational.includes('href="/en/supply/international-partners/"'), "English Supply must link to the international network");
+const partnerApplicationPt = readFileSync(join(outDir, "source-ao", "parceiros", "index.html"), "utf8");
+const partnerApplicationEn = readFileSync(join(outDir, "en", "source-ao", "partners", "index.html"), "utf8");
+for (const [page, label] of [[partnerApplicationPt, "Portuguese"], [partnerApplicationEn, "English"]]) {
+  assert.ok(page.includes('value="CN"'), label + " partner intake must support China");
+  assert.ok(page.includes('value="IN"'), label + " partner intake must support India");
+  assert.ok(page.includes("manufacturer-exporter"), label + " partner intake must classify manufacturers/exporters");
+  assert.ok(page.includes("oem-odm"), label + " partner intake must classify OEM/ODM capability");
+}
 console.log(`Astro static output verified: homepage has ${htmlImgCount} accessible images; ${assets.length} processed assets emitted.`);
