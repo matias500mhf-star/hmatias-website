@@ -1635,7 +1635,7 @@ assert.match(internationalPt, /<html lang="pt-AO"/, "Portuguese international ne
 assert.match(internationalEn, /<html lang="en"/, "English international network page must use en");
 for (const page of [internationalPt, internationalEn]) {
   assert.match(page, /China/i, "International network page must identify China as a priority sourcing market");
-  assert.match(page, /India/i, "International network page must identify India as a priority sourcing market");
+  assert.match(page, /(?:India|Índia)/i, "International network page must identify India as a priority sourcing market");
   assert.match(page, /non-circumvention|não contorno/i, "International network must explain commercial non-circumvention protection");
   assert.match(page, /commission|comissão/i, "International network must explain that commissions are contract-based");
   assert.match(page, /verification|validat/i, "International network must explain supplier verification");
