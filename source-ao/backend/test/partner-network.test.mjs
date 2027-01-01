@@ -104,7 +104,7 @@ test('public directory exposes only approved partner fields and exact allowliste
   assert.equal(response.status,200);
   assert.equal(response.headers.get('access-control-allow-origin'),origin);
   assert.equal(response.headers.get('cache-control'),'no-store');
-  assert.match(sqlSeen,/relationship_stage IN \\('approved','active'\\)/);
+  assert.ok(sqlSeen.includes("relationship_stage IN ('approved','active')"));
   assert.doesNotMatch(sqlSeen,/email|phone|whatsapp|source_note|next_action|commercial_priority/i);
   const body=await response.json();
   assert.equal(body.count,1);
