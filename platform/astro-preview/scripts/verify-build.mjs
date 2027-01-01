@@ -1638,7 +1638,7 @@ for (const page of [internationalPt, internationalEn]) {
   assert.match(page, /(?:India|Índia)/i, "International network page must identify India as a priority sourcing market");
   assert.match(page, /non-circumvention|não contorno/i, "International network must explain commercial non-circumvention protection");
   assert.match(page, /commission|comissão/i, "International network must explain that commissions are contract-based");
-  assert.match(page, /verification|validat/i, "International network must explain supplier verification");
+  assert.match(page, /verification|verifica|valida/i, "International network must explain supplier verification");
 }
 assert.ok(internationalPt.includes('href="/source-ao/parceiros/"'), "Portuguese network page must link to the private partner application");
 assert.ok(internationalPt.includes('href="/source-ao/smart-rfq/"'), "Portuguese network page must link to Smart RFQ");
