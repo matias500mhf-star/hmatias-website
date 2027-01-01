@@ -1644,6 +1644,16 @@ assert.ok(internationalPt.includes('href="/source-ao/parceiros/"'), "Portuguese 
 assert.ok(internationalPt.includes('href="/source-ao/smart-rfq/"'), "Portuguese network page must link to Smart RFQ");
 assert.ok(internationalEn.includes('href="/en/source-ao/partners/"'), "English network page must link to the private partner application");
 assert.ok(internationalEn.includes('href="/en/source-ao/smart-rfq/"'), "English network page must link to Smart RFQ");
+for (const [page, label] of [[internationalPt, "Portuguese"], [internationalEn, "English"]]) {
+  assert.ok(page.includes("data-approved-partner-directory"), label + " network page must render the approved partner directory");
+  assert.ok(page.includes("data-api-base"), label + " network page must be connected to the configured SOURCE AO API");
+  assert.ok(page.includes("data-partners-status"), label + " network page must expose an accessible directory status");
+}
+const internationalEnStructuredData = internationalEn.match(/<script type="application\\/ld\\+json">(.*?)<\\/script>/s);
+assert.ok(internationalEnStructuredData, "English international network page must include structured metadata");
+const internationalEnGraph = JSON.parse(internationalEnStructuredData[1]);
+const internationalEnWebPage = internationalEnGraph["@graph"].find(item => item["@type"] === "WebPage");
+assert.equal(internationalEnWebPage?.inLanguage, "en", "English structured metadata must identify the page as English");
 assert.ok(html.includes('href="/supply/parceiros-internacionais/"'), "Portuguese main navigation must expose the international network");
 assert.ok(englishHomeHtml.includes('href="/en/supply/international-partners/"'), "English main navigation must expose the international network");
 const supplyPtInternational = readFileSync(join(outDir, "supply", "index.html"), "utf8");
