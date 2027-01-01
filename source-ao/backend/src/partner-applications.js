@@ -9,13 +9,19 @@ const STATUSES=new Set(['pending_review','under_review','accepted','rejected']);
 const enc=new TextEncoder();
 const PRIVACY_NOTICE_VERSION='source-ao-partner-privacy-2026-11';
 
-const headers=env=>({
-  'content-type':'application/json; charset=utf-8',
-  'cache-control':'no-store',
-  'access-control-allow-origin':env.PUBLIC_ORIGIN||'https://comercialhmatiasps.com',
-  'access-control-allow-methods':'GET,POST,OPTIONS',
-  'access-control-allow-headers':'content-type,authorization'
-});
+const headers=(env,request)=> {
+  const allowedOrigin=request
+    ? allowedConfiguredPublicOrigin(request,env)
+    : (env.PUBLIC_ORIGIN||'https://comercialhmatiasps.com');
+  return {
+    'content-type':'application/json; charset=utf-8',
+    'cache-control':'no-store',
+    ...(allowedOrigin?{'access-control-allow-origin':allowedOrigin}:{}),
+    'access-control-allow-methods':'GET,POST,OPTIONS',
+    'access-control-allow-headers':'content-type,authorization',
+    'vary':'Origin'
+  };
+};
 
 export function partnerApplicationCors(request,env){
   const allowedOrigin=allowedConfiguredPublicOrigin(request,env);
@@ -36,8 +42,8 @@ export function partnerApplicationCors(request,env){
     'vary':'Origin'
   }});
 }
-const json=(env,data,status=200)=>new Response(JSON.stringify(data),{status,headers:headers(env)});
-const fail=(env,status,code,message)=>json(env,{ok:false,error:{code,message}},status);
+const json=(env,data,status=200,request)=>new Response(JSON.stringify(data),{status,headers:headers(env,request)});
+const fail=(env,status,code,message,request)=>json(env,{ok:false,error:{code,message}},status,request);
 const clean=(value,max=500)=>{
   if(value==null)return '';
   const text=String(value).trim();
@@ -109,15 +115,15 @@ function validate(input={}){
 }
 
 export async function createPartnerApplication(request,env,{fetchFn=fetch}={}){
-  if(!allowedConfiguredPublicOrigin(request,env))return fail(env,403,'origin_not_allowed','This request origin is not allowed.');
+  if(!allowedConfiguredPublicOrigin(request,env))return fail(env,403,'origin_not_allowed','This request origin is not allowed.',request);
   if(!(request.headers.get('content-type')||'').includes('application/json'))
-    return fail(env,415,'json_required','JSON body required.');
+    return fail(env,415,'json_required','JSON body required.',request);
   const raw=await request.text();
-  if(enc.encode(raw).byteLength>30000)return fail(env,413,'payload_too_large','Application exceeds 30 KB.');
+  if(enc.encode(raw).byteLength>30000)return fail(env,413,'payload_too_large','Application exceeds 30 KB.',request);
   let input;
-  try{input=JSON.parse(raw)}catch{return fail(env,400,'invalid_json','Invalid JSON request.')}
-  if(!input||typeof input!=='object'||Array.isArray(input))return fail(env,400,'invalid_request','Invalid application.');
-  if(typeof input.website_url==='string'&&input.website_url.trim())return fail(env,400,'invalid_submission','Invalid application submission.');
+  try{input=JSON.parse(raw)}catch{return fail(env,400,'invalid_json','Invalid JSON request.',request)}
+  if(!input||typeof input!=='object'||Array.isArray(input))return fail(env,400,'invalid_request','Invalid application.',request);
+  if(typeof input.website_url==='string'&&input.website_url.trim())return fail(env,400,'invalid_submission','Invalid application submission.',request);
   const valid=validate(input);
   if(!valid.ok){
     const messages={
@@ -135,17 +141,17 @@ export async function createPartnerApplication(request,env,{fetchFn=fetch}={}){
       privacy_consent_required:'Privacy consent is required.',
       field_too_long:'One or more fields exceed the allowed length.'
     };
-    return fail(env,400,valid.code,messages[valid.code]||'Invalid partner application.');
+    return fail(env,400,valid.code,messages[valid.code]||'Invalid partner application.',request);
   }
-  if(!env.PII_ENCRYPTION_KEY)return fail(env,503,'privacy_key_unavailable','Secure application intake is not configured.');
-  if(!(await verifyPublicTurnstile(request,env,input.turnstileToken,{fetchFn})))return fail(env,403,'turnstile_verification_failed','Complete the security check before submitting the application.');
+  if(!env.PII_ENCRYPTION_KEY)return fail(env,503,'privacy_key_unavailable','Secure application intake is not configured.',request);
+  if(!(await verifyPublicTurnstile(request,env,input.turnstileToken,{fetchFn})))return fail(env,403,'turnstile_verification_failed','Complete the security check before submitting the application.',request);
   const v=valid.value;
   const normalized=normalizeSearch(v.companyName).replace(/\s+/g,' ').trim();
   const dedupeKey=await sha256Hex(normalized+'|'+normalizeSearch(v.registration));
   const existing=await env.SOURCE_AO_DB.prepare(
     "SELECT reference,status FROM partner_applications WHERE dedupe_key=? AND status IN ('pending_review','under_review','accepted') ORDER BY submitted_at DESC LIMIT 1"
   ).bind(dedupeKey).first();
-  if(existing)return json(env,{ok:true,duplicate:true,reference:existing.reference,status:existing.status},200);
+  if(existing)return json(env,{ok:true,duplicate:true,reference:existing.reference,status:existing.status},200,request);
 
   const privateProfile=await encryptPrivateText(JSON.stringify({
     registration_number:v.registration,
@@ -170,7 +176,7 @@ export async function createPartnerApplication(request,env,{fetchFn=fetch}={}){
     JSON.stringify(v.capabilities),JSON.stringify(v.sectors),privateProfile,hint,dedupeKey,PRIVACY_NOTICE_VERSION
   ).run();
 
-  return json(env,{ok:true,reference:ref,status:'pending_review'},201);
+  return json(env,{ok:true,reference:ref,status:'pending_review'},201,request);
 }
 
 const publicRow=row=>({
