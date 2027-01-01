@@ -84,6 +84,62 @@ jobs:
           console.log("Preview forms are configured for the isolated staging API.");
           NODE
 
+      - name: Verify public website-lead CORS and Turnstile configuration
+        env:
+          SOURCE_AO_STAGING_API_BASE: ${{ env.PUBLIC_SOURCE_AO_API_BASE }}
+          EXPECTED_PREVIEW_ORIGIN: ${{ env.ASTRO_PREVIEW_SITE_URL }}
+        run: |
+          node --input-type=module <<'NODE'
+          import assert from "node:assert/strict";
+
+          const api = new URL(process.env.SOURCE_AO_STAGING_API_BASE);
+          const origin = new URL(process.env.EXPECTED_PREVIEW_ORIGIN).origin;
+          const configUrl = new URL("/api/website-leads/config", api);
+          const configResponse = await fetch(configUrl, {
+            headers: { Origin: origin, Accept: "application/json" },
+            cache: "no-store",
+            signal: AbortSignal.timeout(12000),
+          });
+          assert.equal(configResponse.status, 200, "Staging website-lead config must return HTTP 200 for the exact preview origin.");
+          assert.equal(configResponse.headers.get("access-control-allow-origin"), origin,
+            "Website-lead config must echo the exact allowlisted preview origin.");
+          assert.match(configResponse.headers.get("content-type") || "", /application\\/json/i);
+          const config = await configResponse.json();
+          assert.equal(config.ok, true, "Website-lead config must return ok=true.");
+          assert.equal(config.enabled, true, "Website-lead intake must be enabled in staging.");
+          assert.match(config.turnstileSiteKey || "", /^[0-9A-Za-z_-]{8,180}$/,
+            "Staging must return a valid public Turnstile site key.");
+
+          const preflight = await fetch(new URL("/api/website-leads", api), {
+            method: "OPTIONS",
+            headers: {
+              Origin: origin,
+              "Access-Control-Request-Method": "POST",
+              "Access-Control-Request-Headers": "content-type",
+            },
+            cache: "no-store",
+            signal: AbortSignal.timeout(12000),
+          });
+          assert.equal(preflight.status, 204, "Website-lead preflight must return HTTP 204.");
+          assert.equal(preflight.headers.get("access-control-allow-origin"), origin,
+            "Preflight must echo the exact preview origin.");
+          assert.match(preflight.headers.get("access-control-allow-methods") || "", /POST/i,
+            "Preflight must allow POST.");
+          assert.match(preflight.headers.get("access-control-allow-headers") || "", /content-type/i,
+            "Preflight must allow Content-Type.");
+
+          const unlisted = await fetch(configUrl, {
+            headers: { Origin: "https://not-allowlisted.invalid", Accept: "application/json" },
+            cache: "no-store",
+            signal: AbortSignal.timeout(12000),
+          });
+          assert.equal(unlisted.status, 403, "An unlisted origin must be rejected.");
+          assert.equal(unlisted.headers.get("access-control-allow-origin"), null,
+            "An unlisted origin must never receive CORS permission.");
+
+          console.log("PASS: exact preview origin, enabled staging intake, Turnstile site key and POST preflight; unlisted origin rejected. No RFQ submitted.");
+          NODE
+
       - name: Setup Node.js from project pin
         uses: actions/setup-node@v7
         with:
