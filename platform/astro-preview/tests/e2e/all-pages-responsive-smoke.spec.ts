@@ -77,6 +77,9 @@ for (const route of generatedRoutes) {
       if (inspection.language !== expectedLanguage) issues.push("idioma " + inspection.language + ", esperado " + expectedLanguage);
       if (inspection.documentWidth > inspection.viewportWidth + 1) issues.push("overflow horizontal de " + (inspection.documentWidth - inspection.viewportWidth) + "px em " + viewport.name);
       if (inspection.imagesWithoutAlt.length) issues.push("imagens sem atributo alt em " + viewport.name + ": " + inspection.imagesWithoutAlt.join(", "));
+      if (route === "/en/supply/international-partners/" && (!inspection.bodyText.includes("Submit a supply requirement") || inspection.bodyText.includes("Enviar uma necessidade de fornecimento"))) {
+        issues.push("English international-partners CTA is not fully translated in " + viewport.name);
+      }
       const internalToolRoutes = new Set([
         "/source-ao/ops.html",
         "/source-ao/requests.html",
