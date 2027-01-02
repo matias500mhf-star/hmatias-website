@@ -60,6 +60,21 @@ import heroPhoto from "../../../../projeto-2.jpg";
       </div>
     </section>
 
+    <section class="home-proof-strip" aria-labelledby="home-proof-heading">
+      <div class="home-proof-intro">
+        <p class="section-kicker">IDENTIFICAÇÃO E TRANSPARÊNCIA</p>
+        <h2 id="home-proof-heading">Uma empresa identificada.<br /><em>Âmbito definido antes de avançar.</em></h2>
+        <p>Disponibilizamos informação institucional e registos de trabalhos para apoiar a avaliação comercial. A capacidade e as condições são confirmadas para cada pedido.</p>
+        <a href="/credibilidade/">Consultar credibilidade e qualificação <span aria-hidden="true">↗</span></a>
+      </div>
+      <dl class="home-proof-facts">
+        <div><dt>INÍCIO DE ACTIVIDADE</dt><dd>2023</dd></div>
+        <div><dt>ÁREAS DE SERVIÇO</dt><dd>04</dd></div>
+        <div><dt>BASE OPERACIONAL</dt><dd>Viana · Luanda</dd></div>
+        <div><dt>REGISTO COMERCIAL</dt><dd>24.094-23</dd></div>
+      </dl>
+    </section>
+
     <ServiceSection />
     <ProjectGallery />
 
@@ -94,3 +109,17 @@ import heroPhoto from "../../../../projeto-2.jpg";
   </main>
   <SiteFooter />
 </BaseLayout>
+
+
+<style>
+.home-proof-strip{display:grid;grid-template-columns:minmax(240px,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,76px);align-items:center;padding:clamp(42px,7vw,88px) clamp(22px,7vw,110px);background:#f3f5f6;border-top:1px solid #dce2e7;border-bottom:1px solid #dce2e7}
+.home-proof-intro h2{margin:12px 0 16px;color:#10283a;font-size:clamp(27px,3.2vw,43px);line-height:1.12;letter-spacing:-.045em}
+.home-proof-intro h2 em{font-family:Georgia,serif;font-weight:400;color:#315d79}
+.home-proof-intro>p:not(.section-kicker){max-width:510px;color:#536474;font-size:14px;line-height:1.75}
+.home-proof-intro>a{display:inline-flex;gap:14px;align-items:center;margin-top:12px;padding-bottom:7px;border-bottom:1px solid #315d79;color:#173d57;font-size:12px;font-weight:750;text-decoration:none}
+.home-proof-facts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:0;background:#d8e0e5;border:1px solid #d8e0e5}
+.home-proof-facts>div{min-height:112px;padding:22px;background:#fff}
+.home-proof-facts dt{color:#657787;font-size:9px;font-weight:800;letter-spacing:.13em}
+.home-proof-facts dd{margin:12px 0 0;color:#10283a;font-size:clamp(19px,2vw,27px);font-weight:650;letter-spacing:-.035em}
+@media(max-width:760px){.home-proof-strip{grid-template-columns:1fr;padding:42px 22px;gap:26px}.home-proof-facts>div{min-height:94px;padding:16px}.home-proof-facts dd{font-size:20px}}
+</style>
