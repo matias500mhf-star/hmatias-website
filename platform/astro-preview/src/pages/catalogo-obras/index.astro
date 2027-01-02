@@ -80,7 +80,7 @@ const isProductionBuild = isPublicProductionBuild(siteHostname);
       </div>
       <div class="works-catalogue-grid">
         {works.map((work,index) => (
-          <article id={`obra-${String(index+1).padStart(2,"0")}`} class="works-catalogue-card">
+          <article class="works-catalogue-card" id={`obra-${String(index+1).padStart(2,"0")}`}>
             <div class:list={["works-catalogue-gallery", { "is-multiple": work.images.length > 1 }]}>
               {work.images.map((photo) => (
                 <a class="works-photo-link" href={photo.image.src} target="_blank" rel="noopener noreferrer" data-catalogue-photo={photo.id} data-source={photo.imageUrl} aria-label={`Abrir fotografia ampliada: ${photo.alt}`}>
